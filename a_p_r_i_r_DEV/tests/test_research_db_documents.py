@@ -5,7 +5,7 @@ what the tool says in words of its own (the views' keys and sources, the joins, 
 database that the real build made; and what the guide tells the owner to type must work there.
 
 Which of the project's own modules it uses
-    db_documents, file_form (deploy/)       the tool; the project's checker of a file's form
+    db_documents, db_lists, file_form (deploy/)     the tool; the lists' reader; the checker of a file's form
     db_definitions, db_dictionary           the committed definitions and dictionary sources, through the tool
     db_query (DB/system/)                   the command the guide's SQL is run by
     db_fixtures, research_fixtures, test_research_db_build (tests/)     the invented trees, and the real build in them
@@ -27,6 +27,7 @@ for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
         sys.path.insert(0, str(REPOSITORY_ROOT / _folder))
 
 import db_documents                                         # noqa: E402  (after the path lines above)
+import db_lists                                             # noqa: E402
 import db_query                                             # noqa: E402
 import file_form                                            # noqa: E402
 import research_fixtures as fx                              # noqa: E402
@@ -105,10 +106,10 @@ class TheMadeDocuments(unittest.TestCase):
             told |= {(line.split('`')[1], child) for line in hubs for child in line.rstrip('.').split(': ')[1].split(', ')}
             self.assertEqual(told, {(reference.parent, reference.child) for reference in model.references})
 
-    def test_the_departures_from_third_normal_form_are_told_of_fields_that_are_there(self):
+    def test_what_is_repeated_on_purpose_is_told_of_fields_that_are_there(self):
         for game, model in self.models.items():
             there = {name for thing in model.of_kind('table') for name, *_ in thing.fields}
-            told = [name for names, *_ in db_documents.DEPARTURES for name in names]
+            told = [name for names, *_ in db_documents.REPEATED_ON_PURPOSE for name in names]
             self.assertEqual(set(told) - there, set())
             text = text_of(db_documents.DIAGRAMS_NAME.format(game=game)).split('\n## 7. ')[1]
             self.assertEqual([name for name in told if f'`{name}`' not in text], [])
@@ -250,6 +251,16 @@ class TheGuide(unittest.TestCase):
         self.assertEqual(re.findall(r'(?m)^## (\d+\. .+)$', text), listed)
         for block in blocks(text, 'python'):
             compile(block, GUIDE, 'exec')
+
+    def test_it_keeps_the_warnings_the_design_asks_of_it_and_what_it_says_of_a_databases_name_is_so(self):
+        text = ' '.join(text_of(GUIDE).split())
+        for words in ('That is not proof of where the file came from',              # paper A, section 2, N3(a), with its cure
+                      'complete `Run_Reports.bat ALL` with the CSV format on; **then build a new database.**',
+                      'ask `report_coverage`, never the rows of the wide tables',
+                      "**Keep every database's name ending in `.sqlite`,**"):
+            self.assertIn(words, text)
+        self.assertEqual([db_lists.never_carried(name) for name in ('copy.db', 'copy.sqlite', 'copy.sqlite-wal')],
+                         [False, True, True])
 
     def test_every_name_it_gives_is_there(self):
         text = text_of(GUIDE)

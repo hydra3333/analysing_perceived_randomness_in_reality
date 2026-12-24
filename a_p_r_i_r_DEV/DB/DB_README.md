@@ -69,6 +69,11 @@ among the files directly in this folder that still have the name a build or a sa
 by the time in the name and nothing else. If an older file holds a later draw, one line says so. Renamed files, and
 files in subfolders, are reached by their own names only.
 
+**Keep every database's name ending in `.sqlite`,** when you name a copy yourself or rename one too. Git, a release
+and an install know a database by that ending and by nothing else. A real database called `copy.db` would be committed
+with your other files; in a folder your list names, it would also be sent, and would replace the file of that name in
+the other trees. No command stops you giving another ending.
+
 **Name the file itself for any work that deletes or changes things.** After your work has been carried to a newer
 build, both files hold your tables, and `DELETE FROM my_notes` meant for one can succeed on the other. Each command
 says which file it is using before it does anything; a game's name is for looking.
@@ -81,8 +86,10 @@ says which file it is using before it does anything; a game's name is for lookin
   out and why, the checks and the row counts. The same words are printed.
 - A build that fails makes no database and leaves `DB_<GAME>_FAILED_<time>.build_report.txt`, saying what was found
   and what to do. With `BOTH`, each game stands alone.
-- A ranking CSV that is missing, out of date or faulty never fails a build. It is left out, and the report says so
-  near its top; the science does not depend on it.
+- One ranking CSV that is missing, out of date or found faulty does not fail a build. It is left out, and the report
+  says so near its top; the science does not depend on it. A draw whose reports are still pending has none of its
+  three loaded. What does stop a build is software that does not fit the tree's reporting part, or a fault the checks
+  did not foresee.
 - It ends with 0 (all built), 2 (refused before any work) or 3 (a game was not built).
 
 ### DB_QUERY.bat
@@ -108,10 +115,12 @@ DB_QUERY.bat <database> my_query.sql [--readonly] [--csv out.csv] [--memory [--s
 | 0 | done | |
 | 2 | refused; nothing was run | yes, once put right |
 | 3 | a fault; nothing of the file was kept | yes, once put right |
-| 4 | the file WAS run whole and something after it failed, or that cannot be told | **look in the database first** |
+| 4 | the file WAS run whole and something after it failed, or that cannot be told | **look first** |
 
-After a 4 (the CSV could not be given its name, say, or a save from memory failed), running a file of `INSERT`s again
-could put its rows in twice. The screen says what was kept.
+**After a 4, read the screen, then look at three things before you run anything again:** the database you named; any
+new copy that was to be made; and the CSV. The saving of the database and the delivery of the CSV are two things: one
+can have succeeded and the other not. Running a file of `INSERT`s again could put its rows in twice. If only the CSV's
+name failed, the answer is whole in the file the screen names: give it its name by hand.
 
 ### DB_SAVE.bat
 
@@ -166,11 +175,34 @@ series.
 **It does not hold:**
 
 - **The other game.** Each game has its own database, and they are never pooled.
-- **Retired methods.** So every comparison is among survivors. A reported rank still counted them on its day, which is
-  why ranks can have gaps.
+- **Retired methods.** So every comparison is among survivors. A reported rank still counts those that were in the
+  report, which is why ranks can have gaps. The one place where a retired method's name can stand is an old OV-1
+  cohort (`ov1_member`), kept whole.
 - **Ranking reports for every draw.** Only the ones the tree has kept and that are current are there.
   `report_coverage` says for each draw what is loaded and, if not, why.
+- **Every column of the ranking CSVs in one table.** What a file says once of itself is in `track_ranking` or
+  `method_ranking`; hit rates are in `hit_rate`; a few columns are only checked (the game, the retired marks), and one
+  that names omitted methods is not kept.
 - **Dates.** The draw number is the only time axis. The times in it are labels.
+
+**What a loaded report is worth.** A report is loaded if it is current by the tree's report inventory and settings,
+and its counts agree with the forecasts and scores. That is not proof of where the file came from. If a reporting run
+was once cut off while the CSV format was switched off, old CSVs can have been left behind, and nothing in the tree
+shows it once the format is on again. If that may have happened: close any open report file; complete
+`Run_Reports.bat ALL` with the CSV format on; **then build a new database.** An existing database is not changed by
+new reports. This is a remedy for a doubt, not a thing to do each time.
+
+**To see which reports a database has,** ask `report_coverage`, never the rows of the wide tables:
+
+```sql
+SELECT rcv_kind, rcv_drw_number, rcv_is_loaded, rcv_reason
+FROM report_coverage
+WHERE rcv_kind = 'TRACKS'
+ORDER BY rcv_drw_number DESC
+LIMIT 20;
+```
+
+The kinds are `TRACKS`, `METHODS` and `HIT_RATES`.
 
 **Three ways to find your way about:**
 
@@ -190,10 +222,12 @@ SELECT vtc_state, count(*) AS method_draws FROM v_target_coverage GROUP BY vtc_s
 ```
 
 **Every field name begins with its table's three letters** (`tkr_division` is in `ticket_result`), so a join never
-needs the table's name in front of a field. The supplied views begin `v_`.
+needs the table's name in front of a field (joining a table to itself still needs two aliases, as example 04 shows).
+The supplied views begin `v_`.
 
-**The two very wide tables, `track_result` and `method_result`,** have a field for every column of the ranking CSVs.
-For most questions their tall views are easier, because there the measure is a value and not part of a field's name:
+**The two very wide tables, `track_result` and `method_result`,** have a field for every figure that the track and the
+method CSVs give of a track or a method, each measure's parts included. For most questions their tall views are
+easier, because there the measure is a value and not part of a field's name:
 
 ```sql
 SELECT vtm_var_identity, vtm_type, vtm_Z_low, vtm_Z_high
@@ -245,7 +279,8 @@ GROUP BY mwt_var_identity, mwt_type;
   list of its own (`supplied_object`), and all else is yours. A name of your own beginning, such as `my_`, avoids a
   clash with a later definition.
 - **You can change the supplied tables too,** and nothing stops a mistaken `UPDATE` or `DELETE`. The build's checks
-  speak for the file as built. If you spoil one, save your work, build again and load it.
+  speak for the file as built. If you spoil one, take an `ALL` copy first, then save your work with `MINE`, build
+  again and load it. Keep the spoiled file until you have seen your work in the new one.
 
 **Carrying your work to a newer build: two commands, when you choose**
 
@@ -264,6 +299,10 @@ DB_QUERY.bat DB_POWERBALL_d1597_20261231_093000456.sqlite my_work.sql
 - **It stops, by name,** at a name the new database already has, at a table or field a view needs and the new build
   lacks, and at a row whose parent is gone (a method since retired). Rename or edit in the `.sql` file and load it
   again.
+- **`MINE` refuses, and says so,** where it cannot carry your work faithfully: a virtual table (a full-text search
+  table, for one), or a reference to a field of yours that only a separate `CREATE UNIQUE INDEX` makes unique, once
+  either table has rows. Make such a field `UNIQUE` in the table itself and it is carried. `ALL` always keeps the
+  whole; it does not bring your work into a newer build.
 - **It cannot see a supplied field that kept its name and changed its meaning.** If `bld_definition_version` in
   `build` differs between the two databases, compare the older field report (it is in Git) or `system\archive` with
   the present one.
@@ -283,14 +322,16 @@ DB_QUERY.bat <file> my_changes.sql --memory --save-as my_copy.sqlite
 
 - The database may take up to 75 per cent of the PC's installed memory; a larger one is refused, and you work on the
   file instead. That check is a guard and not a promise: your queries need memory too.
-- **Without `--save` or `--save-as` the changes are gone at the end,** and it says so. Neither saves after an error.
+- **Without `--save` or `--save-as` the changes are gone at the end,** and it says so. Work that failed in the SQL is
+  never saved. A CSV that could not be given its name does not stop the save: that is one way to a code 4 (part 2).
 - `--save` writes a new file, checks it, and puts it in the original's place in one step. If the original shows any
   sign of having changed since, or another program holds it, it is left alone and the work goes to a new `DB_...`
   file, named on the screen. It cannot see a program that changes the file in the last instant, so have one program at
   a time in a file.
 - `--save-as` always makes a new file and never writes over one.
-- If a save fails, the original is untouched and the work in memory ends with the command. For a long session, use a
-  script (part 11), which can catch the failure and save somewhere else.
+- If it says `NOT SAVED`, the original is as it was and the work in memory is gone with the command. If the command
+  was cut off while it was saving or straight after, the work may be saved already: the screen says where to look. For
+  a long session, use a script (part 11), which can catch a failed save and save somewhere else.
 
 ## 7. Backups, disk space, and keeping a database whole
 
@@ -304,12 +345,16 @@ DB_QUERY.bat <file> my_changes.sql --memory --save-as my_copy.sqlite
 - **The companion files:** while a database is being changed SQLite keeps a file beside it, the same name with
   `-journal` (or `-wal` and `-shm`) added. Never delete or separate them: if a program was cut off, SQLite needs them
   at the next opening to put the database right.
-- **To move a database to another PC, copy the closed file.** It works there with that tree's commands; the five lines
-  will say `differs` where the trees are not the same.
-- **Git does not keep databases** or build reports. In DEV everything else in `DB` can be committed, your own files
-  too: `git add -A .` takes them all. What is committed stays in the repository's history, where both AIs can read it.
-- **An install or a copy of software never touches a database.** It writes only the files the two lists name (part
-  13).
+- **`ALL` holds what has been committed,** also what still lies in a companion file; not work that a program has not
+  yet committed.
+- **To move a database to another PC, copy the closed file.** If a companion file still lies beside it, or you are not
+  sure that it is closed, make an `ALL` copy with a new `.sqlite` name and move that. It works there with that tree's
+  commands; the five lines will say `differs` where the trees are not the same.
+- **Git does not keep databases** whose names end in `.sqlite`, or build reports. In DEV everything else in `DB` can
+  be committed, your own files too: `git add -A .` takes them all, so read `git status` before you commit. What is
+  committed stays in the repository's history, where both AIs can read it.
+- **An install or a copy of software never touches a database whose name ends in `.sqlite`.** It writes only the files
+  the two lists name (part 13).
 
 ## 8. Fields that are easy to misread
 
@@ -327,12 +372,20 @@ DB_QUERY.bat <file> my_changes.sql --memory --save-as my_copy.sqlite
 - **A reported rank is kept as reported,** among the report's own population at that draw, retired methods included.
   Gaps are not faults, nothing is renumbered, and NULL is "unranked in that sort".
 - **Which way is better.** For a track, a positive Z is more than luck gives. For a whole method, Z is positive in the
-  favourable direction, which for MR5 is a LOWER rank; and `excess` is the total above luck in that direction, not the
-  difference of the two per-draw figures beside it.
+  favourable direction, which for MR5 is a LOWER rank.
+- **A whole method's three figures.** `observed_a_draw` and `expected_a_draw` are in the measure's own unit: for MR5
+  the mean rank of the numbers drawn, for MR10 the mean gain a draw, for MR11 TOP's hits less WORST's. `excess` is a
+  total above luck and not their difference. In MR11 it counts draws and not hits: if TOP wins one draw by three hits
+  and loses one by one, the mean is +1 hit and the excess is 0.
+- **A track's `observed` and `expected` are totals over its scored draws,** not figures a draw; for MR8 the longest
+  run, for MR17.EQ the score E. MR1's bits a draw are in `track_result` alone (`trk_MR1_bits_a_draw`).
 - **A pair of ends.** Fields ending `_low` and `_high` are the two ends of what is known. Take the one that is less
-  favourable to your idea.
+  favourable to your idea. Where only a bound of a chance is known, the lower end is NULL and the upper end is that
+  bound. A chance too small to write is NULL too, and its logarithm holds it: look at `log_P_...` before you call a
+  chance unknown. The approximate measures (MR5, MR10, MR10.BOTTOM) have no chances at all, only a Z.
 - **NULL and no row.** A NULL in a report's figure means what the CSV's `-` meant in that column, and the field report
-  says what for each. No row at all in `track_result` for a draw means that no track report was loaded for it.
+  says what for each. **No row in `track_result` for a draw does not say that no report was loaded:** a report can be
+  loaded and hold only methods retired since, whose rows are left out. `report_coverage` says which it is (part 4).
 - **Three empties in `hit_rate`.** A track with no scored draw has no figures at all, not even `hit_fair_rate` (the
   event's own chance is always in `evt_fair_rate`). `hit_k_3_is_attainable = 0` means that even a success at every
   draw would not reach 3 sigma. A chance too small to write is NULL, with its logarithm beside it.
@@ -345,8 +398,8 @@ DB_QUERY.bat <file> my_changes.sql --memory --save-as my_copy.sqlite
 - **`trk_last_ten` is text,** because its leading noughts matter. The OV-1 series' exact figures are text as supplied,
   and `v_ov1_line_numeric` reads them as numbers; the text is the authority.
 - **`var_established_drw_number`** is the last draw the tree held for this game when the version was first used there.
-  It differs between trees. `var_first_target_drw_number` is the first draw the method forecasts, which is another
-  thing.
+  It differs between trees, and is NULL where it is not known. `var_first_target_drw_number` is another thing: the
+  first draw the method was due a line for, which may be a NO_FORECAST.
 - **Supplementary numbers** are here to look at. They are kept out of forecasting, and nothing found by studying them
   feeds back into a forecast. A supplementary is not a main hit, though both come from the same numbers.
 
@@ -399,8 +452,8 @@ LIMIT 10;
 | `sum` of no rows | NULL; `total` gives 0.0 |
 | Changing a table | `ALTER TABLE` renames, adds or drops a field; for most else, make a new table and copy the rows |
 | Insert or update | `INSERT ... ON CONFLICT (key) DO UPDATE SET ...`, not `MERGE` |
-| Views | read only: an `UPDATE` goes to the table |
-| Foreign keys | kept only where the connection switches them on. The five commands do |
+| Views | an ordinary view cannot be updated: `UPDATE` its table |
+| Foreign keys | kept only where the connection switches them on: `DB_QUERY`, `DB_OPEN` and `db_session.connect` do (part 11) |
 | Stored procedures, users, a server | none. A script takes the place of the first; the file is the database |
 
 Three of them to try:
@@ -481,11 +534,13 @@ notes\interesting_queries.sql
 ```
 
 - **A listed file replaces the other tree's copy, always,** one you edited there included. Edit in DEV.
-- **A database is never sent,** whatever lists it. Each tree builds its own.
+- **A database whose name ends in `.sqlite` is never sent,** whatever lists it. Each tree builds its own.
 - **A mistake in either list stops the release,** and the message names the line: a file that is not there, a path
-  that climbs out of `DB`, an entry that overlaps the project's. No list, or an empty one, is no mistake: none of
-  yours is sent.
-- A file you make in another tree and do not list in DEV stays in that tree, and no copy of software takes it along.
+  that climbs out of `DB`, an entry that overlaps the project's. If your own list is not there, or is empty, that is
+  no mistake: none of yours is sent. The project's list must be there.
+- A file you make in another tree and never list in DEV stays in that tree, and no copy of software takes it along. A
+  file that a release once put in a tree is named in that tree's record, and a copy from a backup made while it was
+  named still brings it, even after you have taken it off DEV's list.
 
 ## 14. Updating the two SQLite programs (DEV)
 
@@ -518,12 +573,14 @@ version that built a database is in its `build` table (`bld_sqlite_version`).
 | "database is locked" | another program is writing in the file; close it |
 | A ranking report is missing from the database | its reason is in the build report and in `report_coverage` |
 | `FOREIGN KEY constraint failed` | a row refers to a parent that is not there, or a parent still has children |
-| Exit code 4 from `DB_QUERY.bat` | part 2: look before you run it again |
-| A database spoiled by mistake | `DB_SAVE.bat <it> MINE`, build a new one, load your work into it |
+| Exit code 4 from `DB_QUERY.bat` | part 2: look at the database, any new copy and the CSV before you run it again |
+| A database spoiled by mistake | `DB_SAVE.bat <it> ALL`, then `MINE`; build a new one; load your work into it (part 5) |
+| You suspect that old ranking CSVs were left behind | part 4, "What a loaded report is worth" |
 
 **A ranking CSV that was opened and saved in Excel** can have its numbers written another way (fewer digits, or
-noughts at the end). The build then refuses that CSV and leaves it out, even where the figure is the same: it is no
-longer what the tree wrote. Open a copy instead. `Run_Reports.bat ALL --game <GAME>` makes the game's reports again.
+noughts at the end). The build may then find it out and leave it out, even where the figure is the same; it cannot
+find every such change, since only certain figures are checked to the letter. Open a copy instead. If one was saved by
+mistake, `Run_Reports.bat ALL --game <GAME>` makes the game's reports again; then build a new database.
 
 ## 16. For whoever changes the database software (DEV)
 

@@ -156,10 +156,9 @@ VIEW_CONTRACTS = {
                             'every row of the dictionary, with its table\'s own words joined on')}
 
 
-# Where the model repeats or combines on purpose, against third normal form (paper A, section 4.3): (the fields, what is
-# repeated or combined, why, which value is the authority and what keeps them in step). Every other table holds a fact
-# once.
-DEPARTURES = (
+# Where the model repeats or combines on purpose (paper A, section 4.3): (the fields, what is repeated or combined, why,
+# which value is the authority and what keeps them in step). Not each is a departure from third normal form.
+REPEATED_ON_PURPOSE = (
     (('drw_has_drawn_results',), 'follows from the last accepted draw', 'the owner asked for a real field',
      'the accepted results; the build fails on any difference'),
     (('trk_MR7_MAIN_Z_low', 'trk_MR7_MAIN_excess_sigma_low'),
@@ -174,7 +173,8 @@ DEPARTURES = (
      'kept as reported; splitting them would be a new reading', 'the CSV'),
     (('var_family', 'var_name'), 'the two parts of var_identity', 'to select by family',
      'the identity; a rule of the table holds the three together'),
-    (('fnm_frozen_place',), 'the stored order beside the score', 'tied scores are ordered once and frozen',
+    (('fnm_frozen_place',), 'the stored order beside the score, from which it does not follow where scores are tied',
+     'tied scores are ordered once and frozen',
      'the forecast\'s own line; the build checks that the places run from 1 to the barrel\'s size'),
     (('dnm_is_supplementary', 'dnm_is_powerball', 'dnm_bar_id'), 'follow from dnm_role',
      'flags the owner asked for, and a joining field', 'the role; rules of the table hold them to it'),
@@ -435,9 +435,10 @@ def diagrams_text(model: Model) -> str:
                           f'{", ".join(key)}. **Reads:** {", ".join(reads)}. **Rows:** {made}.', '  '))
     lines += ['', '## 7. Where the model repeats or combines on purpose', '',
               fill('The model starts from third normal form: each fact once, in the table whose key it depends on. '
-                   'These are the deliberate departures.'), '']
+                   'These are the places where it repeats or combines on purpose. Most depart from that form; not all: '
+                   'a frozen place, for one, does not follow from tied scores.'), '']
     lines += [fill(f'- {", ".join(f"`{name}`" for name in names)}: {what}. Why: {why}. The authority: {authority}.',
-                   '  ') for names, what, why, authority in DEPARTURES]
+                   '  ') for names, what, why, authority in REPEATED_ON_PURPOSE]
     return '\n'.join(lines) + '\n'
 
 

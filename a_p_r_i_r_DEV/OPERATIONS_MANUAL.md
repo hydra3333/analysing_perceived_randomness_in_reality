@@ -1191,8 +1191,10 @@ tables join are in the two documents of each game there. In short, from the tree
 - **It stands apart from the research.** A build reads the stored science and writes only in `DB`; it makes no
   forecast, score or report again, and no job builds or changes a database. Only `DB_BUILD.bat` takes the tree's lock.
   What you find in a database is suggestive; results count from the reviewed programs.
-- **Each build is a new file.** Nothing overwrites or removes an earlier one, your research in it included. You delete
-  them; until then each is in every backup of the tree (section 7).
+- **Each build makes a new file and leaves earlier databases alone,** your research in them included. Your own SQL can
+  change one, and `DB_QUERY.bat` with `--memory --save` can replace the original; to keep both, use `--save-as` with a
+  fresh name. **Keep every database's name ending in `.sqlite`:** Git, a release and an install know a database by it.
+  You delete the ones you have finished with; until then each is in every backup of the tree (section 7).
 - **Two lists in DEV's `DB` folder say what travels** (11.1 to 11.3): `DB_INSTALL_PROJECT.ini`, the database software,
   approved by `Make_Installable.bat DB`; and your own `DB_INSTALL_OWNER.ini`, which needs no approval and which no
   approval touches. A fault in either stops `Make_Release.bat`, naming the line.

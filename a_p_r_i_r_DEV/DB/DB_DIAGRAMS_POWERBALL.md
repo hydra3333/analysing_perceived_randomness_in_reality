@@ -724,8 +724,9 @@ flowchart LR
 
 ## 7. Where the model repeats or combines on purpose
 
-The model starts from third normal form: each fact once, in the table whose key it depends on. These are the
-deliberate departures.
+The model starts from third normal form: each fact once, in the table whose key it depends on. These are the places
+where it repeats or combines on purpose. Most depart from that form; not all: a frozen place, for one, does not follow
+from tied scores.
 
 - `drw_has_drawn_results`: follows from the last accepted draw. Why: the owner asked for a real field. The authority:
   the accepted results; the build fails on any difference.
@@ -741,8 +742,9 @@ deliberate departures.
   reported; splitting them would be a new reading. The authority: the CSV.
 - `var_family`, `var_name`: the two parts of var_identity. Why: to select by family. The authority: the identity; a
   rule of the table holds the three together.
-- `fnm_frozen_place`: the stored order beside the score. Why: tied scores are ordered once and frozen. The authority:
-  the forecast's own line; the build checks that the places run from 1 to the barrel's size.
+- `fnm_frozen_place`: the stored order beside the score, from which it does not follow where scores are tied. Why:
+  tied scores are ordered once and frozen. The authority: the forecast's own line; the build checks that the places
+  run from 1 to the barrel's size.
 - `dnm_is_supplementary`, `dnm_is_powerball`, `dnm_bar_id`: follow from dnm_role. Why: flags the owner asked for, and
   a joining field. The authority: the role; rules of the table hold them to it.
 - `hit_k_3_is_attainable`: follows from the cells after it. Why: tells two different empties apart. The authority: the

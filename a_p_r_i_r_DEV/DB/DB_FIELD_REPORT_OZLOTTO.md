@@ -620,48 +620,48 @@ measure's or sort's own name has "_" for each "." and "-".
   renumbered. Unit: a rank. Must satisfy: `trk_RANKING_<sort> >= 1`.
 - `trk_RANKTAGS_<sort>` TEXT, may be empty (none ("-")). IN, from TRK: <sort>.tags. That sort's tags for it (for
   example "order not resolved"), joined as reported.
-- `trk_<measure>_observed` REAL, may be empty (the measure has no figure for the track at that draw). IN, from TRK:
-  <measure>.observed. What the track did, in the measure's own unit.
-- `trk_<measure>_expected` REAL, may be empty (the measure has no figure for the track at that draw). IN, from TRK:
-  <measure>.expected. What luck gives over the same draws.
-- `trk_<measure>_kind` TEXT, may be empty (the measure has no figure for the track at that draw). IN, from TRK:
-  <measure>.kind. How the two tails are known, in the report's own words (for example "exact" or "bracket").
-- `trk_<measure>_P_up_low` REAL, may be empty (the measure has no figure for the track at that draw; or the unknown
-  lower end of a bound; or a chance too small to write as a number (its logarithm holds it)). IN, from TRK:
-  <measure>.P_up_low. P_up is the chance under fair draws of at least the observed total; this is its lower end. Unit:
-  a chance.
-- `trk_<measure>_P_up_high` REAL, may be empty (the measure has no figure for the track at that draw; or a chance too
-  small to write as a number (its logarithm holds it)). IN, from TRK: <measure>.P_up_high. The upper end of that
-  chance. Unit: a chance.
-- `trk_<measure>_log_P_up_low` REAL, may be empty (the measure has no figure for the track at that draw; or the
-  unknown lower end of a bound). IN, from TRK: <measure>.log_P_up_low. Its natural logarithm, the value held.
-- `trk_<measure>_log_P_up_high` REAL, may be empty (the measure has no figure for the track at that draw). IN, from
-  TRK: <measure>.log_P_up_high. Likewise.
-- `trk_<measure>_P_lo_low` REAL, may be empty (the measure has no figure for the track at that draw; or the unknown
-  lower end of a bound; or a chance too small to write as a number (its logarithm holds it)). IN, from TRK:
-  <measure>.P_lo_low. P_lo is the chance under fair draws of at most the observed total; this is its lower end. Unit:
-  a chance.
-- `trk_<measure>_P_lo_high` REAL, may be empty (the measure has no figure for the track at that draw; or a chance too
-  small to write as a number (its logarithm holds it)). IN, from TRK: <measure>.P_lo_high. The upper end of that
-  chance. Unit: a chance.
-- `trk_<measure>_log_P_lo_low` REAL, may be empty (the measure has no figure for the track at that draw; or the
-  unknown lower end of a bound). IN, from TRK: <measure>.log_P_lo_low. Its natural logarithm.
-- `trk_<measure>_log_P_lo_high` REAL, may be empty (the measure has no figure for the track at that draw). IN, from
-  TRK: <measure>.log_P_lo_high. Likewise.
-- `trk_<measure>_excess_sigma_low` REAL, may be empty (the measure has no figure for the track at that draw). IN, from
-  TRK: <measure>.excess_sigma_low. P_up as a one-sided normal sigma, lower end; an end can be infinite. Unit: sigmas.
-- `trk_<measure>_excess_sigma_high` REAL, may be empty (the measure has no figure for the track at that draw). IN,
-  from TRK: <measure>.excess_sigma_high. Its upper end. Unit: sigmas.
-- `trk_<measure>_deficit_sigma_low` REAL, may be empty (the measure has no figure for the track at that draw). IN,
-  from TRK: <measure>.deficit_sigma_low. P_lo as a one-sided normal sigma, lower end; an end can be infinite. Unit:
-  sigmas.
-- `trk_<measure>_deficit_sigma_high` REAL, may be empty (the measure has no figure for the track at that draw). IN,
-  from TRK: <measure>.deficit_sigma_high. Its upper end. Unit: sigmas.
-- `trk_<measure>_Z_low` REAL, may be empty (the measure has no figure for the track at that draw). IN, from TRK:
-  <measure>.Z_low. The signed Z, the excess sigma less the deficit sigma, lower end: positive is more than luck gives.
-  Unit: sigmas.
-- `trk_<measure>_Z_high` REAL, may be empty (the measure has no figure for the track at that draw). IN, from TRK:
-  <measure>.Z_high. Z, upper end. Unit: sigmas.
+- `trk_<measure>_observed` REAL, may be empty (no scored draw). IN, from TRK: <measure>.observed. The track's figure
+  over all its scored draws, in the measure's own unit: winning draws (MR4), hits (MR7), bits of surprise (MR1, MR12),
+  draws with at least that many main hits (MR16), the longest run in draws (MR8).
+- `trk_<measure>_expected` REAL, may be empty (no scored draw). IN, from TRK: <measure>.expected. What fair draws give
+  for the same figure over the same draws, in the same unit (for MR8 the mean longest run).
+- `trk_<measure>_kind` TEXT, may be empty (no scored draw). IN, from TRK: <measure>.kind. How the two tails are known,
+  in the report's own words: "exact"; "bracket" (MR1, MR12: a lower and an upper end enclose the true tail); or
+  "bound" (only an upper end is known).
+- `trk_<measure>_P_up_low` REAL, may be empty (no scored draw; or its lower end is not known; or the chance is too
+  small to write as a number (its logarithm holds it)). IN, from TRK: <measure>.P_up_low. P_up is the chance under
+  fair draws of at least the observed figure, the observed included; this is its lower end (the same as the upper for
+  an exact tail). Unit: a chance.
+- `trk_<measure>_P_up_high` REAL, may be empty (no scored draw; or the chance is too small to write as a number (its
+  logarithm holds it)). IN, from TRK: <measure>.P_up_high. The upper end of P_up; where only a bound is known it is
+  that bound, and the end to go by. Unit: a chance.
+- `trk_<measure>_log_P_up_low` REAL, may be empty (no scored draw; or its lower end is not known). IN, from TRK:
+  <measure>.log_P_up_low. The natural logarithm of P_up_low: the value the reports hold.
+- `trk_<measure>_log_P_up_high` REAL, may be empty (no scored draw). IN, from TRK: <measure>.log_P_up_high. The
+  natural logarithm of P_up_high: the value the reports hold.
+- `trk_<measure>_P_lo_low` REAL, may be empty (no scored draw; or its lower end is not known; or the chance is too
+  small to write as a number (its logarithm holds it)). IN, from TRK: <measure>.P_lo_low. P_lo is the chance under
+  fair draws of at most the observed figure, the observed included; this is its lower end (the same as the upper for
+  an exact tail). Unit: a chance.
+- `trk_<measure>_P_lo_high` REAL, may be empty (no scored draw; or the chance is too small to write as a number (its
+  logarithm holds it)). IN, from TRK: <measure>.P_lo_high. The upper end of P_lo; where only a bound is known it is
+  that bound, and the end to go by. Unit: a chance.
+- `trk_<measure>_log_P_lo_low` REAL, may be empty (no scored draw; or its lower end is not known). IN, from TRK:
+  <measure>.log_P_lo_low. The natural logarithm of P_lo_low.
+- `trk_<measure>_log_P_lo_high` REAL, may be empty (no scored draw). IN, from TRK: <measure>.log_P_lo_high. The
+  natural logarithm of P_lo_high.
+- `trk_<measure>_excess_sigma_low` REAL, may be empty (no scored draw). IN, from TRK: <measure>.excess_sigma_low. P_up
+  as a one-sided normal sigma, nought where P_up is a half or more: its lower end. Unit: sigmas.
+- `trk_<measure>_excess_sigma_high` REAL, may be empty (no scored draw). IN, from TRK: <measure>.excess_sigma_high.
+  Its upper end; inf where P_up has no known lower end. Unit: sigmas.
+- `trk_<measure>_deficit_sigma_low` REAL, may be empty (no scored draw). IN, from TRK: <measure>.deficit_sigma_low.
+  P_lo as a one-sided normal sigma, nought where P_lo is a half or more: its lower end. Unit: sigmas.
+- `trk_<measure>_deficit_sigma_high` REAL, may be empty (no scored draw). IN, from TRK: <measure>.deficit_sigma_high.
+  Its upper end; inf where P_lo has no known lower end. Unit: sigmas.
+- `trk_<measure>_Z_low` REAL, may be empty (no scored draw). IN, from TRK: <measure>.Z_low. The signed Z, the excess
+  sigma less the deficit sigma, lower end: positive is more than luck gives; it can be -inf. Unit: sigmas.
+- `trk_<measure>_Z_high` REAL, may be empty (no scored draw). IN, from TRK: <measure>.Z_high. The upper end of the
+  signed Z; it can be inf. Unit: sigmas.
 
 **Each measure, with what it measures in the reports' own words, and each sort; and its fields:**
 
@@ -917,41 +917,52 @@ Refers to: R23, (mth_drw_number) = `method_ranking` (mtr_drw_number); R24, (mth_
 measure's or sort's own name has "_" for each "." and "-".
 
 - `mth_<measure>_observed_a_draw` REAL, may be empty (no scored draw). IN, from MTH: <measure>.observed_a_draw. The
-  method's figure a draw: for MR10 the mean gain (for MR5 the mean rank of the numbers drawn; for MR11 the mean of
-  TOP's hits less WORST's).
+  method's figure, in the measure's own unit: for MR5 the mean rank, and for MR5.FROZEN the mean frozen place, of the
+  numbers drawn (a mean over numbers, not draws); for MR10 and MR10.BOTTOM the mean gain a draw; for MR11 the mean of
+  TOP's hits less WORST's, in hits a draw.
 - `mth_<measure>_expected_a_draw` REAL, may be empty (no scored draw). IN, from MTH: <measure>.expected_a_draw. Luck's
-  figure a draw beside it (for MR10 worked from the method's own ties).
-- `mth_<measure>_excess` REAL, may be empty (no scored draw). IN, from MTH: <measure>.excess. The TOTAL above luck in
-  the favourable direction (a greater gain; for MR5 a LOWER rank or place; for MR11 more TOP wins): the second key of
-  its Z sort. It is not the difference of the two per-draw figures.
-- `mth_<measure>_kind` TEXT, may be empty (no figure). IN, from MTH: <measure>.kind. "exact", "bound" (only bounds of
-  an exact tail are known) or "approximate" (MR5, MR10, MR10.BOTTOM: a normal figure, not calibrated).
-- `mth_<measure>_P_up_low` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is
-  known). IN, from MTH: <measure>.P_up_low. P_up is the chance under fair draws of a result at least as FAVOURABLE as
-  the observed; this is its lower bound. Unit: a chance.
-- `mth_<measure>_P_up_high` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is
-  known). IN, from MTH: <measure>.P_up_high. The upper bound of P_up. Unit: a chance.
-- `mth_<measure>_log_P_up_low` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is
-  known). IN, from MTH: <measure>.log_P_up_low. The natural logarithm of P_up_low: the value the reports hold.
-- `mth_<measure>_log_P_up_high` REAL, may be empty (an approximate measure (empty by design), or only an upper bound
-  is known). IN, from MTH: <measure>.log_P_up_high. The natural logarithm of P_up_high.
-- `mth_<measure>_P_lo_low` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is
-  known). IN, from MTH: <measure>.P_lo_low. P_lo is the chance under fair draws of a result at least as UNFAVOURABLE
-  as the observed; this is its lower bound. Unit: a chance.
-- `mth_<measure>_P_lo_high` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is
-  known). IN, from MTH: <measure>.P_lo_high. The upper bound of P_lo. Unit: a chance.
-- `mth_<measure>_log_P_lo_low` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is
-  known). IN, from MTH: <measure>.log_P_lo_low. The natural logarithm of P_lo_low.
-- `mth_<measure>_log_P_lo_high` REAL, may be empty (an approximate measure (empty by design), or only an upper bound
-  is known). IN, from MTH: <measure>.log_P_lo_high. The natural logarithm of P_lo_high.
-- `mth_<measure>_Z_low` REAL, may be empty (undefined: Z_note says why). IN, from MTH: <measure>.Z_low. The signed Z,
-  positive in the FAVOURABLE direction, or its lower bound (it can be -inf). For an approximate measure it is the
-  normal figure, the total above luck over its fair spread, the same in both Z fields, and does not follow from the
-  tail fields. Unit: sigmas.
-- `mth_<measure>_Z_high` REAL, may be empty (undefined: Z_note says why). IN, from MTH: <measure>.Z_high. The upper
-  bound of the signed Z (it can be inf); equal to Z_low for an exact or an approximate figure. Unit: sigmas.
-- `mth_<measure>_Z_note` TEXT, may be empty (Z is defined). IN, from MTH: <measure>.Z_note. Why Z is undefined, where
-  it is, in the report's own words (for example "no variance: every number was scored equally").
+  figure beside it, in the same unit (for MR10 worked from the method's own ties; for MR11 nought).
+- `mth_<measure>_excess` REAL, may be empty (no scored draw). IN, from MTH: <measure>.excess. The TOTAL above luck
+  over its scored draws, positive in the favourable direction; the second key of its Z sort. MR5 and MR5.FROZEN:
+  luck's total of the ranks (or places) of the numbers drawn less the method's, so a LOWER rank counts in its favour.
+  MR10 and MR10.BOTTOM: its total gain less luck's. MR11: the draws TOP won less those WORST won. It is not the
+  difference of the two figures beside it, and for MR11 not in their unit: one win by three hits and one loss by one
+  give a mean of +1 hit and an excess of 0 draws.
+- `mth_<measure>_kind` TEXT, may be empty (no scored draw). IN, from MTH: <measure>.kind. "exact", "bound" (only an
+  upper end of a tail is known) or "approximate" (MR5, MR10, MR10.BOTTOM: a normal figure, not calibrated).
+- `mth_<measure>_P_up_low` REAL, may be empty (no scored draw; or an approximate measure (empty by design); or its
+  lower end is not known; or the chance is too small to write as a number (its logarithm holds it)). IN, from MTH:
+  <measure>.P_up_low. P_up is the chance under fair draws of a result at least as FAVOURABLE as the observed, the
+  observed included; this is its lower end (the same as the upper for an exact tail). Unit: a chance.
+- `mth_<measure>_P_up_high` REAL, may be empty (no scored draw; or an approximate measure (empty by design); or the
+  chance is too small to write as a number (its logarithm holds it)). IN, from MTH: <measure>.P_up_high. The upper end
+  of P_up; where only a bound is known it is that bound, and the end to go by. Unit: a chance.
+- `mth_<measure>_log_P_up_low` REAL, may be empty (no scored draw; or an approximate measure (empty by design); or its
+  lower end is not known). IN, from MTH: <measure>.log_P_up_low. The natural logarithm of P_up_low: the value the
+  reports hold.
+- `mth_<measure>_log_P_up_high` REAL, may be empty (no scored draw; or an approximate measure (empty by design)). IN,
+  from MTH: <measure>.log_P_up_high. The natural logarithm of P_up_high: the value the reports hold.
+- `mth_<measure>_P_lo_low` REAL, may be empty (no scored draw; or an approximate measure (empty by design); or its
+  lower end is not known; or the chance is too small to write as a number (its logarithm holds it)). IN, from MTH:
+  <measure>.P_lo_low. P_lo is the chance under fair draws of a result at least as UNFAVOURABLE as the observed, the
+  observed included; this is its lower end (the same as the upper for an exact tail). Unit: a chance.
+- `mth_<measure>_P_lo_high` REAL, may be empty (no scored draw; or an approximate measure (empty by design); or the
+  chance is too small to write as a number (its logarithm holds it)). IN, from MTH: <measure>.P_lo_high. The upper end
+  of P_lo; where only a bound is known it is that bound, and the end to go by. Unit: a chance.
+- `mth_<measure>_log_P_lo_low` REAL, may be empty (no scored draw; or an approximate measure (empty by design); or its
+  lower end is not known). IN, from MTH: <measure>.log_P_lo_low. The natural logarithm of P_lo_low.
+- `mth_<measure>_log_P_lo_high` REAL, may be empty (no scored draw; or an approximate measure (empty by design)). IN,
+  from MTH: <measure>.log_P_lo_high. The natural logarithm of P_lo_high.
+- `mth_<measure>_Z_low` REAL, may be empty (no scored draw; or undefined, and Z_note says why). IN, from MTH:
+  <measure>.Z_low. The signed Z, positive in the FAVOURABLE direction, lower end; it can be -inf. For an approximate
+  measure it is the normal figure, the total above luck over its fair spread, the same in both Z fields, and does not
+  follow from the tail fields. Unit: sigmas.
+- `mth_<measure>_Z_high` REAL, may be empty (no scored draw; or undefined, and Z_note says why). IN, from MTH:
+  <measure>.Z_high. The upper end of the signed Z; it can be inf; equal to Z_low for an exact or an approximate
+  figure. Unit: sigmas.
+- `mth_<measure>_Z_note` TEXT, may be empty (no scored draw; or Z is defined). IN, from MTH: <measure>.Z_note. Why Z
+  is undefined, where it is, in the report's own words (for example "no variance: every number was scored equally").
+  An empty note alone does not say that there is a Z: look at Z itself.
 - `mth_RANKING_<sort>` INTEGER, may be empty (unranked in that sort). IN, from MTH: <sort>.rank. Its rank in that sort
   as reported; never renumbered. Unit: a rank. Must satisfy: `mth_RANKING_<sort> >= 1`.
 - `mth_RANKTAGS_<sort>` TEXT, may be empty (none ("-")). IN, from MTH: <sort>.tags. That sort's tags for it.
@@ -1389,41 +1400,48 @@ table times the tested measures.
 - `vtm_var_identity` TEXT. VIEW, from track_result. The variant.
 - `vtm_type` TEXT. VIEW, from track_result. TOP or WORST.
 - `vtm_mea_id` TEXT. VIEW, from track_result, by field name. The measure, as a value: joins to measure.
-- `vtm_observed` REAL, may be empty (no scored draw). VIEW, from track_result. That measure's observed total over the
-  track's scored draws.
-- `vtm_expected` REAL, may be empty (no scored draw). VIEW, from track_result. Fair draws' expectation of that total.
-- `vtm_kind` TEXT, may be empty (no scored draw). VIEW, from track_result. How the two tails are known: "exact",
-  "bracket" or "bound".
-- `vtm_P_up_low` REAL, may be empty (only an upper bound is known, or the chance is too small for a number (its
-  logarithm holds it)). VIEW, from track_result. P_up is the chance under fair draws of at least the observed total;
-  this is its lower bound. Unit: a chance.
-- `vtm_P_up_high` REAL, may be empty (only an upper bound is known, or the chance is too small for a number (its
-  logarithm holds it)). VIEW, from track_result. The upper bound of P_up. Unit: a chance.
-- `vtm_log_P_up_low` REAL, may be empty (only an upper bound is known, or the chance is too small for a number (its
-  logarithm holds it)). VIEW, from track_result. The natural logarithm of P_up_low: the value the reports hold.
-- `vtm_log_P_up_high` REAL, may be empty (only an upper bound is known, or the chance is too small for a number (its
-  logarithm holds it)). VIEW, from track_result. The natural logarithm of P_up_high.
-- `vtm_P_lo_low` REAL, may be empty (only an upper bound is known, or the chance is too small for a number (its
-  logarithm holds it)). VIEW, from track_result. P_lo is the chance under fair draws of at most the observed total;
-  this is its lower bound. Unit: a chance.
-- `vtm_P_lo_high` REAL, may be empty (only an upper bound is known, or the chance is too small for a number (its
-  logarithm holds it)). VIEW, from track_result. The upper bound of P_lo. Unit: a chance.
-- `vtm_log_P_lo_low` REAL, may be empty (only an upper bound is known, or the chance is too small for a number (its
-  logarithm holds it)). VIEW, from track_result. The natural logarithm of P_lo_low.
-- `vtm_log_P_lo_high` REAL, may be empty (only an upper bound is known, or the chance is too small for a number (its
-  logarithm holds it)). VIEW, from track_result. The natural logarithm of P_lo_high.
-- `vtm_excess_sigma_low` REAL, may be empty (no scored draw). VIEW, from track_result. The excess sigma, P_up as a
-  one-sided normal sigma: its lower bound. Unit: sigmas.
-- `vtm_excess_sigma_high` REAL, may be empty (no scored draw). VIEW, from track_result. The upper bound of the excess
-  sigma; it can be inf. Unit: sigmas.
-- `vtm_deficit_sigma_low` REAL, may be empty (no scored draw). VIEW, from track_result. The deficit sigma, P_lo as a
-  one-sided normal sigma: its lower bound. Unit: sigmas.
-- `vtm_deficit_sigma_high` REAL, may be empty (no scored draw). VIEW, from track_result. The upper bound of the
-  deficit sigma; it can be inf. Unit: sigmas.
-- `vtm_Z_low` REAL, may be empty (undefined). VIEW, from track_result. The signed Z, lower bound: positive is better
-  than luck usually allows; it can be -inf. Unit: sigmas.
-- `vtm_Z_high` REAL, may be empty (undefined). VIEW, from track_result. The signed Z, upper bound; it can be inf.
-  Unit: sigmas.
+- `vtm_observed` REAL, may be empty (no scored draw). VIEW, from track_result. The track's figure over all its scored
+  draws, in the measure's own unit: winning draws (MR4), hits (MR7), bits of surprise (MR1, MR12), draws with at least
+  that many main hits (MR16), the longest run in draws (MR8).
+- `vtm_expected` REAL, may be empty (no scored draw). VIEW, from track_result. What fair draws give for the same
+  figure over the same draws, in the same unit (for MR8 the mean longest run).
+- `vtm_kind` TEXT, may be empty (no scored draw). VIEW, from track_result. How the two tails are known, in the
+  report's own words: "exact"; "bracket" (MR1, MR12: a lower and an upper end enclose the true tail); or "bound" (only
+  an upper end is known).
+- `vtm_P_up_low` REAL, may be empty (no scored draw; or its lower end is not known; or the chance is too small to
+  write as a number (its logarithm holds it)). VIEW, from track_result. P_up is the chance under fair draws of at
+  least the observed figure, the observed included; this is its lower end (the same as the upper for an exact tail).
+  Unit: a chance.
+- `vtm_P_up_high` REAL, may be empty (no scored draw; or the chance is too small to write as a number (its logarithm
+  holds it)). VIEW, from track_result. The upper end of P_up; where only a bound is known it is that bound, and the
+  end to go by. Unit: a chance.
+- `vtm_log_P_up_low` REAL, may be empty (no scored draw; or its lower end is not known). VIEW, from track_result. The
+  natural logarithm of P_up_low: the value the reports hold.
+- `vtm_log_P_up_high` REAL, may be empty (no scored draw). VIEW, from track_result. The natural logarithm of
+  P_up_high: the value the reports hold.
+- `vtm_P_lo_low` REAL, may be empty (no scored draw; or its lower end is not known; or the chance is too small to
+  write as a number (its logarithm holds it)). VIEW, from track_result. P_lo is the chance under fair draws of at most
+  the observed figure, the observed included; this is its lower end (the same as the upper for an exact tail). Unit: a
+  chance.
+- `vtm_P_lo_high` REAL, may be empty (no scored draw; or the chance is too small to write as a number (its logarithm
+  holds it)). VIEW, from track_result. The upper end of P_lo; where only a bound is known it is that bound, and the
+  end to go by. Unit: a chance.
+- `vtm_log_P_lo_low` REAL, may be empty (no scored draw; or its lower end is not known). VIEW, from track_result. The
+  natural logarithm of P_lo_low.
+- `vtm_log_P_lo_high` REAL, may be empty (no scored draw). VIEW, from track_result. The natural logarithm of
+  P_lo_high.
+- `vtm_excess_sigma_low` REAL, may be empty (no scored draw). VIEW, from track_result. P_up as a one-sided normal
+  sigma, nought where P_up is a half or more: its lower end. Unit: sigmas.
+- `vtm_excess_sigma_high` REAL, may be empty (no scored draw). VIEW, from track_result. Its upper end; inf where P_up
+  has no known lower end. Unit: sigmas.
+- `vtm_deficit_sigma_low` REAL, may be empty (no scored draw). VIEW, from track_result. P_lo as a one-sided normal
+  sigma, nought where P_lo is a half or more: its lower end. Unit: sigmas.
+- `vtm_deficit_sigma_high` REAL, may be empty (no scored draw). VIEW, from track_result. Its upper end; inf where P_lo
+  has no known lower end. Unit: sigmas.
+- `vtm_Z_low` REAL, may be empty (no scored draw). VIEW, from track_result. The signed Z, the excess sigma less the
+  deficit sigma, lower end: positive is more than luck gives; it can be -inf. Unit: sigmas.
+- `vtm_Z_high` REAL, may be empty (no scored draw). VIEW, from track_result. The upper end of the signed Z; it can be
+  inf. Unit: sigmas.
 
 ### `v_track_rank`
 
@@ -1451,39 +1469,51 @@ times the measures of a whole method.
 - `vmm_drw_number` INTEGER. VIEW, from method_result. The draw the report runs through.
 - `vmm_var_identity` TEXT. VIEW, from method_result. The variant.
 - `vmm_mea_id` TEXT. VIEW, from method_result, by field name. The measure, as a value: joins to measure.
-- `vmm_observed_a_draw` REAL, may be empty (no scored draw). VIEW, from method_result. As the wide field: the method's
-  figure a draw: for MR10 the mean gain (for MR5 the mean rank of the numbers drawn; for MR11 the mean of TOP's hits
-  less WORST's).
-- `vmm_expected_a_draw` REAL, may be empty (no scored draw). VIEW, from method_result. As the wide field: luck's
-  figure a draw beside it (for MR10 worked from the method's own ties).
-- `vmm_excess` REAL, may be empty (no scored draw). VIEW, from method_result. As the wide field: the TOTAL above luck
-  in the favourable direction (a greater gain; for MR5 a LOWER rank or place; for MR11 more TOP wins): the second key
-  of its Z sort. It is not the difference of the two per-draw figures.
-- `vmm_kind` TEXT, may be empty (no figure). VIEW, from method_result. As the wide field: "exact", "bound" (only
-  bounds of an exact tail are known) or "approximate" (MR5, MR10, MR10.BOTTOM: a normal figure, not calibrated).
-- `vmm_P_up_low` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is known). VIEW,
-  from method_result. P_up is the chance under fair draws of a result at least as FAVOURABLE as the observed; this is
-  its lower bound. Unit: a chance.
-- `vmm_P_up_high` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is known).
-  VIEW, from method_result. The upper bound of P_up. Unit: a chance.
-- `vmm_log_P_up_low` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is known).
-  VIEW, from method_result. The natural logarithm of P_up_low: the value the reports hold.
-- `vmm_log_P_up_high` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is known).
-  VIEW, from method_result. The natural logarithm of P_up_high.
-- `vmm_P_lo_low` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is known). VIEW,
-  from method_result. P_lo is the chance under fair draws of a result at least as UNFAVOURABLE as the observed; this
-  is its lower bound. Unit: a chance.
-- `vmm_P_lo_high` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is known).
-  VIEW, from method_result. The upper bound of P_lo. Unit: a chance.
-- `vmm_log_P_lo_low` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is known).
-  VIEW, from method_result. The natural logarithm of P_lo_low.
-- `vmm_log_P_lo_high` REAL, may be empty (an approximate measure (empty by design), or only an upper bound is known).
-  VIEW, from method_result. The natural logarithm of P_lo_high.
-- `vmm_Z_low` REAL, may be empty (undefined). VIEW, from method_result. The signed Z, lower bound: positive is in the
-  favourable direction; it can be -inf. Unit: sigmas.
-- `vmm_Z_high` REAL, may be empty (undefined). VIEW, from method_result. The signed Z, upper bound; it can be inf.
-  Unit: sigmas.
-- `vmm_Z_note` TEXT, may be empty (Z is defined). VIEW, from method_result. Why Z is undefined, where it is.
+- `vmm_observed_a_draw` REAL, may be empty (no scored draw). VIEW, from method_result. The method's figure, in the
+  measure's own unit: for MR5 the mean rank, and for MR5.FROZEN the mean frozen place, of the numbers drawn (a mean
+  over numbers, not draws); for MR10 and MR10.BOTTOM the mean gain a draw; for MR11 the mean of TOP's hits less
+  WORST's, in hits a draw.
+- `vmm_expected_a_draw` REAL, may be empty (no scored draw). VIEW, from method_result. Luck's figure beside it, in the
+  same unit (for MR10 worked from the method's own ties; for MR11 nought).
+- `vmm_excess` REAL, may be empty (no scored draw). VIEW, from method_result. The TOTAL above luck over its scored
+  draws, positive in the favourable direction; the second key of its Z sort. MR5 and MR5.FROZEN: luck's total of the
+  ranks (or places) of the numbers drawn less the method's, so a LOWER rank counts in its favour. MR10 and
+  MR10.BOTTOM: its total gain less luck's. MR11: the draws TOP won less those WORST won. It is not the difference of
+  the two figures beside it, and for MR11 not in their unit: one win by three hits and one loss by one give a mean of
+  +1 hit and an excess of 0 draws.
+- `vmm_kind` TEXT, may be empty (no scored draw). VIEW, from method_result. "exact", "bound" (only an upper end of a
+  tail is known) or "approximate" (MR5, MR10, MR10.BOTTOM: a normal figure, not calibrated).
+- `vmm_P_up_low` REAL, may be empty (no scored draw; or an approximate measure (empty by design); or its lower end is
+  not known; or the chance is too small to write as a number (its logarithm holds it)). VIEW, from method_result. P_up
+  is the chance under fair draws of a result at least as FAVOURABLE as the observed, the observed included; this is
+  its lower end (the same as the upper for an exact tail). Unit: a chance.
+- `vmm_P_up_high` REAL, may be empty (no scored draw; or an approximate measure (empty by design); or the chance is
+  too small to write as a number (its logarithm holds it)). VIEW, from method_result. The upper end of P_up; where
+  only a bound is known it is that bound, and the end to go by. Unit: a chance.
+- `vmm_log_P_up_low` REAL, may be empty (no scored draw; or an approximate measure (empty by design); or its lower end
+  is not known). VIEW, from method_result. The natural logarithm of P_up_low: the value the reports hold.
+- `vmm_log_P_up_high` REAL, may be empty (no scored draw; or an approximate measure (empty by design)). VIEW, from
+  method_result. The natural logarithm of P_up_high: the value the reports hold.
+- `vmm_P_lo_low` REAL, may be empty (no scored draw; or an approximate measure (empty by design); or its lower end is
+  not known; or the chance is too small to write as a number (its logarithm holds it)). VIEW, from method_result. P_lo
+  is the chance under fair draws of a result at least as UNFAVOURABLE as the observed, the observed included; this is
+  its lower end (the same as the upper for an exact tail). Unit: a chance.
+- `vmm_P_lo_high` REAL, may be empty (no scored draw; or an approximate measure (empty by design); or the chance is
+  too small to write as a number (its logarithm holds it)). VIEW, from method_result. The upper end of P_lo; where
+  only a bound is known it is that bound, and the end to go by. Unit: a chance.
+- `vmm_log_P_lo_low` REAL, may be empty (no scored draw; or an approximate measure (empty by design); or its lower end
+  is not known). VIEW, from method_result. The natural logarithm of P_lo_low.
+- `vmm_log_P_lo_high` REAL, may be empty (no scored draw; or an approximate measure (empty by design)). VIEW, from
+  method_result. The natural logarithm of P_lo_high.
+- `vmm_Z_low` REAL, may be empty (no scored draw; or undefined, and Z_note says why). VIEW, from method_result. The
+  signed Z, positive in the FAVOURABLE direction, lower end; it can be -inf. For an approximate measure it is the
+  normal figure, the total above luck over its fair spread, the same in both Z fields, and does not follow from the
+  tail fields. Unit: sigmas.
+- `vmm_Z_high` REAL, may be empty (no scored draw; or undefined, and Z_note says why). VIEW, from method_result. The
+  upper end of the signed Z; it can be inf; equal to Z_low for an exact or an approximate figure. Unit: sigmas.
+- `vmm_Z_note` TEXT, may be empty (no scored draw; or Z is defined). VIEW, from method_result. Why Z is undefined,
+  where it is, in the report's own words (for example "no variance: every number was scored equally"). An empty note
+  alone does not say that there is a Z: look at Z itself.
 
 ### `v_method_rank`
 

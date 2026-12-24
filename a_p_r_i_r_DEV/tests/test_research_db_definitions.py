@@ -34,7 +34,7 @@ import db_definitions                                       # noqa: E402  (after
 import db_dictionary                                        # noqa: E402
 import db_report_fields as fields                           # noqa: E402
 import file_form                                            # noqa: E402
-from reporting import fair_laws, ranking_reports            # noqa: E402
+from reporting import fair_laws, measures, method_reports, method_table, ranking_reports     # noqa: E402
 from research import windows_text                           # noqa: E402
 
 SYSTEM = REPOSITORY_ROOT / 'DB' / 'system'
@@ -340,6 +340,42 @@ class TheDictionary(unittest.TestCase):
         for place in (db_definitions.MEASURE_PLACE, db_definitions.SORT_PLACE):
             left = [name for name, entry in dictionary.entries.items() if place in entry.source + entry.meaning]
             self.assertEqual(left, [], f'the place {place} of a pattern was left in an entry')
+
+    def test_what_is_said_of_an_empty_figure_is_when_the_reporting_part_leaves_it_empty(self):
+        """The reporting part's own writers are given a figure of each kind that can leave a cell empty; each reason must be
+        said of exactly the fields it empties, in the wide tables' patterns and in the tall views alike."""
+        none, approximate, lower, small = ('no scored draw', 'an approximate measure (empty by design)',
+                                           'its lower end is not known', 'the chance is too small to write as a number')
+        tiny, unknown, exact, bound = -800.0, -float('inf'), fair_laws.EXACT, fair_laws.BOUND
+        tails = {None: fair_laws.Tails(-1.0, -1.0, -0.5, -0.5, exact), small: fair_laws.Tails(tiny, tiny, tiny, tiny, exact),
+                 lower: fair_laws.Tails(unknown, -667.0, unknown, -667.0, bound)}
+        track = {why: ranking_reports.tail_cells(measures.Figure('MR7.MAIN', 5, 4.0, made, ())) for why, made in tails.items()}
+        track[none] = ranking_reports.tail_cells(None)
+
+        def cells(made=None, z=1.0, kind=method_table.EXACT_WORDS, undefined=None):
+            return method_reports.figure_cells(method_table.MethodFigure('MR5', kind, 1.0, 1.0, 1.0, z, made, undefined=undefined),
+                                               False)
+        method = {why: cells(made) for why, made in tails.items()}
+        method[approximate] = cells(kind=method_table.APPROXIMATE_WORDS)
+        method['Z_note says why'] = cells(kind=method_table.APPROXIMATE_WORDS, z=None, undefined='no variance')
+        method[none] = method_reports.figure_cells(None, False)
+        for game in fields.GAMES:
+            dictionary = db_dictionary.read_dictionary(text_of(f'dictionary_{game}.txt'))
+            for told, parts, view in ((track, fields.track_parts(), 'vtm'), (method, fields.method_parts(), 'vmm')):
+                acronym = 'trk' if view == 'vtm' else 'mth'
+                for place, part in enumerate(parts):
+                    empties = {why for why, row in told.items() if row[place] in (None, '-')}
+                    if approximate in empties:      # the figure without a Z is an approximate one too
+                        empties.discard('Z_note says why')
+                    if part == 'Z_note':        # empty where there is a Z, whatever its tails
+                        self.assertLessEqual({None, approximate, none}, empties)
+                        empties = {none, 'Z is defined'}
+                    self.assertNotIn(None, empties, part)
+                    for entry in (dictionary.patterns[f'{acronym}.{part}'], dictionary.entries[f'{view}_{part}']):
+                        said = {why for why in (*told, 'Z is defined') if why and why in entry.null_means}
+                        with self.subTest(game=game, part=part, view=view):
+                            self.assertEqual(said, empties)
+                            self.assertEqual(entry.null_means.count('; or ') + 1, len(empties), 'and no other reason is given')
 
     def test_a_source_not_in_its_form_is_refused_with_its_line(self):
         good = '@ t | ttt | a thing\nttt_a | IN | somewhere | what it is | a unit | never\n'
