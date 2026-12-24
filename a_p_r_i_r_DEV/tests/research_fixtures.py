@@ -18,6 +18,7 @@ What uses it
 """
 from __future__ import annotations
 
+import gc
 import hashlib
 import importlib
 import json
@@ -442,15 +443,23 @@ def report_text(tree: Path, name: str, game_id: str = GAME) -> str:
 
 
 class JobCase(unittest.TestCase):
-    """A temporary folder in which each test makes its invented trees."""
+    """A temporary folder in which each test makes its invented trees.
+
+    The folder is removed by the first clean-up registered, which runs last: a file that a test still holds open is
+    closed by the test's own clean-ups before it. (A tearDown runs before every clean-up, and Windows does not remove
+    a file that is open.)
+    """
 
     def setUp(self):
         """Make the folder; the trees are made by each test."""
         self._temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self._remove_folder)
         self.root = Path(self._temporary.name).resolve()
 
-    def tearDown(self):
-        """Remove the folder."""
+    def _remove_folder(self):
+        """Remove the folder. First what a planted fault left behind is let go: a half-read answer in the fault's own
+        trace keeps its database open until Python clears it away."""
+        gc.collect()
         self._temporary.cleanup()
 
     def tree(self, variants=('TOY_A_V1', 'TOY_B_V1'), role: str = 'DEV', last_draw: int = LAST_AT_START,

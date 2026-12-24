@@ -359,6 +359,22 @@ class InstallingDbFiles(DeliveryCase):
         self.assertTrue((folder / 'DB/system/local.sql').is_file(), 'a file no record names stays')
         self.assertEqual(self.named(folder)[0], PROJECT_SET)
 
+    def test_a_project_file_no_longer_supplied_is_never_removed_through_a_link(self):
+        dev = self.dev()
+        self.put(dev, 'system/kit/old.sql')
+        self.approve(dev)
+        folder = self.established(self.next_release(dev))
+        outside = self.root / 'outside'
+        shutil.move(folder / 'DB/system/kit', outside)      # the very file the record gives, now outside DB
+        if fx.make_folder_link(folder / 'DB/system/kit', outside) is None:
+            self.skipTest('this machine makes no links')
+        shutil.rmtree(dev / 'DB/system/kit')
+        self.approve(dev)
+        said = self.install(self.next_release(dev), folder)
+        self.assertIn('left alone: system/kit/old.sql (no longer supplied; what lies there is not an ordinary file)', said)
+        self.assertEqual([path.name for path in outside.iterdir()], ['old.sql'])
+        self.assertEqual(self.named(folder)[0], PROJECT_SET)
+
     def test_whatever_lies_at_an_arriving_path_is_replaced_and_marked_and_is_in_the_backup(self):
         dev = self.dev()
         folder = self.established(self.next_release(dev))
