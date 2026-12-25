@@ -31542,3 +31542,48 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The owner's to delete when he likes:** `D:\DELETE_ME\R052_TRIAL`; the second Oz Lotto database of the trial,
   `DB_OZLOTTO_d1714_20261225_154439769.sqlite`, and its build report. Until then "OZLOTTO" means that one.
 - Next numbers: EX_334 (Claude's); entry 1450; RAT-198; task T055.
+
+## 1450. R-052: the trial's four corrections are made (S5-1 to S5-4); the owner's words on "ticket" (25 Dec 2026)
+
+- **Code: `93f8cee0`**, the database software and its tests only (`DB/` and four test files); no file of the engine,
+  the reports, the launchers or the installer, so INFRA's approval of 12:57 stands (the five prints worked out again:
+  unchanged). Coding practices met. **For the reviewer to read before stage 6; no release or install is authorised.**
+  - **S5-1.** A variant with no forecast due yet is included with no forecasts, and the build report names the draw
+    its first is due for. The rule: no list on disk, the last job recorded none, and its first target lies beyond
+    the pending draw. A list missing when one is due is refused as before. DEV's whole roster on 130 invented draws,
+    refused before, now builds with all 106.
+  - **S5-2.** `DB_BUILD.bat` names each of a game's eight stages as it starts and ends, flushed, says how far a long
+    stage has come about every 20 seconds, and says at its start about how long a build took in the trial.
+  - **S5-3.** The build report says what is run on the closed file, and no longer reads as if the 31 check queries
+    ran twice.
+  - **S5-4** (his request and yes, entries 1446 and 1447). Start, end and elapsed time, `ddd hh:mm:ss.mmm`:
+    `DB_BUILD.bat` for the command, each game and each stage, on the screen and in the report; `DB_QUERY.bat` for the
+    run and each statement, on the screen only; `DB_SAVE.bat` for the run; the shell's own timer switched on by its
+    start-up file. One new module, `DB/system/db_times.py`. A file of more than 100 statements shows only those that
+    answer or take a second: Claude's choice, so that his saved work does not print a line a row.
+  - **Found on the way:** the shell writes its timer's line wherever the answers go, a CSV file included. The guide,
+    the start-up file and `DB_OPEN.bat`'s opening words say to type `.timer off` first. `DB_QUERY.bat --csv` never
+    does it. The reviewer's wording point (MR1's bits per draw, guide part 4) is taken.
+- **The owner's question on words (15:59 to 16:20), and his decision.** He asked what `ticket_number` is; then, his
+  words: "in my terminology it is a prediction a having predicted numbers, of types TOP prediction and WORST
+  prediction. i hope term ticket does not overlap with drawn numbers ?" It does not: predictions are in
+  `ticket_number`, the drawn numbers in `drawn_number`. He asked whether "ticket" could be replaced by "prediction"
+  in `DB\system`; tried on a throwaway copy: the build fails until the two dictionaries are changed too, and seven
+  of the nine examples then fail until they are. **His decision, 16:15: "I'll leave it as ticket thanks."** Then,
+  16:18 and 16:20: the dictionary should make "track" clear in his terms, and give his own term wherever the
+  database's differs. **Done, with no name changed:** his terms, taken from `doc/draft_data_model_thoughts`, the
+  R-052 notes and today's words, stand beside the database's in the meanings of thirteen fields of each game's
+  dictionary and in a table of the guide's part 4 (prediction for ticket; draw record; official as-drawn draw
+  results; per-method variant; holes; "as at"; a track and a whole method explained). Which terms are his is
+  Claude's reading, for him to correct. The field reports are remade from the dictionaries.
+- **Checked in the cloud, invented results, with scripts and output** in
+  `exchange/CLAUDE_WEB_TOOLS/r052_stage5_corrections/`: 17 test files, 340 tests, no failure (2 skipped, Windows
+  only); a planted fault in S5-1's limit caught; a database built before the corrections and one built after hold
+  the same rows in every table but `build`; the four commands by their batch files under Wine. Not Windows evidence.
+- **For Windows:** `exchange/Claude_R052_Stage_5_Second_Step_Sheet_20261225.txt` (the owner: one new Powerball build
+  with the corrected software, and the three checks of entry 1448 again); **TASK_T055** (the runner: the five test
+  files, about three minutes, among them the real shell with its start-up file, which Linux cannot run).
+- **Not done, and said so:** the whole DEV suite was not run, since nothing outside `DB/` changed and no other test
+  reads it. The time of each stage on real results is not yet known: his next build shows it.
+- **Still open of the trial:** his view of the diagrams on GitHub; disk or memory as his everyday way.
+- Next numbers: EX_334 (Claude's); entry 1451; RAT-198; task T056.

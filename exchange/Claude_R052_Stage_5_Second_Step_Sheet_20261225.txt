@@ -1,0 +1,60 @@
+R-052 STAGE 5: THE CORRECTED SOFTWARE, TRIED IN DEV ON THE 3900X. THE SECOND STEP SHEET.
+25 December 2026. Under the owner's GO for stage 5 (decision log entries 1444 and 1450).
+
+Each command stands at the left edge. Type them one at a time, in one ordinary Command Prompt window.
+
+WHAT IT IS: the four corrections from your trial are in (status lines, times, wording, a method with no forecast
+yet). This builds one new Powerball database with them, and repeats the three checks your research job upset.
+WHAT IT CHANGES: one more Powerball database in DEV's DB folder, and files in D:\DELETE_ME\R052_TRIAL. Nothing else.
+HOW LONG: about 10 minutes, most of it the build, which now says where it is as it goes.
+PLEASE RUN NO Run_Research.bat BETWEEN STEP 3 AND STEP 4. That is what upset the three checks last time.
+IF ANYTHING SAYS REFUSED, STOP, NOT BUILT OR "NO": do no more steps, and send me what it said.
+
+
+STEP 1. Get the files, and go to DEV's DB folder.
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality
+git pull --ff-only
+cd a_p_r_i_r_DEV\DB
+
+
+STEP 2. Remove the first trial's work folder (I have its report). The program refuses to run again while it is there.
+
+rmdir /s /q D:\DELETE_ME\R052_TRIAL
+
+
+STEP 3. Build Powerball again. About 7 minutes. You should now see eight stages named as they start and end, with
+dates, times and elapsed time, and a line every 20 seconds or so in the long ones.
+
+DB_BUILD.bat POWERBALL
+
+
+STEP 4. Measure and check it. About a minute. The last lines should say that all 30 checks are as expected.
+
+DB_PYTHON.bat ..\..\exchange\CLAUDE_WEB_TOOLS\r052_trial\r052_trial.py POWERBALL
+
+
+STEP 5. If you like, see the times in the other commands, and your own words in the dictionary.
+
+DB_QUERY.bat POWERBALL examples\05_ranking_at_a_past_draw.sql
+DB_OPEN.bat POWERBALL
+
+In the shell, this shows the dictionary's lines that give your words; then .quit to leave:
+
+SELECT vdc_table, vdc_field, vdc_meaning FROM v_dictionary_report WHERE vdc_meaning LIKE '%owner%';
+
+
+STEP 6. Send me, in the chat: what step 3 printed down to the table headed THE TIMES, and this file as an attachment:
+
+D:\DELETE_ME\R052_TRIAL\R052_TRIAL_REPORT.txt
+
+
+SEPARATELY, WHEN IT SUITS YOU (about three minutes, in Claude Code on your PC): the tests of these corrections on
+Windows. Say to it:
+
+Do inbox\TASK_T055.md
+
+
+YOURS TO DELETE WHENEVER YOU LIKE: the older databases in DB that you no longer want (each has a .build_report.txt
+beside it), and D:\DELETE_ME\R052_TRIAL once I have the report. An opening of an older database now says
+"database software differs": that is right, and it stops nothing.

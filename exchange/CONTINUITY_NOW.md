@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 25 December 2026, 15:52 (entries 1116 to 1449: seven families released on 14 December; E_73 and
+**Last updated:** 25 December 2026, 16:28 (entries 1116 to 1450: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -28,9 +28,12 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   rule for removing a file). **The native Windows tests are complete and passed (TASK_T053 and TASK_T054, entry 1443).**
   **Stage 4 is closed: the reviewer's final PASS (`ca9071e5`), and you have approved INFRA (`dd7379bf`). Stage 5, the
   trial in DEV on your real results, is under your GO of 25 December, 12:44 (entry 1444), and is yours to run:
-  `exchange/Claude_R052_Stage_5_Trial_Step_Sheet_20261225.txt`. You have run it, and it is done (entry 1449). Claude
-  now corrects its four findings (S5-1 to S5-4) in the database software, for the reviewer. Yours: a look at the
-  diagrams on GitHub, and disk or memory as your everyday way. Stage 6, the release, waits for your own GO;**
+  `exchange/Claude_R052_Stage_5_Trial_Step_Sheet_20261225.txt`. You have run it, and it is done (entry 1449). Its
+  four findings (S5-1 to S5-4) are corrected in the database software (`93f8cee0`, entry 1450), with your own words
+  beside the database's in the dictionary; "ticket" stays, by your decision. NEXT, YOURS:
+  `exchange/Claude_R052_Stage_5_Second_Step_Sheet_20261225.txt` (about 10 minutes) and TASK_T055 (about 3). Then the
+  reviewer reads the corrections. Also yours: a look at the diagrams on GitHub, and disk or memory as your everyday
+  way. Stage 6, the release, waits for your own GO;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -372,4 +375,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1450; RAT-198; task T055. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1451; RAT-198; task T056. The decision log's last entry is the authority.

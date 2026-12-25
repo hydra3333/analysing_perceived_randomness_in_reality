@@ -1,0 +1,273 @@
+R-052 stage 5, the corrections S5-1 to S5-4 (code commit 93f8cee0): what was run in the cloud, 25 December 2026.
+Invented results throughout. Linux and Wine: none of it is Windows evidence.
+
+== 1. Every database test file and the file-form tests, on Linux (Python 3.13.18), from a_p_r_i_r_DEV:
+   PYTHONPATH=src:src/methods:tests:deploy:DB/system:. python3 -B -m unittest discover -s tests -p <file>
+test_research_db_acceptance: Ran 17 tests in 10.250s OK 
+test_research_db_build: Ran 39 tests in 18.039s OK 
+test_research_db_checks: Ran 12 tests in 1.771s OK 
+test_research_db_definitions: Ran 27 tests in 0.808s OK 
+test_research_db_delivery: Ran 42 tests in 20.182s OK 
+test_research_db_documents: Ran 18 tests in 5.400s
+ OK
+ 
+test_research_db_examples: Ran 6 tests in 8.124s OK 
+test_research_db_lists: Ran 25 tests in 0.089s OK 
+test_research_db_open: Ran 8 tests in 1.018s OK (skipped=1) 
+test_research_db_query: Ran 35 tests in 5.357s OK 
+test_research_db_reference: Ran 6 tests in 0.046s OK 
+test_research_db_report_files: Ran 17 tests in 32.944s OK 
+test_research_db_report_state: Ran 14 tests in 10.261s OK 
+test_research_db_rows: Ran 17 tests in 20.235s OK 
+test_research_db_save: Ran 18 tests in 4.058s OK 
+test_research_db_session: Ran 26 tests in 3.931s OK (skipped=1) 
+test_research_file_form: Ran 13 tests in 3.566s OK 
+   17 files, 340 tests, 2 skipped (Windows only).
+
+== 2. A planted fault: the limit of 'not due yet' moved by one draw (first_target <= last_draw in place of last_draw + 1)
+   test_research_db_rows.py: FAILED (failures=1), the new test; the file put back, and the tests of part 1 run after it.
+
+== 3. DEV's whole roster (106 variants) on 130 invented draws, three of them with a window of 208 draws: the build
+   that was refused before the correction (r052_trial/rehearsal_output.txt), with the corrected software:
+DB_BUILD - START - in the DEV tree /tmp/t5/full_DEV: a new database of POWERBALL and of OZLOTTO, each a new file in /tmp/t5/full_DEV/DB. No earlier database is touched. In December 2026, on the PC 390
+Started 2026-12-25 16:11:13.516.
+POWERBALL: 1 of 8, the stored science looked at: started 2026-12-25 16:11:13.668
+POWERBALL: accepted through draw 1274, with 106 variants. Building DB_POWERBALL_d1274_20261225_161114009.sqlite.
+    ended 2026-12-25 16:11:14.009; elapsed 000 00:00:00.342
+POWERBALL: 2 of 8, the results, the forecasts and the scores: started 2026-12-25 16:11:14.009
+    ended 2026-12-25 16:11:17.857; elapsed 000 00:00:03.847
+POWERBALL: 3 of 8, the method figures and both OV-1 series: started 2026-12-25 16:11:17.857
+    ended 2026-12-25 16:11:20.397; elapsed 000 00:00:02.540
+POWERBALL: 4 of 8, the state of the ranking reports: started 2026-12-25 16:11:20.397
+    ended 2026-12-25 16:11:20.486; elapsed 000 00:00:00.089
+POWERBALL: 5 of 8, the ranking reports: started 2026-12-25 16:11:20.486
+    121 of 130 draws; 000 00:00:20.169 so far
+    ended 2026-12-25 16:11:45.047; elapsed 000 00:00:24.562
+POWERBALL: 6 of 8, the field dictionary and the build's record: started 2026-12-25 16:11:45.047
+    ended 2026-12-25 16:11:45.077; elapsed 000 00:00:00.029
+POWERBALL: 7 of 8, the checks on the complete database: started 2026-12-25 16:11:45.077
+    ended 2026-12-25 16:11:49.518; elapsed 000 00:00:04.441
+POWERBALL: 8 of 8, the file closed, checked again and named: started 2026-12-25 16:11:49.518
+    ended 2026-12-25 16:11:50.289; elapsed 000 00:00:00.770
+
+DB_BUILD - POWERBALL - A NEW DATABASE WAS BUILT
+The build's stamp: 20261225_161114009. The tree: DEV, /tmp/t5/full_DEV, on the PC vm.
+The game: POWERBALL, through draw 1274, the last accepted draw (results version 1).
+The database: DB_POWERBALL_d1274_20261225_161114009.sqlite, 150,265,856 bytes, in /tmp/t5/full_DEV/DB.
+Definition version 4; loader version 1; SQLite 3.55.0.
+
+THE TIMES (by this PC's clock, for information only)
+  stage                                        started                  ended                    elapsed
+  the stored science looked at                 2026-12-25 16:11:13.668  2026-12-25 16:11:14.009  000 00:00:00.342
+  the results, the forecasts and the scores    2026-12-25 16:11:14.009  2026-12-25 16:11:17.857  000 00:00:03.847
+  the method figures and both OV-1 series      2026-12-25 16:11:17.857  2026-12-25 16:11:20.397  000 00:00:02.540
+  the state of the ranking reports             2026-12-25 16:11:20.397  2026-12-25 16:11:20.486  000 00:00:00.089
+  the ranking reports                          2026-12-25 16:11:20.486  2026-12-25 16:11:45.047  000 00:00:24.562
+  the field dictionary and the build's record  2026-12-25 16:11:45.047  2026-12-25 16:11:45.077  000 00:00:00.029
+  the checks on the complete database          2026-12-25 16:11:45.077  2026-12-25 16:11:49.518  000 00:00:04.441
+  the file closed, checked again and named     2026-12-25 16:11:49.518  2026-12-25 16:11:50.289  000 00:00:00.770
+  the whole                                    2026-12-25 16:11:13.668  2026-12-25 16:11:50.289  000 00:00:36.621
+
+RANKING REPORTS LOADED: 390 files of 130 draws. Each is current by this tree's report inventory and settings (held,
+   ...
+INCLUDED: 106 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  E_010/CONTRAST_S26_L208_V1: no forecast yet; its first is due for draw 1352, when it has enough earlier draws
+  E_017/HAZARD_BINS_W208_C100_V1: no forecast yet; its first is due for draw 1352, when it has enough earlier draws
+  E_018/MIX4_W208_C10_V1: no forecast yet; its first is due for draw 1352, when it has enough earlier draws
+LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  variant                      106
+  source_file                  212
+INCLUDED: 106 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  E_010/CONTRAST_S26_L208_V1: no forecast yet; its first is due for draw 1682, when it has enough earlier draws
+  E_017/HAZARD_BINS_W208_C100_V1: no forecast yet; its first is due for draw 1682, when it has enough earlier draws
+  E_018/MIX4_W208_C10_V1: no forecast yet; its first is due for draw 1682, when it has enough earlier draws
+LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  variant                      106
+  source_file                  212
+Started 2026-12-25 16:11:13.516; ended 2026-12-25 16:12:18.964; elapsed 000 00:01:05.448.
+DB_BUILD - END - every database asked for was built.
+
+== 4. The same tree with those three retired (103 variants): a database built by the software before the corrections
+   against one built after S5-1 to S5-4 and before the dictionary's new words (compare_tables.py): every row of
+   every table, and the fields of the build row that differ
+DB_POWERBALL_d1274_20261225_131101896.sqlite against DB_POWERBALL_d1274_20261225_160401178.sqlite
+POWERBALL 38 tables; differing: ['build']
+['bld_stamp', 'bld_database_fingerprint']
+DB_OZLOTTO_d1604_20261225_131137749.sqlite against DB_OZLOTTO_d1604_20261225_160435404.sqlite
+OZLOTTO 38 tables; differing: ['build']
+['bld_stamp', 'bld_database_fingerprint']
+
+== 5. The four commands by their batch files, under Wine, on that tree
+DB_BUILD - START - in the DEV tree D:\DELETE_ME\full\full_DEV: a new database of OZLOTTO, each a new file in D:\DELETE_ME\full\full_DEV\DB. No earlier database is touched. In December 2026, on the PC 
+Started 2026-12-25 05:42:32.963.
+OZLOTTO: 1 of 8, the stored science looked at: started 2026-12-25 05:42:36.671
+OZLOTTO: accepted through draw 1604, with 103 variants. Building DB_OZLOTTO_d1604_20261225_054242847.sqlite.
+    ended 2026-12-25 05:42:42.847; elapsed 000 00:00:06.176
+OZLOTTO: 2 of 8, the results, the forecasts and the scores: started 2026-12-25 05:42:42.847
+    ended 2026-12-25 05:43:02.606; elapsed 000 00:00:19.758
+OZLOTTO: 3 of 8, the method figures and both OV-1 series: started 2026-12-25 05:43:02.606
+    ended 2026-12-25 05:43:05.118; elapsed 000 00:00:02.512
+OZLOTTO: 4 of 8, the state of the ranking reports: started 2026-12-25 05:43:05.118
+    ended 2026-12-25 05:43:09.127; elapsed 000 00:00:04.009
+OZLOTTO: 5 of 8, the ranking reports: started 2026-12-25 05:43:09.127
+    119 of 130 draws; 000 00:00:20.238 so far
+    ended 2026-12-25 05:43:34.308; elapsed 000 00:00:25.181
+OZLOTTO: 6 of 8, the field dictionary and the build's record: started 2026-12-25 05:43:34.308
+    ended 2026-12-25 05:43:34.522; elapsed 000 00:00:00.214
+OZLOTTO: 7 of 8, the checks on the complete database: started 2026-12-25 05:43:34.522
+    24 of 31 check queries; 000 00:00:21.894 so far
+    ended 2026-12-25 05:43:57.944; elapsed 000 00:00:23.421
+OZLOTTO: 8 of 8, the file closed, checked again and named: started 2026-12-25 05:43:57.944
+    ended 2026-12-25 05:44:02.745; elapsed 000 00:00:04.801
+
+DB_BUILD - OZLOTTO - A NEW DATABASE WAS BUILT
+The build's stamp: 20261225_054242847. The tree: DEV, D:\DELETE_ME\full\full_DEV, on the PC WINE.
+   ...
+OZLOTTO: built: DB_OZLOTTO_d1604_20261225_054242847.sqlite; its report: DB_OZLOTTO_d1604_20261225_054242847.build_report.txt
+Started 2026-12-25 05:42:32.963; ended 2026-12-25 05:44:02.766; elapsed 000 00:01:29.803.
+DB_BUILD - END - every database asked for was built.
+CODE 0
+DB_OZLOTTO_d1604_20261225_131137749.sqlite   (the latest OZLOTTO database in DB, by the stamp in its name; in
+    D:\DELETE_ME\full\full_DEV\DB)
+  built 20261225_131137749 in DEV at /tmp/t5/full_DEV: OZLOTTO through draw 1604
+  against this tree now (DEV, D:\DELETE_ME\full\full_DEV):
+    accepted results   matches
+    science identity   matches
+    report inventory   matches
+    reporting part     matches
+    database software  differs
+DB_QUERY - START - D:\DELETE_ME\tm\q.sql
+Started 2026-12-25 05:44:04.140.
+  statement 1: elapsed 000 00:00:00.001
+  statement 2: elapsed 000 00:00:00.000
++------+
+| n    |
++------+
+| 6076 |
++------+
+1 row
+  statement 3: elapsed 000 00:00:00.804
+3 statements run whole; rows added, changed or removed: 1; tables, views or other objects made, changed or dropped.
+Started 2026-12-25 05:44:04.140; ended 2026-12-25 05:44:10.808; elapsed 000 00:00:06.668.
+DB_QUERY - END - done.
+CODE 0
+DB_OZLOTTO_d1604_20261225_131137749.sqlite   (the latest OZLOTTO database in DB, by the stamp in its name; in
+    D:\DELETE_ME\full\full_DEV\DB)
+  built 20261225_131137749 in DEV at /tmp/t5/full_DEV: OZLOTTO through draw 1604
+  against this tree now (DEV, D:\DELETE_ME\full\full_DEV):
+    accepted results   matches
+    science identity   matches
+    report inventory   matches
+    reporting part     matches
+    database software  differs
+DB_SAVE - START - MINE, to D:\DELETE_ME\tm\mine.sql
+Started 2026-12-25 05:44:12.037.
+Your own work: 1 objects, 1 rows.
+Tables, which are HISTORY: they hold what they held in that database, whatever build they are put into: my_t.
+Not carried: rows you added or changed in supplied tables, any change to a supplied table's or view's own definition,
+    and the hidden row numbers (rowid) of a table that names no INTEGER PRIMARY KEY.
+Started 2026-12-25 05:44:12.037; ended 2026-12-25 05:44:13.910; elapsed 000 00:00:01.872.
+DB_SAVE - END - saved: D:\DELETE_ME\tm\mine.sql
+CODE 0
+DB_OZLOTTO_d1604_20261225_131137749.sqlite   (the latest OZLOTTO database in DB, by the stamp in its name; in
+    D:\DELETE_ME\full\full_DEV\DB)
+  built 20261225_131137749 in DEV at /tmp/t5/full_DEV: OZLOTTO through draw 1604
+  against this tree now (DEV, D:\DELETE_ME\full\full_DEV):
+    accepted results   matches
+    science identity   matches
+    report inventory   matches
+    reporting part     matches
+    database software  differs
+  SQLite: 3.55.0 in the shell; 3.53.1 in this tree's Python
+The SQLite shell starts now on that database. What you change there is changed in the file. Leave it with .quit
+It shows how long each statement took, and writes that where the answers go: type .timer off before you send answers to a file.
++-------+
+| seven |
++=======+
+|     7 |
++-------+
+Run Time: real 0.007426 user 0.000000 sys 0.000000
+DB_OPEN - END - the shell has ended (exit code 0).
+EXIT 0
+
+== 6. The shell's timer and a file of answers (shell_timer_input.txt, the real sqlite3.exe under Wine): the timer's
+   line is written where the answers go, so the guide and the start-up file now say to type .timer off first
+--- my.csv
+five
+5
+Run Time: real 0.000045 user 0.000000 sys 0.000000
+--- once.csv
+six
+6
+Run Time: real 0.000014 user 0.000000 sys 0.000000
+--- off.csv
+five
+5
+
+== 7. The trial's program (r052_trial.py, changed to show a build report's table of times) on the corrected software,
+   under Wine, the small tree
+
+==== R-052 TRIAL - POWERBALL - 2026-12-25 05:48 ====
+The build this trial works from: DB_POWERBALL_d1254_20261225_054810914.sqlite (written down in first_build_POWERBALL.txt)
+
+-- 1. The build, its size, and what an opening says  [2 s so far]
+  DB_POWERBALL_d1254_20261225_054810914.sqlite: 4,648,960 bytes (4.4 MB)
+  THE TIMES (by this PC's clock, for information only)
+    stage                                        started                  ended                    elapsed
+    the stored science looked at                 2026-12-25 05:48:10.274  2026-12-25 05:48:10.914  000 00:00:00.640
+    the results, the forecasts and the scores    2026-12-25 05:48:10.914  2026-12-25 05:48:14.096  000 00:00:03.182
+    the method figures and both OV-1 series      2026-12-25 05:48:14.096  2026-12-25 05:48:14.200  000 00:00:00.103
+    the state of the ranking reports             2026-12-25 05:48:14.200  2026-12-25 05:48:16.321  000 00:00:02.121
+    the ranking reports                          2026-12-25 05:48:16.321  2026-12-25 05:48:19.954  000 00:00:03.633
+    the field dictionary and the build's record  2026-12-25 05:48:19.954  2026-12-25 05:48:20.108  000 00:00:00.154
+    the checks on the complete database          2026-12-25 05:48:20.108  2026-12-25 05:48:20.499  000 00:00:00.391
+    the file closed, checked again and named     2026-12-25 05:48:20.499  2026-12-25 05:48:20.755  000 00:00:00.256
+    the whole                                    2026-12-25 05:48:10.274  2026-12-25 05:48:20.755  000 00:00:10.481
+  RANKING REPORTS LOADED: 330 files of 110 draws. Each is current by this tree's report inventory and settings (held,
+  RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 110 draws a report can run to. Everything else is loaded; the
+  INCLUDED: 4 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  | DB_POWERBALL_d1254_20261225_054810914.sqlite   (the file you named; in D:\DELETE_ME\a_p_r_i_r\T053\with
+   ...
+
+ALL 30 CHECKS AS EXPECTED
+The report: D:\DELETE_ME\R052_TRIAL\R052_TRIAL_REPORT.txt
+EXIT 0
+
+== 8. The owner's question: 'ticket' replaced by 'prediction' (rename_trial.sh), on a throwaway copy
+== 0 before any change
+DB_BUILD - END - every database asked for was built.
+== 1 the .sql and .py files of DB/system replaced
+WHAT WAS FOUND: 1
+  1. a value that is not valid:
+     the dictionary's source does not describe 3 of the definition's tables, views or fields (prediction_number,
+         prediction_result, v_prediction_number_hit). The database software is at fault: install a release that
+         carries DB again.
+--
+DB_BUILD - END - a database was NOT built; its report says what was found and what to do.
+== 2 the two dictionaries (.txt) as well
+DB_BUILD - END - every database asked for was built.
+== 3 the examples as they are
+01_missing_history.sql: DB_QUERY - END - done.
+02_draws_in_common.sql: DB_QUERY - END - NOT DONE: statement 1 (line 10: "WITH chose
+03_unique_picks.sql: DB_QUERY - END - NOT DONE: statement 1 (line 9: "WITH asked 
+04_joint_successes.sql: DB_QUERY - END - NOT DONE: statement 1 (line 10: "WITH chose
+05_ranking_at_a_past_draw.sql: DB_QUERY - END - done.
+06_leaders_or_a_complementary_group.sql: DB_QUERY - END - NOT DONE: statement 1 (line 15: "WITH asked
+07_choose_then_look_later.sql: DB_QUERY - END - NOT DONE: statement 1 (line 13: "WITH asked
+08_common_draws_or_whole_history.sql: DB_QUERY - END - NOT DONE: statement 2 (line 14: "WITH in_co
+09_a_join_that_multiplies_rows.sql: DB_QUERY - END - NOT DONE: statement 1 (line 11: "WITH asked
+== 4 the examples replaced too
+01_missing_history.sql: DB_QUERY - END - done.
+02_draws_in_common.sql: DB_QUERY - END - done.
+03_unique_picks.sql: DB_QUERY - END - done.
+04_joint_successes.sql: DB_QUERY - END - done.
+05_ranking_at_a_past_draw.sql: DB_QUERY - END - done.
+06_leaders_or_a_complementary_group.sql: DB_QUERY - END - done.
+07_choose_then_look_later.sql: DB_QUERY - END - done.
+08_common_draws_or_whole_history.sql: DB_QUERY - END - done.
+09_a_join_that_multiplies_rows.sql: DB_QUERY - END - done.
+
+== 9. The runner's command of TASK_T055, tried on Linux
+Ran 117 tests in 44.093s
+OK (skipped=1)

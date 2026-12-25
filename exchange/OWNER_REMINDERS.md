@@ -1321,7 +1321,8 @@ slice 7 are corrected (entry 1440); your yes to the three short matters is given
 **The native Windows tests are complete and passed (TASK_T053 and TASK_T054, entry 1443). Stage 4 is
 closed on the reviewer's final PASS, and you have approved INFRA. NOW: stage 5, the trial in DEV, under your GO (entry
 1444), yours to run from `exchange/Claude_R052_Stage_5_Trial_Step_Sheet_20261225.txt`.** After it: its findings
-corrected (one is known, S5-1), then stage 6, the release, on your own GO. Status: OPEN.
+corrected (one is known, S5-1), then stage 6, the release, on your own GO. **The trial is run and its four findings
+are corrected (entries 1449 and 1450); next, yours: the second step sheet and TASK_T055; then the reviewer.** Status: OPEN.
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.
 

@@ -1,0 +1,14 @@
+SELECT 1 AS a;
+.headers on
+.mode csv
+.output D:/DELETE_ME/tm/my.csv
+SELECT 5 AS five;
+.output
+SELECT 2;
+.once D:/DELETE_ME/tm/once.csv
+SELECT 6 AS six;
+.timer off
+.output D:/DELETE_ME/tm/off.csv
+SELECT 5 AS five;
+.output
+.quit

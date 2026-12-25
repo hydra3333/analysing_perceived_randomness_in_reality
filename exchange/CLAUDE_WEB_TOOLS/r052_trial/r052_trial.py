@@ -384,9 +384,13 @@ def one_game(game: str) -> int:
         size = path.stat().st_size
         trial.say(f'  {path.name}: {size:,} bytes ({gigabytes(size)})')
         told = path.with_name(f'{path.stem}.build_report.txt').read_text(encoding='utf-8').splitlines()
+        times = False                       # a build report of 25 December 2026 or later has a table of its times
         for line in told:
-            if any(words in line for words in ('Time taken', 'REPORTS LOADED', 'REPORTS NOT LOADED', 'INCLUDED:',
-                                               'LEFT OUT')):
+            times = line.startswith('THE TIMES') or (times and bool(line.strip()))
+            if times:
+                trial.say(f'  {line}')
+            elif any(words in line for words in ('Time taken', 'REPORTS LOADED', 'REPORTS NOT LOADED', 'INCLUDED:',
+                                                 'LEFT OUT', 'no forecast yet')):
                 trial.say(f'  {line.strip()}')
         with contextlib.closing(db_session.connect(str(path), readonly=True, say=lambda line: trial.say(f'  | {line}'))
                                 ) as database:
