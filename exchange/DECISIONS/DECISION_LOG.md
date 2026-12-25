@@ -31587,3 +31587,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   reads it. The time of each stage on real results is not yet known: his next build shows it.
 - **Still open of the trial:** his view of the diagrams on GitHub; disk or memory as his everyday way.
 - Next numbers: EX_334 (Claude's); entry 1451; RAT-198; task T056.
+
+## 1451. H-1 v137: the handover brought up to stage 5 (25 December 2026)
+
+- **H-1 v137** (`doc/HANDOVER/`; H-1 v136 with section 6ZM, entries 1444 to 1451, and its stale lines put right; the
+  maker is `exchange/CLAUDE_WEB_TOOLS/h1v137/make_h1_v137.py`): ratified as committed under RAT-153. SHA-256
+  `e42c022b3fe17778bd28d5e259ba01df9557a1b09f482eaee9140e85be2b5fd3`; its blurb
+  `b8c666e6117bfb36151cf0693c8367ac92c1858454a5c7e3d9b55eb326134df9`.
+- Why now: this chat is long, and since v136 stage 4 has closed, the trial has been run and its corrections made.
+- Next numbers: EX_334 (Claude's); entry 1452; RAT-198; task T056.

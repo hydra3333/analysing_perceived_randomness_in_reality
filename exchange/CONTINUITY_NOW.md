@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 25 December 2026, 16:28 (entries 1116 to 1450: seven families released on 14 December; E_73 and
+**Last updated:** 25 December 2026, 16:30 (entries 1116 to 1451: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -331,12 +331,12 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v136** (H-1 v135 with section 6ZL and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1443):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v136.md`
-  (SHA-256 `070d07d32ec7f944d0fa96fb57617f19e54527801dfc5aa779b002b56fff0d71`) and its blurb beside it
-  (SHA-256 `81a05f968955cee3805460762be6d195122f4cf60f9ef2697e21788311da8518`).
-  H-1 v135 (entry 1437) and earlier are history.
+- **For Claude: H-1 v137** (H-1 v136 with section 6ZM and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1451):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v137.md`
+  (SHA-256 `e42c022b3fe17778bd28d5e259ba01df9557a1b09f482eaee9140e85be2b5fd3`) and its blurb beside it
+  (SHA-256 `b8c666e6117bfb36151cf0693c8367ac92c1858454a5c7e3d9b55eb326134df9`).
+  H-1 v136 (entry 1443) and earlier are history.
 - **For the reviewer: H-2 v144, or its later one when published** (ratified as committed under RAT-153; recorded
   by Claude in entry 1444; commits `0fe0e218`, `9454c942`):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v144_20261225.md`
@@ -375,4 +375,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1451; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1452; RAT-198; task T056. The decision log's last entry is the authority.
