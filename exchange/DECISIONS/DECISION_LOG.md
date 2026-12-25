@@ -32008,3 +32008,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Still waiting elsewhere, and not wording of the databases:** the runner's rulebook, section 2A item 5, describes
   the old form of the settings file; it goes into that rulebook's next version, which he ratifies.
 - Next numbers: EX_334 (Claude's); entry 1466; RAT-198; task T056.
+
+## 1466. S6-2: NO SILENT WAIT FOR A BACKUP; fixed at once, and QA again (25 December 2026)
+
+- **HIS WORDS.** 22:27, part A3's install of `RELEASE_3900X_20261225_222423` into QA standing still after its plan:
+  "why is it frozen for minutes without a message at this point ?" 22:28: "no lets fix that now and reinstall." 22:34:
+  "do you have to test doign actual backups if you are only ewmitting some status messages ?"
+- **Why it stood still:** the backup before an install, which said nothing until it was whole. QA had grown since the
+  install before it by two full-size databases (about 1.4 GB) and every draw's reports (about 0.6 GB). Each backup
+  compresses all of it again.
+- **What part A3 had shown up to there, as told beforehand:** his commit of the two flags `ec6d18d9`; the plan: 1
+  infrastructure file, the engine the same, DB 0 new, 13 replaced, 40 in place. Its ending is not yet seen.
+- **MADE, the code commit `263dd9e4`:**
+  - the installer (`receiver.backup_first`, for an install, an environment and a copy): how many files, MB and
+    databases there are; every 20 seconds how much of the ZIP is written; then the path and the time it took. Before
+    the tree's own job it says that the job ends with a silent backup of its own. A copy from a backup also says
+    before it that the ZIP is being checked and unpacked;
+  - `Run_Research.bat`, `Backup.bat`, `Retire_Method.bat`, `Reinstate_Method.bat`: one line at their start;
+  - the manual, section 7.
+- **INSTALLER FILES CHANGE** (told to him before it was done, 22:28): installer `9df9de8e0682...`, root files
+  `bb83ba790363...`. Engine, updater, reporting part and DB as before, so nothing is calculated again. INFRA is to be
+  flagged again; DB is not.
+- **What is not fixed, said plainly:** a job's own backup at its end stays silent, after a line at the start. Its
+  code is the engine's: a change there makes every tree calculate everything again. Put down as **R-054**, for the next
+  engine change, with a finding: a lower ZIP level took a third of the time for the same size.
+- **Checked** (`exchange/CLAUDE_WEB_TOOLS/r052_backup_words/`): two new tests and the tests of what was touched. No
+  install or backup was rehearsed: he is right that words do not need it.
+- **NEXT, HIS:** part A4 of `exchange/Claude_R052_Stage_6_Third_Step_Sheet_20261225.txt` (flag, release, QA and its
+  builds; about 20 minutes). Then the reviewer's one reading of `a4f57c09`, `263dd9e4` and S6-R1; then his
+  GO for part B on that release.
+- Next numbers: EX_334 (Claude's); entry 1467; RAT-198; task T056.
