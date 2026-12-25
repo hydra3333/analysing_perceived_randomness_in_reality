@@ -175,6 +175,10 @@ same build.) Then five things the build was made from are compared with the tree
 - **It warns and never stops you.** After the next draw the lines say `differs`, and the database is as usable as
   before: it holds what was so when it was built. Build a new one when you want the new draw.
 - It compares the build with the tree. It says nothing about changes you have made in the file.
+- **A box of asterisks below these lines** means the database lacks the ranking reports of some draws that can have
+  them. It says how many, and what to do: most often `Run_Reports.bat ALL --game <GAME>` in the tree's own folder,
+  then `DB_BUILD.bat <GAME>`. `DB_BUILD.bat` shows the same box at its very end. With every report loaded there is
+  no box.
 
 ## 4. What a database holds, and what it does not
 
@@ -214,7 +218,9 @@ through the draws (so two tracks a variant); **a whole method** is one variant w
   report, which is why ranks can have gaps. The one place where a retired method's name can stand is an old OV-1
   cohort (`ov1_member`), kept whole.
 - **Ranking reports for every draw.** Only the ones the tree has kept and that are current are there.
-  `report_coverage` says for each draw what is loaded and, if not, why.
+  `report_coverage` says for each draw what is loaded and, if not, why. A database without them is much smaller (in
+  December 2026 a third of the size), and the science in it is whole. A tree keeps the reports of the draws it was
+  asked for: after one `Run_Reports.bat ALL` it holds every draw's, and every later run keeps them all.
 - **Every column of the ranking CSVs in one table.** What a file says once of itself is in `track_ranking` or
   `method_ranking`; hit rates are in `hit_rate`; a few columns are only checked (the game, the retired marks), and one
   that names omitted methods is not kept.
@@ -610,7 +616,7 @@ version that built a database is in its `build` table (`bld_sqlite_version`).
 | `NOT BUILT` | read the `FAILED` report. Most often a research job is owed: run it, then build |
 | The software is not as installed (QA, PROD) | install a release that carries `DB`. Your databases are still usable |
 | "database is locked" | another program is writing in the file; close it |
-| A ranking report is missing from the database | its reason is in the build report and in `report_coverage` |
+| A ranking report is missing from the database | the box at the build's end and at an opening says what to do |
 | `FOREIGN KEY constraint failed` | a row refers to a parent that is not there, or a parent still has children |
 | Exit code 4 from `DB_QUERY.bat` | part 2: look at the database, any new copy and the CSV before you run it again |
 | A database spoiled by mistake | `DB_SAVE.bat <it> ALL`, then `MINE`; build a new one; load your work into it (part 5) |

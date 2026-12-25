@@ -92,6 +92,8 @@ FAILED_NAME = 'DB_{game}_FAILED_{stamp}' + REPORT_ENDING
 STAMPS_TRIED = 5
 # The width a report's lines are wrapped to, at whole words; a continuation is set in under its line.
 REPORT_WIDTH = 118
+# Where the box at the end of a run says the reasons are to be read, draw by draw.
+NOTICE_WHERE = 'under RANKING REPORTS NOT LOADED in this build\'s report, above and in its file'
 # Exit codes: every game asked for was built; refused before any game's work; a game was not built.
 EXIT_BUILT, EXIT_REFUSED, EXIT_NOT_BUILT = 0, 2, 3
 # The kinds of the files the build itself reads beyond those of db_rows (sfl_kind).
@@ -127,7 +129,9 @@ class Outcome:
 
     game_id: the game.  built: True if a database was made.  stamp: the attempt's stamp.  database: the new
     file, or None.  report: the report written (the validation report, or the report of the failure), or None if
-    it could not be written.  lines: the report's lines, as printed.
+    it could not be written.  lines: the report's lines, as printed.  notice: what the box at the end of the run
+    says of ranking reports that are not in the database (db_report_state.notice_lines); empty where none is
+    missing, and for a build that failed.
     """
     game_id: str
     built: bool
@@ -135,6 +139,7 @@ class Outcome:
     database: Path | None = None
     report: Path | None = None
     lines: list = field(default_factory=list)
+    notice: list = field(default_factory=list)
 
 
 class Failed(Exception):
@@ -317,6 +322,25 @@ def wrapped(lines: list) -> list:
     return found
 
 
+def boxed(lines: list) -> list:
+    """Lines set in a box of asterisks so that they stand out on the screen, for example
+        ******************
+        *                *
+        *  what is said  *
+        *                *
+        ******************
+    Each line is first broken at whole words so that the box is no wider than REPORT_WIDTH (a word longer than
+    that, a path, is left whole and the box is as wide as it needs)."""
+    inside = []
+    for line in lines:
+        indent = ' ' * (len(line) - len(line.lstrip(' ')) + 4)
+        inside += textwrap.wrap(line, REPORT_WIDTH - 6, subsequent_indent=indent, break_long_words=False,
+                                break_on_hyphens=False) or ['']
+    width = max(len(line) for line in inside)
+    edge = '*' * (width + 6)
+    return [edge] + [f'*  {line:<{width}}  *' for line in ['', *inside, '']] + [edge]
+
+
 def write_report(path: Path, lines: list) -> Path | None:
     """Write a report as a new text file (CRLF, UTF-8); an existing name is an error. Returns the path, or None
     if it could not be written, which is said and fails nothing further."""
@@ -442,7 +466,9 @@ def load(database, settings, game_id: str, acceptance, software, stamp: str, tex
         raise Failed([(CHECK_FAILED, words) for words in found])
     return {'row': row, 'counts': db_writer.row_counts(database), 'checks': len(checks), 'loading': loading,
             'unknown_e': unknown_e, 'not_due': not_due, 'version': version,
-            'reports_head': db_report_state.head_lines(reports)}
+            'reports_head': db_report_state.head_lines(reports),
+            'notice': db_report_state.notice_lines(game_id, settings.tree_root, *db_report_state.lacking(reports),
+                                                   where=NOTICE_WHERE)}
 
 
 def build_game(settings, game_id: str, software) -> Outcome:
@@ -489,7 +515,7 @@ def build_game(settings, game_id: str, software) -> Outcome:
             lines = report_head(settings, game_id, True, stamp) + [
                 f'The database was built, checked and named: {final.name}. Its validation report could not be '
                 f'made, which is a fault to report: {type(fault).__name__}: {fault}']
-        outcome = Outcome(game_id, True, stamp, final, None, lines)
+        outcome = Outcome(game_id, True, stamp, final, None, lines, facts['notice'])
         outcome.report = write_report(report_path, lines)
     except Failed as failure:
         outcome = failed_outcome(settings, game_id, stamp, failure.findings, stages)
@@ -586,6 +612,12 @@ def main(arguments: list, tree_folder: Path = TREE_ROOT) -> int:
     for outcome in outcomes:
         print(f'{outcome.game_id}: ' + (f'built: {outcome.database.name}' if outcome.built else 'NOT BUILT')
               + (f'; its report: {outcome.report.name}' if outcome.report else '; its report is above'))
+    for outcome in outcomes:
+        if outcome.notice:                      # loudly, at the end, where it is seen: reports that are not in it
+            print()
+            for line in boxed(outcome.notice):
+                print(line)
+            print()
     print(clock.words())
     done = all(outcome.built for outcome in outcomes)
     print('DB_BUILD - END - ' + ('every database asked for was built.' if done else

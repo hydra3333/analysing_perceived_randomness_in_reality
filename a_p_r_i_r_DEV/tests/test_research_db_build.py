@@ -1052,6 +1052,66 @@ class ABuild(fx.JobCase):
         dump = '\n'.join(str(row) for row in database.execute('SELECT * FROM build'))
         self.assertNotIn('E_777', dump, 'the job\'s free text is never stored')
 
+    def test_reports_that_are_not_in_it_are_said_in_a_box_at_the_very_end_and_at_every_opening(self):
+        # The owner's S6-1 (decision log entry 1461): a smaller database says loudly why, where it is seen.
+        import db_session
+        from reporting import report_job
+        tree = worked_tree(self, games=(GAME,))
+        code, said = build(tree, GAME)
+        self.assertEqual(code, db_build.EXIT_BUILT, said[-600:])
+        first = made(tree)['databases'][0]
+        eligible = opened(self, tree / 'DB' / first).execute(
+            'SELECT rep_drw_number FROM report_endpoint WHERE rep_is_eligible = 1 ORDER BY 1').fetchall()
+        lacks = [draw for (draw,) in eligible if draw != LAST[GAME]]
+        self.assertGreater(len(lacks), 1)
+        head = (f'{GAME}: THE RANKING REPORTS OF {len(lacks)} OF THE {len(eligible)} DRAWS THAT CAN HAVE THEM ARE '
+                f'NOT IN THIS DATABASE.')
+        to_do = (f'WHAT TO DO: draws {lacks[0]} to {lacks[-1]} ({len(lacks)} draws): Run_Reports.bat ALL --game {GAME} '
+                 f'makes every ranking report, then DB_BUILD.bat {GAME}')
+
+        def box_of(lines: list) -> str:
+            box = [line for line in lines if line.startswith('*')]
+            self.assertGreater(len(box), 6, lines[-12:])
+            self.assertEqual({len(line) for line in box}, {len(box[0])}, 'a box with straight sides')
+            self.assertEqual((set(box[0]), set(box[-1]), box[1].strip('*').strip()), ({'*'}, {'*'}, ''))
+            self.assertLessEqual(len(box[0]), max(db_build.REPORT_WIDTH, len(str(tree)) + 6))
+            self.assertTrue(all(line.endswith('*') for line in box))
+            return flowed(' '.join(line[1:-1] for line in box[1:-1]))
+        end = said.split(f'{GAME}: built: {first}')[1]
+        at_build = box_of(end.split('\n'))
+        for words in (head, to_do, f'in the tree\'s own folder, {tree}; DB_BUILD.bat is in its DB folder',
+                      'The science is whole.', 'under RANKING REPORTS NOT LOADED in this build\'s report'):
+            self.assertIn(words, at_build)
+        self.assertRegex(end, r'\*\n\nStarted .*\nDB_BUILD - END - every database asked for was built\.\n$',
+                         'the box is the last thing said before the two closing lines')
+        report = (tree / 'DB' / made(tree)['reports'][0]).read_bytes().decode('utf-8')
+        self.assertNotIn('*****', report, 'the report\'s own file is as the design has it')
+        heard = []
+        db_session.connect(GAME, readonly=True, say=heard.append, tree_folder=tree).close()
+        at_opening = box_of(heard)
+        self.assertEqual(at_opening.split(' Why, draw by draw')[0], at_build.split(' Why, draw by draw')[0])
+        self.assertIn('the field rcv_reason of the table report_coverage', at_opening)
+        self.assertTrue(heard[-1].startswith('*'), 'and it is the last thing said at an opening')
+        # a database whose two tables are no longer as the build left them still opens, and that is said
+        changed = sqlite3.connect(tree / 'DB' / first)
+        changed.execute('DROP TABLE report_coverage')
+        changed.commit()
+        changed.close()
+        heard = []
+        db_session.connect(first, readonly=True, say=heard.append, tree_folder=tree).close()
+        self.assertIn('whether every ranking report is in it: not checked (OperationalError: no such table', heard[-1])
+        # with every ranking report made, neither says anything of it
+        with fx.ImportPath(tree), contextlib.redirect_stdout(io.StringIO()):
+            report_job.run_reports(tree, (GAME,), report_job.Request(mode=report_job.ALL), now=lambda: fx.FIXED_TIME,
+                                   say=lambda words: None)
+        code, said = build(tree, GAME)
+        self.assertEqual(code, db_build.EXIT_BUILT, said[-600:])
+        self.assertIn('RANKING REPORTS NOT LOADED: 0 files of 0 draws', said)
+        self.assertNotIn('***', said)
+        heard = []
+        db_session.connect(GAME, readonly=True, say=heard.append, tree_folder=tree).close()
+        self.assertEqual([line for line in heard if '*' in line or 'not checked' in line], [])
+
 
 class TheForm(unittest.TestCase):
 

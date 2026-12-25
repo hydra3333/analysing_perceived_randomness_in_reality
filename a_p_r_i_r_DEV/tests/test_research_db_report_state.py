@@ -316,6 +316,41 @@ class TheStateOfTheReports(fx.JobCase):
         path.write_bytes(b'\xff\xfe')
         self.assertEqual(state_of_reports.read_statuses(self.folder), {})
 
+    def test_the_loud_notice_names_the_draws_and_each_remedy_once_and_is_nothing_where_nothing_is_missing(self):
+        # The owner's S6-1 (decision log entry 1461). Every reason a row can hold has its own remedy.
+        module = state_of_reports
+        reasons = [module.NONE_KEPT, module.HELD_MISSING, module.STRAY, module.PENDING, module.STALE, module.CSV_OFF,
+                   module.SETTINGS_REFUSED, module.NOT_EXAMINED, *module.NO_INVENTORY.values()]
+        for why, fix in reasons:
+            self.assertEqual(module.fix_of(why), fix, why)
+        self.assertEqual(module.fix_of(f'{module.FAILED}: its heading'), module.REMAKE)
+        self.assertEqual(module.fix_of('words of a later version'), module.UNKNOWN_FIX)
+        self.assertEqual(module.notice_lines(GAME, self.made, {}, 14, 'there'), [])
+        state = self.look()
+        module.coverage_rows(state)
+        missing, eligible = module.lacking(state)
+        self.assertEqual(missing, {module.NONE_KEPT[0]: set(state.scored) - {LAST}, module.NOT_EXAMINED[0]: {LAST}},
+                         'no examination was handed in here, so the latest draw\'s files are not called loaded')
+        self.assertEqual(eligible, len(state.scored))
+        absent, unreadable = (words for words, _ in module.NO_INVENTORY.values())
+        missing = {module.NONE_KEPT[0]: {1150, 1151}, absent: {1153}, module.STALE[0]: {1151, 1158}, unreadable: {1155},
+                   f'{module.FAILED}: its heading': {1159}}
+        lines = module.notice_lines(GAME, self.made, missing, 14, 'there')
+        self.assertEqual(lines[0], 'POWERBALL: THE RANKING REPORTS OF 6 OF THE 14 DRAWS THAT CAN HAVE THEM ARE NOT IN '
+                                   'THIS DATABASE.')
+        to_do = lines[lines.index('WHAT TO DO:') + 1:-3]
+        self.assertEqual(to_do, [
+            '  draws 1150 to 1151 (2 draws): Run_Reports.bat ALL --game POWERBALL makes every ranking report, then '
+            'DB_BUILD.bat POWERBALL',
+            '  draws 1153, 1155: Run_Reports.bat ALL --game POWERBALL makes every ranking report and the inventory '
+            'again, then DB_BUILD.bat POWERBALL',
+            '  draws 1151, 1158: run Run_Reports.bat --game POWERBALL, which makes stale reports again, then '
+            'DB_BUILD.bat POWERBALL',
+            '  draw 1159: Run_Reports.bat ALL --game POWERBALL makes every ranking report again, then DB_BUILD.bat '
+            'POWERBALL; if the same file fails again, report it'])
+        self.assertEqual(lines[-3:], [f'(Run_Reports.bat is in the tree\'s own folder, {self.made}; DB_BUILD.bat is '
+                                      f'in its DB folder.)', '', 'Why, draw by draw: there.'])
+
 
 class TheForm(unittest.TestCase):
 

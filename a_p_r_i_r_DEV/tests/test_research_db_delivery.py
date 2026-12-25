@@ -139,6 +139,22 @@ class DevsApprovalOfDb(DeliveryCase):
         (dev / 'DB' / 'DB_POWERBALL_d1_x.sqlite').write_bytes(b'x')
         self.assertEqual(self.states(dev), (flagged, flagged), 'his files, his list and a database touch neither')
 
+    def test_one_command_may_ask_for_the_methods_the_infrastructure_and_the_database_together(self):
+        # The owner's helper asks for all three in one line from decision log entry 1461: each flag stays its own.
+        flagged, old = method_flags.FLAGGED, method_flags.FLAG_OUT_OF_DATE
+        dev = self.dev()
+        with open(dev / 'DB' / 'system' / 'db_build.py', 'ab') as file:
+            file.write(b'# a change\r\n')
+        infra, said = (dev / 'src' / 'I_AM_INSTALLABLE').read_bytes(), []
+        code = dev_tools.make_installable(settings.read_settings(dev), ['ALL', 'INFRA', 'DB'], MOMENT, say=said.append)
+        self.assertEqual(code, 0, said)
+        self.assertTrue(any(line.startswith('already flagged, unchanged: the infrastructure') for line in said), said)
+        self.assertTrue(any(line.startswith('flagged: the database software') for line in said), said)
+        self.assertEqual(((dev / 'src' / 'I_AM_INSTALLABLE').read_bytes(), self.states(dev)), (infra, (flagged, flagged)))
+        with open(dev / 'src' / 'toy_engine.py', 'ab') as file:
+            file.write(b'# a change\r\n')
+        self.assertEqual(self.states(dev), (old, flagged), 'and a change to one part still leaves the other approved')
+
     def test_the_projects_list_at_fault_writes_no_flag_and_the_owners_is_only_said(self):
         dev = self.dev()
         self.put(dev, 'mine.sql')

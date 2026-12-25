@@ -326,6 +326,52 @@ def head_lines(state: ReportState) -> list:
     return lines
 
 
+# What puts right each reason kept in rcv_reason, for a notice made from the database alone (where only the reason
+# is kept). A reason that begins with FAILED has REMAKE; one that is not here has UNKNOWN_FIX.
+FIX_OF = dict((NONE_KEPT, HELD_MISSING, STRAY, PENDING, STALE, CSV_OFF, SETTINGS_REFUSED, NOT_EXAMINED,
+               *NO_INVENTORY.values()))
+UNKNOWN_FIX = 'the report of the build that made this database says what puts it right'
+
+
+def fix_of(why: str) -> str:
+    """What puts right a ranking CSV that was not loaded for the reason why (an rcv_reason), with {game} still to be
+    filled in; for example fix_of('none was kept: the reports were not asked for this draw') is 'Run_Reports.bat
+    ALL --game {game} makes every ranking report, then DB_BUILD.bat {game}'."""
+    return REMAKE if why.startswith(FAILED) else FIX_OF.get(why, UNKNOWN_FIX)
+
+
+def lacking(state: ReportState) -> tuple:
+    """Which draws that can have a ranking report lack one in the database, once coverage_rows has been made:
+    ({why: the draws with a CSV not loaded for that reason}, how many draws can have a report), for example
+    ({'none was kept: the reports were not asked for this draw': {1145, ..., 1594}}, 453)."""
+    found = {}
+    for item in state.coverage.values():
+        if item.eligible and item.reason is not None:
+            found.setdefault(item.reason[0], set()).add(item.draw)
+    return found, len(state.scored)
+
+
+def notice_lines(game_id: str, tree_root, missing: dict, eligible: int, where: str) -> list:
+    """The loud notice that a database lacks ranking reports, as lines for a box; [] where it lacks none.
+
+    game_id: the game.  tree_root: the tree whose commands put it right.  missing, eligible: as lacking() gives
+    them, or as the database's own report_coverage and report_endpoint do.  where: where the reasons are to be
+    read, for the last line. What to do is said once for each different remedy, with the draws it is for.
+    """
+    if not missing:
+        return []
+    draws, by_fix = set().union(*missing.values()), {}
+    for why, its_draws in missing.items():
+        by_fix.setdefault(fix_of(why).format(game=game_id), set()).update(its_draws)
+    lines = [f'{game_id}: THE RANKING REPORTS OF {len(draws):,} OF THE {eligible:,} DRAWS THAT CAN HAVE THEM ARE NOT '
+             f'IN THIS DATABASE.',
+             'The science is whole. Missing are only the reported measures and rankings through those draws.', '',
+             'WHAT TO DO:']
+    lines += [f'  {report_job.draws_in_words(its_draws)}: {fix}' for fix, its_draws in by_fix.items()]
+    return lines + [f'(Run_Reports.bat is in the tree\'s own folder, {tree_root}; DB_BUILD.bat is in its DB folder.)',
+                    '', f'Why, draw by draw: {where}.']
+
+
 def guide_words(state: ReportState) -> dict:
     """{field: the reporting part's own words for the report column it holds}, for the dictionary's
     dic_report_words: for each kind of CSV whose column guide the tree has, every field a heading is kept in, with

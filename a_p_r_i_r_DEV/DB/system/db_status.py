@@ -14,13 +14,17 @@ What this file is for
     evidence is never called a match, and "differs" does not say why.
     It warns and never refuses. It takes no lock, reads and writes nothing, and looks neither at the owner's work in
     the file nor at whether the file has been changed since it was built.
+    Then, loudly and only where it is so (the owner's S6-1, decision log entry 1461): a box that says the database
+    lacks the ranking reports of some draws that can have them, and what to do, in the words of the box at the end
+    of DB_BUILD. It is read from the database's own report_endpoint and report_coverage.
 
 Which part of the specification it carries out
     doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md (RAT-193), section 7.4; and
     doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md (RAT-193), section 4, "The status lines".
 
 Which of the project's own modules it uses
-    db_build                      wrapped: long lines broken at whole words
+    db_build                      wrapped: long lines broken at whole words; boxed: the box of the loud notice
+    db_report_state               notice_lines: the notice's words (read when the notice is made)
     db_software                   fingerprint_as_it_stands: the project's DB files of the tree now
     research.reader               results_on_file: the accepted results, read by the engine's own reader
     research.science_identity     identity_path
@@ -48,6 +52,12 @@ MATCHES, DIFFERS, NOT_LOADED, NOT_CHECKED = 'matches', 'differs', 'not loaded', 
 INVENTORY_READ = 'READ'
 # The width the names of the five comparisons are set to, so that the words line up.
 NAME_WIDTH = 19
+# The draws that can have a ranking report, and each such draw's CSVs that are not loaded, with the reason.
+ELIGIBLE_SQL = 'SELECT count(*) FROM report_endpoint WHERE rep_is_eligible = 1'
+MISSING_SQL = ('SELECT rcv_reason, rcv_drw_number FROM report_coverage JOIN report_endpoint ON rep_drw_number = '
+               'rcv_drw_number WHERE rep_is_eligible = 1 AND rcv_is_loaded = 0')
+# Where the box at an opening says the reasons are to be read, draw by draw.
+NOTICE_WHERE = 'the field rcv_reason of the table report_coverage, and the report of the build that made this database'
 
 
 def digest_of(path: Path) -> str:
@@ -138,3 +148,22 @@ def status_lines(settings, found, facts: dict) -> list:
     lines += [f'    {name:<{NAME_WIDTH}}{word}' + (f' ({why})' if why else '')
               for name, word, why in compare(settings, facts)]
     return db_build.wrapped(lines + ([found.later] if found.later else []))
+
+
+def reports_notice(database, settings, facts: dict) -> list:
+    """The boxed notice that a database lacks ranking reports of draws that can have them; [] where it lacks none.
+
+    database: a connection to it.  settings: the tree's.  facts: the build row.
+    It never keeps the owner from his database: where the two tables cannot be read as the build left them (he may
+    have changed them), one plain line says that this was not checked, and why.
+    """
+    try:
+        import db_report_state
+        eligible, missing = database.execute(ELIGIBLE_SQL).fetchone()[0], {}
+        for why, draw in database.execute(MISSING_SQL):
+            missing.setdefault(why, set()).add(draw)
+        lines = db_report_state.notice_lines(facts['bld_gam_id'], settings.tree_root, missing, eligible, NOTICE_WHERE)
+    except Exception as fault:          # whatever it is, it means only "not checked"
+        return db_build.wrapped([f'  whether every ranking report is in it: not checked ({type(fault).__name__}: '
+                                 f'{fault})'])
+    return db_build.boxed(lines) if lines else []

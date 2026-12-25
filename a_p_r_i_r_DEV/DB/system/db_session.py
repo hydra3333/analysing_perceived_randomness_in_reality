@@ -37,7 +37,7 @@ Which part of the specification it carries out
 Which of the project's own modules it uses
     db_build        TREE_ROOT, DB_FOLDER, stamp_now, wrapped
     db_find         find, build_facts, new_database_path; DatabaseRefused, which every refusal here is
-    db_status       status_lines: what is said at every opening
+    db_status       status_lines: what is said at every opening; reports_notice: the box where reports are missing
     db_writer       claim, is_free: a new file of this program's own; name_it: a rename that never replaces a file
     research.settings    read_settings: the tree this file lies in
 
@@ -202,6 +202,7 @@ def connect(database: str, memory: bool = False, readonly: bool = False, say=pri
         if memory:
             pages, page_size = (opened.execute(f'PRAGMA {name}').fetchone()[0] for name in ('page_count', 'page_size'))
             lines.append('  ' + size_check(max(found.path.stat().st_size, pages * page_size)))
+        lines += db_status.reports_notice(opened, settings, facts)
         for line in lines:
             say(line)
         if memory:
