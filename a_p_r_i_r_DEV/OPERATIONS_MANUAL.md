@@ -9,7 +9,9 @@ and the R-040 programme among the leads; then 93 methods with E_075, 97 with E_0
 December 2026** (104 methods with E_077), **and 20 December 2026** (RAT-188: the studies, `Run_Studies.bat`, run
 after every clean research job; the R-040 programme's and E_68's lines brought up to date; then 106 methods with
 E_029 and E_030, RAT-191), **and 24 December 2026** (R-052: the results databases, section 13; what a release and a
-copy of software now carry of `DB`; `Make_Installable.bat DB`; the helper BATs, now six; the launchers' description).
+copy of software now carry of `DB`; `Make_Installable.bat DB`; the helper BATs, now six; the launchers' description),
+**and 25 December 2026** (the first helper BAT approves the database software too; section 13: a database holds the
+ranking reports the tree holds, and says so in a box where any are missing).
 Written by the Claude web chat from the code of build stages B1 and B2 (DEV, the integrated design RAT-163 with
 RAT-164 to RAT-166). It replaces edition 3,
 the long one, which is in Git's history; the reasons behind the rules are in the specifications, the decision log
@@ -58,10 +60,10 @@ DEV) finished as expected; no job is running in a tree you are about to change, 
 **(a) The 3900X, in this order** (from any window; each BAT works on its own fixed folders):
 
 1. `D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat`
-   - Y: `git pull --ff-only` in the repository, then `Make_Installable.bat ALL INFRA` in DEV: each new or changed
-     method, and the infrastructure if it changed, says it was flagged; the rest are unchanged. It lists the flag
-     files waiting to be committed. **It does not approve the database software:** if that changed and is to go out
-     too, run `Make_Installable.bat DB` yourself at the PAUSE box, before you commit.
+   - Y: `git pull --ff-only` in the repository, then `Make_Installable.bat ALL INFRA DB` in DEV: each new or changed
+     method, the infrastructure if it changed, and the database software if it changed, says it was flagged; the rest
+     are unchanged. It lists the flag files waiting to be committed. (The database software's approval is still its
+     own flag, apart from the infrastructure's: the helper asks for both in the one command.)
    - At its PAUSE box, commit and push the flags yourself in a second window, then close it:
 
          cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
@@ -1195,6 +1197,10 @@ tables join are in the two documents of each game there. In short, from the tree
   change one, and `DB_QUERY.bat` with `--memory --save` can replace the original; to keep both, use `--save-as` with a
   fresh name. **Keep every database's name ending in `.sqlite`:** Git, a release and an install know a database by it.
   You delete the ones you have finished with; until then each is in every backup of the tree (section 7).
+- **A database holds the ranking reports its tree holds.** A tree that has only its latest draws' reports gives a
+  database a third of the size, with the science whole, and `DB_BUILD.bat` and every opening then say so in a box of
+  asterisks, with what to do. For every draw's reports: `Run_Reports.bat ALL` once in that tree (from then on every
+  run keeps them all: Appendix A, `Run_Reports.bat`), then `DB_BUILD.bat`.
 - **Two lists in DEV's `DB` folder say what travels** (11.1 to 11.3): `DB_INSTALL_PROJECT.ini`, the database software,
   approved by `Make_Installable.bat DB`; and your own `DB_INSTALL_OWNER.ini`, which needs no approval and which no
   approval touches. A fault in either stops `Make_Release.bat`, naming the line.
