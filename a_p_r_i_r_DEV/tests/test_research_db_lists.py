@@ -7,6 +7,7 @@ invented, in a temporary folder; no real tree, result or database is read.
 Which of the project's own modules it uses
     db_lists (deploy/)      the reader under test
     file_form (deploy/)     the project's one checker of the form of a file, for the reader's own form
+    research_fixtures       make_folder_link: a link to a folder, or a junction
 
 What uses it
     The project's test suite.
@@ -25,6 +26,7 @@ if str(REPOSITORY_ROOT / 'deploy') not in sys.path:
 
 import db_lists                                             # noqa: E402  (after the path line above)
 import file_form                                            # noqa: E402
+import research_fixtures as fx                              # noqa: E402  (beside this file)
 
 PROJECT, OWNER = db_lists.PROJECT_LIST, db_lists.OWNER_LIST
 DB_FLAG = 'system/I_AM_INSTALLABLE'
@@ -167,17 +169,27 @@ class ARefusedEntry(InventedTree):
 
     def test_an_entry_through_a_link_and_a_link_inside_a_listed_folder_are_faults(self):
         self.put('real/x.py', 'tools/y.py')
-        try:
-            os.symlink(self.db / 'real', self.db / 'linked', target_is_directory=True)
-            os.symlink(self.db / 'real' / 'x.py', self.db / 'tools' / 'link.py')
-        except (OSError, NotImplementedError):
-            self.skipTest('this account cannot make a link')
+        # a symbolic link, or a junction where the account may make no link
+        if None in [fx.make_folder_link(self.db / place, self.db / 'real') for place in ('linked', 'tools/linked')]:
+            self.skipTest('this machine makes no link to a folder')
         for text in ('[Files]\nlinked/x.py\n', '[Folders]\nlinked\n', '[Folders]\ntools\n'):
             with self.subTest(list=text):
                 reading = self.owner_reading(text)
                 self.assertEqual(len(reading.faults), 1, reading.faults)
                 self.assertIn('link or a junction', reading.faults[0])
         self.assertEqual(self.owner_reading('[Folders]\nreal\n').files, ('real/x.py',), 'the folder itself is sound')
+
+    def test_a_link_to_a_file_is_a_fault_named_by_itself_or_inside_a_listed_folder(self):
+        self.put('real/x.py', 'tools/y.py')
+        try:
+            os.symlink(self.db / 'real' / 'x.py', self.db / 'tools' / 'link.py')
+        except (OSError, NotImplementedError):
+            self.skipTest('this machine cannot make a symbolic link to a file')
+        for text in ('[Files]\ntools/link.py\n', '[Folders]\ntools\n'):
+            with self.subTest(list=text):
+                reading = self.owner_reading(text)
+                self.assertEqual(len(reading.faults), 1, reading.faults)
+                self.assertIn('"tools/link.py" is a link or a junction', reading.faults[0])
 
     def test_a_folder_that_cannot_be_listed_fails_the_whole_list_and_is_never_left_out_without_a_word(self):
         self.put('tools/a.py', 'tools/deep/closed/b.py', 'tools/z.py')
