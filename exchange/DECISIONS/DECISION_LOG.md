@@ -31646,3 +31646,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the ratified design (statistics before the checks, entry 1452); the evidence of entries 1449 to 1453.
 - **Open with the owner:** the diagrams on GitHub; disk or memory as his everyday way; then stage 6 on his own GO.
 - Next numbers: EX_334 (Claude's); entry 1454; RAT-198; task T056.
+
+## 1454. The owner's decision: disk is his everyday way; the reviewer's block given (25 December 2026)
+
+- **His words, at 17:49: "I will normally work on disk as recommended."** That settles what paper B, section 12, left
+  until after the trial. Working in memory (`--memory`) stays available as built; nothing is removed or changed.
+- **"blurb please":** the block for the reviewer is given in the chat: the trial, its five findings and their
+  corrections (`93f8cee0`, `7b9dac49`, `28f66942`), and the one difference from the ratified design (entry 1452).
+- **Open with the owner:** how the diagrams read to him on GitHub; stage 6, the release, on his own GO.
+- Next numbers: EX_334 (Claude's); entry 1455; RAT-198; task T056.
