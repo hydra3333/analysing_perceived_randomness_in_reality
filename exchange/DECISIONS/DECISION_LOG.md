@@ -31916,3 +31916,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Where stage 6 stands:** parts A and A2 are done. The reviewer has not read `a97496cc` or `7ce19d99`. Claude
   recommends that reading before either PROD; parts B and C each wait for his own GO.
 - Next numbers: EX_334 (Claude's); entry 1463; RAT-198; task T056.
+
+## 1463. THE BOX SEEN ON WINDOWS, IN QA (25 December 2026)
+
+- **What he ran, 21:37, and pasted into the chat:** `DB_QUERY.bat DB_OZLOTTO_d1714_20261225_200627238.sqlite
+  examples\02_draws_in_common.sql` in `G:\a_p_r_i_r_QA\DB`: QA's first OZLOTTO database, built by the first release
+  with the reports of 3 draws, opened by the corrected software.
+- **What it said:** under the five lines (`report inventory` and `database software` "differs", as expected of an
+  older file; the other three "matches"), the box, straight-sided: "OZLOTTO: THE RANKING REPORTS OF 237 OF THE 240
+  DRAWS THAT CAN HAVE THEM ARE NOT IN THIS DATABASE. The science is whole. ... draws 1475 to 1711 (237 draws):
+  Run_Reports.bat ALL --game OZLOTTO makes every ranking report, then DB_BUILD.bat OZLOTTO". The question was then
+  answered as in entry 1460, and nothing in the database was changed.
+- **So the box at an opening is seen on native Windows, on his real QA.** The box at the end of a build is not yet
+  seen there: only in the cloud's tests and the Wine rehearsal (the same words and the same drawing).
+- **Waiting on him, as entry 1462 has it:** "blurb now" for the reviewer's reading (recommended), or his GO for
+  part B.
+- Next numbers: EX_334 (Claude's); entry 1464; RAT-198; task T056.
