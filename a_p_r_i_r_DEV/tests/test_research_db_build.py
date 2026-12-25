@@ -633,7 +633,7 @@ class ABuild(fx.JobCase):
                                    rf'(?:POWERBALL: accepted .*\n)?    ended {when}; elapsed {took}\n')
         self.assertRegex(said, rf'\nStarted {when}\.\n')
         self.assertRegex(said, rf'\nStarted {when}; ended {when}; elapsed {took}\.\nDB_BUILD - END - every')
-        self.assertIn('took about 7 minutes and OZLOTTO about 2', said, 'about how long, before it starts')
+        self.assertIn('took about 5 minutes and OZLOTTO about 2', said, 'about how long, before it starts')
         not_known = text.split('IS NOT KNOWN')[1].split('THE DATABASE SOFTWARE')[0]
         self.assertNotIn('E_901/TOY_A_V1', not_known, 'E is known for the variant whose file says so')
         self.assertIn('  E_901/TOY_B_V1', not_known, 'and is said to be not known for the one with no such file')

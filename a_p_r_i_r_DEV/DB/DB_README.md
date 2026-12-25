@@ -46,7 +46,7 @@ DB_OPEN.bat POWERBALL
 ```
 
 - The first line builds a new database of each game. It takes the tree's lock, so no research job can run meanwhile;
-  it changes nothing else outside `DB`. In December 2026, on the PC 3900X with 106 variants, Powerball took about 7
+  it changes nothing else outside `DB`. In December 2026, on the PC 3900X with 106 variants, Powerball took about 5
   minutes and Oz Lotto about 2. The screen names each stage as it starts and ends.
 - The second runs a worked example and prints its answer. The third prints one row of every table and view.
 - The fourth starts the SQLite shell on the database. Type SQL ending in `;`, `.tables` for the names, `.quit` to

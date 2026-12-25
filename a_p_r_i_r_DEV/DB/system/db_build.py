@@ -109,8 +109,8 @@ LOOK, LISTS, FIGURES, STATE, REPORTS, RECORD, CHECKS, FINISH = STAGES = (
     'the method figures and both OV-1 series', 'the state of the ranking reports', 'the ranking reports',
     'the field dictionary and the build\'s record', 'the checks on the complete database',
     'the file closed, checked again and named')
-# About how long a build takes, said at its start: from the trial of 25 December 2026 (decision log, entry 1445).
-HOW_LONG = ('In December 2026, on the PC 3900X with 106 variants, POWERBALL took about 7 minutes and OZLOTTO about 2; '
+# About how long a build takes, said at its start: from the trial of 25 December 2026 (decision log, entry 1453).
+HOW_LONG = ('In December 2026, on the PC 3900X with 106 variants, POWERBALL took about 5 minutes and OZLOTTO about 2; '
             'both grow with the draws and the variants, and another PC may take longer.')
 # The five conditions of acceptance, as the validation report names them (coverage v0.5, section 6).
 CONDITIONS = ('the accepted results agree with the last line of their ledger, and every draw is valid',
