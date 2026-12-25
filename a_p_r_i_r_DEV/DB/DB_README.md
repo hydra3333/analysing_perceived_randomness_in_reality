@@ -86,8 +86,9 @@ says which file it is using before it does anything; a game's name is for lookin
 - Beside the database it writes a report with the same name ending `.build_report.txt`: what was loaded, what was left
   out and why, the times, the checks and the row counts. The same words are printed.
 - **It shows its times:** the date and time it started and ended and the time elapsed, for the whole command, for each
-  game and for each of the eight stages of a game; and every twenty seconds or so, in a long stage, how far it has
-  come. Elapsed time is `ddd hh:mm:ss.mmm`: `000 00:07:11.412` is seven minutes and 11.412 seconds.
+  game and for each of the eight stages of a game; and every twenty seconds or so, in the long loops and check
+  queries, how far it has come. Elapsed time is `ddd hh:mm:ss.mmm`: `000 00:07:11.412` is seven minutes and 11.412
+  seconds.
 - A variant that has too few earlier draws for its first forecast yet is in the database with no forecasts, and the
   report says which draw its first is due for.
 - A build that fails makes no database and leaves `DB_<GAME>_FAILED_<time>.build_report.txt`, saying what was found
@@ -184,7 +185,8 @@ series.
 
 **A ticket is a prediction, never the drawn numbers.** A variant's forecast ranks every number; its TOP ticket (its
 TOP prediction) is the numbers it ranks highest, and its WORST ticket (its WORST prediction) those it ranks lowest.
-Each has the shape of one entry in the game: seven mains and a Powerball, or Oz Lotto's seven. Nobody bought them.
+Each has the shape of one entry in the game: seven mains and a Powerball, or Oz Lotto's seven. No purchase is
+recorded or implied.
 
 **Your words, and the database's** (the names follow the reports and the engine; the dictionary gives yours beside
 them):

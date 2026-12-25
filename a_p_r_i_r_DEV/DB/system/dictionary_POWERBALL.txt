@@ -169,10 +169,13 @@ var_name | IN | DECL: variant | the variant's name within its family
 var_title | IN | DECL: title | the one-line description
 var_description | IN | DECL: description | the longer description
 var_observation_view | IN | DECL: observation_view | which view of earlier draws it is permitted
-var_fingerprint | IN | the software; FH, SH and SI checked the same | the fingerprint of this version's software
-var_list_format | IN | FH: format; SH checked the same | the format of its two lists
+var_fingerprint | IN | the software; FH, SH and SI checked the same | the fingerprint of this version's software.
+    For a variant with no forecast due yet there is no list, so no header: it is the software's, checked against SI
+var_list_format | IN | FH: format; SH checked the same | the format of its two lists. For a variant with no forecast
+    due yet there is no list: it is then the format this tree's software writes, read from no file
 var_first_target_drw_number | IN | FH: first_target; checked against SI and the declaration | F: the first draw it is
-    due a forecast for
+    due a forecast for. For a variant with no forecast due yet there is no list: it is then SI's, checked against
+    the declaration, and lies beyond the pending draw
 var_established_drw_number | IN | IN_PLACE_SINCE: in_place_since_<this game> | E: the last draw the tree held for THIS
     game when this version was first used there; it differs between trees. The other game's E is in that game's database
     |  | not known: the file is absent, cannot be read, or names no draw for this game

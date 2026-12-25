@@ -97,6 +97,15 @@ class SaveCase(DatabaseCase):
 
 class HisOwnWork(SaveCase):
 
+    def test_a_save_that_was_begun_and_fails_shows_its_times_and_one_refused_before_it_began_does_not(self):
+        with mock.patch.object(db_save, 'save_schema', side_effect=sqlite3.OperationalError('planted')):
+            code, said = self.save('SCHEMA', self.db / 's.sql')
+        self.assertEqual(code, REFUSED, said)
+        self.assertRegex(said, r'REFUSED: SQLite says "planted".*\nStarted .*; ended .*; elapsed \d{3} ')
+        code, said = self.save('NOTHING')
+        self.assertEqual(code, REFUSED, said)
+        self.assertNotIn('elapsed', said)
+
     def test_his_work_arrives_in_a_newer_build_exactly_every_object_and_every_value_by_its_kind(self):
         before = self.path.read_bytes()
         work = self.db / 'my_work.sql'

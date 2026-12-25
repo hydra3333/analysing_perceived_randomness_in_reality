@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import csv
 import io
+import os
 from fractions import Fraction
 from pathlib import Path
 
@@ -481,18 +482,22 @@ VARIANT_TABLES = ('variant', 'variant_game', 'forecast', 'forecast_number', 'tic
                   'ticket_result')
 
 
-def not_due_yet(path: Path, variant, game_id: str, entry: dict | None, last_draw: int):
+def not_due_yet(paths: tuple, variant, game_id: str, entry: dict | None, last_draw: int):
     """The forecast list of a variant that has none because no forecast is due yet: the header its list will have,
     and no line. None if that is not so, and the list is missing.
 
-    path: where the list will lie.  entry: the variant's record in the science identity, or None.  last_draw: the
-    accepted last draw.
+    paths: where its forecast list and its score list will lie.  entry: the variant's record in the science
+    identity, or None.  last_draw: the accepted last draw.
     A variant is due a forecast from its first target on, the draw with enough earlier draws; the last draw due one is
-    the pending draw, last_draw + 1. So a list is rightly absent only while the first target lies beyond that, and
-    the last finished job recorded no list.
+    the pending draw, last_draw + 1. So its lists are rightly absent only while the first target lies beyond that.
+    Then all of this must hold: the last finished job recorded no forecast list and no score list, and neither file
+    is there. (A file that is there and holds no complete line reads as no list; it is evidence all the same, and
+    is never passed over: the reviewer's S5-R1.)
     """
-    if entry is None or entry['forecasts'] is not None or entry['first_target'] <= last_draw + 1:
+    if (entry is None or entry['forecasts'] is not None or entry['scores'] is not None
+            or entry['first_target'] <= last_draw + 1 or any(os.path.lexists(path) for path in paths)):
         return None
+    path = paths[0]
     return lists.ListOnFile(path, lists.make_header(lists.FORECASTS_KIND, game_id, variant.family, variant.variant,
                                                     variant.fingerprint, entry['first_target']))
 
@@ -535,10 +540,13 @@ def science_parts(tree_root: Path, acceptance):
         except lists.ListFault as fault:
             raise LoadRefused(f'{fault} Run Run_Research.bat; it makes the list again.', EVIDENCE) from None
         if forecasts is None and scores is None:
-            forecasts = not_due_yet(paths[0], variant, game_id, entry, results.last_draw)
+            forecasts = not_due_yet(paths, variant, game_id, entry, results.last_draw)
         if entry is None or forecasts is None:
             raise LoadRefused(f'{where}: it is in the tree and supports this game, and the science identity or its '
-                              f'forecast list is not there. Run Run_Research.bat.', EVIDENCE)
+                              f'forecast list is not there' + (
+                                  ' (a list file is there and holds no complete line, or the identity records a '
+                                  'list)' if entry is not None and entry['first_target'] > results.last_draw + 1
+                                  else '') + '. Run Run_Research.bat.', EVIDENCE)
         made = {**variant_rows(variant, game_id, entry, (forecasts.header, scores.header if scores else None)),
                 **forecast_rows(variant, game_id, forecasts, f'{where} forecasts.jsonl'),
                 **score_rows(variant, game_id, scores, outcomes, f'{where} scores.jsonl')}

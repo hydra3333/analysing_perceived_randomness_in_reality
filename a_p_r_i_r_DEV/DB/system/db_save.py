@@ -380,7 +380,7 @@ def file_to_write(database, kind: str, table: str | None, folder: Path) -> Path:
 def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
     """Run the command. words: what follows DB_SAVE.bat.  tree_folder: the tree (the tests give an invented one).
     Returns the exit code: 0 the file was written; 2 refused or failed, and no file was written."""
-    database, path, clock = None, None, db_times.Clock()
+    database, path, clock, started = None, None, db_times.Clock(), False
     try:
         word, kind, name, path = asked_for(words)
         database = db_session.connect(word, readonly=True, isolation_level=None, tree_folder=tree_folder)
@@ -388,6 +388,7 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
         path = path or file_to_write(database, kind, table, Path(tree_folder) / db_build.DB_FOLDER)
         print(f'DB_SAVE - START - {kind}{f" {table}" if table else ""}, to {path}')
         print(f'Started {clock.started}.', flush=True)
+        started = True
         if kind == ALL:
             said = save_everything(database, path)
         else:
@@ -398,6 +399,8 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
         words = refusal if isinstance(refusal, DatabaseRefused) else f'SQLite says "{refusal}". Nothing was written.'
         for line in db_build.wrapped([f'REFUSED: {words}']):
             print(line)
+        if started:                         # a save that was begun and failed shows its times too
+            print(clock.words())
         return EXIT_REFUSED
     except KeyboardInterrupt:
         print('DB_SAVE - END - STOPPED by Ctrl+C. ' + (

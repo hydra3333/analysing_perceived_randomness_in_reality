@@ -265,10 +265,13 @@ Rules across its fields: `var_identity = var_family || '/' || var_name`; `(var_e
 - `var_description` TEXT. IN, from DECL: description. The longer description.
 - `var_observation_view` TEXT. IN, from DECL: observation_view. Which view of earlier draws it is permitted.
 - `var_fingerprint` TEXT. IN, from the software; FH, SH and SI checked the same. The fingerprint of this version's
-  software. Must satisfy: `length(var_fingerprint) = 64`.
-- `var_list_format` TEXT. IN, from FH: format; SH checked the same. The format of its two lists.
+  software. For a variant with no forecast due yet there is no list, so no header: it is the software's, checked
+  against SI. Must satisfy: `length(var_fingerprint) = 64`.
+- `var_list_format` TEXT. IN, from FH: format; SH checked the same. The format of its two lists. For a variant with no
+  forecast due yet there is no list: it is then the format this tree's software writes, read from no file.
 - `var_first_target_drw_number` INTEGER. IN, from FH: first_target; checked against SI and the declaration. F: the
-  first draw it is due a forecast for.
+  first draw it is due a forecast for. For a variant with no forecast due yet there is no list: it is then SI's,
+  checked against the declaration, and lies beyond the pending draw.
 - `var_established_drw_number` INTEGER, may be empty (not known: the file is absent, cannot be read, or names no draw
   for this game). IN, from IN_PLACE_SINCE: in_place_since_<this game>. E: the last draw the tree held for THIS game
   when this version was first used there; it differs between trees. The other game's E is in that game's database.

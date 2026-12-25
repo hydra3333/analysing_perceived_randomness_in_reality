@@ -23,6 +23,7 @@ What uses it
 import contextlib
 import csv
 import dataclasses
+import hashlib
 import io
 import json
 import re
@@ -660,6 +661,32 @@ class ABuild(fx.JobCase):
             'SELECT var_first_target_drw_number, var_last_target_drw_number, var_list_format, (SELECT count(*) FROM '
             'source_file WHERE sfl_var_identity = var_identity) FROM variant WHERE var_identity = ?',
             ('E_901/TOY_LONG_V1',)).fetchone(), (due, None, 'RESEARCH_LIST_V2', 0))
+
+    def test_a_list_file_with_no_complete_line_is_never_passed_over_as_not_due_yet(self):
+        tree = worked_tree(self, games=(GAME,))
+        fx.add_toy_variant(tree, 'E_901', 'TOY_LONG_V1', minimum=LAST[GAME] - 1144 + 10, behaviour={})
+        self.assertEqual(fx.run_job(tree, games=(GAME,))[0], 0)
+        paths = db_rows.lists.variant_list_paths(tree, GAME, 'E_901', 'TOY_LONG_V1')
+        identity = science_identity.identity_path(tree, GAME)
+        kept = identity.read_bytes()
+        record = json.loads(kept)
+        entry = next(method for method in record['methods'] if method['identity'] == 'E_901/TOY_LONG_V1')
+        self.assertEqual((entry['forecasts'], entry['scores']), (None, None))
+        for which, planted in (('scores', b''), ('scores', b'{"line":"HEAD'), ('forecasts', b'')):
+            path = paths[which == 'scores']
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(planted)
+            for recorded in (False, True):          # the file alone; then with the identity recording it, to match
+                entry[which] = [len(planted), hashlib.sha256(planted).hexdigest()] if recorded else None
+                identity.write_bytes(text_bytes(json.dumps(record, indent=1)) if recorded else kept)
+                code, said = build(tree, GAME)
+                with self.subTest(which=which, planted=planted, recorded=recorded):
+                    self.assertEqual(code, db_build.EXIT_NOT_BUILT, 'built with a list file passed over')
+                    self.assertIn('E_901/TOY_LONG_V1', said)
+            entry[which] = None
+            path.unlink()
+        identity.write_bytes(kept)
+        self.assertEqual(build(tree, GAME)[0], db_build.EXIT_BUILT, 'and with no such file it is built as before')
 
     def test_the_checks_run_with_sqlites_statistics_so_that_no_check_makes_an_index_of_its_own(self):
         tree = worked_tree(self, games=(GAME,))

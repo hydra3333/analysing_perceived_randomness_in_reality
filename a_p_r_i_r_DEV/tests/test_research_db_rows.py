@@ -129,13 +129,19 @@ class TheRowsOfAFinishedTree(ATreeOfBothGames):
 
     def test_a_missing_list_is_taken_for_not_due_only_beyond_the_pending_draw_and_where_the_job_recorded_none(self):
         variant, last = self.variant(GAME, A), LAST[GAME]
-        path = self.made / 'forecasts.jsonl'
-        listed = db_rows.not_due_yet(path, variant, GAME, {'forecasts': None, 'first_target': last + 2}, last)
+        paths = (self.made / 'forecasts.jsonl', self.made / 'scores.jsonl')
+        none_yet = {'forecasts': None, 'scores': None, 'first_target': last + 2}
+        listed = db_rows.not_due_yet(paths, variant, GAME, none_yet, last)
         self.assertEqual((listed.header['first_target'], listed.header['variant_fingerprint'], listed.lines),
                          (last + 2, variant.fingerprint, []))
-        for entry in (None, {'forecasts': None, 'first_target': last + 1},
-                      {'forecasts': [10, DIGEST], 'first_target': last + 2}):
-            self.assertIsNone(db_rows.not_due_yet(path, variant, GAME, entry, last), entry)
+        for entry in (None, {**none_yet, 'first_target': last + 1}, {**none_yet, 'forecasts': [10, DIGEST]},
+                      {**none_yet, 'scores': [0, DIGEST]}):
+            self.assertIsNone(db_rows.not_due_yet(paths, variant, GAME, entry, last), entry)
+        for path in paths:                  # a file that is there, even an empty one, is evidence and not "no list"
+            path.write_bytes(b'')
+            self.assertIsNone(db_rows.not_due_yet(paths, variant, GAME, none_yet, last), path.name)
+            path.unlink()
+        self.assertIsNotNone(db_rows.not_due_yet(paths, variant, GAME, none_yet, last))
         accepted = self.accepted(GAME)
         for which in (0, 1):
             self.list_of(GAME, 'TOY_A_V1', which)[0].unlink()
