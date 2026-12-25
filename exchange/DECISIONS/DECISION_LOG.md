@@ -32094,3 +32094,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `c39f3e1ea0e971063e13915a39c420f0155d16fba880e1dea05a4a4f7a78f435`.
 - **Waiting on the owner:** his GO for part B. Part C waits for Claude's reading of part B and his own GO.
 - Next numbers: EX_334 (Claude's); entry 1469; RAT-198; task T056.
+
+## 1469. THE RELEASE FOR PROD IS RELEASE_3900X_20261226_002644, THE ONE THE OWNER HAS (26 December 2026)
+
+- **HIS WORDS, 00:34,** to the question of a GO for part B on `RELEASE_3900X_20261225_224458`: "no. the only release I
+  have is RELEASE_3900X_20261226_002644.zip". So no GO was given for that name.
+- **What Claude can say of it:** its name dates it 00:26:44. Between the flag commit `bf36d828` (22:44, before the
+  release tried in QA) and now, Git shows no change under `a_p_r_i_r_DEV`, only records in `exchange/` and `doc/`,
+  which no release holds. So it should be the same software as the release QA has and the reviewer passed. **Not yet
+  confirmed:** its own words have not been seen. The helper shows them before anything is installed: engine
+  `821891e4459b`, updater `643fb965d5b3`, reporting `570792214c17`, root `bb83ba790363`, installer `9df9de8e0682`, 106
+  methods, DB 53 files `d3af6968f891`. All the same: the same approved software under a later name, and no new QA or
+  reading is needed for it. Any difference: answer N.
+- **The third step sheet's parts B and C** name this release and those words.
+- **Waiting on the owner:** his GO for part B, on this release.
+- Next numbers: EX_334 (Claude's); entry 1470; RAT-198; task T056.

@@ -1,6 +1,7 @@
 R-052 STAGE 6: THE FINAL WORDING IN BEFORE PROD. THE THIRD STEP SHEET.
 25 December 2026. PARTS A3 AND A4 ARE AUTHORISED: A3 by the owner's word of 22:09 ("Lets do it now"; decision log
-entry 1465), A4 by his word of 22:28 (entry 1466). BOTH WERE RUN; A4's release is the one for PROD (entry 1467).
+entry 1465), A4 by his word of 22:28 (entry 1466). BOTH WERE RUN; The release for PROD is named
+above part B.
 Parts B and C are not: each waits for his own GO. They take the place of parts B and C of the earlier sheets.
 
 Each command stands at the left edge. Type them one at a time.
@@ -64,10 +65,20 @@ DB_QUERY.bat POWERBALL examples\05_ranking_at_a_past_draw.sql
 STOP. Send me the screen. Then delete QA's older databases: each one is in every backup and makes it slower.
 
 
+THE RELEASE FOR PROD is the owner's RELEASE_3900X_20261226_002644.zip (entry 1469): the only one he has kept. Nothing
+under a_p_r_i_r_DEV changed in Git after the one tried in QA, so it should hold the same software. Its own words, shown
+before the second question, must say this; if any of it differs, answer N and send it:
+
+  parts: engine 821891e4459b..., updater 643fb965d5b3..., reporting 570792214c17..., root bb83ba790363...,
+         installer 9df9de8e0682...
+  methods: 106 named; 106 with their software
+  DB, the project's software: 53 files, fingerprint d3af6968f891...
+
+
 === PART B. PROD ON THE 3900X. NOT AUTHORISED YET. About 25 minutes ===
 
 BEFORE ANYTHING: no job running in PROD and no scheduled task about to start one. At the helper's first question, see
-that it names RELEASE_3900X_20261225_224458.zip and the target G:\a_p_r_i_r_PROD. If not, answer N and tell me.
+that it names RELEASE_3900X_20261226_002644.zip and the target G:\a_p_r_i_r_PROD. If not, answer N and tell me.
 
 D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat
 cd /d G:\a_p_r_i_r_PROD
@@ -85,12 +96,12 @@ STOP. Send me the plan and its ending, the last lines of Run_Reports.bat ALL, an
 
 === PART C. PROD ON THE i5. NOT AUTHORISED YET. About 1 hour or more ===
 
-Copy to the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer: RELEASE_3900X_20261225_224458.zip, and
+Copy to the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer: RELEASE_3900X_20261226_002644.zip, and
 E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\r052_trial\r052_trial.py
 Then, on the i5:
 
 BEFORE ANYTHING: no job running in the i5's PROD and no scheduled task about to start one. At the helper's first
-question, see that it names RELEASE_3900X_20261225_224458.zip and the target E:\a_p_r_i_r\a_p_r_i_r_PROD. If not, answer
+question, see that it names RELEASE_3900X_20261226_002644.zip and the target E:\a_p_r_i_r\a_p_r_i_r_PROD. If not, answer
 N and tell me. READ THE PLAN before the second Y: 53 DB files new, the engine the same, nothing calculated again. If
 it says otherwise, answer N and send it to me.
 
