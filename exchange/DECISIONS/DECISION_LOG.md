@@ -31655,3 +31655,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   corrections (`93f8cee0`, `7b9dac49`, `28f66942`), and the one difference from the ratified design (entry 1452).
 - **Open with the owner:** how the diagrams read to him on GitHub; stage 6, the release, on his own GO.
 - Next numbers: EX_334 (Claude's); entry 1455; RAT-198; task T056.
+
+## 1455. The reviewer's stage 5 review: CONDITIONAL PASS, one finding (S5-R1), corrected (25 December 2026)
+
+- **The review** (`e59e6f3b`, `exchange/ChatGPT_R052_Stage_5_Trial_And_Corrections_Review_20261225.md`), relayed by
+  the owner at 18:09: the trial's evidence accepted with its stated limits; S5-2 to S5-5 PASS; the words on
+  tickets, tracks and MR1 PASS. **S5-R1, MODERATE:** the rule for a variant with no forecast due yet (S5-1) looked at
+  the forecast identity alone, and a list file with no complete line reads as no list, so a recorded score file
+  could be passed over with no `source_file` row. It did not happen in the owner's trial.
+- **Claude's reading: right, and it was real.** On the code as it was, a build with an empty or a torn score file
+  that the identity recorded was built without a word. **Corrected (`eec0e4e8`, the database software only; coding
+  practices met):** the identity must record no forecast list and no score list, neither file may be there, and the
+  first target must lie beyond the pending draw; otherwise the build refuses on evidence. Tests of each condition
+  alone, and builds with such files planted, alone and with the identity made to record them. Both dictionaries
+  now say where three fields of `variant` come from when there is no list; the field reports are remade.
+- **Its optional points, taken:** `DB_SAVE.bat` shows its times for a save that was begun and failed; two wordings
+  of the guide ("in the long loops and check queries"; "No purchase is recorded or implied.").
+- **Evidence:** `exchange/CLAUDE_WEB_TOOLS/r052_stage5_corrections/what_was_run_S5_R1.txt` and `see_cases.py`:
+  17 test files, 343 tests, no failure on Linux (2 skipped, Windows only); the guards taken out one at a time and
+  together, and what failed. As the reviewer says, no further real-results trial, Windows task or whole suite.
+- **Its view on the difference from paper A** (statistics before the checks, entry 1452): a sensible refinement;
+  record it, and write it into paper A at its next ordinary revision; no fresh ratification. Recorded here as a
+  note for that revision: step 7 gathers statistics with `ANALYZE` before the checks; step 8 is kept.
+- **FOR THE OWNER'S WORD, before stage 5 closes** (the reviewer asks that he accept them): (1) statistics are
+  gathered before the checks; (2) `DB_QUERY.bat` shows each statement's time, but in a file of more than 100
+  statements only of those that return rows or take a second or more, which is narrower than his "yes" of entry
+  1447. And his look at the diagrams on GitHub.
+- **Then:** the reviewer's focused recheck of `eec0e4e8`; stage 5 closes. Stage 6 on his own GO: `Make_Installable.bat
+  DB`, one release, QA first, then each PROD, with the i5's measurements; INFRA need not be approved again.
+- **H-2 v145** (`6805fef7`, blurb `b461b390`) is in force in place of v144. SHA-256
+  `d2b18f5a7bc29d29f790b572d0d9788f0595fb3282c0c846a4a2e94acf888e39`; the blurb
+  `dc095f4f057afb02773ce051c4b4c06163415b46cf05425ab449f4bb0284a67d`.
+- Next numbers: EX_334 (Claude's); entry 1456; RAT-198; task T056.

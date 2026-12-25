@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 25 December 2026, 17:49 (entries 1116 to 1454: seven families released on 14 December; E_73 and
+**Last updated:** 25 December 2026, 18:19 (entries 1116 to 1455: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -33,8 +33,10 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   beside the database's in the dictionary; "ticket" stays, by your decision. You have run the second step sheet (all
   30 checks as expected) and TASK_T055 (PASS). One more finding from your build's times is corrected (S5-5: a slow
   check query, `7b9dac49`, entry 1452). Your third build shows it: 4 min 38 s, where it was 6 min 36 s (entry 1453).
-  You work on disk as your everyday way, memory when you want it (entry 1454). NEXT: the reviewer reads the
-  corrections (`93f8cee0`, `7b9dac49`, `28f66942`); its block was given on 25 December, 17:50. Yours: a look at the diagrams on GitHub. Stage 6, the
+  You work on disk as your everyday way, memory when you want it (entry 1454). The reviewer has read the corrections:
+  CONDITIONAL PASS, one finding (S5-R1), corrected (`eec0e4e8`, entry 1455). NEXT, YOURS: your word on two small
+  choices (statistics before the checks; each statement's time not shown in a file of over 100 statements unless it
+  answers or is slow), and a look at the diagrams on GitHub. Then the reviewer's recheck closes stage 5. Stage 6, the
   release, waits for your own GO;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
@@ -339,18 +341,18 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   (SHA-256 `e42c022b3fe17778bd28d5e259ba01df9557a1b09f482eaee9140e85be2b5fd3`) and its blurb beside it
   (SHA-256 `b8c666e6117bfb36151cf0693c8367ac92c1858454a5c7e3d9b55eb326134df9`).
   H-1 v136 (entry 1443) and earlier are history.
-- **For the reviewer: H-2 v144, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1444; commits `0fe0e218`, `9454c942`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v144_20261225.md`
-  (SHA-256 `4679728e1ec8104d99b34d38cec518271f55070d675104e184e65067e14fa027`) and its blurb beside it
-  (SHA-256 `711e8965dc90ad9b4d3c7c22b46b3775419c8cc27fcf8c2f32a00176831b9910`). H-2 v143 and earlier
+- **For the reviewer: H-2 v145, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1455; commits `6805fef7`, `b461b390`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v145_20261225.md`
+  (SHA-256 `d2b18f5a7bc29d29f790b572d0d9788f0595fb3282c0c846a4a2e94acf888e39`) and its blurb beside it
+  (SHA-256 `dc095f4f057afb02773ce051c4b4c06163415b46cf05425ab449f4bb0284a67d`). H-2 v144 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 (v144 at this writing; the present chat took over on 21 December).
+- A ChatGPT chat working from its own H-2 (v145 at this writing; the present chat took over on 21 December).
   It reads each commit from GitHub and runs nothing of the owner's; its reviews are static, checked by its own
   scratch calculations. It commits its own papers to `exchange/` and its H-2 files to `doc/HANDOVER/`; never edit
   its files. On 14 to 16 December it reviewed every specification, build and record put to it (RAT-172 to RAT-181,
@@ -377,4 +379,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1455; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1456; RAT-198; task T056. The decision log's last entry is the authority.
