@@ -31467,3 +31467,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (150 MB, 46 seconds): 11 seconds the science, 27 the reports, 8 the checks.
 - Nothing of the database software changes while the trial runs, so that one version is measured throughout.
 - Next numbers: EX_334 (Claude's); entry 1446; RAT-198; task T055.
+
+## 1446. Stage 5: the owner asks for start, end and elapsed times in the database commands (S5-4) (25 December 2026)
+
+- **FINDING S5-4, the owner's, at 15:38, his words:** "ok also perhaps a start datetime and end datetime (and computed
+  elapsed time 'ddd hh:mm:ss.hhh' ?) overall and for each feature in the loader ? Unsure if the same is possible for
+  the others eg DB_QUERY ?"
+- **Claude's answer: yes to both; it is small.** Put to him with a recommendation on each, and built only on his word:
+  `DB_BUILD.bat`: the start and end date and time and the elapsed time, for the whole build, for each game and for
+  each stage of the loader, on the screen (flushed, with S5-2) and in the build report. `DB_QUERY.bat`: the same for
+  the whole run, and the elapsed time after each statement, on the screen only, never in a saved answer or CSV file.
+  `DB_SAVE.bat`: for the whole run. `DB_OPEN.bat`: SQLite's shell has a timer of its own, which the start-up file can
+  switch on. `DB_PYTHON.bat`: left silent, since what it prints is his own program's.
+- These are the PC's clock times of a run, for his information. They are never a scientific axis and nothing is
+  ordered by them.
+- To be built after the trial with S5-1 to S5-3, through stage 4's review, before stage 6.
+- Next numbers: EX_334 (Claude's); entry 1447; RAT-198; task T055.
