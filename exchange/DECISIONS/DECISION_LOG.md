@@ -31376,3 +31376,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   so it keeps to the letter of the rule.
 - **Left for the owner's own hand, in the trial:** Ctrl+C in a long query, which no program can press for him.
 - Next numbers: EX_334 (Claude's); entry 1442; RAT-198; task T054.
+
+## 1442. TASK_T053: every Windows case passed; stopped at one unnamed skip; TASK_T054 closes that gap (25 Dec 2026)
+
+- **The report:** `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T053.md` (`594b6214`), relayed by the owner at 12:14.
+  **`RESULT: STOP at step 12`, and it stands as that.** Steps 1 to 11 were every one as expected; the suite ran 2036
+  tests in 1628 s with no failure and no error, but skipped 6 where the task allowed 5.
+- **Native Windows evidence now held** (Windows 11, Python 3.15.3, invented results, paths with spaces): all 27 cases.
+  The reviewer's three are among them: R05 and D02 to D04 (names that differ in case, a withdrawal, a junction), W06 (a
+  held CSV: code 4, one insertion, saved once), W09 (`ALL` holds a committed row that lay only in the companion file),
+  with R03 and R04 (the first DB approval; an edit of the guide leaves INFRA as it was). So are the two that could not
+  be rehearsed under Wine: R06 (a folder that may not be listed) and D04 (the junction).
+- **The sixth skip was Claude's oversight, and it showed a real gap.** The test that a list is never followed through a
+  link asked for symbolic links, which this Windows account may not make, so the rule had never been tried on Windows.
+  The test now makes a junction, as the project's other tests do; a link to a file is a test by itself (`b151783a`, one
+  test file; 2037 tests now). The planted faults in both of the reader's two checks are caught, on Linux.
+- **TASK_T054** (about two minutes) runs that one test file on Windows. TASK_T053 need not be run again: only
+  that test file has changed since.
+- **`Make_Installable.bat INFRA`:** every installer case of T053 passed, and TASK_T054 touches no file INFRA covers.
+  Claude's advice: once, after the reviewer's recheck of the manual, since a correction there would undo it.
+- Next numbers: EX_334 (Claude's); entry 1443; RAT-198; task T055.
