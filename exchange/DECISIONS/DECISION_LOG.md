@@ -31483,3 +31483,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   ordered by them.
 - To be built after the trial with S5-1 to S5-3, through stage 4's review, before stage 6.
 - Next numbers: EX_334 (Claude's); entry 1447; RAT-198; task T055.
+
+## 1447. The owner's yes to the times in the database commands, as recommended (S5-4) (25 December 2026)
+
+- **His words, at 15:40: "yes to recommendations".** So, as put to him (entry 1446): `DB_BUILD.bat` shows the start and
+  end date and time and the elapsed time for the whole build, for each game and for each stage of the loader, on the
+  screen as it goes and in the build report; `DB_QUERY.bat` the same for the whole run, and the elapsed time after
+  each statement, on the screen only, never in a saved answer or CSV file; `DB_SAVE.bat` for the whole run;
+  `DB_OPEN.bat` switches on the SQLite shell's own timer in its start-up file (`.timer off` turns it off);
+  `DB_PYTHON.bat` stays silent. Elapsed time as he wrote it, `ddd hh:mm:ss.hhh`; dates and times in the PC's local
+  time.
+- Built after the trial with S5-1 to S5-3, through stage 4's review, before stage 6. Nothing of the database software
+  changes while the trial runs.
+- Next numbers: EX_334 (Claude's); entry 1448; RAT-198; task T055.
