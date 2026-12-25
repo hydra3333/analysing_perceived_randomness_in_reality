@@ -212,7 +212,7 @@ Primary key (rsv_version); also unique: (rsv_version, rsv_master_sha256).
 
 ### `draw`
 
-A table; its fields begin `drw_`. **One row is** a draw, from the game's first through N + 1.
+A table; its fields begin `drw_`. **One row is** a draw record, from the game's first through N + 1.
 Primary key (drw_number).
 Referred to by: `build` (R02), `drawn_number` (R05), `forecast` (R08), `report_endpoint` (R17), `track_ranking` (R19),
 `method_ranking` (R22), `hit_rate` (R25), `ov1_line` (R30), `source_file` (R37).
@@ -224,7 +224,7 @@ Referred to by: `build` (R02), `drawn_number` (R05), `forecast` (R08), `report_e
 
 ### `drawn_number`
 
-A table; its fields begin `dnm_`. **One row is** a number drawn at a draw, in its drawn order within its kind.
+A table; its fields begin `dnm_`. **One row is** an official drawn number, in its drawn order within its kind.
 Primary key (dnm_drw_number, dnm_role, dnm_drawn_order); also unique: (dnm_drw_number, dnm_bar_id, dnm_number).
 Refers to: R05, (dnm_drw_number) = `draw` (drw_number); R06, (dnm_bar_id) = `barrel` (bar_id).
 Rules across its fields: `dnm_is_supplementary = (dnm_role = 'SUPPLEMENTARY')`; `dnm_is_powerball = (dnm_role =
@@ -251,7 +251,7 @@ WHEN 'SUPPLEMENTARY' THEN 3 ELSE 1 END`.
 
 ### `variant`
 
-A table; its fields begin `var_`. **One row is** an active variant that supports this game.
+A table; its fields begin `var_`. **One row is** an active per-method variant that supports this game.
 Primary key (var_identity); also unique: (var_family, var_name).
 Referred to by: `variant_game` (R07), `forecast` (R09), `track_result` (R21), `method_result` (R24), `hit_rate` (R26),
 `source_file` (R36).
@@ -303,7 +303,7 @@ Refers to: R07, (vgm_var_identity) = `variant` (var_identity).
 
 ### `forecast`
 
-A table; its fields begin `fct_`. **One row is** a TARGET line: a variant's answer for a draw.
+A table; its fields begin `fct_`. **One row is** a TARGET line: a variant's prediction for a draw, or why none.
 Primary key (fct_drw_number, fct_var_identity).
 Refers to: R08, (fct_drw_number) = `draw` (drw_number); R09, (fct_var_identity) = `variant` (var_identity).
 Referred to by: `forecast_number` (R11), `scoring` (R13).
@@ -338,7 +338,7 @@ Rules across its fields: `(fct_status = 'FORECAST') = (fct_reason IS NULL)`.
 
 ### `forecast_number`
 
-A table; its fields begin `fnm_`. **One row is** a number of a barrel in a FORECAST.
+A table; its fields begin `fnm_`. **One row is** any number of a barrel, with its score and place in a FORECAST.
 Primary key (fnm_drw_number, fnm_var_identity, fnm_bar_id, fnm_number); also unique: (fnm_drw_number,
 fnm_var_identity, fnm_bar_id, fnm_frozen_place).
 Refers to: R10, (fnm_bar_id) = `barrel` (bar_id); R11, (fnm_drw_number, fnm_var_identity) = `forecast`
@@ -356,7 +356,7 @@ Referred to by: `ticket_number` (R12).
 
 ### `ticket_number`
 
-A table; its fields begin `tkn_`. **One row is** a number of a TOP or a WORST ticket.
+A table; its fields begin `tkn_`. **One row is** a predicted number: of a TOP or a WORST ticket (a prediction).
 Primary key (tkn_drw_number, tkn_var_identity, tkn_bar_id, tkn_type, tkn_position); also unique: (tkn_drw_number,
 tkn_var_identity, tkn_bar_id, tkn_type, tkn_number).
 Refers to: R12, (tkn_drw_number, tkn_var_identity, tkn_bar_id, tkn_number) = `forecast_number` (fnm_drw_number,
@@ -374,7 +374,7 @@ fnm_var_identity, fnm_bar_id, fnm_number).
 
 ### `scoring`
 
-A table; its fields begin `scg_`. **One row is** a SCORE line: a FORECAST scored against its draw.
+A table; its fields begin `scg_`. **One row is** a SCORE line: a FORECAST (prediction) scored against its draw.
 Primary key (scg_drw_number, scg_var_identity).
 Refers to: R13, (scg_drw_number, scg_var_identity) = `forecast` (fct_drw_number, fct_var_identity).
 Referred to by: `ticket_result` (R14), `method_draw_figure` (R16).
@@ -392,7 +392,7 @@ Referred to by: `ticket_result` (R14), `method_draw_figure` (R16).
 
 ### `ticket_result`
 
-A table; its fields begin `tkr_`. **One row is** a scored ticket: the owner's draw, method and type key.
+A table; its fields begin `tkr_`. **One row is** how a TOP or a WORST ticket (a prediction) did at its draw.
 Primary key (tkr_drw_number, tkr_var_identity, tkr_type).
 Refers to: R14, (tkr_drw_number, tkr_var_identity) = `scoring` (scg_drw_number, scg_var_identity).
 
@@ -549,7 +549,7 @@ Referred to by: `track_result` (R20).
 
 ### `track_result`
 
-A table; its fields begin `trk_`. **One row is** a track as reported through a draw: draw, method and type; WIDE.
+A table; its fields begin `trk_`. **One row is** a track (its TOP or WORST tickets) through a draw; WIDE.
 Primary key (trk_drw_number, trk_var_identity, trk_type).
 Refers to: R20, (trk_drw_number) = `track_ranking` (trr_drw_number); R21, (trk_var_identity) = `variant`
 (var_identity).
@@ -976,7 +976,7 @@ Referred to by: `method_result` (R23).
 
 ### `method_result`
 
-A table; its fields begin `mth_`. **One row is** a whole method as reported through a draw; WIDE.
+A table; its fields begin `mth_`. **One row is** a whole method (TOP and WORST together) through a draw; WIDE.
 Primary key (mth_drw_number, mth_var_identity).
 Refers to: R23, (mth_drw_number) = `method_ranking` (mtr_drw_number); R24, (mth_var_identity) = `variant`
 (var_identity).
@@ -1408,7 +1408,7 @@ Refers to: R38, (dic_table) = `supplied_object` (sob_name).
 
 ### `v_draw_wide`
 
-A view; its fields begin `vdw_`. **One row is** a draw on one row, its numbers as drawn.
+A view; its fields begin `vdw_`. **One row is** a draw record on one row, with its official as-drawn numbers.
 Its own key: (vdw_drw_number). Reads: draw, drawn_number. Rows: every draw, a pending one too, with its numbers
 gathered onto the one row.
 
@@ -1428,7 +1428,7 @@ gathered onto the one row.
 
 ### `v_draw_sorted`
 
-A view; its fields begin `vds_`. **One row is** a main number of a draw, in rising order, as a score line has them.
+A view; its fields begin `vds_`. **One row is** a drawn main number, in rising order, as a score line has them.
 Its own key: (vds_drw_number, vds_sorted_place). Reads: drawn_number. Rows: the main numbers only, numbered in rising
 order within a draw.
 
@@ -1439,7 +1439,7 @@ order within a draw.
 
 ### `v_target_coverage`
 
-A view; its fields begin `vtc_`. **One row is** every variant at every draw: what is there, and what should be.
+A view; its fields begin `vtc_`. **One row is** every variant at every draw: its prediction, or a hole, or not due.
 Its own key: (vtc_drw_number, vtc_var_identity). Reads: variant, draw, forecast, scoring. Rows: EVERY pair of an
 included variant and a draw, with its forecast and its scoring joined on where they exist; nothing is left out, so the
 rows are the variants times the draws.
@@ -1451,7 +1451,7 @@ rows are the variants times the draws.
 
 ### `v_forecast_number_hit`
 
-A view; its fields begin `vfh_`. **One row is** every number of every FORECAST, and what the draw made of it.
+A view; its fields begin `vfh_`. **One row is** every number of every FORECAST, and whether it was drawn.
 Its own key: (vfh_drw_number, vfh_var_identity, vfh_bar_id, vfh_number). Reads: forecast_number, draw, drawn_number.
 Rows: every number of every FORECAST, with the drawn numbers joined on twice (as a number of its own barrel; as a
 supplementary); neither join can match more than one row.
@@ -1468,7 +1468,7 @@ supplementary); neither join can match more than one row.
 
 ### `v_ticket_number_hit`
 
-A view; its fields begin `vth_`. **One row is** a number of a TOP or WORST ticket, in its order, and its hit.
+A view; its fields begin `vth_`. **One row is** a predicted number of a TOP or WORST ticket, in order, and its hit.
 Its own key: (vth_drw_number, vth_var_identity, vth_bar_id, vth_type, vth_position). Reads: ticket_number,
 v_forecast_number_hit. Rows: every number of every ticket, in its order.
 
@@ -1502,7 +1502,7 @@ every FORECAST, ranked within its forecast and barrel.
 
 ### `v_track_division_running`
 
-A view; its fields begin `vdr_`. **One row is** a track at one of its scored draws, and a division: wins SO FAR.
+A view; its fields begin `vdr_`. **One row is** a track (TOPs or WORSTs) at a draw, by division: wins SO FAR.
 Its own key: (vdr_var_identity, vdr_type, vdr_drw_number, vdr_dvn_number). Reads: ticket_result, division. Rows: every
 scored ticket with every division of the game, counted in draw order within the track: each row counts that draw and
 earlier ones, never later. The scored tickets are multiplied by the divisions.
@@ -1521,7 +1521,7 @@ earlier ones, never later. The scored tickets are multiplied by the divisions.
 
 ### `v_track_running`
 
-A view; its fields begin `vtr_`. **One row is** a track at one of its scored draws: its hits so far, less luck.
+A view; its fields begin `vtr_`. **One row is** a track (TOPs or WORSTs) at a scored draw: hits so far, less luck.
 Its own key: (vtr_var_identity, vtr_type, vtr_drw_number). Reads: ticket_result, barrel. Rows: every scored ticket,
 added up in draw order within its track.
 
@@ -1539,7 +1539,7 @@ added up in draw order within its track.
 
 ### `v_track_measure`
 
-A view; its fields begin `vtm_`. **One row is** a track, a draw and a measure: the tall form of the values.
+A view; its fields begin `vtm_`. **One row is** a track (TOPs or WORSTs), a draw and a measure: tall values.
 Its own key: (vtm_drw_number, vtm_var_identity, vtm_type, vtm_mea_id). Reads: track_result. Rows: the rows of the wide
 table times the tested measures.
 
@@ -1593,7 +1593,7 @@ table times the tested measures.
 
 ### `v_track_rank`
 
-A view; its fields begin `vtk_`. **One row is** a track, a draw and a SORT: its reported rank and tags.
+A view; its fields begin `vtk_`. **One row is** a track (TOPs or WORSTs), a draw and a SORT: its rank and tags.
 Its own key: (vtk_drw_number, vtk_var_identity, vtk_type, vtk_srt_id). Reads: track_result. Rows: the rows of the wide
 table times the SORTS: a measure with three sorts gives three rows, which is why ranks are kept out of
 v_track_measure.
@@ -1611,7 +1611,7 @@ v_track_measure.
 
 ### `v_method_measure`
 
-A view; its fields begin `vmm_`. **One row is** a whole method, a draw and a measure: the tall form of the values.
+A view; its fields begin `vmm_`. **One row is** a whole method (TOP and WORST), a draw and a measure: tall values.
 Its own key: (vmm_drw_number, vmm_var_identity, vmm_mea_id). Reads: method_result. Rows: the rows of the wide table
 times the measures of a whole method.
 
@@ -1666,7 +1666,7 @@ times the measures of a whole method.
 
 ### `v_method_rank`
 
-A view; its fields begin `vmk_`. **One row is** a whole method, a draw and a SORT: its reported rank and tags.
+A view; its fields begin `vmk_`. **One row is** a whole method (TOP and WORST), a draw and a SORT: rank and tags.
 Its own key: (vmk_drw_number, vmk_var_identity, vmk_srt_id). Reads: method_result. Rows: the rows of the wide table
 times the sorts of a whole method.
 
@@ -1681,7 +1681,7 @@ times the sorts of a whole method.
 
 ### `v_at_a_glance_counts`
 
-A view; its fields begin `vag_`. **One row is** a track through a draw: how many of its tests stand at 2 or beyond.
+A view; its fields begin `vag_`. **One row is** a track (TOPs or WORSTs) through a draw: its tests at 2 or beyond.
 Its own key: (vag_drw_number, vag_var_identity, vag_type). Reads: v_track_measure, measure. Rows: the tall view's rows
 of TESTED measures, gathered to one row a track and draw.
 

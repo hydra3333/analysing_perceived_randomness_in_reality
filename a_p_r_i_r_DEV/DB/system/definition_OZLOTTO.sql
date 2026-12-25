@@ -138,12 +138,12 @@ CREATE TABLE results_version (                -- rsv: a line of the results ledg
     UNIQUE (rsv_version, rsv_master_sha256)
 ) STRICT, WITHOUT ROWID;
 
-CREATE TABLE draw (                           -- drw: a draw, from the game's first through N + 1
+CREATE TABLE draw (                           -- drw: a draw record, from the game's first through N + 1
     drw_number                    INTEGER NOT NULL PRIMARY KEY CHECK (drw_number > 0),
     drw_has_drawn_results         INTEGER NOT NULL CHECK (drw_has_drawn_results IN (0, 1))   -- the owner's stored field
 ) STRICT, WITHOUT ROWID;
 
-CREATE TABLE drawn_number (                   -- dnm: a number drawn at a draw, in its drawn order within its kind
+CREATE TABLE drawn_number (                   -- dnm: an official drawn number, in its drawn order within its kind
     dnm_drw_number                INTEGER NOT NULL REFERENCES draw (drw_number),
     dnm_role                      TEXT    NOT NULL CHECK (dnm_role IN ('MAIN', 'POWERBALL', 'SUPPLEMENTARY')),
     dnm_drawn_order               INTEGER NOT NULL CHECK (dnm_drawn_order >= 1),   -- within its kind: the last CHECK
@@ -161,7 +161,7 @@ CREATE TABLE drawn_number (                   -- dnm: a number drawn at a draw, 
 
 -- ---------------------------------------------------------------- C. the variants (active ones only)
 
-CREATE TABLE variant (                        -- var: an active variant that supports this game
+CREATE TABLE variant (                        -- var: an active per-method variant that supports this game
     var_identity                  TEXT    NOT NULL PRIMARY KEY,          -- family/variant, as the reports' "line"
     var_family                    TEXT    NOT NULL,
     var_name                      TEXT    NOT NULL,
@@ -190,7 +190,7 @@ CREATE TABLE variant_game (                   -- vgm: a game a variant's declara
 
 -- ---------------------------------------------------------------- D. forecasts and what became of them
 
-CREATE TABLE forecast (                       -- fct: a TARGET line: a variant's answer for a draw
+CREATE TABLE forecast (                       -- fct: a TARGET line: a variant's prediction for a draw, or why none
     fct_drw_number                INTEGER NOT NULL REFERENCES draw (drw_number),
     fct_var_identity              TEXT    NOT NULL REFERENCES variant (var_identity),
     fct_status                    TEXT    NOT NULL CHECK (fct_status IN ('FORECAST', 'NO_FORECAST')),
@@ -211,7 +211,7 @@ CREATE TABLE forecast (                       -- fct: a TARGET line: a variant's
     CHECK ((fct_status = 'FORECAST') = (fct_reason IS NULL))
 ) STRICT, WITHOUT ROWID;
 
-CREATE TABLE forecast_number (                -- fnm: a number of a barrel in a FORECAST
+CREATE TABLE forecast_number (                -- fnm: any number of a barrel, with its score and place in a FORECAST
     fnm_drw_number                INTEGER NOT NULL,
     fnm_var_identity              TEXT    NOT NULL,
     fnm_bar_id                    TEXT    NOT NULL REFERENCES barrel (bar_id),
@@ -223,7 +223,7 @@ CREATE TABLE forecast_number (                -- fnm: a number of a barrel in a 
     FOREIGN KEY (fnm_drw_number, fnm_var_identity) REFERENCES forecast (fct_drw_number, fct_var_identity)
 ) STRICT, WITHOUT ROWID;
 
-CREATE TABLE ticket_number (                  -- tkn: a number of a TOP or a WORST ticket
+CREATE TABLE ticket_number (                  -- tkn: a predicted number: of a TOP or a WORST ticket (a prediction)
     tkn_drw_number                INTEGER NOT NULL,
     tkn_var_identity              TEXT    NOT NULL,
     tkn_bar_id                    TEXT    NOT NULL,
@@ -236,7 +236,7 @@ CREATE TABLE ticket_number (                  -- tkn: a number of a TOP or a WOR
         REFERENCES forecast_number (fnm_drw_number, fnm_var_identity, fnm_bar_id, fnm_number)
 ) STRICT, WITHOUT ROWID;
 
-CREATE TABLE scoring (                        -- scg: a SCORE line: a FORECAST scored against its draw
+CREATE TABLE scoring (                        -- scg: a SCORE line: a FORECAST (prediction) scored against its draw
     scg_drw_number                INTEGER NOT NULL,
     scg_var_identity              TEXT    NOT NULL,
     scg_fct_content_digest        TEXT    NOT NULL,
@@ -249,7 +249,7 @@ CREATE TABLE scoring (                        -- scg: a SCORE line: a FORECAST s
     FOREIGN KEY (scg_drw_number, scg_var_identity) REFERENCES forecast (fct_drw_number, fct_var_identity)
 ) STRICT, WITHOUT ROWID;
 
-CREATE TABLE ticket_result (                  -- tkr: a scored ticket: the owner's draw, method and type key
+CREATE TABLE ticket_result (                  -- tkr: how a TOP or a WORST ticket (a prediction) did at its draw
     tkr_drw_number                INTEGER NOT NULL,
     tkr_var_identity              TEXT    NOT NULL,
     tkr_type                      TEXT    NOT NULL CHECK (tkr_type IN ('TOP', 'WORST')),
@@ -340,7 +340,7 @@ CREATE TABLE track_ranking (                  -- trr: a track CSV's own facts: o
 ) STRICT, WITHOUT ROWID;
 
 -- GENERATED: BEGIN track_result (made by deploy/db_definitions.py; never edited by hand)
-CREATE TABLE track_result (                   -- trk: a track as reported through a draw: draw, method and type; WIDE
+CREATE TABLE track_result (                   -- trk: a track (its TOP or WORST tickets) through a draw; WIDE
     trk_drw_number                INTEGER NOT NULL REFERENCES track_ranking (trr_drw_number),
     trk_var_identity              TEXT    NOT NULL REFERENCES variant (var_identity),
     trk_type                      TEXT    NOT NULL CHECK (trk_type IN ('TOP', 'WORST')),
@@ -810,7 +810,7 @@ CREATE TABLE method_ranking (                 -- mtr: a methods CSV's own facts:
 ) STRICT, WITHOUT ROWID;
 
 -- GENERATED: BEGIN method_result (made by deploy/db_definitions.py; never edited by hand)
-CREATE TABLE method_result (                  -- mth: a whole method as reported through a draw; WIDE
+CREATE TABLE method_result (                  -- mth: a whole method (TOP and WORST together) through a draw; WIDE
     mth_drw_number                INTEGER NOT NULL REFERENCES method_ranking (mtr_drw_number),
     mth_var_identity              TEXT    NOT NULL REFERENCES variant (var_identity),
     mth_scored                    INTEGER NOT NULL,                           -- MTH: scored
@@ -1075,7 +1075,7 @@ CREATE TABLE dictionary (                     -- dic: a field of a supplied tabl
 -- place is its drawn order WITHIN ITS KIND (the mains 1 to 7; the supplementaries 1 to 3): no order across
 -- the kinds is recorded or implied. Every number is NULL at the pending draw.
 
-CREATE VIEW v_draw_wide AS                    -- vdw: a draw on one row, its numbers as drawn
+CREATE VIEW v_draw_wide AS                    -- vdw: a draw record on one row, with its official as-drawn numbers
 SELECT drw_number AS vdw_drw_number, drw_has_drawn_results AS vdw_has_drawn_results,
        max(CASE WHEN dnm_role = 'MAIN' AND dnm_drawn_order = 1 THEN dnm_number END) AS vdw_as_drawn_ball_1,
        max(CASE WHEN dnm_role = 'MAIN' AND dnm_drawn_order = 2 THEN dnm_number END) AS vdw_as_drawn_ball_2,
@@ -1094,13 +1094,13 @@ FROM draw
 LEFT JOIN drawn_number ON dnm_drw_number = drw_number
 GROUP BY drw_number;
 
-CREATE VIEW v_draw_sorted AS                  -- vds: a main number of a draw, in rising order, as a score line has them
+CREATE VIEW v_draw_sorted AS                  -- vds: a drawn main number, in rising order, as a score line has them
 SELECT dnm_drw_number AS vds_drw_number,
        row_number() OVER (PARTITION BY dnm_drw_number ORDER BY dnm_number) AS vds_sorted_place,
        dnm_number AS vds_number
 FROM drawn_number WHERE dnm_role = 'MAIN';
 
-CREATE VIEW v_target_coverage AS              -- vtc: every variant at every draw: what is there, and what should be
+CREATE VIEW v_target_coverage AS              -- vtc: every variant at every draw: its prediction, or a hole, or not due
 SELECT drw_number AS vtc_drw_number, var_identity AS vtc_var_identity,
        CASE WHEN drw_number < var_first_target_drw_number THEN
                  CASE WHEN fct_drw_number IS NULL THEN 'not yet due'
@@ -1119,7 +1119,7 @@ CROSS JOIN draw
 LEFT JOIN forecast ON fct_drw_number = drw_number AND fct_var_identity = var_identity
 LEFT JOIN scoring ON scg_drw_number = drw_number AND scg_var_identity = var_identity;
 
-CREATE VIEW v_forecast_number_hit AS          -- vfh: every number of every FORECAST, and what the draw made of it
+CREATE VIEW v_forecast_number_hit AS          -- vfh: every number of every FORECAST, and whether it was drawn
 SELECT fnm_drw_number AS vfh_drw_number, fnm_var_identity AS vfh_var_identity, fnm_bar_id AS vfh_bar_id,
        fnm_number AS vfh_number, fnm_frozen_place AS vfh_frozen_place,
        CASE WHEN drw_has_drawn_results = 0 THEN NULL
@@ -1133,7 +1133,7 @@ LEFT JOIN drawn_number AS own ON own.dnm_drw_number = fnm_drw_number AND own.dnm
 LEFT JOIN drawn_number AS sup ON sup.dnm_drw_number = fnm_drw_number AND sup.dnm_bar_id = fnm_bar_id
                              AND sup.dnm_number = fnm_number AND sup.dnm_is_supplementary = 1;
 
-CREATE VIEW v_ticket_number_hit AS            -- vth: a number of a TOP or WORST ticket, in its order, and its hit
+CREATE VIEW v_ticket_number_hit AS            -- vth: a predicted number of a TOP or WORST ticket, in order, and its hit
 SELECT tkn_drw_number AS vth_drw_number, tkn_var_identity AS vth_var_identity, tkn_bar_id AS vth_bar_id,
        tkn_type AS vth_type, tkn_position AS vth_position, tkn_number AS vth_number,
        vfh_was_drawn AS vth_was_drawn, vfh_supplementary_drawn_order AS vth_supplementary_drawn_order
@@ -1149,7 +1149,7 @@ FROM forecast_number
 WINDOW by_score AS (PARTITION BY fnm_drw_number, fnm_var_identity, fnm_bar_id ORDER BY fnm_forecast_score DESC),
        tied AS (PARTITION BY fnm_drw_number, fnm_var_identity, fnm_bar_id, fnm_forecast_score);
 
-CREATE VIEW v_track_division_running AS       -- vdr: a track at one of its scored draws, and a division: wins SO FAR
+CREATE VIEW v_track_division_running AS       -- vdr: a track (TOPs or WORSTs) at a draw, by division: wins SO FAR
 SELECT tkr_var_identity AS vdr_var_identity, tkr_type AS vdr_type, tkr_drw_number AS vdr_drw_number,
        dvn_number AS vdr_dvn_number,
        count(*) OVER so_far AS vdr_scored_so_far,
@@ -1158,7 +1158,7 @@ FROM ticket_result
 CROSS JOIN division
 WINDOW so_far AS (PARTITION BY tkr_var_identity, tkr_type, dvn_number ORDER BY tkr_drw_number);
 
-CREATE VIEW v_track_running AS                -- vtr: a track at one of its scored draws: its hits so far, less luck
+CREATE VIEW v_track_running AS                -- vtr: a track (TOPs or WORSTs) at a scored draw: hits so far, less luck
 SELECT tkr_var_identity AS vtr_var_identity, tkr_type AS vtr_type, tkr_drw_number AS vtr_drw_number,
        tkr_main_matches AS vtr_main_matches,
        count(*) OVER so_far AS vtr_scored_so_far,
@@ -1173,7 +1173,7 @@ FROM ticket_result
 WINDOW so_far AS (PARTITION BY tkr_var_identity, tkr_type ORDER BY tkr_drw_number);
 
 -- GENERATED: BEGIN v_track_measure (made by deploy/db_definitions.py; never edited by hand)
-CREATE VIEW v_track_measure AS                -- vtm: a track, a draw and a measure: the tall form of the values
+CREATE VIEW v_track_measure AS                -- vtm: a track (TOPs or WORSTs), a draw and a measure: tall values
 SELECT trk_drw_number AS vtm_drw_number, trk_var_identity AS vtm_var_identity, trk_type AS vtm_type,
        'MR1' AS vtm_mea_id, trk_MR1_observed AS vtm_observed, trk_MR1_expected AS vtm_expected,
        trk_MR1_kind AS vtm_kind, trk_MR1_P_up_low AS vtm_P_up_low, trk_MR1_P_up_high AS vtm_P_up_high,
@@ -1325,7 +1325,7 @@ FROM track_result;
 -- GENERATED: END v_track_measure
 
 -- GENERATED: BEGIN v_track_rank (made by deploy/db_definitions.py; never edited by hand)
-CREATE VIEW v_track_rank AS                   -- vtk: a track, a draw and a SORT: its reported rank and tags
+CREATE VIEW v_track_rank AS                   -- vtk: a track (TOPs or WORSTs), a draw and a SORT: its rank and tags
 SELECT trk_drw_number AS vtk_drw_number, trk_var_identity AS vtk_var_identity, trk_type AS vtk_type,
        'MR0' AS vtk_srt_id, trk_RANKING_MR0 AS vtk_rank, trk_RANKTAGS_MR0 AS vtk_tags
 FROM track_result
@@ -1411,7 +1411,7 @@ FROM track_result;
 -- GENERATED: END v_track_rank
 
 -- GENERATED: BEGIN v_method_measure (made by deploy/db_definitions.py; never edited by hand)
-CREATE VIEW v_method_measure AS               -- vmm: a whole method, a draw and a measure: the tall form of the values
+CREATE VIEW v_method_measure AS               -- vmm: a whole method (TOP and WORST), a draw and a measure: tall values
 SELECT mth_drw_number AS vmm_drw_number, mth_var_identity AS vmm_var_identity, 'MR5.MAIN' AS vmm_mea_id,
        mth_MR5_MAIN_observed_a_draw AS vmm_observed_a_draw, mth_MR5_MAIN_expected_a_draw AS vmm_expected_a_draw,
        mth_MR5_MAIN_excess AS vmm_excess, mth_MR5_MAIN_kind AS vmm_kind, mth_MR5_MAIN_P_up_low AS vmm_P_up_low,
@@ -1454,7 +1454,7 @@ FROM method_result;
 -- GENERATED: END v_method_measure
 
 -- GENERATED: BEGIN v_method_rank (made by deploy/db_definitions.py; never edited by hand)
-CREATE VIEW v_method_rank AS                  -- vmk: a whole method, a draw and a SORT: its reported rank and tags
+CREATE VIEW v_method_rank AS                  -- vmk: a whole method (TOP and WORST), a draw and a SORT: rank and tags
 SELECT mth_drw_number AS vmk_drw_number, mth_var_identity AS vmk_var_identity, 'MR5.MAIN.RAW' AS vmk_srt_id,
        mth_RANKING_MR5_MAIN_RAW AS vmk_rank, mth_RANKTAGS_MR5_MAIN_RAW AS vmk_tags
 FROM method_result
@@ -1487,7 +1487,7 @@ SELECT mth_drw_number, mth_var_identity, 'MR11.MAIN.Z', mth_RANKING_MR11_MAIN_Z,
 FROM method_result;
 -- GENERATED: END v_method_rank
 
-CREATE VIEW v_at_a_glance_counts AS           -- vag: a track through a draw: how many of its tests stand at 2 or beyond
+CREATE VIEW v_at_a_glance_counts AS           -- vag: a track (TOPs or WORSTs) through a draw: its tests at 2 or beyond
 SELECT vtm_drw_number AS vag_drw_number, vtm_var_identity AS vag_var_identity, vtm_type AS vag_type,
        count(vtm_Z_low) AS vag_tests_with_z,
        coalesce(sum(vtm_Z_low >= 2), 0) AS vag_tests_at_plus_2,

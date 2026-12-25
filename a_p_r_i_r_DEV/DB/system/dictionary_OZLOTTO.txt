@@ -143,12 +143,12 @@ rsv_added_last_drw_number | IN | ledger: added_last | the last draw it added |  
 rsv_is_latest | LOADER | ledger | 1 for the last line, the only one checked against the results file; earlier lines are
     evidence as found
 
-@ draw | drw | a draw, from the game's first through N + 1
+@ draw | drw | a draw record, from the game's first through N + 1
 drw_number | IN | results; N + 1 by the loader | a draw: the only scientific time axis (the owner's "draw record",
     whether drawn or yet to be drawn)
 drw_has_drawn_results | LOADER | results against N | 1 through N; 0 for N + 1, which is pending (the owner's field)
 
-@ drawn_number | dnm | a number drawn at a draw, in its drawn order within its kind
+@ drawn_number | dnm | an official drawn number, in its drawn order within its kind
 dnm_drw_number | IN | results | the draw
 dnm_role | IN | results | MAIN, POWERBALL or SUPPLEMENTARY
 dnm_drawn_order | IN | results | its place in the published order of its own kind (the mains 1 to 7; Oz Lotto's
@@ -161,7 +161,7 @@ dnm_bar_id | LOADER | the role | the barrel it came from: a supplementary comes 
 dnm_number | IN | results | the number drawn (the owner's "official as-drawn draw results"; never a predicted number,
     which is in ticket_number)
 
-@ variant | var | an active variant that supports this game
+@ variant | var | an active per-method variant that supports this game
 var_identity | IN | DECL | family/variant: the same in every build and tree (the owner's "per-method variant" and its
     unique key)
 var_family | IN | DECL: family | the family
@@ -192,7 +192,7 @@ vgm_var_identity | IN | DECL | the variant
 vgm_game | IN | DECL: games | a game its declaration supports (either game, whichever database this is)
 vgm_minimum_earlier_draws | IN | DECL: minimum_earlier_draws | the earlier draws it needs in that game | draws
 
-@ forecast | fct | a TARGET line: a variant's answer for a draw
+@ forecast | fct | a TARGET line: a variant's prediction for a draw, or why none
 fct_drw_number | IN | T: target | the draw the forecast is for
 fct_var_identity | IN | T: family, variant | the variant
 fct_status | IN | T: status | FORECAST or NO_FORECAST. A forecast is a variant's prediction for a draw: its ranking
@@ -215,7 +215,7 @@ fct_rerun_name | IN | TE: rerun | the name of a historical walk-forward rerun th
     research/game_state.py; no program in the tree writes it today |  | not written by a rerun: every line of today's
     job
 
-@ forecast_number | fnm | a number of a barrel in a FORECAST
+@ forecast_number | fnm | any number of a barrel, with its score and place in a FORECAST
 fnm_drw_number | IN | T | the draw
 fnm_var_identity | IN | T | the variant
 fnm_bar_id | IN | T: barrels | the barrel
@@ -225,7 +225,7 @@ fnm_forecast_score | IN | T: barrels.<barrel>.scores | the method's own score of
 fnm_frozen_place | IN | T: barrels.<barrel>.ranking, its order | the number's place in the stored ranking, 1 the best;
     ties were broken once and are frozen | a place
 
-@ ticket_number | tkn | a number of a TOP or a WORST ticket
+@ ticket_number | tkn | a predicted number: of a TOP or a WORST ticket (a prediction)
 tkn_drw_number | IN | T | the draw
 tkn_var_identity | IN | T | the variant
 tkn_bar_id | IN | T | the barrel
@@ -235,7 +235,7 @@ tkn_position | IN | T: its order in top or worst | the number's place in the tic
     last place backwards
 tkn_number | IN | T: top, worst | the number: one of the owner's "predicted numbers"
 
-@ scoring | scg | a SCORE line: a FORECAST scored against its draw
+@ scoring | scg | a SCORE line: a FORECAST (prediction) scored against its draw
 scg_drw_number | IN | S: target | the draw whose prediction was scored against its official results
 scg_var_identity | IN | S | the variant
 scg_fct_content_digest | IN | S: forecast_content_digest | the digest of the forecast it scored: checked equal to the
@@ -246,7 +246,7 @@ scg_computed_role | IN | SE: computed_in.role | the role of the tree that scored
 scg_computed_tree_root | IN | SE: computed_in.tree_root | that tree's folder
 scg_computed_pc | IN | SE: computed_in.pc | the PC |  | an older line that recorded none
 
-@ ticket_result | tkr | a scored ticket: the owner's draw, method and type key
+@ ticket_result | tkr | how a TOP or a WORST ticket (a prediction) did at its draw
 tkr_drw_number | IN | S | the draw
 tkr_var_identity | IN | S | the variant
 tkr_type | IN | S: top or worst | TOP or WORST: which of the variant's two tickets (its TOP prediction or its WORST
@@ -336,7 +336,7 @@ trr_yardstick_list_both_ends | IN | TRK: yardstick_list_both_ends | for both end
 trr_yardstick_game_both_ends | IN | TRK: yardstick_game_both_ends | for both ends across the game's tests | sigmas | not
     defined at that draw
 
-@ track_result | trk | a track as reported through a draw: draw, method and type; WIDE
+@ track_result | trk | a track (its TOP or WORST tickets) through a draw; WIDE
 trk_drw_number | IN | TRK: draw | the draw the report runs through, the owner's "as at" a draw (not a draw the track
     forecast)
 trk_var_identity | IN | TRK: line | the variant
@@ -1360,7 +1360,7 @@ mtr_yardstick_list_both_ends | IN | MTH: yardstick_list_both_ends | for both end
 mtr_yardstick_game_both_ends | IN | MTH: yardstick_game_both_ends | for both ends across the game's tests | sigmas | not
     defined at that draw
 
-@ method_result | mth | a whole method as reported through a draw; WIDE
+@ method_result | mth | a whole method (TOP and WORST together) through a draw; WIDE
 mth_drw_number | IN | MTH: draw | the draw the report runs through, the owner's "as at" a draw
 mth_var_identity | IN | MTH: line | the variant (the whole method: its ranking, not one ticket; so both its
     predictions together, where a track is one of them)
@@ -1816,7 +1816,7 @@ dic_report_words | IN | the reporting part's own list of columns, where the tree
     reporting part's own words for a report column, as they are |  | the tree has no guide, or the field is not a report
     column
 
-@ v_draw_wide | vdw | a draw on one row, its numbers as drawn
+@ v_draw_wide | vdw | a draw record on one row, with its official as-drawn numbers
 vdw_drw_number | VIEW INTEGER | draw | the draw
 vdw_has_drawn_results | VIEW INTEGER | draw | the owner's stored field: 1 if the draw has results, 0 if it is pending
 vdw_as_drawn_ball_1 | VIEW INTEGER | drawn_number | the main number drawn first |  | the draw is pending
@@ -1830,19 +1830,19 @@ vdw_as_drawn_supp_ball_1 | VIEW INTEGER | drawn_number | the supplementary numbe
 vdw_as_drawn_supp_ball_2 | VIEW INTEGER | drawn_number | the second supplementary |  | the draw is pending
 vdw_as_drawn_supp_ball_3 | VIEW INTEGER | drawn_number | the third supplementary |  | the draw is pending
 
-@ v_draw_sorted | vds | a main number of a draw, in rising order, as a score line has them
+@ v_draw_sorted | vds | a drawn main number, in rising order, as a score line has them
 vds_drw_number | VIEW INTEGER | drawn_number | the draw
 vds_sorted_place | VIEW INTEGER | drawn_number | the number's place among the mains in rising order, as a score line has
     them
 vds_number | VIEW INTEGER | drawn_number | the number drawn
 
-@ v_target_coverage | vtc | every variant at every draw: what is there, and what should be
+@ v_target_coverage | vtc | every variant at every draw: its prediction, or a hole, or not due
 vtc_drw_number | VIEW INTEGER | draw | the draw
 vtc_var_identity | VIEW TEXT | variant | the variant
 vtc_state | VIEW TEXT | forecast, scoring | the owner's "holes" made visible. What there is for it: not yet due;
     scored; NO_FORECAST and its reason; pending; a hole; a contradiction. Never NULL.
 
-@ v_forecast_number_hit | vfh | every number of every FORECAST, and what the draw made of it
+@ v_forecast_number_hit | vfh | every number of every FORECAST, and whether it was drawn
 vfh_drw_number | VIEW INTEGER | forecast_number | the draw the forecast is for
 vfh_var_identity | VIEW TEXT | forecast_number | the variant
 vfh_bar_id | VIEW TEXT | forecast_number | the barrel
@@ -1853,7 +1853,7 @@ vfh_was_drawn | VIEW INTEGER | drawn_number | 1 if it was drawn in its own barre
 vfh_supplementary_drawn_order | VIEW INTEGER | drawn_number | which supplementary it was, by its drawn order (1 to 3); 0
     if none |  | the draw is pending: not known
 
-@ v_ticket_number_hit | vth | a number of a TOP or WORST ticket, in its order, and its hit
+@ v_ticket_number_hit | vth | a predicted number of a TOP or WORST ticket, in order, and its hit
 vth_drw_number | VIEW INTEGER | ticket_number | the draw
 vth_var_identity | VIEW TEXT | ticket_number | the variant
 vth_bar_id | VIEW TEXT | ticket_number | the barrel
@@ -1876,7 +1876,7 @@ vfr_mid_rank | VIEW REAL | forecast_number | its mid-rank: numbers scored exactl
     they occupy, best (highest score) first; exact halves. A different quantity from the frozen place: MR5 uses this
     one, MR5.FROZEN the other | a rank
 
-@ v_track_division_running | vdr | a track at one of its scored draws, and a division: wins SO FAR
+@ v_track_division_running | vdr | a track (TOPs or WORSTs) at a draw, by division: wins SO FAR
 vdr_var_identity | VIEW TEXT | ticket_result | the variant
 vdr_type | VIEW TEXT | ticket_result | TOP or WORST: which of the variant's two tracks
     (its TOP predictions or its WORST)
@@ -1888,7 +1888,7 @@ vdr_scored_so_far | VIEW INTEGER | ticket_result | the track's scored draws up t
 vdr_wins_so_far | VIEW INTEGER | ticket_result | how often it won that division at those draws. 0 is a real nought; a
     track with no scored draw has no row at all | draws
 
-@ v_track_running | vtr | a track at one of its scored draws: its hits so far, less luck
+@ v_track_running | vtr | a track (TOPs or WORSTs) at a scored draw: hits so far, less luck
 vtr_var_identity | VIEW TEXT | ticket_result | the variant
 vtr_type | VIEW TEXT | ticket_result | TOP or WORST: which of the variant's two tracks
     (its TOP predictions or its WORST)
@@ -1901,7 +1901,7 @@ vtr_main_above_luck_so_far | VIEW REAL | ticket_result, barrel | its main hits s
 vtr_powerball_above_luck_so_far | VIEW REAL | ticket_result, barrel | the same for the Powerball barrel | hits | the
     game is Oz Lotto
 
-@ v_track_measure | vtm | a track, a draw and a measure: the tall form of the values
+@ v_track_measure | vtm | a track (TOPs or WORSTs), a draw and a measure: tall values
 vtm_drw_number | VIEW INTEGER | track_result | the draw the report runs through
 vtm_var_identity | VIEW TEXT | track_result | the variant
 vtm_type | VIEW TEXT | track_result | TOP or WORST: which of the variant's two tracks (its TOP predictions or its WORST)
@@ -1944,7 +1944,7 @@ vtm_Z_low | VIEW REAL | track_result | the signed Z, the excess sigma less the d
     more than luck gives; it can be -inf | sigmas | no scored draw
 vtm_Z_high | VIEW REAL | track_result | the upper end of the signed Z; it can be inf | sigmas | no scored draw
 
-@ v_track_rank | vtk | a track, a draw and a SORT: its reported rank and tags
+@ v_track_rank | vtk | a track (TOPs or WORSTs), a draw and a SORT: its rank and tags
 vtk_drw_number | VIEW INTEGER | track_result | the draw the report runs through
 vtk_var_identity | VIEW TEXT | track_result | the variant
 vtk_type | VIEW TEXT | track_result | TOP or WORST: which of the variant's two tracks (its TOP predictions or its WORST)
@@ -1954,7 +1954,7 @@ vtk_rank | VIEW INTEGER | track_result | the competition rank (1, 1, 3) in that 
     population at that draw; gaps and ties kept; never renumbered | a rank | unranked in that sort
 vtk_tags | VIEW TEXT | track_result | that sort's tags for it, as reported |  | none ("-")
 
-@ v_method_measure | vmm | a whole method, a draw and a measure: the tall form of the values
+@ v_method_measure | vmm | a whole method (TOP and WORST), a draw and a measure: tall values
 vmm_drw_number | VIEW INTEGER | method_result | the draw the report runs through
 vmm_var_identity | VIEW TEXT | method_result | the variant
 vmm_mea_id | VIEW TEXT | method_result, by field name | the measure, as a value: joins to measure
@@ -2003,7 +2003,7 @@ vmm_Z_note | VIEW TEXT | method_result | why Z is undefined, where it is, in the
     variance: every number was scored equally"). An empty note alone does not say that there is a Z: look at Z itself
     |  | no scored draw; or Z is defined
 
-@ v_method_rank | vmk | a whole method, a draw and a SORT: its reported rank and tags
+@ v_method_rank | vmk | a whole method (TOP and WORST), a draw and a SORT: rank and tags
 vmk_drw_number | VIEW INTEGER | method_result | the draw the report runs through
 vmk_var_identity | VIEW TEXT | method_result | the variant
 vmk_srt_id | VIEW TEXT | method_result, by field name | the SORT, as a value: joins to sort. A measure can have several
@@ -2012,7 +2012,7 @@ vmk_rank | VIEW INTEGER | method_result | the competition rank (1, 1, 3) in that
     own population at that draw; gaps and ties kept; never renumbered | a rank | unranked in that sort
 vmk_tags | VIEW TEXT | method_result | that sort's tags for it, as reported |  | none ("-")
 
-@ v_at_a_glance_counts | vag | a track through a draw: how many of its tests stand at 2 or beyond
+@ v_at_a_glance_counts | vag | a track (TOPs or WORSTs) through a draw: its tests at 2 or beyond
 vag_drw_number | VIEW INTEGER | v_track_measure | the draw the report runs through
 vag_var_identity | VIEW TEXT | v_track_measure | the variant
 vag_type | VIEW TEXT | v_track_measure | TOP or WORST: which of the variant's two tracks

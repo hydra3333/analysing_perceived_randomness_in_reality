@@ -437,7 +437,7 @@ class TheTool(unittest.TestCase):
         self.assertEqual(db_definitions.write('POWERBALL', self.tree), [], 'a second WRITE changes nothing')
 
     def test_a_change_by_hand_outside_the_made_parts_is_left_as_it_is(self):
-        self.change('definition_OZLOTTO.sql', '-- drw: a draw,', '-- drw: one draw,')
+        self.change('definition_OZLOTTO.sql', '-- drw: a draw record,', '-- drw: one draw record,')
         before = (self.tree / 'DB' / 'system' / 'definition_OZLOTTO.sql').read_bytes()
         self.assertEqual(db_definitions.write('OZLOTTO', self.tree), [])
         self.assertEqual((self.tree / 'DB' / 'system' / 'definition_OZLOTTO.sql').read_bytes(), before)

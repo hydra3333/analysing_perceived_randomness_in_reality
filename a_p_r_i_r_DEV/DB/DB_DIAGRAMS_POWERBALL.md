@@ -707,45 +707,44 @@ flowchart LR
     supplied_object --> v_dictionary_report
 ```
 
-- `v_draw_wide`: a draw on one row, its numbers as drawn. **Its own key:** vdw_drw_number. **Reads:** draw,
-  drawn_number. **Rows:** every draw, a pending one too, with its numbers gathered onto the one row.
-- `v_draw_sorted`: a main number of a draw, in rising order, as a score line has them. **Its own key:**
-  vds_drw_number, vds_sorted_place. **Reads:** drawn_number. **Rows:** the main numbers only, numbered in rising order
-  within a draw.
-- `v_target_coverage`: every variant at every draw: what is there, and what should be. **Its own key:**
+- `v_draw_wide`: a draw record on one row, with its official as-drawn numbers. **Its own key:** vdw_drw_number.
+  **Reads:** draw, drawn_number. **Rows:** every draw, a pending one too, with its numbers gathered onto the one row.
+- `v_draw_sorted`: a drawn main number, in rising order, as a score line has them. **Its own key:** vds_drw_number,
+  vds_sorted_place. **Reads:** drawn_number. **Rows:** the main numbers only, numbered in rising order within a draw.
+- `v_target_coverage`: every variant at every draw: its prediction, or a hole, or not due. **Its own key:**
   vtc_drw_number, vtc_var_identity. **Reads:** variant, draw, forecast, scoring. **Rows:** EVERY pair of an included
   variant and a draw, with its forecast and its scoring joined on where they exist; nothing is left out, so the rows
   are the variants times the draws.
-- `v_forecast_number_hit`: every number of every FORECAST, and what the draw made of it. **Its own key:**
-  vfh_drw_number, vfh_var_identity, vfh_bar_id, vfh_number. **Reads:** forecast_number, draw, drawn_number. **Rows:**
-  every number of every FORECAST, with the drawn numbers joined on twice (as a number of its own barrel; as a
-  supplementary); neither join can match more than one row.
-- `v_ticket_number_hit`: a number of a TOP or WORST ticket, in its order, and its hit. **Its own key:**
+- `v_forecast_number_hit`: every number of every FORECAST, and whether it was drawn. **Its own key:** vfh_drw_number,
+  vfh_var_identity, vfh_bar_id, vfh_number. **Reads:** forecast_number, draw, drawn_number. **Rows:** every number of
+  every FORECAST, with the drawn numbers joined on twice (as a number of its own barrel; as a supplementary); neither
+  join can match more than one row.
+- `v_ticket_number_hit`: a predicted number of a TOP or WORST ticket, in order, and its hit. **Its own key:**
   vth_drw_number, vth_var_identity, vth_bar_id, vth_type, vth_position. **Reads:** ticket_number,
   v_forecast_number_hit. **Rows:** every number of every ticket, in its order.
 - `v_forecast_number_rank`: a number of a FORECAST with its mid-rank among tied scores. **Its own key:**
   vfr_drw_number, vfr_var_identity, vfr_bar_id, vfr_number. **Reads:** forecast_number. **Rows:** every number of
   every FORECAST, ranked within its forecast and barrel.
-- `v_track_division_running`: a track at one of its scored draws, and a division: wins SO FAR. **Its own key:**
+- `v_track_division_running`: a track (TOPs or WORSTs) at a draw, by division: wins SO FAR. **Its own key:**
   vdr_var_identity, vdr_type, vdr_drw_number, vdr_dvn_number. **Reads:** ticket_result, division. **Rows:** every
   scored ticket with every division of the game, counted in draw order within the track: each row counts that draw and
   earlier ones, never later. The scored tickets are multiplied by the divisions.
-- `v_track_running`: a track at one of its scored draws: its hits so far, less luck. **Its own key:**
+- `v_track_running`: a track (TOPs or WORSTs) at a scored draw: hits so far, less luck. **Its own key:**
   vtr_var_identity, vtr_type, vtr_drw_number. **Reads:** ticket_result, barrel. **Rows:** every scored ticket, added
   up in draw order within its track.
-- `v_track_measure`: a track, a draw and a measure: the tall form of the values. **Its own key:** vtm_drw_number,
+- `v_track_measure`: a track (TOPs or WORSTs), a draw and a measure: tall values. **Its own key:** vtm_drw_number,
   vtm_var_identity, vtm_type, vtm_mea_id. **Reads:** track_result. **Rows:** the rows of the wide table times the
   tested measures.
-- `v_track_rank`: a track, a draw and a SORT: its reported rank and tags. **Its own key:** vtk_drw_number,
+- `v_track_rank`: a track (TOPs or WORSTs), a draw and a SORT: its rank and tags. **Its own key:** vtk_drw_number,
   vtk_var_identity, vtk_type, vtk_srt_id. **Reads:** track_result. **Rows:** the rows of the wide table times the
   SORTS: a measure with three sorts gives three rows, which is why ranks are kept out of v_track_measure.
-- `v_method_measure`: a whole method, a draw and a measure: the tall form of the values. **Its own key:**
+- `v_method_measure`: a whole method (TOP and WORST), a draw and a measure: tall values. **Its own key:**
   vmm_drw_number, vmm_var_identity, vmm_mea_id. **Reads:** method_result. **Rows:** the rows of the wide table times
   the measures of a whole method.
-- `v_method_rank`: a whole method, a draw and a SORT: its reported rank and tags. **Its own key:** vmk_drw_number,
+- `v_method_rank`: a whole method (TOP and WORST), a draw and a SORT: rank and tags. **Its own key:** vmk_drw_number,
   vmk_var_identity, vmk_srt_id. **Reads:** method_result. **Rows:** the rows of the wide table times the sorts of a
   whole method.
-- `v_at_a_glance_counts`: a track through a draw: how many of its tests stand at 2 or beyond. **Its own key:**
+- `v_at_a_glance_counts`: a track (TOPs or WORSTs) through a draw: its tests at 2 or beyond. **Its own key:**
   vag_drw_number, vag_var_identity, vag_type. **Reads:** v_track_measure, measure. **Rows:** the tall view's rows of
   TESTED measures, gathered to one row a track and draw.
 - `v_ov1_line_numeric`: a draw of a series, with its exact texts read as numbers. **Its own key:** von_ovs_id,
