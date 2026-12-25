@@ -1,0 +1,100 @@
+R-052 stage 5: the owner's third build in DEV on the 3900X, 25 December 2026, with S5-5 corrected (7b9dac49), as he
+pasted it at 17:43. Kept: down to the table of times, the rows of each table, and the last lines.
+
+DB_BUILD.bat POWERBALL
+DB_BUILD - START - in the DEV tree E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV: a new database of POWERBALL, each a new file in E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB. No earlier database is touched. In December 2026, on the PC 3900X with 106 variants, POWERBALL took about 7 minutes and OZLOTTO about 2; both grow with the draws and the variants, and another PC may take longer.
+Started 2026-12-25 17:36:37.542.
+POWERBALL: 1 of 8, the stored science looked at: started 2026-12-25 17:36:37.761
+POWERBALL: accepted through draw 1597, with 106 variants. Building DB_POWERBALL_d1597_20261225_173640314.sqlite.
+    ended 2026-12-25 17:36:40.314; elapsed 000 00:00:02.553
+POWERBALL: 2 of 8, the results, the forecasts and the scores: started 2026-12-25 17:36:40.314
+    59 of 106 variants; 000 00:00:20.200 so far
+    ended 2026-12-25 17:37:16.543; elapsed 000 00:00:36.229
+POWERBALL: 3 of 8, the method figures and both OV-1 series: started 2026-12-25 17:37:16.543
+    ended 2026-12-25 17:37:37.316; elapsed 000 00:00:20.773
+POWERBALL: 4 of 8, the state of the ranking reports: started 2026-12-25 17:37:37.316
+    ended 2026-12-25 17:37:37.747; elapsed 000 00:00:00.431
+POWERBALL: 5 of 8, the ranking reports: started 2026-12-25 17:37:37.747
+    117 of 453 draws; 000 00:00:20.032 so far
+    163 of 453 draws; 000 00:00:40.405 so far
+    209 of 453 draws; 000 00:01:00.663 so far
+    253 of 453 draws; 000 00:01:20.706 so far
+    297 of 453 draws; 000 00:01:40.857 so far
+    341 of 453 draws; 000 00:02:00.923 so far
+    385 of 453 draws; 000 00:02:20.954 so far
+    428 of 453 draws; 000 00:02:41.324 so far
+    ended 2026-12-25 17:40:30.470; elapsed 000 00:02:52.723
+POWERBALL: 6 of 8, the field dictionary and the build's record: started 2026-12-25 17:40:30.471
+    ended 2026-12-25 17:40:30.524; elapsed 000 00:00:00.053
+POWERBALL: 7 of 8, the checks on the complete database: started 2026-12-25 17:40:30.524
+    at check query 24 of 31, mid_rank_total_agrees_with_the_view; 000 00:00:20.003 so far
+    ended 2026-12-25 17:41:07.977; elapsed 000 00:00:37.453
+POWERBALL: 8 of 8, the file closed, checked again and named: started 2026-12-25 17:41:07.978
+    ended 2026-12-25 17:41:15.679; elapsed 000 00:00:07.702
+
+DB_BUILD - POWERBALL - A NEW DATABASE WAS BUILT
+The build's stamp: 20261225_173640314. The tree: DEV,
+    E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV, on the PC 3900X.
+The game: POWERBALL, through draw 1597, the last accepted draw (results version 8).
+The database: DB_POWERBALL_d1597_20261225_173640314.sqlite, 1,009,659,904 bytes, in
+    E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB.
+Definition version 4; loader version 1; SQLite 3.53.4.
+
+THE TIMES (by this PC's clock, for information only)
+  stage                                        started                  ended                    elapsed
+  the stored science looked at                 2026-12-25 17:36:37.761  2026-12-25 17:36:40.314  000 00:00:02.553
+  the results, the forecasts and the scores    2026-12-25 17:36:40.314  2026-12-25 17:37:16.543  000 00:00:36.229
+  the method figures and both OV-1 series      2026-12-25 17:37:16.543  2026-12-25 17:37:37.316  000 00:00:20.773
+  the state of the ranking reports             2026-12-25 17:37:37.316  2026-12-25 17:37:37.747  000 00:00:00.431
+  the ranking reports                          2026-12-25 17:37:37.747  2026-12-25 17:40:30.470  000 00:02:52.723
+  the field dictionary and the build's record  2026-12-25 17:40:30.471  2026-12-25 17:40:30.524  000 00:00:00.053
+  the checks on the complete database          2026-12-25 17:40:30.524  2026-12-25 17:41:07.977  000 00:00:37.453
+  the file closed, checked again and named     2026-12-25 17:41:07.978  2026-12-25 17:41:15.679  000 00:00:07.702
+  the whole                                    2026-12-25 17:36:37.761  2026-12-25 17:41:15.679  000 00:04:37.918
+[...]
+THE ROWS OF EACH TABLE
+  build                          1
+  game                           1
+  barrel                         2
+  main_hit_chance                8
+  division                       9
+  measure                       40
+  sort                          55
+  event                         14
+  results_version                8
+  draw                         455
+  drawn_number               3,632
+  variant                      106
+  variant_game                 212
+  forecast                  40,086
+  forecast_number        2,204,730
+  ticket_number            641,376
+  scoring                   39,980
+  ticket_result             79,960
+  method_draw_figure        79,960
+  report_inventory               1
+  report_setting                58
+  report_endpoint              455
+  report_coverage            1,365
+  track_ranking                453
+  track_result              79,960
+  method_ranking               453
+  method_result             39,980
+  hit_rate               1,119,440
+  ov1_series                     2
+  ov1_lambda                    12
+  ov1_line                     459
+  ov1_log                    2,754
+  ov1_weight                16,065
+  ov1_member                40,398
+  ov1_computed_in              459
+  source_file                  218
+  supplied_object               55
+  dictionary                 1,231
+
+Your research in an earlier database is still there, in that file. To carry it over: DB_SAVE.bat <the old database>
+    MINE my_work.sql, then DB_QUERY.bat <this one> my_work.sql.
+
+POWERBALL: built: DB_POWERBALL_d1597_20261225_173640314.sqlite; its report: DB_POWERBALL_d1597_20261225_173640314.build_report.txt
+Started 2026-12-25 17:36:37.542; ended 2026-12-25 17:41:15.759; elapsed 000 00:04:38.218.
+DB_BUILD - END - every database asked for was built.

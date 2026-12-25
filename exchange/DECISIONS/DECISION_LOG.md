@@ -31634,3 +31634,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** his: one more `DB_BUILD.bat POWERBALL` after a pull, to show the time. Then the reviewer reads `93f8cee0`
   and `7b9dac49`. Open with him: the diagrams on GitHub; disk or memory.
 - Next numbers: EX_334 (Claude's); entry 1453; RAT-198; task T056.
+
+## 1453. Stage 5: S5-5 shown corrected on his real results; all five findings are closed on Claude's side (25 Dec 2026)
+
+- **The owner's third build, pasted at 17:43** (`exchange/Owner_R052_Stage_5_Third_Build_20261225.txt`), with
+  `7b9dac49`: Powerball in **4 min 38 s, where it was 6 min 36 s**. The checks took 37 s, where they took 2 min 36 s.
+  Every table has as many rows as in the build before, and every check passed. The new line within a long check
+  was seen: "at check query 24 of 31, mid_rank_total_agrees_with_the_view".
+- **`28f66942`:** `DB_BUILD.bat` and the guide now say about 5 minutes for Powerball. Words only.
+- **For the reviewer, when the owner says "blurb now":** `93f8cee0`, `7b9dac49` and `28f66942`; the one difference from
+  the ratified design (statistics before the checks, entry 1452); the evidence of entries 1449 to 1453.
+- **Open with the owner:** the diagrams on GitHub; disk or memory as his everyday way; then stage 6 on his own GO.
+- Next numbers: EX_334 (Claude's); entry 1454; RAT-198; task T056.
