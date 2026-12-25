@@ -31750,3 +31750,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   committed under RAT-153. SHA-256 `1d1b9d880ca493464460bbb3407003fffa944407620330bb925f164b2542edef`;
   its blurb `d49178879d4a1258f3f458255bf1eb3a9d3616ed5649f47422c84eaaa67f570a`.
 - Next numbers: EX_334 (Claude's); entry 1459; RAT-198; task T056.
+
+## 1459. THE OWNER'S GO FOR STAGE 6, PART A: approve DB, one release, QA (25 December 2026)
+
+- **Asked:** "Do you give the GO for stage 6, starting with part A only (approve the database software, make the
+  release, and install and build in QA)?" **His word, at 19:59: "yes".**
+- **What it covers:** part A of `exchange/Claude_R052_Stage_6_Release_Step_Sheet_20261225.txt`, by his own hand:
+  `Make_Installable.bat DB` and its flag's commit, one release by helper 1, its install into QA by helper 2a, and QA's
+  own databases. **It does not cover** part B (the 3900X's PROD) or part C (the i5's PROD): each on his own GO, after
+  Claude has read what the part before it printed.
+- **Expected:** `ALL INFRA` already flagged and unchanged; the database software IN the release; in QA's plan the `DB`
+  files added, some start and installer files and the manual replaced, and nothing calculated again.
+- Next numbers: EX_334 (Claude's); entry 1460; RAT-198; task T056.
