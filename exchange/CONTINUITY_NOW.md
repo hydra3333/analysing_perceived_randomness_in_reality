@@ -345,10 +345,10 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   (SHA-256 `d49178879d4a1258f3f458255bf1eb3a9d3616ed5649f47422c84eaaa67f570a`).
   H-1 v137 (entry 1451) and earlier are history.
 - **For the reviewer: H-2 v147, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1458; commits `11af99c3`, `3e8b41d0`):
+  by Claude in entry 1464; commits `1b943f2c`, `819ed4b8`):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v147_20261225.md`
-  (SHA-256 `f699656a7aee2e6bbe294c5f36de272cb755d530a89fb5a375dfe4b391e62828`) and its blurb beside it
-  (SHA-256 `fd2a2174d9da8f68d615fab2853f9b587ccfdd66fc8747813686fb564bfa195a`). H-2 v145 and earlier
+  (SHA-256 `85089242203e0ecb6a676f74e7b18dd0e17b7676112c7d2155f0dba1cdabd5cf`) and its blurb beside it
+  (SHA-256 `1a2c6b76257a40440b9262d4089f40d20a4b1ba205845f909e0c40aac9baabf4`). H-2 v146 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
