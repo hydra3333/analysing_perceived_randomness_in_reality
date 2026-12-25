@@ -379,6 +379,27 @@ def tools_start(trial: Trial, path: Path) -> None:
         trial.say(f'    the dictionary: {sizes.get("dictionary", 0) / MB:.2f} MB')
 
 
+def check_the_size_check(trial: Trial) -> None:
+    """Part 6: the design's guard on work in memory, one byte below, at and one byte above three quarters of the RAM.
+    Where Windows gives neither figure of RAM there is no such limit to try, and the guard is to refuse any size (the
+    reviewer's S6-R2)."""
+    ram = db_session.installed_ram() or db_session.usable_ram()
+    if ram:
+        limit = ram * 3 // 4
+        cases = (('one byte below the limit', limit - 1, True), ('at the limit', limit, True),
+                 ('one byte above the limit', limit + 1, False))
+    else:
+        trial.say('  Windows gives neither figure of this PC\'s RAM: the three cases about the limit DO NOT APPLY.')
+        cases = (('the RAM unknown, 1 byte asked', 1, False),)
+    for words, asked, allowed in cases:
+        try:
+            said, passed = db_session.size_check(asked), True
+        except db_session.DatabaseRefused as refusal:
+            said, passed = str(refusal), False
+        trial.say(f'  | {said}')
+        trial.check(f'{words}: {"allowed" if allowed else "declined"}', passed == allowed)
+
+
 def in_memory_and_back(trial: Trial, game: str, copy: Path, saved: Path, on_disk: dict, disk_counts: dict) -> int:
     """Parts 4 and 5: the copy worked in in memory, and saved. on_disk, disk_counts: the answers and the rows of part 3.
     Returns how many rows the research made there has (0 if it was not reached)."""
@@ -489,15 +510,7 @@ def one_game(game: str, elsewhere: bool) -> int:
         trial.say(f'\nParts 4 and 5 DO NOT APPLY on this PC: {refusal}')
 
     with trial.guarded('6. The size check, below, at and above three quarters of the RAM'):
-        limit = (db_session.installed_ram() or db_session.usable_ram() or 0) * 3 // 4
-        for words, asked, allowed in (('one byte below', limit - 1, True), ('at', limit, True),
-                                      ('one byte above', limit + 1, False)):
-            try:
-                said, passed = db_session.size_check(asked), True
-            except db_session.DatabaseRefused as refusal:
-                said, passed = str(refusal), False
-            trial.say(f'  | {said}')
-            trial.check(f'{words} the limit: {"allowed" if allowed else "declined"}', passed == allowed)
+        check_the_size_check(trial)
 
     with trial.guarded('7. Each kind of DB_SAVE'):
         kinds = [('SCHEMA', f'schema_{game}.sql'), ('TABLE draw', f'draw_{game}.csv')]

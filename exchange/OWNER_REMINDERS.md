@@ -1347,4 +1347,14 @@ then. Status: OPEN.
 engine, so changing it makes every tree calculate everything again once and needs DEV's SAME proof. With it: progress
 lines from the backup itself, so that a job's own backup at its end is not silent either (from entry 1466 the installer
 and the launchers say it beforehand). **When:** the next time the engine is to change for another reason, whatever that
-is: raise it before that change is written. The owner may also ask for it by itself at any time. Status: OPEN.
+is: raise it before that change is written, and decide it before that engine is approved. The owner may also ask for it
+by itself at any time. Status: OPEN.
+
+## R-055  The installer's backup messages: two small refinements (with the next installer or copy change)
+
+**The reviewer, 26 December 2026 (`49dcc4d9`; entry 1468).** In `installer/receiver.py`, `backup_first`: the thread that
+says how far the backup has come is started just before the `try` that ends it, so a Ctrl+C in that instant could leave
+it speaking until the program ends; and a window that cannot be written to could hold the program at the thread's
+end. Neither can turn a failed backup into an install. **When, definitely:** at the first change to the installer's or
+the copies' code, before its new approval of INFRA: decide whether the start goes inside the `try`, with one small
+test. Not a reason for a release by itself. Status: OPEN.

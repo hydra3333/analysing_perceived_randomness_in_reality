@@ -89,11 +89,20 @@ Copy to the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer: RELEASE_3900X_20261225_224458.
 E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\r052_trial\r052_trial.py
 Then, on the i5:
 
+BEFORE ANYTHING: no job running in the i5's PROD and no scheduled task about to start one. At the helper's first
+question, see that it names RELEASE_3900X_20261225_224458.zip and the target E:\a_p_r_i_r\a_p_r_i_r_PROD. If not, answer
+N and tell me. READ THE PLAN before the second Y: 53 DB files new, the engine the same, nothing calculated again. If
+it says otherwise, answer N and send it to me.
+
 E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat
 cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD
 Run_Reports.bat ALL
 cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD\DB
 DB_BUILD.bat BOTH
+
+STOP HERE AND LOOK, for each game: "RANKING REPORTS NOT LOADED: 0 files of 0 draws", and the five conditions passed.
+If either game is not so, or anything failed, do not run the two checks: send me the screen. If both are so:
+
 DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py POWERBALL E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6_POWERBALL
 DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py OZLOTTO E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6_OZLOTTO
 
@@ -101,7 +110,7 @@ Run_Reports.bat ALL has not been timed on the i5: it will take longer than the 3
 Do not run Run_Research.bat between the build and the two checks. The checks make their two folders themselves: do
 not make them first. If one says its folder is there already, tell me; delete nothing.
 If a check says that the parts in memory DO NOT APPLY, that is a finding about the i5's RAM, not a fault.
-Copy r052_trial.py on the day of part C, not before: it was corrected on 25 December at 21:55 (entry 1464).
-Send me the end of the build, and these two reports:
+Copy r052_trial.py on the day of part C, not before: it was last corrected on 26 December (entry 1468).
+Send me the plan and its ending, the last lines of Run_Reports.bat ALL, the end of the build, and these two reports:
 E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6_POWERBALL\R052_REPORT_PROD.txt
 E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6_OZLOTTO\R052_REPORT_PROD.txt

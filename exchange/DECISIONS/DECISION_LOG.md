@@ -32061,3 +32061,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Where stage 6 stands:** DEV's software and QA are at the release meant for both PRODs. Before part B Claude
   recommends the reviewer's one reading of `a4f57c09`, `263dd9e4` (an installer change) and `94c7f264` (S6-R1).
 - Next numbers: EX_334 (Claude's); entry 1468; RAT-198; task T056.
+
+## 1468. THE REVIEWER: PART B PASS, PART C CONDITIONAL (S6-R2); S6-R2 CORRECTED (26 December 2026)
+
+- **The reviewer's reading** (`exchange/ChatGPT_R052_Stage_6_Final_Release_And_Trial_Recheck_20261226.md`, commit
+  `49dcc4d9`; it read main at `45de24ac`; static, but for its own comparison of both games' SQL without comments, whose
+  script it did not commit): **part B PASS**, ready for the owner's GO on `RELEASE_3900X_20261225_224458.zip`. S6-1 and
+  S6-2 PASS; S6-R1 CLOSED. **Part C: CONDITIONAL PASS** for S6-R2, low, and for B's gates to stand in C's sheet too.
+  No release or QA again.
+- **S6-R2, accepted by Claude as right:** in part 6 of `r052_trial.py`, a PC whose RAM Windows does not give was taken
+  to have none, so two of three cases would have been called wrong though the guard behaved. **CORRECTED** (that
+  script alone): where the RAM is unknown the cases about the limit are said not to apply, and the guard must refuse
+  one byte; where it is known, the three cases stand. `test_size_check_part.py` and its output, beside it: the RAM
+  installed, usable only, and unknown, with the old part as control (wrong only where the RAM is unknown). The whole
+  trial was not rehearsed again: that one part changed.
+- **Part C's sheet** now carries B's gates: nothing running or about to; the exact release and target; the plan read
+  before the second Y; a stop to look, before the two checks, for 0 files of 0 draws and the five conditions.
+- **ITS DEFINITE POINTS, each now written where it will be met:**
+  1. paper A 7.1 step 7, by the closure of stage 6: DONE now ("which it uses in choosing indexes; in the trial in DEV
+     this avoided a costly automatic index");
+  2. R-054, a job's own silent backup: at the first change of the engine, before its approval (`OWNER_REMINDERS.md`);
+  3. R-055, new, the thread of the installer's backup messages: at the first change of the installer's or copies'
+     code, before its approval of INFRA (`OWNER_REMINDERS.md`);
+  4. the one-line descriptions: asked of the owner once, at the start of stage 7 (the notes, section 0.9). None is
+     known to be wrong.
+- **Seen on Windows since entry 1467, his own run in QA, 00:20:** a statement that fails. "statement 1: NOT FINISHED;
+  elapsed 000 00:00:00.000", then SQLite's reason, then "Nothing of the file was kept: the database is as it was
+  before." So of entry 1467's three things not yet seen there, two are left: the box at a build's end, and its newest
+  words. He deleted QA's older databases at 00:17.
+- **H-2 v148** (`2587730c`; its blurb `decbc3ed`): ratified as committed under RAT-153. SHA-256
+  `7ef6815f236c64a497f2b8cc462a2300bc9ea7db2aa45645b123d9414c2008bf`; its blurb
+  `c39f3e1ea0e971063e13915a39c420f0155d16fba880e1dea05a4a4f7a78f435`.
+- **Waiting on the owner:** his GO for part B. Part C waits for Claude's reading of part B and his own GO.
+- Next numbers: EX_334 (Claude's); entry 1469; RAT-198; task T056.

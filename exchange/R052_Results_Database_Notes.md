@@ -510,6 +510,8 @@ nothing is authorised by being listed. The model column is Claude's planning not
   is a possible answer. Research on the measures and rankings themselves, the supplementary numbers (if he so
   decides; HISTORICAL: he decided yes, RAT-192, choice 4), and anything else he asks stand beside it. A study that is to count is specified and reviewed as a
   study. Deciding what the database holds commissions no study.
+  **At its start (the reviewer, 26 December 2026; entry 1468):** ask the owner, once, whether any one-line description
+  of a table or view is to be put in plainer words now that he uses them. None is known to be wrong.
 
 **Agreed between the AIs:** the count stays a separate small stage; the two design papers go together with the model
 leading.

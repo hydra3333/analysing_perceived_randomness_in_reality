@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 26 December 2026, 00:15 (entries 1116 to 1467: seven families released on 14 December; E_73 and
+**Last updated:** 26 December 2026, 00:32 (entries 1116 to 1468: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -40,9 +40,9 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   `Run_Research.bat` and `Run_Reports.bat` stay, as you decided. The reviewer's PASS is in (`1a97cdab`, entry 1464).
   You had all the waiting wording put in before PROD (entry 1465, `a4f57c09`), and the silent backup of an install
   given its words (S6-2, entry 1466, `263dd9e4`). PART A4 IS DONE (entry 1467): `RELEASE_3900X_20261225_224458` is
-  made, installed in QA and built there. NEXT, YOURS: "blurb now" for the reviewer's one reading of both and of the
-  corrected measuring script (S6-R1; recommended); then part B, the 3900X's PROD, and part C, the i5's, of
-  `exchange/Claude_R052_Stage_6_Third_Step_Sheet_20261225.txt`, on that release, each on your own GO;**
+  made, installed in QA and built there. The reviewer passed part B on it (`49dcc4d9`, entry 1468). NEXT, YOURS: your
+  GO for part B, the 3900X's PROD, of `exchange/Claude_R052_Stage_6_Third_Step_Sheet_20261225.txt`; then part C, the
+  i5's, after Claude has read part B, on your own GO (its measuring script's S6-R2 is corrected);**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -346,18 +346,18 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   (SHA-256 `1d1b9d880ca493464460bbb3407003fffa944407620330bb925f164b2542edef`) and its blurb beside it
   (SHA-256 `d49178879d4a1258f3f458255bf1eb3a9d3616ed5649f47422c84eaaa67f570a`).
   H-1 v137 (entry 1451) and earlier are history.
-- **For the reviewer: H-2 v147, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1464; commits `1b943f2c`, `819ed4b8`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v147_20261225.md`
-  (SHA-256 `85089242203e0ecb6a676f74e7b18dd0e17b7676112c7d2155f0dba1cdabd5cf`) and its blurb beside it
-  (SHA-256 `1a2c6b76257a40440b9262d4089f40d20a4b1ba205845f909e0c40aac9baabf4`). H-2 v146 and earlier
+- **For the reviewer: H-2 v148, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1468; commits `2587730c`, `decbc3ed`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v148_20261226.md`
+  (SHA-256 `7ef6815f236c64a497f2b8cc462a2300bc9ea7db2aa45645b123d9414c2008bf`) and its blurb beside it
+  (SHA-256 `c39f3e1ea0e971063e13915a39c420f0155d16fba880e1dea05a4a4f7a78f435`). H-2 v147 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 (v147 at this writing; the present chat took over on 21 December).
+- A ChatGPT chat working from its own H-2 (v148 at this writing; the present chat took over on 21 December).
   It reads each commit from GitHub and runs nothing of the owner's; its reviews are static, checked by its own
   scratch calculations. It commits its own papers to `exchange/` and its H-2 files to `doc/HANDOVER/`; never edit
   its files. On 14 to 16 December it reviewed every specification, build and record put to it (RAT-172 to RAT-181,
@@ -384,4 +384,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1468; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1469; RAT-198; task T056. The decision log's last entry is the authority.

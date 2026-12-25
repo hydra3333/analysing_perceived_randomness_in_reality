@@ -1,0 +1,37 @@
+installed RAM known, now:
+      | in memory: 24.0 GB, within 75 per cent of the installed RAM (32.0 GB)
+    yes  one byte below the limit: allowed
+      | in memory: 24.0 GB, within 75 per cent of the installed RAM (32.0 GB)
+    yes  at the limit: allowed
+      | the database is too large to work in in memory: 24.0 GB, more than 75 per cent of the installed RAM (32.0 GB). The same work can be done on the file: leave the memory option out.
+    yes  one byte above the limit: declined
+  as expected: 3 checks, 0 wrong
+installed RAM known, as it was:
+    yes  below the limit
+    yes  at the limit
+    yes  above the limit
+  as expected: 3 checks, 0 wrong
+only usable RAM known, now:
+      | in memory: 24.0 GB, within 75 per cent of the RAM Windows reports as usable (it does not give the installed RAM) (32.0 GB)
+    yes  one byte below the limit: allowed
+      | in memory: 24.0 GB, within 75 per cent of the RAM Windows reports as usable (it does not give the installed RAM) (32.0 GB)
+    yes  at the limit: allowed
+      | the database is too large to work in in memory: 24.0 GB, more than 75 per cent of the RAM Windows reports as usable (it does not give the installed RAM) (32.0 GB). The same work can be done on the file: leave the memory option out.
+    yes  one byte above the limit: declined
+  as expected: 3 checks, 0 wrong
+only usable RAM known, as it was:
+    yes  below the limit
+    yes  at the limit
+    yes  above the limit
+  as expected: 3 checks, 0 wrong
+neither known, now:
+      Windows gives neither figure of this PC's RAM: the three cases about the limit DO NOT APPLY.
+      | this PC's RAM cannot be read from Windows, so the database is not loaded into memory. The same work can be done on the file: leave the memory option out.
+    yes  the RAM unknown, 1 byte asked: declined
+  as expected: 1 checks, 0 wrong
+neither known, as it was:
+    NO   below the limit
+    NO   at the limit
+    yes  above the limit
+  as expected: 3 checks, 2 wrong
+ALL AS EXPECTED

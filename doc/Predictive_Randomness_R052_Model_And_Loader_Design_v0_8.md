@@ -757,9 +757,9 @@ barrel (35 and 20, or 47). The examples show the join and the count that goes wr
 7. **Write what the build made, then check.** `supplied_object` (every table and view, with its description) and the
    `build` row are written **first**; then the checks of 7.2 run on the complete database. (v0.3 wrote
    `supplied_object` after the checks, so the checks had not seen the finished file; the reviewer's finding.) Between
-   the two, SQLite gathers its statistics (`ANALYZE`), so that it chooses its indexes well and no check has to make
-   one of its own. (Added 25 December 2026: found by the times of the trial in DEV, stage 5, S5-5; accepted by the owner,
-   decision log entries 1456 and 1465.) On any failure the working file is removed, and no database is made.
+   the two, SQLite gathers its statistics (`ANALYZE`), which it uses in choosing indexes; in the trial in DEV this
+   avoided a costly automatic index. (Added 25 December 2026: found by the times of that trial, stage 5, S5-5; accepted
+   by the owner, decision log entries 1456 and 1465; worded so on 26 December, entry 1468.) On any failure the working file is removed, and no database is made.
 8. **Finish:** `PRAGMA optimize`; close. **Open the closed file once more, read-only,** and confirm it is the database
    that was checked: SQLite finds it sound, its mark, version and `build` row are there, and no foreign key is broken.
    Only then give it its name, `DB_<GAME>_d<N>_<yyyymmdd>_<hhmmssmmm>.sqlite`, by a rename that fails if the name
