@@ -31447,3 +31447,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `711e8965dc90ad9b4d3c7c22b46b3775419c8cc27fcf8c2f32a00176831b9910`. H-1 v136 stays in force; its line that the
   recheck is awaited is out of date by this entry, and H-1 is next refreshed with the trial's outcome.
 - Next numbers: EX_334 (Claude's); entry 1445; RAT-198; task T055.
+
+## 1445. Stage 5, step 2 done: both games' first real databases are built; two findings from it (25 December 2026)
+
+- **From the owner's own run on the 3900X,** its printed output relayed at 15:32. Nothing left out, nothing refused; the
+  five conditions passed in each game; every ranking report loaded; 106 variants of 106. Definition 4, SQLite 3.53.4.
+  - Powerball: `DB_POWERBALL_d1596_20261225_152203643.sqlite`, 1,006,956,544 bytes, 431.4 seconds; 452 draws ranked.
+  - Oz Lotto: `DB_OZLOTTO_d1714_20261225_152914365.sqlite`, 383,115,264 bytes, 128.9 seconds; 240 draws ranked.
+- **FINDING S5-2, the owner's: the build looks frozen.** His words: "Perhhaps there should be some infrequent flushed
+  status messages ?" It is not text held back: the program prints nothing between "Building ..." and its report, seven
+  minutes for Powerball. It stood longest once the file had reached about 960 MB, which is when the check queries run.
+  To be corrected after the trial, with S5-1: a line, flushed, as each stage starts, and now and then within the long
+  ones, with the time so far; and "about how long" at the start, from these measurements (paper B, section 11).
+- **FINDING S5-3, Claude's: the report's words on the checks can be read as claiming more than was done.** "31 check
+  queries, and SQLite's own two, on the complete database and again on the closed file": all 33 run on the complete
+  database; on the closed file SQLite's own two run again, with the file's mark, version and build row. The 31 are not
+  run a second time. To be reworded with S5-2.
+- **Where the time goes** is to be measured at real scale after the trial, not guessed. On the invented whole roster
+  (150 MB, 46 seconds): 11 seconds the science, 27 the reports, 8 the checks.
+- Nothing of the database software changes while the trial runs, so that one version is measured throughout.
+- Next numbers: EX_334 (Claude's); entry 1446; RAT-198; task T055.
