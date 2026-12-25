@@ -1,0 +1,32 @@
+POWERBALL: 38 tables; the same rows in QA and DEV: 27
+  table                         QA         DEV
+  results_version                6           8
+  track_ranking                  3         453
+  track_result                 636      79,960
+  method_ranking                 3         453
+  method_result                318      39,980
+  hit_rate                   8,904   1,119,440
+  ov1_line                     455         459
+  ov1_log                    2,730       2,754
+  ov1_weight                15,925      16,065
+  ov1_member                40,190      40,398
+  ov1_computed_in              455         459
+  bytes: QA 353,972,224; DEV 1,009,651,712; apart 655,679,488 = 0.61 GiB
+  stage 5 measured in DEV: track_result 0.35 + hit_rate 0.22 + method_result 0.04 = 0.61 GiB (as printed, rounded)
+
+OZLOTTO: 38 tables; the same rows in QA and DEV: 27
+  table                         QA         DEV
+  results_version                6           7
+  track_ranking                  3         240
+  track_result                 636      34,804
+  method_ranking                 3         240
+  method_result                318      17,402
+  hit_rate                   6,996     382,844
+  ov1_line                     242         246
+  ov1_log                    1,452       1,476
+  ov1_weight                11,374      11,562
+  ov1_member                17,597      17,794
+  ov1_computed_in              242         246
+  bytes: QA 133,689,344; DEV 383,115,264; apart 249,425,920 = 0.23 GiB
+  stage 5 measured in DEV: track_result 0.15 + hit_rate 0.07 + method_result 0.01 = 0.23 GiB (as printed, rounded)
+

@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 25 December 2026, 20:00 (entries 1116 to 1459: seven families released on 14 December; E_73 and
+**Last updated:** 25 December 2026, 20:22 (entries 1116 to 1460: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -29,9 +29,11 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   **Stage 4 is closed: the reviewer's final PASS (`ca9071e5`), and you have approved INFRA (`dd7379bf`). Stage 5, the
   trial in DEV on your real results, is run and CLOSED: the reviewer's final PASS (`56cdec8a`, entry 1458). What it
   found is corrected, your decisions are in (you work on disk every day, memory when you want it), and your own
-  words stand beside the database's names. STAGE 6, THE RELEASE: your GO of 19:59 covers PART A, QA (entry 1459); parts B, the
-  3900X's PROD, and C, the i5's, each wait for your own GO. NEXT, YOURS: part A of
-  `exchange/Claude_R052_Stage_6_Release_Step_Sheet_20261225.txt`;**
+  words stand beside the database's names. STAGE 6, THE RELEASE: PART A, QA, IS DONE AND AS EXPECTED (entry 1460):
+  DB approved (`2442cb44`), `RELEASE_3900X_20261225_200216` made, installed and built in QA. QA's databases are
+  smaller than DEV's because QA holds the ranking reports of 3 draws only; you found that hard to see on the screen
+  (S6-1). NEXT, YOURS: your decisions on S6-1 (a loud line at the end of the build, now or later; every draw's
+  reports in PROD or not); then parts B, the 3900X's PROD, and C, the i5's, each on your own GO;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -373,4 +375,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1460; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1461; RAT-198; task T056. The decision log's last entry is the authority.

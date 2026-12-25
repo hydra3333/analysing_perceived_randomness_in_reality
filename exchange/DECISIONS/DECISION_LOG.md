@@ -31762,3 +31762,61 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Expected:** `ALL INFRA` already flagged and unchanged; the database software IN the release; in QA's plan the `DB`
   files added, some start and installer files and the manual replaced, and nothing calculated again.
 - Next numbers: EX_334 (Claude's); entry 1460; RAT-198; task T056.
+
+## 1460. STAGE 6, PART A, DONE AND AS EXPECTED; S6-1, A SMALLER DATABASE NOT SAID LOUDLY (25 December 2026)
+
+- **What the owner ran, 20:00 to 20:08, and sent** (kept whole: `exchange/Owner_R052_Stage_6_Part_A_QA_20261225.txt`):
+  helper 1 (pulled `3c4246ce..24bff09f`; every one of the 106 variants and the infrastructure "already flagged,
+  unchanged"); `Make_Installable.bat DB` and his commit `2442cb44` (`DB/system/I_AM_INSTALLABLE` alone: fingerprint
+  `16436f4f5bc8161b6344ba5a1cc9fb3e0c448678098d3dc4e58a1cca9132bc03`, made 20:01); the release
+  `RELEASE_3900X_20261225_200216` (engine `821891e4459b`, updater `643fb965d5b3`, reporting `570792214c17`, root
+  `10511be1b9c3`, installer `fe21a4515918`; 106 methods with their software; "DB, the project's software: 53 files,
+  fingerprint 16436f4f5bc8..."; the owner's files: none selected); helper 2a into `G:\a_p_r_i_r_QA`.
+- **QA's plan and its ending:** the engine the same; infrastructure 1 file added or replaced, 0 removed; DB 53 new, 0
+  replaced; the tree's record of DB files written afresh; backups before the install and after the job; the job wrote
+  0 forecasts, 0 scores, 0 series files and 0 report files for each game; "INSTALL COMPLETED. The tree's job then ended
+  with exit code 0: clean." **One difference from what entry 1459 expected:** it said "some start and installer files
+  and the manual replaced"; the plan counts one infrastructure file. By `installer/layout.ROOT_FILES` and the changes
+  since the last release's commit (`d59029c4`) that file is taken to be `OPERATIONS_MANUAL.md` (the plan does not name
+  it, so this is not confirmed from his screen): the installer runs from the unpacked release, and `deploy/` is DEV's.
+  Claude's expectation was wider than the fact; nothing is wrong with the plan.
+- **QA's databases, his command (`DB_BUILD.bat BOTH`, 2 min 41 s):** POWERBALL through draw 1597, 353,972,224 bytes,
+  1 min 35 s; OZLOTTO through draw 1714, 133,689,344 bytes, 1 min 06 s. In each: the five conditions passed (31 check
+  queries), 106 variants included, 0 left out, the software "installed from the release
+  RELEASE_3900X_20261225_200216, and checked against its record". Examples 05 (POWERBALL) and 02 (OZLOTTO) ran, each
+  under five lines "matches".
+- **Then, his own, in DEV (20:08; `exchange/Owner_R052_Stage_6_DEV_Build_After_Part_A_20261225.txt`):** `DB_BUILD.bat
+  BOTH`, 6 min 19 s: POWERBALL 1,009,651,712 bytes, OZLOTTO 383,115,264 bytes; the same two examples.
+- **HIS WORDS, 20:17:** "something is wrong.  previously in DEV powerball was circa 900 MB .sqlite now in QA after
+  those changes and steps it seems to be only 350 MB. Run afresh in DEV it is now  1GB.  No big bold messages that I
+  could easily spot to show gaps or something ?"
+- **What Claude found** (script and output: `exchange/CLAUDE_WEB_TOOLS/r052_stage6_part_a/`):
+  - **The science is the same in both trees.** Of each game's 38 tables, 27 have the same rows in QA and DEV, every
+    table of results, forecasts, tickets, scores and method figures among them.
+  - **The difference is the ranking reports.** QA holds them for 3 draws, DEV for every draw a report can run to (453
+    and 240): `track_result` 636 rows against 79,960 (POWERBALL), `hit_rate` 8,904 against 1,119,440, `method_result`
+    318 against 39,980. QA's build said so: "RANKING REPORTS NOT LOADED: 1,350 files of 450 draws ... why: none was
+    kept: the reports were not asked for this draw ... to fix: Run_Reports.bat ALL --game POWERBALL makes every
+    ranking report, then DB_BUILD.bat POWERBALL."
+  - **The sizes agree with that.** POWERBALL's two files are 0.61 GiB apart; stage 5's trial measured, in DEV's
+    database, `track_result` 0.35 GB + `hit_rate` 0.22 GB + `method_result` 44.4 MB = 0.61 GiB. OZLOTTO: 0.23 GiB
+    apart; measured 0.23 GiB.
+  - **The other differences are each tree's own history:** `results_version` (6 in QA; 8 and 7 in DEV), and the OV-1
+    tables (4 more lines in DEV: its prevailing series has lines for 6 draws, QA's for 2, as each tree's job says).
+  - **"circa 900 MB" and "1 GB" are one size:** 1,006,956,544 bytes at draw 1596 is 960 MiB; DEV has not grown.
+- **S6-1, HIS FINDING, AND IT IS FAIR:** the words that explain a smaller database stand about 170 lines above the end
+  of the screen, above the list of 106 variants and the table of rows; nothing at the end says it. **And Claude's own
+  omission:** the step sheet did not say that QA's database would be smaller than DEV's, though QA's few reports were
+  knowable. **Put to him, his to decide; no code is changed:** (1) one loud line for each game at the very end of
+  `DB_BUILD` when any ranking report is not loaded, with the command that makes them; (2) whether the same fact is
+  said in one line when a database is opened; (3) whether that change goes into this release before PROD (a new
+  approval of DB, a new release, QA again) or into a later one; (4) whether each PROD is to have every draw's reports
+  (`Run_Reports.bat ALL`, his command; about 3 minutes and about 580 MB of report files, as measured in DEV on the
+  3900X on 29 November, entry 460) before its first build.
+- **Seen and for information only:** in QA's OZLOTTO build 31 s lie between stage 3's end (20:06:46.152) and stage
+  4's start (20:07:17.327), in no stage's time (the stages sum to about 35 s, the whole to 1 min 06 s). By the code
+  (`db_times.Stages.begin`) only a line printed to the window lies between the two clock readings, which fits the
+  window holding the program still while text in it was selected or it was scrolled by the mouse. Not confirmed.
+- **Where stage 6 stands:** part A is done and as expected. Parts B and C wait for his decisions on S6-1 and then
+  his own GO for each.
+- Next numbers: EX_334 (Claude's); entry 1461; RAT-198; task T056.
