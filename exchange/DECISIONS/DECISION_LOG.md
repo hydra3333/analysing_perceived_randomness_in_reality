@@ -31975,3 +31975,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Waiting on the owner:** his GO for part B. Part C needs the reviewer's short recheck of S6-R1, Claude's reading
   of part B, and his own GO.
 - Next numbers: EX_334 (Claude's); entry 1465; RAT-198; task T056.
+
+## 1465. THE WAITING WORDING GOES IN NOW, BEFORE PROD: ALL OF IT (25 December 2026)
+
+- **He asked, 22:08:** "before we do anything "leaving that for the next ordinary edit" ... when is that specifically
+  ?" Claude answered that there was no date, and put three choices: now, before part B; straight after part C
+  (recommended); or left open. **His word, 22:09: "Ah.  It will be forgotten, of that I am fairly sure. Lets do it
+  now."** So nothing of the kind is left waiting, and his GO for part B was not given: it waits for this.
+- **MADE, the code commit `a4f57c09`,** every item of entries 1458 and 1464:
+  - the box: "RANKING REPORTS ARE MISSING OR INCOMPLETE IN THIS DATABASE FOR X OF THE Y DRAWS THAT CAN HAVE THEM"; at
+    an opening it first says "If you have already made the missing reports since this database was built, simply run
+    DB_BUILD.bat <GAME> again. Otherwise:" (not at a build's end, where there is no "since");
+  - the guide: the box goes by what the build recorded, not by the tree of today, nor after its rows are changed;
+  - the one-line descriptions: `track_result`, `method_result` ("a whole variant (ranking, TOP, WORST) reported as at
+    a draw"), `v_target_coverage`, `v_track_division_running` ("at a scored draw"), `v_track_rank`, `v_method_rank`,
+    `v_at_a_glance_counts` ("counts of tests with Z at +2 or -2 or beyond"); the field reports and the diagrams;
+  - paper A 7.1, step 7: the `ANALYZE` line, dated, in v0.8 itself (a note of what he accepted at entry 1456; no
+    other word of the paper is touched).
+- **Added by Claude because all goes round again anyway; his to strike out:**
+  1. `DB_QUERY` shows the elapsed time of a statement that failed, was refused or was stopped, as "NOT FINISHED". The
+     reviewer had left it to be asked; his decision of entry 1456 was "show every statement always".
+  2. The manual's section 13: "where they are current and valid", and the size as December 2026's (the reviewer's
+     two remarks). This moves INFRA's root files again.
+- **Nothing else is changed:** the SQL without its comments is identical in both games; definition version 4, loader
+  version 1. DB's fingerprint is `d3af6968f891...`; INFRA's root files `311d1ed4f8cc...` (engine, updater, reporting
+  part and installer as before). Both approvals are out of date until he flags again. Nothing is calculated again.
+- **Checked** (`exchange/CLAUDE_WEB_TOOLS/r052_waiting_wording/`): 347 database and form tests, 2 Windows-only skips;
+  the release's 65; a Wine rehearsal of the box, a failing statement and a build. Not Windows evidence.
+- **NEXT, HIS:** part A3 of `exchange/Claude_R052_Stage_6_Third_Step_Sheet_20261225.txt` (flags, release, QA; about 15
+  minutes; authorised by his word above). Then the reviewer's short reading of `a4f57c09` with the recheck of S6-R1
+  (`94c7f264`), and his GO for part B on the new release. `RELEASE_3900X_20261225_210930` goes into no PROD.
+- **Still waiting elsewhere, and not wording of the databases:** the runner's rulebook, section 2A item 5, describes
+  the old form of the settings file; it goes into that rulebook's next version, which he ratifies.
+- Next numbers: EX_334 (Claude's); entry 1466; RAT-198; task T056.

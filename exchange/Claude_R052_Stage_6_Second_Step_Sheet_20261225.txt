@@ -2,6 +2,7 @@ R-052 STAGE 6: THE CORRECTED RELEASE (S6-1). THE SECOND STEP SHEET.
 25 December 2026. PART A2 IS AUTHORISED by the owner's word of 20:32 ("yes to re-do DEV and QA before prod"; decision
 log entry 1461). Parts B and C are not: each waits for his own GO, after Claude has read what the part before printed.
 Parts B and C below take the place of parts B and C of the first sheet (they gain Run_Reports.bat ALL).
+PARTS B AND C BELOW ARE REPLACED by those of exchange/Claude_R052_Stage_6_Third_Step_Sheet_20261225.txt (entry 1465).
 PART A2 WAS RUN at 21:08 (entry 1462), without step A2-5. The release is RELEASE_3900X_20261225_210930.zip.
 
 Each command stands at the left edge. Type them one at a time.

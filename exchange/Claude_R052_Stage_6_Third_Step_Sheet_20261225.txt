@@ -1,0 +1,81 @@
+R-052 STAGE 6: THE FINAL WORDING IN BEFORE PROD. THE THIRD STEP SHEET.
+25 December 2026. PART A3 IS AUTHORISED by the owner's word of 22:09 ("Lets do it now"; decision log entry 1465).
+Parts B and C are not: each waits for his own GO. They take the place of parts B and C of the earlier sheets.
+
+Each command stands at the left edge. Type them one at a time.
+
+WHAT CHANGED: words. The box, the guide, seven one-line descriptions, one manual line; and DB_QUERY now shows the time
+of a statement that fails or is stopped. No table, no figure, no rule: nothing is calculated again, no report is made
+again. The helpers are unchanged: nothing to copy.
+IF ANYTHING SAYS REFUSED, STOPPED, NOT BUILT OR "NOT FLAGGED": do no more, and send me what it said.
+
+
+=== PART A3. DEV AND QA, ON THE 3900X. About 15 minutes ===
+
+STEP A3-1. Start the helper and answer Y. I expect "already flagged, unchanged" for every method, and two "flagged":
+the infrastructure (root files 311d1ed4f8cc..., the other four as before) and the database software (52 files,
+fingerprint d3af6968f891...). At its PAUSE box commit and push the two flags as it says, then answer Y. The release's
+words should say "root 311d1ed4f8cc..." and "DB, the project's software: 53 files, fingerprint d3af6968f891...".
+
+D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat
+
+STEP A3-2. Put it into QA. In the plan: 1 infrastructure file, the engine the same; DB 0 new, 13 replaced, 40 already
+in place; nothing calculated again. If so, answer Y to install.
+
+D:\DELETE_ME\a_p_r_i_r_transfer\2a_Update_QA_3900X.bat
+
+STEP A3-3. Build QA's databases, about 7 minutes, and ask one question. I expect no box, and for each game "RANKING
+REPORTS NOT LOADED: 0 files of 0 draws" and the five conditions passed.
+
+cd /d G:\a_p_r_i_r_QA\DB
+DB_BUILD.bat BOTH
+DB_QUERY.bat POWERBALL examples\05_ranking_at_a_past_draw.sql
+
+STEP A3-4, only if QA's first small database is still there: see the new words of the box.
+
+DB_QUERY.bat DB_OZLOTTO_d1714_20261225_200627238.sqlite examples\02_draws_in_common.sql
+
+STOP. Send me the screen. DEV needs no build now: its databases differ from a new one in a few descriptions only.
+
+
+=== PART B. PROD ON THE 3900X. NOT AUTHORISED YET. About 25 minutes ===
+
+BEFORE ANYTHING: no job running in PROD and no scheduled task about to start one. At the helper's first question, see
+that it names the NEW release of step A3-1 and the target G:\a_p_r_i_r_PROD. If not, answer N and tell me.
+
+D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat
+cd /d G:\a_p_r_i_r_PROD
+Run_Reports.bat ALL
+cd /d G:\a_p_r_i_r_PROD\DB
+DB_BUILD.bat BOTH
+DB_QUERY.bat POWERBALL examples\05_ranking_at_a_past_draw.sql
+DB_QUERY.bat OZLOTTO examples\02_draws_in_common.sql
+
+READ THE PLAN before the second Y, as in QA: 53 DB files new, the engine the same, nothing calculated again.
+WHAT MUST BE SO AT THE END, for each game: "RANKING REPORTS NOT LOADED: 0 files of 0 draws", the five conditions
+passed, and the two questions answered. (No box is not enough by itself.) If not, stop there.
+STOP. Send me the plan and its ending, the last lines of Run_Reports.bat ALL, and the build's screen.
+
+
+=== PART C. PROD ON THE i5. NOT AUTHORISED YET. About 1 hour or more ===
+
+Copy to the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer: the NEW release ZIP of step A3-1, and
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\r052_trial\r052_trial.py
+Then, on the i5:
+
+E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat
+cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD
+Run_Reports.bat ALL
+cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD\DB
+DB_BUILD.bat BOTH
+DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py POWERBALL E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6_POWERBALL
+DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py OZLOTTO E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6_OZLOTTO
+
+Run_Reports.bat ALL has not been timed on the i5: it will take longer than the 3900X's 4 minutes. Tell me how long.
+Do not run Run_Research.bat between the build and the two checks. The checks make their two folders themselves: do
+not make them first. If one says its folder is there already, tell me; delete nothing.
+If a check says that the parts in memory DO NOT APPLY, that is a finding about the i5's RAM, not a fault.
+Copy r052_trial.py on the day of part C, not before: it was corrected on 25 December at 21:55 (entry 1464).
+Send me the end of the build, and these two reports:
+E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6_POWERBALL\R052_REPORT_PROD.txt
+E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6_OZLOTTO\R052_REPORT_PROD.txt

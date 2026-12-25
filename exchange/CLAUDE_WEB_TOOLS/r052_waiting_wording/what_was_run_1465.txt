@@ -1,0 +1,42 @@
+R-052, the waiting wording (decision log entry 1465): what was run for the code commit a4f57c09. 25 December 2026.
+Cloud tests are Linux; the rehearsal is Wine. Neither is Windows evidence.
+
+== 1. The database tests, the form's and the release's, from a_p_r_i_r_DEV, each file by itself:
+   PYTHONPATH=src:src/methods:tests:deploy:DB/system:. python3 -B -m unittest discover -s tests -p <file>
+   The first run of all of them:
+   test_research_db_acceptance: Ran 17 tests in 13.407s  OK 
+   test_research_db_build: Ran 42 tests in 27.783s  OK 
+   test_research_db_checks: Ran 12 tests in 1.507s  OK 
+   test_research_db_definitions: Ran 27 tests in 0.874s  FAILED (failures=1) 
+   test_research_db_delivery: Ran 43 tests in 23.572s  OK 
+   test_research_db_documents: Ran 19 tests in 4.828s
+ 
+ OK
+ 
+   test_research_db_examples: Ran 6 tests in 8.062s  OK 
+   test_research_db_lists: Ran 25 tests in 0.072s  OK 
+   test_research_db_open: Ran 8 tests in 1.409s  OK (skipped=1) 
+   test_research_db_query: Ran 35 tests in 5.682s  FAILED (failures=1) 
+   test_research_db_reference: Ran 6 tests in 0.049s  OK 
+   test_research_db_report_files: Ran 17 tests in 35.511s  OK 
+   test_research_db_report_state: Ran 15 tests in 11.582s  FAILED (failures=1) 
+   test_research_db_rows: Ran 17 tests in 20.355s  OK 
+   test_research_db_save: Ran 19 tests in 5.095s  OK 
+   test_research_db_session: Ran 26 tests in 4.261s  OK (skipped=1) 
+   test_research_file_form: Ran 13 tests in 4.469s  OK 
+   test_research_release: Ran 65 tests in 24.276s  OK 
+   Its three failures were Claude's own: two lines over 120 characters, and a pattern in a new test that asked for one
+   line end too many. Put right, and run again: definitions 27, query 35, report_state 15, documents 19, build 42,
+   session 26 (1 skipped), the form's 13: all OK. So 347 tests, 2 Windows-only skips; the release's 65.
+   Not run: the whole DEV suite (only DB, its two DEV tools, its tests and the manual are changed).
+
+== 2. The SQL of each game's definition with every comment taken off, before (478942c9) and after: identical in both.
+   deploy/db_definitions.py CHECK and deploy/db_documents.py CHECK: exactly as made.
+
+== 3. Fingerprints, worked out here: the database software d3af6968f891df8828bc5ba77d040b6713f661dc9c7d8f8c6d2a3d4d4c011e5a
+   (53 files named; ../r052_s6_1/fingerprint.py); INFRA: engine 821891e4459b, updater 643fb965d5b3, reporting
+   570792214c17, root files 311d1ed4f8cc (before: 40a70edec764), installer fe21a4515918.
+
+== 4. The rehearsal under Wine (rehearsal.bat, rehearsal_output.txt; invented draws): the box in its new words at the
+   opening of a database that lacks the reports of 100 draws; a file whose second statement fails, its time shown as
+   NOT FINISHED and nothing kept; then a build with the new words, no box.

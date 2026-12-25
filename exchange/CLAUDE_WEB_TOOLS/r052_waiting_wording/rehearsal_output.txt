@@ -1,0 +1,273 @@
+==== 1. an older database with the reports of 100 draws missing; the second statement fails
+DB_OZLOTTO_d1604_20261225_101237767.sqlite   (the file you named; in D:\DELETE_ME\full\full_DEV\DB)
+  built 20261225_101237767 in DEV at D:\DELETE_ME\full\full_DEV: OZLOTTO through draw 1604
+  against this tree now (DEV, D:\DELETE_ME\full\full_DEV):
+    accepted results   matches
+    science identity   matches
+    report inventory   differs
+    reporting part     matches
+    database software  differs
+**********************************************************************************************************************
+*                                                                                                                    *
+*  OZLOTTO: RANKING REPORTS ARE MISSING OR INCOMPLETE IN THIS DATABASE FOR 100 OF THE 130 DRAWS THAT CAN HAVE THEM.  *
+*  The science is whole. Missing are only the reported measures and rankings through those draws.                    *
+*                                                                                                                    *
+*  WHAT TO DO:                                                                                                       *
+*    If you have already made the missing reports since this database was built, simply run DB_BUILD.bat OZLOTTO     *
+*        again.                                                                                                      *
+*    Otherwise:                                                                                                      *
+*    draws 1485 to 1584 (100 draws): run Run_Reports.bat --game OZLOTTO, which makes a missing file again, then      *
+*        DB_BUILD.bat OZLOTTO                                                                                        *
+*  (Run_Reports.bat is in the tree's own folder, D:\DELETE_ME\full\full_DEV; DB_BUILD.bat is in its DB folder.)      *
+*                                                                                                                    *
+*  Why, draw by draw: the field rcv_reason of the table report_coverage, and the report of the build that made this  *
+*      database.                                                                                                     *
+*                                                                                                                    *
+**********************************************************************************************************************
+DB_QUERY - START - D:\DELETE_ME\tm\bad.sql
+Started 2026-12-25 11:46:18.237.
++---+
+| 1 |
++---+
+| 1 |
++---+
+1 row
+  statement 1: elapsed 000 00:00:00.000
+  statement 2: NOT FINISHED; elapsed 000 00:00:00.000
+DB_QUERY - END - NOT DONE: statement 2 (line 2: "SELECT nothing_there;"): SQLite says "no such column: nothing_there".
+Nothing of the file was kept: the database is as it was before.
+Started 2026-12-25 11:46:18.237; ended 2026-12-25 11:46:24.544; elapsed 000 00:00:06.306.
+==== 2. a build with the new words
+DB_BUILD - START - in the DEV tree D:\DELETE_ME\full\full_DEV: a new database of OZLOTTO, each a new file in D:\DELETE_ME\full\full_DEV\DB. No earlier database is touched. In December 2026, on the PC 3900X with 106 variants, POWERBALL took about 5 minutes and OZLOTTO about 2; both grow with the draws and the variants, and another PC may take longer.
+Started 2026-12-25 11:46:25.660.
+OZLOTTO: 1 of 8, the stored science looked at: started 2026-12-25 11:46:27.571
+OZLOTTO: accepted through draw 1604, with 103 variants. Building DB_OZLOTTO_d1604_20261225_114632609.sqlite.
+    ended 2026-12-25 11:46:32.610; elapsed 000 00:00:05.039
+OZLOTTO: 2 of 8, the results, the forecasts and the scores: started 2026-12-25 11:46:32.610
+    ended 2026-12-25 11:46:49.717; elapsed 000 00:00:17.107
+OZLOTTO: 3 of 8, the method figures and both OV-1 series: started 2026-12-25 11:46:49.717
+    ended 2026-12-25 11:46:52.199; elapsed 000 00:00:02.482
+OZLOTTO: 4 of 8, the state of the ranking reports: started 2026-12-25 11:46:52.199
+    ended 2026-12-25 11:46:55.085; elapsed 000 00:00:02.886
+OZLOTTO: 5 of 8, the ranking reports: started 2026-12-25 11:46:55.085
+    125 of 130 draws; 000 00:00:20.050 so far
+    ended 2026-12-25 11:47:16.907; elapsed 000 00:00:21.822
+OZLOTTO: 6 of 8, the field dictionary and the build's record: started 2026-12-25 11:47:16.907
+    ended 2026-12-25 11:47:17.056; elapsed 000 00:00:00.148
+OZLOTTO: 7 of 8, the checks on the complete database: started 2026-12-25 11:47:17.056
+    ended 2026-12-25 11:47:30.022; elapsed 000 00:00:12.966
+OZLOTTO: 8 of 8, the file closed, checked again and named: started 2026-12-25 11:47:30.022
+    ended 2026-12-25 11:47:33.428; elapsed 000 00:00:03.406
+
+DB_BUILD - OZLOTTO - A NEW DATABASE WAS BUILT
+The build's stamp: 20261225_114632609. The tree: DEV, D:\DELETE_ME\full\full_DEV, on the PC WINE.
+The game: OZLOTTO, through draw 1604, the last accepted draw (results version 1).
+The database: DB_OZLOTTO_d1604_20261225_114632609.sqlite, 130,756,608 bytes, in D:\DELETE_ME\full\full_DEV\DB.
+Definition version 4; loader version 1; SQLite 3.53.1.
+
+THE TIMES (by this PC's clock, for information only)
+  stage                                        started                  ended                    elapsed
+  the stored science looked at                 2026-12-25 11:46:27.571  2026-12-25 11:46:32.610  000 00:00:05.039
+  the results, the forecasts and the scores    2026-12-25 11:46:32.610  2026-12-25 11:46:49.717  000 00:00:17.107
+  the method figures and both OV-1 series      2026-12-25 11:46:49.717  2026-12-25 11:46:52.199  000 00:00:02.482
+  the state of the ranking reports             2026-12-25 11:46:52.199  2026-12-25 11:46:55.085  000 00:00:02.886
+  the ranking reports                          2026-12-25 11:46:55.085  2026-12-25 11:47:16.907  000 00:00:21.822
+  the field dictionary and the build's record  2026-12-25 11:47:16.907  2026-12-25 11:47:17.056  000 00:00:00.148
+  the checks on the complete database          2026-12-25 11:47:17.056  2026-12-25 11:47:30.022  000 00:00:12.966
+  the file closed, checked again and named     2026-12-25 11:47:30.022  2026-12-25 11:47:33.428  000 00:00:03.406
+  the whole                                    2026-12-25 11:46:27.571  2026-12-25 11:47:33.428  000 00:01:05.857
+
+RANKING REPORTS LOADED: 390 files of 130 draws. Each is current by this tree's report inventory and settings (held,
+    not pending, not stale, CSV switched on now) and agrees with the science on the counts checked. That is not proof
+    of where a file came from: the inventory cannot show a report left behind by a reporting run that ended while a
+    format was switched off. If that may have happened: close any open report file, complete Run_Reports.bat ALL with
+    CSV on, then DB_BUILD.bat again.
+RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 130 draws a report can run to. Everything else is loaded; the
+    science is whole.
+
+THE FIVE CONDITIONS OF ACCEPTANCE
+  1. the accepted results agree with the last line of their ledger, and every draw is valid: passed.
+  2. the science identity agrees with the files and the software and records no block, and the roster is sound:
+      passed.
+  3. the latest research job that covered this game finished it clearly at the accepted last draw: passed. The job log
+      says: OZLOTTO: finished. Results on file through draw 1604; written: 0 forecasts, 0 scores, 0 series files, 2863
+      report files. prevailing OV-1: starts at draw 1709; no line yet
+  4. that job records no failure that bears on this game: passed.
+  5. the checks during and after loading: passed. (31 check queries, and SQLite's own two, on the complete database.
+      On the closed file, opened again: SQLite's own two once more, and the file's mark, version and build row.)
+
+INCLUDED: 103 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  E_001/FULL_HISTORY_RAW_COUNTS_V1
+  E_002/RECUR_MEAN_ALL_V1
+  E_002/RECUR_MEAN_LAST8_V1
+  E_002/RECUR_MEDIAN_ALL_V1
+  E_003/POLY_INTERP_W52_D4_H4_V1
+  E_003/POLY_LS_W104_D3_V1
+  E_003/POLY_LS_W52_D2_V1
+  E_003/POLY_LS_W52_D3_V1
+  E_003/POLY_MINIMAX_W52_D2_H4_V1
+  E_003/POLY_MINIMAX_W52_D3_H4_V1
+  E_004/POLY_INTERP_W52_D4_H4_V1
+  E_004/POLY_LS_W104_D3_V1
+  E_004/POLY_LS_W52_D2_V1
+  E_004/POLY_LS_W52_D3_V1
+  E_004/POLY_MINIMAX_W52_D2_H4_V1
+  E_004/POLY_MINIMAX_W52_D3_H4_V1
+  E_006/BETA_BERNOULLI_DECAY_149_150_V1
+  E_006/BETA_BERNOULLI_DECAY_74_75_V1
+  E_006/BETA_BERNOULLI_FULL_MEMORY_V1
+  E_007/BETA_SHRINK_FULL_C52_V1
+  E_007/BETA_SHRINK_W104_C52_V1
+  E_007/BETA_SHRINK_W52_C52_V1
+  E_008/HIER_PERIODS_P13_V1
+  E_008/HIER_PERIODS_P26_V1
+  E_008/HIER_PERIODS_P52_V1
+  E_009/EXP_DECAY_18_19_V1
+  E_009/EXP_DECAY_37_38_V1
+  E_009/EXP_DECAY_5_6_V1
+  E_010/CONTRAST_S13_L104_V1
+  E_010/CONTRAST_S52_FULL_V1
+  E_011/BOCPD_H208_V1
+  E_011/BOCPD_H52_V1
+  E_012/REGIME_W1_P3_V1
+  E_012/REGIME_W8_P3_V1
+  E_013/LLT_MEMORY208_V1
+  E_013/LLT_MEMORY52_V1
+  E_017/HAZARD_BINS_C100_V1
+  E_017/HAZARD_LOGAGE_SIGN_V1
+  E_018/MIX4_ALL_C10_V1
+  E_018/MIX4_W104_C10_V1
+  E_019/PERIODIC_T2_V1
+  E_019/PERIODIC_T3_V1
+  E_019/PERIODIC_T4_V1
+  E_022/TRIGGER_LAG1_C52_V1
+  E_022/TRIGGER_LAGS4_C52_V1
+  E_027/NN_OVERLAP_K12_V1
+  E_027/NN_OVERLAP_K3_V1
+  E_028/SUMMARY_EDGE_B3_V1
+  E_028/SUMMARY_ODD_B3_V1
+  E_028/SUMMARY_SUM_B3_V1
+  E_029/FIRST_OUT_V1
+  E_030/EXIT_LINK_V1
+  E_031/ORDER_LAST_V1
+  E_031/ORDER_PREV_V1
+  E_033/HARMONIC_OWN_FULL_V1
+  E_033/HARMONIC_OWN_W104_V1
+  E_033/HARMONIC_OWN_W52_V1
+  E_035/SSA_L26_R3_FULL_V1
+  E_035/SSA_L52_R3_FULL_V1
+  E_037/PARAM_SPLINE_M26_V1
+  E_037/PARAM_SPLINE_M52_V1
+  E_037/PSPLINE_END_FULL_V1
+  E_037/PSPLINE_END_W104_V1
+  E_037/PSPLINE_SLOPE_FULL_V1
+  E_037/PSPLINE_SLOPE_W104_V1
+  E_040/PCO_COUPLED_HALF_RESET_V1
+  E_040/PCO_COUPLED_IDENTICAL_RESET_V1
+  E_040/PCO_OWN_CLOCK_V1
+  E_041/CTW_D12_V1
+  E_041/CTW_D8_V1
+  E_045/ANALOG_E2_K3_V1
+  E_045/ANALOG_E3_K4_V1
+  E_046/SMAP_E2_GLOBAL_V1
+  E_046/SMAP_E2_LOCAL_V1
+  E_048/XMAP_E2_C52_V1
+  E_048/XMAP_E3_C52_V1
+  E_056/FORTUNES_DIRECT_V1
+  E_056/FORTUNES_FULL_MEMORY_V1
+  E_056/FORTUNES_MEMORY13_V1
+  E_056/FORTUNES_MEMORY1_V1
+  E_057/DPP_BALANCE_DYNAMIC_V1
+  E_057/DPP_RIVALS_STATIC_V1
+  E_058/DBB_PILOT_WAVE_ALL_V1
+  E_059/DBB_PILOT_WAVE_W104_V1
+  E_059/DBB_PILOT_WAVE_W52_V1
+  E_061/DBB_LABEL_RING_K1_V1
+  E_061/DBB_LABEL_RING_K3_V1
+  E_072/GAP_SPLINE_FULL_V1
+  E_072/GAP_SPLINE_LAST26_V1
+  E_073/DBB_PATH_MEMORY_STANDING_V1
+  E_073/DBB_PATH_MEMORY_WAVE_AMP_V1
+  E_073/DBB_PATH_MEMORY_WAVE_INT_V1
+  E_074/AVALANCHE_PROBE_V1
+  E_075/ARROW_CIRCULATION_LATEST_V1
+  E_075/ARROW_CIRCULATION_V1
+  E_075/ARROW_VORTEX_V1
+  E_076/REFLECT_LAST2_V1
+  E_076/REFLECT_LAST8_V1
+  E_076/REFLECT_WHOLE_V1
+  E_077/LINEAR_MEMORY52_V1
+  E_077/MOBIUS_BEYOND_LINEAR52_V1
+  E_077/MOBIUS_MEMORY26_V1
+  E_077/MOBIUS_MEMORY52_V1
+
+LEFT OUT, AND WHY: 3 (named in this report only, never in the database)
+  E_010/CONTRAST_S26_L208_V1: retired: it has a valid retirement file, so it is left out of both games
+  E_017/HAZARD_BINS_W208_C100_V1: retired: it has a valid retirement file, so it is left out of both games
+  E_018/MIX4_W208_C10_V1: retired: it has a valid retirement file, so it is left out of both games
+
+SET ASIDE OR ONLY SHOWN
+  nothing
+
+WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN
+  nowhere: it is known for every variant
+
+THE DATABASE SOFTWARE THAT BUILT IT
+  fingerprint d3af6968f891df8828bc5ba77d040b6713f661dc9c7d8f8c6d2a3d4d4c011e5a over 52 files; DEV's working files as
+      they stand, approved or not.
+  It fits this tree's reporting part: the reports' columns are the definition's, and each reviewed function tried gave
+      its known answer.
+
+THE SETTINGS IN FORCE
+  while loading: foreign_keys 1, recursive_triggers 1, journal_mode off, synchronous 0; double-quoted strings refused.
+  the closed file, opened again read-only: foreign_keys 0, recursive_triggers 0, journal_mode delete, synchronous 2.
+      (Foreign keys and recursive triggers are settings of a connection, never of a file: the supplied tools and the
+      shell's start-up file switch them on at every opening.)
+
+THE ROWS OF EACH TABLE
+  build                          1
+  game                           1
+  barrel                         1
+  main_hit_chance                8
+  division                       7
+  measure                       28
+  sort                          36
+  event                         11
+  results_version                1
+  draw                         132
+  drawn_number               1,310
+  variant                      103
+  variant_game                 206
+  forecast                   6,076
+  forecast_number          285,572
+  ticket_number             85,064
+  scoring                    5,973
+  ticket_result             11,946
+  method_draw_figure         5,973
+  report_inventory               1
+  report_setting                39
+  report_endpoint              132
+  report_coverage              396
+  track_ranking                130
+  track_result              11,946
+  method_ranking               130
+  method_result              5,973
+  hit_rate                 131,406
+  ov1_series                     2
+  ov1_lambda                    12
+  ov1_line                     130
+  ov1_log                      780
+  ov1_weight                 6,110
+  ov1_member                 5,973
+  ov1_computed_in              130
+  source_file                  212
+  supplied_object               55
+  dictionary                   990
+
+Your research in an earlier database is still there, in that file. To carry it over: DB_SAVE.bat <the old database>
+    MINE my_work.sql, then DB_QUERY.bat <this one> my_work.sql.
+
+OZLOTTO: built: DB_OZLOTTO_d1604_20261225_114632609.sqlite; its report: DB_OZLOTTO_d1604_20261225_114632609.build_report.txt
+Started 2026-12-25 11:46:25.660; ended 2026-12-25 11:47:33.449; elapsed 000 00:01:07.789.
+DB_BUILD - END - every database asked for was built.
+EXIT 0
