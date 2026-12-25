@@ -82,9 +82,6 @@ STEPS_BETWEEN_LOOKS = 200_000
 # The stages of a run: its statements are being run; the commit is being made; it is made; a save from memory is being
 # made; it is made.
 RUNNING, COMMITTING, COMMITTED, SAVING, SAVED = 'RUNNING', 'COMMITTING', 'COMMITTED', 'SAVING', 'SAVED'
-# A file of more statements than this (his saved work has one for every row) shows the time only of those that return
-# rows or take SLOW_SECONDS or more.
-EACH_TIMED, SLOW_SECONDS = 100, 1.0
 # The most of a statement's own words quoted in a message.
 WORDS_QUOTED = 70
 # What is so whenever the file was not run whole.
@@ -280,11 +277,10 @@ class Refuser:
         return sqlite3.SQLITE_DENY
 
 
-def say_time(statement: Statement, seconds: float, returned_rows: bool, how_many: int) -> None:
-    """Show how long one statement took, its answer printed or written among it; in a file of how_many statements,
-    more than EACH_TIMED, only where it returned rows or took SLOW_SECONDS."""
-    if returned_rows or how_many <= EACH_TIMED or seconds >= SLOW_SECONDS:
-        print(f'  statement {statement.number}: elapsed {db_times.elapsed(seconds)}', flush=True)
+def say_time(statement: Statement, seconds: float) -> None:
+    """Show how long one statement took, its answer printed or written among it. Every statement is shown, however many
+    the file has (the owner's decision: decision log, entry 1456)."""
+    print(f'  statement {statement.number}: elapsed {db_times.elapsed(seconds)}', flush=True)
 
 
 def run_statements(database, statements: list, readonly: bool, csv_file) -> set:
@@ -299,7 +295,7 @@ def run_statements(database, statements: list, readonly: bool, csv_file) -> set:
             try:
                 answer = database.execute(statement.text)
                 if answer.description is None:
-                    say_time(statement, time.monotonic() - began, False, len(statements))
+                    say_time(statement, time.monotonic() - began)
                     continue
                 answers += 1
                 names = [column[0] for column in answer.description]
@@ -310,7 +306,7 @@ def run_statements(database, statements: list, readonly: bool, csv_file) -> set:
                 else:
                     raise QueryFailed(f'{statement.named()} is a second statement that returns rows, and --csv takes '
                                       f'the answer of exactly one.')
-                say_time(statement, time.monotonic() - began, True, len(statements))
+                say_time(statement, time.monotonic() - began)
             except sqlite3.Error as fault:
                 if getattr(fault, 'sqlite_errorcode', None) == sqlite3.SQLITE_INTERRUPT:
                     raise KeyboardInterrupt from None       # Ctrl+C, seen by the look a long statement takes

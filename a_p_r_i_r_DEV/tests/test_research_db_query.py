@@ -120,13 +120,12 @@ class AllOrNothing(QueryCase):
         code, said = self.run_sql('SELECT nothing_there;')
         self.assertRegex(said, rf'as it was before\.\nStarted .*; ended .*; {took}\.\n')
 
-    def test_a_file_of_very_many_statements_shows_the_time_of_those_that_answer_or_are_slow(self):
-        many = MAKE_MINE + 'INSERT INTO mine VALUES (1150, NULL);\n' * db_query.EACH_TIMED + 'SELECT count(*) FROM mine;'
-        said = self.run_sql(many)[1].split('\nStarted')[1]
-        self.assertEqual(re.findall(r'\n  statement (\d+): elapsed', said), [str(db_query.EACH_TIMED + 2)])
-        with mock.patch.object(db_query, 'SLOW_SECONDS', 0):
-            said = self.run_sql(many.replace(MAKE_MINE, 'SELECT 1;'))[1].split('\nStarted')[1]
-        self.assertEqual(len(re.findall(r'\n  statement (\d+): elapsed', said)), db_query.EACH_TIMED + 2)
+    def test_a_file_of_very_many_statements_shows_the_time_of_every_one(self):
+        many = MAKE_MINE + 'INSERT INTO mine VALUES (1150, NULL);\n' * 300 + 'SELECT count(*) FROM mine;'
+        code, said = self.run_sql(many)
+        self.assertEqual(code, DONE, said[-400:])
+        shown = re.findall(r'\n  statement (\d+): elapsed', said.split('\nStarted')[1])
+        self.assertEqual(shown, [str(number) for number in range(1, 303)])
 
     def test_a_file_that_fails_part_way_leaves_the_database_as_it_was_and_names_the_statement_and_its_line(self):
         before = everything_in(self.path)

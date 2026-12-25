@@ -1361,7 +1361,7 @@ mtr_yardstick_game_both_ends | IN | MTH: yardstick_game_both_ends | for both end
     defined at that draw
 
 @ method_result | mth | a whole method as reported through a draw; WIDE
-mth_drw_number | IN | MTH: draw | the draw the report runs through
+mth_drw_number | IN | MTH: draw | the draw the report runs through, the owner's "as at" a draw
 mth_var_identity | IN | MTH: line | the variant (the whole method: its ranking, not one ticket; so both its
     predictions together, where a track is one of them)
 mth_scored | IN | MTH: scored | its scored draws through that draw | draws
@@ -1693,7 +1693,7 @@ mth_RANKTAGS_MR11_MAIN_Z | IN | MTH: MR11.MAIN.Z.tags | that sort's tags for it 
 # GENERATED: END method_result
 
 @ hit_rate | hit | a track's rate of an event through a draw; the hit-rate CSV, whole
-hit_drw_number | IN | HIT: draw | the draw the report runs through
+hit_drw_number | IN | HIT: draw | the draw the report runs through, the owner's "as at" a draw
 hit_var_identity | IN | HIT: line | the variant
 hit_type | IN | HIT: readout | TOP or WORST: which of the variant's two tracks (its TOP predictions or its WORST)
 hit_evt_id | IN | HIT: event | the kind of success
@@ -1834,7 +1834,7 @@ vdw_as_drawn_supp_ball_3 | VIEW INTEGER | drawn_number | the third supplementary
 vds_drw_number | VIEW INTEGER | drawn_number | the draw
 vds_sorted_place | VIEW INTEGER | drawn_number | the number's place among the mains in rising order, as a score line has
     them
-vds_number | VIEW INTEGER | drawn_number | the number
+vds_number | VIEW INTEGER | drawn_number | the number drawn
 
 @ v_target_coverage | vtc | every variant at every draw: what is there, and what should be
 vtc_drw_number | VIEW INTEGER | draw | the draw
@@ -1857,9 +1857,10 @@ vfh_supplementary_drawn_order | VIEW INTEGER | drawn_number | which supplementar
 vth_drw_number | VIEW INTEGER | ticket_number | the draw
 vth_var_identity | VIEW TEXT | ticket_number | the variant
 vth_bar_id | VIEW TEXT | ticket_number | the barrel
-vth_type | VIEW TEXT | ticket_number | TOP or WORST
+vth_type | VIEW TEXT | ticket_number | TOP or WORST: which of the variant's two tickets (its TOP prediction or its
+    WORST)
 vth_position | VIEW INTEGER | ticket_number | the number's place in the ticket
-vth_number | VIEW INTEGER | ticket_number | the number
+vth_number | VIEW INTEGER | ticket_number | the predicted number
 vth_was_drawn | VIEW INTEGER | v_forecast_number_hit | 1 if drawn in its own barrel, 0 if not |  | pending: not known
 vth_supplementary_drawn_order | VIEW INTEGER | v_forecast_number_hit | which supplementary it was; 0 if none |  |
     pending: not known
@@ -1877,7 +1878,8 @@ vfr_mid_rank | VIEW REAL | forecast_number | its mid-rank: numbers scored exactl
 
 @ v_track_division_running | vdr | a track at one of its scored draws, and a division: wins SO FAR
 vdr_var_identity | VIEW TEXT | ticket_result | the variant
-vdr_type | VIEW TEXT | ticket_result | TOP or WORST
+vdr_type | VIEW TEXT | ticket_result | TOP or WORST: which of the variant's two tracks
+    (its TOP predictions or its WORST)
 vdr_drw_number | VIEW INTEGER | ticket_result | one of the track's own scored draws: the two counts run through it and
     no later draw
 vdr_dvn_number | VIEW INTEGER | division | a prize division of this game (1 to 9 in Powerball, 1 to 7 in Oz Lotto)
@@ -1888,7 +1890,8 @@ vdr_wins_so_far | VIEW INTEGER | ticket_result | how often it won that division 
 
 @ v_track_running | vtr | a track at one of its scored draws: its hits so far, less luck
 vtr_var_identity | VIEW TEXT | ticket_result | the variant
-vtr_type | VIEW TEXT | ticket_result | TOP or WORST
+vtr_type | VIEW TEXT | ticket_result | TOP or WORST: which of the variant's two tracks
+    (its TOP predictions or its WORST)
 vtr_drw_number | VIEW INTEGER | ticket_result | one of the track's own scored draws
 vtr_main_matches | VIEW INTEGER | ticket_result | the ticket's main hits at this draw | hits
 vtr_scored_so_far | VIEW INTEGER | ticket_result | its scored draws up to and including this one | draws
@@ -1901,7 +1904,7 @@ vtr_powerball_above_luck_so_far | VIEW REAL | ticket_result, barrel | the same f
 @ v_track_measure | vtm | a track, a draw and a measure: the tall form of the values
 vtm_drw_number | VIEW INTEGER | track_result | the draw the report runs through
 vtm_var_identity | VIEW TEXT | track_result | the variant
-vtm_type | VIEW TEXT | track_result | TOP or WORST
+vtm_type | VIEW TEXT | track_result | TOP or WORST: which of the variant's two tracks (its TOP predictions or its WORST)
 vtm_mea_id | VIEW TEXT | track_result, by field name | the measure, as a value: joins to measure
 vtm_observed | VIEW REAL | track_result | the track's figure over all its scored draws, in the measure's own unit:
     winning draws (MR4), hits (MR7), bits of surprise (MR1, MR12), draws with at least that many main hits (MR16), the
@@ -1944,7 +1947,7 @@ vtm_Z_high | VIEW REAL | track_result | the upper end of the signed Z; it can be
 @ v_track_rank | vtk | a track, a draw and a SORT: its reported rank and tags
 vtk_drw_number | VIEW INTEGER | track_result | the draw the report runs through
 vtk_var_identity | VIEW TEXT | track_result | the variant
-vtk_type | VIEW TEXT | track_result | TOP or WORST
+vtk_type | VIEW TEXT | track_result | TOP or WORST: which of the variant's two tracks (its TOP predictions or its WORST)
 vtk_srt_id | VIEW TEXT | track_result, by field name | the SORT, as a value: joins to sort. A measure can have several
     (MR7.MAIN has three), which is why ranks are apart from the views of values
 vtk_rank | VIEW INTEGER | track_result | the competition rank (1, 1, 3) in that sort AS REPORTED, among the report's own
@@ -2012,7 +2015,8 @@ vmk_tags | VIEW TEXT | method_result | that sort's tags for it, as reported |  |
 @ v_at_a_glance_counts | vag | a track through a draw: how many of its tests stand at 2 or beyond
 vag_drw_number | VIEW INTEGER | v_track_measure | the draw the report runs through
 vag_var_identity | VIEW TEXT | v_track_measure | the variant
-vag_type | VIEW TEXT | v_track_measure | TOP or WORST
+vag_type | VIEW TEXT | v_track_measure | TOP or WORST: which of the variant's two tracks
+    (its TOP predictions or its WORST)
 vag_tests_with_z | VIEW INTEGER | v_track_measure, measure | how many of the track's TESTED measures have a Z at that
     draw, each measure once | tests
 vag_tests_at_plus_2 | VIEW INTEGER | v_track_measure, measure | those at +2 or beyond by the conservative end (Z_low at

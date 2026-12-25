@@ -106,6 +106,15 @@ class TheMadeDocuments(unittest.TestCase):
             told |= {(line.split('`')[1], child) for line in hubs for child in line.rstrip('.').split(': ')[1].split(', ')}
             self.assertEqual(told, {(reference.parent, reference.child) for reference in model.references})
 
+    def test_the_plain_words_of_the_diagrams_are_of_key_fields_and_tables_that_are_there(self):
+        for game in GAMES:
+            model = db_documents.read_model(game)
+            text = db_documents.diagrams_text(model)
+            for name, words in db_documents.FIELD_WORDS.items():
+                self.assertRegex(text, rf'\n        (?:INTEGER|TEXT|REAL) {name} [A-Z, ]+ "{words}"\n')
+            for name, words in db_documents.TABLE_WORDS.items():
+                self.assertIn(f'- `{name}`: {words}.', ' '.join(text.split()))
+
     def test_what_is_repeated_on_purpose_is_told_of_fields_that_are_there(self):
         for game, model in self.models.items():
             there = {name for thing in model.of_kind('table') for name, *_ in thing.fields}

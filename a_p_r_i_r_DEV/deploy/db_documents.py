@@ -9,9 +9,9 @@ What this file is for
                                   key, the joins that are real and not enforced, and what each supplied view reads.
     The structure is read back from SQLite, which runs the game's definition in memory; the words are the
     dictionary source's; what SQL cannot say (what the build makes sure of, the joins not enforced, a view's own key)
-    is in the four small tables below. CHECK compares the committed documents with what this makes now and changes
-    nothing; WRITE writes them. A test of the suite makes the same comparison, so a changed definition or dictionary
-    without its documents cannot slip past.
+    is in the small tables below, with the plain words the diagrams give. CHECK compares the committed documents with
+    what this makes now and changes nothing; WRITE writes them. A test of the suite makes the same comparison, so a
+    changed definition or dictionary without its documents cannot slip past.
 
 Which part of the specification it carries out
     doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md (RAT-193), sections 4.1 (the diagrams), 5.1 (the
@@ -89,6 +89,32 @@ BUILD_CHECKS = {
     ('ov1_line', 'ov1_weight'): 'exactly one for each number of the main barrel',
     ('ov1_line', 'ov1_member'): 'the cohort as stored',
     ('ov1_line', 'ov1_computed_in'): 'the audit\'s roles as stored'}
+# A few plain words beside a key field in its box, in the owner's own terms where they differ from the database's
+# (decision log, entries 1450 and 1456). Few and short, so that the boxes stay easy to read.
+FIELD_WORDS = {
+    'drw_number': 'a draw record', 'dnm_number': 'an official drawn number', 'var_identity': 'a per-method variant',
+    'fnm_number': 'any number of the barrel', 'fnm_frozen_place': '1 is its best',
+    'tkn_type': 'TOP or WORST prediction', 'tkn_number': 'a predicted number',
+    'tkr_type': 'TOP or WORST prediction', 'rep_drw_number': 'as at this draw', 'trr_drw_number': 'as at this draw',
+    'trk_drw_number': 'as at this draw', 'trk_type': 'TOP or WORST predictions',
+    'mtr_drw_number': 'as at this draw', 'mth_drw_number': 'as at this draw', 'hit_drw_number': 'as at this draw',
+    'hit_type': 'TOP or WORST predictions'}
+# What a table is, in the same plain words, said above the diagram it is drawn in.
+TABLE_WORDS = {
+    'draw': 'a draw record, drawn or yet to be drawn',
+    'drawn_number': 'the official as-drawn draw results, a number a row; never a predicted number',
+    'variant': 'a per-method variant',
+    'forecast': 'a variant\'s prediction for a draw, or the record that it made none',
+    'forecast_number': 'the score and the place the variant gave every number',
+    'ticket_number': 'the predicted numbers of its TOP prediction (the numbers it ranks highest) and of its WORST '
+                     'prediction (those it ranks lowest). A ticket is a prediction, never the numbers drawn',
+    'scoring': 'that the prediction was compared with the draw\'s official results',
+    'ticket_result': 'how each of the two predictions did: its matches and its division',
+    'report_coverage': 'whether each ranking report as at a draw was loaded, and why not',
+    'track_result': 'a track as at a draw. A track is one variant\'s TOP predictions, or its WORST ones, followed '
+                    'through the draws, so a variant has two',
+    'method_result': 'a whole method as at a draw: one variant, with its two predictions taken together',
+    'hit_rate': 'how often a track had each kind of success, as at a draw'}
 # Joins that are real and not enforced: (from, to, on, why not enforced).
 LOGICAL_JOINS = (
     ('forecast, scoring', 'results_version', 'the results version and its SHA-256, together',
@@ -367,9 +393,16 @@ def part_diagram(model: Model, names: list) -> list:
     for thing in [thing for thing in model.of_kind('table') if thing.name in names]:
         kinds = {name: kind for name, kind, *_ in thing.fields}
         lines.append(f'    {thing.name} {{')
-        lines += [f'        {kinds[name]} {name} {mark}' for name, mark in marks_of(thing, model.references).items()]
+        lines += [f'        {kinds[name]} {name} {mark}' + (f' "{FIELD_WORDS[name]}"' if name in FIELD_WORDS else '')
+                  for name, mark in marks_of(thing, model.references).items()]
         lines.append('    }')
     return lines + ['```']
+
+
+def plain_lines(names: list) -> list:
+    """What the tables of a diagram are, in plain words, as lines; [] if none of them has any."""
+    said = [fill(f'- `{name}`: {TABLE_WORDS[name]}.', '  ') for name in names if name in TABLE_WORDS]
+    return ['In plain words:', '', *said, ''] if said else []
 
 
 def reference_lines(model: Model, names: list) -> list:
@@ -406,6 +439,8 @@ def diagrams_text(model: Model) -> str:
         'is said under the diagram, and is not drawn.',
         'PK, FK and UK mark the fields of the primary key, of a reference (a foreign key) and of another unique key, '
         'in the table\'s own field order. Section 4 gives each key\'s own order.',
+        'Some fields have a few plain words beside them, and some diagrams a list above them, in the owner\'s own '
+        'terms: a ticket is a prediction, and "as at" a draw is a report that runs through it.',
         'Every box is a table. The supplied views are drawn apart, in section 6.',
         'A table drawn in a group that is not its own is the parent of a table there; it is shown without fields.')]
     lines += ['', '## 2. The whole model, names only', '', *overview_lines(model), '',
@@ -413,7 +448,8 @@ def diagrams_text(model: Model) -> str:
     for group in model.groups():
         lines += ['', f'### {group}']
         for names in joined_parts(model, group):
-            lines += ['', '#### ' + ', '.join(f'`{name}`' for name in names), '', *part_diagram(model, names),
+            lines += ['', '#### ' + ', '.join(f'`{name}`' for name in names), '', *plain_lines(names),
+                      *part_diagram(model, names),
                       *reference_lines(model, names)]
     lines += ['',
               '## 4. Every unique key, fields in order', '']

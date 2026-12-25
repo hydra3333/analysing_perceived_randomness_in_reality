@@ -15,6 +15,8 @@ their text.
   under the diagram, and is not drawn.
 - PK, FK and UK mark the fields of the primary key, of a reference (a foreign key) and of another unique key, in the
   table's own field order. Section 4 gives each key's own order.
+- Some fields have a few plain words beside them, and some diagrams a list above them, in the owner's own terms: a
+  ticket is a prediction, and "as at" a draw is a report that runs through it.
 - Every box is a table. The supplied views are drawn apart, in section 6.
 - A table drawn in a group that is not its own is the parent of a table there; it is shown without fields.
 
@@ -130,19 +132,24 @@ erDiagram
 
 #### `draw`, `drawn_number`
 
+In plain words:
+
+- `draw`: a draw record, drawn or yet to be drawn.
+- `drawn_number`: the official as-drawn draw results, a number a row; never a predicted number.
+
 ```mermaid
 erDiagram
     draw ||--o{ drawn_number : "R05<br/>drw_number = dnm_drw_number"
     barrel ||..o{ drawn_number : "R06<br/>bar_id = dnm_bar_id"
     draw {
-        INTEGER drw_number PK
+        INTEGER drw_number PK "a draw record"
     }
     drawn_number {
         INTEGER dnm_drw_number PK, FK, UK
         TEXT dnm_role PK
         INTEGER dnm_drawn_order PK
         TEXT dnm_bar_id FK, UK
-        INTEGER dnm_number UK
+        INTEGER dnm_number UK "an official drawn number"
     }
 ```
 
@@ -170,11 +177,15 @@ erDiagram
 
 #### `variant`, `variant_game`
 
+In plain words:
+
+- `variant`: a per-method variant.
+
 ```mermaid
 erDiagram
     variant ||--o{ variant_game : "R07<br/>var_identity = vgm_var_identity"
     variant {
-        TEXT var_identity PK
+        TEXT var_identity PK "a per-method variant"
         TEXT var_family UK
         TEXT var_name UK
     }
@@ -193,6 +204,15 @@ Identifying.
 ### D. forecasts and what became of them
 
 #### `forecast`, `forecast_number`, `ticket_number`, `scoring`, `ticket_result`, `method_draw_figure`
+
+In plain words:
+
+- `forecast`: a variant's prediction for a draw, or the record that it made none.
+- `forecast_number`: the score and the place the variant gave every number.
+- `ticket_number`: the predicted numbers of its TOP prediction (the numbers it ranks highest) and of its WORST
+  prediction (those it ranks lowest). A ticket is a prediction, never the numbers drawn.
+- `scoring`: that the prediction was compared with the draw's official results.
+- `ticket_result`: how each of the two predictions did: its matches and its division.
 
 ```mermaid
 erDiagram
@@ -213,16 +233,16 @@ erDiagram
         INTEGER fnm_drw_number PK, FK, UK
         TEXT fnm_var_identity PK, FK, UK
         TEXT fnm_bar_id PK, FK, UK
-        INTEGER fnm_number PK
-        INTEGER fnm_frozen_place UK
+        INTEGER fnm_number PK "any number of the barrel"
+        INTEGER fnm_frozen_place UK "1 is its best"
     }
     ticket_number {
         INTEGER tkn_drw_number PK, FK, UK
         TEXT tkn_var_identity PK, FK, UK
         TEXT tkn_bar_id PK, FK, UK
-        TEXT tkn_type PK, UK
+        TEXT tkn_type PK, UK "TOP or WORST prediction"
         INTEGER tkn_position PK
-        INTEGER tkn_number FK, UK
+        INTEGER tkn_number FK, UK "a predicted number"
     }
     scoring {
         INTEGER scg_drw_number PK, FK
@@ -231,7 +251,7 @@ erDiagram
     ticket_result {
         INTEGER tkr_drw_number PK, FK
         TEXT tkr_var_identity PK, FK
-        TEXT tkr_type PK
+        TEXT tkr_type PK "TOP or WORST prediction"
     }
     method_draw_figure {
         INTEGER mdf_drw_number PK, FK
@@ -300,12 +320,16 @@ Identifying.
 
 #### `report_endpoint`, `report_coverage`
 
+In plain words:
+
+- `report_coverage`: whether each ranking report as at a draw was loaded, and why not.
+
 ```mermaid
 erDiagram
     draw ||--o| report_endpoint : "R17<br/>drw_number = rep_drw_number"
     report_endpoint ||--o{ report_coverage : "R18<br/>rep_drw_number = rcv_drw_number"
     report_endpoint {
-        INTEGER rep_drw_number PK, FK
+        INTEGER rep_drw_number PK, FK "as at this draw"
     }
     report_coverage {
         INTEGER rcv_drw_number PK, FK
@@ -326,18 +350,23 @@ Identifying.
 
 #### `track_ranking`, `track_result`
 
+In plain words:
+
+- `track_result`: a track as at a draw. A track is one variant's TOP predictions, or its WORST ones, followed through
+  the draws, so a variant has two.
+
 ```mermaid
 erDiagram
     draw ||--o| track_ranking : "R19<br/>drw_number = trr_drw_number"
     track_ranking ||--o{ track_result : "R20<br/>trr_drw_number = trk_drw_number"
     variant ||--o{ track_result : "R21<br/>var_identity = trk_var_identity"
     track_ranking {
-        INTEGER trr_drw_number PK, FK
+        INTEGER trr_drw_number PK, FK "as at this draw"
     }
     track_result {
-        INTEGER trk_drw_number PK, FK
+        INTEGER trk_drw_number PK, FK "as at this draw"
         TEXT trk_var_identity PK, FK
-        TEXT trk_type PK
+        TEXT trk_type PK "TOP or WORST predictions"
     }
 ```
 
@@ -358,16 +387,20 @@ Identifying.
 
 #### `method_ranking`, `method_result`
 
+In plain words:
+
+- `method_result`: a whole method as at a draw: one variant, with its two predictions taken together.
+
 ```mermaid
 erDiagram
     draw ||--o| method_ranking : "R22<br/>drw_number = mtr_drw_number"
     method_ranking ||--o{ method_result : "R23<br/>mtr_drw_number = mth_drw_number"
     variant ||--o{ method_result : "R24<br/>var_identity = mth_var_identity"
     method_ranking {
-        INTEGER mtr_drw_number PK, FK
+        INTEGER mtr_drw_number PK, FK "as at this draw"
     }
     method_result {
-        INTEGER mth_drw_number PK, FK
+        INTEGER mth_drw_number PK, FK "as at this draw"
         TEXT mth_var_identity PK, FK
     }
 ```
@@ -389,15 +422,19 @@ Identifying.
 
 #### `hit_rate`
 
+In plain words:
+
+- `hit_rate`: how often a track had each kind of success, as at a draw.
+
 ```mermaid
 erDiagram
     draw ||--o{ hit_rate : "R25<br/>drw_number = hit_drw_number"
     variant ||--o{ hit_rate : "R26<br/>var_identity = hit_var_identity"
     event ||--o{ hit_rate : "R27<br/>evt_id = hit_evt_id"
     hit_rate {
-        INTEGER hit_drw_number PK, FK
+        INTEGER hit_drw_number PK, FK "as at this draw"
         TEXT hit_var_identity PK, FK
-        TEXT hit_type PK
+        TEXT hit_type PK "TOP or WORST predictions"
         TEXT hit_evt_id PK, FK
     }
 ```

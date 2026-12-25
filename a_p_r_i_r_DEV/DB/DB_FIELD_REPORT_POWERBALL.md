@@ -981,7 +981,8 @@ Primary key (mth_drw_number, mth_var_identity).
 Refers to: R23, (mth_drw_number) = `method_ranking` (mtr_drw_number); R24, (mth_var_identity) = `variant`
 (var_identity).
 
-- `mth_drw_number` INTEGER, key 1 of 2. IN, from MTH: draw. The draw the report runs through.
+- `mth_drw_number` INTEGER, key 1 of 2. IN, from MTH: draw. The draw the report runs through, the owner's "as at" a
+  draw.
 - `mth_var_identity` TEXT, key 2 of 2. IN, from MTH: line. The variant (the whole method: its ranking, not one ticket;
   so both its predictions together, where a track is one of them).
 - `mth_scored` INTEGER. IN, from MTH: scored. Its scored draws through that draw. Unit: draws.
@@ -1195,7 +1196,8 @@ Rules across its fields: `(hit_successes IS NULL) = (hit_fair_rate IS NULL)`; `(
 (hit_needed_rate IS NULL) AND (hit_k_3 IS NULL) = (hit_needed_ratio IS NULL)`; `(hit_k_3 IS NULL) = (hit_power_1_5x IS
 NULL) AND (hit_k_3 IS NULL) = (hit_power_2x IS NULL)`.
 
-- `hit_drw_number` INTEGER, key 1 of 4. IN, from HIT: draw. The draw the report runs through.
+- `hit_drw_number` INTEGER, key 1 of 4. IN, from HIT: draw. The draw the report runs through, the owner's "as at" a
+  draw.
 - `hit_var_identity` TEXT, key 2 of 4. IN, from HIT: line. The variant.
 - `hit_type` TEXT, key 3 of 4. IN, from HIT: readout. TOP or WORST: which of the variant's two tracks (its TOP
   predictions or its WORST). Must satisfy: `hit_type IN ('TOP', 'WORST')`.
@@ -1433,7 +1435,7 @@ order within a draw.
 - `vds_drw_number` INTEGER. VIEW, from drawn_number. The draw.
 - `vds_sorted_place` INTEGER. VIEW, from drawn_number. The number's place among the mains in rising order, as a score
   line has them.
-- `vds_number` INTEGER. VIEW, from drawn_number. The number.
+- `vds_number` INTEGER. VIEW, from drawn_number. The number drawn.
 
 ### `v_target_coverage`
 
@@ -1473,9 +1475,10 @@ v_forecast_number_hit. Rows: every number of every ticket, in its order.
 - `vth_drw_number` INTEGER. VIEW, from ticket_number. The draw.
 - `vth_var_identity` TEXT. VIEW, from ticket_number. The variant.
 - `vth_bar_id` TEXT. VIEW, from ticket_number. The barrel.
-- `vth_type` TEXT. VIEW, from ticket_number. TOP or WORST.
+- `vth_type` TEXT. VIEW, from ticket_number. TOP or WORST: which of the variant's two tickets (its TOP prediction or
+  its WORST).
 - `vth_position` INTEGER. VIEW, from ticket_number. The number's place in the ticket.
-- `vth_number` INTEGER. VIEW, from ticket_number. The number.
+- `vth_number` INTEGER. VIEW, from ticket_number. The predicted number.
 - `vth_was_drawn` INTEGER, may be empty (pending: not known). VIEW, from v_forecast_number_hit. 1 if drawn in its own
   barrel, 0 if not.
 - `vth_supplementary_drawn_order` INTEGER, may be empty (pending: not known). VIEW, from v_forecast_number_hit. Which
@@ -1505,7 +1508,8 @@ scored ticket with every division of the game, counted in draw order within the 
 earlier ones, never later. The scored tickets are multiplied by the divisions.
 
 - `vdr_var_identity` TEXT. VIEW, from ticket_result. The variant.
-- `vdr_type` TEXT. VIEW, from ticket_result. TOP or WORST.
+- `vdr_type` TEXT. VIEW, from ticket_result. TOP or WORST: which of the variant's two tracks (its TOP predictions or
+  its WORST).
 - `vdr_drw_number` INTEGER. VIEW, from ticket_result. One of the track's own scored draws: the two counts run through
   it and no later draw.
 - `vdr_dvn_number` INTEGER. VIEW, from division. A prize division of this game (1 to 9 in Powerball, 1 to 7 in Oz
@@ -1522,7 +1526,8 @@ Its own key: (vtr_var_identity, vtr_type, vtr_drw_number). Reads: ticket_result,
 added up in draw order within its track.
 
 - `vtr_var_identity` TEXT. VIEW, from ticket_result. The variant.
-- `vtr_type` TEXT. VIEW, from ticket_result. TOP or WORST.
+- `vtr_type` TEXT. VIEW, from ticket_result. TOP or WORST: which of the variant's two tracks (its TOP predictions or
+  its WORST).
 - `vtr_drw_number` INTEGER. VIEW, from ticket_result. One of the track's own scored draws.
 - `vtr_main_matches` INTEGER. VIEW, from ticket_result. The ticket's main hits at this draw. Unit: hits.
 - `vtr_scored_so_far` INTEGER. VIEW, from ticket_result. Its scored draws up to and including this one. Unit: draws.
@@ -1540,7 +1545,8 @@ table times the tested measures.
 
 - `vtm_drw_number` INTEGER. VIEW, from track_result. The draw the report runs through.
 - `vtm_var_identity` TEXT. VIEW, from track_result. The variant.
-- `vtm_type` TEXT. VIEW, from track_result. TOP or WORST.
+- `vtm_type` TEXT. VIEW, from track_result. TOP or WORST: which of the variant's two tracks (its TOP predictions or
+  its WORST).
 - `vtm_mea_id` TEXT. VIEW, from track_result, by field name. The measure, as a value: joins to measure.
 - `vtm_observed` REAL, may be empty (no scored draw). VIEW, from track_result. The track's figure over all its scored
   draws, in the measure's own unit: winning draws (MR4), hits (MR7, MR17.SUM), bits of surprise (MR1, MR12), draws
@@ -1594,7 +1600,8 @@ v_track_measure.
 
 - `vtk_drw_number` INTEGER. VIEW, from track_result. The draw the report runs through.
 - `vtk_var_identity` TEXT. VIEW, from track_result. The variant.
-- `vtk_type` TEXT. VIEW, from track_result. TOP or WORST.
+- `vtk_type` TEXT. VIEW, from track_result. TOP or WORST: which of the variant's two tracks (its TOP predictions or
+  its WORST).
 - `vtk_srt_id` TEXT. VIEW, from track_result, by field name. The SORT, as a value: joins to sort. A measure can have
   several (MR7.MAIN has three), which is why ranks are apart from the views of values.
 - `vtk_rank` INTEGER, may be empty (unranked in that sort). VIEW, from track_result. The competition rank (1, 1, 3) in
@@ -1680,7 +1687,8 @@ of TESTED measures, gathered to one row a track and draw.
 
 - `vag_drw_number` INTEGER. VIEW, from v_track_measure. The draw the report runs through.
 - `vag_var_identity` TEXT. VIEW, from v_track_measure. The variant.
-- `vag_type` TEXT. VIEW, from v_track_measure. TOP or WORST.
+- `vag_type` TEXT. VIEW, from v_track_measure. TOP or WORST: which of the variant's two tracks (its TOP predictions or
+  its WORST).
 - `vag_tests_with_z` INTEGER. VIEW, from v_track_measure, measure. How many of the track's TESTED measures have a Z at
   that draw, each measure once. Unit: tests.
 - `vag_tests_at_plus_2` INTEGER. VIEW, from v_track_measure, measure. Those at +2 or beyond by the conservative end

@@ -116,8 +116,8 @@ DB_QUERY.bat <database> my_query.sql [--readonly] [--csv out.csv] [--memory [--s
   it.** It is not a sandbox, and it covers this command only, not the shell and not a Python script.
 - `--memory` is in part 6.
 - **It shows its times,** on the screen only and never in a CSV: when the run started and ended, the time elapsed, and
-  the time of each statement, its answer printed or saved among it. A file of more than 100 statements, such as your
-  saved work, shows only the statements that return rows or take a second or more.
+  the time of each statement, its answer printed or saved among it. Every statement is shown, so loading your saved
+  work shows a line for each row.
 - **It ends with a code. 4 is the one to stop at:**
 
 | Code | What it means | Run it again? |
