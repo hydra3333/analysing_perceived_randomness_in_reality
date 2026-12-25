@@ -1197,10 +1197,11 @@ tables join are in the two documents of each game there. In short, from the tree
   change one, and `DB_QUERY.bat` with `--memory --save` can replace the original; to keep both, use `--save-as` with a
   fresh name. **Keep every database's name ending in `.sqlite`:** Git, a release and an install know a database by it.
   You delete the ones you have finished with; until then each is in every backup of the tree (section 7).
-- **A database holds the ranking reports its tree holds.** A tree that has only its latest draws' reports gives a
-  database a third of the size, with the science whole, and `DB_BUILD.bat` and every opening then say so in a box of
-  asterisks, with what to do. For every draw's reports: `Run_Reports.bat ALL` once in that tree (from then on every
-  run keeps them all: Appendix A, `Run_Reports.bat`), then `DB_BUILD.bat`.
+- **A database holds the ranking reports its tree holds, where they are current and valid.** A tree that has only its
+  latest draws' reports gives a much smaller database (a third of the size in December 2026), with the science whole,
+  and `DB_BUILD.bat` and every opening then say so in a box of asterisks, with what to do. For every draw's reports:
+  `Run_Reports.bat ALL` once in that tree (from then on every run keeps them all: Appendix A, `Run_Reports.bat`), then
+  `DB_BUILD.bat`.
 - **Two lists in DEV's `DB` folder say what travels** (11.1 to 11.3): `DB_INSTALL_PROJECT.ini`, the database software,
   approved by `Make_Installable.bat DB`; and your own `DB_INSTALL_OWNER.ini`, which needs no approval and which no
   approval touches. A fault in either stops `Make_Release.bat`, naming the line.

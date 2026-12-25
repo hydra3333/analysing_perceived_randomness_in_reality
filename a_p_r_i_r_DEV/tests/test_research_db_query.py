@@ -119,6 +119,12 @@ class AllOrNothing(QueryCase):
         self.assertEqual((self.db / 'out.csv').read_bytes(), b'"seven"\r\n7\r\n')
         code, said = self.run_sql('SELECT nothing_there;')
         self.assertRegex(said, rf'as it was before\.\nStarted .*; ended .*; {took}\.\n')
+        # one that fails, is refused or is one answer too many for --csv has its own time too, and says it did not finish
+        for sql, words in (('SELECT nothing_there;', ()), ('COMMIT;', ()), ('SELECT 2;', ('--csv', self.db / 'two.csv'))):
+            code, said = self.run_sql('SELECT 1;' + sql + 'SELECT 3;', *words)
+            self.assertEqual(code, FAILED, said)
+            self.assertRegex(said, rf'(?s)\n  statement 1: {took}\n.*  statement 2: NOT FINISHED; {took}\n.*END - NOT DONE')
+            self.assertNotIn('statement 3', said, 'nothing is run after it')
 
     def test_a_file_of_very_many_statements_shows_the_time_of_every_one(self):
         many = MAKE_MINE + 'INSERT INTO mine VALUES (1150, NULL);\n' * 300 + 'SELECT count(*) FROM mine;'
@@ -247,6 +253,7 @@ class AllOrNothing(QueryCase):
         timer.cancel()
         self.assertEqual(code, FAILED)
         self.assertIn('STOPPED by Ctrl+C', said)
+        self.assertIn('\n  statement 2: NOT FINISHED; elapsed 000 00:00:0', said, 'and how long it had run')
         self.assert_as_it_was(before)
 
 

@@ -340,7 +340,7 @@ CREATE TABLE track_ranking (                  -- trr: a track CSV's own facts: o
 ) STRICT, WITHOUT ROWID;
 
 -- GENERATED: BEGIN track_result (made by deploy/db_definitions.py; never edited by hand)
-CREATE TABLE track_result (                   -- trk: a track (its TOP or WORST tickets) through a draw; WIDE
+CREATE TABLE track_result (                   -- trk: a track (its TOP or WORST tickets) reported as at a draw; WIDE
     trk_drw_number                INTEGER NOT NULL REFERENCES track_ranking (trr_drw_number),
     trk_var_identity              TEXT    NOT NULL REFERENCES variant (var_identity),
     trk_type                      TEXT    NOT NULL CHECK (trk_type IN ('TOP', 'WORST')),
@@ -959,7 +959,7 @@ CREATE TABLE method_ranking (                 -- mtr: a methods CSV's own facts:
 ) STRICT, WITHOUT ROWID;
 
 -- GENERATED: BEGIN method_result (made by deploy/db_definitions.py; never edited by hand)
-CREATE TABLE method_result (                  -- mth: a whole method (TOP and WORST together) through a draw; WIDE
+CREATE TABLE method_result (                  -- mth: a whole variant (ranking, TOP, WORST) reported as at a draw; WIDE
     mth_drw_number                INTEGER NOT NULL REFERENCES method_ranking (mtr_drw_number),
     mth_var_identity              TEXT    NOT NULL REFERENCES variant (var_identity),
     mth_scored                    INTEGER NOT NULL,                           -- MTH: scored
@@ -1339,7 +1339,7 @@ SELECT dnm_drw_number AS vds_drw_number,
        dnm_number AS vds_number
 FROM drawn_number WHERE dnm_role = 'MAIN';
 
-CREATE VIEW v_target_coverage AS              -- vtc: every variant at every draw: its prediction, or a hole, or not due
+CREATE VIEW v_target_coverage AS              -- vtc: every variant at every draw: forecast, score and state, holes too
 SELECT drw_number AS vtc_drw_number, var_identity AS vtc_var_identity,
        CASE WHEN drw_number < var_first_target_drw_number THEN
                  CASE WHEN fct_drw_number IS NULL THEN 'not yet due'
@@ -1388,7 +1388,7 @@ FROM forecast_number
 WINDOW by_score AS (PARTITION BY fnm_drw_number, fnm_var_identity, fnm_bar_id ORDER BY fnm_forecast_score DESC),
        tied AS (PARTITION BY fnm_drw_number, fnm_var_identity, fnm_bar_id, fnm_forecast_score);
 
-CREATE VIEW v_track_division_running AS       -- vdr: a track (TOPs or WORSTs) at a draw, by division: wins SO FAR
+CREATE VIEW v_track_division_running AS       -- vdr: a track (TOPs, WORSTs) at a scored draw, by division: wins SO FAR
 SELECT tkr_var_identity AS vdr_var_identity, tkr_type AS vdr_type, tkr_drw_number AS vdr_drw_number,
        dvn_number AS vdr_dvn_number,
        count(*) OVER so_far AS vdr_scored_so_far,
@@ -1613,7 +1613,7 @@ FROM track_result;
 -- GENERATED: END v_track_measure
 
 -- GENERATED: BEGIN v_track_rank (made by deploy/db_definitions.py; never edited by hand)
-CREATE VIEW v_track_rank AS                   -- vtk: a track (TOPs or WORSTs), a draw and a SORT: its rank and tags
+CREATE VIEW v_track_rank AS                   -- vtk: a track (TOPs, WORSTs), a draw and a SORT: reported rank and tags
 SELECT trk_drw_number AS vtk_drw_number, trk_var_identity AS vtk_var_identity, trk_type AS vtk_type,
        'MR0' AS vtk_srt_id, trk_RANKING_MR0 AS vtk_rank, trk_RANKTAGS_MR0 AS vtk_tags
 FROM track_result
@@ -1809,7 +1809,7 @@ FROM method_result;
 -- GENERATED: END v_method_measure
 
 -- GENERATED: BEGIN v_method_rank (made by deploy/db_definitions.py; never edited by hand)
-CREATE VIEW v_method_rank AS                  -- vmk: a whole method (TOP and WORST), a draw and a SORT: rank and tags
+CREATE VIEW v_method_rank AS                  -- vmk: one variant as a whole, a draw, a SORT: its reported rank and tags
 SELECT mth_drw_number AS vmk_drw_number, mth_var_identity AS vmk_var_identity, 'MR5.MAIN.RAW' AS vmk_srt_id,
        mth_RANKING_MR5_MAIN_RAW AS vmk_rank, mth_RANKTAGS_MR5_MAIN_RAW AS vmk_tags
 FROM method_result
@@ -1867,7 +1867,7 @@ SELECT mth_drw_number, mth_var_identity, 'MR11.PB.Z', mth_RANKING_MR11_PB_Z, mth
 FROM method_result;
 -- GENERATED: END v_method_rank
 
-CREATE VIEW v_at_a_glance_counts AS           -- vag: a track (TOPs or WORSTs) through a draw: its tests at 2 or beyond
+CREATE VIEW v_at_a_glance_counts AS           -- vag: a track as at a draw: counts of tests with Z at +2 or -2 or beyond
 SELECT vtm_drw_number AS vag_drw_number, vtm_var_identity AS vag_var_identity, vtm_type AS vag_type,
        count(vtm_Z_low) AS vag_tests_with_z,
        coalesce(sum(vtm_Z_low >= 2), 0) AS vag_tests_at_plus_2,

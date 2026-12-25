@@ -117,7 +117,7 @@ DB_QUERY.bat <database> my_query.sql [--readonly] [--csv out.csv] [--memory [--s
 - `--memory` is in part 6.
 - **It shows its times,** on the screen only and never in a CSV: when the run started and ended, the time elapsed, and
   the time of each statement, its answer printed or saved among it. Every statement is shown, so loading your saved
-  work shows a line for each row.
+  work shows a line for each row. One that failed, or that you stopped, says NOT FINISHED and how long it had run.
 - **It ends with a code. 4 is the one to stop at:**
 
 | Code | What it means | Run it again? |
@@ -175,10 +175,12 @@ same build.) Then five things the build was made from are compared with the tree
 - **It warns and never stops you.** After the next draw the lines say `differs`, and the database is as usable as
   before: it holds what was so when it was built. Build a new one when you want the new draw.
 - It compares the build with the tree. It says nothing about changes you have made in the file.
-- **A box of asterisks below these lines** means the database lacks the ranking reports of some draws that can have
-  them. It says how many, and what to do: most often `Run_Reports.bat ALL --game <GAME>` in the tree's own folder,
-  then `DB_BUILD.bat <GAME>`. `DB_BUILD.bat` shows the same box at its very end. With every report loaded there is
-  no box.
+- **A box of asterisks below these lines** means that ranking reports are missing from the database, or incomplete in
+  it, for some draws that can have them. It says for how many, and what to do: most often `Run_Reports.bat ALL --game
+  <GAME>` in the tree's own folder, then `DB_BUILD.bat <GAME>`; if the reports have been made since the database was
+  built, only the build. `DB_BUILD.bat` shows the box at its very end too. With every report loaded there is no box.
+- **The box goes by what the build recorded** in `report_endpoint` and `report_coverage`. It does not look at the
+  tree's reports of today, and if you change or delete rows of those two tables it no longer tells you what was so.
 
 ## 4. What a database holds, and what it does not
 
@@ -217,7 +219,7 @@ through the draws (so two tracks a variant); **a whole method** is one variant w
 - **Retired methods.** So every comparison is among survivors. A reported rank still counts those that were in the
   report, which is why ranks can have gaps. The one place where a retired method's name can stand is an old OV-1
   cohort (`ov1_member`), kept whole.
-- **Ranking reports for every draw.** Only the ones the tree has kept and that are current are there.
+- **Ranking reports for every draw.** Only the ones the tree has kept, current and valid, are there.
   `report_coverage` says for each draw what is loaded and, if not, why. A database without them is much smaller (in
   December 2026 a third of the size), and the science in it is whole. A tree keeps the reports of the draws it was
   asked for: after one `Run_Reports.bat ALL` it holds every draw's, and every later run keeps them all.

@@ -71,8 +71,8 @@ DEFINITION_PARTS = (TRACK_TABLE, METHOD_TABLE, TRACK_MEASURE_VIEW, TRACK_RANK_VI
 # The made parts of a dictionary source: the entries of the two wide tables' fields that have none by hand.
 DICTIONARY_PARTS = {TRACK_TABLE: fields.TRACKS, METHOD_TABLE: fields.METHODS}
 # What one row of each wide table is, after its three letters, as the definition's own comment says it.
-TABLE_WORDS = {fields.TRACKS: 'a track (its TOP or WORST tickets) through a draw; WIDE',
-               fields.METHODS: 'a whole method (TOP and WORST together) through a draw; WIDE'}
+TABLE_WORDS = {fields.TRACKS: 'a track (its TOP or WORST tickets) reported as at a draw; WIDE',
+               fields.METHODS: 'a whole variant (ranking, TOP, WORST) reported as at a draw; WIDE'}
 # The fields of each wide table's key, with the rest of each one's line in the definition, and the table the
 # first of them refers to (a row can exist only for a draw whose CSV was loaded).
 KEY_LINES = {
@@ -86,10 +86,11 @@ KEY_LINES = {
 VIEW_WORDS = {
     TRACK_MEASURE_VIEW: ('vtm', 'a track (TOPs or WORSTs), a draw and a measure: tall values', fields.TRACKS,
                          'mea_id'),
-    TRACK_RANK_VIEW: ('vtk', 'a track (TOPs or WORSTs), a draw and a SORT: its rank and tags', fields.TRACKS, 'srt_id'),
+    TRACK_RANK_VIEW: ('vtk', 'a track (TOPs, WORSTs), a draw and a SORT: reported rank and tags', fields.TRACKS,
+                      'srt_id'),
     METHOD_MEASURE_VIEW: ('vmm', 'a whole method (TOP and WORST), a draw and a measure: tall values',
                           fields.METHODS, 'mea_id'),
-    METHOD_RANK_VIEW: ('vmk', 'a whole method (TOP and WORST), a draw and a SORT: rank and tags', fields.METHODS,
+    METHOD_RANK_VIEW: ('vmk', 'one variant as a whole, a draw, a SORT: its reported rank and tags', fields.METHODS,
                        'srt_id')}
 # What stands in a pattern for the measure or the sort an entry is made for.
 MEASURE_PLACE, SORT_PLACE = '<measure>', '<sort>'

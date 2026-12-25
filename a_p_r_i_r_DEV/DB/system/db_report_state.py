@@ -351,22 +351,28 @@ def lacking(state: ReportState) -> tuple:
     return found, len(state.scored)
 
 
-def notice_lines(game_id: str, tree_root, missing: dict, eligible: int, where: str) -> list:
+def notice_lines(game_id: str, tree_root, missing: dict, eligible: int, where: str, opening: bool = False) -> list:
     """The loud notice that a database lacks ranking reports, as lines for a box; [] where it lacks none.
 
     game_id: the game.  tree_root: the tree whose commands put it right.  missing, eligible: as lacking() gives
     them, or as the database's own report_coverage and report_endpoint do.  where: where the reasons are to be
-    read, for the last line. What to do is said once for each different remedy, with the draws it is for.
+    read, for the last line.  opening: True at the opening of a database, which may have been built some time ago: it
+    is then said first that reports made since then need only a new build (the tree is not looked at to tell).
+    A draw counts if any of its kinds of report is not loaded. What to do is said once for each different remedy,
+    with the draws it is for.
     """
     if not missing:
         return []
     draws, by_fix = set().union(*missing.values()), {}
     for why, its_draws in missing.items():
         by_fix.setdefault(fix_of(why).format(game=game_id), set()).update(its_draws)
-    lines = [f'{game_id}: THE RANKING REPORTS OF {len(draws):,} OF THE {eligible:,} DRAWS THAT CAN HAVE THEM ARE NOT '
-             f'IN THIS DATABASE.',
+    lines = [f'{game_id}: RANKING REPORTS ARE MISSING OR INCOMPLETE IN THIS DATABASE FOR {len(draws):,} OF THE '
+             f'{eligible:,} DRAWS THAT CAN HAVE THEM.',
              'The science is whole. Missing are only the reported measures and rankings through those draws.', '',
              'WHAT TO DO:']
+    if opening:
+        lines += ['  If you have already made the missing reports since this database was built, simply run '
+                  f'DB_BUILD.bat {game_id} again.', '  Otherwise:']
     lines += [f'  {report_job.draws_in_words(its_draws)}: {fix}' for fix, its_draws in by_fix.items()]
     return lines + [f'(Run_Reports.bat is in the tree\'s own folder, {tree_root}; DB_BUILD.bat is in its DB folder.)',
                     '', f'Why, draw by draw: {where}.']

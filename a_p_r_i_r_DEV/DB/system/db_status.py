@@ -162,7 +162,8 @@ def reports_notice(database, settings, facts: dict) -> list:
         eligible, missing = database.execute(ELIGIBLE_SQL).fetchone()[0], {}
         for why, draw in database.execute(MISSING_SQL):
             missing.setdefault(why, set()).add(draw)
-        lines = db_report_state.notice_lines(facts['bld_gam_id'], settings.tree_root, missing, eligible, NOTICE_WHERE)
+        lines = db_report_state.notice_lines(facts['bld_gam_id'], settings.tree_root, missing, eligible, NOTICE_WHERE,
+                                             opening=True)
     except Exception as fault:          # whatever it is, it means only "not checked"
         return db_build.wrapped([f'  whether every ranking report is in it: not checked ({type(fault).__name__}: '
                                  f'{fault})'])

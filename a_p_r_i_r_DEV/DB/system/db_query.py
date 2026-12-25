@@ -277,10 +277,11 @@ class Refuser:
         return sqlite3.SQLITE_DENY
 
 
-def say_time(statement: Statement, seconds: float) -> None:
+def say_time(statement: Statement, seconds: float, finished: bool = True) -> None:
     """Show how long one statement took, its answer printed or written among it. Every statement is shown, however many
-    the file has (the owner's decision: decision log, entry 1456)."""
-    print(f'  statement {statement.number}: elapsed {db_times.elapsed(seconds)}', flush=True)
+    the file has (the owner's decision: decision log, entry 1456), one that failed or was stopped among them."""
+    print(f'  statement {statement.number}: {"" if finished else "NOT FINISHED; "}elapsed {db_times.elapsed(seconds)}',
+          flush=True)
 
 
 def run_statements(database, statements: list, readonly: bool, csv_file) -> set:
@@ -291,11 +292,11 @@ def run_statements(database, statements: list, readonly: bool, csv_file) -> set:
     database.set_authorizer(refuser)
     try:
         for statement in statements:
-            began = time.monotonic()
+            began, finished = time.monotonic(), False
             try:
                 answer = database.execute(statement.text)
                 if answer.description is None:
-                    say_time(statement, time.monotonic() - began)
+                    finished = True
                     continue
                 answers += 1
                 names = [column[0] for column in answer.description]
@@ -306,7 +307,7 @@ def run_statements(database, statements: list, readonly: bool, csv_file) -> set:
                 else:
                     raise QueryFailed(f'{statement.named()} is a second statement that returns rows, and --csv takes '
                                       f'the answer of exactly one.')
-                say_time(statement, time.monotonic() - began)
+                finished = True
             except sqlite3.Error as fault:
                 if getattr(fault, 'sqlite_errorcode', None) == sqlite3.SQLITE_INTERRUPT:
                     raise KeyboardInterrupt from None       # Ctrl+C, seen by the look a long statement takes
@@ -316,6 +317,8 @@ def run_statements(database, statements: list, readonly: bool, csv_file) -> set:
                                       f'that. Take it out of the file, or do that work in the shell (DB_OPEN.bat) or '
                                       f'in a script (DB_PYTHON.bat).') from None
                 raise QueryFailed(f'{statement.named()}: SQLite says "{fault}".') from None
+            finally:
+                say_time(statement, time.monotonic() - began, finished)
     finally:
         database.set_authorizer(None)
     if csv_file is not None and answers == 0:

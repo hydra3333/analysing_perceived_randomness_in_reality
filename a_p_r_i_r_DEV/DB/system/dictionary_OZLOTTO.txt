@@ -336,7 +336,7 @@ trr_yardstick_list_both_ends | IN | TRK: yardstick_list_both_ends | for both end
 trr_yardstick_game_both_ends | IN | TRK: yardstick_game_both_ends | for both ends across the game's tests | sigmas | not
     defined at that draw
 
-@ track_result | trk | a track (its TOP or WORST tickets) through a draw; WIDE
+@ track_result | trk | a track (its TOP or WORST tickets) reported as at a draw; WIDE
 trk_drw_number | IN | TRK: draw | the draw the report runs through, the owner's "as at" a draw (not a draw the track
     forecast)
 trk_var_identity | IN | TRK: line | the variant
@@ -1360,7 +1360,7 @@ mtr_yardstick_list_both_ends | IN | MTH: yardstick_list_both_ends | for both end
 mtr_yardstick_game_both_ends | IN | MTH: yardstick_game_both_ends | for both ends across the game's tests | sigmas | not
     defined at that draw
 
-@ method_result | mth | a whole method (TOP and WORST together) through a draw; WIDE
+@ method_result | mth | a whole variant (ranking, TOP, WORST) reported as at a draw; WIDE
 mth_drw_number | IN | MTH: draw | the draw the report runs through, the owner's "as at" a draw
 mth_var_identity | IN | MTH: line | the variant (the whole method: its ranking, not one ticket; so both its
     predictions together, where a track is one of them)
@@ -1836,7 +1836,7 @@ vds_sorted_place | VIEW INTEGER | drawn_number | the number's place among the ma
     them
 vds_number | VIEW INTEGER | drawn_number | the number drawn
 
-@ v_target_coverage | vtc | every variant at every draw: its prediction, or a hole, or not due
+@ v_target_coverage | vtc | every variant at every draw: forecast, score and state, holes too
 vtc_drw_number | VIEW INTEGER | draw | the draw
 vtc_var_identity | VIEW TEXT | variant | the variant
 vtc_state | VIEW TEXT | forecast, scoring | the owner's "holes" made visible. What there is for it: not yet due;
@@ -1876,7 +1876,7 @@ vfr_mid_rank | VIEW REAL | forecast_number | its mid-rank: numbers scored exactl
     they occupy, best (highest score) first; exact halves. A different quantity from the frozen place: MR5 uses this
     one, MR5.FROZEN the other | a rank
 
-@ v_track_division_running | vdr | a track (TOPs or WORSTs) at a draw, by division: wins SO FAR
+@ v_track_division_running | vdr | a track (TOPs, WORSTs) at a scored draw, by division: wins SO FAR
 vdr_var_identity | VIEW TEXT | ticket_result | the variant
 vdr_type | VIEW TEXT | ticket_result | TOP or WORST: which of the variant's two tracks
     (its TOP predictions or its WORST)
@@ -1944,7 +1944,7 @@ vtm_Z_low | VIEW REAL | track_result | the signed Z, the excess sigma less the d
     more than luck gives; it can be -inf | sigmas | no scored draw
 vtm_Z_high | VIEW REAL | track_result | the upper end of the signed Z; it can be inf | sigmas | no scored draw
 
-@ v_track_rank | vtk | a track (TOPs or WORSTs), a draw and a SORT: its rank and tags
+@ v_track_rank | vtk | a track (TOPs, WORSTs), a draw and a SORT: reported rank and tags
 vtk_drw_number | VIEW INTEGER | track_result | the draw the report runs through
 vtk_var_identity | VIEW TEXT | track_result | the variant
 vtk_type | VIEW TEXT | track_result | TOP or WORST: which of the variant's two tracks (its TOP predictions or its WORST)
@@ -2003,7 +2003,7 @@ vmm_Z_note | VIEW TEXT | method_result | why Z is undefined, where it is, in the
     variance: every number was scored equally"). An empty note alone does not say that there is a Z: look at Z itself
     |  | no scored draw; or Z is defined
 
-@ v_method_rank | vmk | a whole method (TOP and WORST), a draw and a SORT: rank and tags
+@ v_method_rank | vmk | one variant as a whole, a draw, a SORT: its reported rank and tags
 vmk_drw_number | VIEW INTEGER | method_result | the draw the report runs through
 vmk_var_identity | VIEW TEXT | method_result | the variant
 vmk_srt_id | VIEW TEXT | method_result, by field name | the SORT, as a value: joins to sort. A measure can have several
@@ -2012,7 +2012,7 @@ vmk_rank | VIEW INTEGER | method_result | the competition rank (1, 1, 3) in that
     own population at that draw; gaps and ties kept; never renumbered | a rank | unranked in that sort
 vmk_tags | VIEW TEXT | method_result | that sort's tags for it, as reported |  | none ("-")
 
-@ v_at_a_glance_counts | vag | a track (TOPs or WORSTs) through a draw: its tests at 2 or beyond
+@ v_at_a_glance_counts | vag | a track as at a draw: counts of tests with Z at +2 or -2 or beyond
 vag_drw_number | VIEW INTEGER | v_track_measure | the draw the report runs through
 vag_var_identity | VIEW TEXT | v_track_measure | the variant
 vag_type | VIEW TEXT | v_track_measure | TOP or WORST: which of the variant's two tracks

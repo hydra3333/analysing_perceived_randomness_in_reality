@@ -113,7 +113,7 @@ TABLE_WORDS = {
     'report_coverage': 'whether each ranking report as at a draw was loaded, and why not',
     'track_result': 'a track as at a draw. A track is one variant\'s TOP predictions, or its WORST ones, followed '
                     'through the draws, so a variant has two',
-    'method_result': 'a whole method as at a draw: one variant, with its two predictions taken together',
+    'method_result': 'one variant as a whole, as at a draw: its ranking, its TOP prediction and its WORST',
     'hit_rate': 'how often a track had each kind of success, as at a draw'}
 # Joins that are real and not enforced: (from, to, on, why not enforced).
 LOGICAL_JOINS = (

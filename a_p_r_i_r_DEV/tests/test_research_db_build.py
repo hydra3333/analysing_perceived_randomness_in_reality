@@ -1064,8 +1064,8 @@ class ABuild(fx.JobCase):
             'SELECT rep_drw_number FROM report_endpoint WHERE rep_is_eligible = 1 ORDER BY 1').fetchall()
         lacks = [draw for (draw,) in eligible if draw != LAST[GAME]]
         self.assertGreater(len(lacks), 1)
-        head = (f'{GAME}: THE RANKING REPORTS OF {len(lacks)} OF THE {len(eligible)} DRAWS THAT CAN HAVE THEM ARE '
-                f'NOT IN THIS DATABASE.')
+        head = (f'{GAME}: RANKING REPORTS ARE MISSING OR INCOMPLETE IN THIS DATABASE FOR {len(lacks)} OF THE '
+                f'{len(eligible)} DRAWS THAT CAN HAVE THEM.')
         to_do = (f'WHAT TO DO: draws {lacks[0]} to {lacks[-1]} ({len(lacks)} draws): Run_Reports.bat ALL --game {GAME} '
                  f'makes every ranking report, then DB_BUILD.bat {GAME}')
 
@@ -1089,7 +1089,12 @@ class ABuild(fx.JobCase):
         heard = []
         db_session.connect(GAME, readonly=True, say=heard.append, tree_folder=tree).close()
         at_opening = box_of(heard)
-        self.assertEqual(at_opening.split(' Why, draw by draw')[0], at_build.split(' Why, draw by draw')[0])
+        already = (f'If you have already made the missing reports since this database was built, simply run DB_BUILD.bat '
+                   f'{GAME} again. Otherwise: ')
+        self.assertIn(f'WHAT TO DO: {already}draws ', at_opening)
+        self.assertNotIn('already made', at_build, 'a database just built has no since')
+        self.assertEqual(at_opening.replace(already, '').split(' Why, draw by draw')[0],
+                         at_build.split(' Why, draw by draw')[0], 'and all else is the same')
         self.assertIn('the field rcv_reason of the table report_coverage', at_opening)
         self.assertTrue(heard[-1].startswith('*'), 'and it is the last thing said at an opening')
         # a database whose two tables are no longer as the build left them still opens, and that is said

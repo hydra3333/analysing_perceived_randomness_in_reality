@@ -336,8 +336,8 @@ class TheStateOfTheReports(fx.JobCase):
         missing = {module.NONE_KEPT[0]: {1150, 1151}, absent: {1153}, module.STALE[0]: {1151, 1158}, unreadable: {1155},
                    f'{module.FAILED}: its heading': {1159}}
         lines = module.notice_lines(GAME, self.made, missing, 14, 'there')
-        self.assertEqual(lines[0], 'POWERBALL: THE RANKING REPORTS OF 6 OF THE 14 DRAWS THAT CAN HAVE THEM ARE NOT IN '
-                                   'THIS DATABASE.')
+        self.assertEqual(lines[0], 'POWERBALL: RANKING REPORTS ARE MISSING OR INCOMPLETE IN THIS DATABASE FOR 6 OF THE '
+                                   '14 DRAWS THAT CAN HAVE THEM.')
         to_do = lines[lines.index('WHAT TO DO:') + 1:-3]
         self.assertEqual(to_do, [
             '  draws 1150 to 1151 (2 draws): Run_Reports.bat ALL --game POWERBALL makes every ranking report, then '
