@@ -3,6 +3,8 @@ rem 1_Flag_And_Release_3900X.bat - the owner's helper (R-039, decision log entri
 rem It only calls the project's existing commands, in the order the owner types them; they keep every check, backup
 rem and lock. It deletes nothing, retries nothing, never uses --older, and stops at the first non-zero exit code.
 rem Answers: Y or N, in either case. Master copy: exchange/OWNER_SCRIPTS/ in the repository.
+rem From 25 December 2026 (the owner's word, decision log entry 1461) it flags the database software too (DB), in the
+rem same command. In the software DB's approval stays its own flag, apart from INFRA's: this BAT only asks for both.
 setlocal EnableExtensions EnableDelayedExpansion
 set "RC=0"
 set "SELF=%~f0"
@@ -14,7 +16,7 @@ set "RERUN="%SELF%""
 echo.
 echo DEV tree : %DEV%
 echo Releases : %TRANSFER%
-call :ask "Pull DEV and flag every ready method and the infrastructure (Make_Installable.bat ALL INFRA)?"
+call :ask "Pull DEV and flag every ready method, the infrastructure and the database software (Make_Installable.bat ALL INFRA DB)?"
 if errorlevel 9 exit /b 9
 if errorlevel 1 ( echo Stopped at your answer: nothing was changed by this BAT. & exit /b 0 )
 cd /d "%DEV%" || ( echo STOPPED: cannot change to "%DEV%". & exit /b 2 )
@@ -22,8 +24,8 @@ set "STEP=git pull"
 git -C "%REPO%" pull --ff-only
 set "RC=%errorlevel%"
 if not "%RC%"=="0" goto :failed
-set "STEP=Make_Installable.bat ALL INFRA"
-call "%DEV%\Make_Installable.bat" ALL INFRA
+set "STEP=Make_Installable.bat ALL INFRA DB"
+call "%DEV%\Make_Installable.bat" ALL INFRA DB
 set "RC=%errorlevel%"
 if not "%RC%"=="0" goto :failed
 echo.

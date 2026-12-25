@@ -1,6 +1,8 @@
 R-052 STAGE 6: THE RELEASE. THE STEP SHEET.
 25 December 2026. PART A IS AUTHORISED by the owner's GO of 19:59 (decision log entry 1459). Parts B and C are not yet:
 each waits for his own GO, after Claude has read what part A, then part B, printed.
+PART A WAS RUN at 20:00 (entry 1460). PARTS B AND C BELOW ARE REPLACED by those of the second sheet,
+exchange/Claude_R052_Stage_6_Second_Step_Sheet_20261225.txt (entry 1461): do not run them from here.
 
 Each command stands at the left edge. Type them one at a time.
 

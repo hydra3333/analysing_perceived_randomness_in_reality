@@ -1,0 +1,61 @@
+==== 5. an opening of the database of part 1, by its name
+DB_OZLOTTO_d1604_20261225_101237767.sqlite   (the file you named; in D:\DELETE_ME\full\full_DEV\DB)
+  built 20261225_101237767 in DEV at D:\DELETE_ME\full\full_DEV: OZLOTTO through draw 1604
+  against this tree now (DEV, D:\DELETE_ME\full\full_DEV):
+    accepted results   matches
+    science identity   matches
+    report inventory   differs
+    reporting part     matches
+    database software  matches
+**********************************************************************************************************************
+*                                                                                                                    *
+*  OZLOTTO: THE RANKING REPORTS OF 100 OF THE 130 DRAWS THAT CAN HAVE THEM ARE NOT IN THIS DATABASE.                 *
+*  The science is whole. Missing are only the reported measures and rankings through those draws.                    *
+*                                                                                                                    *
+*  WHAT TO DO:                                                                                                       *
+*    draws 1485 to 1584 (100 draws): run Run_Reports.bat --game OZLOTTO, which makes a missing file again, then      *
+*        DB_BUILD.bat OZLOTTO                                                                                        *
+*  (Run_Reports.bat is in the tree's own folder, D:\DELETE_ME\full\full_DEV; DB_BUILD.bat is in its DB folder.)      *
+*                                                                                                                    *
+*  Why, draw by draw: the field rcv_reason of the table report_coverage, and the report of the build that made this  *
+*      database.                                                                                                     *
+*                                                                                                                    *
+**********************************************************************************************************************
+DB_QUERY - START - D:\DELETE_ME\full\full_DEV\DB\examples\02_draws_in_common.sql
+Started 2026-12-25 10:15:31.744.
++------------+--------------------------------------+------------------------------+-------+------------+-----------+
+| scored_for | track_a                              | track_b                      | draws | first_draw | last_draw |
++------------+--------------------------------------+------------------------------+-------+------------+-----------+
+| both       | E_001/FULL_HISTORY_RAW_COUNTS_V1 TOP | E_077/MOBIUS_MEMORY52_V1 TOP |    27 |       1578 |      1604 |
+| only A     | E_001/FULL_HISTORY_RAW_COUNTS_V1 TOP | E_077/MOBIUS_MEMORY52_V1 TOP |   103 |       1475 |      1577 |
++------------+--------------------------------------+------------------------------+-------+------------+-----------+
+2 rows
+  statement 1: elapsed 000 00:00:00.004
+1 statement run; nothing in the database was changed.
+Started 2026-12-25 10:15:31.744; ended 2026-12-25 10:15:35.846; elapsed 000 00:00:04.103.
+DB_QUERY - END - done.
+CODE 0
+==== 6. an opening of the database of part 3, by its name
+DB_OZLOTTO_d1604_20261225_101409579.sqlite   (the file you named; in D:\DELETE_ME\full\full_DEV\DB)
+  built 20261225_101409579 in DEV at D:\DELETE_ME\full\full_DEV: OZLOTTO through draw 1604
+  against this tree now (DEV, D:\DELETE_ME\full\full_DEV):
+    accepted results   matches
+    science identity   matches
+    report inventory   matches
+    reporting part     matches
+    database software  matches
+DB_QUERY - START - D:\DELETE_ME\full\full_DEV\DB\examples\02_draws_in_common.sql
+Started 2026-12-25 10:15:37.249.
++------------+--------------------------------------+------------------------------+-------+------------+-----------+
+| scored_for | track_a                              | track_b                      | draws | first_draw | last_draw |
++------------+--------------------------------------+------------------------------+-------+------------+-----------+
+| both       | E_001/FULL_HISTORY_RAW_COUNTS_V1 TOP | E_077/MOBIUS_MEMORY52_V1 TOP |    27 |       1578 |      1604 |
+| only A     | E_001/FULL_HISTORY_RAW_COUNTS_V1 TOP | E_077/MOBIUS_MEMORY52_V1 TOP |   103 |       1475 |      1577 |
++------------+--------------------------------------+------------------------------+-------+------------+-----------+
+2 rows
+  statement 1: elapsed 000 00:00:00.007
+1 statement run; nothing in the database was changed.
+Started 2026-12-25 10:15:37.249; ended 2026-12-25 10:15:41.524; elapsed 000 00:00:04.276.
+DB_QUERY - END - done.
+CODE 0
+EXIT 0

@@ -1,0 +1,105 @@
+R-052 STAGE 6: THE CORRECTED RELEASE (S6-1). THE SECOND STEP SHEET.
+25 December 2026. PART A2 IS AUTHORISED by the owner's word of 20:32 ("yes to re-do DEV and QA before prod"; decision
+log entry 1461). Parts B and C are not: each waits for his own GO, after Claude has read what the part before printed.
+Parts B and C below take the place of parts B and C of the first sheet (they gain Run_Reports.bat ALL).
+
+Each command stands at the left edge. Type them one at a time.
+
+WHAT CHANGED SINCE PART A: where a database lacks ranking reports, DB_BUILD now says so in a box of asterisks at its
+very end, and every opening of that database says it again, with what to do. Your first helper now approves the
+database software too, and the operations manual says both (so the infrastructure is flagged again, for its root
+files alone). Nothing else: the engine, the methods, the updater, the reporting part and the installer are as they
+were, so nothing is calculated again.
+EVERY DRAW'S REPORTS: Run_Reports.bat ALL is run once in each tree. After that the tree keeps every draw's reports by
+itself: each later Run_Research.bat and Run_Reports.bat keeps them all. No default needs changing.
+IF ANYTHING SAYS REFUSED, STOPPED, NOT BUILT OR "NOT FLAGGED": do no more, and send me what it said.
+
+
+=== PART A2. DEV AND QA AGAIN, ON THE 3900X. About 35 minutes ===
+
+STEP A2-1. Fetch the new helper and copy it over the old one.
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality
+git pull --ff-only
+copy /Y exchange\OWNER_SCRIPTS\1_Flag_And_Release_3900X.bat D:\DELETE_ME\a_p_r_i_r_transfer\
+
+STEP A2-2. Start the helper. Its first question now names ALL INFRA DB. Answer Y. I expect "already flagged,
+unchanged" for every method, and two lines that say "flagged":
+"flagged: the infrastructure (engine 821891e4459b..., ... root files 40a70edec764..., installer fe21a4515918...)"
+"flagged: the database software (52 files, fingerprint 67e8d698e135...)"
+The engine's, the updater's, the reporting part's and the installer's fingerprints should be the ones of part A.
+
+D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat
+
+STEP A2-3. At its PAUSE box, commit and push as the box says, in a second window. "git status --short" should show
+only the two flags, src/I_AM_INSTALLABLE and DB/system/I_AM_INSTALLABLE. If it shows anything else, stop and send it
+to me. Then answer Y in the first window. The release's words should say "root 40a70edec764..." and
+"DB, the project's software: 53 files, fingerprint 67e8d698e135...".
+
+STEP A2-4. Put it into QA. Answer Y for the plan and READ IT: one infrastructure file replaced (the manual), the
+engine the same; the DB files, a few replaced (the five changed files and the flag) and the rest already in place;
+nothing calculated again. If so, answer Y to install.
+
+D:\DELETE_ME\a_p_r_i_r_transfer\2a_Update_QA_3900X.bat
+
+STEP A2-5. See the box once, with your own eyes, before the reports are made. About 1 minute. I expect a box at the
+very end of the build (237 of the 240 draws), and the same box under the five "matches" lines of the question.
+
+cd /d G:\a_p_r_i_r_QA\DB
+DB_BUILD.bat OZLOTTO
+DB_QUERY.bat OZLOTTO examples\02_draws_in_common.sql
+
+STEP A2-6. Do what the box says, for both games: every draw's reports in QA. About 3 minutes; it writes about
+0.6 GB of report files into QA.
+
+cd /d G:\a_p_r_i_r_QA
+Run_Reports.bat ALL
+
+STEP A2-7. Build QA's databases again. About 6 minutes. I expect NO box, "RANKING REPORTS NOT LOADED: 0 files of 0
+draws" for each game, and sizes like DEV's (about 1.0 GB and 0.38 GB).
+
+cd /d G:\a_p_r_i_r_QA\DB
+DB_BUILD.bat BOTH
+DB_QUERY.bat POWERBALL examples\05_ranking_at_a_past_draw.sql
+
+STEP A2-8. DEV, with the new software. About 6 minutes. DEV already holds every draw's reports, so I expect no box.
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB
+DB_BUILD.bat BOTH
+
+STOP. Send me: the helper's line for the database software and the release's words; the QA plan and its ending; the
+box of step A2-5; the last lines of Run_Reports.bat ALL; the end of each build (you can leave out the methods' list).
+The earlier, smaller databases in QA's DB folder are yours to delete when you like: the commands take the latest.
+
+
+=== PART B. PROD ON THE 3900X. NOT AUTHORISED YET. About 25 minutes ===
+
+D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat
+cd /d G:\a_p_r_i_r_PROD
+Run_Reports.bat ALL
+cd /d G:\a_p_r_i_r_PROD\DB
+DB_BUILD.bat BOTH
+DB_QUERY.bat POWERBALL examples\05_ranking_at_a_past_draw.sql
+DB_QUERY.bat OZLOTTO examples\02_draws_in_common.sql
+
+READ THE PLAN before the second Y, as in QA: the DB files added, the manual replaced, nothing calculated again.
+STOP. Send me the plan and its ending, the last lines of Run_Reports.bat ALL, and the end of the build.
+
+
+=== PART C. PROD ON THE i5. NOT AUTHORISED YET. About 1 hour or more ===
+
+Copy to the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer: the release ZIP named in step A2-3, and
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\r052_trial\r052_trial.py
+Then, on the i5:
+
+E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat
+cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD
+Run_Reports.bat ALL
+cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD\DB
+DB_BUILD.bat BOTH
+DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py POWERBALL E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6
+DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py OZLOTTO E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6
+
+Run_Reports.bat ALL has not been timed on the i5: it will take longer than the 3900X's 3 minutes. Tell me how long.
+Do not run Run_Research.bat between the build and the two checks. Send me
+E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6\R052_REPORT_PROD.txt and the end of the build.

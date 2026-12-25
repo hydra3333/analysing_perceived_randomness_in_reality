@@ -1,0 +1,55 @@
+R-052 S6-1 (decision log entry 1461): what was run for the boxed notice, at the code commit a97496cc.
+25 December 2026. Cloud tests are Linux; the rehearsal is Wine. Neither is Windows evidence.
+
+== 1. The database tests, the form's and the release's, each file by itself, from a_p_r_i_r_DEV:
+   PYTHONPATH=src:src/methods:tests:deploy:DB/system:. python3 -B -m unittest discover -s tests -p <file>
+   test_research_db_acceptance: Ran 17 tests in 12.916s  OK 
+   test_research_db_build: Ran 42 tests in 26.799s  OK 
+   test_research_db_checks: Ran 12 tests in 1.815s  OK 
+   test_research_db_definitions: Ran 27 tests in 0.932s  OK 
+   test_research_db_delivery: Ran 43 tests in 23.981s  OK 
+   test_research_db_documents: Ran 19 tests in 5.826s
+ 
+ OK
+ 
+   test_research_db_examples: Ran 6 tests in 8.682s  OK 
+   test_research_db_lists: Ran 25 tests in 0.115s  OK 
+   test_research_db_open: Ran 8 tests in 1.372s  OK (skipped=1) 
+   test_research_db_query: Ran 35 tests in 6.171s  OK 
+   test_research_db_reference: Ran 6 tests in 0.046s  OK 
+   test_research_db_report_files: Ran 17 tests in 38.334s  OK 
+   test_research_db_report_state: Ran 15 tests in 11.852s  OK 
+   test_research_db_rows: Ran 17 tests in 21.651s  OK 
+   test_research_db_save: Ran 19 tests in 4.877s  OK 
+   test_research_db_session: Ran 26 tests in 4.123s  OK (skipped=1) 
+   test_research_file_form: Ran 13 tests in 4.712s  OK 
+   test_research_release: Ran 65 tests in 25.902s  OK 
+   16 database files and the form's: 347 tests, 2 skipped (Windows only); three are new. The release's: 65.
+   The whole DEV suite was not run: nothing outside DB and tests is changed.
+
+== 2. A planted fault: notice_lines made to return nothing whenever a draw can have a report
+   (its first line "if not missing:" changed to "if not missing or eligible:")
+   test_research_db_build ...test_reports_that_are_not_in_it_are_said_in_a_box...: FAILED (failures=1)
+   test_research_db_report_state.py: FAILED (errors=1)
+   The file put back; test_research_db_report_state.py then: OK.
+
+== 3. The database software's fingerprint, worked out here as Make_Installable.bat DB does (fingerprint.py):
+   the files of the commit 2442cb44 (git archive): 53 files named, 16436f4f5bc8161b6344ba5a1cc9fb3e0c448678098d3dc4e58a1cca9132bc03
+       (the fingerprint the owner's flag of 20:01 and his release RELEASE_3900X_20261225_200216 carry)
+   the files of the commit a97496cc:               53 files named, 67e8d698e1357b58ed93f4893f960058e832233a985c51810a3c02adadc9a601
+   INFRA's flag against the files as they stand: flagged. DB's: flagged, but its flag is older than its files.
+   Then the manual's commit 7ce19d99 (a root file): INFRA's flag is older than its files too; the five fingerprints
+   are engine 821891e4459b, updater 643fb965d5b3, reporting 570792214c17, root files 40a70edec764 (before:
+   10511be1b9c3), installer fe21a4515918. The form's tests after it: OK.
+
+== 4. The rehearsal under Wine, DEV's whole roster (106 variants) on 130 invented draws, OZLOTTO
+   (rehearsal_1.bat and its output rehearsal_1_output.txt; rehearsal_2.bat and rehearsal_2_output.txt).
+   Before it, the ranking files of 100 draws (1485 to 1584) were moved out of the tree, the inventory left as it was.
+   1. DB_BUILD.bat OZLOTTO: built; the box at the end: 100 of the 130 draws, "run Run_Reports.bat --game OZLOTTO,
+      which makes a missing file again, then DB_BUILD.bat OZLOTTO". Exit code 0.
+   3. What the box says: Run_Reports.bat --game OZLOTTO ("2200 ranking files written for 100 draws"); then
+      DB_BUILD.bat OZLOTTO: "RANKING REPORTS NOT LOADED: 0 files of 0 draws", and no box.
+   5. That first database opened by its name: the same box under the five lines. 6. The second: no box.
+   Parts 2 and 4 opened "the latest by the stamp in its name", which here was an older database built under Linux
+   with Adelaide's clock (Wine's clock is UTC): a fault of the rehearsal's own two clocks, not of the software, and
+   why parts 5 and 6 name their files.

@@ -31820,3 +31820,70 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Where stage 6 stands:** part A is done and as expected. Parts B and C wait for his decisions on S6-1 and then
   his own GO for each.
 - Next numbers: EX_334 (Claude's); entry 1461; RAT-198; task T056.
+
+## 1461. S6-1 DECIDED AND MADE: THE BOXED NOTICE; HELPER 1 APPROVES DB TOO; EVERY DRAW'S REPORTS (25 December 2026)
+
+- **HIS WORDS, 20:32,** to the four questions of entry 1460: "Yes to 1. A loud line at the very end of `DB_BUILD` when
+  reports are missing, inside a box of Asterix's to something to make it stand out and include what to do about it
+  and then to re-run this  script. yes to 2 similar to 1.  I think we should change 1_Flag_And_Release_3900X.bat and
+  the other relevant ones to also auto do make_installable DB and I'll then copy the updated .bats into DELETE_ME
+  overwriting existing ones. 3. yes to re-do DEV and QA before prod. yes to 4 for all of DEV QA PROD since notionally
+  they are all prep for PROD - and perhaps change Run_Research.bat and Run_Reports.bat etc to make ALL the default ?"
+  **And at 20:33:** "this is why having a QA is a good idea ..."
+- **What that decides:** (1) the box at the very end of `DB_BUILD`, with what to do and then the build again; (2)
+  the same at an opening; (3) his helper 1 approves DB too; (4) the corrected software goes into DEV and QA before
+  either PROD; (5) every draw's reports in DEV, QA and PROD. **One question of his is open:** whether ALL is to be
+  the default of `Run_Research.bat` and `Run_Reports.bat` (answered below; no reporting code is changed).
+- **MADE, the code commit `a97496cc`** (database software and tests only):
+  - `db_report_state.py`: `fix_of` (what puts each reason right; every reason a row can hold has one), `lacking`
+    and `notice_lines`: how many draws lack a report of how many that can have one; "The science is whole"; WHAT TO
+    DO, one line for each different remedy with its draws, in the words the validation report already uses, each
+    ending in the build again; where the two commands are; where the reasons are, draw by draw.
+  - `db_build.py`: `boxed`, and the box printed after the "built" lines, at the very end of the run, for each game
+    that lacks reports. Nothing is said where every report is loaded.
+  - `db_status.reports_notice`, called by `db_session.connect`: the same box at every opening (`DB_QUERY`, `DB_SAVE`,
+    `DB_OPEN`, his own scripts), read from the database's own `report_endpoint` and `report_coverage`. If those
+    cannot be read as the build left them, one line says "not checked" and why, and the database still opens.
+  - `DB_README.md` sections 3, 4 and 8. Definition version 4 and loader version 1 stay: no rule, table or check is
+    changed. **The database software's fingerprint changes** (`16436f4f5bc8...` to `67e8d698e135...`), so DB's
+    approval is out of date until he runs it again.
+  - Coding practices met.
+- **AND THE MANUAL, the commit `7ce19d99`:** its guide to the helper BATs said that helper 1 "does not
+  approve the database software", which his decision makes untrue; it now says `Make_Installable.bat ALL INFRA DB`,
+  and section 13 says which ranking reports a database holds, the box, and the one `Run_Reports.bat ALL`. **The
+  manual is a root file, so INFRA's approval is out of date too** (root files `10511be1b9c3...` to
+  `40a70edec764...`); the engine, the updater, the reporting part and the installer are unchanged, so nothing is
+  calculated again. His helper flags INFRA in the same command. Told to him with the steps.
+- **HELPER 1** (`exchange/OWNER_SCRIPTS/1_Flag_And_Release_3900X.bat`): its question, its step and its command are
+  now `Make_Installable.bat ALL INFRA DB`. It is the only helper that flags; 2a, 2b and 3 install and are unchanged.
+- **DIFFERENCES FROM WHAT HE DECIDED OR WAS SHOWN BEFORE, each his own word of 20:32 unless marked:**
+  1. "DB IS A SEPARATE PART WITH AN APPROVAL OF ITS OWN, APART FROM INFRA": in the software it still is (two flags,
+     neither touches the other; a new test holds it). His helper now asks for both in one line.
+  2. The status lines of an opening (paper A 7.4, paper B section 4) gain the box below them, only where reports
+     are missing.
+  3. **Claude's choice, for him to overrule:** the box is on the screen only. The validation report's file is as
+     paper A 7.3 has it: it already says RANKING REPORTS NOT LOADED near its top, where a file is read from.
+  4. **Claude's choice, for him to overrule:** each remedy's words are the report's own (for example
+     "Run_Reports.bat ALL --game POWERBALL makes every ranking report, then DB_BUILD.bat POWERBALL"), not new ones.
+- **HIS QUESTION, ALL AS THE DEFAULT: ANSWERED, NOTHING CHANGED.** By `reporting/report_job.py` (its header and its
+  line "complete coverage, once established, is kept"): `Run_Reports.bat ALL` establishes complete coverage, and
+  every later run keeps it, the research job's own LAST run among them. So one `Run_Reports.bat ALL` in a tree is
+  enough, for good. ALL as the default would make every report again at every run (about 3 minutes on the 3900X as
+  measured on 29 November, entry 460; more on the i5) for nothing gained, and would change the reporting part, which
+  is INFRA: a new approval, and every tree's reports stale once. **Recommended: no change.** What complete coverage
+  costs from then on: a run after a change that makes reports stale (a method added, the reporting part changed)
+  makes every draw's again, in that run. Put to him.
+- **Checked, at `a97496cc`** (scripts and outputs: `exchange/CLAUDE_WEB_TOOLS/r052_s6_1/`): 16 database test files
+  and the form's,
+  347 tests (three new), 2 Windows-only skips; the release's 65; a planted fault fails both new tests of the notice;
+  the fingerprint worked out in the cloud for his flagged commit `2442cb44` is the one his flag and release carry,
+  which is why the new one can be told to him beforehand. **Rehearsed under Wine** on DEV's whole roster (106
+  variants, 130 invented draws) with the ranking files of 100 draws moved aside: the box at the end of the build and
+  at an opening, the remedy it names followed, then a build and an opening with no box. A rehearsal is not Windows
+  evidence. **Not run:** the whole DEV suite (nothing outside DB and tests is changed).
+- **The reviewer has not read `a97496cc` or `7ce19d99`.** Recommended to him: QA now (it is the rehearsal), and
+  the reviewer's reading before either PROD.
+- **NEXT, HIS:** part A2 of `exchange/Claude_R052_Stage_6_Second_Step_Sheet_20261225.txt` (authorised by his word
+  above): the new helper copied, DB approved again, a new release, QA, the box seen, `Run_Reports.bat ALL` in QA, the
+  builds, and DEV. Its parts B and C replace those of the first sheet and are not authorised.
+- Next numbers: EX_334 (Claude's); entry 1462; RAT-198; task T056.
