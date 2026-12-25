@@ -1,0 +1,97 @@
+R-052 STAGE 6: THE RELEASE. THE STEP SHEET.
+25 December 2026. PREPARED, NOT AUTHORISED: nothing here is to be run until the owner says GO for stage 6.
+
+Each command stands at the left edge. Type them one at a time.
+
+WHAT IT IS: the database software goes into QA, then the 3900X's PROD, then the i5's PROD. It is one release, put in
+by your usual helpers. Each tree then builds its own databases when you say so. No database is copied between trees.
+WHAT IT SHOULD NOT DO: calculate any forecast or score again. The engine, the methods and the reports are unchanged.
+THREE PARTS, WITH A STOP AFTER EACH: send me what the screen said, and wait for my word before the next part.
+BEFORE EACH PART: no job running in the tree, and your virus scanner and backups doing nothing unusual.
+IF ANYTHING SAYS REFUSED, STOPPED, NOT BUILT OR "NOT FLAGGED": do no more, and send me what it said.
+
+
+=== PART A. DEV AND QA, ON THE 3900X. About 25 minutes ===
+
+STEP A1. Start your first helper. Answer Y to its first question. It pulls, then flags ALL and INFRA. I expect
+"already flagged, unchanged" for all of them.
+
+D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat
+
+STEP A2. AT ITS PAUSE BOX, do not answer yet. Open a second Command Prompt window and type these. The second line
+approves the database software; it should say "flagged". (The helper does not do this one for you.)
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+Make_Installable.bat DB
+git status --short
+git add DB\system\I_AM_INSTALLABLE
+git commit -m "database software flag"
+git push
+
+"git status" should show only DB\system\I_AM_INSTALLABLE. If it shows anything else, stop and send it to me.
+
+STEP A3. Back in the first window, answer Y. It makes the release and names it. The words should say that the database
+software is IN the release. If they say it was left out, stop.
+
+STEP A4. Put it into QA. Answer Y to unpack, check and show the plan. READ THE PLAN: it should add the DB files,
+replace a few start and installer files and the manual, and calculate nothing again. If so, answer Y to install.
+
+D:\DELETE_ME\a_p_r_i_r_transfer\2a_Update_QA_3900X.bat
+
+STEP A5. Build QA's databases, and ask one question of each. The build takes about 7 minutes for both games.
+
+cd /d G:\a_p_r_i_r_QA\DB
+DB_BUILD.bat BOTH
+DB_QUERY.bat POWERBALL examples\05_ranking_at_a_past_draw.sql
+DB_QUERY.bat OZLOTTO examples\02_draws_in_common.sql
+
+STOP. Send me: the plan and the ending of step A4; step A5's screen (the long list of methods may be left out).
+
+
+=== PART B. THE 3900X's PROD. Only after my word on part A. About 20 minutes ===
+
+STEP B1. As step A4, for PROD: Y to see the plan, read it, Y to install.
+
+D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat
+
+STEP B2. Build and ask.
+
+cd /d G:\a_p_r_i_r_PROD\DB
+DB_BUILD.bat BOTH
+DB_QUERY.bat POWERBALL examples\05_ranking_at_a_past_draw.sql
+DB_QUERY.bat OZLOTTO examples\02_draws_in_common.sql
+
+STOP. Send me the same things as for part A.
+
+
+=== PART C. THE i5's PROD. Only after my word on part B. Slower: allow an hour ===
+
+STEP C1. On the 3900X, copy two files to the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer (a USB drive or the network):
+- the release ZIP that step A3 named, from D:\DELETE_ME\a_p_r_i_r_transfer (the ZIP alone, not its folder)
+- r052_trial.py, from the repository's folder exchange\CLAUDE_WEB_TOOLS\r052_trial
+
+STEP C2. On the i5: Y to see the plan, read it, Y to install.
+
+E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat
+
+STEP C3. Build both databases. I do not know how long this PC takes: perhaps 10 to 25 minutes. It says where it is.
+
+cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD\DB
+DB_BUILD.bat BOTH
+
+STEP C4. Measure this PC. RUN NO Run_Research.bat BETWEEN STEPS C3 AND C4. Some minutes for each. It writes only in
+the folder named at the end of the line, about 4 GB, and nothing in PROD.
+
+DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py POWERBALL E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6
+DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py OZLOTTO E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6
+
+If it says a database is too large for this PC's memory, that is a finding and not a fault: disk still works. The
+checks that need memory will then say NO.
+
+STOP. Send me: the plan and the ending of step C2; step C3's screen; and this file:
+
+E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6\R052_REPORT_PROD.txt
+
+
+AFTERWARDS: each database you keep is in every backup of its tree (about 0.2 GB for a Powerball one). Delete the ones
+you do not want. The folder R052_STAGE_6 is yours to delete once I have its report.

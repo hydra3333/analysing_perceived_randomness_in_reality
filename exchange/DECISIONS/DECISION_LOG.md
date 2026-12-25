@@ -31723,3 +31723,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (`exchange/CLAUDE_WEB_TOOLS/r052_stage5_corrections/what_was_run_1457.txt`).
 - **For the reviewer's recheck:** `eec0e4e8` (S5-R1), `c05eece1` and `0d2794b6`. His "blurb now" is awaited.
 - Next numbers: EX_334 (Claude's); entry 1458; RAT-198; task T056.
+
+## 1458. R-052 STAGE 5 CLOSED on the reviewer's final PASS; stage 6 prepared, not authorised; H-1 v138 (25 Dec 2026)
+
+- **The reviewer's final focused recheck: FINAL PASS** (`56cdec8a`,
+  `exchange/ChatGPT_R052_Stage_5_Final_Focused_Recheck_20261225.md`), relayed by the owner at 19:44. `eec0e4e8` PASS
+  and S5-R1 closed; `c05eece1` PASS; `0d2794b6` PASS. No further test, run or decision is asked for.
+- **STAGE 5 IS CLOSED.** The trial was run on the owner's real results; S5-1 to S5-5 and S5-R1 are corrected; his
+  decisions are recorded (entries 1454, 1456, 1457).
+- **For the next ordinary edit of the descriptions** (its suggestions; none holds the release): `method_result`: "one
+  variant as a whole (its ranking, TOP and WORST)"; keep "as reported" in the wide tables and the rank views;
+  `v_target_coverage`: name NO_FORECAST apart from a hole; `v_track_division_running`: "scored draw";
+  `v_at_a_glance_counts`: "counts of tests with Z at +2 or -2 or beyond". Paper A 7.1, step 7: the `ANALYZE` line.
+  They wait because an edit now would send the approved bytes round again for words alone.
+- **Stage 6 is prepared, and NOT AUTHORISED:**
+  `exchange/Claude_R052_Stage_6_Release_Step_Sheet_20261225.txt`. DB's first approval, one release, QA; then the
+  3900X's PROD; then the i5's PROD with paper B's measurements; a stop after each
+  part for Claude to read what the owner sends. By his own helpers: 2a for QA (the manual's usual order puts PROD
+  before QA; his ratified order here is QA first, paper B section 12). INFRA is approved already.
+- **The measuring program** can now be given a folder of its own: it then runs in any tree, makes no second build
+  and writes nothing in the tree. Rehearsed under Wine (`rehearsal_output_stage_6.txt` beside it).
+- **H-2 v146** (`11af99c3`, blurb `3e8b41d0`) is in force in place of v145. SHA-256
+  `f699656a7aee2e6bbe294c5f36de272cb755d530a89fb5a375dfe4b391e62828`; the blurb
+  `fd2a2174d9da8f68d615fab2853f9b587ccfdd66fc8747813686fb564bfa195a`.
+- **H-1 v138** (H-1 v137 with section 6ZN; the maker is `exchange/CLAUDE_WEB_TOOLS/h1v138/make_h1_v138.py`): ratified as
+  committed under RAT-153. SHA-256 `1d1b9d880ca493464460bbb3407003fffa944407620330bb925f164b2542edef`;
+  its blurb `d49178879d4a1258f3f458255bf1eb3a9d3616ed5649f47422c84eaaa67f570a`.
+- Next numbers: EX_334 (Claude's); entry 1459; RAT-198; task T056.

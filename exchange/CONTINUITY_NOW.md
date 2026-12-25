@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 25 December 2026, 18:44 (entries 1116 to 1457: seven families released on 14 December; E_73 and
+**Last updated:** 25 December 2026, 19:48 (entries 1116 to 1458: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -27,17 +27,11 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   matters (RAT-195, the runner's rulebook v0.11; RAT-196, the file-form standard's two additions; RAT-197, the narrower
   rule for removing a file). **The native Windows tests are complete and passed (TASK_T053 and TASK_T054, entry 1443).**
   **Stage 4 is closed: the reviewer's final PASS (`ca9071e5`), and you have approved INFRA (`dd7379bf`). Stage 5, the
-  trial in DEV on your real results, is under your GO of 25 December, 12:44 (entry 1444), and is yours to run:
-  `exchange/Claude_R052_Stage_5_Trial_Step_Sheet_20261225.txt`. You have run it, and it is done (entry 1449). Its
-  four findings (S5-1 to S5-4) are corrected in the database software (`93f8cee0`, entry 1450), with your own words
-  beside the database's in the dictionary; "ticket" stays, by your decision. You have run the second step sheet (all
-  30 checks as expected) and TASK_T055 (PASS). One more finding from your build's times is corrected (S5-5: a slow
-  check query, `7b9dac49`, entry 1452). Your third build shows it: 4 min 38 s, where it was 6 min 36 s (entry 1453).
-  You work on disk as your everyday way, memory when you want it (entry 1454). The reviewer has read the corrections:
-  CONDITIONAL PASS, one finding (S5-R1), corrected (`eec0e4e8`, entry 1455). You have decided the two small choices
-  and looked at the diagrams, which now carry your own words (entry 1456). NEXT, YOURS: "blurb now".
-  Then the reviewer's recheck closes stage 5. Stage 6, the
-  release, waits for your own GO;**
+  trial in DEV on your real results, is run and CLOSED: the reviewer's final PASS (`56cdec8a`, entry 1458). What it
+  found is corrected, your decisions are in (you work on disk every day, memory when you want it), and your own
+  words stand beside the database's names. NEXT, YOURS: your GO, or not, for STAGE 6, the release into QA, then the
+  3900X's PROD, then the i5's: `exchange/Claude_R052_Stage_6_Release_Step_Sheet_20261225.txt`. Until your GO, please
+  leave `Make_Installable.bat DB` alone;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -168,8 +162,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   answered by Claude's turn 3 (1351 to 1355); its position v0.2 concurred with (1356); R-051 and R-052 kept
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
-  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v137 is in
-  force (entry 1451).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
+  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v138 is in
+  force (entry 1458).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
   **R-052 is RESUMED (entries 1362 to 1370), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
   (entry 1367): active, unretired variants only;** reported ranks kept as reported, gaps and all; a separate database
@@ -335,24 +329,24 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v137** (H-1 v136 with section 6ZM and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1451):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v137.md`
-  (SHA-256 `e42c022b3fe17778bd28d5e259ba01df9557a1b09f482eaee9140e85be2b5fd3`) and its blurb beside it
-  (SHA-256 `b8c666e6117bfb36151cf0693c8367ac92c1858454a5c7e3d9b55eb326134df9`).
-  H-1 v136 (entry 1443) and earlier are history.
-- **For the reviewer: H-2 v145, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1455; commits `6805fef7`, `b461b390`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v145_20261225.md`
-  (SHA-256 `d2b18f5a7bc29d29f790b572d0d9788f0595fb3282c0c846a4a2e94acf888e39`) and its blurb beside it
-  (SHA-256 `dc095f4f057afb02773ce051c4b4c06163415b46cf05425ab449f4bb0284a67d`). H-2 v144 and earlier
+- **For Claude: H-1 v138** (H-1 v137 with section 6ZN and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1458):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v138.md`
+  (SHA-256 `1d1b9d880ca493464460bbb3407003fffa944407620330bb925f164b2542edef`) and its blurb beside it
+  (SHA-256 `d49178879d4a1258f3f458255bf1eb3a9d3616ed5649f47422c84eaaa67f570a`).
+  H-1 v137 (entry 1451) and earlier are history.
+- **For the reviewer: H-2 v146, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1458; commits `11af99c3`, `3e8b41d0`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v146_20261225.md`
+  (SHA-256 `f699656a7aee2e6bbe294c5f36de272cb755d530a89fb5a375dfe4b391e62828`) and its blurb beside it
+  (SHA-256 `fd2a2174d9da8f68d615fab2853f9b587ccfdd66fc8747813686fb564bfa195a`). H-2 v145 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 (v145 at this writing; the present chat took over on 21 December).
+- A ChatGPT chat working from its own H-2 (v146 at this writing; the present chat took over on 21 December).
   It reads each commit from GitHub and runs nothing of the owner's; its reviews are static, checked by its own
   scratch calculations. It commits its own papers to `exchange/` and its H-2 files to `doc/HANDOVER/`; never edit
   its files. On 14 to 16 December it reviewed every specification, build and record put to it (RAT-172 to RAT-181,
@@ -379,4 +373,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1458; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1459; RAT-198; task T056. The decision log's last entry is the authority.

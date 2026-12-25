@@ -5,6 +5,9 @@ What this file is for
     this program then measures and checks, and writes one report. From DEV's DB folder:
       DB_PYTHON.bat <this file> POWERBALL    everything for one game (OZLOTTO likewise; run each once)
       DB_PYTHON.bat <this file> FINISH       after Backup.bat and the Ctrl+C check: the backup, the projection
+    At stage 6, in the i5's PROD (or any tree), with a folder of its own to work in, for example
+      DB_PYTHON.bat <this file> POWERBALL E:\\a_p_r_i_r\\a_p_r_i_r_transfer\\R052_STAGE_6
+    it measures and checks the same, but makes no second build: nothing at all is written in the tree.
     What it writes: files in D:\\DELETE_ME\\R052_TRIAL (its report, copies of a database, saves), and, for OZLOTTO only,
     one second build in DB, by DB_BUILD.bat, into which it loads the small table it made. It opens the owner's first
     build of each game read-only and shows by its SHA-256 that nothing changed it. It deletes nothing, ends no process,
@@ -373,8 +376,8 @@ def tools_start(trial: Trial, path: Path) -> None:
         trial.say(f'    the dictionary: {sizes.get("dictionary", 0) / MB:.2f} MB')
 
 
-def one_game(game: str) -> int:
-    """Everything the trial measures of one game."""
+def one_game(game: str, elsewhere: bool) -> int:
+    """Everything the trial measures of one game. elsewhere: with a work folder named, so no second build is made."""
     trial = Trial(game)
     path = the_first_build(trial, game)
     before = sha256(path)
@@ -483,7 +486,7 @@ def one_game(game: str) -> int:
             trial.check(f'{words}: made, {target.stat().st_size if target.is_file() else 0:,} bytes',
                         code == 0 and target.is_file())
 
-    if game == 'OZLOTTO':
+    if game == 'OZLOTTO' and not elsewhere:
         with trial.guarded('8. A second build, and the research carried into it'):
             known = set(DB.glob(f'DB_{game}_d*.sqlite'))
             trial.check('the second build is made', bat(trial, 'DB_BUILD.bat', game)[0] == 0)
@@ -572,12 +575,19 @@ def finish() -> int:
 
 def main(words: list) -> int:
     """Run one part. Returns the exit code."""
-    asked = words[0].upper() if len(words) == 1 else ''
-    if asked not in (*GAMES, 'FINISH'):
-        print('Say POWERBALL, OZLOTTO or FINISH after the program\'s name.')
+    global WORK, REPORT
+    asked, elsewhere = words[0].upper() if len(words) in (1, 2) else '', len(words) == 2
+    if asked not in (GAMES if elsewhere else (*GAMES, 'FINISH')):
+        print('Say POWERBALL, OZLOTTO or FINISH after the program\'s name; or a game and a folder to work in.')
         return 2
-    if not Path(WORK.anchor).is_dir() or read_settings(TREE).role != 'DEV':
-        print(f'STOP: this trial is for the DEV tree, on a PC with a drive {WORK.anchor}')
+    if elsewhere:
+        WORK = Path(words[1]).resolve()
+        REPORT = WORK / f'R052_REPORT_{read_settings(TREE).role}.txt'
+        if WORK.is_relative_to(TREE.resolve()):
+            print(f'STOP: {WORK} lies in the tree. Name a folder outside it.')
+            return 2
+    if not Path(WORK.anchor).is_dir() or (read_settings(TREE).role != 'DEV' and not elsewhere):
+        print(f'STOP: this trial is for the DEV tree, on a PC with a drive {WORK.anchor}, unless a folder is named')
         return 2
     if asked != 'FINISH' and (WORK / f'from_memory_{asked}.sqlite').exists():
         print(f'STOP: the trial of {asked} has been run already. To run it again, first delete the folder {WORK}, and '
@@ -585,7 +595,7 @@ def main(words: list) -> int:
         return 2
     WORK.mkdir(parents=True, exist_ok=True)
     try:
-        return finish() if asked == 'FINISH' else one_game(asked)
+        return finish() if asked == 'FINISH' else one_game(asked, elsewhere)
     except db_session.DatabaseRefused as refusal:
         print(f'STOP: {refusal}')
         return 2

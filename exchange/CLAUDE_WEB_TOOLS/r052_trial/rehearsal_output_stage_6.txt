@@ -1,0 +1,24 @@
+r052_trial.py with a work folder named, as stage 6 uses it: rehearsed in the cloud under Wine, 25 December 2026,
+on a small invented DEV tree (not a PROD, and not Windows evidence). DB held 12 databases before and 12 after.
+
+-- 1. The build, its size, and what an opening says  [2 s so far]
+-- 2. The database against the tree's own files  [3 s so far]
+-- 3. A whole copy to work on (DB_SAVE ALL), and the questions on disk  [4 s so far]
+-- 4. The same in memory, with research tables made there  [8 s so far]
+-- 5. --memory --save: the work put in the file's own place  [9 s so far]
+-- 6. The size check, below, at and above three quarters of the RAM  [13 s so far]
+-- 7. Each kind of DB_SAVE  [13 s so far]
+-- The first build, at the end  [21 s so far]
+ALL 30 CHECKS AS EXPECTED
+The report: D:\DELETE_ME\S6\R052_REPORT_DEV.txt
+
+-- 1. The build, its size, and what an opening says  [2 s so far]
+-- 2. The database against the tree's own files  [3 s so far]
+-- 3. A whole copy to work on (DB_SAVE ALL), and the questions on disk  [3 s so far]
+-- 4. The same in memory, with research tables made there  [6 s so far]
+-- 5. --memory --save: the work put in the file's own place  [7 s so far]
+-- 6. The size check, below, at and above three quarters of the RAM  [11 s so far]
+-- 7. Each kind of DB_SAVE  [11 s so far]
+-- The first build, at the end  [18 s so far]
+ALL 30 CHECKS AS EXPECTED
+The report: D:\DELETE_ME\S6\R052_REPORT_DEV.txt
