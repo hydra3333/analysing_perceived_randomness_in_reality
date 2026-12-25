@@ -29,6 +29,7 @@ Which of the project's own modules it uses
     db_find              new_database_path
     db_query             quoted_name, write_answer (the CSV's form)
     db_session           connect, sound_copy, refuse_name; DatabaseRefused
+    db_times             the start, the end and the elapsed time of the run
     db_writer            name_it: a rename that never replaces a file
     research.windows_text    set_up_standard_streams
 
@@ -51,6 +52,7 @@ if str(SYSTEM_FOLDER) not in sys.path:
 import db_build                                             # noqa: E402
 import db_find                                              # noqa: E402
 import db_session                                           # noqa: E402
+import db_times                                             # noqa: E402
 import db_writer                                            # noqa: E402
 from db_query import quoted_name, write_answer              # noqa: E402
 from db_session import DatabaseRefused                      # noqa: E402
@@ -378,13 +380,14 @@ def file_to_write(database, kind: str, table: str | None, folder: Path) -> Path:
 def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
     """Run the command. words: what follows DB_SAVE.bat.  tree_folder: the tree (the tests give an invented one).
     Returns the exit code: 0 the file was written; 2 refused or failed, and no file was written."""
-    database = path = None
+    database, path, clock = None, None, db_times.Clock()
     try:
         word, kind, name, path = asked_for(words)
         database = db_session.connect(word, readonly=True, isolation_level=None, tree_folder=tree_folder)
         table = table_named(database, name) if kind == TABLE else None
         path = path or file_to_write(database, kind, table, Path(tree_folder) / db_build.DB_FOLDER)
         print(f'DB_SAVE - START - {kind}{f" {table}" if table else ""}, to {path}')
+        print(f'Started {clock.started}.', flush=True)
         if kind == ALL:
             said = save_everything(database, path)
         else:
@@ -400,12 +403,14 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
         print('DB_SAVE - END - STOPPED by Ctrl+C. ' + (
             'No file was written.' if path is None or not os.path.lexists(path) else
             f'{path} is there: look at it before you use it or save again.'))
+        print(clock.words())
         return EXIT_REFUSED
     finally:
         if database is not None:
             database.close()
     for line in db_build.wrapped(said):
         print(line)
+    print(clock.words())
     print(f'DB_SAVE - END - saved: {path}')
     return EXIT_DONE
 

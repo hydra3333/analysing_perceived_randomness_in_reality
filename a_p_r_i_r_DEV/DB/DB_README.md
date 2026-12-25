@@ -46,7 +46,8 @@ DB_OPEN.bat POWERBALL
 ```
 
 - The first line builds a new database of each game. It takes the tree's lock, so no research job can run meanwhile;
-  it changes nothing else outside `DB`. Each game takes from seconds to some minutes.
+  it changes nothing else outside `DB`. In December 2026, on the PC 3900X with 106 variants, Powerball took about 7
+  minutes and Oz Lotto about 2. The screen names each stage as it starts and ends.
 - The second runs a worked example and prints its answer. The third prints one row of every table and view.
 - The fourth starts the SQLite shell on the database. Type SQL ending in `;`, `.tables` for the names, `.quit` to
   leave.
@@ -83,7 +84,12 @@ says which file it is using before it does anything; a game's name is for lookin
 - Every build makes a new file. **No build ever overwrites, changes or removes a database:** your research in an
   earlier one stays where it is, and you delete old ones yourself when you no longer want them.
 - Beside the database it writes a report with the same name ending `.build_report.txt`: what was loaded, what was left
-  out and why, the checks and the row counts. The same words are printed.
+  out and why, the times, the checks and the row counts. The same words are printed.
+- **It shows its times:** the date and time it started and ended and the time elapsed, for the whole command, for each
+  game and for each of the eight stages of a game; and every twenty seconds or so, in a long stage, how far it has
+  come. Elapsed time is `ddd hh:mm:ss.mmm`: `000 00:07:11.412` is seven minutes and 11.412 seconds.
+- A variant that has too few earlier draws for its first forecast yet is in the database with no forecasts, and the
+  report says which draw its first is due for.
 - A build that fails makes no database and leaves `DB_<GAME>_FAILED_<time>.build_report.txt`, saying what was found
   and what to do. With `BOTH`, each game stands alone.
 - One ranking CSV that is missing, out of date or found faulty does not fail a build. It is left out, and the report
@@ -108,6 +114,9 @@ DB_QUERY.bat <database> my_query.sql [--readonly] [--csv out.csv] [--memory [--s
 - `--readonly` refuses anything that would change the database. Use it for SQL you did not write, **after reading
   it.** It is not a sandbox, and it covers this command only, not the shell and not a Python script.
 - `--memory` is in part 6.
+- **It shows its times,** on the screen only and never in a CSV: when the run started and ended, the time elapsed, and
+  the time of each statement, its answer printed or saved among it. A file of more than 100 statements, such as your
+  saved work, shows only the statements that return rows or take a second or more.
 - **It ends with a code. 4 is the one to stop at:**
 
 | Code | What it means | Run it again? |
@@ -131,7 +140,8 @@ name failed, the answer is whole in the file the screen names: give it its name 
 | `ALL` | the whole database as a second file, sound even while it is in use | a new `DB_...` name |
 | `MINE` | your own work alone, as an `.sql` file (part 5) | `MY_WORK_<game>_d<draw>_<time>.sql` |
 
-No file is ever written over. An `ALL` copy with a new `DB_...` name is then the latest of its game.
+It shows when it started and ended and the time elapsed. No file is ever written over. An `ALL` copy with a new
+`DB_...` name is then the latest of its game.
 
 ### DB_OPEN.bat and DB_PYTHON.bat
 
@@ -171,6 +181,29 @@ same build.) Then five things the build was made from are compared with the tree
 draw plus one, with no numbers); the active method variants; every forecast with the score of every number, both
 tickets, and what each ticket did; the ranking reports kept in the tree, as reported through each draw; and both OV-1
 series.
+
+**A ticket is a prediction, never the drawn numbers.** A variant's forecast ranks every number; its TOP ticket (its
+TOP prediction) is the numbers it ranks highest, and its WORST ticket (its WORST prediction) those it ranks lowest.
+Each has the shape of one entry in the game: seven mains and a Powerball, or Oz Lotto's seven. Nobody bought them.
+
+**Your words, and the database's** (the names follow the reports and the engine; the dictionary gives yours beside
+them):
+
+| Your words | In the database |
+|---|---|
+| a draw record, drawn or yet to be drawn | `draw`; `drw_has_drawn_results` is 0 for the draw to come |
+| the official as-drawn draw results | `drawn_number`; one row a draw in `v_draw_wide` |
+| a per-method variant | `variant`; its key is `var_identity`, family/variant |
+| a variant's prediction for a draw | `forecast`: one row, FORECAST, or NO_FORECAST where it made none |
+| predicted numbers; a TOP or a WORST prediction | `ticket_number`: a ticket's numbers, a row for each |
+| (no word of yours yet) the score and place it gave every number | `forecast_number` |
+| how a prediction did | `scoring` and `ticket_result`: its matches and its division |
+| holes | `v_target_coverage`: every variant at every draw, and what is there |
+| "as at" a draw | a report "through" a draw: `trk_drw_number`, `mth_drw_number`, `report_endpoint` |
+| rankings; the "best" methods | `track_result`, `method_result`; `v_track_rank`, `v_method_rank` |
+
+Two words of the reports that are not yours: **a track** is one variant's TOP predictions, or its WORST ones, followed
+through the draws (so two tracks a variant); **a whole method** is one variant with both taken together.
 
 **It does not hold:**
 
@@ -239,8 +272,8 @@ LIMIT 10;
 
 `v_track_rank` and `v_method_rank` do the same for the ranks, and `v_method_measure` for whole methods. **Some figures
 are in the wide tables alone,** and no tall view gives them: a track's counts of draws and hits, its wins by division
-(`trk_MR0_W1` ...), its last ten draws and MR1's bits; a method's hits and MR11's wins and ties. The field report
-lists them under "Only here" at the end of each wide table.
+(`trk_MR0_W1` ...), its last ten draws and MR1's bits per draw; a method's hits and MR11's wins and ties. The field
+report lists them under "Only here" at the end of each wide table.
 
 **The `measure` and `sort` tables say what each is called:**
 
@@ -495,9 +528,13 @@ you change is changed in the file at once.
 | `.tables` or `.tables v_%` | the names of the tables and views, or of those that fit a pattern |
 | `.schema ticket_result` | how a table or view was made |
 | `.read my_query.sql` | run a file of SQL. **Not all or nothing:** what ran before a fault stays |
-| `.headers off`, `.mode csv`, `.output my.csv` | send the answers to a file; `.output` alone brings them back |
+| `.timer off`, `.timer on` | hide or show how long each statement took (it is shown from the start, in seconds) |
+| `.timer off`, `.mode csv`, `.output my.csv` | send the answers to a file; `.output` alone brings them back |
 | `BEGIN;` ... `COMMIT;` or `ROLLBACK;` | keep several changes together, or none of them |
 | `.help` | everything else |
+
+**Type `.timer off` before you send answers to a file.** The shell writes its `Run Time` line wherever the answers go,
+so it would be the last line of your CSV. `DB_QUERY.bat ... --csv` never does that.
 
 **sqldiff** shows how two databases differ, or one table of two. Example 12 calls both programs directly:
 

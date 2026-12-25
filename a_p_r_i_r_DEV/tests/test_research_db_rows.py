@@ -127,6 +127,22 @@ class TheRowsOfAFinishedTree(ATreeOfBothGames):
                 self.assertGreater(database.execute('SELECT count(*) FROM ov1_line').fetchone()[0], 0)
         self.assertEqual(fx.files_under(self.made, folder='.', leave_out=()), before, 'reading changed a file')
 
+    def test_a_missing_list_is_taken_for_not_due_only_beyond_the_pending_draw_and_where_the_job_recorded_none(self):
+        variant, last = self.variant(GAME, A), LAST[GAME]
+        path = self.made / 'forecasts.jsonl'
+        listed = db_rows.not_due_yet(path, variant, GAME, {'forecasts': None, 'first_target': last + 2}, last)
+        self.assertEqual((listed.header['first_target'], listed.header['variant_fingerprint'], listed.lines),
+                         (last + 2, variant.fingerprint, []))
+        for entry in (None, {'forecasts': None, 'first_target': last + 1},
+                      {'forecasts': [10, DIGEST], 'first_target': last + 2}):
+            self.assertIsNone(db_rows.not_due_yet(path, variant, GAME, entry, last), entry)
+        accepted = self.accepted(GAME)
+        for which in (0, 1):
+            self.list_of(GAME, 'TOY_A_V1', which)[0].unlink()
+        with self.assertRaises(db_rows.LoadRefused) as refused:
+            db_rows.science_rows(self.made, accepted)
+        self.assertIn(f'{A}: it is in the tree and supports this game', str(refused.exception))
+
     def test_the_draws_keep_their_published_order_within_each_kind_and_n_plus_1_is_pending(self):
         for game in (GAME, OTHER):
             results = reader.results_on_file(self.made, game)

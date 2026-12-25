@@ -43,6 +43,7 @@ Which of the project's own modules it uses
     db_report_state the state of the ranking reports by the tree's records, and the report's head
     db_report_files each ranking CSV read whole, its seven checks, and its rows
     db_dictionary, db_checks                the readers of the dictionary's source and of the check queries
+    db_times        the start, the end and the elapsed time of the build and its stages, and how far it has come
     db_writer       the new file, the rows, what the build made, the checks, the finish
 
 What uses it
@@ -71,6 +72,7 @@ for _folder in reversed(IMPORT_FOLDERS):
 
 from research.settings import SettingsRefused, pc_name              # noqa: E402
 from research.tree_lock import LaunchRefused, enter_tree, tree_lock    # noqa: E402
+import db_times                                                     # noqa: E402
 
 # The games, in the order BOTH builds them, and the word for both.
 GAMES = ('POWERBALL', 'OZLOTTO')
@@ -101,6 +103,15 @@ REPORT_ONLY_NOTE = ('The latest research job that covered this game recorded tha
 NOT_ACCEPTED, NO_FIT, CHECK_FAILED, BUILD_ITSELF = ('the stored science is not accepted',
                                                     'the software does not fit this tree',
                                                     'a check on the finished database', 'the build itself')
+# The stages of one game's build, as the screen and the report name them.
+LOOK, LISTS, FIGURES, STATE, REPORTS, RECORD, CHECKS, FINISH = STAGES = (
+    'the stored science looked at', 'the results, the forecasts and the scores',
+    'the method figures and both OV-1 series', 'the state of the ranking reports', 'the ranking reports',
+    'the field dictionary and the build\'s record', 'the checks on the complete database',
+    'the file closed, checked again and named')
+# About how long a build takes, said at its start: from the trial of 25 December 2026 (decision log, entry 1445).
+HOW_LONG = ('In December 2026, on the PC 3900X with 106 variants, POWERBALL took about 7 minutes and OZLOTTO about 2; '
+            'both grow with the draws and the variants, and another PC may take longer.')
 # The five conditions of acceptance, as the validation report names them (coverage v0.5, section 6).
 CONDITIONS = ('the accepted results agree with the last line of their ledger, and every draw is valid',
               'the science identity agrees with the files and the software and records no block, and the roster is '
@@ -235,7 +246,8 @@ def validation_lines(settings, game_id: str, acceptance, facts: dict) -> list:
 
     facts: what the build found on its way: 'stamp', 'database' (the new file), 'row' (the build row), 'counts'
     ({table: rows}), 'checks' (how many check queries passed), 'loading' and 'reopened' (the settings in force),
-    'software' (db_software.Software), 'unknown_e' (the included variants whose E is not known), 'seconds'.
+    'software' (db_software.Software), 'unknown_e' (the included variants whose E is not known), 'not_due' ({variant:
+    the first draw it is due a forecast for}, of those that have none due yet), 'times' (the lines of the times).
     """
     row, roster = facts['row'], acceptance.roster
     lines = report_head(settings, game_id, True, facts['stamp'])
@@ -244,15 +256,19 @@ def validation_lines(settings, game_id: str, acceptance, facts: dict) -> list:
               f'The database: {facts["database"].name}, {facts["database"].stat().st_size:,} bytes, in '
               f'{facts["database"].parent}.',
               f'Definition version {row["bld_definition_version"]}; loader version {LOADER_VERSION}; SQLite '
-              f'{sqlite3.sqlite_version}. Time taken: {facts["seconds"]:.1f} seconds.', '']
+              f'{sqlite3.sqlite_version}.', '']
+    lines += facts['times'] + ['']
     lines += facts['reports_head'] + ['', 'THE FIVE CONDITIONS OF ACCEPTANCE']
     notes = {3: f' The job log says: {row["bld_job_ending"]}',
-             5: f' ({facts["checks"]} check queries, and SQLite\'s own two, on the complete database and again on '
-                f'the closed file.)'}
+             5: f' ({facts["checks"]} check queries, and SQLite\'s own two, on the complete database. On the '
+                f'closed file, opened again: SQLite\'s own two once more, and the file\'s mark, version and build '
+                f'row.)'}
     lines += [f'  {number}. {words}: passed.{notes.get(number, "")}' for number, words in enumerate(CONDITIONS, 1)]
     lines += ['', f'INCLUDED: {len(roster.included)} variants (each has its software in this tree, supports this '
                   f'game and has no valid retirement file)']
-    lines += [f'  {variant.identity}' for variant in roster.included]
+    lines += [f'  {variant.identity}' + (
+        f': no forecast yet; its first is due for draw {facts["not_due"][variant.identity]}, when it has enough '
+        f'earlier draws' if variant.identity in facts['not_due'] else '') for variant in roster.included]
     lines += ['', f'LEFT OUT, AND WHY: {len(roster.omitted)} (named in this report only, never in the database)']
     lines += [f'  {identity}: {why}' for identity, why in roster.omitted] or ['  none']
     lines += ['', 'SET ASIDE OR ONLY SHOWN'] + ([f'  {text}' for text in acceptance.shown] or ['  nothing'])
@@ -278,14 +294,15 @@ def validation_lines(settings, game_id: str, acceptance, facts: dict) -> list:
     return wrapped(lines)
 
 
-def failure_lines(settings, game_id: str, stamp: str, findings: list) -> list:
-    """The report of a build that failed, as lines: each finding with its kind, then what is so in every case."""
+def failure_lines(settings, game_id: str, stamp: str, findings: list, times: list) -> list:
+    """The report of a build that failed, as lines: each finding with its kind, what is so in every case, and the
+    times (times: their lines)."""
     lines = report_head(settings, game_id, False, stamp)
     lines += ['', f'WHAT WAS FOUND: {len(findings)}']
     for number, (kind, words) in enumerate(findings, 1):
         lines += [f'  {number}. {kind}:', f'     {words}']
     lines += ['', 'No database was made, and nothing was repaired or changed: every earlier database is exactly as '
-                  'it was. Put right what is named above, then run DB_BUILD.bat again.']
+                  'it was. Put right what is named above, then run DB_BUILD.bat again.', '', *times]
     return wrapped(lines)
 
 
@@ -313,10 +330,11 @@ def write_report(path: Path, lines: list) -> Path | None:
         return None
 
 
-def load_reports(database, game_id: str, acceptance, reports, tally) -> dict:
+def load_reports(database, game_id: str, acceptance, reports, tally, stages) -> dict:
     """Read every ranking CSV that is present and current, whole, and load the rows of each that passes its checks.
 
     reports: db_report_state.ReportState.  tally: db_report_files.Tally, fed with the science as it was loaded.
+    stages: db_times.Stages, told how far this has come.
     Returns {(draw, kind): (valid, the role the file says, the FileFault or None)} for the files examined. A file
     that fails is left out with its reason, and only that file; the build goes on. (Rows that SQLite refuses from a
     file that passed mean that the rule and the definition disagree: that is no fault of the file, and fails the
@@ -328,7 +346,9 @@ def load_reports(database, game_id: str, acceptance, reports, tally) -> dict:
     omitted = {identity for identity, _ in acceptance.roster.omitted}
     due = [(state.variant.identity, state.first_target) for state in acceptance.records.workable]
     examined = {}
-    for draw in sorted({item.draw for item in reports.coverage.values() if item.reason is None}):
+    draws = sorted({item.draw for item in reports.coverage.values() if item.reason is None})
+    for done, draw in enumerate(draws):
+        stages.far(f'{done} of {len(draws)} draws')
         counted = tally.through(draw)
         population = [identity for identity, first in due if first <= draw]
         for kind in db_report_files.fields.KINDS:
@@ -347,11 +367,13 @@ def load_reports(database, game_id: str, acceptance, reports, tally) -> dict:
     return examined
 
 
-def load(database, settings, game_id: str, acceptance, software, stamp: str, texts: dict) -> dict:
+def load(database, settings, game_id: str, acceptance, software, stamp: str, texts: dict, stages) -> dict:
     """Steps 4, 6 and 7 of the loader on a new database: the fit, the rows, what the build made, the checks.
 
     database: the new database's connection.  texts: {'dictionary': ..., 'check': ...}, the two files' text.
-    Returns the facts the report needs ('row', 'counts', 'checks', 'loading', 'unknown_e'). Refuses (Failed).
+    stages: db_times.Stages, moved on here.
+    Returns the facts the report needs ('row', 'counts', 'checks', 'loading', 'unknown_e', 'not_due'). Refuses
+    (Failed).
     """
     import db_checks
     import db_dictionary
@@ -370,7 +392,8 @@ def load(database, settings, game_id: str, acceptance, software, stamp: str, tex
     except (db_dictionary.DictionaryRefused, db_checks.ChecksRefused) as fault:
         raise Failed([(BUILD_ITSELF, f'{fault} The database software is at fault: install a release that carries DB '
                                      f'again (in DEV: correct the file).')]) from None
-    loading, unknown_e = db_writer.settings_of(database), []
+    loading, unknown_e, not_due = db_writer.settings_of(database), [], {}
+    done, included = 0, len(acceptance.roster.included)
     version = database.execute('PRAGMA user_version').fetchone()[0]
     try:
         reference = db_reference.reference_rows(game_id)
@@ -379,16 +402,27 @@ def load(database, settings, game_id: str, acceptance, software, stamp: str, tex
             db_writer.insert_rows(database, table, rows)
         for part in db_rows.science_parts(settings.tree_root, acceptance):
             tally.add_part(part)
-            unknown_e += [row['var_identity'] for row in part.get('variant', ())
-                          if row.get('var_established_drw_number') is None]
+            for row in part.get('variant', ()):
+                done += 1
+                if row.get('var_established_drw_number') is None:
+                    unknown_e.append(row['var_identity'])
+                if row['var_last_target_drw_number'] is None:
+                    not_due[row['var_identity']] = row['var_first_target_drw_number']
             for table, rows in part.items():
                 db_writer.insert_rows(database, table, rows)
+            if done < included:
+                stages.far(f'{done} of {included} variants')
+            else:
+                stages.begin(FIGURES)       # the variants' lists are in; what the loader hands over next is these
         results = acceptance.records.results
+        stages.begin(STATE)
         draws = range(results.first_draw, results.last_draw + 2)
         reports = db_report_state.look(settings.tree_root, acceptance, draws)
         for table, rows in db_report_state.state_rows(reports, draws).items():
             db_writer.insert_rows(database, table, rows)
-        examined = load_reports(database, game_id, acceptance, reports, tally)
+        stages.begin(REPORTS)
+        examined = load_reports(database, game_id, acceptance, reports, tally, stages)
+        stages.begin(RECORD)
         db_writer.insert_rows(database, 'report_coverage', db_report_state.coverage_rows(reports, examined))
         row, files = build_row(settings, game_id, acceptance, software, stamp, version, reports)
         db_writer.insert_rows(database, 'source_file', files)
@@ -398,11 +432,13 @@ def load(database, settings, game_id: str, acceptance, software, stamp: str, tex
         raise Failed([(refusal.kind, str(refusal))]) from None
     except db_writer.BuildFailed as failure:
         raise Failed([(db_rows.NOT_VALID, words) for words in failure.findings]) from None
-    found = db_writer.check_findings(database, checks)
+    stages.begin(CHECKS)
+    found = db_writer.check_findings(database, checks, stages.far)
     if found:
         raise Failed([(CHECK_FAILED, words) for words in found])
     return {'row': row, 'counts': db_writer.row_counts(database), 'checks': len(checks), 'loading': loading,
-            'unknown_e': unknown_e, 'version': version, 'reports_head': db_report_state.head_lines(reports)}
+            'unknown_e': unknown_e, 'not_due': not_due, 'version': version,
+            'reports_head': db_report_state.head_lines(reports)}
 
 
 def build_game(settings, game_id: str, software) -> Outcome:
@@ -414,9 +450,9 @@ def build_game(settings, game_id: str, software) -> Outcome:
     """
     import db_acceptance
     import db_writer
-    began, db_folder = time.monotonic(), settings.tree_root / DB_FOLDER
+    stages, db_folder = db_times.Stages(game_id, STAGES), settings.tree_root / DB_FOLDER
     stamp, working, database, outcome = stamp_now(), None, None, None
-    print(f'{game_id}: looking at the stored science of this tree.')
+    stages.begin(LOOK)
     try:
         acceptance = db_acceptance.accept(settings.tree_root, game_id, settings.role)
         if not acceptance.accepted:
@@ -425,7 +461,8 @@ def build_game(settings, game_id: str, software) -> Outcome:
                  (('definition', DEFINITION_NAME), ('dictionary', DICTIONARY_NAME), ('check', CHECK_NAME))}
         stamp, wanted, final, report_path = free_names(db_folder, game_id, acceptance.records.results.last_draw)
         print(f'{game_id}: accepted through draw {acceptance.records.results.last_draw}, with '
-              f'{len(acceptance.roster.included)} variants. Building {final.name}.')
+              f'{len(acceptance.roster.included)} variants. Building {final.name}.', flush=True)
+        stages.begin(LISTS)
         try:
             try:
                 db_writer.claim(wanted)
@@ -435,12 +472,13 @@ def build_game(settings, game_id: str, software) -> Outcome:
                                              f'written to, and run the build again.')]) from None
             working = wanted                    # claimed: this attempt's own, and only now its own to clean up
             database = db_writer.open_claimed(working, texts['definition'])
-            facts = load(database, settings, game_id, acceptance, software, stamp, texts)
+            facts = load(database, settings, game_id, acceptance, software, stamp, texts, stages)
+            stages.begin(FINISH)
             reopened = db_writer.finish(database, working, final, facts['version'], stamp)
         except db_writer.BuildFailed as failure:
             raise Failed([(BUILD_ITSELF, words) for words in failure.findings]) from None
-        facts.update(stamp=stamp, database=final, reopened=reopened, software=software,
-                     seconds=time.monotonic() - began)
+        stages.end()
+        facts.update(stamp=stamp, database=final, reopened=reopened, software=software, times=stages.table())
         try:
             lines = validation_lines(settings, game_id, acceptance, facts)
         except Exception as fault:          # the database is built, checked and named: only its report is not
@@ -450,10 +488,10 @@ def build_game(settings, game_id: str, software) -> Outcome:
         outcome = Outcome(game_id, True, stamp, final, None, lines)
         outcome.report = write_report(report_path, lines)
     except Failed as failure:
-        outcome = failed_outcome(settings, game_id, stamp, failure.findings)
+        outcome = failed_outcome(settings, game_id, stamp, failure.findings, stages)
     except Exception as fault:              # anything unforeseen is a failed build too, said as what it is
         outcome = failed_outcome(settings, game_id, stamp, [(BUILD_ITSELF, f'an unforeseen fault, to be reported: '
-                                                                           f'{type(fault).__name__}: {fault}')])
+                                                                           f'{type(fault).__name__}: {fault}')], stages)
     finally:
         if database is not None:
             database.close()
@@ -466,9 +504,11 @@ def build_game(settings, game_id: str, software) -> Outcome:
     return outcome
 
 
-def failed_outcome(settings, game_id: str, stamp: str, findings: list) -> Outcome:
-    """The Outcome of a build that failed, its report written beside the databases (a new file each time)."""
-    lines = failure_lines(settings, game_id, stamp, findings)
+def failed_outcome(settings, game_id: str, stamp: str, findings: list, stages) -> Outcome:
+    """The Outcome of a build that failed, its report written beside the databases (a new file each time).
+    stages: the build's db_times.Stages; the stage it failed in is ended here."""
+    stages.end()
+    lines = failure_lines(settings, game_id, stamp, findings, stages.table())
     path = settings.tree_root / DB_FOLDER / FAILED_NAME.format(game=game_id, stamp=stamp)
     return Outcome(game_id, False, stamp, None, write_report(path, lines), lines)
 
@@ -499,6 +539,7 @@ def main(arguments: list, tree_folder: Path = TREE_ROOT) -> int:
     only, and nothing written but the lock while it was held); 3 a game was not built (its own report says why;
     with BOTH, a game that was built keeps its new database).
     """
+    clock = db_times.Clock()
     try:
         games = games_asked(arguments)
         settings = enter_tree(Path(tree_folder))
@@ -513,8 +554,9 @@ def main(arguments: list, tree_folder: Path = TREE_ROOT) -> int:
         print(f'WARNING: {settings.other_pc()}')
     db_folder = settings.tree_root / DB_FOLDER
     print(f'DB_BUILD - START - in the {settings.role} tree {settings.tree_root}: a new database of '
-          f'{" and of ".join(games)}, each a new file in {db_folder}. No earlier database is touched. Each game '
-          f'takes from seconds to some minutes, by the size of its stored science.')
+          f'{" and of ".join(games)}, each a new file in {db_folder}. No earlier database is touched. '
+          f'{HOW_LONG}')
+    print(f'Started {clock.started}.', flush=True)
     when = datetime.now().astimezone().strftime('%Y-%m-%d %H:%M')
     try:
         with tree_lock(settings.tree_root, LOCK_PURPOSE, when):
@@ -535,10 +577,12 @@ def main(arguments: list, tree_folder: Path = TREE_ROOT) -> int:
     except KeyboardInterrupt:
         print('DB_BUILD - STOPPED by Ctrl+C. The database being built was not made, and its working file was '
               'removed; a database already named in this run is whole and stays. The tree\'s lock is released.')
+        print(clock.words())
         return EXIT_NOT_BUILT
     for outcome in outcomes:
         print(f'{outcome.game_id}: ' + (f'built: {outcome.database.name}' if outcome.built else 'NOT BUILT')
               + (f'; its report: {outcome.report.name}' if outcome.report else '; its report is above'))
+    print(clock.words())
     done = all(outcome.built for outcome in outcomes)
     print('DB_BUILD - END - ' + ('every database asked for was built.' if done else
                                  'a database was NOT built; its report says what was found and what to do.'))

@@ -22,6 +22,9 @@ What this file is for
     sandbox. --memory works on a copy in memory, kept only with --save or --save-as and only when every statement
     succeeded.
 
+    The screen shows when the run started and ended and how long it took, and the time of each statement (the owner's
+    request, decision log entries 1446 and 1447): on the screen only, never in a CSV file or a database.
+
 Which part of the specification it carries out
     doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md (RAT-193), section 4, command 2;
     doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md (RAT-193), section 8 (loading saved work).
@@ -29,6 +32,7 @@ Which part of the specification it carries out
 Which of the project's own modules it uses
     db_build                      TREE_ROOT, stamp_now, wrapped
     db_session                    connect, save, save_as, refuse_name; DatabaseRefused
+    db_times                      the start, the end and the elapsed time, of the run and of each statement
     research.windows_text         set_up_standard_streams
 
 What uses it
@@ -41,6 +45,7 @@ import os
 import re
 import sqlite3
 import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -51,6 +56,7 @@ if str(SYSTEM_FOLDER) not in sys.path:
 
 import db_build                                             # noqa: E402
 import db_session                                           # noqa: E402
+import db_times                                             # noqa: E402
 from db_session import DatabaseRefused                      # noqa: E402
 
 USAGE = ('DB_QUERY.bat <database> my_query.sql [--readonly] [--csv out.csv] [--memory [--save | --save-as '
@@ -76,6 +82,9 @@ STEPS_BETWEEN_LOOKS = 200_000
 # The stages of a run: its statements are being run; the commit is being made; it is made; a save from memory is being
 # made; it is made.
 RUNNING, COMMITTING, COMMITTED, SAVING, SAVED = 'RUNNING', 'COMMITTING', 'COMMITTED', 'SAVING', 'SAVED'
+# A file of more statements than this (his saved work has one for every row) shows the time only of those that return
+# rows or take SLOW_SECONDS or more.
+EACH_TIMED, SLOW_SECONDS = 100, 1.0
 # The most of a statement's own words quoted in a message.
 WORDS_QUOTED = 70
 # What is so whenever the file was not run whole.
@@ -271,16 +280,26 @@ class Refuser:
         return sqlite3.SQLITE_DENY
 
 
+def say_time(statement: Statement, seconds: float, returned_rows: bool, how_many: int) -> None:
+    """Show how long one statement took, its answer printed or written among it; in a file of how_many statements,
+    more than EACH_TIMED, only where it returned rows or took SLOW_SECONDS."""
+    if returned_rows or how_many <= EACH_TIMED or seconds >= SLOW_SECONDS:
+        print(f'  statement {statement.number}: elapsed {db_times.elapsed(seconds)}', flush=True)
+
+
 def run_statements(database, statements: list, readonly: bool, csv_file) -> set:
     """Run a file's statements in the transaction already begun, printing each answer, or writing the one answer to
-    csv_file where it is given. Returns the names of the views the file made, in lower case. Refuses (QueryFailed)."""
+    csv_file where it is given, and each one's time. Returns the names of the views the file made, in lower case.
+    Refuses (QueryFailed)."""
     refuser, answers = Refuser(readonly), 0
     database.set_authorizer(refuser)
     try:
         for statement in statements:
+            began = time.monotonic()
             try:
                 answer = database.execute(statement.text)
                 if answer.description is None:
+                    say_time(statement, time.monotonic() - began, False, len(statements))
                     continue
                 answers += 1
                 names = [column[0] for column in answer.description]
@@ -291,6 +310,7 @@ def run_statements(database, statements: list, readonly: bool, csv_file) -> set:
                 else:
                     raise QueryFailed(f'{statement.named()} is a second statement that returns rows, and --csv takes '
                                       f'the answer of exactly one.')
+                say_time(statement, time.monotonic() - began, True, len(statements))
             except sqlite3.Error as fault:
                 if getattr(fault, 'sqlite_errorcode', None) == sqlite3.SQLITE_INTERRUPT:
                     raise KeyboardInterrupt from None       # Ctrl+C, seen by the look a long statement takes
@@ -462,7 +482,7 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
     Returns the exit code: 0 done; 2 refused before anything was run; 3 a fault, and nothing kept; 4 the file was run
     whole and what came after it (naming the CSV, the save from memory, a message) failed or was cut off, or it
     cannot be told whether it was run whole: the screen says which."""
-    database, progress = None, Progress()
+    database, progress, clock = None, Progress(), db_times.Clock()
     try:
         asked = arguments_of(words)
         sql_path = Path(os.path.abspath(asked.sql))
@@ -480,6 +500,7 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
         if csv_path is not None:
             check_csv_name(csv_path, database.found.path, sql_path)
         print(f'DB_QUERY - START - {sql_path}')
+        print(f'Started {clock.started}.', flush=True)
         progress.in_memory, code = asked.memory, EXIT_DONE
         if csv_path is not None:
             code = run_to_csv(database, statements, asked.readonly, progress, csv_path, sql_path)
@@ -487,19 +508,20 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
             run_file(database, statements, asked.readonly, progress)
         if asked.memory:
             code = max(code, keep_from_memory(database, asked, save_path, progress))
+        print(clock.words())
         print('DB_QUERY - END - ' + ('done.' if code == EXIT_DONE else 'NOT ALL DONE: see above.'))
         return code
     except DatabaseRefused as refusal:
         print(f'REFUSED: {refusal}')
         return EXIT_REFUSED
     except QueryFailed as failure:
-        for line in db_build.wrapped([f'DB_QUERY - END - NOT DONE: {failure}', NOTHING_KEPT]):
+        for line in db_build.wrapped([f'DB_QUERY - END - NOT DONE: {failure}', NOTHING_KEPT, clock.words()]):
             print(line)
         return EXIT_FAILED
     except (KeyboardInterrupt, OSError) as ending:
         why = ('STOPPED by Ctrl+C.' if isinstance(ending, KeyboardInterrupt) else
                f'STOPPED by a fault: {type(ending).__name__}: {ending}.')
-        for line in db_build.wrapped([f'DB_QUERY - END - {why}', progress.words()]):
+        for line in db_build.wrapped([f'DB_QUERY - END - {why}', progress.words(), clock.words()]):
             print(line)
         return EXIT_FAILED if progress.words() == NOTHING_KEPT else EXIT_PART
     finally:

@@ -33,6 +33,7 @@ for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
 
 import db_query                                             # noqa: E402  (after the path lines above)
 import db_session                                           # noqa: E402
+import db_times                                             # noqa: E402
 import file_form                                            # noqa: E402
 from db_fixtures import GAME, LAST_DRAW, DatabaseCase, everything_in, printed      # noqa: E402
 
@@ -64,6 +65,21 @@ class QueryCase(DatabaseCase):
         self.assertEqual([name for name in self.files() if 'writing' in name or 'saving' in name], [])
 
 
+class TheTimesShown(unittest.TestCase):
+
+    def test_an_elapsed_time_is_days_hours_minutes_seconds_and_thousandths(self):
+        for seconds, words in ((0, '000 00:00:00.000'), (0.0006, '000 00:00:00.001'), (431.412, '000 00:07:11.412'),
+                               (59.9996, '000 00:01:00.000'), (3 * 86400 + 4 * 3600 + 5 * 60 + 6.789, '003 04:05:06.789')):
+            self.assertEqual(db_times.elapsed(seconds), words)
+
+    def test_it_is_measured_by_the_clock_that_only_runs_forward_whatever_the_pcs_own_clock_does(self):
+        with mock.patch.object(db_times.time, 'monotonic', side_effect=[100.0, 162.5]), mock.patch.object(
+                db_times, 'date_and_time', side_effect=['2026-12-25 10:00:00.000', '2026-12-25 09:00:00.000']):
+            self.assertEqual(db_times.Clock().words(), 'Started 2026-12-25 10:00:00.000; ended 2026-12-25 '
+                                                       '09:00:00.000; elapsed 000 00:01:02.500.')
+        self.assertRegex(db_times.date_and_time(), r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}$')
+
+
 class TheStatementsOfAFile(unittest.TestCase):
 
     def test_a_statement_ends_where_sqlite_says_and_knows_its_line(self):
@@ -91,6 +107,26 @@ class AllOrNothing(QueryCase):
         self.assertEqual(self.query(self.path, 'SELECT * FROM mine ORDER BY a'), [(1150, 'x'), (1151, None)])
         self.assertLess(said.index(self.path.name), said.index('DB_QUERY - START'))
         self.assertIn('4 statements run whole; rows added, changed or removed: 2; tables, views or other objects made', said)
+
+    def test_the_screen_shows_the_times_of_the_run_and_of_each_statement_and_a_saved_answer_does_not(self):
+        took = r'elapsed \d{3} \d\d:\d\d:\d\d\.\d{3}'
+        code, said = self.run_sql(MAKE_MINE + 'SELECT 1;')
+        self.assertEqual(code, DONE, said)
+        self.assertRegex(said, rf'(?s)DB_QUERY - START - .*?\nStarted \d{{4}}-.*?\n  statement 1: {took}\n.*?1 row\n'
+                               rf'  statement 2: {took}\n.*?\nStarted .*?; ended .*?; {took}\.\nDB_QUERY - END - done')
+        code, said = self.run_sql('SELECT 7 AS seven;', '--csv', self.db / 'out.csv')
+        self.assertRegex(said, rf'\n  statement 1: {took}\n')
+        self.assertEqual((self.db / 'out.csv').read_bytes(), b'"seven"\r\n7\r\n')
+        code, said = self.run_sql('SELECT nothing_there;')
+        self.assertRegex(said, rf'as it was before\.\nStarted .*; ended .*; {took}\.\n')
+
+    def test_a_file_of_very_many_statements_shows_the_time_of_those_that_answer_or_are_slow(self):
+        many = MAKE_MINE + 'INSERT INTO mine VALUES (1150, NULL);\n' * db_query.EACH_TIMED + 'SELECT count(*) FROM mine;'
+        said = self.run_sql(many)[1].split('\nStarted')[1]
+        self.assertEqual(re.findall(r'\n  statement (\d+): elapsed', said), [str(db_query.EACH_TIMED + 2)])
+        with mock.patch.object(db_query, 'SLOW_SECONDS', 0):
+            said = self.run_sql(many.replace(MAKE_MINE, 'SELECT 1;'))[1].split('\nStarted')[1]
+        self.assertEqual(len(re.findall(r'\n  statement (\d+): elapsed', said)), db_query.EACH_TIMED + 2)
 
     def test_a_file_that_fails_part_way_leaves_the_database_as_it_was_and_names_the_statement_and_its_line(self):
         before = everything_in(self.path)

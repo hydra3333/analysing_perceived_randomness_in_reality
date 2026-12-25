@@ -7,3 +7,6 @@ PRAGMA recursive_triggers = ON;
 .mode box
 .headers on
 .nullvalue NULL
+-- After each statement, how long it took, in seconds (real: by the clock on the wall). The shell writes that line
+-- where the answers go, so type .timer off before you send answers to a file with .output or .once.
+.timer on

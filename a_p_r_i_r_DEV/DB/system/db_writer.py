@@ -200,15 +200,16 @@ def sqlite_findings(database) -> list:
     return found
 
 
-def check_findings(database, checks: list) -> list:
+def check_findings(database, checks: list, far=lambda words: None) -> list:
     """What the checks find in the complete database: SQLite's own two, then each check query of the game.
 
-    checks: db_checks.read_checks's result.
+    checks: db_checks.read_checks's result.  far: told, before each check query, how far this has come.
     Returns each finding in plain words, with the check's own words and its first rows at fault; [] if every check
     passes. A check that SQLite cannot run is itself a finding.
     """
     found = sqlite_findings(database)
-    for check in checks:
+    for done, check in enumerate(checks):
+        far(f'{done} of {len(checks)} check queries')
         try:
             finding = db_checks.run_check(database, check, ROWS_SAID)
         except sqlite3.Error as fault:

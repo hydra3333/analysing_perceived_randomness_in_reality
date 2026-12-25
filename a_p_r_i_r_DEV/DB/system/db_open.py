@@ -92,7 +92,8 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT, shell: Path = SHEL
             print(line)
         return EXIT_REFUSED
     print('The SQLite shell starts now on that database. What you change there is changed in the file. Leave it with '
-          '.quit', flush=True)
+          '.quit\nIt shows how long each statement took, and writes that where the answers go: type .timer off before '
+          'you send answers to a file.', flush=True)
     code = run_shell(shell, path)
     print(f'DB_OPEN - END - the shell has ended (exit code {code}).')
     return code

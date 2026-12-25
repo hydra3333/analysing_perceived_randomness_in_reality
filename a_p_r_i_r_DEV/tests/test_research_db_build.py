@@ -8,7 +8,8 @@ that built a database is recorded, and in a QA or a PROD it must be the set that
 files are never looked at; nothing outside the DB folder is changed.
 
 Which of the project's own modules it uses
-    db_build, db_software, db_fit, db_writer, db_rows, db_checks, db_dictionary (DB/system/)   the code under test
+    db_build, db_software, db_fit, db_writer, db_rows, db_checks, db_dictionary, db_times (DB/system/)   the code
+                                          under test
     research.installed_record, research.research_job, research.science_identity   a QA tree's record; where files lie
     research.tree_lock                    the tree's lock, taken by a test to show a build refused
     reporting.method_table, reporting.fair_laws    replaced in a test by code that answers otherwise
@@ -24,6 +25,7 @@ import csv
 import dataclasses
 import io
 import json
+import re
 import shutil
 import sqlite3
 import sys
@@ -43,6 +45,7 @@ import db_fit                                               # noqa: E402
 import db_report_fields as fields                           # noqa: E402
 import db_rows                                              # noqa: E402
 import db_software                                          # noqa: E402
+import db_times                                             # noqa: E402
 import db_writer                                            # noqa: E402
 import file_form                                            # noqa: E402
 import research_fixtures as fx                              # noqa: E402
@@ -60,7 +63,7 @@ NO_SHA = '0' * 64
 # The files of this part of the build, for the test of their form.
 NEW_FILES = ('DB/DB_BUILD.bat', 'DB/DB_INSTALL_PROJECT.ini', 'DB/system/db_build.py', 'DB/system/db_fit.py',
              'DB/system/db_software.py', 'DB/system/db_writer.py', 'DB/system/db_rows.py',
-             'tests/test_research_db_build.py')
+             'DB/system/db_times.py', 'tests/test_research_db_build.py')
 
 
 def copy_db(tree: Path) -> None:
@@ -614,13 +617,57 @@ class ABuild(fx.JobCase):
                       'INCLUDED: 2 variants', '  E_901/TOY_A_V1', 'LEFT OUT, AND WHY: 0', 'SET ASIDE OR ONLY SHOWN',
                       'WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN', '  E_901/TOY_B_V1',
                       'DEV\'s working files as they stand, approved or not', 'journal_mode off, synchronous 0',
-                      'journal_mode delete, synchronous 2', 'THE ROWS OF EACH TABLE', 'Time taken:',
+                      'journal_mode delete, synchronous 2', 'THE ROWS OF EACH TABLE',
+                      'on the complete database. On the closed file, opened again: SQLite\'s own two once more',
                       'DB_SAVE.bat <the old database> MINE my_work.sql'):
             self.assertIn(words, text if words.startswith('  ') else flowed(text))
         self.assertEqual(flowed(text).count(': passed.'), 5)
+        when, took = r'\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}', r'\d{3} \d\d:\d\d:\d\d\.\d{3}'
+        times = text.split('THE TIMES')[1].split('\r\n\r\n')[0].split('\r\n')[2:]
+        self.assertEqual([re.sub(r'  +', '|', line.strip()).split('|')[0] for line in times],
+                         [*db_build.STAGES, 'the whole'], 'each stage in its order, then the whole')
+        for line in times:
+            self.assertRegex(line, rf'  {when}  {when}  {took}$')
+        for number, stage in enumerate(db_build.STAGES, 1):
+            self.assertRegex(said, rf'POWERBALL: {number} of 8, {re.escape(stage)}: started {when}\n'
+                                   rf'(?:POWERBALL: accepted .*\n)?    ended {when}; elapsed {took}\n')
+        self.assertRegex(said, rf'\nStarted {when}\.\n')
+        self.assertRegex(said, rf'\nStarted {when}; ended {when}; elapsed {took}\.\nDB_BUILD - END - every')
+        self.assertIn('took about 7 minutes and OZLOTTO about 2', said, 'about how long, before it starts')
         not_known = text.split('IS NOT KNOWN')[1].split('THE DATABASE SOFTWARE')[0]
         self.assertNotIn('E_901/TOY_A_V1', not_known, 'E is known for the variant whose file says so')
         self.assertIn('  E_901/TOY_B_V1', not_known, 'and is said to be not known for the one with no such file')
+
+    def test_a_method_with_no_forecast_due_yet_is_in_the_database_and_the_report_says_so(self):
+        tree = worked_tree(self, games=(GAME,))
+        first_draw = 1144
+        for name, minimum in (('TOY_LONG_V1', LAST[GAME] - first_draw + 10), ('TOY_EDGE_V1', LAST[GAME] - first_draw + 1)):
+            fx.add_toy_variant(tree, 'E_901', name, minimum=minimum, behaviour={})
+        self.assertEqual(fx.run_job(tree, games=(GAME,))[0], 0)
+        code, said = build(tree, GAME)
+        self.assertEqual(code, db_build.EXIT_BUILT, said[-600:])
+        due = LAST[GAME] + 10
+        self.assertIn(f'  E_901/TOY_LONG_V1: no forecast yet; its first is due for draw {due}, when it has enough earlier '
+                      f'draws', said)
+        self.assertRegex(said, r'\n  E_901/TOY_EDGE_V1\n', 'the one due its first for the pending draw has it')
+        database = opened(self, tree / 'DB' / made(tree)['databases'][0])
+        states = 'SELECT vtc_state, count(*) FROM v_target_coverage WHERE vtc_var_identity = ? GROUP BY 1 ORDER BY 1'
+        draws = LAST[GAME] - first_draw + 2
+        self.assertEqual(database.execute(states, ('E_901/TOY_LONG_V1',)).fetchall(), [('not yet due', draws)])
+        self.assertEqual(database.execute(states, ('E_901/TOY_EDGE_V1',)).fetchall(),
+                         [('FORECAST, pending: the draw has no result yet', 1), ('not yet due', draws - 1)])
+        self.assertEqual(database.execute(
+            'SELECT var_first_target_drw_number, var_last_target_drw_number, var_list_format, (SELECT count(*) FROM '
+            'source_file WHERE sfl_var_identity = var_identity) FROM variant WHERE var_identity = ?',
+            ('E_901/TOY_LONG_V1',)).fetchone(), (due, None, 'RESEARCH_LIST_V2', 0))
+
+    def test_a_long_stage_says_now_and_then_how_far_it_has_come(self):
+        tree = worked_tree(self, games=(GAME,))
+        self.assertNotIn('so far', build(tree, GAME)[1], 'a stage of a moment says nothing between')
+        with mock.patch.object(db_times, 'QUIET_SECONDS', 0):
+            said = build(tree, GAME)[1]
+        for words in ('1 of 2 variants', '0 of 1 draws', '0 of 31 check queries', '30 of 31 check queries'):
+            self.assertRegex(said, rf'\n    {words}; \d{{3}} \d\d:\d\d:\d\d\.\d{{3}} so far\n')
 
     def test_a_second_build_is_a_second_file_and_the_first_stays_byte_for_byte_with_his_research_in_it(self):
         tree = worked_tree(self, games=(GAME,))
@@ -685,6 +732,9 @@ class ABuild(fx.JobCase):
         text = (tree / 'DB' / found['failed'][0]).read_bytes().decode('utf-8')
         self.assertIn('1. a contradiction: POWERBALL E_901/TOY_B_V1 forecasts.jsonl line 3: a planted fault.',
                       flowed(text))
+        times = text.split('THE TIMES')[1]
+        self.assertIn(db_build.LISTS, times, 'the times to the fault, the stage it was found in the last of them')
+        self.assertNotIn(db_build.FIGURES, times)
 
     def test_a_check_that_finds_rows_a_software_that_does_not_fit_and_a_file_of_its_own_missing_each_fail_it(self):
         tree = worked_tree(self, games=(GAME,))
@@ -727,6 +777,7 @@ class ABuild(fx.JobCase):
                 self.fail('Ctrl+C left the build by a traceback, with no plain word')
         self.assertEqual(code, db_build.EXIT_NOT_BUILT)
         self.assertIn('DB_BUILD - STOPPED by Ctrl+C', said)
+        self.assertRegex(said, r'\nStarted .*; ended .*; elapsed \d{3} \d\d:\d\d:\d\d\.\d{3}\.\n$')
         found = made(tree)
         self.assertEqual((found['databases'], found['working'], len(found['failed'])), ([], [], 1))
         self.assertFalse((tree / 'records' / 'TREE.lock').exists(), 'the lock is released')

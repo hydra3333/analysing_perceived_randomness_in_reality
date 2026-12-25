@@ -217,8 +217,8 @@ Primary key (drw_number).
 Referred to by: `build` (R02), `drawn_number` (R05), `forecast` (R08), `report_endpoint` (R17), `track_ranking` (R19),
 `method_ranking` (R22), `hit_rate` (R25), `ov1_line` (R30), `source_file` (R37).
 
-- `drw_number` INTEGER, key 1 of 1. IN, from results; N + 1 by the loader. A draw: the only scientific time axis. Must
-  satisfy: `drw_number > 0`.
+- `drw_number` INTEGER, key 1 of 1. IN, from results; N + 1 by the loader. A draw: the only scientific time axis (the
+  owner's "draw record", whether drawn or yet to be drawn). Must satisfy: `drw_number > 0`.
 - `drw_has_drawn_results` INTEGER. LOADER, from results against N. 1 through N; 0 for N + 1, which is pending (the
   owner's field). Must satisfy: `drw_has_drawn_results IN (0, 1)`.
 
@@ -244,7 +244,8 @@ WHEN 'SUPPLEMENTARY' THEN 3 ELSE 1 END`.
   the role. Must satisfy: `dnm_is_powerball IN (0, 1)`.
 - `dnm_bar_id` TEXT. LOADER, from the role. The barrel it came from: a supplementary comes from MAIN and is not a main
   hit.
-- `dnm_number` INTEGER. IN, from results. The number drawn. Must satisfy: `dnm_number > 0`.
+- `dnm_number` INTEGER. IN, from results. The number drawn (the owner's "official as-drawn draw results"; never a
+  predicted number, which is in ticket_number). Must satisfy: `dnm_number > 0`.
 
 ## C. the variants (active ones only)
 
@@ -257,7 +258,8 @@ Referred to by: `variant_game` (R07), `forecast` (R09), `track_result` (R21), `m
 Rules across its fields: `var_identity = var_family || '/' || var_name`; `(var_established_drw_number IS NULL) =
 (var_in_place_fingerprint IS NULL)`.
 
-- `var_identity` TEXT, key 1 of 1. IN, from DECL. Family/variant: the same in every build and tree.
+- `var_identity` TEXT, key 1 of 1. IN, from DECL. Family/variant: the same in every build and tree (the owner's
+  "per-method variant" and its unique key).
 - `var_family` TEXT. IN, from DECL: family. The family.
 - `var_name` TEXT. IN, from DECL: variant. The variant's name within its family.
 - `var_title` TEXT. IN, from DECL: title. The one-line description.
@@ -306,8 +308,9 @@ Rules across its fields: `(fct_status = 'FORECAST') = (fct_reason IS NULL)`.
 
 - `fct_drw_number` INTEGER, key 1 of 2. IN, from T: target. The draw the forecast is for.
 - `fct_var_identity` TEXT, key 2 of 2. IN, from T: family, variant. The variant.
-- `fct_status` TEXT. IN, from T: status. FORECAST or NO_FORECAST. Must satisfy: `fct_status IN ('FORECAST',
-  'NO_FORECAST')`.
+- `fct_status` TEXT. IN, from T: status. FORECAST or NO_FORECAST. A forecast is a variant's prediction for a draw: its
+  ranking of every number, from which its TOP and WORST predictions (its tickets) are read. NO_FORECAST: it made no
+  prediction for that draw. Must satisfy: `fct_status IN ('FORECAST', 'NO_FORECAST')`.
 - `fct_reason` TEXT, may be empty (it is a FORECAST). IN, from T: reason. Why there is no forecast. Must satisfy:
   `fct_reason IN ('INSUFFICIENT_HISTORY', 'METHOD_FAILED')`.
 - `fct_failure_detail` TEXT, may be empty (no failure). IN, from TE: detail. The failure's own words, for
@@ -359,10 +362,12 @@ fnm_var_identity, fnm_bar_id, fnm_number).
 - `tkn_drw_number` INTEGER, key 1 of 5. IN, from T. The draw.
 - `tkn_var_identity` TEXT, key 2 of 5. IN, from T. The variant.
 - `tkn_bar_id` TEXT, key 3 of 5. IN, from T. The barrel.
-- `tkn_type` TEXT, key 4 of 5. IN, from T: top or worst. TOP or WORST. Must satisfy: `tkn_type IN ('TOP', 'WORST')`.
+- `tkn_type` TEXT, key 4 of 5. IN, from T: top or worst. TOP or WORST: which of the variant's two tickets. A ticket is
+  a prediction, never the numbers drawn: the TOP ticket is the numbers its forecast ranks highest, the WORST ticket
+  those it ranks lowest. Must satisfy: `tkn_type IN ('TOP', 'WORST')`.
 - `tkn_position` INTEGER, key 5 of 5. IN, from T: its order in top or worst. The number's place in the ticket as
   recorded; WORST runs from the last place backwards. Must satisfy: `tkn_position >= 1`.
-- `tkn_number` INTEGER. IN, from T: top, worst. The number.
+- `tkn_number` INTEGER. IN, from T: top, worst. The number: one of the owner's "predicted numbers".
 
 ### `scoring`
 
@@ -371,7 +376,8 @@ Primary key (scg_drw_number, scg_var_identity).
 Refers to: R13, (scg_drw_number, scg_var_identity) = `forecast` (fct_drw_number, fct_var_identity).
 Referred to by: `ticket_result` (R14), `method_draw_figure` (R16).
 
-- `scg_drw_number` INTEGER, key 1 of 2. IN, from S: target. The draw.
+- `scg_drw_number` INTEGER, key 1 of 2. IN, from S: target. The draw whose prediction was scored against its official
+  results.
 - `scg_var_identity` TEXT, key 2 of 2. IN, from S. The variant.
 - `scg_fct_content_digest` TEXT. IN, from S: forecast_content_digest. The digest of the forecast it scored: checked
   equal to the forecast's own, which is checked against a digest worked out afresh from the line's content.
@@ -389,7 +395,8 @@ Refers to: R14, (tkr_drw_number, tkr_var_identity) = `scoring` (scg_drw_number, 
 
 - `tkr_drw_number` INTEGER, key 1 of 3. IN, from S. The draw.
 - `tkr_var_identity` TEXT, key 2 of 3. IN, from S. The variant.
-- `tkr_type` TEXT, key 3 of 3. IN, from S: top or worst. TOP or WORST. Must satisfy: `tkr_type IN ('TOP', 'WORST')`.
+- `tkr_type` TEXT, key 3 of 3. IN, from S: top or worst. TOP or WORST: which of the variant's two tickets (its TOP
+  prediction or its WORST prediction) was scored against the draw. Must satisfy: `tkr_type IN ('TOP', 'WORST')`.
 - `tkr_main_matches` INTEGER. IN, from S: matches.MAIN. The ticket's main numbers that were drawn. Unit: hits. Must
   satisfy: `tkr_main_matches BETWEEN 0 AND 7`.
 - `tkr_powerball_matches` INTEGER, may be empty (the game is Oz Lotto). IN, from S: matches.POWERBALL. 1 if its
@@ -544,10 +551,12 @@ Primary key (trk_drw_number, trk_var_identity, trk_type).
 Refers to: R20, (trk_drw_number) = `track_ranking` (trr_drw_number); R21, (trk_var_identity) = `variant`
 (var_identity).
 
-- `trk_drw_number` INTEGER, key 1 of 3. IN, from TRK: draw. The draw the report runs through (not a draw the track
-  forecast).
+- `trk_drw_number` INTEGER, key 1 of 3. IN, from TRK: draw. The draw the report runs through, the owner's "as at" a
+  draw (not a draw the track forecast).
 - `trk_var_identity` TEXT, key 2 of 3. IN, from TRK: line. The variant.
-- `trk_type` TEXT, key 3 of 3. IN, from TRK: readout. TOP or WORST. Must satisfy: `trk_type IN ('TOP', 'WORST')`.
+- `trk_type` TEXT, key 3 of 3. IN, from TRK: readout. TOP or WORST: which of the variant's two tracks. A track is one
+  variant's TOP tickets (its TOP predictions), or its WORST ones, followed through the draws. Must satisfy: `trk_type
+  IN ('TOP', 'WORST')`.
 - `trk_scored` INTEGER. IN, from TRK: scored. Its scored draws through that draw: the denominator of its rates. Unit:
   draws.
 - `trk_first_scored` INTEGER, may be empty (no scored draw). IN, from TRK: first_scored. Its first scored draw. Unit:
@@ -970,8 +979,8 @@ Refers to: R23, (mth_drw_number) = `method_ranking` (mtr_drw_number); R24, (mth_
 (var_identity).
 
 - `mth_drw_number` INTEGER, key 1 of 2. IN, from MTH: draw. The draw the report runs through.
-- `mth_var_identity` TEXT, key 2 of 2. IN, from MTH: line. The variant (the whole method: its ranking, not one
-  ticket).
+- `mth_var_identity` TEXT, key 2 of 2. IN, from MTH: line. The variant (the whole method: its ranking, not one ticket;
+  so both its predictions together, where a track is one of them).
 - `mth_scored` INTEGER. IN, from MTH: scored. Its scored draws through that draw. Unit: draws.
 - `mth_first_scored` INTEGER, may be empty (no scored draw). IN, from MTH: first_scored. Its first scored draw. Unit:
   a draw.
@@ -1185,7 +1194,8 @@ NULL) AND (hit_k_3 IS NULL) = (hit_power_2x IS NULL)`.
 
 - `hit_drw_number` INTEGER, key 1 of 4. IN, from HIT: draw. The draw the report runs through.
 - `hit_var_identity` TEXT, key 2 of 4. IN, from HIT: line. The variant.
-- `hit_type` TEXT, key 3 of 4. IN, from HIT: readout. TOP or WORST. Must satisfy: `hit_type IN ('TOP', 'WORST')`.
+- `hit_type` TEXT, key 3 of 4. IN, from HIT: readout. TOP or WORST: which of the variant's two tracks (its TOP
+  predictions or its WORST). Must satisfy: `hit_type IN ('TOP', 'WORST')`.
 - `hit_evt_id` TEXT, key 4 of 4. IN, from HIT: event. The kind of success.
 - `hit_scored` INTEGER. IN, from HIT: scored. The track's scored draws: the denominator; a track with none still has
   rows. Unit: draws.
@@ -1431,8 +1441,8 @@ rows are the variants times the draws.
 
 - `vtc_drw_number` INTEGER. VIEW, from draw. The draw.
 - `vtc_var_identity` TEXT. VIEW, from variant. The variant.
-- `vtc_state` TEXT. VIEW, from forecast, scoring. What there is for it: not yet due; scored; NO_FORECAST and its
-  reason; pending; a hole; a contradiction. Never NULL.
+- `vtc_state` TEXT. VIEW, from forecast, scoring. The owner's "holes" made visible. What there is for it: not yet due;
+  scored; NO_FORECAST and its reason; pending; a hole; a contradiction. Never NULL.
 
 ### `v_forecast_number_hit`
 

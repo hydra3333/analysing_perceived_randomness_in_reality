@@ -481,6 +481,22 @@ VARIANT_TABLES = ('variant', 'variant_game', 'forecast', 'forecast_number', 'tic
                   'ticket_result')
 
 
+def not_due_yet(path: Path, variant, game_id: str, entry: dict | None, last_draw: int):
+    """The forecast list of a variant that has none because no forecast is due yet: the header its list will have,
+    and no line. None if that is not so, and the list is missing.
+
+    path: where the list will lie.  entry: the variant's record in the science identity, or None.  last_draw: the
+    accepted last draw.
+    A variant is due a forecast from its first target on, the draw with enough earlier draws; the last draw due one is
+    the pending draw, last_draw + 1. So a list is rightly absent only while the first target lies beyond that, and
+    the last finished job recorded no list.
+    """
+    if entry is None or entry['forecasts'] is not None or entry['first_target'] <= last_draw + 1:
+        return None
+    return lists.ListOnFile(path, lists.make_header(lists.FORECASTS_KIND, game_id, variant.family, variant.variant,
+                                                    variant.fingerprint, entry['first_target']))
+
+
 def science_parts(tree_root: Path, acceptance):
     """The rows of a game's stored science, handed over a source at a time, parents before children.
 
@@ -518,13 +534,16 @@ def science_parts(tree_root: Path, acceptance):
             scores = lists.read_list(paths[1], lists.SCORES_KIND)
         except lists.ListFault as fault:
             raise LoadRefused(f'{fault} Run Run_Research.bat; it makes the list again.', EVIDENCE) from None
+        if forecasts is None and scores is None:
+            forecasts = not_due_yet(paths[0], variant, game_id, entry, results.last_draw)
         if entry is None or forecasts is None:
             raise LoadRefused(f'{where}: it is in the tree and supports this game, and the science identity or its '
                               f'forecast list is not there. Run Run_Research.bat.', EVIDENCE)
         made = {**variant_rows(variant, game_id, entry, (forecasts.header, scores.header if scores else None)),
                 **forecast_rows(variant, game_id, forecasts, f'{where} forecasts.jsonl'),
                 **score_rows(variant, game_id, scores, outcomes, f'{where} scores.jsonl')}
-        files.append(source_file_row(tree_root, paths[0], FORECASTS_FILE, entry['forecasts'], variant.identity))
+        if entry['forecasts'] is not None:
+            files.append(source_file_row(tree_root, paths[0], FORECASTS_FILE, entry['forecasts'], variant.identity))
         if scores is not None:
             files.append(source_file_row(tree_root, paths[1], SCORES_FILE, entry['scores'], variant.identity))
         yield {name: made[name] for name in VARIANT_TABLES}

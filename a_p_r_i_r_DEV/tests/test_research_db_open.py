@@ -120,6 +120,7 @@ class TheShell(DatabaseCase):
         self.assertRegex(done.stdout, r'(?s)foreign_keys.*?\b1\b.*?recursive_triggers.*?\b1\b.*?'
                                       r'journal_mode.*?\bdelete\b.*?synchronous.*?\b2\b.*?none.*?NULL')
         self.assertIn('\u2502', done.stdout, 'the box')
+        self.assertRegex(done.stdout, r'NULL(?s:.*?)\nRun Time: real \d+\.\d+', 'how long each statement took')
 
 
 class HisScripts(DatabaseCase):
