@@ -1,0 +1,13 @@
+Decision log entry 1466: what was run for the code commit 263dd9e4. 25 December 2026, cloud (Linux); not Windows evidence.
+
+== 1. Tests, each file by itself (PYTHONPATH=src:src/methods:tests:deploy:DB/system:. python3 -B -m unittest discover)
+   test_research_release 67 (two new), test_research_db_delivery 43, test_research_file_form 13, test_research_job 42,
+   test_research_tree_commands 22, test_research_installed_record 5, test_research_file_form_utf8 19: all OK.
+   test_research_study_E_068, only the 3 tests that read the launchers: OK (the whole file was stopped at 90 s by a
+   limit of Claude's own, so it is not claimed). The whole DEV suite was not run; no install was rehearsed (the owner,
+   22:34: "do you have to test doign actual backups if you are only ewmitting some status messages ?").
+
+== 2. zip_levels.py on one invented 150 MB results database (level, seconds, MB a second, size of the ZIP):
+9 3.3s 46 MB/s 22.7 MB of 150
+6 1.0s 143 MB/s 22.9 MB of 150
+1 0.6s 266 MB/s 26.6 MB of 150

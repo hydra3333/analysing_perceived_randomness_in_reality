@@ -1339,3 +1339,12 @@ switched off, run that after switching the format on again.
 deletions are done), but it is shared code, and every tree would make its reports again once. **When:** raise it
 the next time the reporting part is to change for another reason, for a joint assessment and his formal decision
 then. Status: OPEN.
+
+## R-054  The backup: three times as fast for the same size, and its own progress (with the next engine change)
+
+**Found 25 December 2026 (entry 1466).** `src/research/backup.py` compresses at level 9. Tried in the cloud on one
+150 MB results database: level 9 took 3.3 s for 22.7 MB, level 6 took 1.0 s for 22.9 MB. The file is part of the
+engine, so changing it makes every tree calculate everything again once and needs DEV's SAME proof. With it: progress
+lines from the backup itself, so that a job's own backup at its end is not silent either (from entry 1466 the installer
+and the launchers say it beforehand). **When:** the next time the engine is to change for another reason, whatever that
+is: raise it before that change is written. The owner may also ask for it by itself at any time. Status: OPEN.

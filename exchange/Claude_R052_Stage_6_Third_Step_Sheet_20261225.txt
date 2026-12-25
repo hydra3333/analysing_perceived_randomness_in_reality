@@ -1,5 +1,6 @@
 R-052 STAGE 6: THE FINAL WORDING IN BEFORE PROD. THE THIRD STEP SHEET.
-25 December 2026. PART A3 IS AUTHORISED by the owner's word of 22:09 ("Lets do it now"; decision log entry 1465).
+25 December 2026. PARTS A3 AND A4 ARE AUTHORISED: A3 by the owner's word of 22:09 ("Lets do it now"; decision log
+entry 1465), A4 by his word of 22:28 (entry 1466).
 Parts B and C are not: each waits for his own GO. They take the place of parts B and C of the earlier sheets.
 
 Each command stands at the left edge. Type them one at a time.
@@ -38,10 +39,35 @@ DB_QUERY.bat DB_OZLOTTO_d1714_20261225_200627238.sqlite examples\02_draws_in_com
 STOP. Send me the screen. DEV needs no build now: its databases differ from a new one in a few descriptions only.
 
 
+=== PART A4. DEV AND QA ONCE MORE: NO SILENT BACKUP. AUTHORISED (his word of 22:28, entry 1466). About 20 minutes ===
+
+Let part A3's install end by itself first. Part A3's builds (A3-3) are not needed before this: they are done here.
+
+STEP A4-1. The helper: Y. I expect "flagged" for the infrastructure alone (root files bb83ba790363..., installer
+9df9de8e0682..., the engine 821891e4459b... as before); the methods and the database software "already flagged,
+unchanged". Commit and push the one flag at the PAUSE box, then Y.
+
+D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat
+
+STEP A4-2. Into QA. In the plan: 5 infrastructure files (the manual and four launchers), the engine the same; DB 0 new,
+0 replaced, 53 already in place. After the second Y the backup should say how much there is, then every 20 seconds how
+far it has come, then how long it took. The job's own backup at the end is still silent; a line before the job says so.
+
+D:\DELETE_ME\a_p_r_i_r_transfer\2a_Update_QA_3900X.bat
+
+STEP A4-3. QA's databases, about 7 minutes. No box; for each game "0 files of 0 draws" and the five conditions passed.
+
+cd /d G:\a_p_r_i_r_QA\DB
+DB_BUILD.bat BOTH
+DB_QUERY.bat POWERBALL examples\05_ranking_at_a_past_draw.sql
+
+STOP. Send me the screen. Then delete QA's older databases: each one is in every backup and makes it slower.
+
+
 === PART B. PROD ON THE 3900X. NOT AUTHORISED YET. About 25 minutes ===
 
 BEFORE ANYTHING: no job running in PROD and no scheduled task about to start one. At the helper's first question, see
-that it names the NEW release of step A3-1 and the target G:\a_p_r_i_r_PROD. If not, answer N and tell me.
+that it names the NEW release of step A4-1 and the target G:\a_p_r_i_r_PROD. If not, answer N and tell me.
 
 D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat
 cd /d G:\a_p_r_i_r_PROD
@@ -59,7 +85,7 @@ STOP. Send me the plan and its ending, the last lines of Run_Reports.bat ALL, an
 
 === PART C. PROD ON THE i5. NOT AUTHORISED YET. About 1 hour or more ===
 
-Copy to the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer: the NEW release ZIP of step A3-1, and
+Copy to the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer: the NEW release ZIP of step A4-1, and
 E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\r052_trial\r052_trial.py
 Then, on the i5:
 
