@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 25 December 2026, 12:16 (entries 1116 to 1442: seven families released on 14 December; E_73 and
+**Last updated:** 25 December 2026, 12:29 (entries 1116 to 1443: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -25,9 +25,9 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   reports, the diagrams and the manual's lines are written. The reviewer has read all seven slices: **the delivery is
   passed, and its last findings, on the words of slice 7, are corrected (entry 1440).** You said yes to the three short
   matters (RAT-195, the runner's rulebook v0.11; RAT-196, the file-form standard's two additions; RAT-197, the narrower
-  rule for removing a file). **On Windows every case of TASK_T053 passed; one test was skipped, and a two-minute task
-  tries it: pull, then `Do inbox\TASK_T054.md` (entry 1442).** With that and the reviewer's focused recheck, stage 4
-  closes; then `Make_Installable.bat INFRA`, once. **Stage 5, the trial, waits for your own GO;**
+  rule for removing a file). **The native Windows tests are complete and passed (TASK_T053 and TASK_T054, entry 1443).**
+  Left before stage 4 closes: the reviewer's focused recheck; then `Make_Installable.bat INFRA`, once. **Stage 5, the
+  trial, waits for your own GO;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -158,8 +158,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   answered by Claude's turn 3 (1351 to 1355); its position v0.2 concurred with (1356); R-051 and R-052 kept
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
-  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v135 is in
-  force (entry 1437).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
+  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v136 is in
+  force (entry 1443).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
   **R-052 is RESUMED (entries 1362 to 1370), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
   (entry 1367): active, unretired variants only;** reported ranks kept as reported, gaps and all; a separate database
@@ -325,12 +325,12 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v135** (H-1 v134 with section 6ZK and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1437):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v135.md`
-  (SHA-256 `c1780c6bcae8c8e26978966ad3ad5fc42f7be2f2e90e0fcba18bf0675f16f76b`) and its blurb beside it
-  (SHA-256 `6aab419af0c1a15c88e9dceb02489db0c9cf3bb7c62276af0272639bd6c37cb1`).
-  H-1 v134 (entry 1434) and earlier are history.
+- **For Claude: H-1 v136** (H-1 v135 with section 6ZL and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1443):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v136.md`
+  (SHA-256 `070d07d32ec7f944d0fa96fb57617f19e54527801dfc5aa779b002b56fff0d71`) and its blurb beside it
+  (SHA-256 `81a05f968955cee3805460762be6d195122f4cf60f9ef2697e21788311da8518`).
+  H-1 v135 (entry 1437) and earlier are history.
 - **For the reviewer: H-2 v143, or its later one when published** (ratified as committed under RAT-153; recorded
   by Claude in entry 1440; commits `90d9e735`, `8304e0b3`):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v143_20261225.md`
@@ -370,4 +370,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1443; RAT-198; task T055. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1444; RAT-198; task T055. The decision log's last entry is the authority.

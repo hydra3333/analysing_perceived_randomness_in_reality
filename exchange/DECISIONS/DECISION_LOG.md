@@ -31396,3 +31396,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **`Make_Installable.bat INFRA`:** every installer case of T053 passed, and TASK_T054 touches no file INFRA covers.
   Claude's advice: once, after the reviewer's recheck of the manual, since a correction there would undo it.
 - Next numbers: EX_334 (Claude's); entry 1443; RAT-198; task T055.
+
+## 1443. TASK_T054 PASS: R-052's native Windows tests are complete; H-1 v136 (25 December 2026)
+
+- **The report:** `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T054.md` (`805be8cb`), relayed by the owner at 12:27:
+  `RESULT: PASS`. The test that a list is never followed through a link ran on Windows, by a junction, and passed; 25
+  tests, no failure, the two skips the task names.
+- **So the native Windows evidence that the build plan (section 4) asks for is held:** TASK_T053's 27 cases and 2036
+  tests without a failure (entry 1442), and this. What it is not: anything on the owner's real results, which is stage
+  5, the trial; and Ctrl+C in a long query, which only his own hand can press.
+- **LEFT BEFORE STAGE 4 CLOSES: the reviewer's focused recheck** of slice 7's corrections (`884097ca`). Then the owner's
+  `Make_Installable.bat INFRA`, once. Stage 5 only on his own GO.
+- **How to rehearse a Windows task in the cloud** is kept for later chats, since a cloud workspace does not carry over:
+  `exchange/CLAUDE_WEB_TOOLS/windows_rehearsal_under_wine/`.
+- **H-1 v136** (`doc/HANDOVER/`; H-1 v135 with section 6ZL and its stale lines put right; the maker is
+  `exchange/CLAUDE_WEB_TOOLS/h1v136/make_h1_v136.py`): ratified as committed under RAT-153. The three matters it said
+  were waiting were settled at entry 1439.
+- **The scratch folders** `D:\DELETE_ME\a_p_r_i_r\T053` and `T054` are the owner's to delete.
+- Next numbers: EX_334 (Claude's); entry 1444; RAT-198; task T055.
