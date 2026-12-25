@@ -31687,3 +31687,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `d2b18f5a7bc29d29f790b572d0d9788f0595fb3282c0c846a4a2e94acf888e39`; the blurb
   `dc095f4f057afb02773ce051c4b4c06163415b46cf05425ab449f4bb0284a67d`.
 - Next numbers: EX_334 (Claude's); entry 1456; RAT-198; task T056.
+
+## 1456. The owner's word on the two choices; the diagrams looked at; his terms put into them (25 December 2026)
+
+- **His words, at 18:25:** "choice 1 accept choice 2 show every statement always. i glanced at the diagrams and they
+  seem fir for purpose with the terminology clarifications discussed previously; if easy and readable also do them
+  for the diagrams and field names etc ?"
+- **Choice 1, ACCEPTED:** SQLite's statistics are gathered before the checks (entry 1452). Paper A gets the line at
+  its next ordinary revision; no fresh ratification.
+- **Choice 2, NOT accepted as built; changed to his word (`c05eece1`):** `DB_QUERY.bat` shows the time of every
+  statement, however many the file has. The rule for files of more than 100 statements is gone. So loading his
+  saved work shows a line for each row; the guide says so.
+- **The diagrams: he finds them fit for purpose.** That was the last part of the trial only he could judge.
+- **His terms, done (`c05eece1`):** a few plain words beside some key fields in the boxes, and a short list above some
+  drawings; and in the dictionary for the views' type fields and a few others. Claude read "field names etc" as words
+  beside the names and not new names, since he had said to leave the names (entry 1450, 16:15 and 16:20).
+- **Made by DEV's tool** `deploy/db_documents.py`, which is no part of INFRA: the five prints are unchanged.
+- **Checked:** 17 test files, 344 tests, no failure on Linux (2 skipped, Windows only); all 17 diagrams of each file
+  drawn without an error, and the busiest looked at
+  (`exchange/CLAUDE_WEB_TOOLS/r052_stage5_corrections/what_was_run_1456.txt`, `draw_diagrams.py`).
+- **LEFT BEFORE STAGE 5 CLOSES: the reviewer's focused recheck** of `eec0e4e8` (S5-R1) and `c05eece1`. Its block when he
+  says "blurb now". Then stage 6 on his own GO.
+- Next numbers: EX_334 (Claude's); entry 1457; RAT-198; task T056.
