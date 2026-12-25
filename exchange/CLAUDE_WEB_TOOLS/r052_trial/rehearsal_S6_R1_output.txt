@@ -1,0 +1,530 @@
+==== 1. a new folder for each game
+
+==== R-052 TRIAL - POWERBALL - 2026-12-25 11:25 ====
+The build this trial works from: DB_POWERBALL_d1254_20261225_112218777.sqlite (written down in first_build_POWERBALL.txt)
+
+-- 1. The build, its size, and what an opening says  [4 s so far]
+  DB_POWERBALL_d1254_20261225_112218777.sqlite: 4,644,864 bytes (4.4 MB)
+  THE TIMES (by this PC's clock, for information only)
+    stage                                        started                  ended                    elapsed
+    the stored science looked at                 2026-12-25 11:22:18.561  2026-12-25 11:22:18.778  000 00:00:00.217
+    the results, the forecasts and the scores    2026-12-25 11:22:18.778  2026-12-25 11:22:21.785  000 00:00:03.007
+    the method figures and both OV-1 series      2026-12-25 11:22:21.785  2026-12-25 11:22:21.914  000 00:00:00.129
+    the state of the ranking reports             2026-12-25 11:22:21.914  2026-12-25 11:22:22.862  000 00:00:00.948
+    the ranking reports                          2026-12-25 11:22:22.862  2026-12-25 11:22:27.153  000 00:00:04.292
+    the field dictionary and the build's record  2026-12-25 11:22:27.153  2026-12-25 11:22:27.349  000 00:00:00.196
+    the checks on the complete database          2026-12-25 11:22:27.349  2026-12-25 11:22:27.797  000 00:00:00.448
+    the file closed, checked again and named     2026-12-25 11:22:27.797  2026-12-25 11:22:28.056  000 00:00:00.258
+    the whole                                    2026-12-25 11:22:18.561  2026-12-25 11:22:28.056  000 00:00:09.495
+  RANKING REPORTS LOADED: 330 files of 110 draws. Each is current by this tree's report inventory and settings (held,
+  RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 110 draws a report can run to. Everything else is loaded; the
+  INCLUDED: 4 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  | DB_POWERBALL_d1254_20261225_112218777.sqlite   (the file you named; in D:\DELETE_ME\a_p_r_i_r\T053\with
+  |     spaces\w_DEV\DB)
+  |   built 20261225_112218777 in DEV at D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV: POWERBALL through draw 1254
+  |   against this tree now (DEV, D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV):
+  |     accepted results   matches
+  |     science identity   matches
+  |     report inventory   matches
+  |     reporting part     matches
+  |     database software  matches
+  the settings of this connection: {'foreign_keys': 1, 'recursive_triggers': 1, 'journal_mode': 'delete', 'synchronous': 2}
+  yes  foreign keys and recursive triggers are on
+  yes  SQLite finds the file sound
+  SQLite in Python 3.53.1; in the shell 3.55.0 2026-12-07 14:18:39 c63
+  yes  sqlite3.exe starts
+  yes  sqldiff.exe starts, and finds a file the same as itself
+  yes  the shell says how much room each table takes
+          1.2 MB  track_result
+          0.7 MB  hit_rate
+          0.5 MB  dictionary
+          0.4 MB  forecast_number
+          0.4 MB  sqlite_autoindex_forecast_number_2
+          0.2 MB  sqlite_schema
+          0.1 MB  method_result
+          0.1 MB  ticket_number
+          0.1 MB  sqlite_autoindex_ticket_number_2
+          0.1 MB  ov1_weight
+          0.1 MB  ov1_log
+          0.1 MB  forecast
+          0.1 MB  sqlite_autoindex_dictionary_2
+          0.0 MB  method_draw_figure
+    the dictionary: 0.48 MB
+
+-- 2. The database against the tree's own files  [5 s so far]
+  yes  the numbers of all 111 accepted draws are the results file's, in order
+  yes  forecasts: 135 lines in the files of 4 methods, and as many rows for each
+  yes  scores: 131 lines in the files of 4 methods, and as many rows for each
+  TRACKS: 110 reports loaded of the 110 draws a report can run to
+  track_result: 10 draws, 32 rows of active methods (0 of retired ones, left out by the rule), 19,104 cells compared
+  headings with no field of their own in track_result: draw, foreign_lists_ignored, game, line, readout, results_not_current_from, retired_from, retired_reason, tests_a_track, tests_in_scope, tracks, tracks_with_scores, tree_role, tree_root, yardstick_game_both_ends, yardstick_illustrative, yardstick_list_both_ends, yardstick_list_one_end
+  yes  every one of those cells is the same in track_result
+  METHODS: 110 reports loaded of the 110 draws a report can run to
+  method_result: 10 draws, 16 rows of active methods (0 of retired ones, left out by the rule), 3,216 cells compared
+  headings with no field of their own in method_result: approximate_tests, draw, game, line, methods, methods_with_scores, retired_from, retired_reason, tests_a_method, tests_in_scope, tree_role, yardstick_game_both_ends, yardstick_illustrative, yardstick_list_both_ends, yardstick_list_one_end
+  yes  every one of those cells is the same in method_result
+
+-- 3. A whole copy to work on (DB_SAVE ALL), and the questions on disk  [7 s so far]
+  DB_SAVE.bat "D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV\DB\DB_POWERBALL_d1254_20261225_112218777.sqlite" ALL "D:\DELETE_ME\S6R1\R052_STAGE_6_POWERBALL\work_POWERBALL.sqlite": exit code 0, 6.1 s
+  yes  the copy is made
+    seconds       rows  on disk
+      0.020          1  a lookup: one track at one draw, all its fields
+      0.181          7  one track through every draw, all its fields
+      0.001          2  a ranking at a past draw, in its order
+      0.031          8  one measure of every track at every draw, averaged
+      0.019         28  the tall view: every measure of every track at one draw
+      0.013          1  the tall view: one measure at every draw
+      0.009          2  every number's score, all forecasts
+      0.003         11  example 01_missing_history.sql
+      0.001          2  example 02_draws_in_common.sql
+      0.003         12  example 03_unique_picks.sql
+      0.002          4  example 04_joint_successes.sql
+      0.006         18  example 05_ranking_at_a_past_draw.sql
+      0.003          2  example 06_leaders_or_a_complementary_group.sql
+      0.001          2  example 07_choose_then_look_later.sql
+      0.003          4  example 08_common_draws_or_whole_history.sql
+      0.004          4  example 09_a_join_that_multiplies_rows.sql
+  yes  no question took more than 300 s or failed
+
+  in memory: 0.0 GB, within 75 per cent of the installed RAM (7.8 GB)
+
+-- 4. The same in memory, with research tables made there  [13 s so far]
+  peak memory of this program before loading: 0.16 GB
+  | work_POWERBALL.sqlite   (the file you named; in D:\DELETE_ME\S6R1\R052_STAGE_6_POWERBALL)
+  |   built 20261225_112218777 in DEV at D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV: POWERBALL through draw 1254
+  |   against this tree now (DEV, D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV):
+  |     accepted results   matches
+  |     science identity   matches
+  |     report inventory   matches
+  |     reporting part     matches
+  |     database software  matches
+  |   in memory: 0.0 GB, within 75 per cent of the installed RAM (7.8 GB)
+  loaded into memory in 0.3 s; peak 0.16 GB
+  yes  every table has the file's rows (38 tables, 22,481 rows)
+  yes  SQLite finds the copy in memory sound
+    seconds       rows  in memory
+      0.002          1  a lookup: one track at one draw, all its fields
+      0.004          7  one track through every draw, all its fields
+      0.000          2  a ranking at a past draw, in its order
+      0.001          8  one measure of every track at every draw, averaged
+      0.001         28  the tall view: every measure of every track at one draw
+      0.001          1  the tall view: one measure at every draw
+      0.003          2  every number's score, all forecasts
+      0.001         11  example 01_missing_history.sql
+      0.000          2  example 02_draws_in_common.sql
+      0.000         12  example 03_unique_picks.sql
+      0.001          4  example 04_joint_successes.sql
+      0.003         18  example 05_ranking_at_a_past_draw.sql
+      0.002          2  example 06_leaders_or_a_complementary_group.sql
+      0.001          2  example 07_choose_then_look_later.sql
+      0.002          4  example 08_common_draws_or_whole_history.sql
+      0.004          4  example 09_a_join_that_multiplies_rows.sql
+  yes  no question took more than 300 s or failed
+  yes  every answer is the same as on disk
+  all questions: 0.3 s on disk, 0.0 s in memory
+  yes  a research table with a foreign key, and a stored view on it, hold 4 rows
+  yes  a row for a method that is not there is refused
+  saved to a new file in 0.2 s; peak 0.17 GB
+  yes  the saved file is sound
+  yes  the saved file holds the research
+  yes  and every supplied table as it was
+
+-- 5. --memory --save: the work put in the file's own place  [15 s so far]
+  DB_QUERY.bat "D:\DELETE_ME\S6R1\R052_STAGE_6_POWERBALL\work_POWERBALL.sqlite" "D:\DELETE_ME\S6R1\R052_STAGE_6_POWERBALL\one_more.sql" --memory --save: exit code 0, 6.5 s
+  yes  it ends with 0
+  yes  the file now holds it
+
+-- 6. The size check, below, at and above three quarters of the RAM  [21 s so far]
+  | in memory: 5.9 GB, within 75 per cent of the installed RAM (7.8 GB)
+  yes  one byte below the limit: allowed
+  | in memory: 5.9 GB, within 75 per cent of the installed RAM (7.8 GB)
+  yes  at the limit: allowed
+  | the database is too large to work in in memory: 5.9 GB, more than 75 per cent of the installed RAM (7.8 GB). The same work can be done on the file: leave the memory option out.
+  yes  one byte above the limit: declined
+
+-- 7. Each kind of DB_SAVE  [21 s so far]
+  DB_SAVE.bat "D:\DELETE_ME\S6R1\R052_STAGE_6_POWERBALL\from_memory_POWERBALL.sqlite" SCHEMA "D:\DELETE_ME\S6R1\R052_STAGE_6_POWERBALL\schema_POWERBALL.sql": exit code 0, 5.5 s
+  yes  SCHEMA: made, 155,746 bytes
+  DB_SAVE.bat "D:\DELETE_ME\S6R1\R052_STAGE_6_POWERBALL\from_memory_POWERBALL.sqlite" TABLE draw "D:\DELETE_ME\S6R1\R052_STAGE_6_POWERBALL\draw_POWERBALL.csv": exit code 0, 5.5 s
+  yes  TABLE draw: made, 934 bytes
+  DB_SAVE.bat "D:\DELETE_ME\S6R1\R052_STAGE_6_POWERBALL\from_memory_POWERBALL.sqlite" MINE "D:\DELETE_ME\S6R1\R052_STAGE_6_POWERBALL\my_work_POWERBALL.sql": exit code 0, 5.3 s
+  yes  MINE: made, 1,357 bytes
+
+-- The first build, at the end  [38 s so far]
+  yes  the first build is byte for byte as it was
+  the most memory this program held: 0.17 GB, of 7.84 GB
+
+ALL 30 CHECKS AS EXPECTED
+The report: D:\DELETE_ME\S6R1\R052_STAGE_6_POWERBALL\R052_REPORT_DEV.txt
+CODE 0
+
+==== R-052 TRIAL - OZLOTTO - 2026-12-25 11:25 ====
+The build this trial works from: DB_OZLOTTO_d1584_20261225_112228270.sqlite (written down in first_build_OZLOTTO.txt)
+
+-- 1. The build, its size, and what an opening says  [4 s so far]
+  DB_OZLOTTO_d1584_20261225_112228270.sqlite: 4,063,232 bytes (3.9 MB)
+  THE TIMES (by this PC's clock, for information only)
+    stage                                        started                  ended                    elapsed
+    the stored science looked at                 2026-12-25 11:22:28.062  2026-12-25 11:22:28.270  000 00:00:00.208
+    the results, the forecasts and the scores    2026-12-25 11:22:28.270  2026-12-25 11:22:28.549  000 00:00:00.279
+    the method figures and both OV-1 series      2026-12-25 11:22:28.549  2026-12-25 11:22:28.659  000 00:00:00.109
+    the state of the ranking reports             2026-12-25 11:22:28.659  2026-12-25 11:22:29.381  000 00:00:00.723
+    the ranking reports                          2026-12-25 11:22:29.382  2026-12-25 11:22:32.619  000 00:00:03.238
+    the field dictionary and the build's record  2026-12-25 11:22:32.619  2026-12-25 11:22:32.771  000 00:00:00.151
+    the checks on the complete database          2026-12-25 11:22:32.771  2026-12-25 11:22:33.114  000 00:00:00.343
+    the file closed, checked again and named     2026-12-25 11:22:33.114  2026-12-25 11:22:33.274  000 00:00:00.160
+    the whole                                    2026-12-25 11:22:28.062  2026-12-25 11:22:33.274  000 00:00:05.212
+  RANKING REPORTS LOADED: 330 files of 110 draws. Each is current by this tree's report inventory and settings (held,
+  RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 110 draws a report can run to. Everything else is loaded; the
+  INCLUDED: 4 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  | DB_OZLOTTO_d1584_20261225_112228270.sqlite   (the file you named; in D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV\DB)
+  |   built 20261225_112228270 in DEV at D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV: OZLOTTO through draw 1584
+  |   against this tree now (DEV, D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV):
+  |     accepted results   matches
+  |     science identity   matches
+  |     report inventory   matches
+  |     reporting part     matches
+  |     database software  matches
+  the settings of this connection: {'foreign_keys': 1, 'recursive_triggers': 1, 'journal_mode': 'delete', 'synchronous': 2}
+  yes  foreign keys and recursive triggers are on
+  yes  SQLite finds the file sound
+  SQLite in Python 3.53.1; in the shell 3.55.0 2026-12-07 14:18:39 c63
+  yes  sqlite3.exe starts
+  yes  sqldiff.exe starts, and finds a file the same as itself
+  yes  the shell says how much room each table takes
+          1.2 MB  track_result
+          0.6 MB  hit_rate
+          0.4 MB  forecast_number
+          0.3 MB  dictionary
+          0.3 MB  sqlite_autoindex_forecast_number_2
+          0.1 MB  sqlite_schema
+          0.1 MB  ov1_weight
+          0.1 MB  ticket_number
+          0.1 MB  sqlite_autoindex_ticket_number_2
+          0.1 MB  ov1_log
+          0.1 MB  method_result
+          0.1 MB  forecast
+          0.0 MB  sqlite_autoindex_dictionary_2
+          0.0 MB  scoring
+    the dictionary: 0.34 MB
+
+-- 2. The database against the tree's own files  [5 s so far]
+  yes  the numbers of all 111 accepted draws are the results file's, in order
+  yes  forecasts: 135 lines in the files of 4 methods, and as many rows for each
+  yes  scores: 131 lines in the files of 4 methods, and as many rows for each
+  TRACKS: 110 reports loaded of the 110 draws a report can run to
+  track_result: 10 draws, 32 rows of active methods (0 of retired ones, left out by the rule), 14,336 cells compared
+  headings with no field of their own in track_result: draw, foreign_lists_ignored, game, line, readout, results_not_current_from, retired_from, retired_reason, tests_a_track, tests_in_scope, tracks, tracks_with_scores, tree_role, tree_root, yardstick_game_both_ends, yardstick_illustrative, yardstick_list_both_ends, yardstick_list_one_end
+  yes  every one of those cells is the same in track_result
+  METHODS: 110 reports loaded of the 110 draws a report can run to
+  method_result: 10 draws, 16 rows of active methods (0 of retired ones, left out by the rule), 1,712 cells compared
+  headings with no field of their own in method_result: approximate_tests, draw, game, line, methods, methods_with_scores, retired_from, retired_reason, tests_a_method, tests_in_scope, tree_role, yardstick_game_both_ends, yardstick_illustrative, yardstick_list_both_ends, yardstick_list_one_end
+  yes  every one of those cells is the same in method_result
+
+-- 3. A whole copy to work on (DB_SAVE ALL), and the questions on disk  [5 s so far]
+  DB_SAVE.bat "D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV\DB\DB_OZLOTTO_d1584_20261225_112228270.sqlite" ALL "D:\DELETE_ME\S6R1\R052_STAGE_6_OZLOTTO\work_OZLOTTO.sqlite": exit code 0, 5.9 s
+  yes  the copy is made
+    seconds       rows  on disk
+      0.002          1  a lookup: one track at one draw, all its fields
+      0.006          7  one track through every draw, all its fields
+      0.001          2  a ranking at a past draw, in its order
+      0.011          8  one measure of every track at every draw, averaged
+      0.011         21  the tall view: every measure of every track at one draw
+      0.003          1  the tall view: one measure at every draw
+      0.006          1  every number's score, all forecasts
+      0.003         11  example 01_missing_history.sql
+      0.001          2  example 02_draws_in_common.sql
+      0.002         10  example 03_unique_picks.sql
+      0.002          4  example 04_joint_successes.sql
+      0.004         18  example 05_ranking_at_a_past_draw.sql
+      0.002          2  example 06_leaders_or_a_complementary_group.sql
+      0.002          2  example 07_choose_then_look_later.sql
+      0.007          4  example 08_common_draws_or_whole_history.sql
+      0.006          4  example 09_a_join_that_multiplies_rows.sql
+  yes  no question took more than 300 s or failed
+
+  in memory: 0.0 GB, within 75 per cent of the installed RAM (7.8 GB)
+
+-- 4. The same in memory, with research tables made there  [12 s so far]
+  peak memory of this program before loading: 0.16 GB
+  | work_OZLOTTO.sqlite   (the file you named; in D:\DELETE_ME\S6R1\R052_STAGE_6_OZLOTTO)
+  |   built 20261225_112228270 in DEV at D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV: OZLOTTO through draw 1584
+  |   against this tree now (DEV, D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV):
+  |     accepted results   matches
+  |     science identity   matches
+  |     report inventory   matches
+  |     reporting part     matches
+  |     database software  matches
+  |   in memory: 0.0 GB, within 75 per cent of the installed RAM (7.8 GB)
+  loaded into memory in 0.4 s; peak 0.16 GB
+  yes  every table has the file's rows (38 tables, 21,459 rows)
+  yes  SQLite finds the copy in memory sound
+    seconds       rows  in memory
+      0.001          1  a lookup: one track at one draw, all its fields
+      0.003          7  one track through every draw, all its fields
+      0.000          2  a ranking at a past draw, in its order
+      0.000          8  one measure of every track at every draw, averaged
+      0.001         21  the tall view: every measure of every track at one draw
+      0.001          1  the tall view: one measure at every draw
+      0.002          1  every number's score, all forecasts
+      0.001         11  example 01_missing_history.sql
+      0.000          2  example 02_draws_in_common.sql
+      0.001         10  example 03_unique_picks.sql
+      0.001          4  example 04_joint_successes.sql
+      0.002         18  example 05_ranking_at_a_past_draw.sql
+      0.002          2  example 06_leaders_or_a_complementary_group.sql
+      0.001          2  example 07_choose_then_look_later.sql
+      0.001          4  example 08_common_draws_or_whole_history.sql
+      0.003          4  example 09_a_join_that_multiplies_rows.sql
+  yes  no question took more than 300 s or failed
+  yes  every answer is the same as on disk
+  all questions: 0.1 s on disk, 0.0 s in memory
+  yes  a research table with a foreign key, and a stored view on it, hold 4 rows
+  yes  a row for a method that is not there is refused
+  saved to a new file in 0.2 s; peak 0.16 GB
+  yes  the saved file is sound
+  yes  the saved file holds the research
+  yes  and every supplied table as it was
+
+-- 5. --memory --save: the work put in the file's own place  [13 s so far]
+  DB_QUERY.bat "D:\DELETE_ME\S6R1\R052_STAGE_6_OZLOTTO\work_OZLOTTO.sqlite" "D:\DELETE_ME\S6R1\R052_STAGE_6_OZLOTTO\one_more.sql" --memory --save: exit code 0, 6.2 s
+  yes  it ends with 0
+  yes  the file now holds it
+
+-- 6. The size check, below, at and above three quarters of the RAM  [19 s so far]
+  | in memory: 5.9 GB, within 75 per cent of the installed RAM (7.8 GB)
+  yes  one byte below the limit: allowed
+  | in memory: 5.9 GB, within 75 per cent of the installed RAM (7.8 GB)
+  yes  at the limit: allowed
+  | the database is too large to work in in memory: 5.9 GB, more than 75 per cent of the installed RAM (7.8 GB). The same work can be done on the file: leave the memory option out.
+  yes  one byte above the limit: declined
+
+-- 7. Each kind of DB_SAVE  [19 s so far]
+  DB_SAVE.bat "D:\DELETE_ME\S6R1\R052_STAGE_6_OZLOTTO\from_memory_OZLOTTO.sqlite" SCHEMA "D:\DELETE_ME\S6R1\R052_STAGE_6_OZLOTTO\schema_OZLOTTO.sql": exit code 0, 6.0 s
+  yes  SCHEMA: made, 121,121 bytes
+  DB_SAVE.bat "D:\DELETE_ME\S6R1\R052_STAGE_6_OZLOTTO\from_memory_OZLOTTO.sqlite" TABLE draw "D:\DELETE_ME\S6R1\R052_STAGE_6_OZLOTTO\draw_OZLOTTO.csv": exit code 0, 6.1 s
+  yes  TABLE draw: made, 934 bytes
+  DB_SAVE.bat "D:\DELETE_ME\S6R1\R052_STAGE_6_OZLOTTO\from_memory_OZLOTTO.sqlite" MINE "D:\DELETE_ME\S6R1\R052_STAGE_6_OZLOTTO\my_work_OZLOTTO.sql": exit code 0, 5.9 s
+  yes  MINE: made, 1,353 bytes
+
+-- The first build, at the end  [37 s so far]
+  yes  the first build is byte for byte as it was
+  the most memory this program held: 0.17 GB, of 7.84 GB
+
+ALL 30 CHECKS AS EXPECTED
+The report: D:\DELETE_ME\S6R1\R052_STAGE_6_OZLOTTO\R052_REPORT_DEV.txt
+CODE 0
+==== 2. the same folder again
+STOP: D:\DELETE_ME\S6R1\R052_STAGE_6_POWERBALL is there already. Name a new folder: this run makes it, and uses no other. Nothing was written.
+CODE 1
+==== 3. a folder that a stopped run left, with an old copy and an old note in it
+STOP: D:\DELETE_ME\S6R1\LEFT is there already. Name a new folder: this run makes it, and uses no other. Nothing was written.
+CODE 1
+first_build_POWERBALL.txt
+work_POWERBALL.sqlite
+==== 4. an empty folder that is there already
+STOP: D:\DELETE_ME\S6R1\EMPTY is there already. Name a new folder: this run makes it, and uses no other. Nothing was written.
+CODE 1
+==== 5. a folder inside the tree
+STOP: D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV\DB\NEW lies in the tree. Name a folder outside it.
+CODE 1
+==== 6. the folder above it is not there
+STOP: D:\DELETE_ME\S6R1\NOT_THERE\NEW could not be made (FileNotFoundError: [WinError 3] Path not found: 'D:\\DELETE_ME\\S6R1\\NOT_THERE\\NEW'). The folder above it must be there. Nothing was written.
+CODE 1
+==== 7. planted: too little RAM for the database
+
+==== R-052 TRIAL - POWERBALL - 2026-12-25 11:26 ====
+The build this trial works from: DB_POWERBALL_d1254_20261225_112218777.sqlite (written down in first_build_POWERBALL.txt)
+
+-- 1. The build, its size, and what an opening says  [4 s so far]
+  DB_POWERBALL_d1254_20261225_112218777.sqlite: 4,644,864 bytes (4.4 MB)
+  THE TIMES (by this PC's clock, for information only)
+    stage                                        started                  ended                    elapsed
+    the stored science looked at                 2026-12-25 11:22:18.561  2026-12-25 11:22:18.778  000 00:00:00.217
+    the results, the forecasts and the scores    2026-12-25 11:22:18.778  2026-12-25 11:22:21.785  000 00:00:03.007
+    the method figures and both OV-1 series      2026-12-25 11:22:21.785  2026-12-25 11:22:21.914  000 00:00:00.129
+    the state of the ranking reports             2026-12-25 11:22:21.914  2026-12-25 11:22:22.862  000 00:00:00.948
+    the ranking reports                          2026-12-25 11:22:22.862  2026-12-25 11:22:27.153  000 00:00:04.292
+    the field dictionary and the build's record  2026-12-25 11:22:27.153  2026-12-25 11:22:27.349  000 00:00:00.196
+    the checks on the complete database          2026-12-25 11:22:27.349  2026-12-25 11:22:27.797  000 00:00:00.448
+    the file closed, checked again and named     2026-12-25 11:22:27.797  2026-12-25 11:22:28.056  000 00:00:00.258
+    the whole                                    2026-12-25 11:22:18.561  2026-12-25 11:22:28.056  000 00:00:09.495
+  RANKING REPORTS LOADED: 330 files of 110 draws. Each is current by this tree's report inventory and settings (held,
+  RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 110 draws a report can run to. Everything else is loaded; the
+  INCLUDED: 4 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  | DB_POWERBALL_d1254_20261225_112218777.sqlite   (the file you named; in D:\DELETE_ME\a_p_r_i_r\T053\with
+  |     spaces\w_DEV\DB)
+  |   built 20261225_112218777 in DEV at D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV: POWERBALL through draw 1254
+  |   against this tree now (DEV, D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV):
+  |     accepted results   matches
+  |     science identity   matches
+  |     report inventory   matches
+  |     reporting part     matches
+  |     database software  matches
+  the settings of this connection: {'foreign_keys': 1, 'recursive_triggers': 1, 'journal_mode': 'delete', 'synchronous': 2}
+  yes  foreign keys and recursive triggers are on
+  yes  SQLite finds the file sound
+  SQLite in Python 3.53.1; in the shell 3.55.0 2026-12-07 14:18:39 c63
+  yes  sqlite3.exe starts
+  yes  sqldiff.exe starts, and finds a file the same as itself
+  yes  the shell says how much room each table takes
+          1.2 MB  track_result
+          0.7 MB  hit_rate
+          0.5 MB  dictionary
+          0.4 MB  forecast_number
+          0.4 MB  sqlite_autoindex_forecast_number_2
+          0.2 MB  sqlite_schema
+          0.1 MB  method_result
+          0.1 MB  ticket_number
+          0.1 MB  sqlite_autoindex_ticket_number_2
+          0.1 MB  ov1_weight
+          0.1 MB  ov1_log
+          0.1 MB  forecast
+          0.1 MB  sqlite_autoindex_dictionary_2
+          0.0 MB  method_draw_figure
+    the dictionary: 0.48 MB
+
+-- 2. The database against the tree's own files  [5 s so far]
+  yes  the numbers of all 111 accepted draws are the results file's, in order
+  yes  forecasts: 135 lines in the files of 4 methods, and as many rows for each
+  yes  scores: 131 lines in the files of 4 methods, and as many rows for each
+  TRACKS: 110 reports loaded of the 110 draws a report can run to
+  track_result: 10 draws, 32 rows of active methods (0 of retired ones, left out by the rule), 19,104 cells compared
+  headings with no field of their own in track_result: draw, foreign_lists_ignored, game, line, readout, results_not_current_from, retired_from, retired_reason, tests_a_track, tests_in_scope, tracks, tracks_with_scores, tree_role, tree_root, yardstick_game_both_ends, yardstick_illustrative, yardstick_list_both_ends, yardstick_list_one_end
+  yes  every one of those cells is the same in track_result
+  METHODS: 110 reports loaded of the 110 draws a report can run to
+  method_result: 10 draws, 16 rows of active methods (0 of retired ones, left out by the rule), 3,216 cells compared
+  headings with no field of their own in method_result: approximate_tests, draw, game, line, methods, methods_with_scores, retired_from, retired_reason, tests_a_method, tests_in_scope, tree_role, yardstick_game_both_ends, yardstick_illustrative, yardstick_list_both_ends, yardstick_list_one_end
+  yes  every one of those cells is the same in method_result
+
+-- 3. A whole copy to work on (DB_SAVE ALL), and the questions on disk  [6 s so far]
+  DB_SAVE.bat "D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV\DB\DB_POWERBALL_d1254_20261225_112218777.sqlite" ALL "D:\DELETE_ME\S6R1\RAM\work_POWERBALL.sqlite": exit code 0, 6.3 s
+  yes  the copy is made
+    seconds       rows  on disk
+      0.029          1  a lookup: one track at one draw, all its fields
+      0.185          7  one track through every draw, all its fields
+      0.001          2  a ranking at a past draw, in its order
+      0.033          8  one measure of every track at every draw, averaged
+      0.018         28  the tall view: every measure of every track at one draw
+      0.011          1  the tall view: one measure at every draw
+      0.008          2  every number's score, all forecasts
+      0.007         11  example 01_missing_history.sql
+      0.001          2  example 02_draws_in_common.sql
+      0.002         12  example 03_unique_picks.sql
+      0.001          4  example 04_joint_successes.sql
+      0.008         18  example 05_ranking_at_a_past_draw.sql
+      0.003          2  example 06_leaders_or_a_complementary_group.sql
+      0.001          2  example 07_choose_then_look_later.sql
+      0.004          4  example 08_common_draws_or_whole_history.sql
+      0.004          4  example 09_a_join_that_multiplies_rows.sql
+  yes  no question took more than 300 s or failed
+
+Parts 4 and 5 DO NOT APPLY on this PC: the database is too large to work in in memory: 0.0 GB, more than 75 per cent of the installed RAM (0.0 GB). The same work can be done on the file: leave the memory option out.
+
+-- 6. The size check, below, at and above three quarters of the RAM  [14 s so far]
+  | in memory: 0.0 GB, within 75 per cent of the installed RAM (0.0 GB)
+  yes  one byte below the limit: allowed
+  | in memory: 0.0 GB, within 75 per cent of the installed RAM (0.0 GB)
+  yes  at the limit: allowed
+  | the database is too large to work in in memory: 0.0 GB, more than 75 per cent of the installed RAM (0.0 GB). The same work can be done on the file: leave the memory option out.
+  yes  one byte above the limit: declined
+
+-- 7. Each kind of DB_SAVE  [14 s so far]
+  DB_SAVE.bat "D:\DELETE_ME\S6R1\RAM\work_POWERBALL.sqlite" SCHEMA "D:\DELETE_ME\S6R1\RAM\schema_POWERBALL.sql": exit code 0, 5.9 s
+  yes  SCHEMA: made, 155,496 bytes
+  DB_SAVE.bat "D:\DELETE_ME\S6R1\RAM\work_POWERBALL.sqlite" TABLE draw "D:\DELETE_ME\S6R1\RAM\draw_POWERBALL.csv": exit code 0, 5.6 s
+  yes  TABLE draw: made, 934 bytes
+
+-- The first build, at the end  [25 s so far]
+  yes  the first build is byte for byte as it was
+  the most memory this program held: 0.16 GB, of 1.0 MB
+
+ALL 18 CHECKS AS EXPECTED
+The report: D:\DELETE_ME\S6R1\RAM\R052_REPORT_DEV.txt
+CODE 0
+==== 8. planted: the copy fails
+
+==== R-052 TRIAL - POWERBALL - 2026-12-25 11:26 ====
+The build this trial works from: DB_POWERBALL_d1254_20261225_112218777.sqlite (written down in first_build_POWERBALL.txt)
+
+-- 1. The build, its size, and what an opening says  [5 s so far]
+  DB_POWERBALL_d1254_20261225_112218777.sqlite: 4,644,864 bytes (4.4 MB)
+  THE TIMES (by this PC's clock, for information only)
+    stage                                        started                  ended                    elapsed
+    the stored science looked at                 2026-12-25 11:22:18.561  2026-12-25 11:22:18.778  000 00:00:00.217
+    the results, the forecasts and the scores    2026-12-25 11:22:18.778  2026-12-25 11:22:21.785  000 00:00:03.007
+    the method figures and both OV-1 series      2026-12-25 11:22:21.785  2026-12-25 11:22:21.914  000 00:00:00.129
+    the state of the ranking reports             2026-12-25 11:22:21.914  2026-12-25 11:22:22.862  000 00:00:00.948
+    the ranking reports                          2026-12-25 11:22:22.862  2026-12-25 11:22:27.153  000 00:00:04.292
+    the field dictionary and the build's record  2026-12-25 11:22:27.153  2026-12-25 11:22:27.349  000 00:00:00.196
+    the checks on the complete database          2026-12-25 11:22:27.349  2026-12-25 11:22:27.797  000 00:00:00.448
+    the file closed, checked again and named     2026-12-25 11:22:27.797  2026-12-25 11:22:28.056  000 00:00:00.258
+    the whole                                    2026-12-25 11:22:18.561  2026-12-25 11:22:28.056  000 00:00:09.495
+  RANKING REPORTS LOADED: 330 files of 110 draws. Each is current by this tree's report inventory and settings (held,
+  RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 110 draws a report can run to. Everything else is loaded; the
+  INCLUDED: 4 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  | DB_POWERBALL_d1254_20261225_112218777.sqlite   (the file you named; in D:\DELETE_ME\a_p_r_i_r\T053\with
+  |     spaces\w_DEV\DB)
+  |   built 20261225_112218777 in DEV at D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV: POWERBALL through draw 1254
+  |   against this tree now (DEV, D:\DELETE_ME\a_p_r_i_r\T053\with spaces\w_DEV):
+  |     accepted results   matches
+  |     science identity   matches
+  |     report inventory   matches
+  |     reporting part     matches
+  |     database software  matches
+  the settings of this connection: {'foreign_keys': 1, 'recursive_triggers': 1, 'journal_mode': 'delete', 'synchronous': 2}
+  yes  foreign keys and recursive triggers are on
+  yes  SQLite finds the file sound
+  SQLite in Python 3.53.1; in the shell 3.55.0 2026-12-07 14:18:39 c63
+  yes  sqlite3.exe starts
+  yes  sqldiff.exe starts, and finds a file the same as itself
+  yes  the shell says how much room each table takes
+          1.2 MB  track_result
+          0.7 MB  hit_rate
+          0.5 MB  dictionary
+          0.4 MB  forecast_number
+          0.4 MB  sqlite_autoindex_forecast_number_2
+          0.2 MB  sqlite_schema
+          0.1 MB  method_result
+          0.1 MB  ticket_number
+          0.1 MB  sqlite_autoindex_ticket_number_2
+          0.1 MB  ov1_weight
+          0.1 MB  ov1_log
+          0.1 MB  forecast
+          0.1 MB  sqlite_autoindex_dictionary_2
+          0.0 MB  method_draw_figure
+    the dictionary: 0.48 MB
+
+-- 2. The database against the tree's own files  [5 s so far]
+  yes  the numbers of all 111 accepted draws are the results file's, in order
+  yes  forecasts: 135 lines in the files of 4 methods, and as many rows for each
+  yes  scores: 131 lines in the files of 4 methods, and as many rows for each
+  TRACKS: 110 reports loaded of the 110 draws a report can run to
+  track_result: 10 draws, 32 rows of active methods (0 of retired ones, left out by the rule), 19,104 cells compared
+  headings with no field of their own in track_result: draw, foreign_lists_ignored, game, line, readout, results_not_current_from, retired_from, retired_reason, tests_a_track, tests_in_scope, tracks, tracks_with_scores, tree_role, tree_root, yardstick_game_both_ends, yardstick_illustrative, yardstick_list_both_ends, yardstick_list_one_end
+  yes  every one of those cells is the same in track_result
+  METHODS: 110 reports loaded of the 110 draws a report can run to
+  method_result: 10 draws, 16 rows of active methods (0 of retired ones, left out by the rule), 3,216 cells compared
+  headings with no field of their own in method_result: approximate_tests, draw, game, line, methods, methods_with_scores, retired_from, retired_reason, tests_a_method, tests_in_scope, tree_role, yardstick_game_both_ends, yardstick_illustrative, yardstick_list_both_ends, yardstick_list_one_end
+  yes  every one of those cells is the same in method_result
+
+-- 3. A whole copy to work on (DB_SAVE ALL), and the questions on disk  [7 s so far]
+  NO   the copy is made
+  NO   this part ran to its end (ValueError: there is no copy to work on)
+
+Parts 4 to 7 were not run: part 3 did not end as it should.
+
+-- The first build, at the end  [7 s so far]
+  yes  the first build is byte for byte as it was
+  the most memory this program held: 0.16 GB, of 7.84 GB
+
+NOT ALL AS EXPECTED: 2 of 13 checks:
+  the copy is made
+  this part ran to its end (ValueError: there is no copy to work on)
+The report: D:\DELETE_ME\S6R1\COPY\R052_REPORT_DEV.txt
+CODE 1
+EXIT 1

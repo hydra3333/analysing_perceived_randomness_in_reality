@@ -5,9 +5,12 @@ What this file is for
     this program then measures and checks, and writes one report. From DEV's DB folder:
       DB_PYTHON.bat <this file> POWERBALL    everything for one game (OZLOTTO likewise; run each once)
       DB_PYTHON.bat <this file> FINISH       after Backup.bat and the Ctrl+C check: the backup, the projection
-    At stage 6, in the i5's PROD (or any tree), with a folder of its own to work in, for example
-      DB_PYTHON.bat <this file> POWERBALL E:\\a_p_r_i_r\\a_p_r_i_r_transfer\\R052_STAGE_6
-    it measures and checks the same, but makes no second build: nothing at all is written in the tree.
+    At stage 6, in the i5's PROD (or any tree), with a NEW folder for each game, which this program makes, for example
+      DB_PYTHON.bat <this file> POWERBALL E:\\a_p_r_i_r\\a_p_r_i_r_transfer\\R052_STAGE_6_POWERBALL
+    it measures and checks the same, but makes no second build: nothing at all is written in the tree. A folder that is
+    there already, or one inside the tree, is refused before anything is written (the reviewer's S6-R1).
+    Where the PC's RAM is too small for the database (the design's 75 per cent), the parts in memory do not apply and
+    are said so: the measures on disk stand, and it is no failure.
     What it writes: files in D:\\DELETE_ME\\R052_TRIAL (its report, copies of a database, saves), and, for OZLOTTO only,
     one second build in DB, by DB_BUILD.bat, into which it loads the small table it made. It opens the owner's first
     build of each game read-only and shows by its SHA-256 that nothing changed it. It deletes nothing, ends no process,
@@ -93,8 +96,8 @@ class Trial:
         self.part(title)
         try:
             yield
-        except (OSError, sqlite3.Error, ValueError, KeyError, IndexError, StopIteration, zipfile.BadZipFile,
-                db_session.DatabaseRefused) as fault:
+        except (OSError, sqlite3.Error, ValueError, KeyError, IndexError, StopIteration, MemoryError,
+                zipfile.BadZipFile, db_session.DatabaseRefused) as fault:
             self.check(f'this part ran to its end ({type(fault).__name__}: {fault})', False)
 
     def end(self) -> int:
@@ -256,7 +259,7 @@ def compare_with_the_tree(trial: Trial, database, game: str) -> None:
                                          ('METHODS', 'method_result', 'mth', '_methods')):
         loaded = [row[0] for row in database.execute('SELECT rcv_drw_number FROM report_coverage WHERE rcv_kind = ? '
                                                      'AND rcv_is_loaded = 1 ORDER BY 1', (kind,))]
-        asked = one(database, 'SELECT count(*) FROM report_coverage WHERE rcv_kind = ?', kind)
+        asked = one(database, 'SELECT count(*) FROM report_endpoint WHERE rep_is_eligible = 1')
         trial.say(f'  {kind}: {len(loaded)} reports loaded of the {asked} draws a report can run to')
         if loaded:
             chosen = sorted({loaded[0], loaded[-1], *loaded[::max(1, len(loaded) // 8)]})
@@ -376,48 +379,11 @@ def tools_start(trial: Trial, path: Path) -> None:
         trial.say(f'    the dictionary: {sizes.get("dictionary", 0) / MB:.2f} MB')
 
 
-def one_game(game: str, elsewhere: bool) -> int:
-    """Everything the trial measures of one game. elsewhere: with a work folder named, so no second build is made."""
-    trial = Trial(game)
-    path = the_first_build(trial, game)
-    before = sha256(path)
-    copy = WORK / f'work_{game}.sqlite'
-
-    with trial.guarded('1. The build, its size, and what an opening says'):
-        size = path.stat().st_size
-        trial.say(f'  {path.name}: {size:,} bytes ({gigabytes(size)})')
-        told = path.with_name(f'{path.stem}.build_report.txt').read_text(encoding='utf-8').splitlines()
-        times = False                       # a build report of 25 December 2026 or later has a table of its times
-        for line in told:
-            times = line.startswith('THE TIMES') or (times and bool(line.strip()))
-            if times:
-                trial.say(f'  {line}')
-            elif any(words in line for words in ('Time taken', 'REPORTS LOADED', 'REPORTS NOT LOADED', 'INCLUDED:',
-                                                 'LEFT OUT', 'no forecast yet')):
-                trial.say(f'  {line.strip()}')
-        with contextlib.closing(db_session.connect(str(path), readonly=True, say=lambda line: trial.say(f'  | {line}'))
-                                ) as database:
-            settings = {name: one(database, f'PRAGMA {name}') for name in (
-                'foreign_keys', 'recursive_triggers', 'journal_mode', 'synchronous')}
-            trial.say(f'  the settings of this connection: {settings}')
-            trial.check('foreign keys and recursive triggers are on', settings['foreign_keys'] == 1
-                        and settings['recursive_triggers'] == 1)
-            trial.check('SQLite finds the file sound', one(database, 'PRAGMA integrity_check') == 'ok')
-        tools_start(trial, path)
-
-    with trial.guarded('2. The database against the tree\'s own files'):
-        with contextlib.closing(db_session.connect(str(path), readonly=True, say=lambda line: None)) as database:
-            compare_with_the_tree(trial, database, game)
-
-    with trial.guarded('3. A whole copy to work on (DB_SAVE ALL), and the questions on disk'):
-        if not copy.exists():
-            trial.check('the copy is made', bat(trial, 'DB_SAVE.bat', f'"{path}" ALL "{copy}"')[0] == 0)
-        with contextlib.closing(db_session.connect(str(copy), say=lambda line: None)) as database:
-            on_disk = ask_all(trial, database, 'on disk')
-            disk_counts = counts_of(database)
-
+def in_memory_and_back(trial: Trial, game: str, copy: Path, saved: Path, on_disk: dict, disk_counts: dict) -> int:
+    """Parts 4 and 5: the copy worked in in memory, and saved. on_disk, disk_counts: the answers and the rows of part 3.
+    Returns how many rows the research made there has (0 if it was not reached)."""
+    made = 0
     with trial.guarded('4. The same in memory, with research tables made there'):
-        saved = WORK / f'from_memory_{game}.sqlite'
         trial.say(f'  peak memory of this program before loading: {gigabytes(peak_memory())}')
         begun = time.perf_counter()
         database = db_session.connect(str(copy), memory=True, say=lambda line: trial.say(f'  | {line}'))
@@ -466,9 +432,64 @@ def one_game(game: str, elsewhere: bool) -> int:
                                           f'"{copy}" "{WORK / "one_more.sql"}" --memory --save')[0] == 0)
         with contextlib.closing(db_session.connect(str(copy), readonly=True, say=lambda line: None)) as database:
             trial.check('the file now holds it', one(database, 'SELECT count(*) FROM trial_saved_back') == 1)
+    return made
+
+
+def one_game(game: str, elsewhere: bool) -> int:
+    """Everything the trial measures of one game. elsewhere: with a work folder named, so no second build is made."""
+    trial = Trial(game)
+    path = the_first_build(trial, game)
+    before = sha256(path)
+    copy, saved = WORK / f'work_{game}.sqlite', WORK / f'from_memory_{game}.sqlite'
+    ready, fits, made = False, True, 0
+
+    with trial.guarded('1. The build, its size, and what an opening says'):
+        size = path.stat().st_size
+        trial.say(f'  {path.name}: {size:,} bytes ({gigabytes(size)})')
+        told = path.with_name(f'{path.stem}.build_report.txt').read_text(encoding='utf-8').splitlines()
+        times = False                       # a build report of 25 December 2026 or later has a table of its times
+        for line in told:
+            times = line.startswith('THE TIMES') or (times and bool(line.strip()))
+            if times:
+                trial.say(f'  {line}')
+            elif any(words in line for words in ('Time taken', 'REPORTS LOADED', 'REPORTS NOT LOADED', 'INCLUDED:',
+                                                 'LEFT OUT', 'no forecast yet')):
+                trial.say(f'  {line.strip()}')
+        with contextlib.closing(db_session.connect(str(path), readonly=True, say=lambda line: trial.say(f'  | {line}'))
+                                ) as database:
+            settings = {name: one(database, f'PRAGMA {name}') for name in (
+                'foreign_keys', 'recursive_triggers', 'journal_mode', 'synchronous')}
+            trial.say(f'  the settings of this connection: {settings}')
+            trial.check('foreign keys and recursive triggers are on', settings['foreign_keys'] == 1
+                        and settings['recursive_triggers'] == 1)
+            trial.check('SQLite finds the file sound', one(database, 'PRAGMA integrity_check') == 'ok')
+        tools_start(trial, path)
+
+    with trial.guarded('2. The database against the tree\'s own files'):
+        with contextlib.closing(db_session.connect(str(path), readonly=True, say=lambda line: None)) as database:
+            compare_with_the_tree(trial, database, game)
+
+    with trial.guarded('3. A whole copy to work on (DB_SAVE ALL), and the questions on disk'):
+        if not copy.exists() and not trial.check('the copy is made', bat(
+                trial, 'DB_SAVE.bat', f'"{path}" ALL "{copy}"')[0] == 0):
+            raise ValueError('there is no copy to work on')
+        with contextlib.closing(db_session.connect(str(copy), say=lambda line: None)) as database:
+            on_disk = ask_all(trial, database, 'on disk')
+            disk_counts = counts_of(database)
+        ready = True
+
+    if not ready:                           # nothing further can be measured, and no other file is taken in its place
+        trial.say('\nParts 4 to 7 were not run: part 3 did not end as it should.')
+        return at_the_end(trial, path, before)
+    try:
+        trial.say(f'\n  {db_session.size_check(copy.stat().st_size)}')
+        made = in_memory_and_back(trial, game, copy, saved, on_disk, disk_counts)
+    except db_session.DatabaseRefused as refusal:       # the design's own guard: a finding about this PC, not a fault
+        fits = False
+        trial.say(f'\nParts 4 and 5 DO NOT APPLY on this PC: {refusal}')
 
     with trial.guarded('6. The size check, below, at and above three quarters of the RAM'):
-        limit = db_session.installed_ram() * 3 // 4
+        limit = (db_session.installed_ram() or db_session.usable_ram() or 0) * 3 // 4
         for words, asked, allowed in (('one byte below', limit - 1, True), ('at', limit, True),
                                       ('one byte above', limit + 1, False)):
             try:
@@ -479,10 +500,12 @@ def one_game(game: str, elsewhere: bool) -> int:
             trial.check(f'{words} the limit: {"allowed" if allowed else "declined"}', passed == allowed)
 
     with trial.guarded('7. Each kind of DB_SAVE'):
-        for words, name in (('SCHEMA', f'schema_{game}.sql'), ('TABLE draw', f'draw_{game}.csv'),
-                            ('MINE', f'my_work_{game}.sql')):
+        kinds = [('SCHEMA', f'schema_{game}.sql'), ('TABLE draw', f'draw_{game}.csv')]
+        if fits:                            # MINE needs the research that part 4 makes
+            kinds.append(('MINE', f'my_work_{game}.sql'))
+        for words, name in kinds:
             target = WORK / name
-            code, _, _ = bat(trial, 'DB_SAVE.bat', f'"{saved}" {words} "{target}"')
+            code, _, _ = bat(trial, 'DB_SAVE.bat', f'"{saved if fits else copy}" {words} "{target}"')
             trial.check(f'{words}: made, {target.stat().st_size if target.is_file() else 0:,} bytes',
                         code == 0 and target.is_file())
 
@@ -498,6 +521,12 @@ def one_game(game: str, elsewhere: bool) -> int:
                 trial.check('it is there', one(database, 'SELECT count(*) FROM trial_wins_named') == made)
         (WORK / 'long_query.sql').write_bytes(LONG_QUERY.replace('\n', '\r\n').encode('ascii'))
 
+    return at_the_end(trial, path, before)
+
+
+def at_the_end(trial: Trial, path: Path, before: str) -> int:
+    """The last check, whatever came before it: the owner's build is as it was (before: its SHA-256 at the start).
+    Returns the exit code."""
     trial.part('The first build, at the end')
     trial.check('the first build is byte for byte as it was', sha256(path) == before)
     trial.say(f'  the most memory this program held: {gigabytes(peak_memory())}, of '
@@ -589,11 +618,23 @@ def main(words: list) -> int:
     if not Path(WORK.anchor).is_dir() or (read_settings(TREE).role != 'DEV' and not elsewhere):
         print(f'STOP: this trial is for the DEV tree, on a PC with a drive {WORK.anchor}, unless a folder is named')
         return 2
-    if asked != 'FINISH' and (WORK / f'from_memory_{asked}.sqlite').exists():
+    if not elsewhere and asked != 'FINISH' and (WORK / f'from_memory_{asked}.sqlite').exists():
         print(f'STOP: the trial of {asked} has been run already. To run it again, first delete the folder {WORK}, and '
               f'the second build in DB if there is one; then run both games again.')
         return 2
-    WORK.mkdir(parents=True, exist_ok=True)
+    if elsewhere:                           # a new folder of this run's own, so that nothing left in it can be taken
+        try:                                # for this run's, and nothing in it can lead back into the tree (S6-R1)
+            WORK.mkdir()
+        except FileExistsError:
+            print(f'STOP: {WORK} is there already. Name a new folder: this run makes it, and uses no other. Nothing '
+                  f'was written.')
+            return 2
+        except OSError as fault:
+            print(f'STOP: {WORK} could not be made ({type(fault).__name__}: {fault}). The folder above it must be '
+                  f'there. Nothing was written.')
+            return 2
+    else:
+        WORK.mkdir(parents=True, exist_ok=True)
     try:
         return finish() if asked == 'FINISH' else one_game(asked, elsewhere)
     except db_session.DatabaseRefused as refusal:

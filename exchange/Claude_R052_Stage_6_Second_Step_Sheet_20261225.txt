@@ -75,6 +75,9 @@ The earlier, smaller databases in QA's DB folder are yours to delete when you li
 
 === PART B. PROD ON THE 3900X. NOT AUTHORISED YET. About 25 minutes ===
 
+BEFORE ANYTHING: no job running in PROD and no scheduled task about to start one. At the helper's first question, see
+that it names RELEASE_3900X_20261225_210930.zip and the target G:\a_p_r_i_r_PROD. If not, answer N and tell me.
+
 D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat
 cd /d G:\a_p_r_i_r_PROD
 Run_Reports.bat ALL
@@ -83,13 +86,15 @@ DB_BUILD.bat BOTH
 DB_QUERY.bat POWERBALL examples\05_ranking_at_a_past_draw.sql
 DB_QUERY.bat OZLOTTO examples\02_draws_in_common.sql
 
-READ THE PLAN before the second Y, as in QA: the DB files added, the manual replaced, nothing calculated again.
-STOP. Send me the plan and its ending, the last lines of Run_Reports.bat ALL, and the end of the build.
+READ THE PLAN before the second Y, as in QA: 53 DB files new, the engine the same, nothing calculated again.
+WHAT MUST BE SO AT THE END, for each game: "RANKING REPORTS NOT LOADED: 0 files of 0 draws", the five conditions
+passed, and the two questions answered. (No box is not enough by itself.) If not, stop there.
+STOP. Send me the plan and its ending, the last lines of Run_Reports.bat ALL, and the build's screen.
 
 
 === PART C. PROD ON THE i5. NOT AUTHORISED YET. About 1 hour or more ===
 
-Copy to the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer: the release ZIP named in step A2-3, and
+Copy to the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer: RELEASE_3900X_20261225_210930.zip, and
 E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\r052_trial\r052_trial.py
 Then, on the i5:
 
@@ -98,9 +103,14 @@ cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD
 Run_Reports.bat ALL
 cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD\DB
 DB_BUILD.bat BOTH
-DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py POWERBALL E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6
-DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py OZLOTTO E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6
+DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py POWERBALL E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6_POWERBALL
+DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py OZLOTTO E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6_OZLOTTO
 
 Run_Reports.bat ALL has not been timed on the i5: it will take longer than the 3900X's 4 minutes. Tell me how long.
-Do not run Run_Research.bat between the build and the two checks. Send me
-E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6\R052_REPORT_PROD.txt and the end of the build.
+Do not run Run_Research.bat between the build and the two checks. The checks make their two folders themselves: do
+not make them first. If one says its folder is there already, tell me; delete nothing.
+If a check says that the parts in memory DO NOT APPLY, that is a finding about the i5's RAM, not a fault.
+Copy r052_trial.py on the day of part C, not before: it was corrected on 25 December at 21:55 (entry 1464).
+Send me the end of the build, and these two reports:
+E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6_POWERBALL\R052_REPORT_PROD.txt
+E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6_OZLOTTO\R052_REPORT_PROD.txt

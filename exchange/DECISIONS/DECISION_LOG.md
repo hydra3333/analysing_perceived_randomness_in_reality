@@ -31932,3 +31932,46 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Waiting on him, as entry 1462 has it:** "blurb now" for the reviewer's reading (recommended), or his GO for
   part B.
 - Next numbers: EX_334 (Claude's); entry 1464; RAT-198; task T056.
+
+## 1464. THE REVIEWER: S6-1 PASS, PART B READY, PART C CONDITIONAL (S6-R1); S6-R1 CORRECTED (25 December 2026)
+
+- **The reviewer's reading** (`exchange/ChatGPT_R052_Stage_6_S6_1_And_Prod_Readiness_Review_20261225.md`, commit
+  `1a97cdab`; it read main at `dc0c04ee`, and ran nothing): **PASS** for `a97496cc`, `7ce19d99`, `31907286`, the
+  kept defaults, and the corrected release with its QA evidence. **Part B is ready for the owner's separate GO**, on
+  `RELEASE_3900X_20261225_210930.zip`. **CONDITIONAL PASS for part C alone:** S6-R1, moderate.
+- **Its answers to Claude's questions:** (a) the box and the coverage agree on an intact database; rows he edits
+  himself are outside that promise. (b) catching every exception is right for a line that only advises. (c) no
+  further check of the tree at an opening; better words at the next ordinary edit. (d) the two approvals stay apart.
+  (e) no over-engineering and no narrowing; both of Claude's own choices of entry 1461 are accepted.
+- **S6-R1, accepted by Claude as right:** `r052_trial.py`, given a work folder, accepted one that was there already,
+  took an old `first_build_<GAME>.txt` or `work_<GAME>.sqlite` in it as its own, and could so report a stale
+  measure; a link lying there could lead a write elsewhere.
+- **CORRECTED, in `exchange/CLAUDE_WEB_TOOLS/r052_trial/r052_trial.py` alone** (no released file, so no approval,
+  release or QA again):
+  - with a folder named, the program makes that folder itself, after the check that it is outside the tree, and
+    refuses one that is there already, even empty, having written nothing; it deletes nothing and tries nothing
+    again. So each game has a new folder of its own;
+  - if the copy of the database is not made, the parts that need it are not run, and it says so;
+  - if the database is too large for the PC's RAM by the design's 75 per cent, the parts in memory are said not to
+    apply, and that is no failure (the reviewer's caution);
+  - its line "reports loaded of the ... draws a report can run to" now counts those draws (it counted two more).
+- **Rehearsed under Wine, not Windows evidence** (`rehearsal_S6_R1.bat`, its output, and `planted.py`, in the same
+  folder), on a small invented DEV: a new folder for each game, 30 of 30 checks each; refused with nothing written:
+  the same folder again, a folder with an old copy and note in it (both left as they were), an empty folder, one
+  inside the tree, one whose parent is missing; planted too little RAM: 18 of 18 that apply; planted failure of the
+  copy: parts 4 to 7 not run, not all as expected. **The tree's 5,999 files outside its environment were the same,
+  by SHA-256, before and after all of it.** (Wine's launcher gives exit code 1 where the program ends with 2: tried
+  apart, the program itself gives 2.)
+- **The second step sheet:** part B names the release and the target to look for, and what must be so at the end for
+  each game (0 files of 0 draws not loaded; the five conditions; the questions answered); part C names two new
+  folders and two reports.
+- **For the next ordinary edit, with those of entry 1458, the reviewer's words:** in the box, "If you have already
+  made the missing reports since this database was built, simply run DB_BUILD.bat again. Otherwise, follow the
+  remedy below."; "missing or incomplete" where only one kind of report is absent; in the guide, that the box goes
+  by what the build recorded. **Not done now:** it would need a new approval, a release and QA for words alone.
+- **H-2 v147** (`1b943f2c`; its blurb `819ed4b8`): ratified as committed under RAT-153. SHA-256
+  `85089242203e0ecb6a676f74e7b18dd0e17b7676112c7d2155f0dba1cdabd5cf`; its blurb
+  `1a2c6b76257a40440b9262d4089f40d20a4b1ba205845f909e0c40aac9baabf4`.
+- **Waiting on the owner:** his GO for part B. Part C needs the reviewer's short recheck of S6-R1, Claude's reading
+  of part B, and his own GO.
+- Next numbers: EX_334 (Claude's); entry 1465; RAT-198; task T056.

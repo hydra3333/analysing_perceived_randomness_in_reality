@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 25 December 2026, 21:38 (entries 1116 to 1463: seven families released on 14 December; E_73 and
+**Last updated:** 25 December 2026, 21:58 (entries 1116 to 1464: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -37,9 +37,10 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   PROD by one
   `Run_Reports.bat ALL` in each tree. PART A2, DEV AND QA AGAIN, IS DONE (entry 1462): release
   `RELEASE_3900X_20261225_210930`, every report in QA, QA's databases now as whole as DEV's; the defaults of
-  `Run_Research.bat` and `Run_Reports.bat` stay, as you decided. NEXT, YOURS: the reviewer's reading of the two
-  commits ("blurb now"; recommended before PROD); then parts B, the 3900X's PROD, and C, the i5's, of
-  `exchange/Claude_R052_Stage_6_Second_Step_Sheet_20261225.txt`, each on your own GO;**
+  `Run_Research.bat` and `Run_Reports.bat` stay, as you decided. The reviewer's PASS is in (`1a97cdab`, entry 1464).
+  NEXT, YOURS: your GO for part B, the 3900X's PROD, of
+  `exchange/Claude_R052_Stage_6_Second_Step_Sheet_20261225.txt`. Part C, the i5's, waits for part B, the reviewer's
+  recheck of the measuring script (S6-R1, corrected) and your own GO;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -343,9 +344,9 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   (SHA-256 `1d1b9d880ca493464460bbb3407003fffa944407620330bb925f164b2542edef`) and its blurb beside it
   (SHA-256 `d49178879d4a1258f3f458255bf1eb3a9d3616ed5649f47422c84eaaa67f570a`).
   H-1 v137 (entry 1451) and earlier are history.
-- **For the reviewer: H-2 v146, or its later one when published** (ratified as committed under RAT-153; recorded
+- **For the reviewer: H-2 v147, or its later one when published** (ratified as committed under RAT-153; recorded
   by Claude in entry 1458; commits `11af99c3`, `3e8b41d0`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v146_20261225.md`
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v147_20261225.md`
   (SHA-256 `f699656a7aee2e6bbe294c5f36de272cb755d530a89fb5a375dfe4b391e62828`) and its blurb beside it
   (SHA-256 `fd2a2174d9da8f68d615fab2853f9b587ccfdd66fc8747813686fb564bfa195a`). H-2 v145 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
@@ -354,7 +355,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 (v146 at this writing; the present chat took over on 21 December).
+- A ChatGPT chat working from its own H-2 (v147 at this writing; the present chat took over on 21 December).
   It reads each commit from GitHub and runs nothing of the owner's; its reviews are static, checked by its own
   scratch calculations. It commits its own papers to `exchange/` and its H-2 files to `doc/HANDOVER/`; never edit
   its files. On 14 to 16 December it reviewed every specification, build and record put to it (RAT-172 to RAT-181,
@@ -381,4 +382,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1464; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1465; RAT-198; task T056. The decision log's last entry is the authority.
