@@ -2,6 +2,7 @@ R-052 STAGE 6: THE CORRECTED RELEASE (S6-1). THE SECOND STEP SHEET.
 25 December 2026. PART A2 IS AUTHORISED by the owner's word of 20:32 ("yes to re-do DEV and QA before prod"; decision
 log entry 1461). Parts B and C are not: each waits for his own GO, after Claude has read what the part before printed.
 Parts B and C below take the place of parts B and C of the first sheet (they gain Run_Reports.bat ALL).
+PART A2 WAS RUN at 21:08 (entry 1462), without step A2-5. The release is RELEASE_3900X_20261225_210930.zip.
 
 Each command stands at the left edge. Type them one at a time.
 
@@ -100,6 +101,6 @@ DB_BUILD.bat BOTH
 DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py POWERBALL E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6
 DB_PYTHON.bat E:\a_p_r_i_r\a_p_r_i_r_transfer\r052_trial.py OZLOTTO E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6
 
-Run_Reports.bat ALL has not been timed on the i5: it will take longer than the 3900X's 3 minutes. Tell me how long.
+Run_Reports.bat ALL has not been timed on the i5: it will take longer than the 3900X's 4 minutes. Tell me how long.
 Do not run Run_Research.bat between the build and the two checks. Send me
 E:\a_p_r_i_r\a_p_r_i_r_transfer\R052_STAGE_6\R052_REPORT_PROD.txt and the end of the build.

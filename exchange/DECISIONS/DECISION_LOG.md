@@ -31887,3 +31887,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   above): the new helper copied, DB approved again, a new release, QA, the box seen, `Run_Reports.bat ALL` in QA, the
   builds, and DEV. Its parts B and C replace those of the first sheet and are not authorised.
 - Next numbers: EX_334 (Claude's); entry 1462; RAT-198; task T056.
+
+## 1462. STAGE 6, PART A2, DONE: DEV AND QA ON THE CORRECTED RELEASE; ALL STAYS AS IT IS (25 December 2026)
+
+- **HIS WORDS, 21:33:** "ALL left as it is please. oops did it out of order. oh well." So `Run_Research.bat` and
+  `Run_Reports.bat` keep their defaults; entry 1461's open question is closed, and no reporting code is changed.
+- **What he ran, 21:08 to 21:31, and sent** (kept whole: `exchange/Owner_R052_Stage_6_Part_A2_20261225.txt`):
+  - helper 1, new copy: 106 variants "already flagged, unchanged"; "flagged" for the infrastructure (root files
+    `40a70edec764...`, the other four as in part A) and for the database software (52 files, `67e8d698e135...`): each
+    as told to him beforehand. His commit `692f9107` holds the two flag files alone;
+  - the release `RELEASE_3900X_20261225_210930` (root `40a70edec764...`; DB 53 files, `67e8d698e135...`);
+  - QA's plan: 1 infrastructure file, the engine the same; DB 0 new, 6 replaced (the guide, the four programs and
+    the flag), 47 already in place; the job wrote nothing; "exit code 0: clean";
+  - `Run_Reports.bat ALL` in QA, 21:11 to 21:15, about 4 minutes: 453 and 240 draws, "every report asked for is
+    made and current";
+  - `DB_BUILD.bat BOTH` in QA (6 min 39 s) and in DEV (6 min 19 s): in each game "RANKING REPORTS NOT LOADED: 0 files
+    of 0 draws", no box, the five conditions passed; example 02 in QA under five lines "matches".
+- **QA beside DEV** (`exchange/CLAUDE_WEB_TOOLS/r052_stage6_part_a2/`): POWERBALL 1,003,581,440 and 1,009,651,712
+  bytes; OZLOTTO 380,375,040 and 383,115,264. 32 of each game's 38 tables have the same number of rows, the report
+  tables now among them; the six that differ are each tree's own history (`results_version`, and five OV-1 tables:
+  DEV has four more lines).
+- **What was not done:** step A2-5, the build before the reports were made. So **the box has not been seen on
+  Windows**, only in the cloud's tests and the Wine rehearsal. Nothing in QA is the worse for it.
+- **How it can still be seen in a minute:** the box at an opening is read from the database itself, so QA's first
+  OZLOTTO database (`DB_OZLOTTO_d1714_20261225_200627238.sqlite`, of 3 draws' reports) shows it when opened by its
+  name, if he has not deleted it. Tried in the cloud: a database built by the first release's software and opened
+  by the present one says the box. The box at the end of a build comes from the same two functions.
+- **Where stage 6 stands:** parts A and A2 are done. The reviewer has not read `a97496cc` or `7ce19d99`. Claude
+  recommends that reading before either PROD; parts B and C each wait for his own GO.
+- Next numbers: EX_334 (Claude's); entry 1463; RAT-198; task T056.

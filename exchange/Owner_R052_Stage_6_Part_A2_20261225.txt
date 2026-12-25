@@ -1,0 +1,1254 @@
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV>cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality>git pull --ff-only
+Already up to date.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality>copy /Y exchange\OWNER_SCRIPTS\1_Flag_And_Release_3900X.bat D:\DELETE_ME\a_p_r_i_r_transfer\
+        1 file(s) copied.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality>D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat
+
+DEV tree : E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+Releases : D:\DELETE_ME\a_p_r_i_r_transfer
+Pull DEV and flag every ready method, the infrastructure and the database software (Make_Installable.bat ALL INFRA DB)? [Y,N]?Y
+Already up to date.
+already flagged, unchanged: E_001/FULL_HISTORY_RAW_COUNTS_V1 (fingerprint b86315c8ce9e...)
+already flagged, unchanged: E_002/RECUR_MEAN_ALL_V1 (fingerprint 6214b45fbcab...)
+already flagged, unchanged: E_002/RECUR_MEAN_LAST8_V1 (fingerprint 4a9cec6cb75c...)
+already flagged, unchanged: E_002/RECUR_MEDIAN_ALL_V1 (fingerprint 6be9053a6c02...)
+already flagged, unchanged: E_003/POLY_INTERP_W52_D4_H4_V1 (fingerprint 254c4e7eb876...)
+already flagged, unchanged: E_003/POLY_LS_W104_D3_V1 (fingerprint a6d2a46a86a5...)
+already flagged, unchanged: E_003/POLY_LS_W52_D2_V1 (fingerprint a58305b397cf...)
+already flagged, unchanged: E_003/POLY_LS_W52_D3_V1 (fingerprint 8048c8411956...)
+already flagged, unchanged: E_003/POLY_MINIMAX_W52_D2_H4_V1 (fingerprint 28a0a88c5f88...)
+already flagged, unchanged: E_003/POLY_MINIMAX_W52_D3_H4_V1 (fingerprint 6886d63d6c0f...)
+already flagged, unchanged: E_004/POLY_INTERP_W52_D4_H4_V1 (fingerprint 7a8beacf2c84...)
+already flagged, unchanged: E_004/POLY_LS_W104_D3_V1 (fingerprint a1b8fd9cbd4f...)
+already flagged, unchanged: E_004/POLY_LS_W52_D2_V1 (fingerprint 0c5e49971823...)
+already flagged, unchanged: E_004/POLY_LS_W52_D3_V1 (fingerprint 2364c3948664...)
+already flagged, unchanged: E_004/POLY_MINIMAX_W52_D2_H4_V1 (fingerprint 5ed0ebe7c41f...)
+already flagged, unchanged: E_004/POLY_MINIMAX_W52_D3_H4_V1 (fingerprint 74dffdb1bda7...)
+already flagged, unchanged: E_006/BETA_BERNOULLI_DECAY_149_150_V1 (fingerprint 11ccfd34f530...)
+already flagged, unchanged: E_006/BETA_BERNOULLI_DECAY_74_75_V1 (fingerprint e9a46254056e...)
+already flagged, unchanged: E_006/BETA_BERNOULLI_FULL_MEMORY_V1 (fingerprint 5d5bd891e3b5...)
+already flagged, unchanged: E_007/BETA_SHRINK_FULL_C52_V1 (fingerprint 7e65704752cd...)
+already flagged, unchanged: E_007/BETA_SHRINK_W104_C52_V1 (fingerprint 5745b5ebc624...)
+already flagged, unchanged: E_007/BETA_SHRINK_W52_C52_V1 (fingerprint 58a778d8a2f7...)
+already flagged, unchanged: E_008/HIER_PERIODS_P13_V1 (fingerprint f0816a702aa5...)
+already flagged, unchanged: E_008/HIER_PERIODS_P26_V1 (fingerprint 8663b7d70aa3...)
+already flagged, unchanged: E_008/HIER_PERIODS_P52_V1 (fingerprint a080214e9b68...)
+already flagged, unchanged: E_009/EXP_DECAY_18_19_V1 (fingerprint 3501ce692985...)
+already flagged, unchanged: E_009/EXP_DECAY_37_38_V1 (fingerprint 925d2a0a754b...)
+already flagged, unchanged: E_009/EXP_DECAY_5_6_V1 (fingerprint 98f2d907d7e2...)
+already flagged, unchanged: E_010/CONTRAST_S13_L104_V1 (fingerprint eeaec196b57b...)
+already flagged, unchanged: E_010/CONTRAST_S26_L208_V1 (fingerprint 1f55919b13d7...)
+already flagged, unchanged: E_010/CONTRAST_S52_FULL_V1 (fingerprint 8e58ec17af16...)
+already flagged, unchanged: E_011/BOCPD_H208_V1 (fingerprint 436b485747a4...)
+already flagged, unchanged: E_011/BOCPD_H52_V1 (fingerprint 807661ecf416...)
+already flagged, unchanged: E_012/REGIME_W1_P3_V1 (fingerprint 2cd848e48d5a...)
+already flagged, unchanged: E_012/REGIME_W8_P3_V1 (fingerprint f0b6a2fda42a...)
+already flagged, unchanged: E_013/LLT_MEMORY208_V1 (fingerprint feb8503138ef...)
+already flagged, unchanged: E_013/LLT_MEMORY52_V1 (fingerprint 82edfade6738...)
+already flagged, unchanged: E_017/HAZARD_BINS_C100_V1 (fingerprint a5ca08a0df17...)
+already flagged, unchanged: E_017/HAZARD_BINS_W208_C100_V1 (fingerprint 4067b6b0d2b7...)
+already flagged, unchanged: E_017/HAZARD_LOGAGE_SIGN_V1 (fingerprint 22f51273fe29...)
+already flagged, unchanged: E_018/MIX4_ALL_C10_V1 (fingerprint 8389f45dbe8d...)
+already flagged, unchanged: E_018/MIX4_W104_C10_V1 (fingerprint 8d79be1121a7...)
+already flagged, unchanged: E_018/MIX4_W208_C10_V1 (fingerprint 09c0b37537fe...)
+already flagged, unchanged: E_019/PERIODIC_T2_V1 (fingerprint 865f9ed5a995...)
+already flagged, unchanged: E_019/PERIODIC_T3_V1 (fingerprint 1ba83788fa3e...)
+already flagged, unchanged: E_019/PERIODIC_T4_V1 (fingerprint c8c800c336e9...)
+already flagged, unchanged: E_022/TRIGGER_LAG1_C52_V1 (fingerprint 2709cb98a4ba...)
+already flagged, unchanged: E_022/TRIGGER_LAGS4_C52_V1 (fingerprint 229958415866...)
+already flagged, unchanged: E_027/NN_OVERLAP_K12_V1 (fingerprint c03d3d7e59c6...)
+already flagged, unchanged: E_027/NN_OVERLAP_K3_V1 (fingerprint 64ad45244942...)
+already flagged, unchanged: E_028/SUMMARY_EDGE_B3_V1 (fingerprint ee2653598f25...)
+already flagged, unchanged: E_028/SUMMARY_ODD_B3_V1 (fingerprint 5d94351efd97...)
+already flagged, unchanged: E_028/SUMMARY_SUM_B3_V1 (fingerprint 214c414f3635...)
+already flagged, unchanged: E_029/FIRST_OUT_V1 (fingerprint 0c7c00db269b...)
+already flagged, unchanged: E_030/EXIT_LINK_V1 (fingerprint c7be51ef00b5...)
+already flagged, unchanged: E_031/ORDER_LAST_V1 (fingerprint b4f7447f4e0a...)
+already flagged, unchanged: E_031/ORDER_PREV_V1 (fingerprint 6d002ab70efc...)
+already flagged, unchanged: E_033/HARMONIC_OWN_FULL_V1 (fingerprint c1118b419359...)
+already flagged, unchanged: E_033/HARMONIC_OWN_W104_V1 (fingerprint 673bfc421fcf...)
+already flagged, unchanged: E_033/HARMONIC_OWN_W52_V1 (fingerprint a363eb712701...)
+already flagged, unchanged: E_035/SSA_L26_R3_FULL_V1 (fingerprint 9d600879e76d...)
+already flagged, unchanged: E_035/SSA_L52_R3_FULL_V1 (fingerprint 0698591695a4...)
+already flagged, unchanged: E_037/PARAM_SPLINE_M26_V1 (fingerprint 88301abceea6...)
+already flagged, unchanged: E_037/PARAM_SPLINE_M52_V1 (fingerprint 52d9d0f154e4...)
+already flagged, unchanged: E_037/PSPLINE_END_FULL_V1 (fingerprint 0bde080d807f...)
+already flagged, unchanged: E_037/PSPLINE_END_W104_V1 (fingerprint 6b71085face1...)
+already flagged, unchanged: E_037/PSPLINE_SLOPE_FULL_V1 (fingerprint 0090743729a3...)
+already flagged, unchanged: E_037/PSPLINE_SLOPE_W104_V1 (fingerprint 41084c2aa777...)
+already flagged, unchanged: E_040/PCO_COUPLED_HALF_RESET_V1 (fingerprint 60f2d4d00a32...)
+already flagged, unchanged: E_040/PCO_COUPLED_IDENTICAL_RESET_V1 (fingerprint 9d4057001b2f...)
+already flagged, unchanged: E_040/PCO_OWN_CLOCK_V1 (fingerprint 0214fbd3a614...)
+already flagged, unchanged: E_041/CTW_D12_V1 (fingerprint 4ed659f53702...)
+already flagged, unchanged: E_041/CTW_D8_V1 (fingerprint c25e32cb2a5a...)
+already flagged, unchanged: E_045/ANALOG_E2_K3_V1 (fingerprint ae258f553eee...)
+already flagged, unchanged: E_045/ANALOG_E3_K4_V1 (fingerprint 0e28079163dd...)
+already flagged, unchanged: E_046/SMAP_E2_GLOBAL_V1 (fingerprint 0a16d0bff5e8...)
+already flagged, unchanged: E_046/SMAP_E2_LOCAL_V1 (fingerprint 560e471eccec...)
+already flagged, unchanged: E_048/XMAP_E2_C52_V1 (fingerprint 213b551a8d32...)
+already flagged, unchanged: E_048/XMAP_E3_C52_V1 (fingerprint 785dba4094f5...)
+already flagged, unchanged: E_056/FORTUNES_DIRECT_V1 (fingerprint 8c3a43189f11...)
+already flagged, unchanged: E_056/FORTUNES_FULL_MEMORY_V1 (fingerprint 11c165edca08...)
+already flagged, unchanged: E_056/FORTUNES_MEMORY13_V1 (fingerprint 0880263b66c0...)
+already flagged, unchanged: E_056/FORTUNES_MEMORY1_V1 (fingerprint f3a7775be69c...)
+already flagged, unchanged: E_057/DPP_BALANCE_DYNAMIC_V1 (fingerprint 397b17c9a50f...)
+already flagged, unchanged: E_057/DPP_RIVALS_STATIC_V1 (fingerprint 46407e030f1b...)
+already flagged, unchanged: E_058/DBB_PILOT_WAVE_ALL_V1 (fingerprint 2e82ed66fb33...)
+already flagged, unchanged: E_059/DBB_PILOT_WAVE_W104_V1 (fingerprint a46ce4a79799...)
+already flagged, unchanged: E_059/DBB_PILOT_WAVE_W52_V1 (fingerprint 2682dfc23ae9...)
+already flagged, unchanged: E_061/DBB_LABEL_RING_K1_V1 (fingerprint ef6efe2e5573...)
+already flagged, unchanged: E_061/DBB_LABEL_RING_K3_V1 (fingerprint c9e2f63cb273...)
+already flagged, unchanged: E_072/GAP_SPLINE_FULL_V1 (fingerprint e339844d8461...)
+already flagged, unchanged: E_072/GAP_SPLINE_LAST26_V1 (fingerprint c58333f7788b...)
+already flagged, unchanged: E_073/DBB_PATH_MEMORY_STANDING_V1 (fingerprint 8398dba02f2e...)
+already flagged, unchanged: E_073/DBB_PATH_MEMORY_WAVE_AMP_V1 (fingerprint 036f322081e7...)
+already flagged, unchanged: E_073/DBB_PATH_MEMORY_WAVE_INT_V1 (fingerprint da1a254df833...)
+already flagged, unchanged: E_074/AVALANCHE_PROBE_V1 (fingerprint 369e4bba23a1...)
+already flagged, unchanged: E_075/ARROW_CIRCULATION_LATEST_V1 (fingerprint ac224993dcc3...)
+already flagged, unchanged: E_075/ARROW_CIRCULATION_V1 (fingerprint f62982d779a5...)
+already flagged, unchanged: E_075/ARROW_VORTEX_V1 (fingerprint fd3c3631e372...)
+already flagged, unchanged: E_076/REFLECT_LAST2_V1 (fingerprint a289fd1d7362...)
+already flagged, unchanged: E_076/REFLECT_LAST8_V1 (fingerprint f8bf0c275eaa...)
+already flagged, unchanged: E_076/REFLECT_WHOLE_V1 (fingerprint e19e840a1f49...)
+already flagged, unchanged: E_077/LINEAR_MEMORY52_V1 (fingerprint 8a76b5821735...)
+already flagged, unchanged: E_077/MOBIUS_BEYOND_LINEAR52_V1 (fingerprint ec1e9c5743ed...)
+already flagged, unchanged: E_077/MOBIUS_MEMORY26_V1 (fingerprint ce5fbf061be0...)
+already flagged, unchanged: E_077/MOBIUS_MEMORY52_V1 (fingerprint 054f833d8bd0...)
+flagged: the infrastructure (engine 821891e4459b..., updater 643fb965d5b3..., reporting 570792214c17..., root files 40a70edec764..., installer fe21a4515918...)
+flagged: the database software (52 files, fingerprint 67e8d698e135...)
+  For information, nothing of it approved: the owner's own list would send now: none.
+Done.
+
+The flag files now waiting to be committed (git status --short):
+ M a_p_r_i_r_DEV/DB/system/I_AM_INSTALLABLE
+ M a_p_r_i_r_DEV/src/I_AM_INSTALLABLE
+
+***********************************************************************************************************
+*                                                                                                         *
+* PAUSE HERE and start a new temporary CMD window **in the DEV root folder** so you can use git commands. *
+*                                                                                                         *
+* Commit and push the I_AM_INSTALLABLE flag files YOURSELF now, in that CMD window.                       *
+* eg                                                                                                      *
+*    git add -A .                                                                                         *
+*    git commit -m "commit installable flags"                                                             *
+*    git push                                                                                             *
+*                                                                                                         *
+* Once the git push has completed, you can close that CMD window.                                         *
+*                                                                                                         *
+***********************************************************************************************************
+
+Have you committed and pushed the I_AM_INSTALLABLE flag files, and shall the release be made now? [Y,N]?Y
+MAKE RELEASE - START - 2026-12-25 21:09 - the DEV tree at E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+Release made: D:\DELETE_ME\a_p_r_i_r_transfer\RELEASE_3900X_20261225_210930.zip
+  parts: engine 821891e4459b..., updater 643fb965d5b3..., reporting 570792214c17..., root 40a70edec764..., installer fe21a4515918...
+  methods: 106 named, 106 with their software, 0 retired in DEV
+  DB, the project's software: 53 files, fingerprint 67e8d698e135...
+  DB, the owner's files: none selected
+Next: unpack it whole into a new short folder outside every tree (in that folder: tar -xf "D:\DELETE_ME\a_p_r_i_r_transfer\RELEASE_3900X_20261225_210930.zip"), then run Install_Release.bat from the unpacked folder.
+MAKE RELEASE - END - 2026-12-25 21:09
+
+DONE: the release is in "D:\DELETE_ME\a_p_r_i_r_transfer" (named above).
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality>D:\DELETE_ME\a_p_r_i_r_transfer\2a_Update_QA_3900X.bat
+
+Release ZIP : D:\DELETE_ME\a_p_r_i_r_transfer\RELEASE_3900X_20261225_210930.zip
+Unpacked at : D:\DELETE_ME\RELEASE_3900X_20261225_210930
+Target tree : G:\a_p_r_i_r_QA
+Unpack or reuse this release, check it and show the plan for G:\a_p_r_i_r_QA? (nothing is installed yet) [Y,N]?Y
+Release RELEASE_3900X_20261225_210930: made on 3900X at 2026-12-25 21:09:30.
+  parts: engine 821891e4459b..., updater 643fb965d5b3..., reporting 570792214c17..., root 40a70edec764..., installer fe21a4515918...
+  methods: 106 named; 106 with their software; 0 retired in DEV; 0 left out (not approved as they stand in DEV, or retired and not held)
+  DB, the project's software: 53 files, fingerprint 67e8d698e135...
+  DB, the owner's files: none selected
+This checks the unpacked release against its own list and DEV's approval only: the original ZIP's SHA-256, its paths and its CRCs were not checked by this program.
+Nothing was changed.
+The release RELEASE_3900X_20261225_210930 passed its own check. This checks the unpacked release against its own list and DEV's approval only: the original ZIP's SHA-256, its paths and its CRCs were not checked by this program.
+INSTALL - START - 2026-12-25 21:10 - the release RELEASE_3900X_20261225_210930 into G:\a_p_r_i_r_QA (stage 1, this PC's own Python)
+  the tree last applied RELEASE_3900X_20261225_200216; this release is later.
+The target's environment is ready: stage 2 runs on its own Python (G:\a_p_r_i_r_QA\.venv\Scripts\python.exe).
+The release RELEASE_3900X_20261225_210930 passed its own check. This checks the unpacked release against its own list and DEV's approval only: the original ZIP's SHA-256, its paths and its CRCs were not checked by this program.
+INSTALL - stage 2 - 2026-12-25 21:10 - the release RELEASE_3900X_20261225_210930 into G:\a_p_r_i_r_QA
+  the tree last applied RELEASE_3900X_20261225_200216; this release is later.
+THE PLAN:
+  source: the release RELEASE_3900X_20261225_210930 (made on 3900X at 2026-12-25 21:09:30)
+  target: G:\a_p_r_i_r_QA: an established tree; it last applied RELEASE_3900X_20261225_200216
+  last draws in the target: POWERBALL 1597, OZLOTTO 1714
+  infrastructure: 1 files added or replaced, 0 removed. The engine is the same (only the updater, the reporting part or the root files differ): no forecast or score is made again on its account.
+  DB, the project's files: 53 files from RELEASE_3900X_20261225_210930: 0 new, 6 replaced, 47 already in place
+  DB, the owner's files: none in this release (a selection of none)
+    replace: DB_README.md
+    replace: system/db_build.py
+    replace: system/db_report_state.py
+    replace: system/db_session.py
+    replace: system/db_status.py
+    replace: system/I_AM_INSTALLABLE
+  then: the tree's own research job, without fetching. Calculated again: nothing, unless the job finds owed work.
+Shown only (--show): nothing was written.
+
+Install RELEASE_3900X_20261225_210930 into G:\a_p_r_i_r_QA now? [Y,N]?Y
+The release RELEASE_3900X_20261225_210930 passed its own check. This checks the unpacked release against its own list and DEV's approval only: the original ZIP's SHA-256, its paths and its CRCs were not checked by this program.
+INSTALL - START - 2026-12-25 21:10 - the release RELEASE_3900X_20261225_210930 into G:\a_p_r_i_r_QA (stage 1, this PC's own Python)
+  the tree last applied RELEASE_3900X_20261225_200216; this release is later.
+The target's environment is ready: stage 2 runs on its own Python (G:\a_p_r_i_r_QA\.venv\Scripts\python.exe).
+The release RELEASE_3900X_20261225_210930 passed its own check. This checks the unpacked release against its own list and DEV's approval only: the original ZIP's SHA-256, its paths and its CRCs were not checked by this program.
+INSTALL - stage 2 - 2026-12-25 21:10 - the release RELEASE_3900X_20261225_210930 into G:\a_p_r_i_r_QA
+  the tree last applied RELEASE_3900X_20261225_200216; this release is later.
+THE PLAN:
+  source: the release RELEASE_3900X_20261225_210930 (made on 3900X at 2026-12-25 21:09:30)
+  target: G:\a_p_r_i_r_QA: an established tree; it last applied RELEASE_3900X_20261225_200216
+  last draws in the target: POWERBALL 1597, OZLOTTO 1714
+  infrastructure: 1 files added or replaced, 0 removed. The engine is the same (only the updater, the reporting part or the root files differ): no forecast or score is made again on its account.
+  DB, the project's files: 53 files from RELEASE_3900X_20261225_210930: 0 new, 6 replaced, 47 already in place
+  DB, the owner's files: none in this release (a selection of none)
+    replace: DB_README.md
+    replace: system/db_build.py
+    replace: system/db_report_state.py
+    replace: system/db_session.py
+    replace: system/db_status.py
+    replace: system/I_AM_INSTALLABLE
+  then: the tree's own research job, without fetching. Calculated again: nothing, unless the job finds owed work.
+Backup made of the QA tree: T:\a_p_r_i_r_backups\QA\QA_3900X_20261225_211008_before_install.zip
+  infrastructure: 1 files added or replaced, 0 removed. The engine is the same (only the updater, the reporting part or the root files differ): no forecast or score is made again on its account.
+  DB, the project's files: 53 files from RELEASE_3900X_20261225_210930: 0 new, 6 replaced, 47 already in place
+  DB, the owner's files: none in this release (a selection of none)
+    replace: DB_README.md
+    replace: system/db_build.py
+    replace: system/db_report_state.py
+    replace: system/db_session.py
+    replace: system/db_status.py
+    replace: system/I_AM_INSTALLABLE
+The installed record names RELEASE_3900X_20261225_210930 and 106 method(s) the tree is authorised to hold.
+Now the tree's own research job (results updater left out: --no-update), under the lock held:
+RESEARCH JOB - START - 2026-12-25 21:10 - the QA tree at G:\a_p_r_i_r_QA
+About to work: POWERBALL, OZLOTTO (results updater left out: --no-update)
+WORKERS: 10 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini); job process 16856
+AVAILABLE: this Python may use 24 of 24 logical processors (the most workers: 24); 12 physical cores (12 with two or more threads) in 4 level-3 cache group(s) (3 3 3 3 cores); no die records
+REQUESTED: 10 workers on 10 physical cores: cores 0 6 3 9 1 7 4 10 2 8; per cache group 3 2 3 2; no die records; the split by die is UNVERIFIED
+APPLIED: 10 of 10 workers VERIFIED on their planned cores (processes 21868 8108 21632 25316 13568 8156 18912 14908 25184 21060)
+POWERBALL: results on file through draw 1597; 106 methods in the tree
+POWERBALL: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 453 tables, 172.2 s (longest 0.58 s, draw 1532); prevailing 2 tables, 0.7 s (longest 0.37 s, draw 1597).
+POWERBALL: finished. Results on file through draw 1597; written: 0 forecasts, 0 scores, 0 series files, 0 report files. prevailing OV-1: lines for draws 1596 to 1597; score (numerical lower bound) 0.994185673545; reference line 40: not reached
+OZLOTTO: results on file through draw 1714; 106 methods in the tree
+OZLOTTO: the OV-1 factor tables' calculation time, for the tables accepted, summed where they ran (not the job's elapsed time): exploratory 240 tables, 75.0 s (longest 0.48 s, draw 1580); prevailing 2 tables, 0.8 s (longest 0.41 s, draw 1714).
+OZLOTTO: finished. Results on file through draw 1714; written: 0 forecasts, 0 scores, 0 series files, 0 report files. prevailing OV-1: lines for draws 1713 to 1714; score (numerical lower bound) 1.007615489835; reference line 40: not reached
+Backup made: T:\a_p_r_i_r_backups\QA\QA_3900X_20261225_211105_after_job.zip
+RESEARCH JOB - END - 2026-12-25 21:11 - the QA tree at G:\a_p_r_i_r_QA
+POWERBALL: finished. Results on file through draw 1597; written: 0 forecasts, 0 scores, 0 series files, 0 report files. prevailing OV-1: lines for draws 1596 to 1597; score (numerical lower bound) 0.994185673545; reference line 40: not reached
+OZLOTTO: finished. Results on file through draw 1714; written: 0 forecasts, 0 scores, 0 series files, 0 report files. prevailing OV-1: lines for draws 1713 to 1714; score (numerical lower bound) 1.007615489835; reference line 40: not reached
+The job finished.
+INSTALL COMPLETED. The tree's job then ended with exit code 0: clean.
+
+DONE: RELEASE_3900X_20261225_210930 installed into G:\a_p_r_i_r_QA.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality>cd /d G:\a_p_r_i_r_QA
+
+G:\a_p_r_i_r_QA>run_reports ALL
+REPORTS - START - 2026-12-25 21:11 - the QA tree at G:\a_p_r_i_r_QA - ALL
+WORKERS: 10 (from ENVIRONMENT.ini); spread = auto (from ENVIRONMENT.ini); job process 7720
+AVAILABLE: this Python may use 24 of 24 logical processors (the most workers: 24); 12 physical cores (12 with two or more threads) in 4 level-3 cache group(s) (3 3 3 3 cores); no die records
+REQUESTED: 10 workers on 10 physical cores: cores 0 6 3 9 1 7 4 10 2 8; per cache group 3 2 3 2; no die records; the split by die is UNVERIFIED
+APPLIED: 10 of 10 workers VERIFIED on their planned cores (processes 8232 5456 3524 15980 7760 24064 15400 4492 8208 4292)
+POWERBALL ranking reports: 338 calculated, 333 of 453 delivered; in flight: draw 1483 0 s since handed out; draw 1488 0 s since handed out; draw 1484 0 s since handed out; draw 1485 0 s since handed out; draw 1489 0 s since handed out; draw 1490 0 s since handed out; draw 1486 0 s since handed out; draw 1487 0 s since handed out; draw 1491 0 s since handed out; draw 1492 0 s since handed out; 60 s so far.
+POWERBALL: reports made: 13138 ranking files written for 453 draws, 88 removed; 0 other report files written, 0 removed
+POWERBALL: seconds: reading 2.4, laws 69.6 (fair-law walks 84.0, summed where they ran), tables 64.5, text 182.6, CSV 118.8, workbooks 16.3, print-outs 0.3
+POWERBALL: the ranking reports' calculation time, for the draws received, summed where they were made (not the elapsed time): 453 draws, 351.0 s (longest 17.1 s, draw 1597).
+OZLOTTO: reports made: 5281 ranking files written for 240 draws, 67 removed; 0 other report files written, 0 removed
+OZLOTTO: seconds: reading 1.1, laws 25.4 (fair-law walks 37.8, summed where they ran), tables 19.1, text 49.4, CSV 40.7, workbooks 8.0, print-outs 0.2
+OZLOTTO: the ranking reports' calculation time, for the draws received, summed where they were made (not the elapsed time): 240 draws, 109.7 s (longest 8.6 s, draw 1714).
+REPORTS - END - 2026-12-25 21:15 - every report asked for is made and current.
+
+G:\a_p_r_i_r_QA>
+G:\a_p_r_i_r_QA>
+G:\a_p_r_i_r_QA>
+G:\a_p_r_i_r_QA>cd /d G:\a_p_r_i_r_QA\DB
+
+G:\a_p_r_i_r_QA\DB>DB_BUILD.bat BOTH
+DB_BUILD - START - in the QA tree G:\a_p_r_i_r_QA: a new database of POWERBALL and of OZLOTTO, each a new file in G:\a_p_r_i_r_QA\DB. No earlier database is touched. In December 2026, on the PC 3900X with 106 variants, POWERBALL took about 5 minutes and OZLOTTO about 2; both grow with the draws and the variants, and another PC may take longer.
+Started 2026-12-25 21:16:05.112.
+POWERBALL: 1 of 8, the stored science looked at: started 2026-12-25 21:16:05.461
+POWERBALL: accepted through draw 1597, with 106 variants. Building DB_POWERBALL_d1597_20261225_211608330.sqlite.
+    ended 2026-12-25 21:16:08.331; elapsed 000 00:00:02.870
+POWERBALL: 2 of 8, the results, the forecasts and the scores: started 2026-12-25 21:16:08.331
+    54 of 106 variants; 000 00:00:20.161 so far
+    ended 2026-12-25 21:16:46.682; elapsed 000 00:00:38.351
+POWERBALL: 3 of 8, the method figures and both OV-1 series: started 2026-12-25 21:16:46.682
+    ended 2026-12-25 21:17:08.250; elapsed 000 00:00:21.568
+POWERBALL: 4 of 8, the state of the ranking reports: started 2026-12-25 21:17:08.251
+    ended 2026-12-25 21:17:08.734; elapsed 000 00:00:00.483
+POWERBALL: 5 of 8, the ranking reports: started 2026-12-25 21:17:08.734
+    104 of 453 draws; 000 00:00:20.325 so far
+    139 of 453 draws; 000 00:00:40.648 so far
+    182 of 453 draws; 000 00:01:00.722 so far
+    225 of 453 draws; 000 00:01:21.077 so far
+    267 of 453 draws; 000 00:01:41.226 so far
+    308 of 453 draws; 000 00:02:01.628 so far
+    350 of 453 draws; 000 00:02:21.643 so far
+    392 of 453 draws; 000 00:02:41.758 so far
+    433 of 453 draws; 000 00:03:01.793 so far
+    ended 2026-12-25 21:20:20.302; elapsed 000 00:03:11.567
+POWERBALL: 6 of 8, the field dictionary and the build's record: started 2026-12-25 21:20:20.302
+    ended 2026-12-25 21:20:20.352; elapsed 000 00:00:00.049
+POWERBALL: 7 of 8, the checks on the complete database: started 2026-12-25 21:20:20.352
+    at check query 24 of 31, mid_rank_total_agrees_with_the_view; 000 00:00:20.016 so far
+    ended 2026-12-25 21:20:57.406; elapsed 000 00:00:37.054
+POWERBALL: 8 of 8, the file closed, checked again and named: started 2026-12-25 21:20:57.406
+    ended 2026-12-25 21:21:05.216; elapsed 000 00:00:07.809
+
+DB_BUILD - POWERBALL - A NEW DATABASE WAS BUILT
+The build's stamp: 20261225_211608330. The tree: QA, G:\a_p_r_i_r_QA, on the PC 3900X.
+The game: POWERBALL, through draw 1597, the last accepted draw (results version 6).
+The database: DB_POWERBALL_d1597_20261225_211608330.sqlite, 1,003,581,440 bytes, in G:\a_p_r_i_r_QA\DB.
+Definition version 4; loader version 1; SQLite 3.53.4.
+
+THE TIMES (by this PC's clock, for information only)
+  stage                                        started                  ended                    elapsed
+  the stored science looked at                 2026-12-25 21:16:05.461  2026-12-25 21:16:08.331  000 00:00:02.870
+  the results, the forecasts and the scores    2026-12-25 21:16:08.331  2026-12-25 21:16:46.682  000 00:00:38.351
+  the method figures and both OV-1 series      2026-12-25 21:16:46.682  2026-12-25 21:17:08.250  000 00:00:21.568
+  the state of the ranking reports             2026-12-25 21:17:08.251  2026-12-25 21:17:08.734  000 00:00:00.483
+  the ranking reports                          2026-12-25 21:17:08.734  2026-12-25 21:20:20.302  000 00:03:11.567
+  the field dictionary and the build's record  2026-12-25 21:20:20.302  2026-12-25 21:20:20.352  000 00:00:00.049
+  the checks on the complete database          2026-12-25 21:20:20.352  2026-12-25 21:20:57.406  000 00:00:37.054
+  the file closed, checked again and named     2026-12-25 21:20:57.406  2026-12-25 21:21:05.216  000 00:00:07.809
+  the whole                                    2026-12-25 21:16:05.461  2026-12-25 21:21:05.216  000 00:04:59.755
+
+RANKING REPORTS LOADED: 1,359 files of 453 draws. Each is current by this tree's report inventory and settings (held,
+    not pending, not stale, CSV switched on now) and agrees with the science on the counts checked. That is not proof
+    of where a file came from: the inventory cannot show a report left behind by a reporting run that ended while a
+    format was switched off. If that may have happened: close any open report file, complete Run_Reports.bat ALL with
+    CSV on, then DB_BUILD.bat again.
+RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 453 draws a report can run to. Everything else is loaded; the
+    science is whole.
+
+THE FIVE CONDITIONS OF ACCEPTANCE
+  1. the accepted results agree with the last line of their ledger, and every draw is valid: passed.
+  2. the science identity agrees with the files and the software and records no block, and the roster is sound:
+      passed.
+  3. the latest research job that covered this game finished it clearly at the accepted last draw: passed. The job log
+      says: POWERBALL: finished. Results on file through draw 1597; written: 0 forecasts, 0 scores, 0 series files, 0
+      report files. prevailing OV-1: lines for draws 1596 to 1597; score (numerical lower bound) 0.994185673545;
+      reference line 40: not reached
+  4. that job records no failure that bears on this game: passed.
+  5. the checks during and after loading: passed. (31 check queries, and SQLite's own two, on the complete database.
+      On the closed file, opened again: SQLite's own two once more, and the file's mark, version and build row.)
+
+INCLUDED: 106 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  E_001/FULL_HISTORY_RAW_COUNTS_V1
+  E_002/RECUR_MEAN_ALL_V1
+  E_002/RECUR_MEAN_LAST8_V1
+  E_002/RECUR_MEDIAN_ALL_V1
+  E_003/POLY_INTERP_W52_D4_H4_V1
+  E_003/POLY_LS_W104_D3_V1
+  E_003/POLY_LS_W52_D2_V1
+  E_003/POLY_LS_W52_D3_V1
+  E_003/POLY_MINIMAX_W52_D2_H4_V1
+  E_003/POLY_MINIMAX_W52_D3_H4_V1
+  E_004/POLY_INTERP_W52_D4_H4_V1
+  E_004/POLY_LS_W104_D3_V1
+  E_004/POLY_LS_W52_D2_V1
+  E_004/POLY_LS_W52_D3_V1
+  E_004/POLY_MINIMAX_W52_D2_H4_V1
+  E_004/POLY_MINIMAX_W52_D3_H4_V1
+  E_006/BETA_BERNOULLI_DECAY_149_150_V1
+  E_006/BETA_BERNOULLI_DECAY_74_75_V1
+  E_006/BETA_BERNOULLI_FULL_MEMORY_V1
+  E_007/BETA_SHRINK_FULL_C52_V1
+  E_007/BETA_SHRINK_W104_C52_V1
+  E_007/BETA_SHRINK_W52_C52_V1
+  E_008/HIER_PERIODS_P13_V1
+  E_008/HIER_PERIODS_P26_V1
+  E_008/HIER_PERIODS_P52_V1
+  E_009/EXP_DECAY_18_19_V1
+  E_009/EXP_DECAY_37_38_V1
+  E_009/EXP_DECAY_5_6_V1
+  E_010/CONTRAST_S13_L104_V1
+  E_010/CONTRAST_S26_L208_V1
+  E_010/CONTRAST_S52_FULL_V1
+  E_011/BOCPD_H208_V1
+  E_011/BOCPD_H52_V1
+  E_012/REGIME_W1_P3_V1
+  E_012/REGIME_W8_P3_V1
+  E_013/LLT_MEMORY208_V1
+  E_013/LLT_MEMORY52_V1
+  E_017/HAZARD_BINS_C100_V1
+  E_017/HAZARD_BINS_W208_C100_V1
+  E_017/HAZARD_LOGAGE_SIGN_V1
+  E_018/MIX4_ALL_C10_V1
+  E_018/MIX4_W104_C10_V1
+  E_018/MIX4_W208_C10_V1
+  E_019/PERIODIC_T2_V1
+  E_019/PERIODIC_T3_V1
+  E_019/PERIODIC_T4_V1
+  E_022/TRIGGER_LAG1_C52_V1
+  E_022/TRIGGER_LAGS4_C52_V1
+  E_027/NN_OVERLAP_K12_V1
+  E_027/NN_OVERLAP_K3_V1
+  E_028/SUMMARY_EDGE_B3_V1
+  E_028/SUMMARY_ODD_B3_V1
+  E_028/SUMMARY_SUM_B3_V1
+  E_029/FIRST_OUT_V1
+  E_030/EXIT_LINK_V1
+  E_031/ORDER_LAST_V1
+  E_031/ORDER_PREV_V1
+  E_033/HARMONIC_OWN_FULL_V1
+  E_033/HARMONIC_OWN_W104_V1
+  E_033/HARMONIC_OWN_W52_V1
+  E_035/SSA_L26_R3_FULL_V1
+  E_035/SSA_L52_R3_FULL_V1
+  E_037/PARAM_SPLINE_M26_V1
+  E_037/PARAM_SPLINE_M52_V1
+  E_037/PSPLINE_END_FULL_V1
+  E_037/PSPLINE_END_W104_V1
+  E_037/PSPLINE_SLOPE_FULL_V1
+  E_037/PSPLINE_SLOPE_W104_V1
+  E_040/PCO_COUPLED_HALF_RESET_V1
+  E_040/PCO_COUPLED_IDENTICAL_RESET_V1
+  E_040/PCO_OWN_CLOCK_V1
+  E_041/CTW_D12_V1
+  E_041/CTW_D8_V1
+  E_045/ANALOG_E2_K3_V1
+  E_045/ANALOG_E3_K4_V1
+  E_046/SMAP_E2_GLOBAL_V1
+  E_046/SMAP_E2_LOCAL_V1
+  E_048/XMAP_E2_C52_V1
+  E_048/XMAP_E3_C52_V1
+  E_056/FORTUNES_DIRECT_V1
+  E_056/FORTUNES_FULL_MEMORY_V1
+  E_056/FORTUNES_MEMORY13_V1
+  E_056/FORTUNES_MEMORY1_V1
+  E_057/DPP_BALANCE_DYNAMIC_V1
+  E_057/DPP_RIVALS_STATIC_V1
+  E_058/DBB_PILOT_WAVE_ALL_V1
+  E_059/DBB_PILOT_WAVE_W104_V1
+  E_059/DBB_PILOT_WAVE_W52_V1
+  E_061/DBB_LABEL_RING_K1_V1
+  E_061/DBB_LABEL_RING_K3_V1
+  E_072/GAP_SPLINE_FULL_V1
+  E_072/GAP_SPLINE_LAST26_V1
+  E_073/DBB_PATH_MEMORY_STANDING_V1
+  E_073/DBB_PATH_MEMORY_WAVE_AMP_V1
+  E_073/DBB_PATH_MEMORY_WAVE_INT_V1
+  E_074/AVALANCHE_PROBE_V1
+  E_075/ARROW_CIRCULATION_LATEST_V1
+  E_075/ARROW_CIRCULATION_V1
+  E_075/ARROW_VORTEX_V1
+  E_076/REFLECT_LAST2_V1
+  E_076/REFLECT_LAST8_V1
+  E_076/REFLECT_WHOLE_V1
+  E_077/LINEAR_MEMORY52_V1
+  E_077/MOBIUS_BEYOND_LINEAR52_V1
+  E_077/MOBIUS_MEMORY26_V1
+  E_077/MOBIUS_MEMORY52_V1
+
+LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  none
+
+SET ASIDE OR ONLY SHOWN
+  nothing
+
+WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN
+  nowhere: it is known for every variant
+
+THE DATABASE SOFTWARE THAT BUILT IT
+  fingerprint 67e8d698e1357b58ed93f4893f960058e832233a985c51810a3c02adadc9a601 over 52 files; installed from the
+      release RELEASE_3900X_20261225_210930, and checked against its record.
+  It fits this tree's reporting part: the reports' columns are the definition's, and each reviewed function tried gave
+      its known answer.
+
+THE SETTINGS IN FORCE
+  while loading: foreign_keys 1, recursive_triggers 1, journal_mode off, synchronous 0; double-quoted strings refused.
+  the closed file, opened again read-only: foreign_keys 0, recursive_triggers 0, journal_mode delete, synchronous 2.
+      (Foreign keys and recursive triggers are settings of a connection, never of a file: the supplied tools and the
+      shell's start-up file switch them on at every opening.)
+
+THE ROWS OF EACH TABLE
+  build                          1
+  game                           1
+  barrel                         2
+  main_hit_chance                8
+  division                       9
+  measure                       40
+  sort                          55
+  event                         14
+  results_version                6
+  draw                         455
+  drawn_number               3,632
+  variant                      106
+  variant_game                 212
+  forecast                  40,086
+  forecast_number        2,204,730
+  ticket_number            641,376
+  scoring                   39,980
+  ticket_result             79,960
+  method_draw_figure        79,960
+  report_inventory               1
+  report_setting                58
+  report_endpoint              455
+  report_coverage            1,365
+  track_ranking                453
+  track_result              79,960
+  method_ranking               453
+  method_result             39,980
+  hit_rate               1,119,440
+  ov1_series                     2
+  ov1_lambda                    12
+  ov1_line                     455
+  ov1_log                    2,730
+  ov1_weight                15,925
+  ov1_member                40,190
+  ov1_computed_in              455
+  source_file                  218
+  supplied_object               55
+  dictionary                 1,231
+
+Your research in an earlier database is still there, in that file. To carry it over: DB_SAVE.bat <the old database>
+    MINE my_work.sql, then DB_QUERY.bat <this one> my_work.sql.
+
+OZLOTTO: 1 of 8, the stored science looked at: started 2026-12-25 21:21:05.292
+OZLOTTO: accepted through draw 1714, with 106 variants. Building DB_OZLOTTO_d1714_20261225_212106389.sqlite.
+    ended 2026-12-25 21:21:06.390; elapsed 000 00:00:01.098
+OZLOTTO: 2 of 8, the results, the forecasts and the scores: started 2026-12-25 21:21:06.390
+    ended 2026-12-25 21:21:18.981; elapsed 000 00:00:12.592
+OZLOTTO: 3 of 8, the method figures and both OV-1 series: started 2026-12-25 21:21:18.982
+    ended 2026-12-25 21:21:25.460; elapsed 000 00:00:06.478
+OZLOTTO: 4 of 8, the state of the ranking reports: started 2026-12-25 21:21:25.460
+    ended 2026-12-25 21:21:25.651; elapsed 000 00:00:00.190
+OZLOTTO: 5 of 8, the ranking reports: started 2026-12-25 21:21:25.651
+    126 of 240 draws; 000 00:00:20.329 so far
+    180 of 240 draws; 000 00:00:40.366 so far
+    238 of 240 draws; 000 00:01:00.724 so far
+    ended 2026-12-25 21:22:27.108; elapsed 000 00:01:01.457
+OZLOTTO: 6 of 8, the field dictionary and the build's record: started 2026-12-25 21:22:27.108
+    ended 2026-12-25 21:22:27.148; elapsed 000 00:00:00.040
+OZLOTTO: 7 of 8, the checks on the complete database: started 2026-12-25 21:22:27.148
+    ended 2026-12-25 21:22:41.124; elapsed 000 00:00:13.975
+OZLOTTO: 8 of 8, the file closed, checked again and named: started 2026-12-25 21:22:41.124
+    ended 2026-12-25 21:22:43.736; elapsed 000 00:00:02.612
+
+DB_BUILD - OZLOTTO - A NEW DATABASE WAS BUILT
+The build's stamp: 20261225_212106389. The tree: QA, G:\a_p_r_i_r_QA, on the PC 3900X.
+The game: OZLOTTO, through draw 1714, the last accepted draw (results version 6).
+The database: DB_OZLOTTO_d1714_20261225_212106389.sqlite, 380,375,040 bytes, in G:\a_p_r_i_r_QA\DB.
+Definition version 4; loader version 1; SQLite 3.53.4.
+
+THE TIMES (by this PC's clock, for information only)
+  stage                                        started                  ended                    elapsed
+  the stored science looked at                 2026-12-25 21:21:05.292  2026-12-25 21:21:06.390  000 00:00:01.098
+  the results, the forecasts and the scores    2026-12-25 21:21:06.390  2026-12-25 21:21:18.981  000 00:00:12.592
+  the method figures and both OV-1 series      2026-12-25 21:21:18.982  2026-12-25 21:21:25.460  000 00:00:06.478
+  the state of the ranking reports             2026-12-25 21:21:25.460  2026-12-25 21:21:25.651  000 00:00:00.190
+  the ranking reports                          2026-12-25 21:21:25.651  2026-12-25 21:22:27.108  000 00:01:01.457
+  the field dictionary and the build's record  2026-12-25 21:22:27.108  2026-12-25 21:22:27.148  000 00:00:00.040
+  the checks on the complete database          2026-12-25 21:22:27.148  2026-12-25 21:22:41.124  000 00:00:13.975
+  the file closed, checked again and named     2026-12-25 21:22:41.124  2026-12-25 21:22:43.736  000 00:00:02.612
+  the whole                                    2026-12-25 21:21:05.292  2026-12-25 21:22:43.737  000 00:01:38.445
+
+RANKING REPORTS LOADED: 720 files of 240 draws. Each is current by this tree's report inventory and settings (held,
+    not pending, not stale, CSV switched on now) and agrees with the science on the counts checked. That is not proof
+    of where a file came from: the inventory cannot show a report left behind by a reporting run that ended while a
+    format was switched off. If that may have happened: close any open report file, complete Run_Reports.bat ALL with
+    CSV on, then DB_BUILD.bat again.
+RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 240 draws a report can run to. Everything else is loaded; the
+    science is whole.
+
+THE FIVE CONDITIONS OF ACCEPTANCE
+  1. the accepted results agree with the last line of their ledger, and every draw is valid: passed.
+  2. the science identity agrees with the files and the software and records no block, and the roster is sound:
+      passed.
+  3. the latest research job that covered this game finished it clearly at the accepted last draw: passed. The job log
+      says: OZLOTTO: finished. Results on file through draw 1714; written: 0 forecasts, 0 scores, 0 series files, 0
+      report files. prevailing OV-1: lines for draws 1713 to 1714; score (numerical lower bound) 1.007615489835;
+      reference line 40: not reached
+  4. that job records no failure that bears on this game: passed.
+  5. the checks during and after loading: passed. (31 check queries, and SQLite's own two, on the complete database.
+      On the closed file, opened again: SQLite's own two once more, and the file's mark, version and build row.)
+
+INCLUDED: 106 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  E_001/FULL_HISTORY_RAW_COUNTS_V1
+  E_002/RECUR_MEAN_ALL_V1
+  E_002/RECUR_MEAN_LAST8_V1
+  E_002/RECUR_MEDIAN_ALL_V1
+  E_003/POLY_INTERP_W52_D4_H4_V1
+  E_003/POLY_LS_W104_D3_V1
+  E_003/POLY_LS_W52_D2_V1
+  E_003/POLY_LS_W52_D3_V1
+  E_003/POLY_MINIMAX_W52_D2_H4_V1
+  E_003/POLY_MINIMAX_W52_D3_H4_V1
+  E_004/POLY_INTERP_W52_D4_H4_V1
+  E_004/POLY_LS_W104_D3_V1
+  E_004/POLY_LS_W52_D2_V1
+  E_004/POLY_LS_W52_D3_V1
+  E_004/POLY_MINIMAX_W52_D2_H4_V1
+  E_004/POLY_MINIMAX_W52_D3_H4_V1
+  E_006/BETA_BERNOULLI_DECAY_149_150_V1
+  E_006/BETA_BERNOULLI_DECAY_74_75_V1
+  E_006/BETA_BERNOULLI_FULL_MEMORY_V1
+  E_007/BETA_SHRINK_FULL_C52_V1
+  E_007/BETA_SHRINK_W104_C52_V1
+  E_007/BETA_SHRINK_W52_C52_V1
+  E_008/HIER_PERIODS_P13_V1
+  E_008/HIER_PERIODS_P26_V1
+  E_008/HIER_PERIODS_P52_V1
+  E_009/EXP_DECAY_18_19_V1
+  E_009/EXP_DECAY_37_38_V1
+  E_009/EXP_DECAY_5_6_V1
+  E_010/CONTRAST_S13_L104_V1
+  E_010/CONTRAST_S26_L208_V1
+  E_010/CONTRAST_S52_FULL_V1
+  E_011/BOCPD_H208_V1
+  E_011/BOCPD_H52_V1
+  E_012/REGIME_W1_P3_V1
+  E_012/REGIME_W8_P3_V1
+  E_013/LLT_MEMORY208_V1
+  E_013/LLT_MEMORY52_V1
+  E_017/HAZARD_BINS_C100_V1
+  E_017/HAZARD_BINS_W208_C100_V1
+  E_017/HAZARD_LOGAGE_SIGN_V1
+  E_018/MIX4_ALL_C10_V1
+  E_018/MIX4_W104_C10_V1
+  E_018/MIX4_W208_C10_V1
+  E_019/PERIODIC_T2_V1
+  E_019/PERIODIC_T3_V1
+  E_019/PERIODIC_T4_V1
+  E_022/TRIGGER_LAG1_C52_V1
+  E_022/TRIGGER_LAGS4_C52_V1
+  E_027/NN_OVERLAP_K12_V1
+  E_027/NN_OVERLAP_K3_V1
+  E_028/SUMMARY_EDGE_B3_V1
+  E_028/SUMMARY_ODD_B3_V1
+  E_028/SUMMARY_SUM_B3_V1
+  E_029/FIRST_OUT_V1
+  E_030/EXIT_LINK_V1
+  E_031/ORDER_LAST_V1
+  E_031/ORDER_PREV_V1
+  E_033/HARMONIC_OWN_FULL_V1
+  E_033/HARMONIC_OWN_W104_V1
+  E_033/HARMONIC_OWN_W52_V1
+  E_035/SSA_L26_R3_FULL_V1
+  E_035/SSA_L52_R3_FULL_V1
+  E_037/PARAM_SPLINE_M26_V1
+  E_037/PARAM_SPLINE_M52_V1
+  E_037/PSPLINE_END_FULL_V1
+  E_037/PSPLINE_END_W104_V1
+  E_037/PSPLINE_SLOPE_FULL_V1
+  E_037/PSPLINE_SLOPE_W104_V1
+  E_040/PCO_COUPLED_HALF_RESET_V1
+  E_040/PCO_COUPLED_IDENTICAL_RESET_V1
+  E_040/PCO_OWN_CLOCK_V1
+  E_041/CTW_D12_V1
+  E_041/CTW_D8_V1
+  E_045/ANALOG_E2_K3_V1
+  E_045/ANALOG_E3_K4_V1
+  E_046/SMAP_E2_GLOBAL_V1
+  E_046/SMAP_E2_LOCAL_V1
+  E_048/XMAP_E2_C52_V1
+  E_048/XMAP_E3_C52_V1
+  E_056/FORTUNES_DIRECT_V1
+  E_056/FORTUNES_FULL_MEMORY_V1
+  E_056/FORTUNES_MEMORY13_V1
+  E_056/FORTUNES_MEMORY1_V1
+  E_057/DPP_BALANCE_DYNAMIC_V1
+  E_057/DPP_RIVALS_STATIC_V1
+  E_058/DBB_PILOT_WAVE_ALL_V1
+  E_059/DBB_PILOT_WAVE_W104_V1
+  E_059/DBB_PILOT_WAVE_W52_V1
+  E_061/DBB_LABEL_RING_K1_V1
+  E_061/DBB_LABEL_RING_K3_V1
+  E_072/GAP_SPLINE_FULL_V1
+  E_072/GAP_SPLINE_LAST26_V1
+  E_073/DBB_PATH_MEMORY_STANDING_V1
+  E_073/DBB_PATH_MEMORY_WAVE_AMP_V1
+  E_073/DBB_PATH_MEMORY_WAVE_INT_V1
+  E_074/AVALANCHE_PROBE_V1
+  E_075/ARROW_CIRCULATION_LATEST_V1
+  E_075/ARROW_CIRCULATION_V1
+  E_075/ARROW_VORTEX_V1
+  E_076/REFLECT_LAST2_V1
+  E_076/REFLECT_LAST8_V1
+  E_076/REFLECT_WHOLE_V1
+  E_077/LINEAR_MEMORY52_V1
+  E_077/MOBIUS_BEYOND_LINEAR52_V1
+  E_077/MOBIUS_MEMORY26_V1
+  E_077/MOBIUS_MEMORY52_V1
+
+LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  none
+
+SET ASIDE OR ONLY SHOWN
+  nothing
+
+WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN
+  nowhere: it is known for every variant
+
+THE DATABASE SOFTWARE THAT BUILT IT
+  fingerprint 67e8d698e1357b58ed93f4893f960058e832233a985c51810a3c02adadc9a601 over 52 files; installed from the
+      release RELEASE_3900X_20261225_210930, and checked against its record.
+  It fits this tree's reporting part: the reports' columns are the definition's, and each reviewed function tried gave
+      its known answer.
+
+THE SETTINGS IN FORCE
+  while loading: foreign_keys 1, recursive_triggers 1, journal_mode off, synchronous 0; double-quoted strings refused.
+  the closed file, opened again read-only: foreign_keys 0, recursive_triggers 0, journal_mode delete, synchronous 2.
+      (Foreign keys and recursive triggers are settings of a connection, never of a file: the supplied tools and the
+      shell's start-up file switch them on at every opening.)
+
+THE ROWS OF EACH TABLE
+  build                          1
+  game                           1
+  barrel                         1
+  main_hit_chance                8
+  division                       7
+  measure                       28
+  sort                          36
+  event                         11
+  results_version                6
+  draw                         242
+  drawn_number               2,410
+  variant                      106
+  variant_game                 212
+  forecast                  17,508
+  forecast_number          822,876
+  ticket_number            245,112
+  scoring                   17,402
+  ticket_result             34,804
+  method_draw_figure        17,402
+  report_inventory               1
+  report_setting                39
+  report_endpoint              242
+  report_coverage              726
+  track_ranking                240
+  track_result              34,804
+  method_ranking               240
+  method_result             17,402
+  hit_rate                 382,844
+  ov1_series                     2
+  ov1_lambda                    12
+  ov1_line                     242
+  ov1_log                    1,452
+  ov1_weight                11,374
+  ov1_member                17,597
+  ov1_computed_in              242
+  source_file                  218
+  supplied_object               55
+  dictionary                   990
+
+Your research in an earlier database is still there, in that file. To carry it over: DB_SAVE.bat <the old database>
+    MINE my_work.sql, then DB_QUERY.bat <this one> my_work.sql.
+
+POWERBALL: built: DB_POWERBALL_d1597_20261225_211608330.sqlite; its report: DB_POWERBALL_d1597_20261225_211608330.build_report.txt
+OZLOTTO: built: DB_OZLOTTO_d1714_20261225_212106389.sqlite; its report: DB_OZLOTTO_d1714_20261225_212106389.build_report.txt
+Started 2026-12-25 21:16:05.112; ended 2026-12-25 21:22:43.780; elapsed 000 00:06:38.668.
+DB_BUILD - END - every database asked for was built.
+
+G:\a_p_r_i_r_QA\DB>DB_QUERY.bat OZLOTTO examples\02_draws_in_common.sql
+DB_OZLOTTO_d1714_20261225_212106389.sqlite   (the latest OZLOTTO database in DB, by the stamp in its name; in
+    G:\a_p_r_i_r_QA\DB)
+  built 20261225_212106389 in QA at G:\a_p_r_i_r_QA: OZLOTTO through draw 1714
+  against this tree now (QA, G:\a_p_r_i_r_QA):
+    accepted results   matches
+    science identity   matches
+    report inventory   matches
+    reporting part     matches
+    database software  matches
+DB_QUERY - START - G:\a_p_r_i_r_QA\DB\examples\02_draws_in_common.sql
+Started 2026-12-25 21:24:33.714.
++------------+--------------------------------------+------------------------------+-------+------------+-----------+
+| scored_for | track_a                              | track_b                      | draws | first_draw | last_draw |
++------------+--------------------------------------+------------------------------+-------+------------+-----------+
+| both       | E_001/FULL_HISTORY_RAW_COUNTS_V1 TOP | E_077/MOBIUS_MEMORY52_V1 TOP |   137 |       1578 |      1714 |
+| only A     | E_001/FULL_HISTORY_RAW_COUNTS_V1 TOP | E_077/MOBIUS_MEMORY52_V1 TOP |   103 |       1475 |      1577 |
++------------+--------------------------------------+------------------------------+-------+------------+-----------+
+2 rows
+  statement 1: elapsed 000 00:00:00.002
+1 statement run; nothing in the database was changed.
+Started 2026-12-25 21:24:33.714; ended 2026-12-25 21:24:34.309; elapsed 000 00:00:00.595.
+DB_QUERY - END - done.
+
+G:\a_p_r_i_r_QA\DB>cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB>DB_BUILD.bat BOTH
+DB_BUILD - START - in the DEV tree E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV: a new database of POWERBALL and of OZLOTTO, each a new file in E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB. No earlier database is touched. In December 2026, on the PC 3900X with 106 variants, POWERBALL took about 5 minutes and OZLOTTO about 2; both grow with the draws and the variants, and another PC may take longer.
+Started 2026-12-25 21:25:07.317.
+POWERBALL: 1 of 8, the stored science looked at: started 2026-12-25 21:25:07.534
+POWERBALL: accepted through draw 1597, with 106 variants. Building DB_POWERBALL_d1597_20261225_212510055.sqlite.
+    ended 2026-12-25 21:25:10.056; elapsed 000 00:00:02.522
+POWERBALL: 2 of 8, the results, the forecasts and the scores: started 2026-12-25 21:25:10.056
+    60 of 106 variants; 000 00:00:20.312 so far
+    ended 2026-12-25 21:25:46.097; elapsed 000 00:00:36.041
+POWERBALL: 3 of 8, the method figures and both OV-1 series: started 2026-12-25 21:25:46.098
+    ended 2026-12-25 21:26:07.320; elapsed 000 00:00:21.222
+POWERBALL: 4 of 8, the state of the ranking reports: started 2026-12-25 21:26:07.320
+    ended 2026-12-25 21:26:07.777; elapsed 000 00:00:00.457
+POWERBALL: 5 of 8, the ranking reports: started 2026-12-25 21:26:07.778
+    117 of 453 draws; 000 00:00:20.170 so far
+    161 of 453 draws; 000 00:00:40.182 so far
+    206 of 453 draws; 000 00:01:00.431 so far
+    250 of 453 draws; 000 00:01:20.669 so far
+    294 of 453 draws; 000 00:01:40.949 so far
+    336 of 453 draws; 000 00:02:00.953 so far
+    380 of 453 draws; 000 00:02:21.345 so far
+    424 of 453 draws; 000 00:02:41.741 so far
+    ended 2026-12-25 21:29:03.256; elapsed 000 00:02:55.478
+POWERBALL: 6 of 8, the field dictionary and the build's record: started 2026-12-25 21:29:03.256
+    ended 2026-12-25 21:29:03.307; elapsed 000 00:00:00.051
+POWERBALL: 7 of 8, the checks on the complete database: started 2026-12-25 21:29:03.307
+    at check query 24 of 31, mid_rank_total_agrees_with_the_view; 000 00:00:20.011 so far
+    ended 2026-12-25 21:29:40.836; elapsed 000 00:00:37.528
+POWERBALL: 8 of 8, the file closed, checked again and named: started 2026-12-25 21:29:40.836
+    ended 2026-12-25 21:29:48.737; elapsed 000 00:00:07.901
+
+DB_BUILD - POWERBALL - A NEW DATABASE WAS BUILT
+The build's stamp: 20261225_212510055. The tree: DEV,
+    E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV, on the PC 3900X.
+The game: POWERBALL, through draw 1597, the last accepted draw (results version 8).
+The database: DB_POWERBALL_d1597_20261225_212510055.sqlite, 1,009,651,712 bytes, in
+    E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB.
+Definition version 4; loader version 1; SQLite 3.53.4.
+
+THE TIMES (by this PC's clock, for information only)
+  stage                                        started                  ended                    elapsed
+  the stored science looked at                 2026-12-25 21:25:07.534  2026-12-25 21:25:10.056  000 00:00:02.522
+  the results, the forecasts and the scores    2026-12-25 21:25:10.056  2026-12-25 21:25:46.097  000 00:00:36.041
+  the method figures and both OV-1 series      2026-12-25 21:25:46.098  2026-12-25 21:26:07.320  000 00:00:21.222
+  the state of the ranking reports             2026-12-25 21:26:07.320  2026-12-25 21:26:07.777  000 00:00:00.457
+  the ranking reports                          2026-12-25 21:26:07.778  2026-12-25 21:29:03.256  000 00:02:55.478
+  the field dictionary and the build's record  2026-12-25 21:29:03.256  2026-12-25 21:29:03.307  000 00:00:00.051
+  the checks on the complete database          2026-12-25 21:29:03.307  2026-12-25 21:29:40.836  000 00:00:37.528
+  the file closed, checked again and named     2026-12-25 21:29:40.836  2026-12-25 21:29:48.737  000 00:00:07.901
+  the whole                                    2026-12-25 21:25:07.534  2026-12-25 21:29:48.738  000 00:04:41.204
+
+RANKING REPORTS LOADED: 1,359 files of 453 draws. Each is current by this tree's report inventory and settings (held,
+    not pending, not stale, CSV switched on now) and agrees with the science on the counts checked. That is not proof
+    of where a file came from: the inventory cannot show a report left behind by a reporting run that ended while a
+    format was switched off. If that may have happened: close any open report file, complete Run_Reports.bat ALL with
+    CSV on, then DB_BUILD.bat again.
+RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 453 draws a report can run to. Everything else is loaded; the
+    science is whole.
+
+THE FIVE CONDITIONS OF ACCEPTANCE
+  1. the accepted results agree with the last line of their ledger, and every draw is valid: passed.
+  2. the science identity agrees with the files and the software and records no block, and the roster is sound:
+      passed.
+  3. the latest research job that covered this game finished it clearly at the accepted last draw: passed. The job log
+      says: POWERBALL: finished. Results on file through draw 1597; written: 106 forecasts, 106 scores, 2 series
+      files, 38 report files. prevailing OV-1: lines for draws 1592 to 1597; score (numerical lower bound)
+      1.173706293799; reference line 40: not reached
+  4. that job records no failure that bears on this game: passed.
+  5. the checks during and after loading: passed. (31 check queries, and SQLite's own two, on the complete database.
+      On the closed file, opened again: SQLite's own two once more, and the file's mark, version and build row.)
+
+INCLUDED: 106 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  E_001/FULL_HISTORY_RAW_COUNTS_V1
+  E_002/RECUR_MEAN_ALL_V1
+  E_002/RECUR_MEAN_LAST8_V1
+  E_002/RECUR_MEDIAN_ALL_V1
+  E_003/POLY_INTERP_W52_D4_H4_V1
+  E_003/POLY_LS_W104_D3_V1
+  E_003/POLY_LS_W52_D2_V1
+  E_003/POLY_LS_W52_D3_V1
+  E_003/POLY_MINIMAX_W52_D2_H4_V1
+  E_003/POLY_MINIMAX_W52_D3_H4_V1
+  E_004/POLY_INTERP_W52_D4_H4_V1
+  E_004/POLY_LS_W104_D3_V1
+  E_004/POLY_LS_W52_D2_V1
+  E_004/POLY_LS_W52_D3_V1
+  E_004/POLY_MINIMAX_W52_D2_H4_V1
+  E_004/POLY_MINIMAX_W52_D3_H4_V1
+  E_006/BETA_BERNOULLI_DECAY_149_150_V1
+  E_006/BETA_BERNOULLI_DECAY_74_75_V1
+  E_006/BETA_BERNOULLI_FULL_MEMORY_V1
+  E_007/BETA_SHRINK_FULL_C52_V1
+  E_007/BETA_SHRINK_W104_C52_V1
+  E_007/BETA_SHRINK_W52_C52_V1
+  E_008/HIER_PERIODS_P13_V1
+  E_008/HIER_PERIODS_P26_V1
+  E_008/HIER_PERIODS_P52_V1
+  E_009/EXP_DECAY_18_19_V1
+  E_009/EXP_DECAY_37_38_V1
+  E_009/EXP_DECAY_5_6_V1
+  E_010/CONTRAST_S13_L104_V1
+  E_010/CONTRAST_S26_L208_V1
+  E_010/CONTRAST_S52_FULL_V1
+  E_011/BOCPD_H208_V1
+  E_011/BOCPD_H52_V1
+  E_012/REGIME_W1_P3_V1
+  E_012/REGIME_W8_P3_V1
+  E_013/LLT_MEMORY208_V1
+  E_013/LLT_MEMORY52_V1
+  E_017/HAZARD_BINS_C100_V1
+  E_017/HAZARD_BINS_W208_C100_V1
+  E_017/HAZARD_LOGAGE_SIGN_V1
+  E_018/MIX4_ALL_C10_V1
+  E_018/MIX4_W104_C10_V1
+  E_018/MIX4_W208_C10_V1
+  E_019/PERIODIC_T2_V1
+  E_019/PERIODIC_T3_V1
+  E_019/PERIODIC_T4_V1
+  E_022/TRIGGER_LAG1_C52_V1
+  E_022/TRIGGER_LAGS4_C52_V1
+  E_027/NN_OVERLAP_K12_V1
+  E_027/NN_OVERLAP_K3_V1
+  E_028/SUMMARY_EDGE_B3_V1
+  E_028/SUMMARY_ODD_B3_V1
+  E_028/SUMMARY_SUM_B3_V1
+  E_029/FIRST_OUT_V1
+  E_030/EXIT_LINK_V1
+  E_031/ORDER_LAST_V1
+  E_031/ORDER_PREV_V1
+  E_033/HARMONIC_OWN_FULL_V1
+  E_033/HARMONIC_OWN_W104_V1
+  E_033/HARMONIC_OWN_W52_V1
+  E_035/SSA_L26_R3_FULL_V1
+  E_035/SSA_L52_R3_FULL_V1
+  E_037/PARAM_SPLINE_M26_V1
+  E_037/PARAM_SPLINE_M52_V1
+  E_037/PSPLINE_END_FULL_V1
+  E_037/PSPLINE_END_W104_V1
+  E_037/PSPLINE_SLOPE_FULL_V1
+  E_037/PSPLINE_SLOPE_W104_V1
+  E_040/PCO_COUPLED_HALF_RESET_V1
+  E_040/PCO_COUPLED_IDENTICAL_RESET_V1
+  E_040/PCO_OWN_CLOCK_V1
+  E_041/CTW_D12_V1
+  E_041/CTW_D8_V1
+  E_045/ANALOG_E2_K3_V1
+  E_045/ANALOG_E3_K4_V1
+  E_046/SMAP_E2_GLOBAL_V1
+  E_046/SMAP_E2_LOCAL_V1
+  E_048/XMAP_E2_C52_V1
+  E_048/XMAP_E3_C52_V1
+  E_056/FORTUNES_DIRECT_V1
+  E_056/FORTUNES_FULL_MEMORY_V1
+  E_056/FORTUNES_MEMORY13_V1
+  E_056/FORTUNES_MEMORY1_V1
+  E_057/DPP_BALANCE_DYNAMIC_V1
+  E_057/DPP_RIVALS_STATIC_V1
+  E_058/DBB_PILOT_WAVE_ALL_V1
+  E_059/DBB_PILOT_WAVE_W104_V1
+  E_059/DBB_PILOT_WAVE_W52_V1
+  E_061/DBB_LABEL_RING_K1_V1
+  E_061/DBB_LABEL_RING_K3_V1
+  E_072/GAP_SPLINE_FULL_V1
+  E_072/GAP_SPLINE_LAST26_V1
+  E_073/DBB_PATH_MEMORY_STANDING_V1
+  E_073/DBB_PATH_MEMORY_WAVE_AMP_V1
+  E_073/DBB_PATH_MEMORY_WAVE_INT_V1
+  E_074/AVALANCHE_PROBE_V1
+  E_075/ARROW_CIRCULATION_LATEST_V1
+  E_075/ARROW_CIRCULATION_V1
+  E_075/ARROW_VORTEX_V1
+  E_076/REFLECT_LAST2_V1
+  E_076/REFLECT_LAST8_V1
+  E_076/REFLECT_WHOLE_V1
+  E_077/LINEAR_MEMORY52_V1
+  E_077/MOBIUS_BEYOND_LINEAR52_V1
+  E_077/MOBIUS_MEMORY26_V1
+  E_077/MOBIUS_MEMORY52_V1
+
+LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  none
+
+SET ASIDE OR ONLY SHOWN
+  nothing
+
+WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN
+  nowhere: it is known for every variant
+
+THE DATABASE SOFTWARE THAT BUILT IT
+  fingerprint 67e8d698e1357b58ed93f4893f960058e832233a985c51810a3c02adadc9a601 over 52 files; DEV's working files as
+      they stand, approved or not.
+  It fits this tree's reporting part: the reports' columns are the definition's, and each reviewed function tried gave
+      its known answer.
+
+THE SETTINGS IN FORCE
+  while loading: foreign_keys 1, recursive_triggers 1, journal_mode off, synchronous 0; double-quoted strings refused.
+  the closed file, opened again read-only: foreign_keys 0, recursive_triggers 0, journal_mode delete, synchronous 2.
+      (Foreign keys and recursive triggers are settings of a connection, never of a file: the supplied tools and the
+      shell's start-up file switch them on at every opening.)
+
+THE ROWS OF EACH TABLE
+  build                          1
+  game                           1
+  barrel                         2
+  main_hit_chance                8
+  division                       9
+  measure                       40
+  sort                          55
+  event                         14
+  results_version                8
+  draw                         455
+  drawn_number               3,632
+  variant                      106
+  variant_game                 212
+  forecast                  40,086
+  forecast_number        2,204,730
+  ticket_number            641,376
+  scoring                   39,980
+  ticket_result             79,960
+  method_draw_figure        79,960
+  report_inventory               1
+  report_setting                58
+  report_endpoint              455
+  report_coverage            1,365
+  track_ranking                453
+  track_result              79,960
+  method_ranking               453
+  method_result             39,980
+  hit_rate               1,119,440
+  ov1_series                     2
+  ov1_lambda                    12
+  ov1_line                     459
+  ov1_log                    2,754
+  ov1_weight                16,065
+  ov1_member                40,398
+  ov1_computed_in              459
+  source_file                  218
+  supplied_object               55
+  dictionary                 1,231
+
+Your research in an earlier database is still there, in that file. To carry it over: DB_SAVE.bat <the old database>
+    MINE my_work.sql, then DB_QUERY.bat <this one> my_work.sql.
+
+OZLOTTO: 1 of 8, the stored science looked at: started 2026-12-25 21:29:48.806
+OZLOTTO: accepted through draw 1714, with 106 variants. Building DB_OZLOTTO_d1714_20261225_212949920.sqlite.
+    ended 2026-12-25 21:29:49.920; elapsed 000 00:00:01.114
+OZLOTTO: 2 of 8, the results, the forecasts and the scores: started 2026-12-25 21:29:49.921
+    ended 2026-12-25 21:30:03.299; elapsed 000 00:00:13.378
+OZLOTTO: 3 of 8, the method figures and both OV-1 series: started 2026-12-25 21:30:03.299
+    ended 2026-12-25 21:30:09.801; elapsed 000 00:00:06.501
+OZLOTTO: 4 of 8, the state of the ranking reports: started 2026-12-25 21:30:09.801
+    ended 2026-12-25 21:30:09.983; elapsed 000 00:00:00.182
+OZLOTTO: 5 of 8, the ranking reports: started 2026-12-25 21:30:09.984
+    129 of 240 draws; 000 00:00:20.336 so far
+    186 of 240 draws; 000 00:00:40.503 so far
+    ended 2026-12-25 21:31:10.380; elapsed 000 00:01:00.397
+OZLOTTO: 6 of 8, the field dictionary and the build's record: started 2026-12-25 21:31:10.381
+    ended 2026-12-25 21:31:10.421; elapsed 000 00:00:00.040
+OZLOTTO: 7 of 8, the checks on the complete database: started 2026-12-25 21:31:10.421
+    ended 2026-12-25 21:31:24.163; elapsed 000 00:00:13.742
+OZLOTTO: 8 of 8, the file closed, checked again and named: started 2026-12-25 21:31:24.163
+    ended 2026-12-25 21:31:26.737; elapsed 000 00:00:02.573
+
+DB_BUILD - OZLOTTO - A NEW DATABASE WAS BUILT
+The build's stamp: 20261225_212949920. The tree: DEV,
+    E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV, on the PC 3900X.
+The game: OZLOTTO, through draw 1714, the last accepted draw (results version 7).
+The database: DB_OZLOTTO_d1714_20261225_212949920.sqlite, 383,115,264 bytes, in
+    E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB.
+Definition version 4; loader version 1; SQLite 3.53.4.
+
+THE TIMES (by this PC's clock, for information only)
+  stage                                        started                  ended                    elapsed
+  the stored science looked at                 2026-12-25 21:29:48.806  2026-12-25 21:29:49.920  000 00:00:01.114
+  the results, the forecasts and the scores    2026-12-25 21:29:49.921  2026-12-25 21:30:03.299  000 00:00:13.378
+  the method figures and both OV-1 series      2026-12-25 21:30:03.299  2026-12-25 21:30:09.801  000 00:00:06.501
+  the state of the ranking reports             2026-12-25 21:30:09.801  2026-12-25 21:30:09.983  000 00:00:00.182
+  the ranking reports                          2026-12-25 21:30:09.984  2026-12-25 21:31:10.380  000 00:01:00.397
+  the field dictionary and the build's record  2026-12-25 21:31:10.381  2026-12-25 21:31:10.421  000 00:00:00.040
+  the checks on the complete database          2026-12-25 21:31:10.421  2026-12-25 21:31:24.163  000 00:00:13.742
+  the file closed, checked again and named     2026-12-25 21:31:24.163  2026-12-25 21:31:26.737  000 00:00:02.573
+  the whole                                    2026-12-25 21:29:48.806  2026-12-25 21:31:26.737  000 00:01:37.931
+
+RANKING REPORTS LOADED: 720 files of 240 draws. Each is current by this tree's report inventory and settings (held,
+    not pending, not stale, CSV switched on now) and agrees with the science on the counts checked. That is not proof
+    of where a file came from: the inventory cannot show a report left behind by a reporting run that ended while a
+    format was switched off. If that may have happened: close any open report file, complete Run_Reports.bat ALL with
+    CSV on, then DB_BUILD.bat again.
+RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 240 draws a report can run to. Everything else is loaded; the
+    science is whole.
+
+THE FIVE CONDITIONS OF ACCEPTANCE
+  1. the accepted results agree with the last line of their ledger, and every draw is valid: passed.
+  2. the science identity agrees with the files and the software and records no block, and the roster is sound:
+      passed.
+  3. the latest research job that covered this game finished it clearly at the accepted last draw: passed. The job log
+      says: OZLOTTO: finished. Results on file through draw 1714; written: 106 forecasts, 106 scores, 2 series files,
+      31 report files. prevailing OV-1: lines for draws 1709 to 1714; score (numerical lower bound) 1.046244954266;
+      reference line 40: not reached
+  4. that job records no failure that bears on this game: passed.
+  5. the checks during and after loading: passed. (31 check queries, and SQLite's own two, on the complete database.
+      On the closed file, opened again: SQLite's own two once more, and the file's mark, version and build row.)
+
+INCLUDED: 106 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  E_001/FULL_HISTORY_RAW_COUNTS_V1
+  E_002/RECUR_MEAN_ALL_V1
+  E_002/RECUR_MEAN_LAST8_V1
+  E_002/RECUR_MEDIAN_ALL_V1
+  E_003/POLY_INTERP_W52_D4_H4_V1
+  E_003/POLY_LS_W104_D3_V1
+  E_003/POLY_LS_W52_D2_V1
+  E_003/POLY_LS_W52_D3_V1
+  E_003/POLY_MINIMAX_W52_D2_H4_V1
+  E_003/POLY_MINIMAX_W52_D3_H4_V1
+  E_004/POLY_INTERP_W52_D4_H4_V1
+  E_004/POLY_LS_W104_D3_V1
+  E_004/POLY_LS_W52_D2_V1
+  E_004/POLY_LS_W52_D3_V1
+  E_004/POLY_MINIMAX_W52_D2_H4_V1
+  E_004/POLY_MINIMAX_W52_D3_H4_V1
+  E_006/BETA_BERNOULLI_DECAY_149_150_V1
+  E_006/BETA_BERNOULLI_DECAY_74_75_V1
+  E_006/BETA_BERNOULLI_FULL_MEMORY_V1
+  E_007/BETA_SHRINK_FULL_C52_V1
+  E_007/BETA_SHRINK_W104_C52_V1
+  E_007/BETA_SHRINK_W52_C52_V1
+  E_008/HIER_PERIODS_P13_V1
+  E_008/HIER_PERIODS_P26_V1
+  E_008/HIER_PERIODS_P52_V1
+  E_009/EXP_DECAY_18_19_V1
+  E_009/EXP_DECAY_37_38_V1
+  E_009/EXP_DECAY_5_6_V1
+  E_010/CONTRAST_S13_L104_V1
+  E_010/CONTRAST_S26_L208_V1
+  E_010/CONTRAST_S52_FULL_V1
+  E_011/BOCPD_H208_V1
+  E_011/BOCPD_H52_V1
+  E_012/REGIME_W1_P3_V1
+  E_012/REGIME_W8_P3_V1
+  E_013/LLT_MEMORY208_V1
+  E_013/LLT_MEMORY52_V1
+  E_017/HAZARD_BINS_C100_V1
+  E_017/HAZARD_BINS_W208_C100_V1
+  E_017/HAZARD_LOGAGE_SIGN_V1
+  E_018/MIX4_ALL_C10_V1
+  E_018/MIX4_W104_C10_V1
+  E_018/MIX4_W208_C10_V1
+  E_019/PERIODIC_T2_V1
+  E_019/PERIODIC_T3_V1
+  E_019/PERIODIC_T4_V1
+  E_022/TRIGGER_LAG1_C52_V1
+  E_022/TRIGGER_LAGS4_C52_V1
+  E_027/NN_OVERLAP_K12_V1
+  E_027/NN_OVERLAP_K3_V1
+  E_028/SUMMARY_EDGE_B3_V1
+  E_028/SUMMARY_ODD_B3_V1
+  E_028/SUMMARY_SUM_B3_V1
+  E_029/FIRST_OUT_V1
+  E_030/EXIT_LINK_V1
+  E_031/ORDER_LAST_V1
+  E_031/ORDER_PREV_V1
+  E_033/HARMONIC_OWN_FULL_V1
+  E_033/HARMONIC_OWN_W104_V1
+  E_033/HARMONIC_OWN_W52_V1
+  E_035/SSA_L26_R3_FULL_V1
+  E_035/SSA_L52_R3_FULL_V1
+  E_037/PARAM_SPLINE_M26_V1
+  E_037/PARAM_SPLINE_M52_V1
+  E_037/PSPLINE_END_FULL_V1
+  E_037/PSPLINE_END_W104_V1
+  E_037/PSPLINE_SLOPE_FULL_V1
+  E_037/PSPLINE_SLOPE_W104_V1
+  E_040/PCO_COUPLED_HALF_RESET_V1
+  E_040/PCO_COUPLED_IDENTICAL_RESET_V1
+  E_040/PCO_OWN_CLOCK_V1
+  E_041/CTW_D12_V1
+  E_041/CTW_D8_V1
+  E_045/ANALOG_E2_K3_V1
+  E_045/ANALOG_E3_K4_V1
+  E_046/SMAP_E2_GLOBAL_V1
+  E_046/SMAP_E2_LOCAL_V1
+  E_048/XMAP_E2_C52_V1
+  E_048/XMAP_E3_C52_V1
+  E_056/FORTUNES_DIRECT_V1
+  E_056/FORTUNES_FULL_MEMORY_V1
+  E_056/FORTUNES_MEMORY13_V1
+  E_056/FORTUNES_MEMORY1_V1
+  E_057/DPP_BALANCE_DYNAMIC_V1
+  E_057/DPP_RIVALS_STATIC_V1
+  E_058/DBB_PILOT_WAVE_ALL_V1
+  E_059/DBB_PILOT_WAVE_W104_V1
+  E_059/DBB_PILOT_WAVE_W52_V1
+  E_061/DBB_LABEL_RING_K1_V1
+  E_061/DBB_LABEL_RING_K3_V1
+  E_072/GAP_SPLINE_FULL_V1
+  E_072/GAP_SPLINE_LAST26_V1
+  E_073/DBB_PATH_MEMORY_STANDING_V1
+  E_073/DBB_PATH_MEMORY_WAVE_AMP_V1
+  E_073/DBB_PATH_MEMORY_WAVE_INT_V1
+  E_074/AVALANCHE_PROBE_V1
+  E_075/ARROW_CIRCULATION_LATEST_V1
+  E_075/ARROW_CIRCULATION_V1
+  E_075/ARROW_VORTEX_V1
+  E_076/REFLECT_LAST2_V1
+  E_076/REFLECT_LAST8_V1
+  E_076/REFLECT_WHOLE_V1
+  E_077/LINEAR_MEMORY52_V1
+  E_077/MOBIUS_BEYOND_LINEAR52_V1
+  E_077/MOBIUS_MEMORY26_V1
+  E_077/MOBIUS_MEMORY52_V1
+
+LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  none
+
+SET ASIDE OR ONLY SHOWN
+  nothing
+
+WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN
+  nowhere: it is known for every variant
+
+THE DATABASE SOFTWARE THAT BUILT IT
+  fingerprint 67e8d698e1357b58ed93f4893f960058e832233a985c51810a3c02adadc9a601 over 52 files; DEV's working files as
+      they stand, approved or not.
+  It fits this tree's reporting part: the reports' columns are the definition's, and each reviewed function tried gave
+      its known answer.
+
+THE SETTINGS IN FORCE
+  while loading: foreign_keys 1, recursive_triggers 1, journal_mode off, synchronous 0; double-quoted strings refused.
+  the closed file, opened again read-only: foreign_keys 0, recursive_triggers 0, journal_mode delete, synchronous 2.
+      (Foreign keys and recursive triggers are settings of a connection, never of a file: the supplied tools and the
+      shell's start-up file switch them on at every opening.)
+
+THE ROWS OF EACH TABLE
+  build                          1
+  game                           1
+  barrel                         1
+  main_hit_chance                8
+  division                       7
+  measure                       28
+  sort                          36
+  event                         11
+  results_version                7
+  draw                         242
+  drawn_number               2,410
+  variant                      106
+  variant_game                 212
+  forecast                  17,508
+  forecast_number          822,876
+  ticket_number            245,112
+  scoring                   17,402
+  ticket_result             34,804
+  method_draw_figure        17,402
+  report_inventory               1
+  report_setting                39
+  report_endpoint              242
+  report_coverage              726
+  track_ranking                240
+  track_result              34,804
+  method_ranking               240
+  method_result             17,402
+  hit_rate                 382,844
+  ov1_series                     2
+  ov1_lambda                    12
+  ov1_line                     246
+  ov1_log                    1,476
+  ov1_weight                11,562
+  ov1_member                17,794
+  ov1_computed_in              246
+  source_file                  218
+  supplied_object               55
+  dictionary                   990
+
+Your research in an earlier database is still there, in that file. To carry it over: DB_SAVE.bat <the old database>
+    MINE my_work.sql, then DB_QUERY.bat <this one> my_work.sql.
+
+POWERBALL: built: DB_POWERBALL_d1597_20261225_212510055.sqlite; its report: DB_POWERBALL_d1597_20261225_212510055.build_report.txt
+OZLOTTO: built: DB_OZLOTTO_d1714_20261225_212949920.sqlite; its report: DB_OZLOTTO_d1714_20261225_212949920.build_report.txt
+Started 2026-12-25 21:25:07.317; ended 2026-12-25 21:31:26.784; elapsed 000 00:06:19.466.
+DB_BUILD - END - every database asked for was built.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB>

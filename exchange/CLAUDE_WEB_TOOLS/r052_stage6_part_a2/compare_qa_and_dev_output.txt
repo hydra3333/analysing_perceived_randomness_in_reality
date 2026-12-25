@@ -1,0 +1,14 @@
+POWERBALL: bytes: QA 1,003,581,440; DEV 1,009,651,712; tables 38; the same rows in QA and DEV: 32
+  results_version                6           8
+  ov1_line                     455         459
+  ov1_log                    2,730       2,754
+  ov1_weight                15,925      16,065
+  ov1_member                40,190      40,398
+  ov1_computed_in              455         459
+OZLOTTO: bytes: QA 380,375,040; DEV 383,115,264; tables 38; the same rows in QA and DEV: 32
+  results_version                6           7
+  ov1_line                     242         246
+  ov1_log                    1,452       1,476
+  ov1_weight                11,374      11,562
+  ov1_member                17,597      17,794
+  ov1_computed_in              242         246

@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 25 December 2026, 20:52 (entries 1116 to 1461: seven families released on 14 December; E_73 and
+**Last updated:** 25 December 2026, 21:34 (entries 1116 to 1462: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -35,10 +35,11 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   (S6-1). S6-1 IS DECIDED AND MADE (entry 1461, code `a97496cc`, manual `7ce19d99`): a box at the end of the build
   and at every opening where reports are missing; your helper 1 approves DB too; every draw's reports in DEV, QA and
   PROD by one
-  `Run_Reports.bat ALL` in each tree. NEXT, YOURS: part A2 of
-  `exchange/Claude_R052_Stage_6_Second_Step_Sheet_20261225.txt` (DEV and QA again; authorised by your word of
-  20:32); then parts B, the 3900X's PROD, and C, the i5's, each on your own GO. The reviewer has not yet read
-  the two commits;**
+  `Run_Reports.bat ALL` in each tree. PART A2, DEV AND QA AGAIN, IS DONE (entry 1462): release
+  `RELEASE_3900X_20261225_210930`, every report in QA, QA's databases now as whole as DEV's; the defaults of
+  `Run_Research.bat` and `Run_Reports.bat` stay, as you decided. NEXT, YOURS: the reviewer's reading of the two
+  commits ("blurb now"; recommended before PROD); then parts B, the 3900X's PROD, and C, the i5's, of
+  `exchange/Claude_R052_Stage_6_Second_Step_Sheet_20261225.txt`, each on your own GO;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -380,4 +381,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1462; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1463; RAT-198; task T056. The decision log's last entry is the authority.
