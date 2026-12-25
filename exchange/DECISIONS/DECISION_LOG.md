@@ -31709,3 +31709,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **LEFT BEFORE STAGE 5 CLOSES: the reviewer's focused recheck** of `eec0e4e8` (S5-R1) and `c05eece1`. Its block when he
   says "blurb now". Then stage 6 on his own GO.
 - Next numbers: EX_334 (Claude's); entry 1457; RAT-198; task T056.
+
+## 1457. The owner's words in the descriptions of the tables and the views too (25 December 2026)
+
+- **His words, at 18:33 and 18:34:** "good work. diud we do the same for table names ?" and "and view names et al ?"
+  They had been explained in the guide and above the diagrams, and not in the database's own one-line descriptions.
+- **Done (`0d2794b6`), words only:** what one row of each table and view is, said in his terms where they differ, in
+  `supplied_object`, the field reports, the diagrams' list of views, and the definitions' comments. Where the old
+  words were clear already they were left.
+- **No name is changed,** and the SQL without its comments is the same in both games, so the definition stays version
+  4. The database software's own fingerprint moves, as for any change; it has not been approved yet. INFRA's prints are
+  unchanged. 17 test files, 344 tests, no failure on Linux (2 skipped, Windows only)
+  (`exchange/CLAUDE_WEB_TOOLS/r052_stage5_corrections/what_was_run_1457.txt`).
+- **For the reviewer's recheck:** `eec0e4e8` (S5-R1), `c05eece1` and `0d2794b6`. His "blurb now" is awaited.
+- Next numbers: EX_334 (Claude's); entry 1458; RAT-198; task T056.
