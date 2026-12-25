@@ -1,0 +1,1078 @@
+ Volume in drive G is G-DRIVE
+ Volume Serial Number is 3620-7B14
+
+ Directory of G:\a_p_r_i_r_PROD\DB
+
+26/12/2026  01:05 AM    <DIR>          .
+26/12/2026  12:34 AM    <DIR>          ..
+26/12/2026  12:34 AM             1,820 DB_BUILD.bat
+26/12/2026  12:34 AM            34,422 DB_DIAGRAMS_OZLOTTO.md
+26/12/2026  12:34 AM            34,429 DB_DIAGRAMS_POWERBALL.md
+26/12/2026  12:34 AM           122,824 DB_FIELD_REPORT_OZLOTTO.md
+26/12/2026  12:34 AM           135,266 DB_FIELD_REPORT_POWERBALL.md
+26/12/2026  12:34 AM               804 DB_INSTALL_PROJECT.ini
+26/12/2026  12:34 AM             1,678 DB_OPEN.bat
+26/12/2026  12:49 AM             9,015 DB_OZLOTTO_d1714_20261226_004744702.build_report.txt
+26/12/2026  12:49 AM       380,375,040 DB_OZLOTTO_d1714_20261226_004744702.sqlite
+26/12/2026  01:05 AM             9,015 DB_OZLOTTO_d1714_20261226_010415187.build_report.txt
+26/12/2026  01:05 AM       380,375,040 DB_OZLOTTO_d1714_20261226_010415187.sqlite
+26/12/2026  12:47 AM             9,027 DB_POWERBALL_d1597_20261226_004258853.build_report.txt
+26/12/2026  12:47 AM     1,003,548,672 DB_POWERBALL_d1597_20261226_004258853.sqlite
+26/12/2026  01:04 AM             9,027 DB_POWERBALL_d1597_20261226_005940227.build_report.txt
+26/12/2026  01:03 AM     1,003,548,672 DB_POWERBALL_d1597_20261226_005940227.sqlite
+26/12/2026  12:34 AM             1,691 DB_PYTHON.bat
+26/12/2026  12:34 AM             2,261 DB_QUERY.bat
+26/12/2026  12:34 AM            40,702 DB_README.md
+26/12/2026  12:34 AM             1,941 DB_SAVE.bat
+26/12/2026  12:34 AM    <DIR>          examples
+26/12/2026  12:34 AM    <DIR>          system
+              19 File(s)  2,768,261,346 bytes
+               4 Dir(s)  4,000,673,169,408 bytes free
+DB_BUILD - OZLOTTO - A NEW DATABASE WAS BUILT
+The build's stamp: 20261226_004744702. The tree: PROD, G:\a_p_r_i_r_PROD, on the PC 3900X.
+The game: OZLOTTO, through draw 1714, the last accepted draw (results version 6).
+The database: DB_OZLOTTO_d1714_20261226_004744702.sqlite, 380,375,040 bytes, in G:\a_p_r_i_r_PROD\DB.
+Definition version 4; loader version 1; SQLite 3.53.4.
+
+THE TIMES (by this PC's clock, for information only)
+  stage                                        started                  ended                    elapsed
+  the stored science looked at                 2026-12-26 00:47:43.587  2026-12-26 00:47:44.702  000 00:00:01.115
+  the results, the forecasts and the scores    2026-12-26 00:47:44.702  2026-12-26 00:47:57.968  000 00:00:13.265
+  the method figures and both OV-1 series      2026-12-26 00:47:57.968  2026-12-26 00:48:04.757  000 00:00:06.789
+  the state of the ranking reports             2026-12-26 00:48:04.758  2026-12-26 00:48:04.946  000 00:00:00.188
+  the ranking reports                          2026-12-26 00:48:04.946  2026-12-26 00:49:06.667  000 00:01:01.721
+  the field dictionary and the build's record  2026-12-26 00:49:06.667  2026-12-26 00:49:06.707  000 00:00:00.040
+  the checks on the complete database          2026-12-26 00:49:06.708  2026-12-26 00:49:20.532  000 00:00:13.824
+  the file closed, checked again and named     2026-12-26 00:49:20.532  2026-12-26 00:49:23.075  000 00:00:02.543
+  the whole                                    2026-12-26 00:47:43.587  2026-12-26 00:49:23.076  000 00:01:39.489
+
+RANKING REPORTS LOADED: 720 files of 240 draws. Each is current by this tree's report inventory and settings (held,
+    not pending, not stale, CSV switched on now) and agrees with the science on the counts checked. That is not proof
+    of where a file came from: the inventory cannot show a report left behind by a reporting run that ended while a
+    format was switched off. If that may have happened: close any open report file, complete Run_Reports.bat ALL with
+    CSV on, then DB_BUILD.bat again.
+RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 240 draws a report can run to. Everything else is loaded; the
+    science is whole.
+
+THE FIVE CONDITIONS OF ACCEPTANCE
+  1. the accepted results agree with the last line of their ledger, and every draw is valid: passed.
+  2. the science identity agrees with the files and the software and records no block, and the roster is sound:
+      passed.
+  3. the latest research job that covered this game finished it clearly at the accepted last draw: passed. The job log
+      says: OZLOTTO: finished. Results on file through draw 1714; written: 0 forecasts, 0 scores, 0 series files, 0
+      report files. prevailing OV-1: lines for draws 1713 to 1714; score (numerical lower bound) 1.007615489835;
+      reference line 40: not reached
+  4. that job records no failure that bears on this game: passed.
+  5. the checks during and after loading: passed. (31 check queries, and SQLite's own two, on the complete database.
+      On the closed file, opened again: SQLite's own two once more, and the file's mark, version and build row.)
+
+INCLUDED: 106 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  E_001/FULL_HISTORY_RAW_COUNTS_V1
+  E_002/RECUR_MEAN_ALL_V1
+  E_002/RECUR_MEAN_LAST8_V1
+  E_002/RECUR_MEDIAN_ALL_V1
+  E_003/POLY_INTERP_W52_D4_H4_V1
+  E_003/POLY_LS_W104_D3_V1
+  E_003/POLY_LS_W52_D2_V1
+  E_003/POLY_LS_W52_D3_V1
+  E_003/POLY_MINIMAX_W52_D2_H4_V1
+  E_003/POLY_MINIMAX_W52_D3_H4_V1
+  E_004/POLY_INTERP_W52_D4_H4_V1
+  E_004/POLY_LS_W104_D3_V1
+  E_004/POLY_LS_W52_D2_V1
+  E_004/POLY_LS_W52_D3_V1
+  E_004/POLY_MINIMAX_W52_D2_H4_V1
+  E_004/POLY_MINIMAX_W52_D3_H4_V1
+  E_006/BETA_BERNOULLI_DECAY_149_150_V1
+  E_006/BETA_BERNOULLI_DECAY_74_75_V1
+  E_006/BETA_BERNOULLI_FULL_MEMORY_V1
+  E_007/BETA_SHRINK_FULL_C52_V1
+  E_007/BETA_SHRINK_W104_C52_V1
+  E_007/BETA_SHRINK_W52_C52_V1
+  E_008/HIER_PERIODS_P13_V1
+  E_008/HIER_PERIODS_P26_V1
+  E_008/HIER_PERIODS_P52_V1
+  E_009/EXP_DECAY_18_19_V1
+  E_009/EXP_DECAY_37_38_V1
+  E_009/EXP_DECAY_5_6_V1
+  E_010/CONTRAST_S13_L104_V1
+  E_010/CONTRAST_S26_L208_V1
+  E_010/CONTRAST_S52_FULL_V1
+  E_011/BOCPD_H208_V1
+  E_011/BOCPD_H52_V1
+  E_012/REGIME_W1_P3_V1
+  E_012/REGIME_W8_P3_V1
+  E_013/LLT_MEMORY208_V1
+  E_013/LLT_MEMORY52_V1
+  E_017/HAZARD_BINS_C100_V1
+  E_017/HAZARD_BINS_W208_C100_V1
+  E_017/HAZARD_LOGAGE_SIGN_V1
+  E_018/MIX4_ALL_C10_V1
+  E_018/MIX4_W104_C10_V1
+  E_018/MIX4_W208_C10_V1
+  E_019/PERIODIC_T2_V1
+  E_019/PERIODIC_T3_V1
+  E_019/PERIODIC_T4_V1
+  E_022/TRIGGER_LAG1_C52_V1
+  E_022/TRIGGER_LAGS4_C52_V1
+  E_027/NN_OVERLAP_K12_V1
+  E_027/NN_OVERLAP_K3_V1
+  E_028/SUMMARY_EDGE_B3_V1
+  E_028/SUMMARY_ODD_B3_V1
+  E_028/SUMMARY_SUM_B3_V1
+  E_029/FIRST_OUT_V1
+  E_030/EXIT_LINK_V1
+  E_031/ORDER_LAST_V1
+  E_031/ORDER_PREV_V1
+  E_033/HARMONIC_OWN_FULL_V1
+  E_033/HARMONIC_OWN_W104_V1
+  E_033/HARMONIC_OWN_W52_V1
+  E_035/SSA_L26_R3_FULL_V1
+  E_035/SSA_L52_R3_FULL_V1
+  E_037/PARAM_SPLINE_M26_V1
+  E_037/PARAM_SPLINE_M52_V1
+  E_037/PSPLINE_END_FULL_V1
+  E_037/PSPLINE_END_W104_V1
+  E_037/PSPLINE_SLOPE_FULL_V1
+  E_037/PSPLINE_SLOPE_W104_V1
+  E_040/PCO_COUPLED_HALF_RESET_V1
+  E_040/PCO_COUPLED_IDENTICAL_RESET_V1
+  E_040/PCO_OWN_CLOCK_V1
+  E_041/CTW_D12_V1
+  E_041/CTW_D8_V1
+  E_045/ANALOG_E2_K3_V1
+  E_045/ANALOG_E3_K4_V1
+  E_046/SMAP_E2_GLOBAL_V1
+  E_046/SMAP_E2_LOCAL_V1
+  E_048/XMAP_E2_C52_V1
+  E_048/XMAP_E3_C52_V1
+  E_056/FORTUNES_DIRECT_V1
+  E_056/FORTUNES_FULL_MEMORY_V1
+  E_056/FORTUNES_MEMORY13_V1
+  E_056/FORTUNES_MEMORY1_V1
+  E_057/DPP_BALANCE_DYNAMIC_V1
+  E_057/DPP_RIVALS_STATIC_V1
+  E_058/DBB_PILOT_WAVE_ALL_V1
+  E_059/DBB_PILOT_WAVE_W104_V1
+  E_059/DBB_PILOT_WAVE_W52_V1
+  E_061/DBB_LABEL_RING_K1_V1
+  E_061/DBB_LABEL_RING_K3_V1
+  E_072/GAP_SPLINE_FULL_V1
+  E_072/GAP_SPLINE_LAST26_V1
+  E_073/DBB_PATH_MEMORY_STANDING_V1
+  E_073/DBB_PATH_MEMORY_WAVE_AMP_V1
+  E_073/DBB_PATH_MEMORY_WAVE_INT_V1
+  E_074/AVALANCHE_PROBE_V1
+  E_075/ARROW_CIRCULATION_LATEST_V1
+  E_075/ARROW_CIRCULATION_V1
+  E_075/ARROW_VORTEX_V1
+  E_076/REFLECT_LAST2_V1
+  E_076/REFLECT_LAST8_V1
+  E_076/REFLECT_WHOLE_V1
+  E_077/LINEAR_MEMORY52_V1
+  E_077/MOBIUS_BEYOND_LINEAR52_V1
+  E_077/MOBIUS_MEMORY26_V1
+  E_077/MOBIUS_MEMORY52_V1
+
+LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  none
+
+SET ASIDE OR ONLY SHOWN
+  nothing
+
+WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN
+  nowhere: it is known for every variant
+
+THE DATABASE SOFTWARE THAT BUILT IT
+  fingerprint d3af6968f891df8828bc5ba77d040b6713f661dc9c7d8f8c6d2a3d4d4c011e5a over 52 files; installed from the
+      release RELEASE_3900X_20261226_002644, and checked against its record.
+  It fits this tree's reporting part: the reports' columns are the definition's, and each reviewed function tried gave
+      its known answer.
+
+THE SETTINGS IN FORCE
+  while loading: foreign_keys 1, recursive_triggers 1, journal_mode off, synchronous 0; double-quoted strings refused.
+  the closed file, opened again read-only: foreign_keys 0, recursive_triggers 0, journal_mode delete, synchronous 2.
+      (Foreign keys and recursive triggers are settings of a connection, never of a file: the supplied tools and the
+      shell's start-up file switch them on at every opening.)
+
+THE ROWS OF EACH TABLE
+  build                          1
+  game                           1
+  barrel                         1
+  main_hit_chance                8
+  division                       7
+  measure                       28
+  sort                          36
+  event                         11
+  results_version                6
+  draw                         242
+  drawn_number               2,410
+  variant                      106
+  variant_game                 212
+  forecast                  17,508
+  forecast_number          822,876
+  ticket_number            245,112
+  scoring                   17,402
+  ticket_result             34,804
+  method_draw_figure        17,402
+  report_inventory               1
+  report_setting                39
+  report_endpoint              242
+  report_coverage              726
+  track_ranking                240
+  track_result              34,804
+  method_ranking               240
+  method_result             17,402
+  hit_rate                 382,844
+  ov1_series                     2
+  ov1_lambda                    12
+  ov1_line                     242
+  ov1_log                    1,452
+  ov1_weight                11,374
+  ov1_member                17,597
+  ov1_computed_in              242
+  source_file                  218
+  supplied_object               55
+  dictionary                   990
+
+Your research in an earlier database is still there, in that file. To carry it over: DB_SAVE.bat <the old database>
+    MINE my_work.sql, then DB_QUERY.bat <this one> my_work.sql.
+DB_BUILD - OZLOTTO - A NEW DATABASE WAS BUILT
+The build's stamp: 20261226_010415187. The tree: PROD, G:\a_p_r_i_r_PROD, on the PC 3900X.
+The game: OZLOTTO, through draw 1714, the last accepted draw (results version 6).
+The database: DB_OZLOTTO_d1714_20261226_010415187.sqlite, 380,375,040 bytes, in G:\a_p_r_i_r_PROD\DB.
+Definition version 4; loader version 1; SQLite 3.53.4.
+
+THE TIMES (by this PC's clock, for information only)
+  stage                                        started                  ended                    elapsed
+  the stored science looked at                 2026-12-26 01:04:14.130  2026-12-26 01:04:15.188  000 00:00:01.058
+  the results, the forecasts and the scores    2026-12-26 01:04:15.188  2026-12-26 01:04:27.798  000 00:00:12.610
+  the method figures and both OV-1 series      2026-12-26 01:04:27.798  2026-12-26 01:04:34.205  000 00:00:06.407
+  the state of the ranking reports             2026-12-26 01:04:34.205  2026-12-26 01:04:34.377  000 00:00:00.172
+  the ranking reports                          2026-12-26 01:04:34.378  2026-12-26 01:05:29.112  000 00:00:54.734
+  the field dictionary and the build's record  2026-12-26 01:05:29.112  2026-12-26 01:05:29.150  000 00:00:00.038
+  the checks on the complete database          2026-12-26 01:05:29.150  2026-12-26 01:05:42.622  000 00:00:13.472
+  the file closed, checked again and named     2026-12-26 01:05:42.622  2026-12-26 01:05:45.167  000 00:00:02.545
+  the whole                                    2026-12-26 01:04:14.130  2026-12-26 01:05:45.167  000 00:01:31.037
+
+RANKING REPORTS LOADED: 720 files of 240 draws. Each is current by this tree's report inventory and settings (held,
+    not pending, not stale, CSV switched on now) and agrees with the science on the counts checked. That is not proof
+    of where a file came from: the inventory cannot show a report left behind by a reporting run that ended while a
+    format was switched off. If that may have happened: close any open report file, complete Run_Reports.bat ALL with
+    CSV on, then DB_BUILD.bat again.
+RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 240 draws a report can run to. Everything else is loaded; the
+    science is whole.
+
+THE FIVE CONDITIONS OF ACCEPTANCE
+  1. the accepted results agree with the last line of their ledger, and every draw is valid: passed.
+  2. the science identity agrees with the files and the software and records no block, and the roster is sound:
+      passed.
+  3. the latest research job that covered this game finished it clearly at the accepted last draw: passed. The job log
+      says: OZLOTTO: finished. Results on file through draw 1714; written: 0 forecasts, 0 scores, 0 series files, 0
+      report files. prevailing OV-1: lines for draws 1713 to 1714; score (numerical lower bound) 1.007615489835;
+      reference line 40: not reached
+  4. that job records no failure that bears on this game: passed.
+  5. the checks during and after loading: passed. (31 check queries, and SQLite's own two, on the complete database.
+      On the closed file, opened again: SQLite's own two once more, and the file's mark, version and build row.)
+
+INCLUDED: 106 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  E_001/FULL_HISTORY_RAW_COUNTS_V1
+  E_002/RECUR_MEAN_ALL_V1
+  E_002/RECUR_MEAN_LAST8_V1
+  E_002/RECUR_MEDIAN_ALL_V1
+  E_003/POLY_INTERP_W52_D4_H4_V1
+  E_003/POLY_LS_W104_D3_V1
+  E_003/POLY_LS_W52_D2_V1
+  E_003/POLY_LS_W52_D3_V1
+  E_003/POLY_MINIMAX_W52_D2_H4_V1
+  E_003/POLY_MINIMAX_W52_D3_H4_V1
+  E_004/POLY_INTERP_W52_D4_H4_V1
+  E_004/POLY_LS_W104_D3_V1
+  E_004/POLY_LS_W52_D2_V1
+  E_004/POLY_LS_W52_D3_V1
+  E_004/POLY_MINIMAX_W52_D2_H4_V1
+  E_004/POLY_MINIMAX_W52_D3_H4_V1
+  E_006/BETA_BERNOULLI_DECAY_149_150_V1
+  E_006/BETA_BERNOULLI_DECAY_74_75_V1
+  E_006/BETA_BERNOULLI_FULL_MEMORY_V1
+  E_007/BETA_SHRINK_FULL_C52_V1
+  E_007/BETA_SHRINK_W104_C52_V1
+  E_007/BETA_SHRINK_W52_C52_V1
+  E_008/HIER_PERIODS_P13_V1
+  E_008/HIER_PERIODS_P26_V1
+  E_008/HIER_PERIODS_P52_V1
+  E_009/EXP_DECAY_18_19_V1
+  E_009/EXP_DECAY_37_38_V1
+  E_009/EXP_DECAY_5_6_V1
+  E_010/CONTRAST_S13_L104_V1
+  E_010/CONTRAST_S26_L208_V1
+  E_010/CONTRAST_S52_FULL_V1
+  E_011/BOCPD_H208_V1
+  E_011/BOCPD_H52_V1
+  E_012/REGIME_W1_P3_V1
+  E_012/REGIME_W8_P3_V1
+  E_013/LLT_MEMORY208_V1
+  E_013/LLT_MEMORY52_V1
+  E_017/HAZARD_BINS_C100_V1
+  E_017/HAZARD_BINS_W208_C100_V1
+  E_017/HAZARD_LOGAGE_SIGN_V1
+  E_018/MIX4_ALL_C10_V1
+  E_018/MIX4_W104_C10_V1
+  E_018/MIX4_W208_C10_V1
+  E_019/PERIODIC_T2_V1
+  E_019/PERIODIC_T3_V1
+  E_019/PERIODIC_T4_V1
+  E_022/TRIGGER_LAG1_C52_V1
+  E_022/TRIGGER_LAGS4_C52_V1
+  E_027/NN_OVERLAP_K12_V1
+  E_027/NN_OVERLAP_K3_V1
+  E_028/SUMMARY_EDGE_B3_V1
+  E_028/SUMMARY_ODD_B3_V1
+  E_028/SUMMARY_SUM_B3_V1
+  E_029/FIRST_OUT_V1
+  E_030/EXIT_LINK_V1
+  E_031/ORDER_LAST_V1
+  E_031/ORDER_PREV_V1
+  E_033/HARMONIC_OWN_FULL_V1
+  E_033/HARMONIC_OWN_W104_V1
+  E_033/HARMONIC_OWN_W52_V1
+  E_035/SSA_L26_R3_FULL_V1
+  E_035/SSA_L52_R3_FULL_V1
+  E_037/PARAM_SPLINE_M26_V1
+  E_037/PARAM_SPLINE_M52_V1
+  E_037/PSPLINE_END_FULL_V1
+  E_037/PSPLINE_END_W104_V1
+  E_037/PSPLINE_SLOPE_FULL_V1
+  E_037/PSPLINE_SLOPE_W104_V1
+  E_040/PCO_COUPLED_HALF_RESET_V1
+  E_040/PCO_COUPLED_IDENTICAL_RESET_V1
+  E_040/PCO_OWN_CLOCK_V1
+  E_041/CTW_D12_V1
+  E_041/CTW_D8_V1
+  E_045/ANALOG_E2_K3_V1
+  E_045/ANALOG_E3_K4_V1
+  E_046/SMAP_E2_GLOBAL_V1
+  E_046/SMAP_E2_LOCAL_V1
+  E_048/XMAP_E2_C52_V1
+  E_048/XMAP_E3_C52_V1
+  E_056/FORTUNES_DIRECT_V1
+  E_056/FORTUNES_FULL_MEMORY_V1
+  E_056/FORTUNES_MEMORY13_V1
+  E_056/FORTUNES_MEMORY1_V1
+  E_057/DPP_BALANCE_DYNAMIC_V1
+  E_057/DPP_RIVALS_STATIC_V1
+  E_058/DBB_PILOT_WAVE_ALL_V1
+  E_059/DBB_PILOT_WAVE_W104_V1
+  E_059/DBB_PILOT_WAVE_W52_V1
+  E_061/DBB_LABEL_RING_K1_V1
+  E_061/DBB_LABEL_RING_K3_V1
+  E_072/GAP_SPLINE_FULL_V1
+  E_072/GAP_SPLINE_LAST26_V1
+  E_073/DBB_PATH_MEMORY_STANDING_V1
+  E_073/DBB_PATH_MEMORY_WAVE_AMP_V1
+  E_073/DBB_PATH_MEMORY_WAVE_INT_V1
+  E_074/AVALANCHE_PROBE_V1
+  E_075/ARROW_CIRCULATION_LATEST_V1
+  E_075/ARROW_CIRCULATION_V1
+  E_075/ARROW_VORTEX_V1
+  E_076/REFLECT_LAST2_V1
+  E_076/REFLECT_LAST8_V1
+  E_076/REFLECT_WHOLE_V1
+  E_077/LINEAR_MEMORY52_V1
+  E_077/MOBIUS_BEYOND_LINEAR52_V1
+  E_077/MOBIUS_MEMORY26_V1
+  E_077/MOBIUS_MEMORY52_V1
+
+LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  none
+
+SET ASIDE OR ONLY SHOWN
+  nothing
+
+WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN
+  nowhere: it is known for every variant
+
+THE DATABASE SOFTWARE THAT BUILT IT
+  fingerprint d3af6968f891df8828bc5ba77d040b6713f661dc9c7d8f8c6d2a3d4d4c011e5a over 52 files; installed from the
+      release RELEASE_3900X_20261226_002644, and checked against its record.
+  It fits this tree's reporting part: the reports' columns are the definition's, and each reviewed function tried gave
+      its known answer.
+
+THE SETTINGS IN FORCE
+  while loading: foreign_keys 1, recursive_triggers 1, journal_mode off, synchronous 0; double-quoted strings refused.
+  the closed file, opened again read-only: foreign_keys 0, recursive_triggers 0, journal_mode delete, synchronous 2.
+      (Foreign keys and recursive triggers are settings of a connection, never of a file: the supplied tools and the
+      shell's start-up file switch them on at every opening.)
+
+THE ROWS OF EACH TABLE
+  build                          1
+  game                           1
+  barrel                         1
+  main_hit_chance                8
+  division                       7
+  measure                       28
+  sort                          36
+  event                         11
+  results_version                6
+  draw                         242
+  drawn_number               2,410
+  variant                      106
+  variant_game                 212
+  forecast                  17,508
+  forecast_number          822,876
+  ticket_number            245,112
+  scoring                   17,402
+  ticket_result             34,804
+  method_draw_figure        17,402
+  report_inventory               1
+  report_setting                39
+  report_endpoint              242
+  report_coverage              726
+  track_ranking                240
+  track_result              34,804
+  method_ranking               240
+  method_result             17,402
+  hit_rate                 382,844
+  ov1_series                     2
+  ov1_lambda                    12
+  ov1_line                     242
+  ov1_log                    1,452
+  ov1_weight                11,374
+  ov1_member                17,597
+  ov1_computed_in              242
+  source_file                  218
+  supplied_object               55
+  dictionary                   990
+
+Your research in an earlier database is still there, in that file. To carry it over: DB_SAVE.bat <the old database>
+    MINE my_work.sql, then DB_QUERY.bat <this one> my_work.sql.
+DB_BUILD - POWERBALL - A NEW DATABASE WAS BUILT
+The build's stamp: 20261226_004258853. The tree: PROD, G:\a_p_r_i_r_PROD, on the PC 3900X.
+The game: POWERBALL, through draw 1597, the last accepted draw (results version 6).
+The database: DB_POWERBALL_d1597_20261226_004258853.sqlite, 1,003,548,672 bytes, in G:\a_p_r_i_r_PROD\DB.
+Definition version 4; loader version 1; SQLite 3.53.4.
+
+THE TIMES (by this PC's clock, for information only)
+  stage                                        started                  ended                    elapsed
+  the stored science looked at                 2026-12-26 00:42:56.284  2026-12-26 00:42:58.853  000 00:00:02.569
+  the results, the forecasts and the scores    2026-12-26 00:42:58.853  2026-12-26 00:43:34.865  000 00:00:36.012
+  the method figures and both OV-1 series      2026-12-26 00:43:34.866  2026-12-26 00:43:55.999  000 00:00:21.134
+  the state of the ranking reports             2026-12-26 00:43:56.000  2026-12-26 00:43:56.419  000 00:00:00.419
+  the ranking reports                          2026-12-26 00:43:56.419  2026-12-26 00:46:58.654  000 00:03:02.235
+  the field dictionary and the build's record  2026-12-26 00:46:58.654  2026-12-26 00:46:58.704  000 00:00:00.050
+  the checks on the complete database          2026-12-26 00:46:58.705  2026-12-26 00:47:35.778  000 00:00:37.074
+  the file closed, checked again and named     2026-12-26 00:47:35.779  2026-12-26 00:47:43.516  000 00:00:07.737
+  the whole                                    2026-12-26 00:42:56.284  2026-12-26 00:47:43.516  000 00:04:47.233
+
+RANKING REPORTS LOADED: 1,359 files of 453 draws. Each is current by this tree's report inventory and settings (held,
+    not pending, not stale, CSV switched on now) and agrees with the science on the counts checked. That is not proof
+    of where a file came from: the inventory cannot show a report left behind by a reporting run that ended while a
+    format was switched off. If that may have happened: close any open report file, complete Run_Reports.bat ALL with
+    CSV on, then DB_BUILD.bat again.
+RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 453 draws a report can run to. Everything else is loaded; the
+    science is whole.
+
+THE FIVE CONDITIONS OF ACCEPTANCE
+  1. the accepted results agree with the last line of their ledger, and every draw is valid: passed.
+  2. the science identity agrees with the files and the software and records no block, and the roster is sound:
+      passed.
+  3. the latest research job that covered this game finished it clearly at the accepted last draw: passed. The job log
+      says: POWERBALL: finished. Results on file through draw 1597; written: 0 forecasts, 0 scores, 0 series files, 0
+      report files. prevailing OV-1: lines for draws 1596 to 1597; score (numerical lower bound) 0.994185673545;
+      reference line 40: not reached
+  4. that job records no failure that bears on this game: passed.
+  5. the checks during and after loading: passed. (31 check queries, and SQLite's own two, on the complete database.
+      On the closed file, opened again: SQLite's own two once more, and the file's mark, version and build row.)
+
+INCLUDED: 106 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  E_001/FULL_HISTORY_RAW_COUNTS_V1
+  E_002/RECUR_MEAN_ALL_V1
+  E_002/RECUR_MEAN_LAST8_V1
+  E_002/RECUR_MEDIAN_ALL_V1
+  E_003/POLY_INTERP_W52_D4_H4_V1
+  E_003/POLY_LS_W104_D3_V1
+  E_003/POLY_LS_W52_D2_V1
+  E_003/POLY_LS_W52_D3_V1
+  E_003/POLY_MINIMAX_W52_D2_H4_V1
+  E_003/POLY_MINIMAX_W52_D3_H4_V1
+  E_004/POLY_INTERP_W52_D4_H4_V1
+  E_004/POLY_LS_W104_D3_V1
+  E_004/POLY_LS_W52_D2_V1
+  E_004/POLY_LS_W52_D3_V1
+  E_004/POLY_MINIMAX_W52_D2_H4_V1
+  E_004/POLY_MINIMAX_W52_D3_H4_V1
+  E_006/BETA_BERNOULLI_DECAY_149_150_V1
+  E_006/BETA_BERNOULLI_DECAY_74_75_V1
+  E_006/BETA_BERNOULLI_FULL_MEMORY_V1
+  E_007/BETA_SHRINK_FULL_C52_V1
+  E_007/BETA_SHRINK_W104_C52_V1
+  E_007/BETA_SHRINK_W52_C52_V1
+  E_008/HIER_PERIODS_P13_V1
+  E_008/HIER_PERIODS_P26_V1
+  E_008/HIER_PERIODS_P52_V1
+  E_009/EXP_DECAY_18_19_V1
+  E_009/EXP_DECAY_37_38_V1
+  E_009/EXP_DECAY_5_6_V1
+  E_010/CONTRAST_S13_L104_V1
+  E_010/CONTRAST_S26_L208_V1
+  E_010/CONTRAST_S52_FULL_V1
+  E_011/BOCPD_H208_V1
+  E_011/BOCPD_H52_V1
+  E_012/REGIME_W1_P3_V1
+  E_012/REGIME_W8_P3_V1
+  E_013/LLT_MEMORY208_V1
+  E_013/LLT_MEMORY52_V1
+  E_017/HAZARD_BINS_C100_V1
+  E_017/HAZARD_BINS_W208_C100_V1
+  E_017/HAZARD_LOGAGE_SIGN_V1
+  E_018/MIX4_ALL_C10_V1
+  E_018/MIX4_W104_C10_V1
+  E_018/MIX4_W208_C10_V1
+  E_019/PERIODIC_T2_V1
+  E_019/PERIODIC_T3_V1
+  E_019/PERIODIC_T4_V1
+  E_022/TRIGGER_LAG1_C52_V1
+  E_022/TRIGGER_LAGS4_C52_V1
+  E_027/NN_OVERLAP_K12_V1
+  E_027/NN_OVERLAP_K3_V1
+  E_028/SUMMARY_EDGE_B3_V1
+  E_028/SUMMARY_ODD_B3_V1
+  E_028/SUMMARY_SUM_B3_V1
+  E_029/FIRST_OUT_V1
+  E_030/EXIT_LINK_V1
+  E_031/ORDER_LAST_V1
+  E_031/ORDER_PREV_V1
+  E_033/HARMONIC_OWN_FULL_V1
+  E_033/HARMONIC_OWN_W104_V1
+  E_033/HARMONIC_OWN_W52_V1
+  E_035/SSA_L26_R3_FULL_V1
+  E_035/SSA_L52_R3_FULL_V1
+  E_037/PARAM_SPLINE_M26_V1
+  E_037/PARAM_SPLINE_M52_V1
+  E_037/PSPLINE_END_FULL_V1
+  E_037/PSPLINE_END_W104_V1
+  E_037/PSPLINE_SLOPE_FULL_V1
+  E_037/PSPLINE_SLOPE_W104_V1
+  E_040/PCO_COUPLED_HALF_RESET_V1
+  E_040/PCO_COUPLED_IDENTICAL_RESET_V1
+  E_040/PCO_OWN_CLOCK_V1
+  E_041/CTW_D12_V1
+  E_041/CTW_D8_V1
+  E_045/ANALOG_E2_K3_V1
+  E_045/ANALOG_E3_K4_V1
+  E_046/SMAP_E2_GLOBAL_V1
+  E_046/SMAP_E2_LOCAL_V1
+  E_048/XMAP_E2_C52_V1
+  E_048/XMAP_E3_C52_V1
+  E_056/FORTUNES_DIRECT_V1
+  E_056/FORTUNES_FULL_MEMORY_V1
+  E_056/FORTUNES_MEMORY13_V1
+  E_056/FORTUNES_MEMORY1_V1
+  E_057/DPP_BALANCE_DYNAMIC_V1
+  E_057/DPP_RIVALS_STATIC_V1
+  E_058/DBB_PILOT_WAVE_ALL_V1
+  E_059/DBB_PILOT_WAVE_W104_V1
+  E_059/DBB_PILOT_WAVE_W52_V1
+  E_061/DBB_LABEL_RING_K1_V1
+  E_061/DBB_LABEL_RING_K3_V1
+  E_072/GAP_SPLINE_FULL_V1
+  E_072/GAP_SPLINE_LAST26_V1
+  E_073/DBB_PATH_MEMORY_STANDING_V1
+  E_073/DBB_PATH_MEMORY_WAVE_AMP_V1
+  E_073/DBB_PATH_MEMORY_WAVE_INT_V1
+  E_074/AVALANCHE_PROBE_V1
+  E_075/ARROW_CIRCULATION_LATEST_V1
+  E_075/ARROW_CIRCULATION_V1
+  E_075/ARROW_VORTEX_V1
+  E_076/REFLECT_LAST2_V1
+  E_076/REFLECT_LAST8_V1
+  E_076/REFLECT_WHOLE_V1
+  E_077/LINEAR_MEMORY52_V1
+  E_077/MOBIUS_BEYOND_LINEAR52_V1
+  E_077/MOBIUS_MEMORY26_V1
+  E_077/MOBIUS_MEMORY52_V1
+
+LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  none
+
+SET ASIDE OR ONLY SHOWN
+  nothing
+
+WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN
+  nowhere: it is known for every variant
+
+THE DATABASE SOFTWARE THAT BUILT IT
+  fingerprint d3af6968f891df8828bc5ba77d040b6713f661dc9c7d8f8c6d2a3d4d4c011e5a over 52 files; installed from the
+      release RELEASE_3900X_20261226_002644, and checked against its record.
+  It fits this tree's reporting part: the reports' columns are the definition's, and each reviewed function tried gave
+      its known answer.
+
+THE SETTINGS IN FORCE
+  while loading: foreign_keys 1, recursive_triggers 1, journal_mode off, synchronous 0; double-quoted strings refused.
+  the closed file, opened again read-only: foreign_keys 0, recursive_triggers 0, journal_mode delete, synchronous 2.
+      (Foreign keys and recursive triggers are settings of a connection, never of a file: the supplied tools and the
+      shell's start-up file switch them on at every opening.)
+
+THE ROWS OF EACH TABLE
+  build                          1
+  game                           1
+  barrel                         2
+  main_hit_chance                8
+  division                       9
+  measure                       40
+  sort                          55
+  event                         14
+  results_version                6
+  draw                         455
+  drawn_number               3,632
+  variant                      106
+  variant_game                 212
+  forecast                  40,086
+  forecast_number        2,204,730
+  ticket_number            641,376
+  scoring                   39,980
+  ticket_result             79,960
+  method_draw_figure        79,960
+  report_inventory               1
+  report_setting                58
+  report_endpoint              455
+  report_coverage            1,365
+  track_ranking                453
+  track_result              79,960
+  method_ranking               453
+  method_result             39,980
+  hit_rate               1,119,440
+  ov1_series                     2
+  ov1_lambda                    12
+  ov1_line                     455
+  ov1_log                    2,730
+  ov1_weight                15,925
+  ov1_member                40,190
+  ov1_computed_in              455
+  source_file                  218
+  supplied_object               55
+  dictionary                 1,231
+
+Your research in an earlier database is still there, in that file. To carry it over: DB_SAVE.bat <the old database>
+    MINE my_work.sql, then DB_QUERY.bat <this one> my_work.sql.
+DB_BUILD - POWERBALL - A NEW DATABASE WAS BUILT
+The build's stamp: 20261226_005940227. The tree: PROD, G:\a_p_r_i_r_PROD, on the PC 3900X.
+The game: POWERBALL, through draw 1597, the last accepted draw (results version 6).
+The database: DB_POWERBALL_d1597_20261226_005940227.sqlite, 1,003,548,672 bytes, in G:\a_p_r_i_r_PROD\DB.
+Definition version 4; loader version 1; SQLite 3.53.4.
+
+THE TIMES (by this PC's clock, for information only)
+  stage                                        started                  ended                    elapsed
+  the stored science looked at                 2026-12-26 00:59:37.645  2026-12-26 00:59:40.228  000 00:00:02.583
+  the results, the forecasts and the scores    2026-12-26 00:59:40.228  2026-12-26 01:00:16.712  000 00:00:36.484
+  the method figures and both OV-1 series      2026-12-26 01:00:16.712  2026-12-26 01:00:37.524  000 00:00:20.812
+  the state of the ranking reports             2026-12-26 01:00:37.525  2026-12-26 01:00:37.933  000 00:00:00.408
+  the ranking reports                          2026-12-26 01:00:37.933  2026-12-26 01:03:29.878  000 00:02:51.945
+  the field dictionary and the build's record  2026-12-26 01:03:29.879  2026-12-26 01:03:29.926  000 00:00:00.048
+  the checks on the complete database          2026-12-26 01:03:29.927  2026-12-26 01:04:06.500  000 00:00:36.573
+  the file closed, checked again and named     2026-12-26 01:04:06.500  2026-12-26 01:04:14.058  000 00:00:07.558
+  the whole                                    2026-12-26 00:59:37.645  2026-12-26 01:04:14.058  000 00:04:36.413
+
+RANKING REPORTS LOADED: 1,359 files of 453 draws. Each is current by this tree's report inventory and settings (held,
+    not pending, not stale, CSV switched on now) and agrees with the science on the counts checked. That is not proof
+    of where a file came from: the inventory cannot show a report left behind by a reporting run that ended while a
+    format was switched off. If that may have happened: close any open report file, complete Run_Reports.bat ALL with
+    CSV on, then DB_BUILD.bat again.
+RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 453 draws a report can run to. Everything else is loaded; the
+    science is whole.
+
+THE FIVE CONDITIONS OF ACCEPTANCE
+  1. the accepted results agree with the last line of their ledger, and every draw is valid: passed.
+  2. the science identity agrees with the files and the software and records no block, and the roster is sound:
+      passed.
+  3. the latest research job that covered this game finished it clearly at the accepted last draw: passed. The job log
+      says: POWERBALL: finished. Results on file through draw 1597; written: 0 forecasts, 0 scores, 0 series files, 0
+      report files. prevailing OV-1: lines for draws 1596 to 1597; score (numerical lower bound) 0.994185673545;
+      reference line 40: not reached
+  4. that job records no failure that bears on this game: passed.
+  5. the checks during and after loading: passed. (31 check queries, and SQLite's own two, on the complete database.
+      On the closed file, opened again: SQLite's own two once more, and the file's mark, version and build row.)
+
+INCLUDED: 106 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  E_001/FULL_HISTORY_RAW_COUNTS_V1
+  E_002/RECUR_MEAN_ALL_V1
+  E_002/RECUR_MEAN_LAST8_V1
+  E_002/RECUR_MEDIAN_ALL_V1
+  E_003/POLY_INTERP_W52_D4_H4_V1
+  E_003/POLY_LS_W104_D3_V1
+  E_003/POLY_LS_W52_D2_V1
+  E_003/POLY_LS_W52_D3_V1
+  E_003/POLY_MINIMAX_W52_D2_H4_V1
+  E_003/POLY_MINIMAX_W52_D3_H4_V1
+  E_004/POLY_INTERP_W52_D4_H4_V1
+  E_004/POLY_LS_W104_D3_V1
+  E_004/POLY_LS_W52_D2_V1
+  E_004/POLY_LS_W52_D3_V1
+  E_004/POLY_MINIMAX_W52_D2_H4_V1
+  E_004/POLY_MINIMAX_W52_D3_H4_V1
+  E_006/BETA_BERNOULLI_DECAY_149_150_V1
+  E_006/BETA_BERNOULLI_DECAY_74_75_V1
+  E_006/BETA_BERNOULLI_FULL_MEMORY_V1
+  E_007/BETA_SHRINK_FULL_C52_V1
+  E_007/BETA_SHRINK_W104_C52_V1
+  E_007/BETA_SHRINK_W52_C52_V1
+  E_008/HIER_PERIODS_P13_V1
+  E_008/HIER_PERIODS_P26_V1
+  E_008/HIER_PERIODS_P52_V1
+  E_009/EXP_DECAY_18_19_V1
+  E_009/EXP_DECAY_37_38_V1
+  E_009/EXP_DECAY_5_6_V1
+  E_010/CONTRAST_S13_L104_V1
+  E_010/CONTRAST_S26_L208_V1
+  E_010/CONTRAST_S52_FULL_V1
+  E_011/BOCPD_H208_V1
+  E_011/BOCPD_H52_V1
+  E_012/REGIME_W1_P3_V1
+  E_012/REGIME_W8_P3_V1
+  E_013/LLT_MEMORY208_V1
+  E_013/LLT_MEMORY52_V1
+  E_017/HAZARD_BINS_C100_V1
+  E_017/HAZARD_BINS_W208_C100_V1
+  E_017/HAZARD_LOGAGE_SIGN_V1
+  E_018/MIX4_ALL_C10_V1
+  E_018/MIX4_W104_C10_V1
+  E_018/MIX4_W208_C10_V1
+  E_019/PERIODIC_T2_V1
+  E_019/PERIODIC_T3_V1
+  E_019/PERIODIC_T4_V1
+  E_022/TRIGGER_LAG1_C52_V1
+  E_022/TRIGGER_LAGS4_C52_V1
+  E_027/NN_OVERLAP_K12_V1
+  E_027/NN_OVERLAP_K3_V1
+  E_028/SUMMARY_EDGE_B3_V1
+  E_028/SUMMARY_ODD_B3_V1
+  E_028/SUMMARY_SUM_B3_V1
+  E_029/FIRST_OUT_V1
+  E_030/EXIT_LINK_V1
+  E_031/ORDER_LAST_V1
+  E_031/ORDER_PREV_V1
+  E_033/HARMONIC_OWN_FULL_V1
+  E_033/HARMONIC_OWN_W104_V1
+  E_033/HARMONIC_OWN_W52_V1
+  E_035/SSA_L26_R3_FULL_V1
+  E_035/SSA_L52_R3_FULL_V1
+  E_037/PARAM_SPLINE_M26_V1
+  E_037/PARAM_SPLINE_M52_V1
+  E_037/PSPLINE_END_FULL_V1
+  E_037/PSPLINE_END_W104_V1
+  E_037/PSPLINE_SLOPE_FULL_V1
+  E_037/PSPLINE_SLOPE_W104_V1
+  E_040/PCO_COUPLED_HALF_RESET_V1
+  E_040/PCO_COUPLED_IDENTICAL_RESET_V1
+  E_040/PCO_OWN_CLOCK_V1
+  E_041/CTW_D12_V1
+  E_041/CTW_D8_V1
+  E_045/ANALOG_E2_K3_V1
+  E_045/ANALOG_E3_K4_V1
+  E_046/SMAP_E2_GLOBAL_V1
+  E_046/SMAP_E2_LOCAL_V1
+  E_048/XMAP_E2_C52_V1
+  E_048/XMAP_E3_C52_V1
+  E_056/FORTUNES_DIRECT_V1
+  E_056/FORTUNES_FULL_MEMORY_V1
+  E_056/FORTUNES_MEMORY13_V1
+  E_056/FORTUNES_MEMORY1_V1
+  E_057/DPP_BALANCE_DYNAMIC_V1
+  E_057/DPP_RIVALS_STATIC_V1
+  E_058/DBB_PILOT_WAVE_ALL_V1
+  E_059/DBB_PILOT_WAVE_W104_V1
+  E_059/DBB_PILOT_WAVE_W52_V1
+  E_061/DBB_LABEL_RING_K1_V1
+  E_061/DBB_LABEL_RING_K3_V1
+  E_072/GAP_SPLINE_FULL_V1
+  E_072/GAP_SPLINE_LAST26_V1
+  E_073/DBB_PATH_MEMORY_STANDING_V1
+  E_073/DBB_PATH_MEMORY_WAVE_AMP_V1
+  E_073/DBB_PATH_MEMORY_WAVE_INT_V1
+  E_074/AVALANCHE_PROBE_V1
+  E_075/ARROW_CIRCULATION_LATEST_V1
+  E_075/ARROW_CIRCULATION_V1
+  E_075/ARROW_VORTEX_V1
+  E_076/REFLECT_LAST2_V1
+  E_076/REFLECT_LAST8_V1
+  E_076/REFLECT_WHOLE_V1
+  E_077/LINEAR_MEMORY52_V1
+  E_077/MOBIUS_BEYOND_LINEAR52_V1
+  E_077/MOBIUS_MEMORY26_V1
+  E_077/MOBIUS_MEMORY52_V1
+
+LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  none
+
+SET ASIDE OR ONLY SHOWN
+  nothing
+
+WHERE E (THE DRAW A VARIANT WAS ESTABLISHED IN THIS TREE) IS NOT KNOWN
+  nowhere: it is known for every variant
+
+THE DATABASE SOFTWARE THAT BUILT IT
+  fingerprint d3af6968f891df8828bc5ba77d040b6713f661dc9c7d8f8c6d2a3d4d4c011e5a over 52 files; installed from the
+      release RELEASE_3900X_20261226_002644, and checked against its record.
+  It fits this tree's reporting part: the reports' columns are the definition's, and each reviewed function tried gave
+      its known answer.
+
+THE SETTINGS IN FORCE
+  while loading: foreign_keys 1, recursive_triggers 1, journal_mode off, synchronous 0; double-quoted strings refused.
+  the closed file, opened again read-only: foreign_keys 0, recursive_triggers 0, journal_mode delete, synchronous 2.
+      (Foreign keys and recursive triggers are settings of a connection, never of a file: the supplied tools and the
+      shell's start-up file switch them on at every opening.)
+
+THE ROWS OF EACH TABLE
+  build                          1
+  game                           1
+  barrel                         2
+  main_hit_chance                8
+  division                       9
+  measure                       40
+  sort                          55
+  event                         14
+  results_version                6
+  draw                         455
+  drawn_number               3,632
+  variant                      106
+  variant_game                 212
+  forecast                  40,086
+  forecast_number        2,204,730
+  ticket_number            641,376
+  scoring                   39,980
+  ticket_result             79,960
+  method_draw_figure        79,960
+  report_inventory               1
+  report_setting                58
+  report_endpoint              455
+  report_coverage            1,365
+  track_ranking                453
+  track_result              79,960
+  method_ranking               453
+  method_result             39,980
+  hit_rate               1,119,440
+  ov1_series                     2
+  ov1_lambda                    12
+  ov1_line                     455
+  ov1_log                    2,730
+  ov1_weight                15,925
+  ov1_member                40,190
+  ov1_computed_in              455
+  source_file                  218
+  supplied_object               55
+  dictionary                 1,231
+
+Your research in an earlier database is still there, in that file. To carry it over: DB_SAVE.bat <the old database>
+    MINE my_work.sql, then DB_QUERY.bat <this one> my_work.sql.
+{
+ "format": "INSTALLED-1",
+ "release": {
+  "name": "RELEASE_3900X_20261226_002644",
+  "time": "2026-12-26 00:26:44"
+ },
+ "copied_from_backup": "",
+ "parts": {
+  "engine": "821891e4459bf759ae350773e7e9fe3ff3d5ad56b10e9768323b2336da2f89f7",
+  "updater": "643fb965d5b30060f8cf57de0255bfdb56f97ad32c482234c94b9e4dd3d0bb05",
+  "reporting": "570792214c174aed61bf595bad9bbe7d3c4a539c863e8d073f06042df935ef33",
+  "launchers": "b301a40d67f8dbfe2970b9c622110e58b1144b6d789eec691ff7a244440ef799"
+ },
+ "methods": {
+  "E_001/FULL_HISTORY_RAW_COUNTS_V1": "b86315c8ce9e440c07cebe4f23148846327c5cd8d87ccfbec2de28970e814608",
+  "E_002/RECUR_MEAN_ALL_V1": "6214b45fbcab2421c0045a3a96fb829452d5de374d78acd8bdf69b93da79cffa",
+  "E_002/RECUR_MEAN_LAST8_V1": "4a9cec6cb75cfa08ff6ba92ca4c7d13872d0b3680d15647a9f3ce553a61d18d9",
+  "E_002/RECUR_MEDIAN_ALL_V1": "6be9053a6c028c4e7f4bcd38025e928f722dc0e7a04609be4ad0a0cf485d9186",
+  "E_003/POLY_INTERP_W52_D4_H4_V1": "254c4e7eb876fe67f82cb3de43ba657609e582f3e9b0cd3b0ad9ad307a933903",
+  "E_003/POLY_LS_W104_D3_V1": "a6d2a46a86a5e4e48f16c98e818439e7c6045a00d927146aa97716fe75bd5f55",
+  "E_003/POLY_LS_W52_D2_V1": "a58305b397cf7b4c517d05eef803ad1d95950cc00b7608be5c3853f36b3a049a",
+  "E_003/POLY_LS_W52_D3_V1": "8048c8411956833105504da57c0306cb37ddda0022170ad003c6c25459479e9d",
+  "E_003/POLY_MINIMAX_W52_D2_H4_V1": "28a0a88c5f88b93054b976bc751b789d7194db53ae72f4bcf64e9bdc58fcd4aa",
+  "E_003/POLY_MINIMAX_W52_D3_H4_V1": "6886d63d6c0f29f7d151d1f863f6f35898e7aa0205c764deaf5d6c082f3ce6a0",
+  "E_004/POLY_INTERP_W52_D4_H4_V1": "7a8beacf2c84c4ea6dd5092a553a99e9b4e67b1f99212a0d08a3a7371fed915b",
+  "E_004/POLY_LS_W104_D3_V1": "a1b8fd9cbd4f2b8d027df9c49775eaf01224811015953d1fb094bd8f5c218d97",
+  "E_004/POLY_LS_W52_D2_V1": "0c5e4997182395cecbfdd17fd2626de989589733c94be7717775c75aa4085b52",
+  "E_004/POLY_LS_W52_D3_V1": "2364c3948664e3c378f3d640d04a398c1d3e200766f656008869327aa4587df1",
+  "E_004/POLY_MINIMAX_W52_D2_H4_V1": "5ed0ebe7c41fd9f2c8c27c7557515af1470aee4d3398d107f80490d121e80922",
+  "E_004/POLY_MINIMAX_W52_D3_H4_V1": "74dffdb1bda7ff5f065b9d83df3e6ed2f74286df9eb84bf1370296762145c70a",
+  "E_006/BETA_BERNOULLI_DECAY_149_150_V1": "11ccfd34f530be7257fb2eb9f88f1c550bcc3487e913d10c87475b5ff857c123",
+  "E_006/BETA_BERNOULLI_DECAY_74_75_V1": "e9a46254056ec7d23fa2fbd143a14f6460fb9e5d28d812a4e8f3f8d6c4e34327",
+  "E_006/BETA_BERNOULLI_FULL_MEMORY_V1": "5d5bd891e3b5b6c3905ed2ce0c7d2ae35960f0bb7a1e7fed08d502bf0a5c965e",
+  "E_007/BETA_SHRINK_FULL_C52_V1": "7e65704752cdbf2534975e71ad7268bffe6fddb5a488295e006f01b4d1982f6f",
+  "E_007/BETA_SHRINK_W104_C52_V1": "5745b5ebc624e9819b88a78572f14ab42925f0c7b41a0f98f542d39dfadb3787",
+  "E_007/BETA_SHRINK_W52_C52_V1": "58a778d8a2f7ae476b1a459d674b528ff3dd401e61020ff7bd189e6c9b64a4fa",
+  "E_008/HIER_PERIODS_P13_V1": "f0816a702aa5c935a61c43e9ac674b13567f6d05e7493331049937ac9e43a796",
+  "E_008/HIER_PERIODS_P26_V1": "8663b7d70aa3dc645e41910e05dafbc5a05eee1d5b31b010850617f514fa11a1",
+  "E_008/HIER_PERIODS_P52_V1": "a080214e9b684d625881bc5aabd95272f23e7fd85c1e1c470c5f48b8ef11fd3e",
+  "E_009/EXP_DECAY_18_19_V1": "3501ce69298550bee828c241f9f0c66a701922830e468f8981c78829947417f3",
+  "E_009/EXP_DECAY_37_38_V1": "925d2a0a754bcbf7ae1ea1a495fd92a9373b44a5aa282887fc99b016db6a31e9",
+  "E_009/EXP_DECAY_5_6_V1": "98f2d907d7e2057dea2edc44e3a2a18ca9bd5a4d1d6b14ff7bce9d7903cc70bf",
+  "E_010/CONTRAST_S13_L104_V1": "eeaec196b57bfec82e40c91a71da128d6c7613209b22e54d612e725762c10d5f",
+  "E_010/CONTRAST_S26_L208_V1": "1f55919b13d7b6557a5366dbd2b5c3f1ce25646ecb571130197417d221de1cb7",
+  "E_010/CONTRAST_S52_FULL_V1": "8e58ec17af16c467783cdd5eb0d0c181afb1bbcbb4bbd747b3227a9993c3337e",
+  "E_011/BOCPD_H208_V1": "436b485747a4d4c27e2c8920fa49e2968aadc04a2d3d4f078891d18b26fa3bfe",
+  "E_011/BOCPD_H52_V1": "807661ecf4162f68b6ed6d0af2c87f94f7981abcb71df98623fa0e6d3a2e31e9",
+  "E_012/REGIME_W1_P3_V1": "2cd848e48d5a56addde72978c3c143df2efd384dd21dbb333d2b34f8e314fe55",
+  "E_012/REGIME_W8_P3_V1": "f0b6a2fda42accc60a671ee53d4e265be9641210a4ac5dd2594eb9d56213254b",
+  "E_013/LLT_MEMORY208_V1": "feb8503138efe371ee24deea6ec043aa8eb71f498be36a74a458b605115549fd",
+  "E_013/LLT_MEMORY52_V1": "82edfade6738e301d19832c278e3a41570379c76ae3fc4845ff8f05dd247abe5",
+  "E_017/HAZARD_BINS_C100_V1": "a5ca08a0df1789fefcb82ab70e82ad7d55fbd4ff70ac09ace91dc663f98a67d2",
+  "E_017/HAZARD_BINS_W208_C100_V1": "4067b6b0d2b7569604f5a5d70f7698677f01dfe3c80e7f46e89e8dae3457b83a",
+  "E_017/HAZARD_LOGAGE_SIGN_V1": "22f51273fe29e3e92f0e1ebe5dc9895152951ec066b17e83ccd8ac902c12f2e2",
+  "E_018/MIX4_ALL_C10_V1": "8389f45dbe8dfe08abb8f4bf8fad30a1ed53512049fc81c096231a857464e3d9",
+  "E_018/MIX4_W104_C10_V1": "8d79be1121a7ad3d771403508c532757df5ce6ff14401db450b84c627d57535a",
+  "E_018/MIX4_W208_C10_V1": "09c0b37537feb40a0bcf97c43c7b9f4c0e40a659425e96ba3cfda8cab45eab12",
+  "E_019/PERIODIC_T2_V1": "865f9ed5a995b2e0ff9ea4a8f9aea0ca7094082ba9eda69a36654bc5eecd762e",
+  "E_019/PERIODIC_T3_V1": "1ba83788fa3e3e055b9d63db0bacd05657c119d0965f3f869ba59deb015dfb79",
+  "E_019/PERIODIC_T4_V1": "c8c800c336e9af4d7d2652e5cb09930be179f1b529e03b5defefa64bffcdf581",
+  "E_022/TRIGGER_LAG1_C52_V1": "2709cb98a4ba47fae94c0479e32a14aa8cb83d22fecbc7f6f4d32968c33f2c33",
+  "E_022/TRIGGER_LAGS4_C52_V1": "2299584158662d4e54441bc288c198b60ca02a63ad2526d26df48ece67cff3aa",
+  "E_027/NN_OVERLAP_K12_V1": "c03d3d7e59c6a65b965e7ba17e0c848a26d4ea40380ab2c91c97cda4c9292225",
+  "E_027/NN_OVERLAP_K3_V1": "64ad452449429b6de549b6b87bc11603249e755e8cd552738dde9bae305e5424",
+  "E_028/SUMMARY_EDGE_B3_V1": "ee2653598f255359e905e251f06695d159ccb4d58f15dec614de254edc7451b2",
+  "E_028/SUMMARY_ODD_B3_V1": "5d94351efd976c7b1d584e61077fe9ce8ca704fed199e6483474b782271bfb81",
+  "E_028/SUMMARY_SUM_B3_V1": "214c414f363513f114da33f07930172408f16801d0851d0a78d34aa799567e43",
+  "E_029/FIRST_OUT_V1": "0c7c00db269b8534b777fb2e6ebb2dc1fd9490b6c8ef05938b4dd67f2df7ebe6",
+  "E_030/EXIT_LINK_V1": "c7be51ef00b514eb2661a8f132987f98aa8609b6e3fc9dec8aa0874d50bc690c",
+  "E_031/ORDER_LAST_V1": "b4f7447f4e0ac5650a8312751f36093b0b6dd70e10bde32daa4c05aa4b3755ec",
+  "E_031/ORDER_PREV_V1": "6d002ab70efcee6746cd2fd7432ee9bcc3babf145750a0403a16bc2149be6640",
+  "E_033/HARMONIC_OWN_FULL_V1": "c1118b419359924d7ddc0945a7353a20c7df448ce96ddf6d76db557f7b35979b",
+  "E_033/HARMONIC_OWN_W104_V1": "673bfc421fcf6f02a7f4667e186914d8e0ba2847d7a72296f70d34f73b33b942",
+  "E_033/HARMONIC_OWN_W52_V1": "a363eb712701040aa0392b8fdd7fe5b4d1ff070914fc62539ca428318b14b2f7",
+  "E_035/SSA_L26_R3_FULL_V1": "9d600879e76d5eb0003230c4ad1481f8d1ddfa80003f54b6d172fb5bc5c96d87",
+  "E_035/SSA_L52_R3_FULL_V1": "0698591695a426020e83a80c2f068ad60a8716e06219b83657438a6a20cfd430",
+  "E_037/PARAM_SPLINE_M26_V1": "88301abceea6c3b0c926a350c64e9738e89f854a05dc3fbb038f2e46a1a5ee94",
+  "E_037/PARAM_SPLINE_M52_V1": "52d9d0f154e42bb169c072c4bce1da059b00b51220076288e5916516f4db0327",
+  "E_037/PSPLINE_END_FULL_V1": "0bde080d807f7429ff1e81ba716b1cf8680b62b01856d583b68bdb958425d037",
+  "E_037/PSPLINE_END_W104_V1": "6b71085face19d164debe78f1b32dd587d26e785f0937a88c1a9774e44b3c7eb",
+  "E_037/PSPLINE_SLOPE_FULL_V1": "0090743729a34b952cc99ba33a16d97e0a5b3afdb7142a035b53f80fb22362e7",
+  "E_037/PSPLINE_SLOPE_W104_V1": "41084c2aa7775e9f256435475ceae1788feb4162810478bf68f69c58163d9ad3",
+  "E_040/PCO_COUPLED_HALF_RESET_V1": "60f2d4d00a32ff12883bb18b922c51516eb63d517ac44640f4d17a7b2b0b57ea",
+  "E_040/PCO_COUPLED_IDENTICAL_RESET_V1": "9d4057001b2f8b9adb2093bff02f3981febde2cedef098413d43b47fd0b3701c",
+  "E_040/PCO_OWN_CLOCK_V1": "0214fbd3a6146360f9713fac694b7df0a60555fea29f0e845234b9cbe67db6d1",
+  "E_041/CTW_D12_V1": "4ed659f53702e399a5cde1bb5087e930a01374adef10c1f9ca5c4b1efc481d07",
+  "E_041/CTW_D8_V1": "c25e32cb2a5ae7ee513cdfc93e505a2f67f163d4756a9f186de01673b243c894",
+  "E_045/ANALOG_E2_K3_V1": "ae258f553eee243223c549992b205a5a8e4832c098069517a0e0212d602f88bc",
+  "E_045/ANALOG_E3_K4_V1": "0e28079163dd051fcbcfb4460fbec2cecc01d4e25bd086ee083213df07480198",
+  "E_046/SMAP_E2_GLOBAL_V1": "0a16d0bff5e81a2dbefceec2b30507d6ca381cacf6ca44435f0a20b3b5062fb1",
+  "E_046/SMAP_E2_LOCAL_V1": "560e471eccec774a63d701f9a56ac0890b42fab438758e45779ffd03441e370d",
+  "E_048/XMAP_E2_C52_V1": "213b551a8d32b854d6ac87c16967a2a69fbd9f8309ce1bcf336b01a55f5c6b6c",
+  "E_048/XMAP_E3_C52_V1": "785dba4094f5643f9dc4051d018e9657649e29249bf4ae5cb6ffd3a155eea87d",
+  "E_056/FORTUNES_DIRECT_V1": "8c3a43189f110fc99542ee30a723644f72a26c727826355102169724d5ce7149",
+  "E_056/FORTUNES_FULL_MEMORY_V1": "11c165edca085b574433dae258247e449eed48be27d2167d881f6f31414a8bec",
+  "E_056/FORTUNES_MEMORY13_V1": "0880263b66c0895f680710519fcbd6423deffee40be65bf6c97ae1c0a361584f",
+  "E_056/FORTUNES_MEMORY1_V1": "f3a7775be69cb6046fa9ca60f1b2fc608e0af02ff3390215d8818079d639d920",
+  "E_057/DPP_BALANCE_DYNAMIC_V1": "397b17c9a50f26481891fc6fca94e169a0627fbff70fb8a8c20b53f52c0ce5d0",
+  "E_057/DPP_RIVALS_STATIC_V1": "46407e030f1bd8dffb7c678a88e818c250a94a95f0e4fb983e94ba56e7022923",
+  "E_058/DBB_PILOT_WAVE_ALL_V1": "2e82ed66fb33d2894882546d688ee6fff087c74fb09bd1d79fe1d4bacf1ebe9e",
+  "E_059/DBB_PILOT_WAVE_W104_V1": "a46ce4a797991a216e3296bb9d8d55ea6c94db80bd1c1b9fc75f79822c6a0880",
+  "E_059/DBB_PILOT_WAVE_W52_V1": "2682dfc23ae911145d179a4f0024c7df6916fa8a5a8fb63494f35d89870684a7",
+  "E_061/DBB_LABEL_RING_K1_V1": "ef6efe2e55731dfd6c965ba539a3dd379b900849442775e2cc94c086f62ae615",
+  "E_061/DBB_LABEL_RING_K3_V1": "c9e2f63cb273445b9626e3eb492e6a781a9648d785e9ce19d80feef92d588089",
+  "E_072/GAP_SPLINE_FULL_V1": "e339844d846155a9d6a82fcea6b6e03732d1e4286b15c59e83d37f7e3956404a",
+  "E_072/GAP_SPLINE_LAST26_V1": "c58333f7788b19d514eab30d8ed28d1e00bcf63160ad0b7f5bf6b05b91fe32d5",
+  "E_073/DBB_PATH_MEMORY_STANDING_V1": "8398dba02f2ea0e9e2efb144c23621ac16a57050aa6ba44367227ad2fd2f4282",
+  "E_073/DBB_PATH_MEMORY_WAVE_AMP_V1": "036f322081e74ca18908cdcd4a6bbb7e2280fd4f4dbf4e566c432829e567115c",
+  "E_073/DBB_PATH_MEMORY_WAVE_INT_V1": "da1a254df833e0d043f66b79a547f241e4c3b80775a3a1b9e5ab483e5203b240",
+  "E_074/AVALANCHE_PROBE_V1": "369e4bba23a12c99b0b9097d606f31ac354509ff2749881c58a4c4324595ce2b",
+  "E_075/ARROW_CIRCULATION_LATEST_V1": "ac224993dcc3f073513b2d65b53ae29af017f929c9f90d25c788c290af6d44dc",
+  "E_075/ARROW_CIRCULATION_V1": "f62982d779a561ee173ea8a1b841ac721ea6c02cc0df5bded80a99d0acfb96bf",
+  "E_075/ARROW_VORTEX_V1": "fd3c3631e372447c9edbbc4491692cfb2cb3e67b671fb338f808f33398d1ba2e",
+  "E_076/REFLECT_LAST2_V1": "a289fd1d7362fa66b24e4d3ffb8c537d52ff4cf3a68084dcf2b872665143f6fa",
+  "E_076/REFLECT_LAST8_V1": "f8bf0c275eaa2bd5b73c5b62b9fd905b1b0b950fe49abfc4203de1797d65ac44",
+  "E_076/REFLECT_WHOLE_V1": "e19e840a1f49aaf6cef043c126ed54097600bc6c8d9f2a2b9f27276f9dfc0956",
+  "E_077/LINEAR_MEMORY52_V1": "8a76b58217353a60717d24abbb8fdd11e9f44ba8181479193d9514b5ad37009f",
+  "E_077/MOBIUS_BEYOND_LINEAR52_V1": "ec1e9c5743ed46c53b567bb6a374f84e2e66b5f08900fa027de4f77238355d9f",
+  "E_077/MOBIUS_MEMORY26_V1": "ce5fbf061be0d4bbe2469cce4dae11afa22251066781e6f95b8c292fb06565c9",
+  "E_077/MOBIUS_MEMORY52_V1": "054f833d8bd0dae922440269030a797df0ccd2406c5cdbc4424b45ba93321e8d"
+ }
+}
+ Volume in drive T is T-DRIVE
+ Volume Serial Number is 7808-0B7A
+
+ Directory of T:\a_p_r_i_r_backups\PROD
+
+28/11/2026  12:19 PM    <DIR>          ..
+24/12/2026  10:16 PM       426,643,334 PROD_3900X_20261224_221257_after_job.zip
+26/12/2026  12:34 AM       426,689,591 PROD_3900X_20261226_002904_before_install.zip
+26/12/2026  12:36 AM       430,259,919 PROD_3900X_20261226_003445_after_job.zip
+26/12/2026  12:36 AM    <DIR>          .
+               3 File(s)  1,283,592,844 bytes
+               2 Dir(s)  3,199,324,827,648 bytes free
+DB_POWERBALL_d1597_20261226_005940227.sqlite   (the latest POWERBALL database in DB, by the stamp in its name; in
+    G:\a_p_r_i_r_PROD\DB)
+  built 20261226_005940227 in PROD at G:\a_p_r_i_r_PROD: POWERBALL through draw 1597
+  against this tree now (PROD, G:\a_p_r_i_r_PROD):
+    accepted results   matches
+    science identity   matches
+    report inventory   matches
+    reporting part     matches
+    database software  matches
+DB_QUERY - START - G:\a_p_r_i_r_PROD\DB\examples\05_ranking_at_a_past_draw.sql
+Started 2026-12-26 01:08:28.065.
++---------------------+
+| report_through_draw |
++---------------------+
+|                1597 |
+|                1596 |
+|                1595 |
+|                1594 |
+|                1593 |
+|                1592 |
+|                1591 |
+|                1590 |
+|                1589 |
+|                1588 |
++---------------------+
+10 rows
+  statement 1: elapsed 000 00:00:00.000
++--------------+---------+-------+----------------------------------+--------+------+
+| through_draw | ranking | place | method                           | ticket | tags |
++--------------+---------+-------+----------------------------------+--------+------+
+|         1597 | MR0     |     1 | E_076/REFLECT_LAST8_V1           | WORST  | NULL |
+|         1597 | MR0     |     2 | E_074/AVALANCHE_PROBE_V1         | TOP    | NULL |
+|         1597 | MR0     |     3 | E_072/GAP_SPLINE_LAST26_V1       | TOP    | NULL |
+|         1597 | MR0     |     4 | E_019/PERIODIC_T3_V1             | TOP    | NULL |
+|         1597 | MR0     |     5 | E_056/FORTUNES_MEMORY1_V1        | WORST  | NULL |
+|         1597 | MR0     |     6 | E_003/POLY_INTERP_W52_D4_H4_V1   | TOP    | NULL |
+|         1597 | MR0     |     7 | E_072/GAP_SPLINE_FULL_V1         | TOP    | NULL |
+|         1597 | MR0     |     8 | E_076/REFLECT_WHOLE_V1           | WORST  | NULL |
+|         1597 | MR0     |     9 | E_012/REGIME_W8_P3_V1            | TOP    | NULL |
+|         1597 | MR0     |    10 | E_037/PSPLINE_SLOPE_FULL_V1      | WORST  | NULL |
+|         1597 | MR0     |    11 | E_022/TRIGGER_LAGS4_C52_V1       | WORST  | NULL |
+|         1597 | MR0     |    12 | E_009/EXP_DECAY_37_38_V1         | TOP    | NULL |
+|         1597 | MR0     |    13 | E_075/ARROW_VORTEX_V1            | WORST  | NULL |
+|         1597 | MR0     |    14 | E_003/POLY_MINIMAX_W52_D2_H4_V1  | TOP    | NULL |
+|         1597 | MR0     |    15 | E_037/PSPLINE_SLOPE_W104_V1      | WORST  | NULL |
+|         1597 | MR0     |    16 | E_001/FULL_HISTORY_RAW_COUNTS_V1 | TOP    | NULL |
+|         1597 | MR0     |    17 | E_017/HAZARD_BINS_C100_V1        | WORST  | NULL |
+|         1597 | MR0     |    18 | E_028/SUMMARY_EDGE_B3_V1         | TOP    | NULL |
+|         1597 | MR0     |    19 | E_077/MOBIUS_MEMORY52_V1         | WORST  | NULL |
+|         1597 | MR0     |    20 | E_076/REFLECT_LAST8_V1           | TOP    | NULL |
++--------------+---------+-------+----------------------------------+--------+------+
+20 rows
+  statement 2: elapsed 000 00:00:00.005
+2 statements run; nothing in the database was changed.
+Started 2026-12-26 01:08:28.065; ended 2026-12-26 01:08:28.619; elapsed 000 00:00:00.554.
+DB_QUERY - END - done.
+DB_OZLOTTO_d1714_20261226_010415187.sqlite   (the latest OZLOTTO database in DB, by the stamp in its name; in
+    G:\a_p_r_i_r_PROD\DB)
+  built 20261226_010415187 in PROD at G:\a_p_r_i_r_PROD: OZLOTTO through draw 1714
+  against this tree now (PROD, G:\a_p_r_i_r_PROD):
+    accepted results   matches
+    science identity   matches
+    report inventory   matches
+    reporting part     matches
+    database software  matches
+DB_QUERY - START - G:\a_p_r_i_r_PROD\DB\examples\02_draws_in_common.sql
+Started 2026-12-26 01:08:36.821.
++------------+--------------------------------------+------------------------------+-------+------------+-----------+
+| scored_for | track_a                              | track_b                      | draws | first_draw | last_draw |
++------------+--------------------------------------+------------------------------+-------+------------+-----------+
+| both       | E_001/FULL_HISTORY_RAW_COUNTS_V1 TOP | E_077/MOBIUS_MEMORY52_V1 TOP |   137 |       1578 |      1714 |
+| only A     | E_001/FULL_HISTORY_RAW_COUNTS_V1 TOP | E_077/MOBIUS_MEMORY52_V1 TOP |   103 |       1475 |      1577 |
++------------+--------------------------------------+------------------------------+-------+------------+-----------+
+2 rows
+  statement 1: elapsed 000 00:00:00.002
+1 statement run; nothing in the database was changed.
+Started 2026-12-26 01:08:36.821; ended 2026-12-26 01:08:37.370; elapsed 000 00:00:00.549.
+DB_QUERY - END - done.

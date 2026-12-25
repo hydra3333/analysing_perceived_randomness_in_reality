@@ -32109,3 +32109,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **The third step sheet's parts B and C** name this release and those words.
 - **Waiting on the owner:** his GO for part B, on this release.
 - Next numbers: EX_334 (Claude's); entry 1470; RAT-198; task T056.
+
+## 1470. STAGE 6, PART B, DONE: THE 3900X'S PROD HAS THE RESULTS DATABASE (26 December 2026)
+
+- **HIS WORDS, 01:03,** to the question of a GO for part B on `RELEASE_3900X_20261226_002644`: "yes did it all ok
+  accidentally closed window so no log". Recorded as his GO and his word on how it went. By the backup's name his
+  install had begun at 00:29:04, after the reviewer's PASS (00:27) and before Claude's question named this release.
+- **In place of the lost screen,** what PROD itself keeps, gathered by him at 01:08 with commands that only read
+  (`exchange/Owner_R052_Stage_6_Part_B_PROD_20261226.txt`): the `DB` folder, the build reports, `INSTALLED.json`, the
+  list of backups, and the two questions.
+- **What it shows** (script and output: `exchange/CLAUDE_WEB_TOOLS/r052_stage6_part_b/`; all as it should be):
+  - PROD's installed record names that release; its engine, updater, reporting part and launchers, and all 106
+    methods, have the fingerprints of DEV's software in Git. So the point left open in entry 1469 is settled: it is
+    the software tried in QA and read by the reviewer;
+  - backups: `PROD_3900X_20261226_002904_before_install.zip` and `..._003445_after_job.zip`;
+  - each game was built twice (00:42 to 00:49 and 00:59 to 01:05), the two builds alike in size and in the rows of
+    every table: POWERBALL 1,003,548,672 bytes through draw 1597, OZLOTTO 380,375,040 through draw 1714; database
+    software `d3af6968f891...` from the release; **0 files of 0 draws not loaded; the five conditions passed; 106
+    variants, none left out**; the job had written nothing;
+  - PROD and QA have the same number of rows in all 38 tables of each game (row counts, not contents);
+  - examples 05 and 02 answered, under five lines "matches" each.
+- **What it cannot show, and is his word alone:** the plan as shown, and the install's closing line. (The job's part of
+  it is in the build reports: it finished both games clearly and recorded no failure.)
+- **Seen, for information:** the backup before the install bears the time 00:29:04 and was finished at 00:34, about 5
+  minutes for a ZIP of 427 MB, where QA's of 22:45, over 4 GB before compression, took 117 s. Not explained; reading
+  many small files from a disk that had not just read them would fit. It harmed nothing.
+- **Where stage 6 stands:** DEV, QA and the 3900X's PROD have it. Part C, the i5's PROD, remains. The reviewer's two
+  conditions for it are met as it worded them (S6-R2 and its focused test; B's gates in C's sheet: entry 1468), and
+  Claude has now assessed part B. It waits for his own GO.
+- Next numbers: EX_334 (Claude's); entry 1471; RAT-198; task T056.

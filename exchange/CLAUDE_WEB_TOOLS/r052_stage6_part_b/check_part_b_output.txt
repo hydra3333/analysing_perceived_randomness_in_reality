@@ -1,0 +1,19 @@
+1. PROD's installed record beside DEV's software
+  yes  the release is RELEASE_3900X_20261226_002644
+  yes  engine: 821891e4459b
+  yes  updater: 643fb965d5b3
+  yes  reporting: 570792214c17
+  yes  launchers: b301a40d67f8
+  yes  106 methods, each with the fingerprint of DEV's software
+2. The build reports
+  yes  4 reports of PROD, 2 of QA
+  yes  OZLOTTO 20261226_004744702, 380,375,040 bytes: PROD's; the software d3af6968f891 from the release; 0 files of 0 draws not loaded; five conditions passed; 106 variants, none left out
+  yes  OZLOTTO 20261226_010415187, 380,375,040 bytes: PROD's; the software d3af6968f891 from the release; 0 files of 0 draws not loaded; five conditions passed; 106 variants, none left out
+  yes  POWERBALL 20261226_004258853, 1,003,548,672 bytes: PROD's; the software d3af6968f891 from the release; 0 files of 0 draws not loaded; five conditions passed; 106 variants, none left out
+  yes  POWERBALL 20261226_005940227, 1,003,548,672 bytes: PROD's; the software d3af6968f891 from the release; 0 files of 0 draws not loaded; five conditions passed; 106 variants, none left out
+3. The rows of every table
+  yes  POWERBALL: the two builds agree in all 38 tables and in size
+  yes  POWERBALL: PROD and QA agree in all 38 tables (PROD 1,003,548,672 bytes, QA 1,003,581,440)
+  yes  OZLOTTO: the two builds agree in all 38 tables and in size
+  yes  OZLOTTO: PROD and QA agree in all 38 tables (PROD 380,375,040 bytes, QA 380,375,040)
+ALL AS IT SHOULD BE
