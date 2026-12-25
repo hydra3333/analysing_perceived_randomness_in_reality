@@ -31496,3 +31496,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Built after the trial with S5-1 to S5-3, through stage 4's review, before stage 6. Nothing of the database software
   changes while the trial runs.
 - Next numbers: EX_334 (Claude's); entry 1448; RAT-198; task T055.
+
+## 1448. Stage 5, steps 3 to 5 done: Oz Lotto 33 of 33; Powerball 27 of 30, the three explained (25 December 2026)
+
+- **From the owner's own run on the 3900X, relayed at 15:46.** The report file itself comes after step 8.
+- **Oz Lotto: all 33 checks as expected,** the second build and his research carried into it among them.
+- **Powerball: 27 of 30, and its last line stands as printed, "NOT ALL AS EXPECTED".** The three that were not: the
+  drawn numbers, the count of forecasts and the count of scores, each against the tree's own files.
+- **The cause: the tree had moved on, not the database.** His words: "while thinking and after db loaded I did a
+  run_research.bat." That job added one Powerball draw. The figures fit that and nothing else seen: the database holds
+  453 draws and the results file 454, and the 453 are the same, in order; the forecasts are 106 fewer (39,980 against
+  40,086) and the scores 106 fewer (39,874 against 39,980), one for each of the 106 methods. What the program prints
+  names only the first five methods, so "one each" is read from the totals, not shown method by method.
+- **It was a useful accident.** The opening lines said, rightly, that the accepted results, the science identity and
+  the report inventory differ from the tree now, for Powerball only. That had been shown on invented results alone.
+- **Claude's omission:** the step sheet did not say to run no research between the build and step 8. **To finish the
+  three:** the same comparison on a fresh Powerball database, when the corrected software of S5-1 to S5-4 is tried in
+  DEV; no extra build now.
+- **Measured (Powerball; Oz Lotto):** the file 1.01 GB; 0.38 GB. Cells of the ranking reports the same in the database,
+  1,258,290; 644,929. The 16 questions on disk 4.7 s; 1.4 s, the slowest 1.1 s; 0.3 s. In memory 2.4 s; 0.8 s, after
+  1.2 s; 0.4 s to load. Peak memory 1.13 GB; 0.46 GB, of 32 GB. A whole copy (`DB_SAVE ALL`) 8.4 s; 3.3 s. Work saved
+  back from memory 8.4 s; 2.7 s. The disk times are of files just written, so Windows held some of them in memory.
+- **Left of the trial:** step 6, Ctrl+C by his hand; step 7, the backup; step 8, FINISH; the diagrams on GitHub.
+- Next numbers: EX_334 (Claude's); entry 1449; RAT-198; task T055.
