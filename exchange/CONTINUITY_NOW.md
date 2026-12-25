@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 25 December 2026, 22:37 (entries 1116 to 1466: seven families released on 14 December; E_73 and
+**Last updated:** 26 December 2026, 00:15 (entries 1116 to 1467: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -39,10 +39,10 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   `RELEASE_3900X_20261225_210930`, every report in QA, QA's databases now as whole as DEV's; the defaults of
   `Run_Research.bat` and `Run_Reports.bat` stay, as you decided. The reviewer's PASS is in (`1a97cdab`, entry 1464).
   You had all the waiting wording put in before PROD (entry 1465, `a4f57c09`), and the silent backup of an install
-  given its words (S6-2, entry 1466, `263dd9e4`). NEXT, YOURS: part A4 of
-  `exchange/Claude_R052_Stage_6_Third_Step_Sheet_20261225.txt` (a flag, a new release, QA; authorised). Then the
-  reviewer's one reading of both and of the corrected measuring script (S6-R1); then part B, the 3900X's PROD, and
-  part C, the i5's, on that new release, each on your own GO;**
+  given its words (S6-2, entry 1466, `263dd9e4`). PART A4 IS DONE (entry 1467): `RELEASE_3900X_20261225_224458` is
+  made, installed in QA and built there. NEXT, YOURS: "blurb now" for the reviewer's one reading of both and of the
+  corrected measuring script (S6-R1; recommended); then part B, the 3900X's PROD, and part C, the i5's, of
+  `exchange/Claude_R052_Stage_6_Third_Step_Sheet_20261225.txt`, on that release, each on your own GO;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -384,4 +384,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1467; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1468; RAT-198; task T056. The decision log's last entry is the authority.

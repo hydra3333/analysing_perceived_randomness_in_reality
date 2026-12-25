@@ -32038,3 +32038,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   builds; about 20 minutes). Then the reviewer's one reading of `a4f57c09`, `263dd9e4` and S6-R1; then his
   GO for part B on that release.
 - Next numbers: EX_334 (Claude's); entry 1467; RAT-198; task T056.
+
+## 1467. STAGE 6, PART A4, DONE AND AS EXPECTED: THE RELEASE FOR PROD IS MADE AND TRIED IN QA (26 December 2026)
+
+- **What he ran, 22:44 on the 25th to 00:14 on the 26th, and sent** (kept whole:
+  `exchange/Owner_R052_Stage_6_Part_A4_20261226.txt`):
+  - helper 1: "flagged" for the infrastructure alone (root files `bb83ba790363...`, installer `9df9de8e0682...`, engine
+    `821891e4459b...` as before); the 106 variants and the database software "already flagged, unchanged". His commit
+    `bf36d828` holds that one flag;
+  - **the release `RELEASE_3900X_20261225_224458`** (DB 53 files, `d3af6968f891...`);
+  - QA's plan: 5 infrastructure files, the engine the same; DB 0 new, 0 replaced, 53 in place;
+  - **the backup's words, seen on Windows for the first time:** "19,478 files, 4,409 MB before compression, of which 4
+    database(s) in DB are 1,785 MB"; five lines, from 97 MB at 21 s to 620 MB at 101 s; "it took 117 s". The job's
+    own backup at its end was announced before the job;
+  - "INSTALL COMPLETED. The tree's job then ended with exit code 0: clean."; nothing calculated or written;
+  - `DB_BUILD.bat BOTH`, 6 min 20 s: POWERBALL 1,003,581,440 bytes, OZLOTTO 380,375,040, each the size of part A2's;
+    "NOT LOADED: 0 files of 0 draws", the five conditions passed, no box; example 05 under five lines "matches".
+- **Part A3's install** (`RELEASE_3900X_20261225_222423`), whose silence began S6-2, ended: this install found it as
+  the release last applied. Its screen was not sent, and part A4 takes its place.
+- **Not seen on Windows:** the box at the end of a build; the box's newest words at an opening; the time of a
+  statement that failed. The cloud's tests and the Wine rehearsals have them.
+- **Where stage 6 stands:** DEV's software and QA are at the release meant for both PRODs. Before part B Claude
+  recommends the reviewer's one reading of `a4f57c09`, `263dd9e4` (an installer change) and `94c7f264` (S6-R1).
+- Next numbers: EX_334 (Claude's); entry 1468; RAT-198; task T056.
