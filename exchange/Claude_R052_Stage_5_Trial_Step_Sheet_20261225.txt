@@ -1,0 +1,85 @@
+R-052 STAGE 5: THE TRIAL IN DEV, ON THE 3900X. THE STEP SHEET.
+25 December 2026. Authorised by the owner's GO of 25 December 2026, 12:44 (decision log entry 1444).
+
+Each command stands at the left edge. Type them one at a time, in one ordinary Command Prompt window.
+
+WHAT IT IS: the first databases made from your real results. You build them; one program then measures and checks;
+its report tells us sizes, times and memory, and whether the database agrees with your own files.
+WHAT IT CHANGES: it adds databases to DEV's DB folder and files to D:\DELETE_ME\R052_TRIAL. Nothing else. It never
+touches your results, forecasts or reports, never runs the updater, and never touches QA or PROD.
+HOW LONG: about 30 minutes in all, most of it waiting. The times below are guesses, from invented results here.
+BEFORE YOU START: nothing of DEV running, and about 10 GB free on E: and on D:.
+IF ANYTHING SAYS REFUSED, STOP, NOT BUILT OR "NO": do no more steps, and send me what it said.
+
+
+STEP 1. Get the files, and go to DEV's DB folder.
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality
+git pull --ff-only
+cd a_p_r_i_r_DEV\DB
+
+
+STEP 2. Build a database of each game. About 5 minutes for Powerball and 2 for Oz Lotto. It says "Building" and is
+then silent while it works. Each ends with a long report; the last line should be "every database asked for was built".
+
+DB_BUILD.bat BOTH
+
+
+STEP 3. Have a look, as long as you like. Skip it if you want.
+
+DB_QUERY.bat POWERBALL examples\05_ranking_at_a_past_draw.sql
+DB_QUERY.bat OZLOTTO examples\03_unique_picks.sql
+DB_OPEN.bat POWERBALL
+
+In the shell, type .tables or any SQL ending in a semicolon; type .quit to leave. If you make tables of your own,
+make them AFTER step 8: the program checks that these first two databases stay exactly as built.
+
+
+STEP 4. Measure Powerball. About 10 minutes. It says where it is as it goes. The last lines should say that all
+checks are as expected.
+
+DB_PYTHON.bat ..\..\exchange\CLAUDE_WEB_TOOLS\r052_trial\r052_trial.py POWERBALL
+
+
+STEP 5. The same for Oz Lotto. About 8 minutes: it also makes a second build and carries a small table into it.
+
+DB_PYTHON.bat ..\..\exchange\CLAUDE_WEB_TOOLS\r052_trial\r052_trial.py OZLOTTO
+
+
+STEP 6. Ctrl+C, which only you can press. The first command would run for hours. Let it run about ten seconds, then
+press Ctrl+C once. If Windows asks "Terminate batch job (Y/N)?", type N and press Enter. It should say that it was
+stopped by Ctrl+C and that nothing was kept. Then type the second command, which shows a number. COPY THESE LINES
+FOR ME.
+
+DB_QUERY.bat D:\DELETE_ME\R052_TRIAL\work_OZLOTTO.sqlite D:\DELETE_ME\R052_TRIAL\long_query.sql
+echo %ERRORLEVEL%
+
+
+STEP 7. An ordinary backup of DEV, so that we see what the databases add to one. A few minutes.
+
+..\Backup.bat
+
+
+STEP 8. The last checks. About a minute.
+
+DB_PYTHON.bat ..\..\exchange\CLAUDE_WEB_TOOLS\r052_trial\r052_trial.py FINISH
+
+
+STEP 9. Send me two things in the chat: the lines of step 6, and this file as an attachment:
+
+D:\DELETE_ME\R052_TRIAL\R052_TRIAL_REPORT.txt
+
+It holds counts, sizes, times and yes or no. It holds no drawn numbers and no method's results.
+
+
+STEP 10. When it suits you: open these on github.com and tell me whether the drawings read well to you.
+
+a_p_r_i_r_DEV/DB/DB_DIAGRAMS_POWERBALL.md
+a_p_r_i_r_DEV/DB/DB_DIAGRAMS_OZLOTTO.md
+
+
+AFTERWARDS, once I have the report, these are yours to delete whenever you like:
+- the folder D:\DELETE_ME\R052_TRIAL
+- the second Oz Lotto database in DB, and the .build_report.txt beside it: step 8 names it. It holds the trial's small
+  table. Until it is deleted, "OZLOTTO" means that one, since it is the latest.
+The first two databases are yours to keep and work in.

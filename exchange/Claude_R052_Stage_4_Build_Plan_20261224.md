@@ -111,7 +111,8 @@ release or run in any tree.**
   (`06778fe9`: **delivery PASS**). Slice 7: CONDITIONAL PASS with four findings in the words (`06778fe9`), all corrected
   (entry 1440, `884097ca`); its focused recheck is awaited. **Run on Windows:** TASK_T053, every case
   and 2036 tests without a failure (entry 1442), and TASK_T054, PASS, the one test it skipped
-  (entry 1443): the native Windows tests are complete; the runner's rulebook v0.11 is ratified (RAT-195). **Design questions raised by the build:** none yet; four questions for the reviewer are in the
+  (entry 1443): the native Windows tests are complete. **The reviewer's final PASS is given and stage 4 is
+  closed (entry 1444)**; the runner's rulebook v0.11 is ratified (RAT-195). **Design questions raised by the build:** none yet; four questions for the reviewer are in the
   note on slice 2, and none holds the build.
 - **The reading that goes with each slice** (the reviewer's adjustment of H-1 section 0, approved by the owner, entry
   1417): before slice 3, S1, S2, S3, S5 and the relevant parts of S6 of the integrated design, beside their code;

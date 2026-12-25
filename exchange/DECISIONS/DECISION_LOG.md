@@ -31414,3 +31414,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   were waiting were settled at entry 1439.
 - **The scratch folders** `D:\DELETE_ME\a_p_r_i_r\T053` and `T054` are the owner's to delete.
 - Next numbers: EX_334 (Claude's); entry 1444; RAT-198; task T055.
+
+## 1444. R-052 STAGE 4 CLOSED on the reviewer's final PASS; the owner's GO for stage 5, the trial in DEV (25 Dec 2026)
+
+- **The reviewer's final focused recheck: PASS** (`ca9071e5`,
+  `exchange/ChatGPT_R052_Stage_4_Final_Focused_Recheck_20261225.md`), relayed by the owner at 12:44. G1 to G4 are
+  closed; the manual is fit for one approval of INFRA; the native Windows evidence is satisfactory; no further whole
+  suite is asked for. **Stage 4, the build, is closed.**
+- **THE OWNER'S GO, his words with that relay: "me: go step 5".** It covers R-052's stage 5: the trial in DEV on the
+  3900X, on his real results, run by his own hand. It is not a release or an install (stage 6), which wait for his word.
+- **INFRA is approved in DEV by the owner** (`dd7379bf`, 12:57): the launchers' and the installer's fingerprints are
+  new; the science's, the updater's and the reports' are as they were. Claude worked the prints out again in the
+  cloud from the committed files, and they are the same.
+- **The trial:** the step sheet is `exchange/Claude_R052_Stage_5_Trial_Step_Sheet_20261225.txt`; the program that
+  measures and checks is `exchange/CLAUDE_WEB_TOOLS/r052_trial/r052_trial.py`, run by him through `DB_PYTHON.bat`. It
+  reads his first two databases and never writes to them, works on copies in `D:\DELETE_ME\R052_TRIAL`, and adds one
+  second Oz Lotto database to DEV's `DB` folder. It covers what paper B section 12 asks of the trial, save Ctrl+C (his
+  hand, step 6 of the sheet) and his view of the diagrams on GitHub (step 10).
+- **Rehearsed in the cloud under Wine, on invented results; not Windows evidence** (`rehearsal_output.txt` beside the
+  program). A small tree: every part as expected. DEV's whole roster over 130 draws: both games built in 63 seconds on
+  Linux; Powerball's part, 30 checks, all as expected, with 701,685 cells of the ranking reports the same in the
+  database. Oz Lotto's part and FINISH were rehearsed on the small tree only.
+- **FINDING S5-1 (Claude's, from that rehearsal; the owner's trees are not touched by it today).** A method whose
+  window is longer than a game's history so far has no forecast due, so no list yet, and `DB_BUILD.bat` then refuses
+  that whole game, telling him to run the research, which cannot help. The longest window now is 208 draws and both
+  games are past it. A later method with a longer one would stop the game's database until its first forecast fell
+  due. **To be corrected through stage 4 after the trial**, with whatever the trial finds, before stage 6.
+- **For the next ordinary edit of the guide** (the reviewer's, not blocking): its part 4 should say that MR1's bits
+  per draw are among the wide tables' fields only.
+- **H-2 v144** (`0fe0e218`, blurb `9454c942`) is in force in place of v143. SHA-256
+  `4679728e1ec8104d99b34d38cec518271f55070d675104e184e65067e14fa027`; the blurb
+  `711e8965dc90ad9b4d3c7c22b46b3775419c8cc27fcf8c2f32a00176831b9910`. H-1 v136 stays in force; its line that the
+  recheck is awaited is out of date by this entry, and H-1 is next refreshed with the trial's outcome.
+- Next numbers: EX_334 (Claude's); entry 1445; RAT-198; task T055.
