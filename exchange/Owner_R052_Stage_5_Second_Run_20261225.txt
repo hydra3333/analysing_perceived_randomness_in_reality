@@ -1,0 +1,219 @@
+R-052 stage 5: the owner's second run in DEV on the 3900X, 25 December 2026, with the corrected software (93f8cee0),
+as he pasted it at 17:19. Kept here: DB_BUILD.bat POWERBALL down to its table of times, its last lines, and all that
+the trial's program printed. Left out: the build report's other parts (the job log's line and the list of variants).
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB>DB_BUILD.bat POWERBALL
+DB_BUILD - START - in the DEV tree E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV: a new database of POWERBALL, each a new file in E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB. No earlier database is touched. In December 2026, on the PC 3900X with 106 variants, POWERBALL took about 7 minutes and OZLOTTO about 2; both grow with the draws and the variants, and another PC may take longer.
+Started 2026-12-25 16:45:07.361.
+POWERBALL: 1 of 8, the stored science looked at: started 2026-12-25 16:45:07.580
+POWERBALL: accepted through draw 1597, with 106 variants. Building DB_POWERBALL_d1597_20261225_164510160.sqlite.
+    ended 2026-12-25 16:45:10.160; elapsed 000 00:00:02.580
+POWERBALL: 2 of 8, the results, the forecasts and the scores: started 2026-12-25 16:45:10.161
+    60 of 106 variants; 000 00:00:20.086 so far
+    ended 2026-12-25 16:45:45.820; elapsed 000 00:00:35.659
+POWERBALL: 3 of 8, the method figures and both OV-1 series: started 2026-12-25 16:45:45.820
+    ended 2026-12-25 16:46:07.011; elapsed 000 00:00:21.190
+POWERBALL: 4 of 8, the state of the ranking reports: started 2026-12-25 16:46:07.011
+    ended 2026-12-25 16:46:07.431; elapsed 000 00:00:00.420
+POWERBALL: 5 of 8, the ranking reports: started 2026-12-25 16:46:07.431
+    117 of 453 draws; 000 00:00:20.249 so far
+    163 of 453 draws; 000 00:00:40.455 so far
+    208 of 453 draws; 000 00:01:00.457 so far
+    253 of 453 draws; 000 00:01:20.715 so far
+    298 of 453 draws; 000 00:01:41.109 so far
+    342 of 453 draws; 000 00:02:01.282 so far
+    387 of 453 draws; 000 00:02:21.601 so far
+    430 of 453 draws; 000 00:02:41.775 so far
+    ended 2026-12-25 16:48:59.631; elapsed 000 00:02:52.199
+POWERBALL: 6 of 8, the field dictionary and the build's record: started 2026-12-25 16:48:59.631
+    ended 2026-12-25 16:48:59.681; elapsed 000 00:00:00.051
+POWERBALL: 7 of 8, the checks on the complete database: started 2026-12-25 16:48:59.682
+    11 of 31 check queries; 000 00:02:14.402 so far
+    30 of 31 check queries; 000 00:02:34.741 so far
+    ended 2026-12-25 16:51:35.464; elapsed 000 00:02:35.782
+POWERBALL: 8 of 8, the file closed, checked again and named: started 2026-12-25 16:51:35.465
+    ended 2026-12-25 16:51:43.639; elapsed 000 00:00:08.175
+
+DB_BUILD - POWERBALL - A NEW DATABASE WAS BUILT
+The build's stamp: 20261225_164510160. The tree: DEV,
+    E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV, on the PC 3900X.
+The game: POWERBALL, through draw 1597, the last accepted draw (results version 8).
+The database: DB_POWERBALL_d1597_20261225_164510160.sqlite, 1,009,659,904 bytes, in
+    E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB.
+Definition version 4; loader version 1; SQLite 3.53.4.
+
+THE TIMES (by this PC's clock, for information only)
+  stage                                        started                  ended                    elapsed
+  the stored science looked at                 2026-12-25 16:45:07.580  2026-12-25 16:45:10.160  000 00:00:02.580
+  the results, the forecasts and the scores    2026-12-25 16:45:10.161  2026-12-25 16:45:45.820  000 00:00:35.659
+  the method figures and both OV-1 series      2026-12-25 16:45:45.820  2026-12-25 16:46:07.011  000 00:00:21.190
+  the state of the ranking reports             2026-12-25 16:46:07.011  2026-12-25 16:46:07.431  000 00:00:00.420
+  the ranking reports                          2026-12-25 16:46:07.431  2026-12-25 16:48:59.631  000 00:02:52.199
+  the field dictionary and the build's record  2026-12-25 16:48:59.631  2026-12-25 16:48:59.681  000 00:00:00.051
+  the checks on the complete database          2026-12-25 16:48:59.682  2026-12-25 16:51:35.464  000 00:02:35.782
+  the file closed, checked again and named     2026-12-25 16:51:35.465  2026-12-25 16:51:43.639  000 00:00:08.175
+  the whole                                    2026-12-25 16:45:07.580  2026-12-25 16:51:43.640  000 00:06:36.059
+[...]
+POWERBALL: built: DB_POWERBALL_d1597_20261225_164510160.sqlite; its report: DB_POWERBALL_d1597_20261225_164510160.build_report.txt
+Started 2026-12-25 16:45:07.361; ended 2026-12-25 16:51:43.713; elapsed 000 00:06:36.351.
+DB_BUILD - END - every database asked for was built.
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB>DB_PYTHON.bat ..\..\exchange\CLAUDE_WEB_TOOLS\r052_trial\r052_trial.py POWERBALL
+
+==== R-052 TRIAL - POWERBALL - 2026-12-25 17:16 ====
+The build this trial works from: DB_POWERBALL_d1597_20261225_164510160.sqlite (written down in first_build_POWERBALL.txt)
+
+-- 1. The build, its size, and what an opening says  [1 s so far]
+  DB_POWERBALL_d1597_20261225_164510160.sqlite: 1,009,659,904 bytes (0.94 GB)
+  THE TIMES (by this PC's clock, for information only)
+    stage                                        started                  ended                    elapsed
+    the stored science looked at                 2026-12-25 16:45:07.580  2026-12-25 16:45:10.160  000 00:00:02.580
+    the results, the forecasts and the scores    2026-12-25 16:45:10.161  2026-12-25 16:45:45.820  000 00:00:35.659
+    the method figures and both OV-1 series      2026-12-25 16:45:45.820  2026-12-25 16:46:07.011  000 00:00:21.190
+    the state of the ranking reports             2026-12-25 16:46:07.011  2026-12-25 16:46:07.431  000 00:00:00.420
+    the ranking reports                          2026-12-25 16:46:07.431  2026-12-25 16:48:59.631  000 00:02:52.199
+    the field dictionary and the build's record  2026-12-25 16:48:59.631  2026-12-25 16:48:59.681  000 00:00:00.051
+    the checks on the complete database          2026-12-25 16:48:59.682  2026-12-25 16:51:35.464  000 00:02:35.782
+    the file closed, checked again and named     2026-12-25 16:51:35.465  2026-12-25 16:51:43.639  000 00:00:08.175
+    the whole                                    2026-12-25 16:45:07.580  2026-12-25 16:51:43.640  000 00:06:36.059
+  RANKING REPORTS LOADED: 1,359 files of 453 draws. Each is current by this tree's report inventory and settings (held,
+  RANKING REPORTS NOT LOADED: 0 files of 0 draws, of the 453 draws a report can run to. Everything else is loaded; the
+  INCLUDED: 106 variants (each has its software in this tree, supports this game and has no valid retirement file)
+  LEFT OUT, AND WHY: 0 (named in this report only, never in the database)
+  | DB_POWERBALL_d1597_20261225_164510160.sqlite   (the file you named; in
+  |     E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB)
+  |   built 20261225_164510160 in DEV at
+  |       E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV: POWERBALL through draw 1597
+  |   against this tree now (DEV, E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV):
+  |     accepted results   matches
+  |     science identity   matches
+  |     report inventory   matches
+  |     reporting part     matches
+  |     database software  matches
+  the settings of this connection: {'foreign_keys': 1, 'recursive_triggers': 1, 'journal_mode': 'delete', 'synchronous': 2}
+  yes  foreign keys and recursive triggers are on
+  yes  SQLite finds the file sound
+  SQLite in Python 3.53.4; in the shell 3.55.0 2026-12-07 14:18:39 c63
+  yes  sqlite3.exe starts
+  yes  sqldiff.exe starts, and finds a file the same as itself
+  yes  the shell says how much room each table takes
+         0.35 GB  track_result
+         0.22 GB  hit_rate
+         0.12 GB  forecast_number
+        101.1 MB  sqlite_autoindex_forecast_number_2
+         44.6 MB  method_result
+         32.7 MB  sqlite_autoindex_ticket_number_2
+         32.7 MB  ticket_number
+         18.8 MB  forecast
+         11.9 MB  scoring
+         11.2 MB  method_draw_figure
+          3.6 MB  ticket_result
+          2.4 MB  ov1_member
+          0.5 MB  dictionary
+          0.4 MB  ov1_weight
+    the dictionary: 0.48 MB
+
+-- 2. The database against the tree's own files  [7 s so far]
+  yes  the numbers of all 454 accepted draws are the results file's, in order
+  yes  forecasts: 40,086 lines in the files of 106 methods, and as many rows for each
+  yes  scores: 39,980 lines in the files of 106 methods, and as many rows for each
+  TRACKS: 453 reports loaded of the 455 draws a report can run to
+  track_result: 10 draws, 1804 rows of active methods (0 of retired ones, left out by the rule), 1,076,988 cells compared
+  headings with no field of their own in track_result: draw, foreign_lists_ignored, game, line, readout, results_not_current_from, retired_from, retired_reason, tests_a_track, tests_in_scope, tracks, tracks_with_scores, tree_role, tree_root, yardstick_game_both_ends, yardstick_illustrative, yardstick_list_both_ends, yardstick_list_one_end
+  yes  every one of those cells is the same in track_result
+  METHODS: 453 reports loaded of the 455 draws a report can run to
+  method_result: 10 draws, 902 rows of active methods (0 of retired ones, left out by the rule), 181,302 cells compared
+  headings with no field of their own in method_result: approximate_tests, draw, game, line, methods, methods_with_scores, retired_from, retired_reason, tests_a_method, tests_in_scope, tree_role, yardstick_game_both_ends, yardstick_illustrative, yardstick_list_both_ends, yardstick_list_one_end
+  yes  every one of those cells is the same in method_result
+
+-- 3. A whole copy to work on (DB_SAVE ALL), and the questions on disk  [16 s so far]
+  DB_SAVE.bat "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB\DB_POWERBALL_d1597_20261225_164510160.sqlite" ALL "D:\DELETE_ME\R052_TRIAL\work_POWERBALL.sqlite": exit code 0, 8.7 s
+  yes  the copy is made
+    seconds       rows  on disk
+      0.002          1  a lookup: one track at one draw, all its fields
+      0.527        350  one track through every draw, all its fields
+      0.002        212  a ranking at a past draw, in its order
+      0.767        212  one measure of every track at every draw, averaged
+      0.046         28  the tall view: every measure of every track at one draw
+      0.452          1  the tall view: one measure at every draw
+      1.119          2  every number's score, all forecasts
+      0.599        215  example 01_missing_history.sql
+      0.003          2  example 02_draws_in_common.sql
+      0.003          2  example 03_unique_picks.sql
+      0.050          4  example 04_joint_successes.sql
+      0.004         30  example 05_ranking_at_a_past_draw.sql
+      0.194          2  example 06_leaders_or_a_complementary_group.sql
+      0.035          2  example 07_choose_then_look_later.sql
+      0.158          4  example 08_common_draws_or_whole_history.sql
+      0.709          4  example 09_a_join_that_multiplies_rows.sql
+  yes  no question took more than 300 s or failed
+
+-- 4. The same in memory, with research tables made there  [30 s so far]
+  peak memory of this program before loading: 51.0 MB
+  | work_POWERBALL.sqlite   (the file you named; in D:\DELETE_ME\R052_TRIAL)
+  |   built 20261225_164510160 in DEV at
+  |       E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV: POWERBALL through draw 1597
+  |   against this tree now (DEV, E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV):
+  |     accepted results   matches
+  |     science identity   matches
+  |     report inventory   matches
+  |     reporting part     matches
+  |     database software  matches
+  |   in memory: 0.9 GB, within 75 per cent of the installed RAM (32.0 GB)
+  loaded into memory in 1.1 s; peak 1.12 GB
+  yes  every table has the file's rows (38 tables, 4,394,453 rows)
+  yes  SQLite finds the copy in memory sound
+    seconds       rows  in memory
+      0.001          1  a lookup: one track at one draw, all its fields
+      0.128        350  one track through every draw, all its fields
+      0.001        212  a ranking at a past draw, in its order
+      0.135        212  one measure of every track at every draw, averaged
+      0.010         28  the tall view: every measure of every track at one draw
+      0.098          1  the tall view: one measure at every draw
+      1.041          2  every number's score, all forecasts
+      0.068        215  example 01_missing_history.sql
+      0.002          2  example 02_draws_in_common.sql
+      0.002          2  example 03_unique_picks.sql
+      0.047          4  example 04_joint_successes.sql
+      0.003         30  example 05_ranking_at_a_past_draw.sql
+      0.191          2  example 06_leaders_or_a_complementary_group.sql
+      0.029          2  example 07_choose_then_look_later.sql
+      0.142          4  example 08_common_draws_or_whole_history.sql
+      0.532          4  example 09_a_join_that_multiplies_rows.sql
+  yes  no question took more than 300 s or failed
+  yes  every answer is the same as on disk
+  all questions: 4.7 s on disk, 2.4 s in memory
+  yes  a research table with a foreign key, and a stored view on it, hold 106 rows
+  yes  a row for a method that is not there is refused
+  saved to a new file in 7.5 s; peak 1.13 GB
+  yes  the saved file is sound
+  yes  the saved file holds the research
+  yes  and every supplied table as it was
+
+-- 5. --memory --save: the work put in the file's own place  [51 s so far]
+  DB_QUERY.bat "D:\DELETE_ME\R052_TRIAL\work_POWERBALL.sqlite" "D:\DELETE_ME\R052_TRIAL\one_more.sql" --memory --save: exit code 0, 11.1 s
+  yes  it ends with 0
+  yes  the file now holds it
+
+-- 6. The size check, below, at and above three quarters of the RAM  [62 s so far]
+  | in memory: 24.0 GB, within 75 per cent of the installed RAM (32.0 GB)
+  yes  one byte below the limit: allowed
+  | in memory: 24.0 GB, within 75 per cent of the installed RAM (32.0 GB)
+  yes  at the limit: allowed
+  | the database is too large to work in in memory: 24.0 GB, more than 75 per cent of the installed RAM (32.0 GB). The same work can be done on the file: leave the memory option out.
+  yes  one byte above the limit: declined
+
+-- 7. Each kind of DB_SAVE  [62 s so far]
+  DB_SAVE.bat "D:\DELETE_ME\R052_TRIAL\from_memory_POWERBALL.sqlite" SCHEMA "D:\DELETE_ME\R052_TRIAL\schema_POWERBALL.sql": exit code 0, 0.4 s
+  yes  SCHEMA: made, 155,601 bytes
+  DB_SAVE.bat "D:\DELETE_ME\R052_TRIAL\from_memory_POWERBALL.sqlite" TABLE draw "D:\DELETE_ME\R052_TRIAL\draw_POWERBALL.csv": exit code 0, 0.4 s
+  yes  TABLE draw: made, 3,678 bytes
+  DB_SAVE.bat "D:\DELETE_ME\R052_TRIAL\from_memory_POWERBALL.sqlite" MINE "D:\DELETE_ME\R052_TRIAL\my_work_POWERBALL.sql": exit code 0, 0.4 s
+  yes  MINE: made, 10,370 bytes
+
+-- The first build, at the end  [64 s so far]
+  yes  the first build is byte for byte as it was
+  the most memory this program held: 1.13 GB, of 32.00 GB
+
+ALL 30 CHECKS AS EXPECTED
+The report: D:\DELETE_ME\R052_TRIAL\R052_TRIAL_REPORT.txt

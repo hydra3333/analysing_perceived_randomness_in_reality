@@ -31596,3 +31596,41 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `b8c666e6117bfb36151cf0693c8367ac92c1858454a5c7e3d9b55eb326134df9`.
 - Why now: this chat is long, and since v136 stage 4 has closed, the trial has been run and its corrections made.
 - Next numbers: EX_334 (Claude's); entry 1452; RAT-198; task T056.
+
+## 1452. Stage 5: the corrected software tried in DEV, all as expected; TASK_T055 PASS; one more finding, S5-5 (25 Dec)
+
+- **The owner's second run on the 3900X, pasted at 17:19 to 17:21**
+  (`exchange/Owner_R052_Stage_5_Second_Run_20261225.txt`):
+  with the corrected software (`93f8cee0`), a new Powerball database through draw 1597, 1,009,659,904 bytes, built in
+  6 min 36 s; **all 30 checks as expected, the three of entry 1448 among them** (454 draws, 40,086 forecasts, 39,980
+  scores, each as in the tree's own files). So every check of the trial has now been seen as expected on real
+  results. `DB_QUERY.bat` and `DB_OPEN.bat` showed their times and the dictionary's opening as designed.
+  (He attached `first_build_POWERBALL.txt` where the sheet asked for the report file; nothing is missing, since he
+  pasted all that the program printed, which is the report.)
+- **TASK_T055: `RESULT: PASS`** (`CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T055.md`, `02f480ce`, relayed at 17:26):
+  the five test files on Windows, 117 tests, no failure, the one skip the task names; the shipped shell started with
+  its start-up file, which Linux cannot run. It tested `93f8cee0`.
+- **The build's time on real results, by stage, now known** (Powerball): the science 3 s; the results, forecasts and
+  scores 36 s; the method figures and the series 21 s; the ranking reports 2 min 52 s; the checks 2 min 36 s; the
+  finish 8 s.
+- **FINDING S5-5, Claude's, from that table: about two minutes of the checks went in one check query,**
+  `forecast_numbers_complete`. Cause, found and reproduced (`exchange/CLAUDE_WEB_TOOLS/r052_stage5_corrections/`,
+  `scale.py`, `scale2.py`, `what_was_run_S5_5.txt`): while a build loads, SQLite has no statistics of the new tables,
+  and it planned that query with an index of its own making that leaves the draw out, so its work grew with the
+  square of the draws. On an invented database scaled to the real size: 60 to 78 s without statistics, 0.4 s with.
+  It was never wrong, only slow, and it would have become slower with every draw.
+- **Corrected (`7b9dac49`, the database software only; coding practices met):** the build runs `ANALYZE` once the
+  rows are in and before the checks. Within one long statement of the checks it now also says which it is at,
+  about every 20 seconds, which completes S5-2. 17 test files, 341 tests, no failure on Linux; the new test fails
+  with `ANALYZE` taken out. An invented whole-roster build with the remedy holds the same rows in every table.
+- **ONE DIFFERENCE FROM THE RATIFIED DESIGN, for the owner and the reviewer:** paper A, section 7.1, names SQLite's
+  `PRAGMA optimize` at the finish (step 8) and no statistics before the checks (step 7). The build now gathers them
+  before the checks as well. What is checked, and every row, is as designed; the finished file holds SQLite's full
+  statistics, which his own queries use.
+- **Not done, and said so:** no runner task for `7b9dac49`. Its Windows evidence is his next real build, which
+  shows the time directly. `DB_BUILD.bat`'s words "about 7 minutes" stay until that time is measured.
+- **Seen and left alone:** the ranking reports are now the longest stage (about 0.4 s a draw, three CSV files each).
+  Nothing is wrong with it; no change is proposed.
+- **NEXT:** his: one more `DB_BUILD.bat POWERBALL` after a pull, to show the time. Then the reviewer reads `93f8cee0`
+  and `7b9dac49`. Open with him: the diagrams on GitHub; disk or memory.
+- Next numbers: EX_334 (Claude's); entry 1453; RAT-198; task T056.
