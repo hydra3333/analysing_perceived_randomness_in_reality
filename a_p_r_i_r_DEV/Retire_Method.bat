@@ -11,6 +11,7 @@ set "TOOL=%ROOT%src\research_command.py"
 if not exist "%ROOT%ENVIRONMENT.ini" goto :missing_settings
 if not exist "%PY%" goto :missing_venv
 if not exist "%TOOL%" goto :missing_tool
+echo If this changes anything, a backup of the whole tree is made first. Nothing is shown while it is made: with large databases in DB that takes minutes.
 "%PY%" -I -B -u "%TOOL%" retire %*
 exit /b %ERRORLEVEL%
 :missing_settings

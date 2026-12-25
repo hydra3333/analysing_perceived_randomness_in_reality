@@ -13,6 +13,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 import unittest
 import zipfile
 from datetime import datetime
@@ -450,6 +451,54 @@ class InstallingARelease(ReleaseCase):
         self.assertFalse((folder / 'records' / 'TREE.lock').exists(), 'released after the job')
         self.assertTrue(any('INSTALL COMPLETED' in line for line in said), said)
         installed_record.check(folder)
+
+    def test_the_backup_before_a_change_is_never_a_silent_wait(self):
+        # The owner, 25 December 2026 (decision log entry 1466): "why is it frozen for minutes without a message".
+        folder = self.fresh_tree(self.release(self.dev()))
+        fx.write_results(folder, GAME, fx.LAST_AT_START)
+        (folder / 'DB').mkdir(exist_ok=True)
+        (folder / 'DB' / 'DB_POWERBALL_d1_20261225_000000000.sqlite').write_bytes(b'x' * 3 * receiver.MEGABYTE)
+        target, moment, said = receiver.find_target(folder), MOMENT, []
+
+        def slow(settings, why, at):
+            """The real backup, held up while its unfinished file lies there."""
+            waiting = settings.backup_root / f'x.zip.{receiver.os.getpid()}{receiver.backups.UNFINISHED_SUFFIX}'
+            settings.backup_root.mkdir(parents=True, exist_ok=True)
+            waiting.write_bytes(b'z' * 2 * receiver.MEGABYTE)
+            until = time.monotonic() + 30
+            while not any('so far' in line for line in said) and time.monotonic() < until:
+                time.sleep(0.01)
+            waiting.unlink()
+            return receiver.backups.make_backup(settings, why, at)
+        with mock.patch.object(receiver, 'BACKUP_WORDS_SECONDS', 0.05):
+            path = receiver.backup_first(target, 'before install', moment, slow, said.append)
+            self.assertTrue(path.is_file())
+            self.assertRegex(said[0], r'^Making the backup of the QA tree: [\d,]+ files, \d+ MB before compression, of which '
+                                      r'1 database\(s\) in DB are 3 MB\. Nothing is changed until it is whole\.')
+            self.assertRegex(said[1], r'^    backup: 2 MB of the ZIP written; \d+ s so far$')
+            self.assertEqual(said[-2], f'Backup made of the QA tree: {path}')
+            self.assertRegex(said[-1], r'^    it took \d+ s$')
+            count = len(said)
+            time.sleep(0.2)
+            self.assertEqual(len(said), count, 'nothing more is said once it has ended')
+
+            # a backup that fails, or is stopped, ends the words too, and its own fault comes through unchanged
+            for fault in (receiver.backups.BackupFailed('the disk is full'), KeyboardInterrupt()):
+                with self.assertRaises(type(fault)):
+                    receiver.backup_first(target, 'before install', moment, mock.Mock(side_effect=fault), said.append)
+                self.assertNotIn('Backup made', said[-1])
+                count = len(said)
+                time.sleep(0.2)
+                self.assertEqual(len(said), count)
+
+    def test_the_launchers_of_the_commands_that_make_a_backup_say_so_before_they_start(self):
+        for name in ('Run_Research.bat', 'Backup.bat', 'Retire_Method.bat', 'Reinstate_Method.bat'):
+            text = (Path(__file__).resolve().parents[1] / name).read_bytes().decode('ascii')
+            words = [line for line in text.split('\r\n') if line.startswith('echo ') and 'takes minutes' in line]
+            self.assertEqual(len(words), 1, name)
+            self.assertIn('backup of', words[0])
+            self.assertFalse(set('|&<>^()%!') & set(words[0]), 'plain words to CMD')
+            self.assertLess(text.index(words[0]), text.index('"%PY%" -I -B -u'), name)
 
     def test_an_install_removes_the_two_retired_root_programs_by_name_and_nothing_else(self):
         # RAT-171: create_venv.py and install_upgrade_dependencies_into_venv.py left a tree's root; an install removes

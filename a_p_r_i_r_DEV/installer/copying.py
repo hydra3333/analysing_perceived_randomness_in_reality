@@ -314,6 +314,8 @@ def staged_backup(release, zip_path: Path, say=say_line):
     or raises OSError."""
     owned = Path(tempfile.mkdtemp(prefix=f'{STAGED_PREFIX}{Path(zip_path).stem}_', dir=release.root.parent))
     try:
+        say(f'Checking and unpacking the whole backup {Path(zip_path).name}. Nothing is shown meanwhile: with large '
+            f'databases in DB that takes minutes.')
         yield zip_check.stage_backup(zip_path, owned / UNPACKED)
     finally:
         try:
@@ -704,10 +706,9 @@ def carry_out_copy(staged: Path, zip_name: str, folder: Path, scope: str, older:
                           'differs). Nothing was changed; run the same command again to see the plan as it is now.')
         if target.kind == ESTABLISHED:
             try:
-                backup_path = backup(target.settings, f'before copy of {scope}', moment)
+                backup_path = receiver.backup_first(target, f'before copy of {scope}', moment, backup, say)
             except backups.BackupFailed as fault:
                 raise Refused(f'{fault}. Nothing was changed: a copy changes a tree only after its backup.') from None
-            say(f'Backup made of the {target.role} tree: {backup_path}')
         changed = True
         if scope in (SOFTWARE, BOTH):
             record = copy_software(staged, target.folder, zip_name)

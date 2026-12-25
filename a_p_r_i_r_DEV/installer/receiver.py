@@ -35,7 +35,7 @@ Which of the project's own modules it uses
     installer.layout            the environment files, the example settings files, the root files
     installer.planner           the plan of the software, and carrying it out
     installer.release_check     the checked release; its words about what was not checked
-    research.backup             make_backup: the backup before a change
+    research.backup             make_backup: the backup before a change; files_to_back_up: what it will hold
     research.installed_record   the record's form, its fingerprints, reading and writing it
     research.method_status      plan_retire, plan_reinstate, apply_changes, next_draw: statuses by S5's code
     research.package_list       the list, read as data, and how an environment differs from it
@@ -51,6 +51,8 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import threading
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -84,6 +86,9 @@ ASK_ENVIRONMENT = ('import json, platform\nfrom importlib import metadata\n'
                    'for d in metadata.distributions() if d.metadata["Name"]}}))')
 # How long one step of waiting for the tree's job lasts; between steps Python notices a Ctrl+C.
 WAIT_STEP_SECONDS = 1.0
+# How often a backup being made says how far it has come, in seconds.
+BACKUP_WORDS_SECONDS = 20
+MEGABYTE = 1024 ** 2
 
 
 class Refused(Exception):
@@ -297,13 +302,58 @@ def wait_without_ending(child, say) -> int:
             pressed += 1
 
 
+def backup_first(target: Target, why: str, moment, backup, say) -> Path:
+    """The backup of an established tree before a change, never a silent wait (the owner, decision log entry 1466).
+
+    target: the tree.  why, moment: as research.backup.make_backup takes them, for example 'before install'.  backup:
+    that function (the tests give others).  say: prints one line.
+    Says how much there is to back up; then, every BACKUP_WORDS_SECONDS, how much of the ZIP is written; then the
+    backup's path and how long it took. Returns the path. Raises BackupFailed, as the backup does. The words are only
+    words: if the sizes cannot be read, less is said, and the backup itself decides whether it can be made.
+    """
+    role, folder, started, ended = target.role, target.settings.backup_root, time.monotonic(), threading.Event()
+    unfinished = f'*.{os.getpid()}{backups.UNFINISHED_SUFFIX}'          # the name the backup being made has meanwhile
+    try:
+        sizes = {name: (target.folder / name).stat().st_size for name in backups.files_to_back_up(target.folder)}
+        databases = [size for name, size in sizes.items() if name.startswith('DB/') and name.endswith('.sqlite')]
+        what = (f': {len(sizes):,} files, {sum(sizes.values()) / MEGABYTE:,.0f} MB before compression'
+                + (f', of which {len(databases)} database(s) in DB are {sum(databases) / MEGABYTE:,.0f} MB'
+                   if databases else ''))
+    except OSError:
+        what = ''
+    say(f'Making the backup of the {role} tree{what}. Nothing is changed until it is whole. With large databases in DB '
+        f'it takes minutes.')
+
+    def say_how_far() -> None:
+        """Until the backup ends: now and then, what its unfinished file holds."""
+        while not ended.wait(BACKUP_WORDS_SECONDS):
+            try:
+                written = sum(path.stat().st_size for path in folder.glob(unfinished))
+            except OSError:                 # it was renamed at this very moment: the next words are the last ones
+                continue
+            say(f'    backup: {written / MEGABYTE:,.0f} MB of the ZIP written; '
+                f'{time.monotonic() - started:.0f} s so far')
+
+    words = threading.Thread(target=say_how_far, daemon=True)
+    words.start()
+    try:
+        path = backup(target.settings, why, moment)
+    finally:                                # whatever ended it, Ctrl+C too: no word of it comes after this
+        ended.set()
+        words.join()
+    say(f'Backup made of the {role} tree: {path}')
+    say(f'    it took {time.monotonic() - started:.0f} s')
+    return path
+
+
 def run_tree_job(target: Target, key: str, say) -> int:
     """Run the tree's own research job, with its own Python and its own software, the results updater left out,
     under the lock the receiver holds (borrowed by its key). What the job prints appears as it runs. Returns the
     job's exit code."""
     command = [str(venv_python(target.folder)), '-I', '-B', '-u', str(target.folder / 'src' / 'research_command.py'),
                'research', '--no-update', '--under-lock', key]
-    say('Now the tree\'s own research job (results updater left out: --no-update), under the lock held:')
+    say('Now the tree\'s own research job (results updater left out: --no-update), under the lock held. At its end it '
+        'makes a backup of its own, which takes about as long as the one above, and shows nothing until that is made:')
     return wait_without_ending(subprocess.Popen(command, cwd=target.folder), say)
 
 
@@ -491,10 +541,9 @@ def pause_for_environment(source_tree: Path, target: Target, reasons: list, oper
                           'changed; run the same command again.')
         if target.kind == ESTABLISHED:
             try:
-                backup_path = backup(target.settings, f'before {operation.split(" of ")[0]}', moment)
+                backup_path = backup_first(target, f'before {operation.split(" of ")[0]}', moment, backup, say)
             except backups.BackupFailed as fault:
                 raise Refused(f'{fault}. Nothing was changed: a tree is changed only after its backup.') from None
-            say(f'Backup made of the {target.role} tree: {backup_path}')
         changed = True
         say(f'Put in: {", ".join(put_in_environment(target, source_tree))}.')
         for line in environment_instructions(target, command):
@@ -641,11 +690,10 @@ def carry_out(release: Release, folder: Path, older: bool, shown: InstallPlan, m
         meaningful = plan.anything or statuses[0] or statuses[1] or record_changes
         if target.kind == ESTABLISHED and meaningful:
             try:
-                backup_path = backup(target.settings, 'before install', moment)
+                backup_path = backup_first(target, 'before install', moment, backup, say)
             except backups.BackupFailed as fault:
                 raise Refused(f'{fault}. Nothing was changed: an install changes a tree only after its backup.') \
                     from None
-            say(f'Backup made of the {target.role} tree: {backup_path}')
         changed = True
         planner.apply_plan(release.tree, target.folder, plan)
         said = apply_statuses(target.folder, *statuses)

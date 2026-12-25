@@ -11,7 +11,8 @@ after every clean research job; the R-040 programme's and E_68's lines brought u
 E_029 and E_030, RAT-191), **and 24 December 2026** (R-052: the results databases, section 13; what a release and a
 copy of software now carry of `DB`; `Make_Installable.bat DB`; the helper BATs, now six; the launchers' description),
 **and 25 December 2026** (the first helper BAT approves the database software too; section 13: a database holds the
-ranking reports the tree holds, and says so in a box where any are missing).
+ranking reports the tree holds, and says so in a box where any are missing; section 7: how long a backup takes, and
+that it says so).
 Written by the Claude web chat from the code of build stages B1 and B2 (DEV, the integrated design RAT-163 with
 RAT-164 to RAT-166). It replaces edition 3,
 the long one, which is in Git's history; the reasons behind the rules are in the specifications, the decision log
@@ -724,6 +725,9 @@ STOP:** nothing is released or installed; keep the backup; report the whole outp
 - **Names:** `<ROLE>_<PC>[_<instance>]_<date>_<time>_<why>.zip`, for example
   `PROD_I5-4670_20261215_203000_after_job.zip`; `<why>` is `after_job`, `before_retire`, `before_reinstate` or
   `on_demand`.
+- **A backup takes minutes where large databases lie in `DB`,** since each is compressed again every time. An install
+  or a copy says how much there is, then every 20 seconds how far its backup has come. A job, `Backup.bat`, a
+  retirement and a reinstatement say it once, at their start, and are then silent until the backup is made.
 - Written under a temporary name and named only when whole; **never written over** (a number is added if the name is
   taken); never deleted by the system: delete old ones yourself.
 - A backup needs only the settings, the tree's own Python and the lock: it works when the software, the environment

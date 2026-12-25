@@ -15,6 +15,7 @@ set "TOOL=%ROOT%src\research_command.py"
 if not exist "%ROOT%ENVIRONMENT.ini" goto :missing_settings
 if not exist "%PY%" goto :missing_venv
 if not exist "%TOOL%" goto :missing_tool
+echo When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
 "%PY%" -I -B -u "%TOOL%" research %*
 set "CODE=%ERRORLEVEL%"
 if not "%CODE%"=="0" goto :skipped_job
