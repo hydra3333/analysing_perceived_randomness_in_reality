@@ -1318,8 +1318,8 @@ in the database, built (entry 1429; cloud only); the reviewer's ten findings on 
 before the next release); the reviewer's findings on it corrected (entry 1435); slice 7, the documents, built (entry
 1436): **stage 4 is coded, cloud only.** The reviewer passed the delivery and its findings on
 slice 7 are corrected (entry 1440); your yes to the three short matters is given (RAT-195 to RAT-197, entry 1439).
-**Next: the native Windows tests, `Do inbox\TASK_T053.md` to the local runner (entry 1441); once they pass,
-`Make_Installable.bat INFRA`, once.** With the reviewer's focused recheck they close stage 4; then stage 5 on your own GO. **No install, release, trial or run in a tree is authorised.** Status: OPEN.
+**Next: `Do inbox\TASK_T054.md` to the local runner, two minutes (entry 1442; every Windows case of TASK_T053
+passed), and the reviewer's focused recheck: they close stage 4. Then `Make_Installable.bat INFRA`, once;** then stage 5 on your own GO. **No install, release, trial or run in a tree is authorised.** Status: OPEN.
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.
 
