@@ -31519,3 +31519,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   back from memory 8.4 s; 2.7 s. The disk times are of files just written, so Windows held some of them in memory.
 - **Left of the trial:** step 6, Ctrl+C by his hand; step 7, the backup; step 8, FINISH; the diagrams on GitHub.
 - Next numbers: EX_334 (Claude's); entry 1449; RAT-198; task T055.
+
+## 1449. R-052 STAGE 5: THE TRIAL IN DEV IS DONE; four corrections go back through stage 4 (25 December 2026)
+
+- **From the owner's own run on the 3900X, relayed at 15:52.** His report, as the program wrote it, is
+  `exchange/Owner_R052_Stage_5_Trial_Report_20261225.txt`. Counts, sizes, times, yes and no; no drawn number.
+- **Step 6, Ctrl+C by his hand, after "DB_QUERY - START": as designed.** The lines he pasted: "DB_QUERY - END - STOPPED
+  by Ctrl+C.", "Nothing of the file was kept: the database is as it was before.", then Windows' own "Terminate batch
+  job (Y/N)?", answered n; the exit code shown was 3. FINISH then found nothing kept, and the file sound.
+- **Steps 7 and 8: all 7 checks as expected.** The backup is 0.67 GB, of which the three databases are 0.27 GB; a
+  database taken out of it is byte for byte the one in `DB`, and opens. A kept database adds 0.17 GB (Powerball) or
+  52 MB (Oz Lotto) to every backup.
+- **The whole trial: 67 of 70 checks as expected;** the three others compared the database with a tree that had moved
+  on by one draw (entry 1448), and are to be repeated on a fresh Powerball database with the corrected software.
+- **Five more years of draws, the methods as today:** Powerball about 1.48 GB, Oz Lotto 0.74 GB; with half as many
+  methods again, 2.21 GB and 1.11 GB. On the 3900X the limit for memory is 24 GB. The i5 is measured at stage 6.
+- **What paper B, section 12, asks of the trial and is still open:** his view of the diagrams on GitHub; his decision
+  whether memory is his everyday way of working. Claude's recommendation on the second: disk for every day, memory when
+  he wants it; no question took much over a second on disk, and memory's work must be saved to be kept.
+- **NEXT, Claude's: S5-1 to S5-4 (entries 1444 to 1447) corrected in the database software only,** with their tests,
+  then the reviewer. No file of the engine, the reports, the launchers or the installer is to change for them.
+- **The owner's to delete when he likes:** `D:\DELETE_ME\R052_TRIAL`; the second Oz Lotto database of the trial,
+  `DB_OZLOTTO_d1714_20261225_154439769.sqlite`, and its build report. Until then "OZLOTTO" means that one.
+- Next numbers: EX_334 (Claude's); entry 1450; RAT-198; task T055.
