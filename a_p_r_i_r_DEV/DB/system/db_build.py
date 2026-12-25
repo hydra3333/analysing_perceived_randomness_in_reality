@@ -433,6 +433,10 @@ def load(database, settings, game_id: str, acceptance, software, stamp: str, tex
     except db_writer.BuildFailed as failure:
         raise Failed([(db_rows.NOT_VALID, words) for words in failure.findings]) from None
     stages.begin(CHECKS)
+    try:
+        db_writer.gather_statistics(database)
+    except db_writer.BuildFailed as failure:
+        raise Failed([(BUILD_ITSELF, words) for words in failure.findings]) from None
     found = db_writer.check_findings(database, checks, stages.far)
     if found:
         raise Failed([(CHECK_FAILED, words) for words in found])

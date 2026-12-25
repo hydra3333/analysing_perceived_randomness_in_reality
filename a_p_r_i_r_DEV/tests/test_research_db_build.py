@@ -661,6 +661,28 @@ class ABuild(fx.JobCase):
             'source_file WHERE sfl_var_identity = var_identity) FROM variant WHERE var_identity = ?',
             ('E_901/TOY_LONG_V1',)).fetchone(), (due, None, 'RESEARCH_LIST_V2', 0))
 
+    def test_the_checks_run_with_sqlites_statistics_so_that_no_check_makes_an_index_of_its_own(self):
+        tree = worked_tree(self, games=(GAME,))
+        real, seen = db_checks.run_check, {}
+
+        def looking(database, check, rows):
+            seen.setdefault('statistics', database.execute('SELECT count(*) FROM sqlite_stat1').fetchone()[0])
+            seen[check.name] = [row[3] for row in database.execute('EXPLAIN QUERY PLAN ' + check.sql)]
+            return real(database, check, rows)
+        with mock.patch.object(db_checks, 'run_check', looking):
+            code, said = build(tree, GAME)
+        self.assertEqual(code, db_build.EXIT_BUILT, said[-600:])
+        self.assertGreater(seen['statistics'], 10, 'the statistics are there before the first check query')
+        plan = seen['forecast_numbers_complete']
+        self.assertTrue(any('forecast_number USING PRIMARY KEY' in step for step in plan), plan)
+        self.assertEqual([step for step in plan if 'AUTOMATIC' in step], [], 'and it makes no index of its own')
+        database = opened(self, tree / 'DB' / made(tree)['databases'][0])
+        self.assertGreater(database.execute('SELECT count(*) FROM sqlite_stat1').fetchone()[0], 10, 'and they stay')
+        with mock.patch.object(db_writer, 'STEPS_BETWEEN_WORDS', 50), mock.patch.object(db_times, 'QUIET_SECONDS', 0):
+            said = build(tree, GAME)[1]
+        self.assertRegex(said, r'\n    at check query \d+ of 31, \w+; \d{3} \d\d:\d\d:\d\d\.\d{3} so far\n',
+                         'a long statement says where it is')
+
     def test_a_long_stage_says_now_and_then_how_far_it_has_come(self):
         tree = worked_tree(self, games=(GAME,))
         self.assertNotIn('so far', build(tree, GAME)[1], 'a stage of a moment says nothing between')

@@ -200,26 +200,58 @@ def sqlite_findings(database) -> list:
     return found
 
 
+# How often a long statement lets the build say how far it has come, in steps of SQLite's own machine.
+STEPS_BETWEEN_WORDS = 1_000_000
+
+
+def gather_statistics(database) -> None:
+    """Have SQLite gather its statistics of the newly filled tables (ANALYZE), before the checks are run.
+
+    Without them SQLite plans a query over a newly filled table by guesswork: on the owner's real Powerball results
+    of 25 December 2026 it built an index of its own for one check query, which then took two minutes in place of
+    half a second (decision log, entry 1452). The statistics stay in the database, where his own queries have the
+    use of them. Refuses (BuildFailed) with SQLite's own words.
+    """
+    try:
+        database.execute('ANALYZE')
+        database.commit()
+    except sqlite3.Error as fault:
+        raise BuildFailed(f'SQLite\'s statistics could not be gathered before the checks: SQLite says "{fault}".') \
+            from None
+
+
 def check_findings(database, checks: list, far=lambda words: None) -> list:
     """What the checks find in the complete database: SQLite's own two, then each check query of the game.
 
-    checks: db_checks.read_checks's result.  far: told, before each check query, how far this has come.
+    checks: db_checks.read_checks's result.  far: told how far this has come, before each check query and from time
+    to time within a long one.
     Returns each finding in plain words, with the check's own words and its first rows at fault; [] if every check
     passes. A check that SQLite cannot run is itself a finding.
     """
-    found = sqlite_findings(database)
-    for done, check in enumerate(checks):
-        far(f'{done} of {len(checks)} check queries')
-        try:
-            finding = db_checks.run_check(database, check, ROWS_SAID)
-        except sqlite3.Error as fault:
-            found.append(f'the check {check.name} could not be run: SQLite says "{fault}".')
-            continue
-        if finding.rows:
-            rows = '; '.join(', '.join(f'{name} {value}' for name, value in zip(finding.columns, row))
-                             for row in finding.rows)
-            found.append(f'the check {check.name} found rows at fault{" (the first of more)" if finding.more else ""}: '
-                         f'{rows}. What it checks: {check.words}')
+    doing = ['SQLite\'s own two checks']
+
+    def within() -> int:
+        far(f'at {doing[0]}')
+        return 0                            # 0: go on (anything else would stop the statement)
+    database.set_progress_handler(within, STEPS_BETWEEN_WORDS)
+    try:
+        found = sqlite_findings(database)
+        for done, check in enumerate(checks):
+            doing[0] = f'check query {done + 1} of {len(checks)}, {check.name}'
+            far(f'{done} of {len(checks)} check queries')
+            try:
+                finding = db_checks.run_check(database, check, ROWS_SAID)
+            except sqlite3.Error as fault:
+                found.append(f'the check {check.name} could not be run: SQLite says "{fault}".')
+                continue
+            if finding.rows:
+                rows = '; '.join(', '.join(f'{name} {value}' for name, value in zip(finding.columns, row))
+                                 for row in finding.rows)
+                more = ' (the first of more)' if finding.more else ''
+                found.append(f'the check {check.name} found rows at fault{more}: {rows}. What it checks: '
+                             f'{check.words}')
+    finally:
+        database.set_progress_handler(None, 0)
     return found
 
 
