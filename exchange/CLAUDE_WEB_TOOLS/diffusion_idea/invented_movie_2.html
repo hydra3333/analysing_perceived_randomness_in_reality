@@ -1,0 +1,63 @@
+<h2 class="sr-only">A movie of invented fair draws. Seven shaded circles slide from each draw to the next on a grid of numbered boxes, inside filled loose blobs that merge and split as the circles move.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--text-secondary);padding:4px 0 8px">
+<button id="play" style="min-width:76px">Pause</button>
+<button id="again">New invented movie</button>
+<label>Layout <select id="lay"><option value="5,35">Powerball 7x5</option><option value="7,47">Oz Lotto 7x7</option></select></label>
+<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cir" checked>Grey shaded circles</label>
+<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="blo" checked>Orange filled blobs</label>
+</div>
+<div style="display:grid;grid-template-columns:auto minmax(100px,220px) auto;gap:6px 12px;align-items:center;font-size:13px;color:var(--text-secondary);padding-bottom:10px;justify-content:start">
+<label for="fps">Frames a second</label><input type="range" id="fps" min="2" max="60" value="20"><span id="fpsv">20</span>
+<label for="mid">In-between frames</label><input type="range" id="mid" min="0" max="30" value="10"><span id="midv">10</span>
+<label for="hold">Hold on each real draw</label><input type="range" id="hold" min="0" max="20" value="3"><span id="holdv">3 frames</span>
+<label for="pos">Invented draw</label><input type="range" id="pos" min="0" max="99" step="1" value="0"><span id="posv">1 of 100</span>
+</div>
+<canvas id="mv" role="img" aria-label="Movie of invented draws" style="display:block;max-width:100%"></canvas>
+<script>
+const $=i=>document.getElementById(i),R=Math.SQRT1_2,K=.07,MG=.16,M=1,ROWS=7,P=10,S=16,U=52,N=100;
+let COLS=5,TOP=35,F=[],pair=[],at=0,sub=0,held=0,on=!(document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches),last=0;
+const tiny=document.createElement('canvas');
+function invent(){[COLS,TOP]=$('lay').value.split(',').map(Number);F=[];
+for(let k=0;k<N;k++){const a=Array.from({length:TOP},(_,i)=>i);for(let i=0;i<7;i++){const j=i+Math.floor(Math.random()*(TOP-i));[a[i],a[j]]=[a[j],a[i]]}F.push(a.slice(0,7).map(n=>[n%COLS+.5,Math.floor(n/COLS)+.5]))}
+pair=[];for(let k=0;k<N-1;k++)pair.push(match(F[k],F[k+1]));at=0;sub=0}
+function match(a,b){const best=new Array(128).fill(1e9),via=new Array(128).fill(0);best[0]=0;
+for(let m=0;m<127;m++){let i=0;for(let q=m;q;q&=q-1)i++;for(let j=0;j<7;j++)if(!(m>>j&1)){const c=best[m]+Math.hypot(a[i][0]-b[j][0],a[i][1]-b[j][1]),t=m|1<<j;if(c<best[t]-1e-12){best[t]=c;via[t]=j}}}
+const out=[];for(let m=127,i=6;i>=0;i--){out[i]=via[m];m^=1<<via[m]}return out}
+function spots(){if(!sub||at>=N-1)return F[at];const t=sub/(+$('mid').value+1);return F[at].map((c,i)=>{const e=F[at+1][pair[at][i]];return [c[0]+(e[0]-c[0])*t,c[1]+(e[1]-c[1])*t]})}
+function outline(c){const w=(COLS+2*M)*S+1,h=(ROWS+2*M)*S+1,f=new Float64Array(w*h),pt=new Map(),nx=new Map(),path=new Path2D();
+for(let b=0;b<h;b++)for(let a=0;a<w;a++){let t=1e-30;for(const q of c){const e=Math.hypot(a/S-M-q[0],b/S-M-q[1])-R;if(e<1)t+=Math.exp(-e/K)}f[b*w+a]=-K*Math.log(t)-MG}
+const tie=(i,j)=>{if(!nx.has(i))nx.set(i,[]);nx.get(i).push(j)};
+for(let b=0;b<h-1;b++)for(let a=0;a<w-1;a++){const id=[b*w+a,b*w+a+1,(b+1)*w+a+1,(b+1)*w+a],p=[];
+for(let i=0;i<4;i++){const u=Math.min(id[i],id[(i+1)%4]),v=Math.max(id[i],id[(i+1)%4]);if(f[u]<0!==f[v]<0){const key=u*2+(v-u===1?0:1),t=f[u]/(f[u]-f[v]);p.push(key);
+pt.set(key,[(u%w+(v-u===1?t:0))/S-M,(Math.floor(u/w)+(v-u===1?0:t))/S-M])}}
+for(let i=0;i<p.length;i+=2){tie(p[i],p[i+1]);tie(p[i+1],p[i])}}
+const seen=new Set();for(const k of nx.keys()){if(seen.has(k))continue;let q=k,first=true;while(q!==undefined){seen.add(q);const z=pt.get(q);first?path.moveTo(z[0],z[1]):path.lineTo(z[0],z[1]);first=false;q=nx.get(q).find(e=>!seen.has(e))}path.closePath()}
+return path}
+function draw(){
+const cv=$('mv'),d=Math.min(window.devicePixelRatio||1,2),s=U*d,W=(COLS+2*M)*s,H=(ROWS+2*M)*s,c=spots();
+if(cv.width!==Math.round(W)||cv.height!==Math.round(H)){cv.width=Math.round(W);cv.height=Math.round(H);cv.style.width=(COLS+2*M)*U+'px'}
+const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.setTransform(s,0,0,s,M*s,M*s);
+x.fillStyle='#FFFFFF';x.fillRect(0,0,COLS,ROWS);
+x.fillStyle='#EFEFEF';for(let n=TOP;n<COLS*ROWS;n++)x.fillRect(n%COLS,Math.floor(n/COLS),1,1);
+const line=$('blo').checked?outline(c):null;if(line){x.fillStyle='#F5C4B3';x.fill(line,'evenodd')}
+x.lineWidth=.01;x.strokeStyle='#B3B3B3';x.beginPath();for(let q=0;q<=COLS;q++){x.moveTo(q,0);x.lineTo(q,ROWS)}for(let q=0;q<=ROWS;q++){x.moveTo(0,q);x.lineTo(COLS,q)}x.stroke();
+x.setTransform(1,0,0,1,0,0);x.font=11*d+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#878787';
+for(let n=0;n<TOP;n++)x.fillText(n+1,(n%COLS+.5+M)*s,(Math.floor(n/COLS)+.5+M)*s);
+if($('cir').checked){const w=(COLS+2*M)*P,h=(ROWS+2*M)*P;tiny.width=w;tiny.height=h;const tx=tiny.getContext('2d'),im=tx.createImageData(w,h);
+for(let b=0;b<h;b++)for(let a=0;a<w;a++){const ux=(a+.5)/P-M,uy=(b+.5)/P-M;let k=-1;
+for(const q of c){const nx=Math.max(Math.abs(ux-q[0])-.5/P,0),ny=Math.max(Math.abs(uy-q[1])-.5/P,0);if(nx*nx+ny*ny<R*R)k=Math.max(k,1-.5*Math.min(Math.hypot(ux-q[0],uy-q[1])/R,1))}
+if(k>=0){const o=(b*w+a)*4,v=Math.round(255*(1-k));im.data[o]=im.data[o+1]=im.data[o+2]=v;im.data[o+3]=255}}
+tx.putImageData(im,0,0);x.imageSmoothingEnabled=false;x.drawImage(tiny,0,0,cv.width,cv.height)}
+if(line){x.setTransform(s,0,0,s,M*s,M*s);x.lineWidth=.045;x.lineJoin='round';x.strokeStyle='#D85A30';x.stroke(line)}
+$('pos').value=at;$('posv').textContent=(at+1)+' of '+N+(sub?', moving':'')}
+function step(){if(!sub&&held<+$('hold').value){held++;return}held=0;if(at>=N-1){at=0;sub=0;return}sub++;if(sub>+$('mid').value){sub=0;at++}}
+function loop(t){if(on&&t-last>=1000/+$('fps').value-2){last=t;step();draw()}requestAnimationFrame(loop)}
+function label(){$('play').textContent=on?'Pause':'Play'}
+$('play').onclick=()=>{on=!on;label();draw()};$('again').onclick=$('lay').onchange=()=>{invent();draw()};
+$('pos').oninput=()=>{at=+$('pos').value;sub=0;on=false;label();draw()};
+$('fps').oninput=()=>{$('fpsv').textContent=$('fps').value};
+$('hold').oninput=()=>{$('holdv').textContent=$('hold').value+' frames'};
+$('mid').oninput=()=>{$('midv').textContent=$('mid').value;sub=0;draw()};
+$('cir').onchange=$('blo').onchange=draw;
+invent();label();draw();requestAnimationFrame(loop);
+</script>
