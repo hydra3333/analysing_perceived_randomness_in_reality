@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 26 December 2026, 01:10 (entries 1116 to 1470: seven families released on 14 December; E_73 and
+**Last updated:** 26 December 2026, 11:33 (entries 1116 to 1471: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -42,8 +42,9 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   given its words (S6-2, entry 1466, `263dd9e4`). PART A4 IS DONE (entry 1467): `RELEASE_3900X_20261225_224458` is
   made, installed in QA and built there. The reviewer passed part B on it (`49dcc4d9`, entry 1468). The one you have
   kept is `RELEASE_3900X_20261226_002644`: the same software (entries 1469, 1470). PART B, THE 3900X'S PROD, IS DONE
-  (entry 1470): both databases built, whole, and as QA's. NEXT, YOURS: your GO for part C, the i5's PROD, of
-  `exchange/Claude_R052_Stage_6_Third_Step_Sheet_20261225.txt`, with that same ZIP;**
+  (entry 1470): both databases built, whole, and as QA's. PART C, THE i5'S PROD: installed and built by you, its
+  measurements 30 of 30 in each game (entry 1471). NEXT, YOURS: one small file from the i5 that shows which release
+  it holds and its build reports; then stage 6 can close;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -385,4 +386,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1471; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1472; RAT-198; task T056. The decision log's last entry is the authority.

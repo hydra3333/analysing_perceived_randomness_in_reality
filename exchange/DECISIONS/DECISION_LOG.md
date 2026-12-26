@@ -32138,3 +32138,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   conditions for it are met as it worded them (S6-R2 and its focused test; B's gates in C's sheet: entry 1468), and
   Claude has now assessed part B. It waits for his own GO.
 - Next numbers: EX_334 (Claude's); entry 1471; RAT-198; task T056.
+
+## 1471. STAGE 6, PART C: THE i5'S MEASUREMENTS, 30 OF 30 IN EACH GAME; ONE FILE STILL ASKED FOR (26 December 2026)
+
+- **What the owner ran on the i5 (I4670) and sent at 11:32** (kept whole:
+  `exchange/Owner_R052_Stage_6_Part_C_I5_Measurements_20261226.txt`; the two reports he sent hold the same text):
+  `r052_trial.py` for POWERBALL at 01:16 and for OZLOTTO at 11:29, on databases built in the i5's PROD at 01:00 and
+  01:05. His first two starts were refused, the script not yet being in
+  the transfer folder; nothing was made. He gave no GO in words: he ran it himself.
+- **ALL 30 CHECKS AS EXPECTED in each game.** The measurements paper B section 12 asked for:
+
+  | | POWERBALL | OZLOTTO |
+  |---|---|---|
+  | the build | 5 min 39 s | 1 min 54 s |
+  | size | 1,004,400,640 bytes (0.94 GB) | 380,731,392 bytes (0.35 GB) |
+  | allowed in memory (75% of 16.0 GB) | 12.0 GB: fits | fits |
+  | loaded into memory | 1.4 s | 0.6 s |
+  | the most memory held | 1.14 GB | 0.48 GB |
+  | the 16 questions, on disk | 5.0 s, the slowest 1.2 s | 1.5 s, the slowest 0.4 s |
+  | the 16 questions, in memory | 2.6 s | 0.8 s |
+
+  SQLite 3.53.4 in Python, 3.55.0 in the shell; `sqlite3.exe` and `sqldiff.exe` both start. The build in PROD was byte
+  for byte as it was, before and after. For comparison, the 3900X: builds 4 min 47 s and 1 min 39 s in its PROD; the
+  questions 4.7 s and 2.4 s for POWERBALL in the trial in DEV.
+- **What it means:** the i5 can work on either game's database, on disk or in memory, nearly as fast as the 3900X.
+- **The i5 beside the 3900X's PROD, both differences small:**
+  - one row fewer in all the tables together, in each game (4,394,070 against 4,394,071; 1,626,894 against 1,626,895).
+    Most likely one line fewer of the results ledger, each tree's own history; to be confirmed by the build reports;
+  - the files are 851,968 and 356,352 bytes larger. The i5's tree has a name 10 characters longer, kept with every
+    forecast and score: 800,660 and 349,100 bytes of that.
+- **Not yet seen by Claude:** which release the i5's PROD records, its fingerprints, the build reports, how long
+  `Run_Reports.bat ALL` took there, the plan and the install's ending. Asked of him: one file made by commands that
+  only read, as for part B. **Stage 6 is not called closed until then.**
+- Next numbers: EX_334 (Claude's); entry 1472; RAT-198; task T056.
