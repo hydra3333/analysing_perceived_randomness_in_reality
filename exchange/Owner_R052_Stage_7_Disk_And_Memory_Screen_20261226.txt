@@ -1,0 +1,77 @@
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB>cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality>git pull
+remote: Enumerating objects: 68, done.
+remote: Counting objects: 100% (68/68), done.
+remote: Compressing objects: 100% (24/24), done.
+remote: Total 48 (delta 37), reused 35 (delta 24), pack-reused 0 (from 0)
+Unpacking objects: 100% (48/48), 19.60 KiB | 13.00 KiB/s, done.
+From https://github.com/hydra3333/analysing_perceived_randomness_in_reality
+   f13d61ce..b3034632  main       -> origin/main
+Updating f13d61ce..b3034632
+Fast-forward
+ a_p_r_i_r_DEV/DB/DB_README.md                      |   2 +
+ a_p_r_i_r_DEV/DB/system/db_python.py               |  13 ++-
+ a_p_r_i_r_DEV/DB/system/db_times.py                |   6 +-
+ a_p_r_i_r_DEV/tests/test_research_db_examples.py   |  10 +-
+ a_p_r_i_r_DEV/tests/test_research_db_open.py       |   5 +
+ .../db_python_times_cloud_tests_output.txt         |   8 ++
+ .../rank_the_rankings.py                           |  32 ++++---
+ .../read_the_two_looks.py                          |  53 +++++++++++
+ .../read_the_two_looks_output.txt                  |  10 ++
+ .../rehearsal_disk_and_memory_under_wine.txt       |  30 ++++++
+ .../rehearsal_on_invented_draws_OZLOTTO.txt        |   5 +-
+ .../rehearsal_on_invented_draws_POWERBALL.txt      |   5 +-
+ exchange/CONTINUITY_NOW.md                         |  14 +--
+ exchange/DECISIONS/DECISION_LOG.md                 |  72 ++++++++++++++
+ exchange/OWNER_REMINDERS.md                        |  15 +++
+ ..._Stage_7_Rank_The_Rankings_OZLOTTO_20261226.txt |  82 ++++++++++++++++
+ ...tage_7_Rank_The_Rankings_POWERBALL_20261226.txt | 103 +++++++++++++++++++++
+ 17 files changed, 434 insertions(+), 31 deletions(-)
+ create mode 100644 exchange/CLAUDE_WEB_TOOLS/r052_stage7_rank_the_rankings/db_python_times_cloud_tests_output.txt
+ create mode 100644 exchange/CLAUDE_WEB_TOOLS/r052_stage7_rank_the_rankings/read_the_two_looks.py
+ create mode 100644 exchange/CLAUDE_WEB_TOOLS/r052_stage7_rank_the_rankings/read_the_two_looks_output.txt
+ create mode 100644 exchange/CLAUDE_WEB_TOOLS/r052_stage7_rank_the_rankings/rehearsal_disk_and_memory_under_wine.txt
+ create mode 100644 exchange/Owner_R052_Stage_7_Rank_The_Rankings_OZLOTTO_20261226.txt
+ create mode 100644 exchange/Owner_R052_Stage_7_Rank_The_Rankings_POWERBALL_20261226.txt
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality>cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB>DB_PYTHON.bat ..\..\exchange\CLAUDE_WEB_TOOLS\r052_stage7_rank_the_rankings\rank_the_rankings.py POWERBALL > D:\DELETE_ME\rank_POWERBALL_disk.txt
+DB_PYTHON - START - rank_the_rankings.py
+Started 2026-12-26 13:07:49.281.
+  ... 100 of 453 draws read and scored, 3 s
+  ... 200 of 453 draws read and scored, 10 s
+  ... 300 of 453 draws read and scored, 16 s
+  ... 400 of 453 draws read and scored, 23 s
+Started 2026-12-26 13:07:49.281; ended 2026-12-26 13:08:16.062; elapsed 000 00:00:26.780.
+DB_PYTHON - END - rank_the_rankings.py
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB>DB_PYTHON.bat ..\..\exchange\CLAUDE_WEB_TOOLS\r052_stage7_rank_the_rankings\rank_the_rankings.py POWERBALL MEMORY > D:\DELETE_ME\rank_POWERBALL_memory.txt
+DB_PYTHON - START - rank_the_rankings.py
+Started 2026-12-26 13:08:16.260.
+  ... 100 of 453 draws read and scored, 7 s
+  ... 200 of 453 draws read and scored, 10 s
+  ... 300 of 453 draws read and scored, 13 s
+  ... 400 of 453 draws read and scored, 16 s
+Started 2026-12-26 13:08:16.260; ended 2026-12-26 13:08:34.252; elapsed 000 00:00:17.991.
+DB_PYTHON - END - rank_the_rankings.py
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB>DB_PYTHON.bat ..\..\exchange\CLAUDE_WEB_TOOLS\r052_stage7_rank_the_rankings\rank_the_rankings.py OZLOTTO > D:\DELETE_ME\rank_OZLOTTO_disk.txt
+DB_PYTHON - START - rank_the_rankings.py
+Started 2026-12-26 13:08:34.451.
+  ... 100 of 240 draws read and scored, 2 s
+  ... 200 of 240 draws read and scored, 6 s
+Started 2026-12-26 13:08:34.451; ended 2026-12-26 13:08:41.710; elapsed 000 00:00:07.259.
+DB_PYTHON - END - rank_the_rankings.py
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB>DB_PYTHON.bat ..\..\exchange\CLAUDE_WEB_TOOLS\r052_stage7_rank_the_rankings\rank_the_rankings.py OZLOTTO MEMORY > D:\DELETE_ME\rank_OZLOTTO_memory.txt
+DB_PYTHON - START - rank_the_rankings.py
+Started 2026-12-26 13:08:49.456.
+  ... 100 of 240 draws read and scored, 3 s
+  ... 200 of 240 draws read and scored, 5 s
+Started 2026-12-26 13:08:49.456; ended 2026-12-26 13:08:55.695; elapsed 000 00:00:06.239.
+DB_PYTHON - END - rank_the_rankings.py
+
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB>

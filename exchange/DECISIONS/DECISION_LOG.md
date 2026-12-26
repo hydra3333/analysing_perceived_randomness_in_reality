@@ -32321,3 +32321,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT, HIS:** pull, and run the look on disk and in MEMORY in DEV, each game, if he still wishes; send the last
   lines.
 - Next numbers: EX_334 (Claude's); entry 1476; RAT-198; task T056.
+
+## 1476. THE LOOK ON DISK AND IN MEMORY, ON THE 3900X; DB_PYTHON'S TIMES SEEN ON WINDOWS (26 December 2026)
+
+- **What the owner ran in DEV at 13:07 and sent** (his screen, kept whole:
+  `exchange/Owner_R052_Stage_7_Disk_And_Memory_Screen_20261226.txt`): he pulled `f13d61ce..b3034632`, then
+  `rank_the_rankings.py` four times, each print-out sent to a file under `D:\DELETE_ME` (the four files were not sent).
+
+  | | on disk | in memory |
+  |---|---|---|
+  | POWERBALL, the whole run | 26.8 s | 18.0 s |
+  | POWERBALL, each 100 draws once under way | about 6.5 s | about 3 s |
+  | OZLOTTO, the whole run | 7.3 s | 6.2 s |
+
+- **What it says:** in memory the reading goes about twice as fast, but the database must first be loaded (some
+  seconds: the first 100 Powerball draws were reached at 7 s, where on disk at 3 s), so the whole gain is a third for
+  Powerball and little for Oz Lotto. **And the larger difference was not disk against memory:** the same Powerball
+  run on disk had taken 92 s at 12:4x (entry 1474) and took 27 s now. Nothing in the program that bears on speed was
+  changed between them; the likeliest reason is that Windows had by now kept the file's pages from the earlier run.
+  Not confirmed. Whether the figures in the four files are the same was not seen by Claude (in the rehearsal they
+  were).
+- **SEEN ON NATIVE WINDOWS for the first time:** `DB_PYTHON`'s "START", "Started", the end line with the elapsed time
+  and "END", on the screen while the print-out went to a file; and the program's progress lines there too.
+- **His decision of 25 December stands untouched:** disk every day, memory when he wants it. This adds a measure of
+  when it pays: a long script that reads much, run more than once.
+- **NEXT:** the rest of R-056, the other launchers: its design to be put to him before it is written.
+- Next numbers: EX_334 (Claude's); entry 1477; RAT-198; task T056.
