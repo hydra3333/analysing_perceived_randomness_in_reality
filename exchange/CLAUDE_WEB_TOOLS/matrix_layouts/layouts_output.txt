@@ -1,0 +1,12 @@
+POWERBALL, the main barrel: 35 numbers; 11 shapes (rows x columns), 10 distinct layouts (1x35 and 35x1 are the same line)
+  1x35, 2x18, 3x12, 4x9, 5x7, 6x6, 7x5, 9x4, 12x3, 18x2, 35x1
+  filled exactly, no empty cell: 1x35, 5x7, 7x5, 35x1
+  empty cells in the last row: 2x18: 1, 3x12: 1, 4x9: 1, 6x6: 1, 9x4: 1, 12x3: 1, 18x2: 1
+POWERBALL, the Powerball barrel: 20 numbers; 8 shapes (rows x columns), 7 distinct layouts (1x20 and 20x1 are the same line)
+  1x20, 2x10, 3x7, 4x5, 5x4, 7x3, 10x2, 20x1
+  filled exactly, no empty cell: 1x20, 2x10, 4x5, 5x4, 10x2, 20x1
+  empty cells in the last row: 3x7: 1, 7x3: 1
+OZ LOTTO, the main barrel: 47 numbers; 13 shapes (rows x columns), 12 distinct layouts (1x47 and 47x1 are the same line)
+  1x47, 2x24, 3x16, 4x12, 5x10, 6x8, 7x7, 8x6, 10x5, 12x4, 16x3, 24x2, 47x1
+  filled exactly, no empty cell: 1x47, 47x1
+  empty cells in the last row: 2x24: 1, 3x16: 1, 4x12: 1, 5x10: 3, 6x8: 1, 7x7: 2, 8x6: 1, 10x5: 3, 12x4: 1, 16x3: 1, 24x2: 1

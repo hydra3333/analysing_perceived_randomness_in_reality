@@ -32652,3 +32652,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   owner's yes (asked in the chat). No task uses the rule until then.
 - **Nothing is specified, built or run.**
 - Next numbers: EX_334 (Claude's); entry 1487; RAT-199; task T056.
+
+## 1487. THE OWNER'S DECISIONS OF 21:38: THE FIVE MOVES; RAT-199 (RULEBOOK v0.13); THE LISTS v0.5 (26 December 2026)
+
+- **THE OWNER, 21:38:** "1 yes to your recommendations. 2 yes to your recommendation fix it and ratified. 3 those that
+  were not moved now go to list "5. Considered but discarded" if you concur. The please update your handover. Then
+  list the powerball matrix sizes 1x47 etc and ozlotto matrix sizes."
+- **1. THE FIVE MOVES OF v0.4: YES,** the study FP on his Method B's own series only (the Powerball's value; the main
+  numbers' total). List 2 has nine studies: S1, B3, B1, BE, B2 with CG1, FP, S2, S4 with CG3, S3.
+- **2. RAT-199, the local runner's rulebook v0.13,** installed as `CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md`: v0.12
+  with one sentence of section 2A item 3 made plain, as the reviewer asked (`8e106e2b`): a companion file of SQLite
+  beside a database is a STOP whatever a task file says; a companion file is never copied, changed or deleted; a
+  build report or a file of the owner's own in `DB` is copied only if the task file names it. Nothing else changed.
+  A task file written from now checks for `**Version:** v0.13`. Still to do in the first task that copies a
+  database: say that the chosen database is closed and is left alone until the copy is finished (the reviewer).
+- **3. THE INCOMING LEADS THAT WERE NOT MOVED: TO "CONSIDERED BUT DISCARDED", WITH CLAUDE'S CONCURRENCE.** Sixteen
+  lines, each kept with its reason and what is forgone, none deleted, each reopened on his word:
+  `exchange/Future_Methods_Plan_And_Lists_v0_5_20261226.md`, section 4.4 (v0.1 to v0.4 kept unchanged). **Claude
+  concurs for all but two, which are HELD for his word (4.3, decision E):** priorities C, because it is to be weighed
+  with his image-diffusion idea, the next item; and E_54's wider question, because he chose at 21:03 to keep it and
+  it is unlike anything installed. The lists now: 106 methods and one study installed; nine studies; six to be
+  developed; two held; twenty-two discarded.
+- **A DIFFERENCE FROM THE REVIEWER, RECORDED:** the two AIs had recommended leaving those leads incoming, and the
+  reviewer had asked that several stay visible. They stay visible in 4.4. The reviewer has not been asked about the
+  discards; they are the owner's decision.
+- **THE MATRIX LAYOUTS** (for his image-diffusion idea; MATRIX_A's own definition; arithmetic on the barrel's size
+  alone, no draw read): `exchange/CLAUDE_WEB_TOOLS/matrix_layouts/layouts.py` and its output. Powerball's main barrel
+  (35): 11 shapes, 1x35 to 35x1. Its Powerball barrel (20): 8 shapes. Oz Lotto (47): 13 shapes, 1x47 to 47x1, as the
+  status paper of 18 December has them. (1x47 is Oz Lotto's line, not Powerball's.)
+- **Nothing is specified, built or run.**
+- Next numbers: EX_334 (Claude's); entry 1488; RAT-200; task T056.
