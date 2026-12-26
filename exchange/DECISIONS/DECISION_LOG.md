@@ -32374,7 +32374,7 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   installer `f091bc185ed6...`, database software `c887424d3181...` (52 files). Engine `821891e4459b`, updater
   `643fb965d5b3` and reporting part `570792214c17` are unchanged: nothing is calculated again, no report made again.
   DEV has it after a pull. **No release is made for it alone;** QA and both PRODs get it with the next one.
-- **Checked** (outputs: `exchange/CLAUDE_WEB_TOOLS/r056_launcher_times/`): 578 tests in 23 whole files (the 16 of the
+- **Checked** (outputs: `exchange/CLAUDE_WEB_TOOLS/r056_launcher_times/`): 568 tests in 23 whole files (the 16 of the
   databases, the launchers', the release's, the installed record's, the form's two, the job's, the updater's; 4
   Windows-only skips) and 10 of the studies'. **Rehearsed under Wine** in a folder with a space in its name, on invented
   draws: seven of the launchers, `Make_Installable`, `Make_Release` and the release's own check; not the updater, which
