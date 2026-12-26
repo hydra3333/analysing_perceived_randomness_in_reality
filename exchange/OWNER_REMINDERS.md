@@ -1322,7 +1322,9 @@ slice 7 are corrected (entry 1440); your yes to the three short matters is given
 closed on the reviewer's final PASS, and you have approved INFRA. NOW: stage 5, the trial in DEV, under your GO (entry
 1444), yours to run from `exchange/Claude_R052_Stage_5_Trial_Step_Sheet_20261225.txt`.** After it: its findings
 corrected (one is known, S5-1), then stage 6, the release, on your own GO. **Stage 5 is
-closed on the reviewer's final PASS (entry 1458); next, yours: your GO, or not, for stage 6, the release.** Status: OPEN.
+closed on the reviewer's final PASS (entry 1458). Stage 6, the release, is closed (entry 1472): the results database
+is in all four trees, built, whole and checked. Next, yours: your word for stage 7, the first investigations.**
+Status: OPEN.
 **The living notes (from entry 1330): `exchange/R052_Results_Database_Notes.md`**, which now hold this item's
 detail as it develops, the owner's schema-files approach of 21:35 among it.
 

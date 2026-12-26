@@ -1,7 +1,8 @@
 R-052 STAGE 6: THE FINAL WORDING IN BEFORE PROD. THE THIRD STEP SHEET.
 25 December 2026. PARTS A3 AND A4 ARE AUTHORISED: A3 by the owner's word of 22:09 ("Lets do it now"; decision log
-entry 1465), A4 by his word of 22:28 (entry 1466). BOTH WERE RUN. PART B WAS RUN on
-26 December (entry 1470). PART C IS NOT AUTHORISED: it waits for his own GO. Parts B and C take the place of parts B and C of the earlier sheets.
+entry 1465), A4 by his word of 22:28 (entry 1466). BOTH WERE RUN. PART B WAS RUN on 26 December (entry 1470), AND
+PART C the same night (entries 1471 and 1472). STAGE 6 IS CLOSED: nothing here is left to run. Parts B and C took the
+place of parts B and C of the earlier sheets.
 
 Each command stands at the left edge. Type them one at a time.
 
@@ -93,7 +94,7 @@ passed, and the two questions answered. (No box is not enough by itself.) If not
 STOP. Send me the plan and its ending, the last lines of Run_Reports.bat ALL, and the build's screen.
 
 
-=== PART C. PROD ON THE i5. NOT AUTHORISED YET. About 1 hour or more ===
+=== PART C. PROD ON THE i5. RUN ON 26 DECEMBER 2026 (entries 1471 and 1472). About 1 hour or more ===
 
 Copy to the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer: RELEASE_3900X_20261226_002644.zip, and
 E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\CLAUDE_WEB_TOOLS\r052_trial\r052_trial.py

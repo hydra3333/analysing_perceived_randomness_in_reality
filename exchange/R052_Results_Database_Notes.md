@@ -4,15 +4,16 @@
 database built from the trees' results, to query by hand and to help a joint view on choosing the current "best" 3
 methods. Updated in place by the Claude web chat as the idea develops; Git keeps the history. **Status: RESUMED on
 22 December 2026, 19:22 (entry 1362), after its pause at an agreed conceptual position (entry 1358) and R-051's
-closure (entry 1361). Section 0.9 is the roadmap, jointly agreed by the two AIs
-for the owner (entry 1367), and the one coverage list is
+closure (entry 1361); since 26 December 2026 BUILT, RELEASED AND IN ALL FOUR TREES (entry 1472): stages 1 to 6 of 7
+are done and stage 7, the first investigations, waits for his word. Section 0.9 is the roadmap, jointly agreed by
+the two AIs for the owner (entry 1367), and the one coverage list is
 `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_5_20261222.md` (entry 1370). Section 0.11 is the owner's rule of
 inclusion; 0.12 his draft data model, for stage 3.**
 **R-052's statement is the reviewer's
 position paper v0.4,** `exchange/ChatGPT_R052_Aims_Objectives_And_Requirements_Draft_v0_4_20261222.md` (`01c5993d`),
 agreed in concept by the owner; section 0.8 below says what that covers and what comes next. Sections 0 to 0.7 and 1
-to 4A are its history and the owner's own words. Nothing is installed, built or run, and nothing here is part of the
-living system.
+to 4A are its history and the owner's own words. These notes are not part of the living system; the database software
+is (`a_p_r_i_r_DEV/DB/`).
 
 ## 0. Objectives and what must be in place (21 and 22 December 2026; 0.8 the position, 0.9 the roadmap)
 
@@ -467,11 +468,11 @@ nothing is authorised by being listed. The model column is Claude's planning not
 |---|---|---|---|
 | 1. Coverage: DONE | Both AIs reconcile the one list (v0.5); he inspects it | His coverage choices | Either |
 | 2. Count: DONE | One small read-only count in a named tree or scratch copy | H1 confirmed, or its trade-off | Opus |
-| 3. Design | Two linked papers, the model and loader leading | His ratification | Fable |
-| 4. Build and review | On GO: the facility, any installer change, manual, examples, tests | The code review | Opus |
-| 5. DEV trial | On GO: real evidence; the in-memory clone; research tables kept | His judgment: usable | Opus |
-| 6. Release | On GO: QA first, then each PROD; shown working on both PCs | It is in every tree | Opus |
-| 7. First investigations | Choosing three, and whatever else he asks | His reading of each | Fable |
+| 3. Design: DONE | Two linked papers, the model and loader leading | His ratification | Fable |
+| 4. Build and review: DONE | On GO: the facility, any installer change, manual, examples, tests | The code review | Opus |
+| 5. DEV trial: DONE | On GO: real evidence; the in-memory clone; research tables kept | His judgment: usable | Opus |
+| 6. Release: DONE | On GO: QA first, then each PROD; shown working on both PCs | It is in every tree | Opus |
+| 7. First investigations: NEXT, on his word | Choosing three, and whatever else he asks | His reading of each | Fable |
 
 **What each stage holds.**
 - **1. Coverage (now).** `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_5_20261222.md`
@@ -531,6 +532,11 @@ the in-memory work included, and the i5 is measured at stage 6, at its ordinary 
 added to stage 3 about the second PC is superseded. **Stage 3 is done:** the ratified design is
 `doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md` and
 `doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md`. Stage 4, the build, waits for his GO.
+
+**(Marked on 26 December 2026, entry 1472.)** That last sentence is HISTORICAL. Stage 4 closed at entry 1444, stage 5 at
+entry 1458 and stage 6 at entry 1472: the results database is in DEV, QA and both PRODs, built, whole and checked, and
+the i5 is measured (entry 1471). **Stage 7 is next, on the owner's word.** How to use the database is
+`a_p_r_i_r_DEV/DB/DB_README.md`, which is also in each tree's `DB` folder.
 
 ### 0.10 R-052-DMD: a predominantly 3NF model, a Crow's Foot diagram and a compact field report (entry 1364)
 
@@ -758,6 +764,9 @@ the joint discussion when R-052 is taken up.
 
 ## 5. Next
 
+**(26 December 2026, entry 1472.) What follows is the history of stages 1 to 3. Stages 1 to 6 are done; next, on the
+owner's word, stage 7, the first investigations (section 0.9).**
+
 **Stages 1 and 2 of the roadmap (section 0.9) are DONE.** Stage 1: the coverage decided (entry 1373, RAT-192), choice 6
 on the basis that its figures are stored in the database. Stage 2: the owner's count in DEV on 23 December (entry
 1377): all three ranking CSVs present for every draw held, Powerball 1145 to 1596 (452) and Oz Lotto 1475 to 1714
@@ -917,3 +926,6 @@ why, what follows and what is forgone. It is a matter of judgment, with KISS kep
 - 24 December 2026, 00:45: RAT-193: the design ratified, both papers together, v0.8 in `doc/`; stage 3 done
   (entry 1411).
 - 24 December 2026, 00:46: H-1 v129 written (entry 1412).
+- 24 to 26 December 2026: stage 4, the build (entries 1413 to 1444), stage 5, the trial (1444 to 1458) and stage 6,
+  the release (1459 to 1472), are told in the decision log, not here.
+- 26 December 2026: stages 1 to 6 marked done here; stage 7 next, on the owner's word (entry 1472).

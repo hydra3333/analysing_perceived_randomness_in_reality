@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 26 December 2026, 11:33 (entries 1116 to 1471: seven families released on 14 December; E_73 and
+**Last updated:** 26 December 2026, 11:41 (entries 1116 to 1472: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -43,8 +43,9 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   made, installed in QA and built there. The reviewer passed part B on it (`49dcc4d9`, entry 1468). The one you have
   kept is `RELEASE_3900X_20261226_002644`: the same software (entries 1469, 1470). PART B, THE 3900X'S PROD, IS DONE
   (entry 1470): both databases built, whole, and as QA's. PART C, THE i5'S PROD: installed and built by you, its
-  measurements 30 of 30 in each game (entry 1471). NEXT, YOURS: one small file from the i5 that shows which release
-  it holds and its build reports; then stage 6 can close;**
+  measurements 30 of 30 in each game (entry 1471), its release and software as DEV's in Git (entry 1472). STAGE 6 IS
+  CLOSED: THE RESULTS DATABASE IS IN ALL FOUR TREES. NEXT, YOURS: your word for stage 7, the first investigations with
+  it; and, if you wish it, the reviewer's reading of parts B and C as run;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -175,8 +176,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   answered by Claude's turn 3 (1351 to 1355); its position v0.2 concurred with (1356); R-051 and R-052 kept
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
-  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v138 is in
-  force (entry 1458).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
+  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v139 is in
+  force (entry 1472).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
   **R-052 is RESUMED (entries 1362 to 1370), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
   (entry 1367): active, unretired variants only;** reported ranks kept as reported, gaps and all; a separate database
@@ -290,9 +291,10 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 - **The system:** DEV (`E:\...\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`), QA (`G:\a_p_r_i_r_QA`) and
   PROD (`G:\a_p_r_i_r_PROD`) on the 3900X, backups in `T:\a_p_r_i_r_backups\<TREE>`; the i5-4670's PROD
   (`E:\a_p_r_i_r\a_p_r_i_r_PROD`, PC name I4670, made by a copy, entry 1156).
-  QA and both PRODs run `RELEASE_3900X_20261221_221916` (RAT-191: E_029 and E_030; entries 1340 and 1343), Python
-  3.15.3; **all four trees hold 106 methods in 40 families**; results through Powerball 1596 and Oz Lotto 1714 in
-  DEV and the 3900X PROD when last looked at (entries 1377 and 1378; QA and the i5's PROD not looked at since).
+  QA runs `RELEASE_3900X_20261225_224458` and both PRODs `RELEASE_3900X_20261226_002644`, the same software under two
+  names (entries 1467, 1470 and 1472), Python 3.15.3; **all four trees hold 106 methods in 40 families**, every
+  draw's ranking reports and the results database; results through Powerball 1597 and Oz Lotto 1714 in each when
+  last looked at (entries 1462 to 1472).
   The operations manual is edition 4 (`a_p_r_i_r_DEV/OPERATIONS_MANUAL.md`; with a guide to the helper BATs before
   section 1; Appendix B at 106).
 - **Your PC:** nothing is in progress and nothing is authorised. After each draw, each PROD's `Run_Research.bat` as
@@ -314,7 +316,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 | What | Where it is kept |
 |---|---|
-| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (106 methods in 40 families after 21 December; E_73, E_40 and R-040 done; the R-040 programme, R-044, closed at entry 1274: five ideas built (E_74, E_75, E_56, E_76, E_77), five parked; the priorities decided, RAT-187: A, E_68's study, and B, the exit order, both done; R-052, the results database, designed (RAT-193) and being built, entries 1413 to 1417)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
+| The order of all remaining work: 1 reporting (done); 1.5 the owner's focused review of the reports (open, when he wishes); 2 to 5 done; **6 future methods (106 methods in 40 families after 21 December; E_73, E_40 and R-040 done; the R-040 programme, R-044, closed at entry 1274: five ideas built (E_74, E_75, E_56, E_76, E_77), five parked; the priorities decided, RAT-187: A, E_68's study, and B, the exit order, both done; R-052, the results database, designed (RAT-193), built and in all four trees, entries 1413 to 1472; its stage 7, the first investigations, next on your word)**; 7 the research; 8 performance (multiprocessing and spreading done; the rest deferred); 9 the evaluation of the evaluators, optional, at the very end | `doc/ROADMAP.md` (RAT-77); Claude keeps its Status column |
 | Stage 6's discussions: future method priorities (the draft `doc/Predictive_Randomness_Future_Method_Priorities_v0_1_DRAFT.md`, read only now); the two AIs' roles and a reversal trial (entry 292; the reviewer's new-method workflow of 30 November); minimal coding-practice improvements (entry 299) | `exchange/OWNER_REMINDERS.md`; the roadmap's stage 6; H-1 v98 section 8 |
 | **Chosen (entry 1179): E_73 then E_40** (both released 15 December; notes: `exchange/Claude_E73_E40_Selection_Notes_20261215.md`), then R-040 (done; its programme R-044 is worked ahead of these, entry 1211). The research candidates kept for later (E_62 with its link to E_73, E_66, E_69, E_64, E_43, E_25, E_49, E_36, E_39, E_37's shortlist items 4 and 5, E_20's long-lag form, E_34, E_52, E_61's and E_57's and E_59's later forms, E_12's fitted HMM, E_29, E_30, E_32, E_26, E_47's leads), E_45's leftovers, E_68's later leads, the E_68 study (RAT-127: built, and run in every tree after each clean job, RAT-188 to RAT-190; its forward test open) | H-1 v98 section 8 and Appendix H, section H8 |
 | The research catalogue: R2's E_1 to E_62; provisional E_63 to E_71 (entry 405); NL-means (E_71) last | `doc/` (R1, R2 v0.5, the method designs); entry 405; R-002 |
@@ -342,12 +344,12 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v138** (H-1 v137 with section 6ZN and its stale lines put right; ratified under RAT-153 as
-  committed, entry 1458):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v138.md`
-  (SHA-256 `1d1b9d880ca493464460bbb3407003fffa944407620330bb925f164b2542edef`) and its blurb beside it
-  (SHA-256 `d49178879d4a1258f3f458255bf1eb3a9d3616ed5649f47422c84eaaa67f570a`).
-  H-1 v137 (entry 1451) and earlier are history.
+- **For Claude: H-1 v139** (H-1 v138 with section 6ZO and its stale lines put right; ratified under RAT-153 as
+  committed, entry 1472):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v139.md`
+  (SHA-256 `ac21539f460d78d4737f02ebbd0864e42519d1906afcfdfcef1d634d00801927`) and its blurb beside it
+  (SHA-256 `a2f29bef1b30245694c96be353b98b59660314b86e595fcd491645a669fd03cd`).
+  H-1 v138 (entry 1458) and earlier are history.
 - **For the reviewer: H-2 v148, or its later one when published** (ratified as committed under RAT-153; recorded
   by Claude in entry 1468; commits `2587730c`, `decbc3ed`):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v148_20261226.md`
@@ -386,4 +388,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1472; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1473; RAT-198; task T056. The decision log's last entry is the authority.

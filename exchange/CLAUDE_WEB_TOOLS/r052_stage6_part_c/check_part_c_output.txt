@@ -1,0 +1,21 @@
+1. The i5 PROD's installed record beside DEV's software
+  yes  the release is RELEASE_3900X_20261226_002644
+  yes  engine: 821891e4459b
+  yes  updater: 643fb965d5b3
+  yes  reporting: 570792214c17
+  yes  launchers: b301a40d67f8
+  yes  106 methods, each with the fingerprint of DEV's software
+2. The build reports
+  yes  2 reports of the i5, one for each game
+  yes  OZLOTTO 20261226_010549339, 380,731,392 bytes: the i5 PROD's; the software d3af6968f891 from the release; 0 files of 0 draws not loaded; five conditions passed; 106 variants, none left out
+  yes  OZLOTTO: it is the build that was measured (entry 1471)
+  yes  POWERBALL 20261226_010011871, 1,004,400,640 bytes: the i5 PROD's; the software d3af6968f891 from the release; 0 files of 0 draws not loaded; five conditions passed; 106 variants, none left out
+  yes  POWERBALL: it is the build that was measured (entry 1471)
+3. The rows of every table, beside the 3900X's PROD
+       OZLOTTO: 38 tables, 1,626,894 rows (the 3900X's 1,626,895); different, (i5, 3900X): {'results_version': (5, 6)}
+  yes  OZLOTTO: only results_version differs
+  yes  OZLOTTO: and its rows are each tree's own number of results versions, i5 5, 3900X 6
+       POWERBALL: 38 tables, 4,394,070 rows (the 3900X's 4,394,071); different, (i5, 3900X): {'results_version': (5, 6)}
+  yes  POWERBALL: only results_version differs
+  yes  POWERBALL: and its rows are each tree's own number of results versions, i5 5, 3900X 6
+ALL AS IT SHOULD BE

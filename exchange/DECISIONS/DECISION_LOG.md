@@ -32171,3 +32171,43 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `Run_Reports.bat ALL` took there, the plan and the install's ending. Asked of him: one file made by commands that
   only read, as for part B. **Stage 6 is not called closed until then.**
 - Next numbers: EX_334 (Claude's); entry 1472; RAT-198; task T056.
+
+## 1472. STAGE 6 IS CLOSED: THE RESULTS DATABASE IS IN ALL FOUR TREES; H-1 v139 (26 December 2026)
+
+- **What the owner sent at 11:36** (kept whole: `exchange/Owner_R052_Stage_6_Part_C_PROD_I5_20261226.txt`): the i5
+  PROD's `DB` folder, its two build reports, its `INSTALLED.json` and its list of backups, by commands that only read.
+- **What it shows** (script and output: `exchange/CLAUDE_WEB_TOOLS/r052_stage6_part_c/`; all as it should be):
+  - its installed record names `RELEASE_3900X_20261226_002644`; its engine, updater, reporting part and launchers, and
+    all 106 methods, have the fingerprints of DEV's software in Git;
+  - one build of each game, the two that were measured (entry 1471): database software `d3af6968f891...` from the
+    release; **0 files of 0 draws not loaded; the five conditions passed; 106 variants, none left out**; the job had
+    written nothing;
+  - **the one row fewer of entry 1471 is what it was thought to be:** beside the 3900X's PROD, 37 of each game's 38
+    tables have the same number of rows, and the other is `results_version`, 5 against 6: how often each PC's results
+    file has had a new version, its own history, and each report gives that same version number;
+  - backups: `PROD_I4670_20261226_002757_before_install.zip` (finished at 00:31) and `..._003301_after_job.zip`.
+- **Seen, for information:** the i5 had taken an earlier release at 21:44 on 25 December: backups before an install
+  (21:44:10) and after its job (21:49:17), and most files of its `DB` folder bear 21:47. The install of 00:27
+  replaced what had changed since (the guide, the field reports, the diagrams, files in `system`) and left the rest.
+  Which release the earlier one was, the file does not say.
+- **His word alone, or not known:** the plan as shown, the install's closing line, and how long `Run_Reports.bat ALL`
+  took on the i5 (asked of him, not answered; nothing rests on it).
+- **STAGE 6, THE RELEASE, IS CLOSED** by Claude's assessment. QA on the software of `RELEASE_3900X_20261225_224458`,
+  both PRODs on `RELEASE_3900X_20261226_002644`, DEV on the same software in Git. The reviewer passed everything up to
+  part B (`49dcc4d9`, entry 1468) and has not read parts B and C as run; that reading is offered, not waited for
+  (entry 1417). What it asked of this record is done: paper A's words on the statistics (entry 1468), and the definite
+  points of R-054 and R-055 (`exchange/OWNER_REMINDERS.md`).
+- **What stays unseen on Windows:** the box at the end of a build, and the box's newest words.
+- **HOW THE PROCESS WENT (Claude's note).** QA did its work: the owner, looking at a file's size, found there what no
+  check had been asked to say, and later that an install was silent for minutes. Both were faults of telling, not of
+  figures: across the trees no scientific figure, table or rule had to change. Three things of Claude's own: a step
+  sheet that did not say QA's database would be small; two faults in the measuring program, found by the reviewer's
+  reading; and "the next ordinary edit", which the owner refused, rightly, as a way of forgetting. Five releases were
+  made for what one should have carried; the words a user will see deserve his eye before the first release, not after.
+- **His to delete, when he wishes, none of it needed:** the 3900X PROD's first pair of databases (00:42 and 00:47);
+  the i5's two folders `R052_STAGE_6_...`; the earlier items under `D:\DELETE_ME`. Each database kept in a tree is in
+  every backup of it.
+- **Written:** H-1 v139 with its blurb (made by `exchange/CLAUDE_WEB_TOOLS/h1v139/make_h1_v139.py`); the notes, the
+  roadmap, the reminders and the third step sheet say that stage 6 is done.
+- **NEXT: stage 7, the first investigations, on the owner's word** (the notes, section 0.9).
+- Next numbers: EX_334 (Claude's); entry 1473; RAT-198; task T056.
