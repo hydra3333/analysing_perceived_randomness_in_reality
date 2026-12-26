@@ -1,0 +1,30 @@
+test_research_tree_commands.py
+Ran 24 tests in 4.336s
+OK
+test_research_release.py
+Ran 69 tests in 28.891s
+OK
+test_research_installed_record.py
+Ran 5 tests in 0.140s
+OK
+test_research_file_form.py
+Ran 13 tests in 4.949s
+OK
+test_research_file_form_utf8.py
+Ran 19 tests in 1.496s
+OK
+test_research_job.py
+Ran 42 tests in 91.043s
+OK
+test_research_updater.py
+Ran 61 tests in 41.080s
+OK (skipped=2)
+test_research_db_*.py (16 files)
+Ran 335 tests in 171.762s
+OK (skipped=2)
+DB DOCUMENTS - END - the documents are exactly what the definitions and dictionaries give.
+test_research_study_E_068.py, its last three classes: test_research_study_E_068.TheIdentityAndTheRelease test_research_study_E_068.ThePlainLines test_research_study_E_068.TheFilesForm 
+----------------------------------------------------------------------
+Ran 10 tests in 2.352s
+
+OK

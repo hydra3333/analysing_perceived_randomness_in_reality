@@ -1359,7 +1359,8 @@ says how far the backup has come is started just before the `try` that ends it, 
 it speaking until the program ends; and a window that cannot be written to could hold the program at the thread's
 end. Neither can turn a failed backup into an install. **When, definitely:** at the first change to the installer's or
 the copies' code, before its new approval of INFRA: decide whether the start goes inside the `try`, with one small
-test. Not a reason for a release by itself. Status: OPEN.
+test. Not a reason for a release by itself. **DONE, 26 December 2026 (entry 1477, `bf7d52d3`),** with R-056's change to
+the installer. Status: CLOSED.
 
 ## R-056  Every command says when it started, when it ended and how long it took (after the first look of stage 7)
 
@@ -1375,3 +1376,6 @@ approval (and DB's for `DB_PYTHON.bat`) and a release. If the installer's code c
 **When, definitely:** as soon as the first look of stage 7 (entry 1473) has been read with him. Status: OPEN.
 **26 December 2026 (entry 1475): `DB_PYTHON.bat` DONE** (`260b5c58`, in `db_python.py` alone; it goes out with the
 next release). **Left:** the other launchers and his helpers; the design is to be put to him before it is written.
+**DONE, 26 December 2026 (entry 1477, `bf7d52d3`),** on his word: the ten launchers, `DB_OPEN`, `Install_Release` and
+`Copy_From_Backup`. The four environment scripts and his helpers are left as they are, with the reasons there.
+Status: CLOSED; in DEV; it goes out with the next release.

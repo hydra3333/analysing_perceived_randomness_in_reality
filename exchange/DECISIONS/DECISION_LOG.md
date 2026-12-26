@@ -32347,3 +32347,41 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   when it pays: a long script that reads much, run more than once.
 - **NEXT:** the rest of R-056, the other launchers: its design to be put to him before it is written.
 - Next numbers: EX_334 (Claude's); entry 1477; RAT-198; task T056.
+
+## 1477. R-056 DONE: EVERY COMMAND SHOWS ITS START, END AND TIME TAKEN; R-055 DONE WITH IT (26 December 2026)
+
+- **HIS WORDS, 14:00,** to the plan put to him (ten launchers; five kinds of command left alone, each with why): "yes
+  all in please if it is reasonable and makes sense to do. yes go ahead".
+- **MADE, the code commit `bf7d52d3`:** a command's first lines are "<name> - START" and "Started <time>.", its last
+  "Started ...; ended ...; elapsed ddd hh:mm:ss.mmm." and "<name> - END". They go to the error stream: on the screen
+  even when the print-out is sent to a file, and never in the file.
+  - **The ten launchers** (`Run_Research`, `Run_Reports`, `Run_Results_Updater`, `Run_Studies`, `Backup`,
+    `Retire_Method`, `Reinstate_Method`, `Make_Installable`, `Make_Release`, `Who_Uses`) start `DB\system\db_times.py`
+    before and after their command, and keep the command's own exit code. The line that starts the command is unchanged.
+    Without that file, or in a tree with no `DB`, a command runs without the times.
+  - **`DB_OPEN`**, in its own program.
+  - **`Install_Release` and `Copy_From_Backup`**, in their Python programs and `installer/start_programs.py`, from the
+    release's own `db_times.py`; stage 2 lies inside stage 1's time. (First written in their two BATs; the release's own
+    test, "no logic in a BAT", caught it, and it was moved.)
+- **"ALL IN IF REASONABLE": what is still out, Claude's judgement, his to overrule:** the four environment scripts,
+  which RAT-171 keeps plain and alone (two of them only change the window they are typed in); and his six helpers,
+  which wait at questions, so that a total would hold his thinking time: every command they call now shows its own.
+- **AN INSTALLER CHANGE, so R-055 came due, and is DONE** (`installer/receiver.py`): the thread that speaks during a
+  backup is started inside what ends it, and one that never started is not waited for; one test. **Decided, nothing
+  made:** a window that holds its text still (one selected with the mouse) holds the program too; it goes on when the
+  window does, as every program there does.
+- **What it costs:** three approvals are out of date, all given by helper 1 in one run: root files `6041faacccd5...`,
+  installer `f091bc185ed6...`, database software `c887424d3181...` (52 files). Engine `821891e4459b`, updater
+  `643fb965d5b3` and reporting part `570792214c17` are unchanged: nothing is calculated again, no report made again.
+  DEV has it after a pull. **No release is made for it alone;** QA and both PRODs get it with the next one.
+- **Checked** (outputs: `exchange/CLAUDE_WEB_TOOLS/r056_launcher_times/`): 578 tests in 23 whole files (the 16 of the
+  databases, the launchers', the release's, the installed record's, the form's two, the job's, the updater's; 4
+  Windows-only skips) and 10 of the studies'. **Rehearsed under Wine** in a folder with a space in its name, on invented
+  draws: seven of the launchers, `Make_Installable`, `Make_Release` and the release's own check; not the updater, which
+  neither AI runs, not `Reinstate_Method`, not a whole install. A rehearsal is not Windows evidence.
+  Not run: the whole DEV suite. Coding practices met.
+- **The reviewer has not read `260b5c58` or `bf7d52d3`,** an installer change among them. Recommended before the
+  release that carries them, not before he uses DEV.
+- **NEXT, HIS:** pull, and any one command in DEV shows it (`Who_Uses.bat` changes nothing). Then stage 7: what to look
+  at next, or a pause.
+- Next numbers: EX_334 (Claude's); entry 1478; RAT-198; task T056.

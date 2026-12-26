@@ -1,0 +1,57 @@
+REHEARSAL UNDER WINE (not Windows evidence), 26 December 2026, of the changed launchers: invented draws, a tree in
+'D:\DELETE_ME\r 56\t_DEV', each command's print-out sent to a file. What the window showed:
+
+Who_Uses - START
+Started 2026-12-26 03:44:20.567.
+Started 2026-12-26 03:44:20.567; ended 2026-12-26 03:44:23.978; elapsed 000 00:00:03.411.
+Who_Uses - END
+== code 1
+Run_Reports - START
+Started 2026-12-26 03:44:24.300.
+Started 2026-12-26 03:44:24.300; ended 2026-12-26 03:44:40.598; elapsed 000 00:00:16.298.
+Run_Reports - END
+== code 0
+Run_Studies - START
+Started 2026-12-26 03:44:40.920.
+Started 2026-12-26 03:44:40.920; ended 2026-12-26 03:44:46.487; elapsed 000 00:00:05.567.
+Run_Studies - END
+== code 0
+Backup - START
+Started 2026-12-26 03:44:46.788.
+Started 2026-12-26 03:44:46.788; ended 2026-12-26 03:45:33.565; elapsed 000 00:00:46.777.
+Backup - END
+== code 0
+Retire_Method - START
+Started 2026-12-26 03:45:34.001.
+Started 2026-12-26 03:45:34.001; ended 2026-12-26 03:45:37.939; elapsed 000 00:00:03.938.
+Retire_Method - END
+== code 1
+Run_Research - START
+Started 2026-12-26 03:45:38.233.
+Run_Studies - START
+Started 2026-12-26 03:47:42.767.
+Started 2026-12-26 03:47:42.767; ended 2026-12-26 03:47:48.858; elapsed 000 00:00:06.091.
+Run_Studies - END
+Started 2026-12-26 03:45:38.233; ended 2026-12-26 03:47:49.079; elapsed 000 00:02:10.846.
+Run_Research - END
+== code 0
+== code 1, without db_times.py
+EXIT 0
+Install_Release - START
+Started 2026-12-26 03:47:57.865.
+Started 2026-12-26 03:47:57.865; ended 2026-12-26 03:48:01.781; elapsed 000 00:00:03.916.
+Install_Release - END
+== code 0
+Install_Release - START
+Started 2026-12-26 03:48:02.831.
+Started 2026-12-26 03:48:02.831; ended 2026-12-26 03:48:02.831; elapsed 000 00:00:00.000.
+Install_Release - END
+== code 1
+Copy_From_Backup - START
+Started 2026-12-26 03:48:03.808.
+Started 2026-12-26 03:48:03.808; ended 2026-12-26 03:48:04.299; elapsed 000 00:00:00.491.
+Copy_From_Backup - END
+== code 1
+EXIT 1
+
+Lines of these times in the print-out files: 0
