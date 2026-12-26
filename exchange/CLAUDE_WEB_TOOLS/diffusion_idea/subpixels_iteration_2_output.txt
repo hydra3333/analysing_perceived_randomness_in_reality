@@ -1,0 +1,13 @@
+(a) inner circle: radius 5.000
+  sub-pixels taken with partly contained ones INCLUDED: 88 (60 wholly, 28 partly)
+  of them in its own box: 88; beyond its own box: 0
+  a neighbour across a SIDE: circles touch at one point; sub-pixels shared 0; edge to edge: True
+  a neighbour across a CORNER: circles are 4.14 apart; sub-pixels shared 0; edge to edge: False
+(b) outer circle: radius 7.071
+  sub-pixels taken with partly contained ones INCLUDED: 180 (132 wholly, 48 partly)
+  of them in its own box: 100; beyond its own box: 80
+  a neighbour across a SIDE: circles overlap; sub-pixels shared 40; edge to edge: True
+  a neighbour across a CORNER: circles touch at one point; sub-pixels shared 4; edge to edge: True
+PERCENT_FILL 50: black at the centre 100%, half way out 75%, at the edge 50%
+PERCENT_FILL 75: black at the centre 100%, half way out 88%, at the edge 75%
+PERCENT_FILL 0: black at the centre 100%, half way out 50%, at the edge 0%

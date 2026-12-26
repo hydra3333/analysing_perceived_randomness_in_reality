@@ -1,0 +1,48 @@
+<h2 class="sr-only">One 7 by 5 frame with seven invented occupied boxes, drawn twice: with inner circles and with outer circles, each shaded sub-pixel by sub-pixel from black at the centre to the chosen fill at the edge, and with a loose outline around each group of touching boxes.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:13px;color:var(--text-secondary);padding:4px 0 12px">
+<label for="pf">PERCENT_FILL</label>
+<input type="range" id="pf" min="0" max="100" step="5" value="50" style="width:160px">
+<span id="pfv" style="min-width:36px;color:var(--text-primary)">50%</span>
+<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="part" checked>Include partly contained sub-pixels</label>
+<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="blob" checked>Blob outlines</label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<div><div style="font-size:14px;font-weight:500;color:var(--text-primary);padding-bottom:6px">(a) Inner circles, radius 5</div><canvas id="ca" role="img" aria-label="Frame with inner circles" style="width:264px;height:344px"></canvas></div>
+<div><div style="font-size:14px;font-weight:500;color:var(--text-primary);padding-bottom:6px">(b) Outer circles, radius 7.07</div><canvas id="cb" role="img" aria-label="Frame with outer circles" style="width:264px;height:344px"></canvas></div>
+</div>
+<script>
+const OCC=[1,9,13,14,22,27,33],COLS=5,ROWS=7,U=4,M=8,K=1.5;
+const C=OCC.map(n=>({n,x:((n-1)%COLS)*10+5,y:Math.floor((n-1)/COLS)*10+5,g:-1})),G=[];
+C.forEach(c=>{if(c.g<0){c.g=G.length;G.push([]);const st=[c];while(st.length){const a=st.pop();G[a.g].push(a);C.forEach(b=>{if(b.g<0&&Math.abs(a.x-b.x)<=10&&Math.abs(a.y-b.y)<=10){b.g=a.g;st.push(b)}})}}});
+const pfEl=document.getElementById('pf'),partEl=document.getElementById('part'),blobEl=document.getElementById('blob');
+function draw(id,R,m){
+const cv=document.getElementById(id),d=Math.min(window.devicePixelRatio||1,2),W=(COLS*10+2*M)*U*d,H=(ROWS*10+2*M)*U*d,s=U*d;
+cv.width=W;cv.height=H;
+const ctx=cv.getContext('2d'),im=ctx.createImageData(W,H),D=im.data,pf=+pfEl.value,inc=partEl.checked,bl=blobEl.checked;
+for(let py=0;py<H;py++)for(let px=0;px<W;px++){
+const ux=(px+.5)/s-M,uy=(py+.5)/s-M,sx=Math.floor(ux),sy=Math.floor(uy);
+let black=-1;
+for(const c of C){
+const a0=sx-c.x,a1=a0+1,b0=sy-c.y,b1=b0+1;
+const nx=a0<0&&a1>0?0:Math.min(Math.abs(a0),Math.abs(a1)),ny=b0<0&&b1>0?0:Math.min(Math.abs(b0),Math.abs(b1));
+const fx=Math.max(Math.abs(a0),Math.abs(a1)),fy=Math.max(Math.abs(b0),Math.abs(b1));
+if(inc?Math.hypot(nx,ny)<R-1e-9:Math.hypot(fx,fy)<=R+1e-9){black=Math.max(black,100-(100-pf)*Math.min(Math.hypot(sx+.5-c.x,sy+.5-c.y)/R,1))}
+}
+let v=255,al=(ux>=0&&ux<COLS*10&&uy>=0&&uy<ROWS*10)?255:0,line=false;
+if(black>=0){v=Math.round(255*(1-black/100));al=255}
+if(bl)for(const grp of G){let sum=0;for(const c of grp)sum+=Math.exp(-(Math.hypot(ux-c.x,uy-c.y)-R)/K);if(Math.abs(-K*Math.log(sum)-m)<.22)line=true}
+const o=(py*W+px)*4;
+if(line){D[o]=216;D[o+1]=90;D[o+2]=48;D[o+3]=255}else{D[o]=D[o+1]=D[o+2]=v;D[o+3]=al}
+}
+ctx.putImageData(im,0,0);
+ctx.setTransform(s,0,0,s,M*s,M*s);
+ctx.lineWidth=.12;ctx.strokeStyle='#878787';ctx.beginPath();
+for(let i=0;i<=COLS;i++){ctx.moveTo(i*10,0);ctx.lineTo(i*10,ROWS*10)}
+for(let j=0;j<=ROWS;j++){ctx.moveTo(0,j*10);ctx.lineTo(COLS*10,j*10)}
+ctx.stroke();
+ctx.font='3px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+for(let n=1;n<=COLS*ROWS;n++){ctx.fillStyle=OCC.includes(n)?'#FFFFFF':'#5E5E5E';ctx.fillText(n,((n-1)%COLS)*10+5,Math.floor((n-1)/COLS)*10+5.2)}
+}
+function all(){document.getElementById('pfv').textContent=pfEl.value+'%';draw('ca',5,1.6);draw('cb',5*Math.SQRT2,1.6)}
+pfEl.oninput=partEl.onchange=blobEl.onchange=all;all();
+</script>

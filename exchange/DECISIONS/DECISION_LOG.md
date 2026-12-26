@@ -32752,3 +32752,42 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     four neighbouring boxes, so two occupied neighbours overlap; at the frame's edge it reaches outside the frame;
     and a layout that is not an exact fit (6x6 for 35) has an empty cell.
 - Next numbers: EX_334 (Claude's); entry 1491; RAT-200; task T056.
+
+## 1491. THE OWNER'S IMAGE-DIFFUSION IDEA, ITERATION 2 (HIS WORDS): PERCENT_FILL; PARTLY CONTAINED SUB-PIXELS; BLOBS
+
+- **STATUS: his idea, still being defined by him. Not assessed; nothing designed, built or run.** At 22:24, of entry
+  1490's picture: "nearly. I will clarify it a bit more in the next post." At 23:06, "iteration 2", his whole text
+  again with these changes and additions (the rest as entry 1490 has it):
+  - "Imagine a parameter PERCENT_FILL default as 50% but alowed to be 0% to 100% inclusive, it denotes the strength of
+    black of each subpixel on its way out from the center 100% down to PERCENT_FILL at the outer edge ... a
+    smooth-ish graduation outward." For (a) and for (b): "100% black at the center of the circle, linearly diminishing
+    to PERCENT_FILL of black (greyscale, so a grey) at the circle edge so that the middle is black the next outer
+    layer slightly less so etc". (Iteration 1 had a fixed 75 per cent.)
+  - "I am undecided whether to consider partially contained subpixels as a part of the circles subpixels, I currently
+    lean to INcluding partially contained subpixels." (Iteration 1 leant to excluding them.)
+  - "OK so we should have smooth-ish colour graduations from the circles centers to their outer edge, with (a) and
+    (b) being different." He asks for "a picture of the two 5x7 subframe groups frame #1 with 7 occupied boxes".
+  - **New, the blobs:** "Some of the occupied boxes will touch the edge a neighouring occupied box box (sides and
+    diagonals). Given we are, for now, INcluding partially contained subpixels, the circles will also touch their
+    neighbour. Where sets of boxes touch, that forms a group of boxes and some sort of loosely fitted blob curves can
+    be formed around and contain each group of circles (one blobs for each group), where the blob outline may bend
+    inward and outward and may or may not touch one or more circle circumferences but never intrude into any
+    circle. Does that make sense ? If so can you draw it ?"
+- **CLAUDE'S PICTURE AND ARITHMETIC** (`exchange/CLAUDE_WEB_TOOLS/diffusion_idea/`: `frames_iteration_2.html`, the
+  picture shown to him, with PERCENT_FILL as a slider; `subpixels_iteration_2.py` and its output; seven INVENTED
+  occupied boxes, 1, 9, 13, 14, 22, 27 and 33, chosen to show a box alone, neighbours across a side and across a
+  corner):
+  - Every sub-pixel is shaded by the distance of its own centre from the circle's centre: flat within a sub-pixel,
+    stepped from one to the next ("smooth-ish").
+  - **Sub-pixels taken, partly contained ones included:** (a) 88, all in its own box; (b) 180, of which 100 are its
+    own box and 80 lie beyond it.
+  - **Where neighbours meet. Across a side:** (a) the circles touch at one point and their sub-pixels meet edge to
+    edge; (b) the circles overlap and 40 sub-pixels are shared. **Across a corner:** (a) the circles are 4.14 units
+    apart and their sub-pixels do NOT meet, even with partly contained ones included; (b) the circles touch at the
+    corner and 4 sub-pixels are shared. So his "the circles will also touch their neighbour" holds for sides in
+    both, and for corners in (b) only; the GROUP is made by the boxes touching (sides and corners), as he says.
+  - **Claude's assumptions in the picture, for him to confirm or change:** where two circles of (b) cover the same
+    sub-pixel, the darker wins; (b)'s circles are drawn where they reach beyond the frame's edge; the blob is drawn
+    as ONE possible outline (a smooth curve kept 1.6 units outside the circles of its group, which no circle or
+    included sub-pixel crosses); his words allow many.
+- Next numbers: EX_334 (Claude's); entry 1492; RAT-200; task T056.
