@@ -32682,3 +32682,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   status paper of 18 December has them. (1x47 is Oz Lotto's line, not Powerball's.)
 - **Nothing is specified, built or run.**
 - Next numbers: EX_334 (Claude's); entry 1488; RAT-200; task T056.
+
+## 1488. H-1 v140, THE CLAUDE WEB CHAT'S HANDOVER; THE REVIEWER'S H-2 v149 RECORDED (26 December 2026)
+
+- **The owner, 21:38:** "The please update your handover."
+- **H-1 v140** (`doc/HANDOVER/Claude_Primary_Handover_H1_v140.md`, SHA-256
+  `ea8a93f353923b7fb23c9dcc1c67113f91ae2179ea194a6c2850d99274a386cf`) and its introductory blurb beside it (SHA-256
+  `783c1792f60e44e161cc461fb4955c6dedbfdcb2d5a328138ea2e9590aba6e32`): H-1 v139 with a new section 6ZP (entries 1473
+  to 1487) and its stale lines put right. Made by `exchange/CLAUDE_WEB_TOOLS/h1v140/make_h1_v140.py` (named
+  replacements, each found exactly once). Ratified as committed under RAT-153. H-1 v139 and earlier are history.
+- **Section 6ZP holds:** stage 7's first look, a null, closed by the owner; R-056 and R-055 done in DEV, his release
+  begun and not yet seen installed; the future methods lists as he decided them (the one paper, v0.5: nine studies,
+  six to be developed, twenty-two discarded, two held for his word); nothing of them designed or run; the history's
+  true length (about 450 and 240 draws); his image-diffusion idea, tabled and not assessed, with the layouts for each
+  barrel; the runner's rulebook v0.13; Claude's own slips of the day, so that they are not repeated; what is open
+  with him.
+- **The reviewer's H-2 v149 recorded** (its commits `86018e42` and `d5afd600`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v149_20261226.md` (SHA-256
+  `8031b99d0866c8e01de46680856c5c8e6fcca957ece8c3bfc9819e7fcafa20ec`) and its blurb beside it (SHA-256
+  `2b39d40f1a9710d8caa47d132a5c3f554fe13d0c85a081e4c794ca0ea09e1cb0`). It was written before the owner's decisions
+  of 21:38 (entry 1487) and the lists v0.5.
+- Next numbers: EX_334 (Claude's); entry 1489; RAT-200; task T056.
