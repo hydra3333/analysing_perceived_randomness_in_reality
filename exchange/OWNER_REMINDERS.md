@@ -1360,3 +1360,16 @@ it speaking until the program ends; and a window that cannot be written to could
 end. Neither can turn a failed backup into an install. **When, definitely:** at the first change to the installer's or
 the copies' code, before its new approval of INFRA: decide whether the start goes inside the `try`, with one small
 test. Not a reason for a release by itself. Status: OPEN.
+
+## R-056  Every command says when it started, when it ended and how long it took (after the first look of stage 7)
+
+**The owner, 26 December 2026, 12:47:** "they took a while to run. after this comparison can we edit (all of) the
+runners or something to emit start datetime then the end datetime and then duration ?" `DB_BUILD.bat`, `DB_QUERY.bat`
+and `DB_SAVE.bat` do already (`DB/system/db_times.py`; the form is `YYYY-MM-DD HH:MM:SS.mmm` and `ddd hh:mm:ss.mmm`).
+Without it: `Run_Research.bat`, `Run_Reports.bat`, `Run_Results_Updater.bat`, `Run_Studies.bat`, `Backup.bat`,
+`Retire_Method.bat`, `Reinstate_Method.bat`, `Make_Installable.bat`, `Make_Release.bat`, `Who_Uses.bat`,
+`DB_PYTHON.bat`, `DB_OPEN.bat` and his helpers in `exchange/OWNER_SCRIPTS/`. **To hold to:** the launchers, not the
+engine, so that nothing is calculated again (an edit of `src/research_command.py` would be the engine); as little
+logic in a BAT as will do; each command's own exit code kept. It is a change of root files, so it needs INFRA's
+approval (and DB's for `DB_PYTHON.bat`) and a release. If the installer's code changes with it, R-055 is due then.
+**When, definitely:** as soon as the first look of stage 7 (entry 1473) has been read with him. Status: OPEN.
