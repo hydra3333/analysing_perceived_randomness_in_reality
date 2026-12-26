@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 26 December 2026, 19:23 (entries 1116 to 1481: seven families released on 14 December; E_73 and
+**Last updated:** 26 December 2026, 20:52 (entries 1116 to 1482: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -55,9 +55,11 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   go on lists (`exchange/Claude_Owner_Four_Areas_Assessment_20261226.md`). THE MAP IS RUN (entry 1480): about 16 to 18
   voices among the 106 methods in each game. THE PLAN AND THE LISTS (entry 1481):
   `exchange/Future_Methods_Plan_And_Lists_v0_1_20261226.md`, the reviewer's positions reconciled, the deferred leads
-  listed as incoming; the brainstorm's turn 1 written. NEXT, YOURS: the paper's section 9; the reviewer's turn. NEXT,
-  CLAUDE'S, after the brainstorm: the incoming leads placed. Then QA's screen of the release; your answer on plainer
-  descriptions; and "blurb now" when you want the reviewer to
+  listed as incoming. THE BRAINSTORM IS DONE (entry 1482): seven ideas, five kept as studies or parts of studies, no
+  new ranking method; `exchange/Future_Methods_Plan_And_Lists_v0_2_20261226.md` is the joint draft. NEXT, YOURS: its
+  section 9 (three decisions); your image-diffusion idea to table (its section 7.4). NEXT, THE REVIEWER'S: confirm
+  section 7, CG2's place above all. NEXT, CLAUDE'S: the incoming leads placed. Then QA's screen of the release; your
+  answer on plainer descriptions; and "blurb now" when you want the reviewer to
   read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
@@ -401,4 +403,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1482; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1483; RAT-198; task T056. The decision log's last entry is the authority.

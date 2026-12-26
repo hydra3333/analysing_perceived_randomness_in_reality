@@ -1,0 +1,304 @@
+# Future methods: the plan and the lists (v0.2, 26 December 2026)
+
+**Status: v0.2, Claude's draft of the JOINT position after the brainstorm's three turns, for the reviewer to confirm
+or amend and for the project owner's decision. It is the one living paper for the lists. It specifies nothing, builds
+nothing, runs nothing and authorises nothing.** Written under Fable 5.2. Decision log entries 1481 (v0.1) and 1482.
+No draw was read for it. v0.1 is kept beside it, unchanged; what changed is listed in section 8.
+
+Before it, and not replaced by it (nothing in them is dropped): the reviewer's priorities draft
+`doc/Predictive_Randomness_Future_Method_Priorities_v0_1_DRAFT.md` (the reviewer's own file, a history through 16
+December); the joint recommendation `exchange/Priorities_Reconsideration_Joint_Recommendation_20261217.md` (a decision
+paper, closed); Claude's four-areas assessment `exchange/Claude_Owner_Four_Areas_Assessment_20261226.md` (sections 4
+and 6.5 of it are replaced by section 4 here). The map: `exchange/Owner_R052_Stage_7_Map_Of_The_Methods_*_20261226.txt`.
+
+## 0. In short
+
+- **The owner's rule** (section 1): what is installed stays and keeps running; a new or parked idea is weighed by how
+  like it is to something installed, and goes on a list.
+- **The two AIs agree** on the lists, on the four reconciliations and on the placements (sections 2 and 2.1).
+- **The brainstorm gave seven ideas; five survive, as studies or parts of studies; no new ranking method is
+  recommended** (section 7). Studies to perform are now seven; to be developed, five; the incoming list gains four
+  lines; three discards are proposed beside the first three.
+- **One point is Claude's and not yet the reviewer's:** its first preference, CG2, is placed incoming with a
+  condition, not on a list for work (section 7.2).
+- **Three corrections by Claude** stand (section 3).
+- **Sixteen differences** from what the owner decided or was shown (section 8). **Three decisions** for him (section
+  9). **One idea tabled by him** for the next joint look (section 7.4).
+
+## 1. The owner's words
+
+- 26 December, 14:46: "yes, map then discard variations of something we already have. Then hunt. I have a COUPLE OF
+  AREAS TO CONSIDER TOO."
+- 18:33: "I reckon things that are already implemented we leave in place as "sunk cost" and just keep running them,
+  for new or parked ideads we assess how close/similar they are that are to implemented ones and decide whether to
+  put them on our "to be developed" list or to park them on a "considered but discarded" list." And: "Some ideas to
+  briefly consider and if warranted put a little research into. I expect zero will arise however if we don't look
+  then we won't find the unexpected."
+- 18:58: a third list, "Studies to perform"; "physical draws vs anything else are sort of irrelevant as only being a
+  means of production of the random numbers"; negative probabilities "don't scare me yet".
+- 20:49: "at the end of your turns please remind be to table another possible idea for us to jointly consider
+  whether realistic or not - an adaptation of image diffusion technique using a previous concept we had for making a
+  set of matrices for each draw and processing them over time (I forget whether it was a study or a method)."
+- 19:17: "good I like it." The reviewer's response to be considered and, if agreed, integrated "into a paper"; "We
+  should probably add (it not already) our deferred ones to the lists (clearly marking them as incoming and
+  previously deferred). The we have a brief brainstorming session seeking new ideas for new methods/studies with you
+  and chatgpt using turns."
+
+## 2. The reviewer's positions (26 December) and Claude's answer to each
+
+| The reviewer's position | Claude | What this paper does |
+|---|---|---|
+| 1.1 Baum-Welch stays for development; a null S1 must not preclude it | Agreed | On "to be developed"; no gate |
+| 1.2 S2 to take short and long registers; E_41's capacity is not its detection | Agreed | S2 takes every length |
+| 2.3 S1 first; marginal effects apart from interactions; attraction and avoidance | Agreed | In S1's line, by 3.6 |
+| 3.2 Subtracting models stay, whatever S1 finds | Agreed | On "to be developed"; no gate |
+| 3.3 No literal negative output; signed working kept as an avenue | Agreed | Discard narrowed to the literal form |
+| 3.4 S3; the samples are about 453 and 240, not 1,600 | Agreed; Claude's error | Section 3, correction 1 |
+| 3.5 and 4.2: a more exact novelty look before discard | Agreed in part | Reconciliations B and C below |
+| Riemann hypothesis and absolute shtuka: discard for now | Agreed | Discarded, "for now" kept |
+| Section 2: S1 informs, it is no gatekeeper; detecting is not exploiting | Agreed | Section 3, corrections 2 and 3 |
+| 3.6 Harmonic analysis on the slice (Filmus): look and novelty first | Agreed; not wholly new here | Study S4; see D |
+| Section 5: a temporary "further consideration" category | Not as a fourth list | Reconciliation A below |
+| Section 5: the map's 16 to 18 voices inform, they do not decide | Agreed | Section 6 |
+
+**The reconciliations, for the reviewer to confirm or amend:**
+
+- **A. No fourth list.** The owner asked today for the deferred leads to be listed "as incoming and previously
+  deferred". That list (4.3) is the place for anything not yet placed, 3.5 among them. One list fewer.
+- **B. 4.2, the lattice look, is folded into study S2.** Looked at exactly: Marsaglia's planes come from a linear
+  rule between successive values in whole-number arithmetic to a modulus. That is the shift register's question in
+  another arithmetic (a shift register is a linear rule to modulus 2), and the same count answers both (Berlekamp and
+  Massey's works to any prime modulus). So it is not E_45, E_46 and E_48's question, as Claude had said: those ask
+  where look-alike pasts led, not whether a linear rule holds. Not discarded; one part of one cheap study.
+- **C. 3.5, other arithmetic of the labels, joins the catalogue's unbuilt E_26** (Draw-Level Geometry and Summary
+  States), whose own text names "modular residues". It is therefore an incoming deferred lead, to be placed with
+  E_26, not a new idea to discard. E_28 reads three summaries' transitions (sum, odd, edge); it does not read
+  residues or nearness by divisibility.
+- **D. 3.6 is the frame that several things here already sit in.** The record holds part of it: R-046 recorded "the
+  ladder of overlap degrees", and R-047 (Orthogonal Pair Memory) is its degree 2 at lag one, with exact signed
+  weights. In that frame: degree 1 is each number's own frequency (what the 32 counting methods read); degree 2 is
+  pairs (S1; R-047; the catalogue's E_23 and E_25); degree 3 is triplets (E_24). So 3.6 gives S1 its exact split of
+  "marginal" from "interaction", and what it adds beyond S1 (degree 3 and above; how each degree's share moves over
+  the draws) is study S4.
+
+### 2.1 The reviewer's turn 1 on these (`4c77ad9b`), all taken into v0.2
+
+- **A and C: agreed.** 3.5 keeps its name beside E_26.
+- **B: agreed with a qualification, accepted.** S2 has two NAMED parts: linear complexity over a prime, and a small
+  lattice diagnostic for what a recurrence test misses. A drawing is a set of fixed size, not a generator's raw
+  integers; fixed, stated encodings and primes; yardsticks from fair histories of the same lengths and constraints;
+  the search paid for in the yardstick; "half the history" is a rough limit, not a theorem.
+- **D: agreed with a precision, accepted.** R-047 is a degree-2 trigger read against a degree-1 target at lag one,
+  not all of degree-2 dynamics. S1 states its projection and its null (ordinary centred covariance is not the
+  fixed-size orthogonal split; the all-ones direction is no finding). The Powerball barrel has no same-draw pairs.
+  S4's low degrees do not exhaust laws on whole sets.
+- **Placements:** R-042, R-047 and R-050 on "to be developed": YES from the reviewer, as placements only.
+- **R-048, E_14, E_54:** as in 4.3 and 4.4 below, in the reviewer's narrower words.
+- **The map:** 17.6 and 15.5 are a measure of how varied the forecasts are, not a count of independent mechanisms.
+
+Claude's answers in full: `exchange/Claude_Future_Methods_Brainstorm_Turn_2_20261226.md`, sections 2 and 3.
+
+## 3. Three corrections by Claude
+
+1. **The length of the history.** Claude wrote "1,600 draws" (in chat, and "about 1,600 points" in the assessment's
+   section 6.4). Wrong: 1597 is a draw NUMBER. Under the present rules there are about 450 Powerball and 240 Oz Lotto
+   draws (the joint paper of 17 December says so; Claude's own sizing script used 452 and 240). Thinner than said:
+   S3 is weaker still, and S2 can show a register only up to about half the history's length.
+2. **S1 and learned geometry (R-050).** Claude told the owner that if S1 shows nothing, a learnt map of the numbers
+   "would be a map of noise". Too strong, and against Claude's own sizing: S1 sees only gross, steady, linear
+   co-movement (a favoured half about 1.9 times as likely, at Powerball's length). A null leaves weaker, conditional,
+   higher-order and changing relationships untouched. R-050 is weighed on its own.
+3. **"After S1" was written as if S1 decided.** It is an order of work. Nothing on "to be developed" waits on S1's
+   result. To find a pattern is one thing; to use it for a forecast is another.
+
+## 4. The lists (PROPOSED; the decision is the owner's)
+
+**Installed: stays and keeps running** (his rule): the 106 methods in 40 families, and E_68's study. The map changes
+none of them. Near-copies among them are listed in the map for his eye only; retiring a method is his alone.
+
+### 4.1 Studies to perform (a look that is not a ranking method)
+
+| Order | No. | The study | What it asks | From | Limits, said plainly |
+|---|---|---|---|---|---|
+| 1 | S1 | The numbers' co-movement (random-matrix) | Do groups of numbers come together, or avoid each other, in one draw or from one draw to the next, beyond fair draws? Its projection and null stated; pair effects apart from frequency effects; both tails; and an explicit two-sided test of the frequencies themselves ("too even" as well as too uneven) | 2.3; areas 2, 3, 4 | Gross, steady, linear structure only (section 3) |
+| 2 | B3 | Rack neighbours | Inside a draw, do balls with near labels leave nearer each other in the exit order than balls with far labels? One declared statistic; the yardstick by shuffling the order within each draw | Brainstorm, Claude | Speaks of the order given the set: no forecast of a set. Rests on the published order being the drawn order. How the machines are loaded is a guess |
+| 3 | B1 | All the methods as one bet | Taken together, have the 106 methods' forecasts beaten fair draws: one figure in bits, valid whenever one looks, with no "luck's best of 106" allowance? | Brainstorm, Claude | Says not which method or why; near-copies weaken it; strengths, weights, ties and starting draw declared first; draws already seen are a look back |
+| 4 | B2 with CG1 | The hot patch, and the gauge | Was any run of neighbouring numbers hot or cold over any run of draws, with one figure for the best patch found; and is that special to the published labelling (the same history under other labellings)? | Brainstorm, Claude and the reviewer | Finds nothing unless near labels share a fate; a past patch is no forecast |
+| 5 | S2 | Linear rules: (a) linear complexity; (b) a lattice diagnostic | Is any history made by a short or long linear rule to a prime; and is there lattice structure a recurrence test would miss? | 1.2 and 4.2; areas 1, 4 | Each part says first what it can and cannot show; roughly, a rule longer than half the history cannot show |
+| 6 | S4 with CG3 | Harmonic analysis on the slice | How much of the departure from fair lies at each degree (singles, pairs, triplets); how it moves over the draws; and does a draw's extremeness persist (degree 2 against degree 2 at the next draw)? | 3.6 and CG3; the reviewer | A look and a novelty check first; triplets are thin at 450 draws |
+| 7 | S3 | Shape (persistent homology) | Has the cloud of draws loops or holes that fair draws' clouds lack? | 3.4; area 3 | Thin at 450 and 240 points; needs a package (an install) or slow plain code |
+
+The order is of work only: no study waits on another's result. CG1's relabelling is also one line in any other study
+that leans on label nearness or arithmetic.
+
+### 4.2 To be developed (ranking methods; none waits on a study's result)
+
+| No. | The method | Nearest installed | Note |
+|---|---|---|---|
+| 1.1 | Hidden-state model fitted by Baum-Welch | E_12 (the same question, fitted another way) | The owner's "a named later step" (E_12's specification, 2.4) |
+| 3.2 | A model that subtracts (squared; a Born machine) | E_57 (repels only), E_58, E_59, E_73 | R1's own lead (4.7, S30). The wider avenue, signed working in general, stays open |
+| R-042 | Repulsive pulse-coupled clocks | E_40 (the sign of its coupling changed) | Incoming; the owner's direction of 15 December: "a variation to develop" |
+| R-047 | Orthogonal Pair Memory | E_27 (mixes it in) | Incoming; the forecasting form of degree 2 in 3.6 |
+| R-050 | Learned relational geometry | E_12's spectral form; E_57's learnt attributes | Incoming; the owner's favoured lead. S1 gives a first sight of such a map, not a verdict |
+
+The last three are incoming leads placed here now, each for the reason in its note; the reviewer agrees (its turn 1),
+as placements only: no specification or build GO. The brainstorm added nothing to this list.
+
+### 4.3 Incoming, previously deferred, NOT YET PLACED
+
+Every lead deferred since October, so that none is lost. "Lean" is Claude's first view only, from the joint paper of
+17 December and the map; placing them is the step after the brainstorm.
+
+| Lead | What it is | Where it was deferred | Lean |
+|---|---|---|---|
+| R-048, the residual | The record envelope BEYOND a number's lifetime surplus (the distinct part of E_78 v0.1) | Parked, 17 December (entry 1273) | Kept, named, not placed (the reviewer: 42 to 50 per cent explained does not make the rest redundant). The plain variant: 4.4 |
+| CG2 | Oriented two-step memory: an order-sensitive contrast of the last two draws read against the next | Brainstorm, the reviewer (its first preference) | Incoming with a condition (7.2): not yet shown to be new beside E_76 LAST2, E_75, E_45 and E_46 at E2 |
+| CG4 | Consensus as a confidence state | Brainstorm, the reviewer | Under the evaluation lead (R-052's second half); B1 first in order; no gate |
+| E_54, the wider question | A pre-draw outside observable assigned to a draw number (not a second time axis) | R1 (E_48, E_54), never taken up | Kept apart for the owner to keep or exclude; no outside data without his approval |
+| R-044 idea 7 | Growing surface (slopes of the counts on the ring) | Parked, 17 December (entry 1274) | Not placed; the ring of labels' kind (E_61, E_74) |
+| R-044 idea 8 | Barrel echo (E_67), Powerball only | Parked; "first to look at again" (17 December) | A candidate: it reads what nothing else reads |
+| R-044 idea 9 | Ink and mass (digits and ink of the printed number) | Parked, 17 December | Not placed; with 3.5 and E_26 |
+| R-044 idea 10 | Binary syndromes (a parity law on whole sets) | Parked, 17 December | As a ranking method, discard (lists of seven cannot show it); its question belongs to S4 |
+| Priorities C | The space-time block by non-local means (E_71, R-002): an assessment | The owner's lean, 17 December (entry 1278); never decided | Not placed |
+| R-001 | Forbidden ordinal patterns | Postponed by the owner, 30 October | Not placed |
+| 3.5 with E_26 | Draw-level geometry and summaries; other arithmetic of the labels | Catalogue, never selected | Not placed (reconciliation C) |
+| E_23, E_24, E_25 | Pairs, triplets, a graph of the numbers | Catalogue, never selected | The methods S1 and S4 would point to, if they point anywhere |
+| E_32 | Ordinal structure of the exit order | Catalogue; the order family took E_29, E_30, E_31 | Not placed |
+| E_15, E_16, E_20, E_21, E_34, E_36, E_38, E_39, E_60 | Further curves, memories and regimes | 17 December: variations, both AIs | Not placed; most are of the counting or fitting crowds |
+| E_42, E_43, E_44, E_69, E_70 | Diagnostics (information, transfer, recurrence plots) | 17 December: variations | Not placed |
+| E_47, E_55, the wider E_56 | Methods about methods | 17 December: variations | Not placed |
+| E_49 to E_53 | Learners (logistic, forests, boosting, reservoir, symbolic) | 17 December: variations | Not placed |
+| E_61's hidden places, E_62 to E_66 | Further pilot-wave forms | 17 December: variations | Not placed |
+| R1's further leads | Cellular-automaton rule searches, Bayesian networks, causal-invariant features, information-geometric ensembles, evolutionary portfolios | R1, named and never taken up | Not placed |
+| R-049's leads | HISTORICAL_STATE; places by rank among the numbers | HALTED by the owner, 18 December; reopened only on his word | Stays halted; listed so that it is not lost |
+
+### 4.4 Considered but discarded (each kept with its reason; "for now", as the reviewer says)
+
+| No. | Idea | Reason | What is forgone |
+|---|---|---|---|
+| 2.1 | The Riemann hypothesis itself | A statement about primes; it gives no tool for draws. Its statistics are kept: 2.2 is installed, 2.3 is S1 | Nothing known |
+| 4.1 | The absolute shtuka | Unverified; its definition is not released; nothing to use | A second look if it is ever published and checked |
+| 3.3 | Negative probability as something SEEN in the data | It needs settings that no one joint distribution fits; every draw is seen whole | Nothing; signed working inside a model is kept (3.2) |
+
+**Proposed now by both AIs, for the owner's yes or no:**
+
+| No. | Idea | Reason | What is forgone |
+|---|---|---|---|
+| E_14 | Calendar-phase patterns, as written | The standing rule: the draw number is the only time axis. Rhythm in draw numbers is already read (E_19, E_33) | Phases of the calendar that draw numbers do not carry |
+| E_54 | External-date synchrony, as a date-based method | The same rule | Its wider question is kept, incoming (4.3) |
+| R-048 | The record envelope's PLAIN variant (E_78 v0.1 as specified) | 42 to 50 per cent of it is frequency and recency: one more voice in the counting crowd | Its residual question is kept, incoming (4.3) |
+
+## 5. How the lists are kept (simply)
+
+This paper is the lists. One line a lead; a lead moves by an edit here and a line in the decision log; nothing else
+is kept for it. A discarded lead is never deleted. When the owner has decided, the paper goes to `doc/` with his
+ratification, and the reminders R-042, R-047, R-048 and R-050 each gain one line pointing here.
+
+## 6. What the map says, and what it does not
+
+Predictions against predictions, the later half of each game's draws: about 17.6 voices among the 106 methods in
+Powerball and 15.5 in Oz Lotto (a shuffled control: about 104); plain counting gives more than half the order of 32
+methods (31 in Oz Lotto); the same loners in both games (E_76, E_30, E_74, E_28, E_57, E_29, E_31, E_73). It says
+where a new lead would be one more voice in a crowd. It does not say a crowded method is wrong, nor that a lead near
+a crowd is the same question (the reviewer's point, agreed): likeness of forecasts is evidence about novelty, and
+the mathematics asked is the other half.
+
+## 7. The brainstorm's outcome (the joint turn 3; Claude's draft for the reviewer to confirm)
+
+Turn 1, each AI apart: Claude's three (`2e839fb3`), the reviewer's four (`4c77ad9b`, committed and read back before
+it opened Claude's). Turn 2, each on the other's: the reviewer's `7103118e`; Claude's
+`exchange/Claude_Future_Methods_Brainstorm_Turn_2_20261226.md`. Seven ideas; no quota; nothing run.
+
+### 7.1 Agreed by both
+
+| Idea | Whose | Outcome |
+|---|---|---|
+| B1, all the methods as one bet | Claude | A study of its own. The reviewer: "KEEP, high interest" |
+| B3, rack neighbours | Claude | A study of its own; the cheapest |
+| B2, the hot patch | Claude | A study, taken together with CG1 |
+| CG1, the coordinate gauge | The reviewer | Kept as B2's second yardstick and one line in other label-using studies; not a separate work |
+| CG3, polarity-free memory | The reviewer | Kept inside S4 as its line on time (the reviewer foresaw this) |
+| CG4, consensus as confidence | The reviewer | Incoming, under the evaluation lead (the reviewer foresaw this); not a new study |
+
+### 7.2 Not yet agreed: CG2, oriented two-step memory
+
+The reviewer's first preference and its one direct proposal of a forecasting method; it asked for the novelty
+challenge. Claude's: the question "does the ORDER of the last two draws matter for the next" is asked already, in
+other forms, by E_76's REFLECT_LAST2 (an ordered product of the last two draws), by E_45 and E_46 at E2, by E_41 for
+each number's own past, and E_75 beside them; CG2 adds one pooled, signed, exact contrast. Its two contrasts must be
+fixed splits of the labels (CG1's premise) or learnt (overfitting at 450 draws). **Claude's proposal: incoming, with
+the reviewer's own condition of 17 December:** if ever specified, it first shows on invented draws a planted oriented
+effect that E_76 LAST2, E_75 and E_45 or E_46 at E2 do not see; if it cannot, it is parked there with its reason.
+The reviewer may hold that it belongs on "to be developed" now; then that is put to the owner as a difference
+between the AIs.
+
+### 7.3 No new ranking method
+
+Claude offered none; the reviewer offered one (CG2). Both said on 17 December, apart, that nearly every lead is a
+variation of something installed; the map and this brainstorm agree. The five on "to be developed" are all earlier
+leads. That is an outcome, not a shortfall.
+
+### 7.4 Tabled by the owner for the next joint look (20:49, his words in section 1)
+
+An adaptation of the image-diffusion technique, on an earlier concept of a set of matrices for each draw processed
+over time. **Not assessed here; it is the first item after his decisions on this paper.** The earlier concepts it
+may mean, for him to say which: MORPH_SPACETIME_MATRIX_A (fixed matrix layouts of a draw; modelled briefly, within
+chance; HALTED by him on 18 December, reopened only on his word; neither a study nor a method, an exploration), and
+priorities C (each draw a frame of 0s and 1s, the frames a movie in draw order, read by non-local means; an
+ASSESSMENT of a method, E_71 with R-002, never decided; incoming in 4.3).
+
+### 7.5 Next
+
+The incoming leads of 4.3 are placed (Claude first, the reviewer on it), for the owner. No study is designed or run
+until he gives a GO for one; the first would be S1's short design note.
+
+## 8. Differences from what the owner decided or was shown
+
+From v0.1 (shown at 19:17 and 20:10), unchanged:
+
+1. **1.1 and 3.2:** shown at 19:05 as "to be developed, after S1"; now with no gate.
+2. **1.2 (S2):** shown as a look for LONG registers; now every length.
+3. **4.2, the lattice look:** shown as discarded; now part of S2.
+4. **3.5, arithmetic of the labels:** shown as discarded; now incoming with E_26, not yet placed.
+5. **3.6 and study S4:** the reviewer's; not shown before 20:10.
+6. **S1 and R-050:** the owner was told a null S1 would settle learned geometry; withdrawn.
+7. **The length of the history:** shown as 1,600; it is about 450 and 240.
+8. **R-042, R-047 and R-050:** each was to be weighed "at the next review of the leads list"; proposed "to be
+   developed" (now with the reviewer's yes). R-042's place follows his own direction of 15 December.
+9. **E_14 and E_54:** a lean to discard by his standing rule on dates.
+10. **The reviewer's "further consideration" category:** not adopted as a fourth list (the reviewer agrees).
+
+New in v0.2:
+
+11. **Three studies added** from the brainstorm: B3, B1, and B2 with CG1. He was shown B1 to B3 at 20:10 as ideas.
+12. **The order of the studies:** S1 stays first; B3 and B1 are put second and third (cheap and distinct), ahead of
+    S2, S4 and S3. Shown at 20:10 as S1, S2, S4, S3.
+13. **S2 is two named parts,** and S1 carries an explicit test of the frequencies themselves (the reviewer's points).
+14. **R-048 is split:** the plain variant proposed for discard; its residual question kept incoming. Shown at 20:10
+    as one lean to discard.
+15. **E_14 and E_54 as written move from a lean to a proposed discard;** E_54's wider question (an outside observable
+    by draw number) is kept incoming for him to keep or exclude. Not put to him before.
+16. **CG2 and CG4** are new incoming lines; **CG2's place is Claude's proposal, not yet the reviewer's** (7.2).
+
+Not differences: the installed methods stay (his rule); the lists he named; S1 first; nothing halted is reopened.
+
+## 9. Decisions for the owner
+
+- **A. The lists of section 4.** (i) Yes, as the working lists **(recommended)**; (ii) yes with changes.
+- **B. The three discards proposed in 4.4** (E_14 as written; E_54 as a date-based method; R-048's plain variant).
+  (i) Yes to all three **(recommended)**; (ii) some; (iii) none: they stay incoming.
+- **C. E_54's wider question** (a pre-draw outside observable assigned to a draw number). (i) Keep it incoming,
+  nothing fetched or adopted without your approval **(recommended)**; (ii) exclude it.
+
+For later, not asked now: CG2's place, once the reviewer has answered 7.2; a GO for S1's short design note, which
+would be the first step that starts any work. None of A to C starts a study or a build.
+
+## 10. Sources
+
+Those of the four-areas assessment (sections 5 and 6.6), and: Filmus, "An orthogonal basis for functions over a
+slice of the Boolean hypercube", https://arxiv.org/abs/1406.0142 (fetched 26 December 2026 as a stored copy: its
+basis is also a basis of eigenvectors of the Johnson and Kneser graphs). The reviewer's positions: its message of 26
+December, relayed by the owner at 19:17, quoted in section 2 by its own numbers. The brainstorm's four papers, in
+`exchange/`: `Claude_Future_Methods_Brainstorm_Turn_1_20261226.md`,
+`ChatGPT_Future_Methods_Brainstorm_Turn_1_20261226.md`, `ChatGPT_Future_Methods_Brainstorm_Turn_2_20261226.md`,
+`Claude_Future_Methods_Brainstorm_Turn_2_20261226.md`.

@@ -32514,3 +32514,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   order). No new ranking method: each one thought of fell beside something installed or listed.
 - **Nothing is decided, specified, built or run.** The decisions are his (the paper's section 9).
 - Next numbers: EX_334 (Claude's); entry 1482; RAT-198; task T056.
+
+## 1482. FUTURE METHODS: THE BRAINSTORM'S THREE TURNS; THE PLAN AND THE LISTS v0.2 (THE JOINT DRAFT) (26 December 2026)
+
+- **THE REVIEWER (relayed 20:49):** its turn 1 (`4c77ad9b`, committed and read back before it opened Claude's) and
+  turn 2 (`7103118e`). On the plan: the four reconciliations agreed (B with a qualification, D with a precision, both
+  accepted); R-042, R-047 and R-050 on "to be developed": YES, as placements only; R-048's plain variant leans to
+  discard, its residual question kept; E_14 discard as written; E_54 not as a date-based method, its wider question
+  (an outside observable by draw number) kept apart. Its four ideas: CG1 the coordinate gauge, CG2 oriented two-step
+  memory, CG3 polarity-free interaction memory, CG4 consensus as a confidence state. On Claude's three: all kept.
+- **THE OWNER, 20:49:** "at the end of your turns please remind be to table another possible idea for us to jointly
+  consider whether realistic or not - an adaptation of image diffusion technique using a previous concept we had for
+  making a set of matrices for each draw and processing them over time (I forget whether it was a study or a method)."
+  RECORDED in the plan's section 7.4 as the first item after his decisions on it; not assessed. The earlier concepts
+  it may mean: MORPH_SPACETIME_MATRIX_A (halted by him, 18 December) and priorities C (draws as frames of a movie,
+  non-local means; an assessment never decided).
+- **CLAUDE'S TURN 2: `exchange/Claude_Future_Methods_Brainstorm_Turn_2_20261226.md`.** CG1 kept as a yardstick inside
+  other studies (B2's second; a line wherever labels are used). CG3 kept inside S4 as its line on time. CG4 incoming
+  under the evaluation lead; B1 before it in order, no gate. **CG2: not yet shown to be new** (E_76's REFLECT_LAST2,
+  E_45 and E_46 at E2, E_41 and E_75 ask whether the order of the last draws matters, in other forms); incoming, with
+  the reviewer's own condition of 17 December (a planted oriented effect the installed ones do not see, shown first).
+- **THE PLAN AND THE LISTS v0.2: `exchange/Future_Methods_Plan_And_Lists_v0_2_20261226.md`** (v0.1 kept unchanged).
+  The joint turn 3 is its section 7, Claude's draft for the reviewer to confirm. Studies, in order of work, none
+  waiting on another: S1 co-movement (with an explicit two-sided test of the frequencies), B3 rack neighbours, B1 all
+  the methods as one bet, B2 the hot patch with CG1, S2 linear rules in two named parts, S4 the slice with CG3, S3
+  shape. To be developed: the same five; **no new ranking method comes out of the brainstorm.** Incoming gains CG2,
+  CG4, R-048's residual and E_54's wider question. Three discards proposed by both AIs: E_14 as written, E_54 as a
+  date-based method, R-048's plain variant. Sixteen differences listed; three decisions for the owner.
+- **NOT YET AGREED:** CG2's place (the reviewer's first preference; Claude proposes incoming with the condition).
+- **Nothing is decided, specified, built or run.**
+- Next numbers: EX_334 (Claude's); entry 1483; RAT-198; task T056.
