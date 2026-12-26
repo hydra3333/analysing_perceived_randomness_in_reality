@@ -32900,3 +32900,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Section 12.2 of `exchange/Claude_Draws_As_Movies_Concept_Paper_v0_1_20261227.md`. The reviewer has not read it yet:
   he is "not quite ready for chatgpt" (00:17). Nothing is designed, built or run.
 - Next numbers: EX_334 (Claude's); entry 1499; RAT-200; task T056.
+
+## 1499. THE OWNER: START THE MOVIES WITH THE LOOSE BLOBS ON OUTER CIRCLES, (b).B1 (27 December 2026, 00:26)
+
+- **The owner:** "I think to start with perhaps use the loosely fitted outer circle blob set." The other three blob
+  spaces stay defined, for later. Section 12.3 of the concept paper.
+- **Checked by Claude on invented frames** (`exchange/CLAUDE_WEB_TOOLS/diffusion_idea/one_field.py`): (b).B1 can be
+  drawn from all seven circles at once and still gives the blobs and holes of the rule by box (1,500 of 1,500 frames
+  for 7x5 and for 7x7, by number), so blobs merge and split by themselves in the in-between frames.
+- **Claude's suggestion, his to decide:** begin with one layout a game, 7x5 and 7x7.
+- Nothing is designed; no viewer is built; no real draw was read.
+- Next numbers: EX_334 (Claude's); entry 1500; RAT-200; task T056.

@@ -388,3 +388,14 @@ measuring the owner. His words:
 what nobody plays is the HELD-BACK draws. MV1 and MV2 use counts, not the eye; whether they too keep to the watched
 draws, so that the held-back ones stay fresh, is a question for the design (Claude: yes). **For the reviewer, question
 eight now reads:** is this way of working sound, and is a third the right share to hold back?
+
+### 12.3 The owner, 00:26: start with (b).B1
+
+"I think to start with perhaps use the loosely fitted outer circle blob set." So the viewer starts with (b).B1: outer
+circles, loose blob, K = 0.07 p, margin 0.16 p. The other three spaces stay defined, for later.
+
+**[Claude] It is also the one that morphs best.** Between two real frames the circles are not on boxes, so "touching, by
+box" has no meaning there. (b).B1 does not need it: draw the line from all seven circles in one field, and on real
+frames the blobs and holes come out as the rule by box has them (1,500 invented frames of each game, 7x5 and 7x7, all
+the same in number: `one_field.py`), while between frames blobs merge and split by themselves as circles slide.
+**[Claude] Start with one layout:** 7x5 for Powerball, an exact fit; 7x7 for Oz Lotto, the squarest (two empty cells).
