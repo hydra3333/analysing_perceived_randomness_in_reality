@@ -32884,3 +32884,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   judge: in a line-up the range is chosen before anything is watched, and each range looked at is counted.
 - Nothing is designed, built or run.
 - Next numbers: EX_334 (Claude's); entry 1498; RAT-200; task T056.
+
+## 1498. DECIDED BY THE OWNER: EXPLORE FREELY, THEN CHECK WHAT IS FOUND; NO LINE-UPS (27 December 2026, 00:24)
+
+- **The owner, 00:20:** "our objective is to see if we can spot something in the data shown in this form, rather than
+  measure my accuracy/luck in finding anything". **00:24:** "Faces in the clouds may very well be what we are looking
+  for, some sort of pattern even if not there ... we're only looking for a pattern whether real or not as then good
+  maths can then look at it." OK to holding back some draws; OK to a few random movies first; yes to "explore freely,
+  then check what you find".
+- **So the line-ups and picks (entries 1494, 1496, 1497) are DROPPED.** MV3 is a movie viewer: invented movies first;
+  then the real draws freely, except the last third of each game's, held back with every new draw; what he spots is
+  written down, turned into a rule, and counted in the held-back draws and in invented fair histories.
+- **THE WARNING OF ENTRY 1494 AND OF H-1 v141 (section 6ZQ) CHANGES:** it is the HELD-BACK draws that nobody plays.
+  Their exact numbers are fixed in the design, before he first watches.
+- Section 12.2 of `exchange/Claude_Draws_As_Movies_Concept_Paper_v0_1_20261227.md`. The reviewer has not read it yet:
+  he is "not quite ready for chatgpt" (00:17). Nothing is designed, built or run.
+- Next numbers: EX_334 (Claude's); entry 1499; RAT-200; task T056.

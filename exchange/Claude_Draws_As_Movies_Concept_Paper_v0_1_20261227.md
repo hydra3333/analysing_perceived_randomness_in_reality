@@ -356,3 +356,35 @@ something."
   use the same length: L1 shuffles the frames of that range only. Each range looked at is one more chance, and is
   counted. A range chosen BECAUSE something was seen in the real movie is a lead, not evidence, and needs later
   draws. In practice, and after the picks are made, he may roam freely.
+
+### 12.2 DECIDED BY THE OWNER, 00:24: explore freely, then check what is found. The line-ups are dropped
+
+**This replaces MV3 (7.3) and items 2 to 4 of section 12, and the range rule of 12.1.** They had drifted into
+measuring the owner. His words:
+
+- 00:20: "our objective is to see if we can spot something in the data shown in this form, rather than measure my
+  accuracy/luck in finding anything - at one level if I find something to clarify then so be it and if i miss
+  something knowing my accuracy would not help ?"
+- 00:24: "Faces in the clouds may very well be what we are looking for, some sort of pattern even if not there ... But
+  we're only looking for a pattern whether real or not as then good maths can then look at it." And: "OK to "Hold
+  back some draws."", OK to watching a few random movies first, and yes to "explore freely, then check what you find".
+
+**MV3 is now a viewer and a way of working:**
+
+1. **The viewer** plays a movie of one game, layout and blob space, morphed; frames a second (default 20) and first
+   and last draw are his to set. It plays invented fair draws too, plainly marked as such. No picks and no scores.
+2. **A few invented movies first,** so that he knows what ordinary chance looks like in this form.
+3. **Then the real draws, freely:** any range, speed, layout or blob space, as often as he likes, EXCEPT the last
+   third of each game's draws, which are held back: about 150 Powerball and 80 Oz Lotto draws, and every new draw
+   after them. The exact draw numbers are fixed in the study's design, before he first watches.
+4. **What he spots is written down in his words,** real or not. Seeing a face in the clouds is a result of this step,
+   not a mistake.
+5. **Then the maths:** the sighting is turned into a rule a program can count, and is counted in the held-back draws
+   and in many invented fair histories. In the draws he watched it will look good whether real or not, so those do
+   not test it. Several sightings checked are several chances, and are counted.
+6. **If nothing is seen,** the record says "nothing spotted", not "nothing there".
+
+**The warning of 7.3 changes with it:** he may watch real movies once the viewer and the held-back draw numbers exist;
+what nobody plays is the HELD-BACK draws. MV1 and MV2 use counts, not the eye; whether they too keep to the watched
+draws, so that the held-back ones stay fresh, is a question for the design (Claude: yes). **For the reviewer, question
+eight now reads:** is this way of working sound, and is a third the right share to hold back?
