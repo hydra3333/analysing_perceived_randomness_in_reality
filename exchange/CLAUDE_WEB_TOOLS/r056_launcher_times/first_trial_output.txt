@@ -1,0 +1,10 @@
+Under Wine (not Windows evidence), 26 December 2026: go.bat in a folder named 'r 56 x'. The second run has no clock.py.
+CODE 1 where tool.py ends with 3 is Wine's own quirk with exit codes, met before; real Windows is to show 3.
+
+T - Started 2026-12-26 03:22:32.855.
+the program ran with ['reports', '3', 'a b']
+Started 2026-12-26 03:22:32.855; ended 2026-12-26 03:22:34.282; elapsed 000 00:00:01.427.
+CODE 1
+the program ran with ['reports', '0']
+CODE 0
+EXIT 0
