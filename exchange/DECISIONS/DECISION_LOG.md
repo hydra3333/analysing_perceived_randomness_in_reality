@@ -32791,3 +32791,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     as ONE possible outline (a smooth curve kept 1.6 units outside the circles of its group, which no circle or
     included sub-pixel crosses); his words allow many.
 - Next numbers: EX_334 (Claude's); entry 1492; RAT-200; task T056.
+
+## 1492. THE OWNER ACCEPTS THE PICTURE OF ITERATION 2; HOW THE BLOB LINE IS CALCULATED (26 December 2026, 23:24)
+
+- **The owner:** "yes, I really like that fitting, what method did you use to calculate/fit the enclosing blob line ?"
+  His yes is to the picture of entry 1491, the blobs included. He did not speak to its three assumptions one by one.
+- **The method (`frames_iteration_2.html`): a contour of a smooth minimum of distances; nothing is fitted.** For a
+  point, d_i = its distance to the centre of circle i of the group, less the radius. f = -K ln(sum of exp(-d_i / K)),
+  K = 1.5 units. The blob is the line f = 1.6 units. Each group is calculated from its own circles only.
+- **What follows:** f is never more than the least d_i, so the line is always AT LEAST 1.6 units outside every circle
+  of its group (entry 1491 said "kept 1.6 units outside": exact for a circle alone; elsewhere more, by at most
+  K ln(n) for n circles). Boxes touching across a side or a corner always share one line at these settings. In (a)
+  an empty box ringed by occupied ones gets a second, inner line (a hole); with four side neighbours (b) does not.
+- **K and the margin are Claude's choices for the picture, not the owner's.** Nothing is assessed, designed or run.
+- Next numbers: EX_334 (Claude's); entry 1493; RAT-200; task T056.
