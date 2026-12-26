@@ -1,0 +1,12 @@
+POWERBALL reserve independence PASS, first ends 1446 short DB accepted through 1445
+85% fill note: [REAL Powerball, between 1445 and 1446 (1 of 10); watching 1144 to 1446; layout 7x5; 20 a second, 10 in-between, hold 3; circles blobs] 
+range end 1446 draw 1446 running false
+single circle alpha counts [ 180 ]
+both layers off draw 1446 REAL DRAWS: Powerball, main numbers, 1144 to 1446. Later draws are not in this page
+first page with same storage, last note: [REAL Powerball, draw 1450; watching 1144 to 1450; layout 7x5; 20 a second, 10 in-between, hold 3; circles blobs] 
+OZLOTTO reserve independence PASS, first ends 1634 short DB accepted through 1633
+85% fill note: [REAL Oz Lotto, between 1633 and 1634 (1 of 10); watching 1474 to 1634; layout 7x7; 20 a second, 10 in-between, hold 3; circles blobs] 
+range end 1634 draw 1634 running false
+single circle alpha counts [ 180 ]
+both layers off draw 1634 REAL DRAWS: Oz Lotto, main numbers, 1474 to 1634. Later draws are not in this page
+first page with same storage, last note: [REAL Oz Lotto, draw 1638; watching 1474 to 1638; layout 7x7; 20 a second, 10 in-between, hold 3; circles blobs] 
