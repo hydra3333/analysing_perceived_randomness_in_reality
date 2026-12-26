@@ -32858,3 +32858,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   concept paper and what must not be lost from it; no movie of real draws before he decides on the line-up; what is
   next and what is still open.
 - Next numbers: EX_334 (Claude's); entry 1496; RAT-200; task T056.
+
+## 1496. THE OWNER ON THE MORPH: IT IS FOR THE EYE; THE LINE-UP CHANGED BY IT (27 December 2026, 00:13)
+
+- **The owner:** "yes nothing new ... yes look like that ... but thta is what we want to find out, whether a human eye
+  can spot anything anomalous (unsure if you can do that) since evolution hard wired our brains to spot things which
+  potentially don't look good."
+- **Claude agrees:** its paper had judged the morph only as a source of information. Section 12 is added to
+  `exchange/Claude_Draws_As_Movies_Concept_Paper_v0_1_20261227.md` (sections 0 to 11 unchanged): every movie of the
+  line-up is morphed alike; two line-ups, L1 (among shuffles of its own frames: the order) and L2 (among invented fair
+  movies: anything at all); a practice round first, on invented movies with planted patterns, to learn what his eye
+  can catch; Claude cannot watch motion, but can build the movies and keep the key.
+- **Still true:** no movie of real draws is made or played before he decides on MV3. Practice movies use invented
+  draws and spend nothing. Nothing is decided, designed or run.
+- Next numbers: EX_334 (Claude's); entry 1497; RAT-200; task T056.

@@ -315,3 +315,29 @@ extracts were read for these papers, not the whole papers.
 
 From Claude's own knowledge, NOT fetched: Buades, Coll and Morel (2005, NL-means); Buja and others (2009, the line-up
 protocol); Edelsbrunner (alpha shapes); morphological closing (Serra); optimal transport (Monge, Kantorovich).
+
+## 12. Addendum, 27 December 2026, 00:20: the owner on the morph and the eye (entry 1496)
+
+**The owner, 00:13:** "yes nothing new ... yes look like that ... but thta is what we want to find out, whether a human
+eye can spot anything anomalous (unsure if you can do that) since evolution hard wired our brains to spot things which
+potentially don't look good."
+
+**Claude agrees, and 6.1 and 7.3 are changed by this.** 6.1 judged the morph as a source of information; he means it
+as an aid to the eye. Its danger, that it makes chance flow, goes away when EVERY movie of the line-up is morphed in
+the same way: then flow alone gives nothing away.
+
+1. **MV3's movies are morphed,** by the exact morph of 6.1 (each circle slides straight; blobs redrawn at each step),
+   the same for all twenty. In-between frames are for the eye only and are never counted as draws.
+2. **"Anything anomalous" is wider than the frames' order,** so there are two line-ups:
+   - **L1, the order:** the real movie among nineteen shuffles of its own frames.
+   - **L2, anything at all:** the real movie among nineteen movies of invented fair draws. L1 cannot show odd SHAPES,
+     because its shuffles hold the same frames; L2 can.
+   He picks in both before either answer is shown. Two picks for a game are two chances, and are counted so.
+3. **Practice first, on invented movies with a pattern planted in some.** It teaches the eye what movement looks like,
+   and it measures what his eye can catch; without that, "I saw nothing" could not be read. It spends nothing.
+4. **Length.** 452 frames with ten between each pair, at 10 a second, run for about 8 minutes a movie; twenty take
+   nearly three hours. Faster play, fewer in-betweens or a stretch of the draws is a choice for the practice to settle.
+5. **Can Claude do it? Not as he can.** It can look at still pictures and sheets of frames, not watch motion, and it
+   has no such instinct to offer. It can build the movies and keep the key.
+
+**For the reviewer, an eighth question:** are L1 and L2 as put here fair tests, and is the practice round sound?
