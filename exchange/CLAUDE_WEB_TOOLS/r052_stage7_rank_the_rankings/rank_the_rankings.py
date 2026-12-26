@@ -3,6 +3,8 @@
 Run it from the DB folder of a tree, one game at a time (a minute or two each; it says what it is doing):
     DB_PYTHON.bat <this file> POWERBALL
     DB_PYTHON.bat <this file> OZLOTTO
+With the word MEMORY after the game the whole database is first loaded into memory and worked in there:
+    DB_PYTHON.bat <this file> POWERBALL MEMORY
 It opens the game's latest database read-only, changes nothing and writes no file: it prints.
 
 THE RULE, WRITTEN BEFORE ANY RESULT WAS LOOKED AT (26 December 2026; the owner chose the yardsticks, main hits and
@@ -33,7 +35,6 @@ a time; the draw number is the only order used; nothing is read by date.
 import math
 import sys
 import time
-from pathlib import Path
 
 import numpy
 
@@ -98,10 +99,12 @@ def fair_sets(chance: numpy.random.Generator, span: int, drawn: int) -> numpy.nd
     return sets
 
 
-def main(word: str) -> int:
-    """Work the whole thing out for one game and print it. word: POWERBALL, OZLOTTO or a database's file name."""
+def main(word: str, memory: bool) -> int:
+    """Work the whole thing out for one game and print it. word: POWERBALL, OZLOTTO or a database's file name.
+    memory: True to work on a copy of the whole database in memory."""
     began = time.monotonic()
-    database = db_session.connect(word, readonly=True)
+    database = db_session.connect(word, readonly=True, memory=memory)
+    opening = time.monotonic() - began
     game, fair_prize = database.execute('SELECT gam_id, gam_fair_any_prize FROM game').fetchone()
     low, high, drawn, fair_main = database.execute(
         "SELECT bar_low, bar_high, bar_drawn_count, bar_fair_hits_a_draw FROM barrel WHERE bar_id = 'MAIN'").fetchone()
@@ -113,7 +116,7 @@ def main(word: str) -> int:
     number_of = {identity: index for index, (identity, _, _) in enumerate(sorts)}
     draws = [row[0] for row in database.execute(
         'SELECT trr_drw_number FROM track_ranking UNION SELECT mtr_drw_number FROM method_ranking ORDER BY 1')]
-    file_name = Path(database.execute('PRAGMA database_list').fetchone()[2]).name
+    file_name = database.found.path.name
     role, stamp, last = database.execute('SELECT bld_tree_role, bld_stamp, bld_last_drw_number FROM build').fetchone()
 
     say()
@@ -196,7 +199,8 @@ def main(word: str) -> int:
             totals[name][1] += figures ** 2
             used[name] += has
         if (position + 1) % 100 == 0:
-            say(f'  ... {position + 1} of {len(draws)} draws read and scored, {time.monotonic() - began:.0f} s')
+            print(f'  ... {position + 1} of {len(draws)} draws read and scored, {time.monotonic() - began:.0f} s',
+                  file=sys.stderr, flush=True)      # on the screen, even when the rest is sent to a file
     database.close()
 
     say()
@@ -266,12 +270,14 @@ def main(word: str) -> int:
     say('here is no more than the luckiest of many, and the rankings cannot be told apart by what follows them. Fewer')
     say('than that is a lead worth a proper study, not a finding. PRIZES and PB stand beside the main figure and have')
     say('no yardstick of their own.')
-    say(f'Elapsed: {time.monotonic() - began:.0f} s.')
+    whole = time.monotonic() - began
+    say(f'Worked {"IN MEMORY" if memory else "ON DISK"}: {opening:.1f} s to {"load" if memory else "open"} the '
+        f'database, {whole - opening:.1f} s of work, {whole:.1f} s in all.')
     return 0
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
-        say('Usage, from the DB folder of a tree: DB_PYTHON.bat <this file> POWERBALL   (or OZLOTTO)')
+    if len(sys.argv) not in (2, 3) or sys.argv[2:] not in ([], ['MEMORY']):
+        say('Usage, from the DB folder of a tree: DB_PYTHON.bat <this file> POWERBALL [MEMORY]   (or OZLOTTO)')
         sys.exit(2)
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(sys.argv[1], sys.argv[2:] == ['MEMORY']))

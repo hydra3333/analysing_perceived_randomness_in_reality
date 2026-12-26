@@ -1,0 +1,30 @@
+REHEARSAL UNDER WINE (not Windows evidence), 26 December 2026: the real DB_PYTHON.bat with the changed db_python.py,
+rank_the_rankings.py on an invented-draws OZLOTTO database: on disk, in memory, and with a wrong word.
+What the window showed (the script's own print-out went to d.txt and m.txt):
+DB_PYTHON - START - rank_the_rankings.py
+Started 2026-12-26 02:31:23.395.
+  ... 100 of 130 draws read and scored, 16 s
+Started 2026-12-26 02:31:23.395; ended 2026-12-26 02:31:49.719; elapsed 000 00:00:26.324.
+DB_PYTHON - END - rank_the_rankings.py
+CODE 0
+DB_PYTHON - START - rank_the_rankings.py
+Started 2026-12-26 02:31:50.788.
+  ... 100 of 130 draws read and scored, 7 s
+Started 2026-12-26 02:31:50.788; ended 2026-12-26 02:31:59.486; elapsed 000 00:00:08.698.
+DB_PYTHON - END - rank_the_rankings.py
+CODE 0
+DB_PYTHON - START - rank_the_rankings.py
+Started 2026-12-26 02:32:00.568.
+Usage, from the DB folder of a tree: DB_PYTHON.bat <this file> POWERBALL [MEMORY]   (or OZLOTTO)
+Started 2026-12-26 02:32:00.568; ended 2026-12-26 02:32:01.693; elapsed 000 00:00:01.125.
+DB_PYTHON - END - rank_the_rankings.py
+CODE 1
+EXIT 1
+
+d.txt (disk) against m.txt (memory), every line that differs:
+9a10
+>   in memory: 0.1 GB, within 75 per cent of the installed RAM (7.8 GB)
+79c80
+< Worked ON DISK: 3.8 s to open the database, 21.3 s of work, 25.1 s in all.
+---
+> Worked IN MEMORY: 5.1 s to load the database, 2.5 s of work, 7.6 s in all.

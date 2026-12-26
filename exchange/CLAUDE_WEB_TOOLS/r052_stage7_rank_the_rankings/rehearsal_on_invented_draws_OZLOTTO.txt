@@ -10,8 +10,7 @@ DB_OZLOTTO_d1584_20261225_184354219.sqlite   (the latest OZLOTTO database in DB,
 
 RANKING THE RANKINGS BY WHAT THEIR LEADERS DID AT THE NEXT DRAW - OZLOTTO - EXPLORATION, SUGGESTIVE ONLY
 The database: DB_OZLOTTO_d1584_20261225_184354219.sqlite (tree DEV, built 20261225_184354219, through draw 1584).
-Reading 36 rankings at 110 draws and scoring 1,000 sets of fair draws: less than a minute.
-  ... 100 of 110 draws read and scored, 0 s
+Reading 36 rankings at 110 draws and scoring 1,000 sets of fair draws: a minute or two.
 
 Rankings reported through draws 1475 to 1584, each read against the next draw: 109 draws.
 Luck: 1.04255 main hits a ticket; a prize for 1.99 tickets in 100.
@@ -77,4 +76,4 @@ HOW TO READ IT: if luck does as well in more than about 50 of the 1,000 sets, th
 here is no more than the luckiest of many, and the rankings cannot be told apart by what follows them. Fewer
 than that is a lead worth a proper study, not a finding. PRIZES and PB stand beside the main figure and have
 no yardstick of their own.
-Elapsed: 0 s.
+Worked ON DISK: 0.1 s to open the database, 0.4 s of work, 0.5 s in all.

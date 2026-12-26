@@ -10,8 +10,7 @@ DB_POWERBALL_d1274_20261225_172720225.sqlite   (the latest POWERBALL database in
 
 RANKING THE RANKINGS BY WHAT THEIR LEADERS DID AT THE NEXT DRAW - POWERBALL - EXPLORATION, SUGGESTIVE ONLY
 The database: DB_POWERBALL_d1274_20261225_172720225.sqlite (tree DEV, built 20261225_172720225, through draw 1274).
-Reading 55 rankings at 130 draws and scoring 1,000 sets of fair draws: less than a minute.
-  ... 100 of 130 draws read and scored, 2 s
+Reading 55 rankings at 130 draws and scoring 1,000 sets of fair draws: a minute or two.
 
 Rankings reported through draws 1145 to 1274, each read against the next draw: 129 draws.
 Luck: 1.4 main hits a ticket; a prize for 2.27 tickets in 100; the Powerball for 5.00 in 100.
@@ -96,4 +95,4 @@ HOW TO READ IT: if luck does as well in more than about 50 of the 1,000 sets, th
 here is no more than the luckiest of many, and the rankings cannot be told apart by what follows them. Fewer
 than that is a lead worth a proper study, not a finding. PRIZES and PB stand beside the main figure and have
 no yardstick of their own.
-Elapsed: 3 s.
+Worked ON DISK: 0.1 s to open the database, 3.0 s of work, 3.1 s in all.
