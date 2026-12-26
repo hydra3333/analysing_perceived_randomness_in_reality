@@ -1,0 +1,169 @@
+<svg width="100%" viewBox="0 0 680 392" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>One 7 by 5 frame with seven occupied boxes, as inner and outer circles</title>
+<desc>Two copies of a frame of 35 numbered boxes in 7 rows of 5. Seven invented boxes are occupied. On the left each occupied box holds a circle that touches the middle of its sides. On the right each circle passes through the corners of its box and spills into the neighbouring boxes. A third panel enlarges one box into 100 sub-pixels and marks 60 wholly inside the inner circle, 28 partly inside and 12 outside.</desc>
+<text class="th" x="50" y="44">(a) Inner circles</text>
+<rect x="50" y="70" width="180" height="252" fill="#FFFFFF"/>
+<path d="M50 70v252M86 70v252M122 70v252M158 70v252M194 70v252M230 70v252M50 70h180M50 106h180M50 142h180M50 178h180M50 214h180M50 250h180M50 286h180M50 322h180" fill="none" stroke="#878787" stroke-width="0.5"/>
+<g text-anchor="middle">
+<text class="ts" style="fill:#5E5E5E" x="68" y="92">1</text>
+<text class="ts" style="fill:#5E5E5E" x="104" y="92">2</text>
+<text class="ts" style="fill:#5E5E5E" x="176" y="92">4</text>
+<text class="ts" style="fill:#5E5E5E" x="212" y="92">5</text>
+<text class="ts" style="fill:#5E5E5E" x="68" y="128">6</text>
+<text class="ts" style="fill:#5E5E5E" x="104" y="128">7</text>
+<text class="ts" style="fill:#5E5E5E" x="140" y="128">8</text>
+<text class="ts" style="fill:#5E5E5E" x="212" y="128">10</text>
+<text class="ts" style="fill:#5E5E5E" x="68" y="164">11</text>
+<text class="ts" style="fill:#5E5E5E" x="104" y="164">12</text>
+<text class="ts" style="fill:#5E5E5E" x="212" y="164">15</text>
+<text class="ts" style="fill:#5E5E5E" x="68" y="200">16</text>
+<text class="ts" style="fill:#5E5E5E" x="104" y="200">17</text>
+<text class="ts" style="fill:#5E5E5E" x="140" y="200">18</text>
+<text class="ts" style="fill:#5E5E5E" x="176" y="200">19</text>
+<text class="ts" style="fill:#5E5E5E" x="212" y="200">20</text>
+<text class="ts" style="fill:#5E5E5E" x="68" y="236">21</text>
+<text class="ts" style="fill:#5E5E5E" x="140" y="236">23</text>
+<text class="ts" style="fill:#5E5E5E" x="176" y="236">24</text>
+<text class="ts" style="fill:#5E5E5E" x="212" y="236">25</text>
+<text class="ts" style="fill:#5E5E5E" x="68" y="272">26</text>
+<text class="ts" style="fill:#5E5E5E" x="140" y="272">28</text>
+<text class="ts" style="fill:#5E5E5E" x="176" y="272">29</text>
+<text class="ts" style="fill:#5E5E5E" x="212" y="272">30</text>
+<text class="ts" style="fill:#5E5E5E" x="68" y="308">31</text>
+<text class="ts" style="fill:#5E5E5E" x="104" y="308">32</text>
+<text class="ts" style="fill:#5E5E5E" x="140" y="308">33</text>
+<text class="ts" style="fill:#5E5E5E" x="176" y="308">34</text>
+</g>
+<circle cx="140" cy="88" r="18.0" fill="#404040"/>
+<circle cx="176" cy="124" r="18.0" fill="#404040"/>
+<circle cx="140" cy="160" r="18.0" fill="#404040"/>
+<circle cx="176" cy="160" r="18.0" fill="#404040"/>
+<circle cx="104" cy="232" r="18.0" fill="#404040"/>
+<circle cx="104" cy="268" r="18.0" fill="#404040"/>
+<circle cx="212" cy="304" r="18.0" fill="#404040"/>
+<circle cx="140" cy="88" r="11.9" fill="#202020"/>
+<circle cx="176" cy="124" r="11.9" fill="#202020"/>
+<circle cx="140" cy="160" r="11.9" fill="#202020"/>
+<circle cx="176" cy="160" r="11.9" fill="#202020"/>
+<circle cx="104" cy="232" r="11.9" fill="#202020"/>
+<circle cx="104" cy="268" r="11.9" fill="#202020"/>
+<circle cx="212" cy="304" r="11.9" fill="#202020"/>
+<circle cx="140" cy="88" r="5.9" fill="#000000"/>
+<circle cx="176" cy="124" r="5.9" fill="#000000"/>
+<circle cx="140" cy="160" r="5.9" fill="#000000"/>
+<circle cx="176" cy="160" r="5.9" fill="#000000"/>
+<circle cx="104" cy="232" r="5.9" fill="#000000"/>
+<circle cx="104" cy="268" r="5.9" fill="#000000"/>
+<circle cx="212" cy="304" r="5.9" fill="#000000"/>
+<g text-anchor="middle">
+<text class="ts" style="fill:#FFFFFF" x="140" y="92">3</text>
+<text class="ts" style="fill:#FFFFFF" x="176" y="128">9</text>
+<text class="ts" style="fill:#FFFFFF" x="140" y="164">13</text>
+<text class="ts" style="fill:#FFFFFF" x="176" y="164">14</text>
+<text class="ts" style="fill:#FFFFFF" x="104" y="236">22</text>
+<text class="ts" style="fill:#FFFFFF" x="104" y="272">27</text>
+<text class="ts" style="fill:#FFFFFF" x="212" y="308">35</text>
+</g>
+<text class="ts" x="50" y="352">Radius 5 of a 10-unit box</text>
+<text class="th" x="270" y="44">(b) Outer circles</text>
+<rect x="270" y="70" width="180" height="252" fill="#FFFFFF"/>
+<path d="M270 70v252M306 70v252M342 70v252M378 70v252M414 70v252M450 70v252M270 70h180M270 106h180M270 142h180M270 178h180M270 214h180M270 250h180M270 286h180M270 322h180" fill="none" stroke="#878787" stroke-width="0.5"/>
+<g text-anchor="middle">
+<text class="ts" style="fill:#5E5E5E" x="288" y="92">1</text>
+<text class="ts" style="fill:#5E5E5E" x="324" y="92">2</text>
+<text class="ts" style="fill:#5E5E5E" x="396" y="92">4</text>
+<text class="ts" style="fill:#5E5E5E" x="432" y="92">5</text>
+<text class="ts" style="fill:#5E5E5E" x="288" y="128">6</text>
+<text class="ts" style="fill:#5E5E5E" x="324" y="128">7</text>
+<text class="ts" style="fill:#5E5E5E" x="360" y="128">8</text>
+<text class="ts" style="fill:#5E5E5E" x="432" y="128">10</text>
+<text class="ts" style="fill:#5E5E5E" x="288" y="164">11</text>
+<text class="ts" style="fill:#5E5E5E" x="324" y="164">12</text>
+<text class="ts" style="fill:#5E5E5E" x="432" y="164">15</text>
+<text class="ts" style="fill:#5E5E5E" x="288" y="200">16</text>
+<text class="ts" style="fill:#5E5E5E" x="324" y="200">17</text>
+<text class="ts" style="fill:#5E5E5E" x="360" y="200">18</text>
+<text class="ts" style="fill:#5E5E5E" x="396" y="200">19</text>
+<text class="ts" style="fill:#5E5E5E" x="432" y="200">20</text>
+<text class="ts" style="fill:#5E5E5E" x="288" y="236">21</text>
+<text class="ts" style="fill:#5E5E5E" x="360" y="236">23</text>
+<text class="ts" style="fill:#5E5E5E" x="396" y="236">24</text>
+<text class="ts" style="fill:#5E5E5E" x="432" y="236">25</text>
+<text class="ts" style="fill:#5E5E5E" x="288" y="272">26</text>
+<text class="ts" style="fill:#5E5E5E" x="360" y="272">28</text>
+<text class="ts" style="fill:#5E5E5E" x="396" y="272">29</text>
+<text class="ts" style="fill:#5E5E5E" x="432" y="272">30</text>
+<text class="ts" style="fill:#5E5E5E" x="288" y="308">31</text>
+<text class="ts" style="fill:#5E5E5E" x="324" y="308">32</text>
+<text class="ts" style="fill:#5E5E5E" x="360" y="308">33</text>
+<text class="ts" style="fill:#5E5E5E" x="396" y="308">34</text>
+</g>
+<circle cx="360" cy="88" r="25.5" fill="#404040"/>
+<circle cx="396" cy="124" r="25.5" fill="#404040"/>
+<circle cx="360" cy="160" r="25.5" fill="#404040"/>
+<circle cx="396" cy="160" r="25.5" fill="#404040"/>
+<circle cx="324" cy="232" r="25.5" fill="#404040"/>
+<circle cx="324" cy="268" r="25.5" fill="#404040"/>
+<circle cx="432" cy="304" r="25.5" fill="#404040"/>
+<circle cx="360" cy="88" r="16.8" fill="#202020"/>
+<circle cx="396" cy="124" r="16.8" fill="#202020"/>
+<circle cx="360" cy="160" r="16.8" fill="#202020"/>
+<circle cx="396" cy="160" r="16.8" fill="#202020"/>
+<circle cx="324" cy="232" r="16.8" fill="#202020"/>
+<circle cx="324" cy="268" r="16.8" fill="#202020"/>
+<circle cx="432" cy="304" r="16.8" fill="#202020"/>
+<circle cx="360" cy="88" r="8.4" fill="#000000"/>
+<circle cx="396" cy="124" r="8.4" fill="#000000"/>
+<circle cx="360" cy="160" r="8.4" fill="#000000"/>
+<circle cx="396" cy="160" r="8.4" fill="#000000"/>
+<circle cx="324" cy="232" r="8.4" fill="#000000"/>
+<circle cx="324" cy="268" r="8.4" fill="#000000"/>
+<circle cx="432" cy="304" r="8.4" fill="#000000"/>
+<g text-anchor="middle">
+<text class="ts" style="fill:#FFFFFF" x="360" y="92">3</text>
+<text class="ts" style="fill:#FFFFFF" x="396" y="128">9</text>
+<text class="ts" style="fill:#FFFFFF" x="360" y="164">13</text>
+<text class="ts" style="fill:#FFFFFF" x="396" y="164">14</text>
+<text class="ts" style="fill:#FFFFFF" x="324" y="236">22</text>
+<text class="ts" style="fill:#FFFFFF" x="324" y="272">27</text>
+<text class="ts" style="fill:#FFFFFF" x="432" y="308">35</text>
+</g>
+<text class="ts" x="270" y="352">Radius 7.07 of a 10-unit box</text>
+<text class="th" x="490" y="44">One box, 100 sub-pixels</text>
+<rect x="490" y="70" width="150" height="150" fill="#FFFFFF"/>
+<rect x="520" y="70" width="90" height="15" fill="#B3B3B3"/>
+<rect x="505" y="85" width="15" height="15" fill="#B3B3B3"/>
+<rect x="520" y="85" width="90" height="15" fill="#444444"/>
+<rect x="610" y="85" width="15" height="15" fill="#B3B3B3"/>
+<rect x="490" y="100" width="15" height="15" fill="#B3B3B3"/>
+<rect x="505" y="100" width="120" height="15" fill="#444444"/>
+<rect x="625" y="100" width="15" height="15" fill="#B3B3B3"/>
+<rect x="490" y="115" width="15" height="15" fill="#B3B3B3"/>
+<rect x="505" y="115" width="120" height="15" fill="#444444"/>
+<rect x="625" y="115" width="15" height="15" fill="#B3B3B3"/>
+<rect x="490" y="130" width="15" height="15" fill="#B3B3B3"/>
+<rect x="505" y="130" width="120" height="15" fill="#444444"/>
+<rect x="625" y="130" width="15" height="15" fill="#B3B3B3"/>
+<rect x="490" y="145" width="15" height="15" fill="#B3B3B3"/>
+<rect x="505" y="145" width="120" height="15" fill="#444444"/>
+<rect x="625" y="145" width="15" height="15" fill="#B3B3B3"/>
+<rect x="490" y="160" width="15" height="15" fill="#B3B3B3"/>
+<rect x="505" y="160" width="120" height="15" fill="#444444"/>
+<rect x="625" y="160" width="15" height="15" fill="#B3B3B3"/>
+<rect x="490" y="175" width="15" height="15" fill="#B3B3B3"/>
+<rect x="505" y="175" width="120" height="15" fill="#444444"/>
+<rect x="625" y="175" width="15" height="15" fill="#B3B3B3"/>
+<rect x="505" y="190" width="15" height="15" fill="#B3B3B3"/>
+<rect x="520" y="190" width="90" height="15" fill="#444444"/>
+<rect x="610" y="190" width="15" height="15" fill="#B3B3B3"/>
+<rect x="520" y="205" width="90" height="15" fill="#B3B3B3"/>
+<path d="M490 70v150M505 70v150M520 70v150M535 70v150M550 70v150M565 70v150M580 70v150M595 70v150M610 70v150M625 70v150M640 70v150M490 70h150M490 85h150M490 100h150M490 115h150M490 130h150M490 145h150M490 160h150M490 175h150M490 190h150M490 205h150M490 220h150" fill="none" stroke="#878787" stroke-width="0.5"/>
+<circle cx="565" cy="145" r="75" fill="none" stroke="#D85A30" stroke-width="1.5"/>
+<rect x="490" y="244" width="14" height="14" fill="#444444" stroke="#878787" stroke-width="0.5"/>
+<text class="ts" x="512" y="251" dominant-baseline="central">Wholly inside: 60</text>
+<rect x="490" y="268" width="14" height="14" fill="#B3B3B3" stroke="#878787" stroke-width="0.5"/>
+<text class="ts" x="512" y="275" dominant-baseline="central">Partly inside: 28</text>
+<rect x="490" y="292" width="14" height="14" fill="#FFFFFF" stroke="#878787" stroke-width="0.5"/>
+<text class="ts" x="512" y="299" dominant-baseline="central">Outside: 12</text>
+<text class="ts" x="490" y="352">Inner circle, radius 5</text>
+</svg>

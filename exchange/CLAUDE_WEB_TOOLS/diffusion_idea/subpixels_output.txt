@@ -1,0 +1,7 @@
+(a) inner circle: radius 5.000 units (0.500 of the box's width)
+  of the box's 100 sub-pixels: 60 wholly inside, 28 partly inside, 12 wholly outside
+  black at the centre 100%, at the middle of a side 75.0%, at a corner outside the circle
+(b) outer circle: radius 7.071 units (0.707 of the box's width)
+  of the box's 100 sub-pixels: 100 wholly inside, 0 partly inside, 0 wholly outside
+  black at the centre 100%, at the middle of a side 82.3%, at a corner 75.0%
+(b) reaches beyond its own box: by 2.071 units past the middle of each side, into the four neighbours.

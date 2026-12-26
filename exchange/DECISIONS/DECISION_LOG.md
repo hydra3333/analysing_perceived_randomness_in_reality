@@ -32716,3 +32716,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   answered": this entry is later and is the authority.
 - **NEXT:** his image-diffusion idea, for him to table (the layouts are in entry 1487). Not yet assessed.
 - Next numbers: EX_334 (Claude's); entry 1490; RAT-200; task T056.
+
+## 1490. THE OWNER'S IMAGE-DIFFUSION IDEA, STAGE 1 (HIS WORDS); A PICTURE FOR HIM TO CHECK (26 December 2026, 22:13)
+
+- **STATUS: his idea, being defined by him in stages. Not assessed; nothing designed, built or run.** Recorded so
+  that his own words are kept. Priorities C (draws as frames; non-local means) is to be weighed with it.
+- **HIS WORDS, 22:13.** Both ideas bring "an image technique to draws laid out as different frame groups (1x47 group
+  ... 47x1 group) ... so each group can be seen as a movies's set of frames 0..N." "Some of this proposal may not be
+  applicable where either dimension is 1, and probably moreso where both dimensions are 3 or more." "There may be
+  other ideas which could be applied to the matrix groups so see if anything unexpected arises." "We are looking for
+  patterns." His example: a frame of the 35 numbers, seven rows of five boxes ("A 5x7 (or is it 7x5 ?)").
+  - "Each projected or drawn number for a draw occupies a 10 unit x 10 unit dimension square position box (a pixel)
+    in it's "position". An Occupied square position box is marked with 100% black colour fill, an Unoccupied square
+    position box is 100% white colour fill."
+  - "to process with sub-pixel accuracy ... we subdivide each position box into 10x10 subpixels of the same colour
+    fill."
+  - The group is split into two sub-groups, processed "separately as if separate groups": **(a) inner-circle:** a
+    circle centred on the box, "radius is 1/2 of the box width, in this case 5", touching the box "only at the 4
+    midpoints"; the fill "100% black at the center of the circle, linearly diminishing to 75% of black (greyscale,
+    so a grey) at the circle edge". **(b) outer circle:** the same, but "the circle touches the box only at each of
+    the 4 corners and thus the box is contained within the circle"; its radius he left as "??".
+  - "I am undecided whether to consider partially contained subpixels as a part of the circles subpixels, I
+    currently lean to excluding partially contained subpixels."
+  - "Does that make sense so far ? If so can you draw a picture ... If we concur then I will expand the definining
+    to the next stage."
+- **CLAUDE'S ANSWERS (arithmetic only; `exchange/CLAUDE_WEB_TOOLS/diffusion_idea/`, scripts, output and the picture
+  `frame_7x5.svg`, whose seven occupied boxes are INVENTED):**
+  - It makes sense so far. By MATRIX_A's own convention (rows x columns) seven rows of five is **7x5**.
+  - **The outer circle's radius is half the box's diagonal: 5 x sqrt(2) = 7.07 units, 0.707 of the width.** Black at
+    the middle of a side is then 82.3 per cent, and 75 per cent at the corners.
+  - **Sub-pixels of one box, inner circle:** 60 wholly inside, 28 partly, 12 outside. **Outer circle:** all 100 of
+    its own box are wholly inside, so his question of partly contained sub-pixels arises for (b) only where the
+    circle is taken beyond its own box.
+  - **For his next stage, three things the picture shows:** the outer circle reaches 2.07 units into each of the
+    four neighbouring boxes, so two occupied neighbours overlap; at the frame's edge it reaches outside the frame;
+    and a layout that is not an exact fit (6x6 for 35) has an empty cell.
+- Next numbers: EX_334 (Claude's); entry 1491; RAT-200; task T056.
