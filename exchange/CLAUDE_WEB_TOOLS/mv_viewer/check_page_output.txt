@@ -1,0 +1,32 @@
+== POWERBALL
+PASS: starts with invented draws, not playing: INVENTED DRAWS: Powerball-like, 303 of them, every one pure chance
+PASS: an invented movie comes back by its number
+PASS: invented draws use every number about equally (figure near 1): 0.73
+PASS: real draws: REAL DRAWS: Powerball, main numbers, 1144 to 1446. Later draws are not in this page
+PASS: plays at about 20 a second: 41 steps in 2 s
+PASS: and at 1 a second
+PASS: a range starts at its first draw: draw 1244
+PASS: and stops at its last: draw 1246
+PASS: a last draw beyond the page is brought back to 1446
+PASS: a note: [REAL Powerball, draw 1247; watching 1144 to 1446; layout 7x5; 60 a second, 10 in-between, hold 3; circles blobs] a face in the clouds
+PASS: the notes save as MV_notes_POWERBALL.txt
+PASS: the notes are still there after a reload
+PASS: every layout draws: 1x35 2x18 3x12 4x9 5x7 6x6 7x5 9x4 12x3 18x2 35x1
+PASS: no fault, and nothing asked of the network
+ALL PASS
+== OZLOTTO
+PASS: starts with invented draws, not playing: INVENTED DRAWS: Oz Lotto-like, 161 of them, every one pure chance
+PASS: an invented movie comes back by its number
+PASS: invented draws use every number about equally (figure near 1): 0.80
+PASS: real draws: REAL DRAWS: Oz Lotto, main numbers, 1474 to 1634. Later draws are not in this page
+PASS: plays at about 20 a second: 41 steps in 2 s
+PASS: and at 1 a second
+PASS: a range starts at its first draw: draw 1574
+PASS: and stops at its last: draw 1576
+PASS: a last draw beyond the page is brought back to 1634
+PASS: a note: [REAL Oz Lotto, draw 1577; watching 1474 to 1634; layout 7x7; 60 a second, 10 in-between, hold 3; circles blobs] a face in the clouds
+PASS: the notes save as MV_notes_OZLOTTO.txt
+PASS: the notes are still there after a reload
+PASS: every layout draws: 1x47 2x24 3x16 4x12 5x10 6x8 7x7 8x6 10x5 12x4 16x3 24x2 47x1
+PASS: no fault, and nothing asked of the network
+ALL PASS

@@ -32965,3 +32965,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `5eb0f55d8b593eaf5f2c150c106a6e275b4f3cf080ad22d77055effa0d176da3`). It agrees with entry 1501.
 - **NEXT:** the owner's answers A to D (the joint paper's section 8), the GO to build the viewer among them.
 - Next numbers: EX_334 (Claude's); entry 1503; RAT-200; task T056.
+
+## 1503. THE OWNER: YES TO A, B, C AND D; THE VIEWER OF STUDY MV IS BUILT (27 December 2026)
+
+- **The owner, 01:30:** "Yes to A B C D." (the joint paper's section 8, entry 1501):
+  - **A: MV, draws as movies, is on "studies to perform"** (the tenth), with the rule table and blob counts optional.
+  - **B: the first viewing is Powerball 1144 to 1446 and Oz Lotto 1474 to 1634.** Every later draw is the TEMPORARY
+    reserve, opened when what he saw has been discussed.
+  - **C: GO to build the viewer.**
+  - **D: priorities C** (the block by non-local means, as a forecast) **is discarded,** its reason and what is forgone
+    kept. Questions that come out of the viewer are not discarded by it.
+- **THE LISTS v0.6: `exchange/Future_Methods_Plan_And_Lists_v0_6_20261227.md`:** ten studies; six to be developed; one
+  line held (E_54's wider question); twenty-three discarded.
+- **THE VIEWER IS BUILT: `exchange/CLAUDE_WEB_TOOLS/mv_viewer/`:**
+  `draws_as_movies.py`, run by `DB_PYTHON.bat`, opens the
+  latest database of a game READ-ONLY, reads its main numbers for the first viewing only, and writes one web page
+  from `viewer_page.html`. The word WHOLE_HISTORY at the end opens the reserve. The page starts with invented movies,
+  numbered so that one can be seen again; then real draws; layouts, range, speeds, PERCENT_FILL; notes in his words,
+  each with its draw and settings, saved to a file. Only (b).B1 is drawn; the other three blob spaces are for later.
+- **Checked in the cloud, on invented databases:** `check_viewer.py`, 14 checks (the chief: change only the reserve's
+  draws and the page is the same byte for byte); `check_page.js`, 14 checks in a real browser for each game, nothing
+  asked of the network; and a run through `DB_PYTHON`'s own runner. **Not seen on Windows; no real draw was read.**
+- **NEXT:** the reviewer reads the viewer (an opportunity, not a gate); the owner runs it.
+- No installer, engine or database software changed; no release is needed.
+- Next numbers: EX_334 (Claude's); entry 1504; RAT-200; task T056.
