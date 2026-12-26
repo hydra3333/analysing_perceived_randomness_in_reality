@@ -32619,3 +32619,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Assessed, the handover:** H-1 v139 predates stage 7's first look, R-056, the future-methods lists and this
   rulebook. A refresh (v140) is due when the placing of the incoming leads has landed; not made now.
 - Next numbers: EX_334 (Claude's); entry 1486; RAT-199; task T056.
+
+## 1486. PLACING THE INCOMING LEADS: THE JOINT RECOMMENDATION (LISTS v0.4); THE REVIEWER ON RAT-198 (26 December 2026)
+
+- **THE REVIEWER (relayed 21:28):** `exchange/ChatGPT_Incoming_Leads_Placement_Turn_2_20261226.md` (`8a34108c`) and
+  `exchange/ChatGPT_RAT198_Runner_Rulebook_v0_12_Reading_20261226.md` (`8e106e2b`). v0.3's section 7.1 fairly states
+  the joint brainstorm outcome; the owner's decisions accepted; Claude's placements agreed, with scope corrections;
+  "No further turn needed unless substantive disagreement remains." None remains.
+- **THE LISTS v0.4: `exchange/Future_Methods_Plan_And_Lists_v0_4_20261226.md`** (v0.1 to v0.3 kept unchanged), the
+  joint recommendation, for the owner's decision D (its section 9). Proposed by both AIs:
+  - **Two studies of their own from the incoming list:** BE, the barrel echo (R-044 idea 8; Powerball only; both forms
+    and both directions; its nulls kept apart), and FP, orders of values that never occur (the unbuilt part of the
+    owner's Method B, on its own series: the Powerball's value and the main numbers' total).
+  - **Three leads taken into studies already listed:** ink and mass (idea 9) into S1; the binary syndromes (idea 10)
+    into S2 as two named parts; E_32's within-draw question into B3 as a named second comparison.
+  - **To "to be developed": none.** Nine studies, six methods, eighteen incoming lines, six discarded.
+- **THE REVIEWER'S CORRECTIONS, ALL TAKEN IN:** Claude's rank test does not carry the binary syndromes' own question
+  (four parity memories that change with earlier draws): that is now S2's part (d), the rank test its part (c).
+  Claude's "far more sensitive" for the barrel echo as a study is withdrawn: not measured. The GAIS proposal's
+  nesting test (its 4.6) confirms nothing (a missing order of four makes every order of five containing it missing,
+  by chance too) and is not used. FP's first look at orders of three and four is a narrowing of the proposal's three
+  to five, and each number's waiting times and an Oz Lotto form are Claude's additions: both are put to the owner.
+  Idea 10 loses its lean to discard. The reasons for leaving leads incoming are reasons of order, not findings.
+  E_32's across-draw possibilities and E_69's predictive one (entry 1178) stay incoming, named.
+- **HELD:** priorities C, to be weighed with the owner's image-diffusion idea; only MATRIX_A's layouts are borrowed.
+- **RAT-198, THE REVIEWER'S READING:** it supports the copying; asks that the first task using it say that the chosen
+  database is closed and stays unchanged throughout the copy; and points out that v0.12's item 3 groups companion
+  files with "unless the task file names it", against its own unconditional STOP. Its wording: "If any matching
+  -journal, -wal or -shm exists, STOP. Never copy, change or delete a companion file. Copy a build report or an
+  owner's own file only if separately named and permitted." **Claude agrees: its own sentence was ambiguous, and the
+  stricter reading is the one meant. NOT CHANGED YET:** the rulebook is ratified, so the wording waits for the
+  owner's yes (asked in the chat). No task uses the rule until then.
+- **Nothing is specified, built or run.**
+- Next numbers: EX_334 (Claude's); entry 1487; RAT-199; task T056.
