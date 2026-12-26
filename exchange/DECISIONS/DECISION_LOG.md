@@ -32930,3 +32930,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   later and are the authority; the handover is refreshed when the reviewer's turn is reconciled.
 - Nothing is designed or built; no real draw was read.
 - Next numbers: EX_334 (Claude's); entry 1501; RAT-200; task T056.
+
+## 1501. DRAWS AS MOVIES: THE REVIEWER'S TURN RECONCILED; THE RESERVE IS TEMPORARY (27 December 2026)
+
+- **THE REVIEWER:** `exchange/ChatGPT_Draws_As_Movies_Concept_Review_20261227.md` (`1bcd3d57`), its script and output
+  (`fd591bfe`, `c957b39e`; rerun by Claude, the same). It supports MV as a study of its own and the viewer as its
+  start, with the rule table and the blob counts as optional parts.
+- **THE OWNER'S DECISION, given during that review:** "we do it your way. once watched and discussed then we unlock the
+  reserve and watch the lot." **So the held-back draws of entry 1500 are a TEMPORARY reserve:** watch the first part;
+  discuss; make any agreed check in the reserve; then open it, and nothing is kept from him again.
+- **ALL ITS CORRECTIONS ARE ACCEPTED;** Claude checked the main ones by a script of its own
+  (`exchange/CLAUDE_WEB_TOOLS/diffusion_idea/check_the_review.py`). The chief: diffusion and NL-means are NOT one
+  question for forecasting (v0.2 overclaimed: same weights, different target); the movie counted touched sub-pixels
+  unevenly (190 or 192 where 180 was meant); whole blobs carry something that no count of numbers or pairs does.
+- **THE JOINT PAPER: `exchange/Claude_Draws_As_Movies_Concept_Paper_v0_3_20261227.md`.** The movie, corrected with the
+  same look: `invented_movie_3.html` (tested in a browser: 180 sub-pixels in every box; 14 steps a draw; it stops at
+  the end).
+- **FOR THE OWNER (the paper's section 8), none decided:** A, MV goes on "studies to perform"; B, the first viewing is
+  Powerball 1144 to 1446 and Oz Lotto 1474 to 1634; C, GO to build the viewer, the smallest sensible next step; D,
+  priorities C to "considered but discarded". Recommended: yes to all four.
+- No real draw was read; nothing is built or run.
+- Next numbers: EX_334 (Claude's); entry 1502; RAT-200; task T056.
