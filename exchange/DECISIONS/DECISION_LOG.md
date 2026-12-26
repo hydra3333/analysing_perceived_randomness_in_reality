@@ -32703,3 +32703,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `2b39d40f1a9710d8caa47d132a5c3f554fe13d0c85a081e4c794ca0ea09e1cb0`). It was written before the owner's decisions
   of 21:38 (entry 1487) and the lists v0.5.
 - Next numbers: EX_334 (Claude's); entry 1489; RAT-200; task T056.
+
+## 1489. THE OWNER'S ANSWER ON THE TWO HELD LINES (DECISION E): BOTH STAY (26 December 2026, 22:08)
+
+- **The owner:** "yes to hold. yes to your e54 reccomendation."
+- **Priorities C** (the space-time block by non-local means; E_71, R-002) **is HELD** until his image-diffusion idea
+  has been looked at, and is weighed with it. **E_54's wider question** (a pre-draw outside observable assigned to a
+  draw number) **is KEPT**, as he chose at 21:03; nothing is fetched or adopted without his approval.
+- **The lists are settled** as `exchange/Future_Methods_Plan_And_Lists_v0_5_20261226.md` has them (its decision E is
+  answered here; the paper is not reissued for it): nine studies to perform, six methods to be developed, two lines
+  held, twenty-two leads discarded with their reasons. H-1 v140's section 6ZP says decision E was "not yet
+  answered": this entry is later and is the authority.
+- **NEXT:** his image-diffusion idea, for him to table (the layouts are in entry 1487). Not yet assessed.
+- Next numbers: EX_334 (Claude's); entry 1490; RAT-200; task T056.
