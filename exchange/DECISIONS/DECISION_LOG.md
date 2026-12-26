@@ -32872,3 +32872,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Still true:** no movie of real draws is made or played before he decides on MV3. Practice movies use invented
   draws and spend nothing. Nothing is decided, designed or run.
 - Next numbers: EX_334 (Claude's); entry 1497; RAT-200; task T056.
+
+## 1497. THE OWNER: THE MOVIE WORK IS A STUDY; 20 FRAMES A SECOND; A RANGE OF DRAWS (27 December 2026, 00:16)
+
+- **The owner:** "you are right. looks like a study to me. 20fps (tunable), probably selectable draw number range too
+  for focussing on something."
+- **Taken as:** his view that MV belongs on "studies to perform", to be placed when the reviewer has answered; two
+  parameters (frames a second, default 20; first and last draw, default all); and the practice set waits for the
+  reviewer's turn, as Claude recommended.
+- **Added to the concept paper as section 12.1,** with the lengths, and one rule of Claude's for the reviewer to
+  judge: in a line-up the range is chosen before anything is watched, and each range looked at is counted.
+- Nothing is designed, built or run.
+- Next numbers: EX_334 (Claude's); entry 1498; RAT-200; task T056.

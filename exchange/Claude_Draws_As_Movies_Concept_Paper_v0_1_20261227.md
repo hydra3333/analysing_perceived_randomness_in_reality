@@ -341,3 +341,18 @@ the same way: then flow alone gives nothing away.
    has no such instinct to offer. It can build the movies and keep the key.
 
 **For the reviewer, an eighth question:** are L1 and L2 as put here fair tests, and is the practice round sound?
+
+### 12.1 The owner, 00:16: a study; 20 frames a second; a range of draws
+
+"you are right. looks like a study to me. 20fps (tunable), probably selectable draw number range too for focussing on
+something."
+
+- **His view: the movie work is a study** (not a ranking method). It goes on the list when the reviewer has answered.
+- **Two parameters added to 2.2, both his:** frames a second, default 20, tunable; and a range of draw numbers, first
+  and last, default all. In-between frames stay at ten, his figure.
+- **Length at 20 a second (seconds = (draws - 1) x 11 / 20):** all 452 Powerball draws about 4 minutes, all 240 Oz
+  Lotto draws about 2; a range of 50 draws 27 seconds, so twenty movies of it take 9 minutes.
+- **[Claude] One rule for the range in a line-up:** it is chosen before anything is watched, and all twenty movies
+  use the same length: L1 shuffles the frames of that range only. Each range looked at is one more chance, and is
+  counted. A range chosen BECAUSE something was seen in the real movie is a lead, not evidence, and needs later
+  draws. In practice, and after the picks are made, he may roam freely.
