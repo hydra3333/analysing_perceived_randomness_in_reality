@@ -32845,3 +32845,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Scripts, outputs and the picture: `exchange/CLAUDE_WEB_TOOLS/diffusion_idea/`.
 - **Nothing is decided, designed or run.** The reviewer's turn is next.
 - Next numbers: EX_334 (Claude's); entry 1495; RAT-200; task T056.
+
+## 1495. H-1 v141, THE CLAUDE WEB CHAT'S HANDOVER (27 December 2026)
+
+- **The owner, 26 December, 23:52:** "Then please update your handover."
+- **H-1 v141** (`doc/HANDOVER/Claude_Primary_Handover_H1_v141.md`, SHA-256
+  `6893b1318c71b3d4f88fb2ebe9312a6cedd4207077f239dbdb98b6ac73f35e87`) and its introductory blurb beside it (SHA-256
+  `8dde4beb12ea85beda4944109ea865ae64b5f15d536aa190e52ad1c7b616a358`): H-1 v140 with a new section 6ZQ (entries 1489
+  to 1495) and its stale lines put right. Made by `exchange/CLAUDE_WEB_TOOLS/h1v141/make_h1_v141.py`. Ratified as
+  committed under RAT-153. H-1 v140 and earlier are history.
+- **Section 6ZQ holds:** the lists settled; Fable run out; his draws-as-movies idea and where his words are; Claude's
+  concept paper and what must not be lost from it; no movie of real draws before he decides on the line-up; what is
+  next and what is still open.
+- Next numbers: EX_334 (Claude's); entry 1496; RAT-200; task T056.
