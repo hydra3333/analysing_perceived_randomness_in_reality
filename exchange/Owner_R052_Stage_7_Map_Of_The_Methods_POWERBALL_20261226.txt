@@ -1,0 +1,155 @@
+DB_POWERBALL_d1597_20261226_001644787.sqlite   (the latest POWERBALL database in DB, by the stamp in its name; in
+    E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB)
+  built 20261226_001644787 in DEV at
+      E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV: POWERBALL through draw 1597
+  against this tree now (DEV, E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV):
+    accepted results   matches
+    science identity   matches
+    report inventory   matches
+    reporting part     matches
+    database software  differs
+  in memory: 0.9 GB, within 75 per cent of the installed RAM (32.0 GB)
+
+THE MAP OF THE METHODS - POWERBALL - predictions against predictions; no result of a draw is used
+The database: DB_POWERBALL_d1597_20261226_001644787.sqlite. 106 methods; draws 1372 to 1598 (227, the later half); the main barrel, 35 numbers.
+
+1. HOW MANY DIFFERENT THINGS ARE BEING SAID
+   (voices: a crowd of near-copies counts for little more than one, so it falls well below the groups)
+   voices: 17.6 among 106 methods (the shuffled control: 104.6)
+   NEAR-COPY (likeness 0.90 or more):  88 groups, 77 of them one method alone (the control: 106 groups)
+   CLOSE KIN (likeness 0.70 or more):  66 groups, 49 of them one method alone (the control: 106 groups)
+   RELATED   (likeness 0.50 or more):  46 groups, 28 of them one method alone (the control: 106 groups)
+
+2. THE GROUPS AT CLOSE KIN. "counting": how much plain counting gives. "nearest": the likest other method.
+   A minus sign: it is the upside down of the group's first. = marks a near-copy (0.90) of its nearest.
+   GROUP 1: 8 methods of 5 families, mean likeness 0.84
+      E_009/EXP_DECAY_18_19_V1                 counting +0.86  nearest +0.97= E_037/PSPLINE_END_FULL_V1
+      E_037/PSPLINE_END_FULL_V1                counting +0.87  nearest +1.00= E_037/PSPLINE_END_W104_V1
+      E_037/PSPLINE_END_W104_V1                counting +0.86  nearest +1.00= E_037/PSPLINE_END_FULL_V1
+      E_011/BOCPD_H52_V1                       counting +0.82  nearest +0.92= E_009/EXP_DECAY_18_19_V1
+      E_013/LLT_MEMORY52_V1                    counting +0.72  nearest +0.98= E_009/EXP_DECAY_37_38_V1
+      E_009/EXP_DECAY_37_38_V1                 counting +0.75  nearest +0.98= E_013/LLT_MEMORY52_V1
+      E_010/CONTRAST_S26_L208_V1               counting +0.93  nearest +0.87  E_037/PSPLINE_END_FULL_V1
+      E_009/EXP_DECAY_5_6_V1                   counting +0.84  nearest +0.90= E_011/BOCPD_H52_V1
+   GROUP 2: 6 methods of 4 families, mean likeness 0.95
+      E_001/FULL_HISTORY_RAW_COUNTS_V1         counting +1.00  nearest +1.00= E_006/BETA_BERNOULLI_FULL_MEMORY_V1
+      E_006/BETA_BERNOULLI_FULL_MEMORY_V1      counting +1.00  nearest +1.00= E_001/FULL_HISTORY_RAW_COUNTS_V1
+      E_007/BETA_SHRINK_FULL_C52_V1            counting +1.00  nearest +1.00= E_001/FULL_HISTORY_RAW_COUNTS_V1
+      E_008/HIER_PERIODS_P13_V1                counting +0.95  nearest +0.97= E_001/FULL_HISTORY_RAW_COUNTS_V1
+      E_008/HIER_PERIODS_P26_V1                counting +0.92  nearest +0.96= E_008/HIER_PERIODS_P13_V1
+      E_008/HIER_PERIODS_P52_V1                counting +0.85  nearest +0.94= E_008/HIER_PERIODS_P26_V1
+   GROUP 3: 5 methods of 4 families, mean likeness 0.80
+      E_003/POLY_LS_W104_D3_V1                 counting +0.61  nearest +0.87  E_004/POLY_LS_W104_D3_V1
+      E_037/PSPLINE_SLOPE_FULL_V1              counting +0.64  nearest +0.99= E_037/PSPLINE_SLOPE_W104_V1
+      E_037/PSPLINE_SLOPE_W104_V1              counting +0.63  nearest +0.99= E_037/PSPLINE_SLOPE_FULL_V1
+      E_010/CONTRAST_S13_L104_V1               counting +0.43  nearest +0.87  E_037/PSPLINE_SLOPE_FULL_V1
+      E_004/POLY_LS_W104_D3_V1                 counting +0.29  nearest +0.87  E_003/POLY_LS_W104_D3_V1
+   GROUP 4: 5 methods of 3 families, mean likeness 0.91
+      E_037/PARAM_SPLINE_M52_V1                counting +0.97  nearest +0.99= E_037/PARAM_SPLINE_M26_V1
+      E_037/PARAM_SPLINE_M26_V1                counting +0.97  nearest +0.99= E_037/PARAM_SPLINE_M52_V1
+     -E_072/GAP_SPLINE_FULL_V1                 counting +0.94  nearest +0.99= E_072/GAP_SPLINE_LAST26_V1
+     -E_072/GAP_SPLINE_LAST26_V1               counting +0.91  nearest +0.99= E_072/GAP_SPLINE_FULL_V1
+     -E_017/HAZARD_LOGAGE_SIGN_V1              counting +1.00  nearest -0.90  E_037/PARAM_SPLINE_M52_V1
+   GROUP 5: 5 methods of 4 families, mean likeness 0.83
+      E_006/BETA_BERNOULLI_DECAY_74_75_V1      counting +0.65  nearest +0.93= E_009/EXP_DECAY_37_38_V1
+      E_006/BETA_BERNOULLI_DECAY_149_150_V1    counting +0.72  nearest +0.92= E_006/BETA_BERNOULLI_DECAY_74_75_V1
+      E_013/LLT_MEMORY208_V1                   counting +0.35  nearest +0.89  E_006/BETA_BERNOULLI_DECAY_74_75_V1
+      E_007/BETA_SHRINK_W104_C52_V1            counting +0.32  nearest +0.86  E_006/BETA_BERNOULLI_DECAY_74_75_V1
+      E_011/BOCPD_H208_V1                      counting +0.75  nearest +0.89  E_009/EXP_DECAY_37_38_V1
+   GROUP 6: 4 methods of 2 families, mean likeness 0.81
+      E_003/POLY_LS_W52_D2_V1                  counting +0.56  nearest +0.87  E_009/EXP_DECAY_5_6_V1
+      E_004/POLY_LS_W52_D2_V1                  counting +0.32  nearest +0.87  E_004/POLY_MINIMAX_W52_D2_H4_V1
+      E_004/POLY_MINIMAX_W52_D2_H4_V1          counting +0.20  nearest +0.87  E_004/POLY_LS_W52_D2_V1
+      E_003/POLY_MINIMAX_W52_D2_H4_V1          counting +0.41  nearest +0.86  E_003/POLY_LS_W52_D2_V1
+   GROUP 7: 4 methods of 2 families, mean likeness 0.78
+      E_003/POLY_LS_W52_D3_V1                  counting +0.63  nearest +0.85  E_004/POLY_LS_W52_D3_V1
+      E_004/POLY_MINIMAX_W52_D3_H4_V1          counting +0.26  nearest +0.82  E_004/POLY_LS_W52_D3_V1
+      E_004/POLY_LS_W52_D3_V1                  counting +0.51  nearest +0.85  E_003/POLY_LS_W52_D3_V1
+      E_003/POLY_MINIMAX_W52_D3_H4_V1          counting +0.30  nearest +0.82  E_003/POLY_LS_W52_D3_V1
+   GROUP 8: 2 methods of 1 families, mean likeness 0.70
+      E_059/DBB_PILOT_WAVE_W104_V1             counting +0.02  nearest +0.70  E_059/DBB_PILOT_WAVE_W52_V1
+      E_059/DBB_PILOT_WAVE_W52_V1              counting +0.02  nearest +0.70  E_059/DBB_PILOT_WAVE_W104_V1
+   GROUP 9: 2 methods of 1 families, mean likeness 0.96
+      E_075/ARROW_CIRCULATION_LATEST_V1        counting -0.00  nearest +0.96= E_075/ARROW_CIRCULATION_V1
+      E_075/ARROW_CIRCULATION_V1               counting -0.01  nearest +0.96= E_075/ARROW_CIRCULATION_LATEST_V1
+   GROUP 10: 2 methods of 2 families, mean likeness 0.81
+      E_046/SMAP_E2_GLOBAL_V1                  counting +0.04  nearest +0.81  E_048/XMAP_E2_C52_V1
+      E_048/XMAP_E2_C52_V1                     counting -0.00  nearest +0.81  E_046/SMAP_E2_GLOBAL_V1
+   GROUP 11: 2 methods of 2 families, mean likeness 0.77
+      E_045/ANALOG_E2_K3_V1                    counting +0.03  nearest +0.77  E_046/SMAP_E2_LOCAL_V1
+      E_046/SMAP_E2_LOCAL_V1                   counting +0.02  nearest +0.78  E_046/SMAP_E2_GLOBAL_V1
+   GROUP 12: 2 methods of 1 families, mean likeness 0.75
+      E_002/RECUR_MEAN_ALL_V1                  counting +0.03  nearest +0.75  E_002/RECUR_MEAN_LAST8_V1
+      E_002/RECUR_MEAN_LAST8_V1                counting +0.02  nearest +0.75  E_002/RECUR_MEAN_ALL_V1
+   GROUP 13: 2 methods of 1 families, mean likeness 0.99
+      E_056/FORTUNES_DIRECT_V1                 counting +0.74  nearest -0.99= E_056/FORTUNES_FULL_MEMORY_V1
+     -E_056/FORTUNES_FULL_MEMORY_V1            counting +0.73  nearest -0.99= E_056/FORTUNES_DIRECT_V1
+   GROUP 14: 2 methods of 2 families, mean likeness 0.81
+      E_003/POLY_INTERP_W52_D4_H4_V1           counting +0.45  nearest +0.81  E_004/POLY_INTERP_W52_D4_H4_V1
+      E_004/POLY_INTERP_W52_D4_H4_V1           counting +0.16  nearest +0.81  E_003/POLY_INTERP_W52_D4_H4_V1
+   GROUP 15: 2 methods of 2 families, mean likeness 0.92
+      E_007/BETA_SHRINK_W52_C52_V1             counting +0.45  nearest +0.92= E_010/CONTRAST_S52_FULL_V1
+      E_010/CONTRAST_S52_FULL_V1               counting +0.40  nearest +0.92= E_007/BETA_SHRINK_W52_C52_V1
+   GROUP 16: 2 methods of 1 families, mean likeness 0.71
+      E_077/LINEAR_MEMORY52_V1                 counting -0.02  nearest +0.71  E_077/MOBIUS_MEMORY52_V1
+      E_077/MOBIUS_MEMORY52_V1                 counting +0.02  nearest +0.71  E_077/LINEAR_MEMORY52_V1
+   GROUP 17: 2 methods of 1 families, mean likeness 0.98
+      E_041/CTW_D12_V1                         counting +0.04  nearest +0.98= E_041/CTW_D8_V1
+      E_041/CTW_D8_V1                          counting +0.03  nearest +0.98= E_041/CTW_D12_V1
+
+3. THE METHODS THAT STAND ALONE at close kin, the least like any other first
+      E_076/REFLECT_WHOLE_V1                   counting -0.02  nearest +0.03  E_056/FORTUNES_MEMORY13_V1               E_76 - Reflection Memory (does the order of the draws leave 
+      E_030/EXIT_LINK_V1                       counting -0.01  nearest -0.03  E_075/ARROW_VORTEX_V1                    E_30 - Draw-Order Transition Signatures (the cross-number ex
+      E_076/REFLECT_LAST8_V1                   counting +0.03  nearest +0.04  E_040/PCO_COUPLED_HALF_RESET_V1          E_76 - Reflection Memory (does the order of the draws leave 
+      E_074/AVALANCHE_PROBE_V1                 counting -0.00  nearest -0.05  E_035/SSA_L52_R3_FULL_V1                 E_74 - Avalanche Susceptibility (a sandpile on the ring of l
+      E_028/SUMMARY_EDGE_B3_V1                 counting +0.04  nearest +0.05  E_057/DPP_RIVALS_STATIC_V1               E_28 - Markov Transitions of Draw Summaries
+      E_028/SUMMARY_ODD_B3_V1                  counting -0.03  nearest +0.08  E_037/PARAM_SPLINE_M26_V1                E_28 - Markov Transitions of Draw Summaries
+      E_076/REFLECT_LAST2_V1                   counting +0.12  nearest +0.08  E_017/HAZARD_BINS_W208_C100_V1           E_76 - Reflection Memory (does the order of the draws leave 
+      E_056/FORTUNES_MEMORY1_V1                counting +0.62  nearest +0.09  E_056/FORTUNES_DIRECT_V1                 E_56 - The Fortunes of Simple Predictors (follow or fade)
+      E_028/SUMMARY_SUM_B3_V1                  counting +0.06  nearest +0.09  E_061/DBB_LABEL_RING_K1_V1               E_28 - Markov Transitions of Draw Summaries
+      E_073/DBB_PATH_MEMORY_WAVE_INT_V1        counting -0.00  nearest +0.10  E_056/FORTUNES_DIRECT_V1                 E_73 - Outcome-Conditioned Pilot-Wave Path-Memory Field
+      E_057/DPP_BALANCE_DYNAMIC_V1             counting -0.05  nearest +0.11  E_057/DPP_RIVALS_STATIC_V1               E_57 - Fixed-Size Determinantal Seven-Set Model (fermion-sty
+      E_029/FIRST_OUT_V1                       counting -0.02  nearest +0.14  E_057/DPP_RIVALS_STATIC_V1               E_29 - Physical Draw Position Preferences (the first-out con
+      E_057/DPP_RIVALS_STATIC_V1               counting -0.05  nearest +0.14  E_029/FIRST_OUT_V1                       E_57 - Fixed-Size Determinantal Seven-Set Model (fermion-sty
+      E_031/ORDER_LAST_V1                      counting -0.02  nearest +0.15  E_031/ORDER_PREV_V1                      E_31 - Plackett-Luce Sequential Selection (the order carried
+      E_031/ORDER_PREV_V1                      counting -0.01  nearest +0.15  E_031/ORDER_LAST_V1                      E_31 - Plackett-Luce Sequential Selection (the order carried
+      E_056/FORTUNES_MEMORY13_V1               counting +0.63  nearest +0.18  E_011/BOCPD_H208_V1                      E_56 - The Fortunes of Simple Predictors (follow or fade)
+      E_075/ARROW_VORTEX_V1                    counting +0.00  nearest -0.20  E_075/ARROW_CIRCULATION_V1               E_75 - Time's Arrow (the circulation of appearances)
+      E_033/HARMONIC_OWN_FULL_V1               counting -0.00  nearest +0.22  E_035/SSA_L52_R3_FULL_V1                 E_33 - Fourier and Harmonic Occurrence Forecasts (each numbe
+      E_033/HARMONIC_OWN_W104_V1               counting -0.00  nearest +0.24  E_033/HARMONIC_OWN_W52_V1                E_33 - Fourier and Harmonic Occurrence Forecasts (each numbe
+      E_033/HARMONIC_OWN_W52_V1                counting +0.01  nearest +0.24  E_033/HARMONIC_OWN_W104_V1               E_33 - Fourier and Harmonic Occurrence Forecasts (each numbe
+      E_012/REGIME_W8_P3_V1                    counting +0.12  nearest +0.24  E_004/POLY_LS_W104_D3_V1                 E_12 - Hidden Markov Propensity Regimes (the spectral form; 
+      E_077/MOBIUS_BEYOND_LINEAR52_V1          counting +0.04  nearest +0.37  E_077/MOBIUS_MEMORY52_V1                 E_77 - Mobius Memory (does a number keep a rhythm in which e
+      E_027/NN_OVERLAP_K3_V1                   counting +0.03  nearest +0.41  E_027/NN_OVERLAP_K12_V1                  E_27 - Nearest Neighbour of Historical Draw Sets
+      E_019/PERIODIC_T3_V1                     counting +0.10  nearest +0.46  E_017/HAZARD_BINS_C100_V1                E_19 - Periodic Recurrence-Hazard Peaks
+      E_073/DBB_PATH_MEMORY_STANDING_V1        counting +0.06  nearest +0.48  E_073/DBB_PATH_MEMORY_WAVE_AMP_V1        E_73 - Outcome-Conditioned Pilot-Wave Path-Memory Field
+      E_073/DBB_PATH_MEMORY_WAVE_AMP_V1        counting +0.03  nearest +0.48  E_073/DBB_PATH_MEMORY_STANDING_V1        E_73 - Outcome-Conditioned Pilot-Wave Path-Memory Field
+      E_045/ANALOG_E3_K4_V1                    counting +0.01  nearest +0.51  E_045/ANALOG_E2_K3_V1                    E_45 - Delay-Embedded Nearest-Analogue Forecast
+      E_035/SSA_L26_R3_FULL_V1                 counting +0.25  nearest +0.51  E_035/SSA_L52_R3_FULL_V1                 E_35 - Singular Spectrum Analysis (three components, recurre
+      E_035/SSA_L52_R3_FULL_V1                 counting +0.08  nearest +0.51  E_035/SSA_L26_R3_FULL_V1                 E_35 - Singular Spectrum Analysis (three components, recurre
+      E_058/DBB_PILOT_WAVE_ALL_V1              counting +0.01  nearest +0.59  E_059/DBB_PILOT_WAVE_W104_V1             E_58 - Unconditioned Coupled Latent-Wave Field (de Broglie-B
+      E_012/REGIME_W1_P3_V1                    counting +0.03  nearest +0.59  E_022/TRIGGER_LAG1_C52_V1                E_12 - Hidden Markov Propensity Regimes (the spectral form; 
+      E_040/PCO_COUPLED_HALF_RESET_V1          counting +0.06  nearest +0.62  E_040/PCO_OWN_CLOCK_V1                   E_40 - Nonlinear Phase and Periodicity Maps (pulse-coupled c
+      E_040/PCO_OWN_CLOCK_V1                   counting -0.01  nearest +0.62  E_040/PCO_COUPLED_HALF_RESET_V1          E_40 - Nonlinear Phase and Periodicity Maps (pulse-coupled c
+      E_061/DBB_LABEL_RING_K1_V1               counting +0.04  nearest +0.62  E_061/DBB_LABEL_RING_K3_V1               E_61 - Guided-Particle Circulation on the ring of the number
+      E_061/DBB_LABEL_RING_K3_V1               counting +0.03  nearest +0.62  E_061/DBB_LABEL_RING_K1_V1               E_61 - Guided-Particle Circulation on the ring of the number
+      E_027/NN_OVERLAP_K12_V1                  counting +0.00  nearest +0.63  E_022/TRIGGER_LAG1_C52_V1                E_27 - Nearest Neighbour of Historical Draw Sets
+      E_022/TRIGGER_LAGS4_C52_V1               counting -0.00  nearest +0.64  E_046/SMAP_E2_GLOBAL_V1                  E_22 - Lagged Event-Trigger Matrices
+      E_040/PCO_COUPLED_IDENTICAL_RESET_V1     counting +0.08  nearest +0.64  E_041/CTW_D8_V1                          E_40 - Nonlinear Phase and Periodicity Maps (pulse-coupled c
+      E_018/MIX4_W104_C10_V1                   counting +0.19  nearest +0.64  E_007/BETA_SHRINK_W104_C52_V1            E_18 - Mixtures of Recurrence Modes
+      E_022/TRIGGER_LAG1_C52_V1                counting +0.00  nearest -0.67  E_075/ARROW_CIRCULATION_V1               E_22 - Lagged Event-Trigger Matrices
+      E_077/MOBIUS_MEMORY26_V1                 counting -0.01  nearest +0.67  E_077/MOBIUS_MEMORY52_V1                 E_77 - Mobius Memory (does a number keep a rhythm in which e
+      E_048/XMAP_E3_C52_V1                     counting -0.01  nearest +0.67  E_048/XMAP_E2_C52_V1                     E_48 - Cross-Mapping of Potentially Connected Processes (the
+      E_019/PERIODIC_T2_V1                     counting +0.06  nearest +0.68  E_019/PERIODIC_T4_V1                     E_19 - Periodic Recurrence-Hazard Peaks
+      E_019/PERIODIC_T4_V1                     counting +0.10  nearest +0.68  E_019/PERIODIC_T2_V1                     E_19 - Periodic Recurrence-Hazard Peaks
+      E_018/MIX4_ALL_C10_V1                    counting +0.37  nearest +0.68  E_018/MIX4_W208_C10_V1                   E_18 - Mixtures of Recurrence Modes
+      E_018/MIX4_W208_C10_V1                   counting +0.18  nearest +0.68  E_018/MIX4_ALL_C10_V1                    E_18 - Mixtures of Recurrence Modes
+      E_017/HAZARD_BINS_C100_V1                counting +0.13  nearest +0.68  E_017/HAZARD_BINS_W208_C100_V1           E_17 - Discrete Recurrence Hazard Curves
+      E_017/HAZARD_BINS_W208_C100_V1           counting +0.25  nearest +0.68  E_017/HAZARD_BINS_C100_V1                E_17 - Discrete Recurrence Hazard Curves
+      E_002/RECUR_MEDIAN_ALL_V1                counting +0.15  nearest +0.74  E_002/RECUR_MEAN_ALL_V1                  E_2 - Expected Recurrence-Interval Alignment
+
+4. PLAIN COUNTING gives more than half of 32 methods' order, a tenth to a half of 22's, and less than a tenth of 52's.
+
+HOW TO READ IT: a method alike to another is not wrong, and one that stands alone is not better: likeness
+says only whether it adds a different view. Two methods can be alike in one game and apart in the other.
+Worked IN MEMORY, 3.8 s.

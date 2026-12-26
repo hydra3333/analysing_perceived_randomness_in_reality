@@ -213,3 +213,94 @@ Massey (1969, shift-register synthesis); Marsaglia (1968, "Random numbers fall m
 and Lovasz (1982); Marchenko and Pastur (1967); Laloux, Cizeau, Bouchaud and Potters (1999, noise in financial
 correlations); Baik, Ben Arous and Peche (2005, the sharp edge); Kulesza and Taskar (2012; R1's S29); Feynman (1987,
 "Negative probability").
+
+## 6. Addendum, 26 December 2026, 19:20: after the owner's reply of 18:58 (entry 1480)
+
+The owner asked for the ideas to be numbered, said three things, and asked where area 3 stands.
+
+### 6.1 A correction by Claude to section 3.1
+
+Section 3.1 says that nothing in R1 or R2 asks the random-matrix question. **That was too strong.** Claude had searched
+the catalogues for the words "random matrix" only. R1 holds two unbuilt families beside it: **E_23, Pair Co-Occurrence
+Propensities**, and **E_25, Graph-Based Number Association** (and E_24, triplets). They are ranking methods that would
+look pair by pair; the study looks at all the pairs at once and says whether there is anything there for them to find.
+The study is still new as a study; it is their test, and it is not unrelated to the catalogue.
+
+### 6.2 The owner's three points
+
+1. **"Studies to perform"**: a third list, his, for a look that is not a ranking method. The random-matrix study goes
+   on it (it comes from areas 2 and 4; the Baum-Welch model, from area 1, is a method and is not the study).
+2. **"physical draws vs anything else are sort of irrelevant as only being a means of production of the random
+   numbers"**: accepted. Claude's reason for discarding the shift-register and lattice looks ("your draws are
+   physical") is withdrawn: the project tests the numbers, however they were made. Judged again by his rule of
+   likeness to what is installed: a SHORT shift register (a rule reaching up to 12 draws back) is what E_41, the
+   context tree, already catches for each number; a LONG one is asked by nothing installed, and the look is one script
+   (the Berlekamp-Massey count, the "linear complexity" test of the standard batteries). The lattice look needs a
+   draw turned into a point by arithmetic on the labels, and where successive draws lie in space is what E_45, E_46
+   and E_48 already ask.
+3. **Negative probabilities** ("don't scare me yet ... there may be a related concept we are missing per
+   pre-Bombelli and I wonder if research has bene done on it?"): researched, section 6.3.
+
+### 6.3 Negative probabilities: what has been done, and what it gives here
+
+Much has been done: Wigner (1932), Dirac (1942), Bartlett (1945), Feynman (1987), Szekely's "half coins" (2005), and
+Abramsky and Brandenburger (2011, 2014). Two different things go under the name.
+
+- **Seen in the data.** A negative-probability description is needed exactly when things are measured in separate
+  settings and NO ordinary joint distribution fits all the settings together (contextuality). Every lottery draw is
+  seen whole, so an ordinary joint distribution always exists (the draws' own). **This form cannot arise in our data,
+  whatever made the numbers.** It is a fact about what is observed, not about the machine.
+- **Used inside the working, and gone from the answer** (Bombelli's pattern exactly). A model may SUBTRACT as well as
+  add, so long as the answer is squared or otherwise kept legal. Loconte and others (ICLR 2024, "Subtractive mixture
+  models via squaring") prove such models can be exponentially more compact than models that only add: a "hole", a
+  combination that is avoided, costs one term. Already here: E_57 (a determinant is a signed sum), E_58, E_59 and
+  E_73 (amplitudes that cancel), the parked R-047 (a signed vote), and R1's own unbuilt lead, the **tensor-network
+  Born machine** (section 4.7, source S30), which is the general form. Nearly every other installed method only adds.
+
+So the concept is not missing from the project; its general form is an unbuilt lead. The random-matrix study reads
+avoidance as well as attraction (eigenvalues BELOW the noise band as well as above it), so it is the cheap first look
+for this too.
+
+### 6.4 Area 3 answered as it was asked: what else is like "i"?
+
+Section 2.3 said where "i" is used; it did not answer "is there some idea ... similarly useful here?". Three ideas of
+that kind (an ingredient that looks impossible or idle, and makes a hidden structure simple):
+
+- **Subtraction inside probabilities** (negative probabilities): section 6.3.
+- **Quantities for which order matters** (matrices in place of numbers; "free probability" is the probability theory
+  of random matrices): the random-matrix study; and E_76, ordered products of reflections, is installed.
+- **Shape in place of amount** (topology; persistent homology: loops and holes in the cloud of draws): a lead already
+  written down (the priorities draft; the owner's GAIS notes), never built, like nothing installed. Its limits: about
+  1,600 points in 35 dimensions is thin, and it needs either a package (an install, his approval) or slow plain code.
+
+### 6.5 The numbered ideas and the three lists, PROPOSED (the decision is the owner's; no lists file exists yet)
+
+| No. | Idea | From area | Proposed place |
+|---|---|---|---|
+| 1.1 | Hidden-state model fitted by Baum-Welch | 1 | To be developed, after S1 (his "a named later step" is kept) |
+| 1.2 | Shift-register look (linear complexity) | 1 | Studies to perform: S2 |
+| 1.3 | Many faint signals combined | 1 | Installed (OV-1) |
+| 2.1 | The Riemann hypothesis itself | 2 | Considered but discarded |
+| 2.2 | Repulsion, as between the zeros | 2 | Installed (E_57; E_2, E_17, E_19) |
+| 2.3 | Random-matrix study of co-movement | 2, 3, 4 | Studies to perform: S1, first |
+| 3.1 | "i": phases and amplitudes | 3 | Installed (E_68, E_77, E_40, E_33, E_73, E_58, E_59) |
+| 3.2 | Subtracting models (Born machine) | 3 | To be developed, after S1 |
+| 3.3 | Negative probability SEEN in the data | 3 | Considered but discarded (cannot arise: 6.3) |
+| 3.4 | Shape (persistent homology) | 3 | Studies to perform: S3, last |
+| 3.5 | Arithmetic of the labels (primes, p-adic) | 3 | Considered but discarded (E_28's kind; parked idea 10) |
+| 4.1 | The absolute shtuka | 4 | Considered but discarded (nothing released to use) |
+| 4.2 | Lattice look | 4 | Considered but discarded (E_45, E_46, E_48's kind, with 3.5) |
+| 4.3 | Concentration of measure | 4 | Installed as a tool (every yardstick uses it) |
+
+Changed from section 4: 1.1 moves from "discarded unless" to "to be developed, after S1", so that the owner's own
+deferral is not turned into a rejection; 1.2 moves from discarded to a study, on his point 2; 3.2 and 3.4 are new;
+3.3 is split from 3.2. What is forgone by each discard is as section 4 says; for 3.3 nothing is forgone.
+
+### 6.6 Further sources (fetched 26 December 2026)
+
+10. Wikipedia, "Negative probability": https://en.wikipedia.org/wiki/Negative_probability
+11. Polson and Sokolov, "Negative Probability" (2024): https://arxiv.org/abs/2405.03043
+12. Loconte and others, "Subtractive Mixture Models via Squaring" (ICLR 2024): https://arxiv.org/abs/2310.00724
+13. Abramsky and Brandenburger, "An Operational Interpretation of Negative Probabilities and No-Signalling Models"
+    (2014): https://arxiv.org/abs/1401.2561
+14. de Barros, Dzhafarov, Kujala and Oas, "Measuring Observable Quantum Contextuality": https://arxiv.org/abs/1406.3088
