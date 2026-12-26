@@ -32911,3 +32911,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Claude's suggestion, his to decide:** begin with one layout a game, 7x5 and 7x7.
 - Nothing is designed; no viewer is built; no real draw was read.
 - Next numbers: EX_334 (Claude's); entry 1500; RAT-200; task T056.
+
+## 1500. THE MOVIE AGREED; "GAME OF LIFE"; THE CONCEPT PAPER v0.2 (27 December 2026, 00:43)
+
+- **The owner, 00:35,** of the first movie of invented draws: "a good start. untick circles and i see circles no blobs,
+  untick blobs and i see blobs no circles ..." The blobs were outlines only; they are now filled. **00:43,** of the
+  second: "Nice. yes. It has some look of "Game of Life" which I think has rules. Can we allow 1 fps and that'll be
+  good. (how hard is this going to be in an independent python program, probably looking at the database draws ?)"
+- **AGREED BY HIM: the look of the movie** (`exchange/CLAUDE_WEB_TOOLS/diffusion_idea/invented_movie_2.html`): (b).B1,
+  blobs filled, holes open, three frames of hold, 20 frames a second, now from 1 to 60.
+- **THE PAPER v0.2: `exchange/Claude_Draws_As_Movies_Concept_Paper_v0_2_20261227.md`** (v0.1 kept with its addenda).
+  New in it: his way of working as the study's first part (7.1); his "is there a rule?" as a small table, a box's own
+  state and its touching neighbours against the next frame (7.3); the held-back draws, PROPOSED: Powerball 1447 on,
+  Oz Lotto 1635 on (7.5); the viewer as one script by `DB_PYTHON.bat` that writes one web page and never puts the
+  held-back draws in it (7.6).
+- **To his question: not hard;** the drawing is done and tested. **Not built: it waits for his GO,** after the reviewer.
+- The reviewer's turn is next, on v0.2. H-1 v141's section 6ZQ still describes the line-ups: entries 1498 to 1500 are
+  later and are the authority; the handover is refreshed when the reviewer's turn is reconciled.
+- Nothing is designed or built; no real draw was read.
+- Next numbers: EX_334 (Claude's); entry 1501; RAT-200; task T056.
