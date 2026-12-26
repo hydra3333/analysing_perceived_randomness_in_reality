@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 26 December 2026, 18:39 (entries 1116 to 1479: seven families released on 14 December; E_73 and
+**Last updated:** 26 December 2026, 19:02 (entries 1116 to 1480: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -53,9 +53,9 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   methods cover, then the parked ideas that are only variations are discarded, then a hunt for new ones, your own areas
   among them. YOUR RULE AND YOUR FOUR AREAS (entry 1479): what is installed stays; new and parked ideas go on a "to be
   developed" or a "considered but discarded" list; of the four areas one candidate comes out, a random-matrix study
-  (`exchange/Claude_Owner_Four_Areas_Assessment_20261226.md`). NEXT, YOURS: your yes or no to its section 4; run the map
-  (`exchange/CLAUDE_WEB_TOOLS/r052_stage7_map_of_the_methods/map_the_methods.py`) in DEV for each game; your couple of
-  areas; QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the reviewer to
+  (`exchange/Claude_Owner_Four_Areas_Assessment_20261226.md`). THE MAP IS RUN (entry 1480): about 16 to 18 voices among the 106 methods in each
+  game. NEXT, YOURS: your yes or no to the three lists in that paper's section 6.5 (it replaces section 4). NEXT,
+  CLAUDE'S: the parked ideas placed against the map. Then QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the reviewer to
   read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
@@ -399,4 +399,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1480; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1481; RAT-198; task T056. The decision log's last entry is the authority.

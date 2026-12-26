@@ -32447,3 +32447,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Still awaited:** his two outputs of the map (entry 1478), before the parked ideas are placed and the hunt begins;
   QA's screen of the release; his answer on plainer descriptions.
 - Next numbers: EX_334 (Claude's); entry 1480; RAT-198; task T056.
+
+## 1480. THE MAP RUN BY THE OWNER; HIS THIRD LIST; THE FOUR AREAS' IDEAS NUMBERED AND PLACED AGAIN (26 December 2026)
+
+- **THE MAP, RUN BY HIM IN DEV, IN MEMORY (18:58):**
+  `exchange/Owner_R052_Stage_7_Map_Of_The_Methods_POWERBALL_20261226.txt` and `..._OZLOTTO_...`. Predictions against
+  predictions; no result of a draw used. Powerball: 17.6 voices among 106 methods (the shuffled control 104.6); 66
+  groups at close kin, 49 of them one method alone; plain counting gives more than half of 32 methods' order. Oz
+  Lotto: 15.5 voices (103.8); 62 groups, 44 alone; 31 methods. The same crowds in both games: the counting families
+  (E_1, E_6, E_7, E_8, E_9, E_10, E_11, E_13, E_37) and the polynomial fits (E_3, E_4). The same loners in both: E_76,
+  E_30, E_74, E_28, E_57, E_29, E_31, E_73. NOT YET DONE: the parked ideas placed against it.
+- **HIS REPLY ON THE FOUR AREAS:** number the ideas; a third list, "Studies to perform"; "physical draws vs anything
+  else are sort of irrelevant as only being a means of production of the random numbers"; negative probabilities
+  "don't scare me yet ... there may be a related concept we are missing per pre-Bombelli and I wonder if research has
+  bene done on it?"; and whether area 3 had been addressed.
+- **CLAUDE'S ANSWER: section 6, added to** `exchange/Claude_Owner_Four_Areas_Assessment_20261226.md`:
+  - **A correction by Claude:** "nothing in R1 or R2 asks it" was too strong. R1 holds E_23 (pair co-occurrence) and
+    E_25 (graph association), unbuilt; the random-matrix study is their test, all pairs at once.
+  - **His point on "physical" accepted;** that reason is withdrawn. The shift-register look becomes a study (a long
+    register is asked by nothing installed; a short one by E_41). The lattice look stays proposed for discard, for
+    another reason: it is E_45, E_46 and E_48's kind, with arithmetic on the labels.
+  - **Negative probabilities, researched** (five sources fetched). SEEN in data they need separate settings that no
+    one joint distribution fits; every draw is seen whole, so that form cannot arise here. USED inside the working
+    (Bombelli's pattern) they are models that subtract: E_57, E_58, E_59, E_73 and the parked R-047 do it; the general
+    form is R1's unbuilt lead, the Born machine. The random-matrix study reads avoidance as well as attraction.
+  - **Area 3 answered as asked:** three ideas like "i": subtraction; quantities for which order matters (random
+    matrices); shape in place of amount (persistent homology, a lead already written down, never built).
+  - **Fourteen numbered ideas and three lists, PROPOSED:** studies S1 random matrices (first), S2 shift register, S3
+    shape (last); to be developed after S1: the Baum-Welch model (his "a named later step", not to be turned into a
+    rejection) and the subtracting model; discarded: the Riemann hypothesis itself, the shtuka, negative probability
+    seen in data, label arithmetic, the lattice look; installed: four.
+- **Nothing is decided: the places are his.** No lists file is made until he decides.
+- Next numbers: EX_334 (Claude's); entry 1481; RAT-198; task T056.
