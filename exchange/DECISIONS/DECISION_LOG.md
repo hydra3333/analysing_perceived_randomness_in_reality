@@ -32479,3 +32479,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     seen in data, label arithmetic, the lattice look; installed: four.
 - **Nothing is decided: the places are his.** No lists file is made until he decides.
 - Next numbers: EX_334 (Claude's); entry 1481; RAT-198; task T056.
+
+## 1481. FUTURE METHODS: THE PLAN AND THE LISTS (v0.1); THE REVIEWER RECONCILED; BRAINSTORM TURN 1 (26 December 2026)
+
+- **THE OWNER, 19:17:** "good I like it." (the numbered ideas and three lists of entry 1480). The reviewer's response
+  to be considered and, if agreed, integrated "into a paper (is there an existing one that should be updated?)"; "We
+  should probably add (it not already) our deferred ones to the lists (clearly marking them as incoming and previously
+  deferred). The we have a brief brainstorming session seeking new ideas for new methods/studies with you and chatgpt
+  using turns."
+- **THE PAPER: `exchange/Future_Methods_Plan_And_Lists_v0_1_20261226.md`** (new; Claude's draft for his decision). The
+  two papers before it are not replaced: the reviewer's priorities draft in `doc/` (its own file, a history) and the
+  joint recommendation of 17 December (closed). It holds: his rule in his words; the reviewer's twelve positions and
+  Claude's answer to each; four lists; how they are kept; what the map says; the brainstorm's shape; ten differences
+  from what he decided or was shown; two decisions.
+- **THE REVIEWER'S POSITIONS (relayed 19:17): accepted, with four points for its eye.** A: no fourth "further
+  consideration" list; the incoming list does that work. B: the lattice look is folded into study S2 (a lattice is a
+  linear rule to a modulus; a shift register is one to modulus 2; Claude's earlier reason, "E_45's kind", was wrong).
+  C: other arithmetic of the labels joins the catalogue's unbuilt E_26, incoming. D: the reviewer's new idea 3.6
+  (harmonic analysis on the slice; Filmus) is the frame R-046's "ladder of overlap degrees" and R-047 already sit in;
+  it gives S1 its split of frequency from pair effects; what it adds is study S4.
+- **THREE CORRECTIONS BY CLAUDE.** The history is about 450 Powerball and 240 Oz Lotto draws: "1,600" was a draw
+  number taken for a count (the reviewer caught it). A null S1 would NOT show learned geometry (R-050) to be a map of
+  noise. "After S1" is an order, not a gate.
+- **THE LISTS, PROPOSED.** Studies: S1 co-movement (first), S2 linear rules, S4 the slice, S3 shape (last). To be
+  developed: the Baum-Welch model, a subtracting model, and three incoming leads placed now (R-042, R-047, R-050).
+  Incoming, previously deferred, not yet placed: eighteen lines, every lead since October (R-048; ideas 7 to 10 of
+  R-044; priorities C; R-001; the catalogue's unbuilt families by kind; R1's further leads; R-049's halted leads),
+  each with where it was deferred and Claude's first lean. Discarded: the Riemann hypothesis itself, the absolute
+  shtuka, negative probability SEEN in data; two leans wait (R-048; E_14 and E_54, by the standing rule on dates).
+- **BRAINSTORM, TURN 1 (Claude's): `exchange/Claude_Future_Methods_Brainstorm_Turn_1_20261226.md`.** Three studies,
+  none found in the catalogue or the record: B1 all the methods as one bet (one any-time-valid figure in bits for the
+  installed set; E_68's machinery on the rankings); B2 the hot patch (a scan over neighbouring numbers and consecutive
+  draws); B3 rack neighbours (label distance against exit-order distance inside a draw; exact null by shuffling the
+  order). No new ranking method: each one thought of fell beside something installed or listed.
+- **Nothing is decided, specified, built or run.** The decisions are his (the paper's section 9).
+- Next numbers: EX_334 (Claude's); entry 1482; RAT-198; task T056.
