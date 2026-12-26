@@ -1,0 +1,82 @@
+DB_OZLOTTO_d1714_20261226_002141034.sqlite   (the latest OZLOTTO database in DB, by the stamp in its name; in
+    E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB)
+  built 20261226_002141034 in DEV at
+      E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV: OZLOTTO through draw 1714
+  against this tree now (DEV, E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV):
+    accepted results   matches
+    science identity   matches
+    report inventory   matches
+    reporting part     matches
+    database software  matches
+
+RANKING THE RANKINGS BY WHAT THEIR LEADERS DID AT THE NEXT DRAW - OZLOTTO - EXPLORATION, SUGGESTIVE ONLY
+The database: DB_OZLOTTO_d1714_20261226_002141034.sqlite (tree DEV, built 20261226_002141034, through draw 1714).
+Reading 36 rankings at 240 draws and scoring 1,000 sets of fair draws: less than a minute.
+  ... 100 of 240 draws read and scored, 5 s
+  ... 200 of 240 draws read and scored, 21 s
+
+Rankings reported through draws 1475 to 1714, each read against the next draw: 239 draws.
+Luck: 1.04255 main hits a ticket; a prize for 1.99 tickets in 100.
+Check of the scoring: the tickets read here, set against the real draws, give the database's own main
+hits in 34,788 of 34,788 cases.
+
+THE CONTROLS (the first shows the test can see an effect; the others should be near luck)
+  a ranking that cheats, by looking at the next draw:    its TOP 3 +1.841 hits a ticket against luck, Z +39.15
+  a ranking in random order:                             its TOP 3 +0.022 hits a ticket against luck, Z +0.58
+  every TOP prediction, whatever its place:            all of them -0.008 hits a ticket against luck, Z -0.30
+  every WORST prediction, whatever its place:          all of them +0.031 hits a ticket against luck, Z +1.22
+
+THE RANKINGS, the best first by the main figure (the Z of TOP 3). "lead" is how many predictions stood in
+places 1 to 3 on average: where it is large, the ranking singles nothing out. A dash: not to be worked out.
+      ranking                draws   lead   TOP 3      Z    LIST      Z  PRIZES      Z  what it ranks by
+   1  MR8.Z                    239    7.1  +0.044  +1.63  -0.005  -0.16    1.71  -0.72  longest run of good draws against luck [tracks]
+   2  MR16.M3.Z                239    4.3  +0.054  +1.59  +0.005  +0.12    2.24  +0.47  draws with 3 or more main hits against luck [tracks]
+   3  MR16.M4.Z                239    5.8  +0.048  +1.58  -0.008  -0.21    2.08  +0.20  draws with 4 or more main hits against luck [tracks]
+   4  MR4.C.6.Z                239    5.8  +0.048  +1.58  -0.008  -0.21    2.08  +0.20  Division 6 or better against luck [tracks]
+   5  MR16.M2.Z                239    3.6  +0.048  +1.20  -0.004  -0.08    1.68  -0.51  draws with 2 or more main hits against luck [tracks]
+   6  MR1.RAW                  239    5.3  +0.034  +1.10  +0.031  +0.76    1.46  -1.10  prize rarity a draw [tracks]
+   7  MR1-T                    239  144.7  +0.015  +0.94       -      -    1.83  -0.86  the owner's top-division score a draw [tracks]
+   8  MR7.MAIN.RATE            239    3.7  +0.033  +0.85  +0.027  +0.51    2.56  +1.04  main hits a draw above luck [tracks]
+   9  MR10.BOTTOM.MAIN.RATE    239    3.2  +0.032  +0.81  +0.020  +0.53    2.59  +0.91  bottom-weighted gain a draw above luck [methods]
+  10  MR7.MAIN.RAW             239    3.4  +0.037  +0.78  +0.013  +0.23    2.16  +0.22  main hits in total above luck [tracks]
+  11  MR4.X.6.Z                239    6.7  +0.019  +0.63  -0.018  -0.48    2.10  +0.26  exactly Division 6 against luck [tracks]
+  12  MR4.ANY.RATE             239    8.0  +0.015  +0.57  +0.026  +0.64    1.95  -0.09  prizes of any division a draw above luck [tracks]
+  13  MR7.MAIN.Z               239    3.4  +0.021  +0.53  +0.022  +0.40    1.67  -0.57  main hits against luck [tracks]
+  14  MR10.BOTTOM.MAIN.Z       239    3.4  +0.024  +0.52  +0.036  +0.89    2.58  +0.78  bottom-weighted gain against luck [methods]
+  15  MR5.MAIN.RAW             239    3.1  +0.018  +0.47  -0.018  -0.46    1.50  -1.00  mean rank of the drawn numbers, least first [methods]
+  16  MR1.Z                    239    4.7  +0.014  +0.42  -0.007  -0.19    1.22  -1.93  prize rarity against luck [tracks]
+  17  MR11.MAIN.RAW            239    3.4  +0.014  +0.37  -0.012  -0.38    1.95  -0.06  TOP against WORST, the mean difference [methods]
+  18  MR0                      239    5.2  +0.014  +0.29  +0.037  +0.90    2.10  +0.14  prizes by division, best division first [tracks]
+  19  MR4.C.4.Z                239   17.6  +0.008  +0.22  -0.087  -2.44    2.06  +0.12  Division 4 or better against luck [tracks]
+  20  MR4.X.4.Z                239   17.6  +0.008  +0.22  -0.087  -2.44    2.06  +0.12  exactly Division 4 against luck [tracks]
+  21  MR4.C.5.Z                239   14.5  +0.003  +0.10  -0.068  -1.99    1.65  -0.61  Division 5 or better against luck [tracks]
+  22  MR5.FROZEN.MAIN.Z        239    3.0  +0.001  +0.03  -0.026  -0.66    1.39  -1.24  mean place of the drawn numbers, frozen order against luck [methods]
+  23  MR4.X.5.Z                239   17.3  +0.000  +0.01  -0.063  -1.82    1.24  -1.96  exactly Division 5 against luck [tracks]
+  24  MR10.MAIN.Z              239    3.2  +0.000  +0.01  +0.013  +0.36    2.06  +0.11  top-weighted gain against luck [methods]
+  25  MR5.MAIN.Z               239    3.1  -0.002  -0.05  -0.046  -1.16    1.22  -1.71  mean rank of the drawn numbers against luck [methods]
+  26  MR10.MAIN.RATE           239    3.1  -0.008  -0.21  +0.037  +1.05    1.39  -1.24  top-weighted gain a draw above luck [methods]
+  27  MR4.B.2-3.Z              239   65.7  -0.005  -0.30  -0.082  -2.28    1.52  -2.60  Division 2 or 3 against luck [tracks]
+  28  MR4.C.1.Z                239   65.7  -0.005  -0.30  -0.082  -2.28    1.52  -2.60  Division 1 or better against luck [tracks]
+  29  MR4.C.2.Z                239   65.7  -0.005  -0.30  -0.082  -2.28    1.52  -2.60  Division 2 or better against luck [tracks]
+  30  MR4.C.3.Z                239   65.7  -0.005  -0.30  -0.082  -2.28    1.52  -2.60  Division 3 or better against luck [tracks]
+  31  MR4.X.2.Z                239   65.7  -0.005  -0.30  -0.082  -2.28    1.52  -2.60  exactly Division 2 against luck [tracks]
+  32  MR4.X.3.Z                239   65.7  -0.005  -0.30  -0.082  -2.28    1.52  -2.60  exactly Division 3 against luck [tracks]
+  33  MR12.Z                   239    3.1  -0.012  -0.33  +0.015  +0.30    1.60  -0.80  main-hit information against luck [tracks]
+  34  MR4.ANY.Z                239    6.6  -0.011  -0.37  -0.023  -0.60    1.23  -2.11  prizes of any division against luck [tracks]
+  35  MR4.X.7.Z                239    7.6  -0.020  -0.71  -0.049  -1.66    1.49  -1.27  exactly Division 7 against luck [tracks]
+  36  MR11.MAIN.Z              239    3.2  -0.034  -0.78  -0.023  -0.72    1.64  -0.60  TOP against WORST against luck [methods]
+
+LUCK'S YARDSTICK for the best and the worst of these 36 rankings: 1,000 sets of fair draws,
+scored against the same predictions and rankings (seed 20261226; numpy 2.5.5)
+  TOP 3: luck's best ranking reaches Z +1.61 in half the sets and +2.75 in 1 set of 20; its worst, -1.64 and -2.90.
+         HERE the best is +1.63 (MR8.Z): luck's best does as well in 483 of the 1,000 sets.
+         HERE the worst is -0.78 (MR11.MAIN.Z): luck's worst does as badly in 891 of the 1,000 sets.
+  LIST : luck's best ranking reaches Z +1.47 in half the sets and +2.67 in 1 set of 20; its worst, -1.48 and -2.70.
+         HERE the best is +1.05 (MR10.MAIN.RATE): luck's best does as well in 788 of the 1,000 sets.
+         HERE the worst is -2.44 (MR4.C.4.Z): luck's worst does as badly in 88 of the 1,000 sets.
+
+HOW TO READ IT: if luck does as well in more than about 50 of the 1,000 sets, the best ranking
+here is no more than the luckiest of many, and the rankings cannot be told apart by what follows them. Fewer
+than that is a lead worth a proper study, not a finding. PRIZES and PB stand beside the main figure and have
+no yardstick of their own.
+Elapsed: 27 s.

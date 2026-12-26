@@ -1,6 +1,6 @@
 """EXPLORATION (R-052 stage 7): do the leaders of each ranking hit more AT THE NEXT DRAW than luck gives?
 
-Run it from the DB folder of a tree, one game at a time (less than a minute each; it says what it is doing):
+Run it from the DB folder of a tree, one game at a time (a minute or two each; it says what it is doing):
     DB_PYTHON.bat <this file> POWERBALL
     DB_PYTHON.bat <this file> OZLOTTO
 It opens the game's latest database read-only, changes nothing and writes no file: it prints.
@@ -119,8 +119,8 @@ def main(word: str) -> int:
     say()
     say(f'RANKING THE RANKINGS BY WHAT THEIR LEADERS DID AT THE NEXT DRAW - {game} - EXPLORATION, SUGGESTIVE ONLY')
     say(f'The database: {file_name} (tree {role}, built {stamp}, through draw {last}).')
-    say(f'Reading {len(sorts)} rankings at {len(draws)} draws and scoring {SETS:,} sets of fair draws: less than a '
-        f'minute.')
+    say(f'Reading {len(sorts)} rankings at {len(draws)} draws and scoring {SETS:,} sets of fair draws: a minute '
+        f'or two.')
 
     chance = numpy.random.default_rng(SEED)
     seen = {name: [[] for _ in sorts] for name in ('top', 'list', 'prize', 'second', 'lead')}
