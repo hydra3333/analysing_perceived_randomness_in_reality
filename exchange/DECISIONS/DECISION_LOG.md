@@ -32951,3 +32951,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   priorities C to "considered but discarded". Recommended: yes to all four.
 - No real draw was read; nothing is built or run.
 - Next numbers: EX_334 (Claude's); entry 1502; RAT-200; task T056.
+
+## 1502. H-1 v142, THE CLAUDE WEB CHAT'S HANDOVER; THE REVIEWER'S H-2 v150 RECORDED (27 December 2026)
+
+- **H-1 v142** (`doc/HANDOVER/Claude_Primary_Handover_H1_v142.md`, SHA-256
+  `996442734067c18237f6aeab84be37244d7557006fe5a77473aac3f11e62fa0f`) and its introductory blurb beside it (SHA-256
+  `bc28b03abeb5a0acaf4899ba6786a089a79b9fc5f3265a136b49d30a9443a65e`): H-1 v141 with section 6ZQ written afresh, since
+  it still told of the line-ups the owner dropped (entry 1498). Made by
+  `exchange/CLAUDE_WEB_TOOLS/h1v142/make_h1_v142.py`. Ratified as committed under RAT-153. H-1 v141 is history.
+- **The reviewer's H-2 v150 recorded** (`4cd80d86`, `d6f82a0c`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v150_20261227.md` (SHA-256
+  `9b29e63eaa2c22301b1b866c67f0930bce4a8de2a346453da1cd666b8b55ddfa`) and its blurb beside it (SHA-256
+  `5eb0f55d8b593eaf5f2c150c106a6e275b4f3cf080ad22d77055effa0d176da3`). It agrees with entry 1501.
+- **NEXT:** the owner's answers A to D (the joint paper's section 8), the GO to build the viewer among them.
+- Next numbers: EX_334 (Claude's); entry 1503; RAT-200; task T056.
