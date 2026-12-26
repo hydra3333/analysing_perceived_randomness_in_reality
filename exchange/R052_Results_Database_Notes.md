@@ -472,7 +472,7 @@ nothing is authorised by being listed. The model column is Claude's planning not
 | 4. Build and review: DONE | On GO: the facility, any installer change, manual, examples, tests | The code review | Opus |
 | 5. DEV trial: DONE | On GO: real evidence; the in-memory clone; research tables kept | His judgment: usable | Opus |
 | 6. Release: DONE | On GO: QA first, then each PROD; shown working on both PCs | It is in every tree | Opus |
-| 7. First investigations: NEXT, on his word | Choosing three, and whatever else he asks | His reading of each | Fable |
+| 7. First investigations: BEGUN | Choosing three, and whatever else he asks | His reading of each | Fable |
 
 **What each stage holds.**
 - **1. Coverage (now).** `exchange/Claude_R052_Field_Inventory_And_Coverage_v0_5_20261222.md`
@@ -513,6 +513,8 @@ nothing is authorised by being listed. The model column is Claude's planning not
   study. Deciding what the database holds commissions no study.
   **At its start (the reviewer, 26 December 2026; entry 1468):** ask the owner, once, whether any one-line description
   of a table or view is to be put in plainer words now that he uses them. None is known to be wrong.
+  **(Asked on 26 December 2026, entry 1473; stage 7 began that day with a first look at his own question, which
+  ranking's leaders do best at the next draw.)**
 
 **Agreed between the AIs:** the count stays a separate small stage; the two design papers go together with the model
 leading.

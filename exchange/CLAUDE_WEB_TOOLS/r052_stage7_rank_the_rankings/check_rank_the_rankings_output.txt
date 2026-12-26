@@ -1,0 +1,18 @@
+MR7.MAIN.Z       worked again: 129  3.6  -0.046  -0.96  -0.177  -2.05  1.19
+                 as printed:   129  3.6  -0.046  -0.96  -0.177  -2.05  1.19   the same
+MR0              worked again: 129  4.2  -0.013  -0.24  -0.028  -0.32  3.88
+                 as printed:   129  4.2  -0.013  -0.24  -0.028  -0.32  3.88   the same
+MR5.MAIN.Z       worked again: 129  3.4  -0.087  -1.33  -0.047  -0.63  1.74
+                 as printed:   129  3.4  -0.087  -1.33  -0.047  -0.63  1.74   the same
+MR11.MAIN.RAW    worked again: 129  3.4  +0.017  +0.25  +0.010  +0.15  3.17
+                 as printed:   129  3.4  +0.017  +0.25  +0.010  +0.15  3.17   the same
+ALL FOUR THE SAME
+MR7.MAIN.Z       worked again: 109  2.1  +0.000  +0.00  -0.161  -1.11  2.29
+                 as printed:   109  2.1  +0.000  +0.00  -0.161  -1.11  2.29   the same
+MR0              worked again: 109  2.3  -0.004  -0.07  +0.088  +0.67  2.29
+                 as printed:   109  2.3  -0.004  -0.07  +0.088  +0.67  2.29   the same
+MR5.MAIN.Z       worked again: 109  1.1  -0.064  -0.82  -0.100  -0.20  0.92
+                 as printed:   109  1.1  -0.064  -0.82  -0.100  -0.20  0.92   the same
+MR11.MAIN.RAW    worked again: 109  1.1  -0.062  -0.79  +0.228  +0.62  0.92
+                 as printed:   109  1.1  -0.062  -0.79  +0.228  +0.62  0.92   the same
+ALL FOUR THE SAME

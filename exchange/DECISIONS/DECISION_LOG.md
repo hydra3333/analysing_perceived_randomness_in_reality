@@ -32211,3 +32211,41 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   roadmap, the reminders and the third step sheet say that stage 6 is done.
 - **NEXT: stage 7, the first investigations, on the owner's word** (the notes, section 0.9).
 - Next numbers: EX_334 (Claude's); entry 1473; RAT-198; task T056.
+
+## 1473. STAGE 7 BEGUN AT THE OWNER'S DIRECTION: A FIRST LOOK, RANKING THE RANKINGS BY THE NEXT DRAW (26 December 2026)
+
+- **HIS WORDS.** 12:20: "Without going overboard: we have a number of measures and many of them, yield different
+  rankings, is there some accepted principle or perhaps statistical maths used to rank the ranking methods ?" 12:21,
+  to Claude's answer (proper scores; repeatability; planted effects; duplication): "I would want to base it on actual
+  performance in our database". 12:23: "yes this is what we expect, we are looking to see if anything differs to that
+  and increases the probability of predictions ... looking is the key, if we do nto look we do not fund the unexpected
+  (null is still a very acceptable answer)". 12:24, to the choice of what counts as doing better at the next draw (A,
+  main numbers hit; B, prizes; C, both): "both a and b".
+- **So R-052's stage 7, the first investigations, is begun.** He gave no "go" in those words; this is his direction of
+  what to look at, recorded as such. It is EXPLORATION: what it finds is suggestive, a lead and never a result.
+- **THE RULE, written before any result was looked at** (it heads the program,
+  `exchange/CLAUDE_WEB_TOOLS/r052_stage7_rank_the_rankings/rank_the_rankings.py`): for each ranking the reports make
+  (55 in Powerball, 36 in Oz Lotto) and each draw D with its report, take the ranking as REPORTED THROUGH D and look at
+  draw D + 1 alone. **The main figure, TOP 3:** the main numbers hit at D + 1 by the predictions in places 1 to 3 at D,
+  a ticket, less luck's figure, averaged over the draws, with its Z. **Beside it:** PRIZES, any division won at D + 1
+  by the same leaders, beside luck's figure. **Luck's yardstick:** the next draw replaced by fair numbers taken at
+  random, 1,000 times, the same predictions and rankings scored, the best and worst Z of all the rankings noted: how
+  far luck alone carries the best of many. One game at a time; the draw number the only order.
+- **DIFFERENCES FROM WHAT HE WAS SHOWN OR CHOSE, each Claude's, for him to overrule:**
+  1. Claude's option A said "the TOP prediction". A ranking of tracks lists TOP and WORST predictions alike, so its
+     leaders are taken as it gives them, whichever kind; a ranking of whole methods is read by each method's TOP one.
+  2. Two figures stand beside the two he chose, for reading only: LIST (the same hits over the whole list, top less
+     bottom) and, in Powerball, PB (the Powerball hit by the same leaders), so that a ranking of Powerball figures is
+     not judged on main numbers alone.
+  3. Four control lines: a ranking that cheats by looking at the next draw (it must show a large effect), a ranking in
+     random order, and every TOP and every WORST prediction whatever its place.
+- **Tried on invented draws only** (two scratch databases of 25 December; outputs beside the program): the cheat shows
+  +1.68 hits a ticket (Z +23), the random order nothing, and no ranking passes luck's yardstick, as invented fair draws
+  should give. A second, separate working of four rankings by plain SQL and Python's statistics module gives the same
+  figures (`check_rank_the_rankings.py` and its output). **Claude has not read his real results:** they are not in
+  the repository's clone. The design was made in a session that reported Fable 5.2.
+- **THE DEFINITE POINT OF ENTRY 1468, MET:** at the start of stage 7 he was asked, once, whether any table's or view's
+  one-line description is to be put in plainer words. His answer is awaited; none is known to be wrong.
+- **NEXT, HIS:** in DEV's `DB` folder, `DB_PYTHON.bat` with that program for POWERBALL and for OZLOTTO (less than a
+  minute each; read-only; it writes nothing), and the two outputs sent. Then Claude reads them with him.
+- Next numbers: EX_334 (Claude's); entry 1474; RAT-198; task T056.

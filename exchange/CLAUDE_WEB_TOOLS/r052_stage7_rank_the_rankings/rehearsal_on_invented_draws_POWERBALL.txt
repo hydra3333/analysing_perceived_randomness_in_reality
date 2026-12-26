@@ -1,0 +1,99 @@
+DB_POWERBALL_d1274_20261225_172720225.sqlite   (the latest POWERBALL database in DB, by the stamp in its name; in
+    /tmp/t5/full_DEV/DB)
+  built 20261225_172720225 in DEV at /tmp/t5/full_DEV: POWERBALL through draw 1274
+  against this tree now (DEV, /tmp/t5/full_DEV):
+    accepted results   matches
+    science identity   matches
+    report inventory   matches
+    reporting part     matches
+    database software  matches
+
+RANKING THE RANKINGS BY WHAT THEIR LEADERS DID AT THE NEXT DRAW - POWERBALL - EXPLORATION, SUGGESTIVE ONLY
+The database: DB_POWERBALL_d1274_20261225_172720225.sqlite (tree DEV, built 20261225_172720225, through draw 1274).
+Reading 55 rankings at 130 draws and scoring 1,000 sets of fair draws: less than a minute.
+  ... 100 of 130 draws read and scored, 2 s
+
+Rankings reported through draws 1145 to 1274, each read against the next draw: 129 draws.
+Luck: 1.4 main hits a ticket; a prize for 2.27 tickets in 100; the Powerball for 5.00 in 100.
+Check of the scoring: the tickets read here, set against the real draws, give the database's own main
+hits in 11,930 of 11,930 cases.
+
+THE CONTROLS (the first shows the test can see an effect; the others should be near luck)
+  a ranking that cheats, by looking at the next draw:    its TOP 3 +1.682 hits a ticket against luck, Z +23.41
+  a ranking in random order:                             its TOP 3 -0.036 hits a ticket against luck, Z -0.69
+  every TOP prediction, whatever its place:            all of them -0.011 hits a ticket against luck, Z -0.19
+  every WORST prediction, whatever its place:          all of them -0.011 hits a ticket against luck, Z -0.22
+
+THE RANKINGS, the best first by the main figure (the Z of TOP 3). "lead" is how many predictions stood in
+places 1 to 3 on average: where it is large, the ranking singles nothing out. A dash: not to be worked out.
+      ranking                draws   lead   TOP 3      Z    LIST      Z  PRIZES      Z     PB      Z  what it ranks by
+   1  MR10.BOTTOM.MAIN.Z       129    3.2  +0.050  +0.65  +0.001  +0.01    3.36  +0.94   5.41  +0.31  bottom-weighted gain against luck [methods]
+   2  MR10.BOTTOM.PB.Z         129    3.3  +0.044  +0.63  +0.084  +1.23    3.36  +1.06   5.17  +0.14  bottom-weighted gain, the Powerball against luck [methods]
+   3  MR11.PB.Z                129    4.6  +0.035  +0.49  +0.051  +1.03    2.65  +0.42   4.64  -0.27  TOP against WORST, the Powerball against luck [methods]
+   4  MR4.ANY.Z                129    6.0  +0.014  +0.30  -0.004  -0.05    2.63  +0.46   4.52  -0.49  prizes of any division against luck [tracks]
+   5  MR11.MAIN.RAW            129    3.4  +0.017  +0.25  +0.010  +0.15    3.17  +0.87   4.29  -0.57  TOP against WORST, the mean difference [methods]
+   6  MR4.X.7.Z                129   14.9  +0.007  +0.19  +0.103  +1.75    3.26  +1.29   5.35  +0.38  exactly Division 7 against luck [tracks]
+   7  MR5.FROZEN.PB.Z          129    3.2  +0.009  +0.14  -0.000  -0.01    2.26  -0.01   4.68  -0.24  mean place of the drawn numbers, frozen order, the Powerball against luck [methods]
+   8  MR16.M4.Z                129    6.2  +0.006  +0.10  -0.036  -0.27    2.79  +0.59   4.32  -0.68  draws with 4 or more main hits against luck [tracks]
+   9  MR4.C.7.Z                129   14.8  +0.004  +0.10  +0.093  +1.56    3.87  +1.92   5.65  +0.70  Division 7 or better against luck [tracks]
+  10  MR4.X.9.Z                129    7.7  +0.001  +0.03  -0.015  -0.28    2.32  +0.08   4.15  -1.07  exactly Division 9 against luck [tracks]
+  11  MR10.BOTTOM.MAIN.RATE    129    3.2  +0.001  +0.01  +0.022  +0.35    2.58  +0.29   4.90  -0.08  bottom-weighted gain a draw above luck [methods]
+  12  MR7.PB.Z                 129    7.0  +0.000  +0.01  +0.035  +0.56    2.35  +0.12   3.78  -1.45  Powerball hits against luck [tracks]
+  13  MR4.B.2-3.Z              129   59.8  -0.001  -0.03  +0.101  +1.63    2.23  -0.09   4.74  -0.47  Division 2 or 3 against luck [tracks]
+  14  MR4.C.1.Z                129   59.8  -0.001  -0.03  +0.101  +1.63    2.23  -0.09   4.74  -0.47  Division 1 or better against luck [tracks]
+  15  MR4.C.2.Z                129   59.8  -0.001  -0.03  +0.101  +1.63    2.23  -0.09   4.74  -0.47  Division 2 or better against luck [tracks]
+  16  MR4.C.3.Z                129   59.8  -0.001  -0.03  +0.101  +1.63    2.23  -0.09   4.74  -0.47  Division 3 or better against luck [tracks]
+  17  MR4.C.4.Z                129   59.8  -0.001  -0.03  +0.101  +1.63    2.23  -0.09   4.74  -0.47  Division 4 or better against luck [tracks]
+  18  MR4.C.5.Z                129   59.8  -0.001  -0.03  +0.101  +1.63    2.23  -0.09   4.74  -0.47  Division 5 or better against luck [tracks]
+  19  MR4.X.2.Z                129   59.8  -0.001  -0.03  +0.101  +1.63    2.23  -0.09   4.74  -0.47  exactly Division 2 against luck [tracks]
+  20  MR4.X.3.Z                129   59.8  -0.001  -0.03  +0.101  +1.63    2.23  -0.09   4.74  -0.47  exactly Division 3 against luck [tracks]
+  21  MR4.X.4.Z                129   59.8  -0.001  -0.03  +0.101  +1.63    2.23  -0.09   4.74  -0.47  exactly Division 4 against luck [tracks]
+  22  MR4.X.5.Z                129   59.8  -0.001  -0.03  +0.101  +1.63    2.23  -0.09   4.74  -0.47  exactly Division 5 against luck [tracks]
+  23  MR7.PB.RAW               129    6.4  -0.006  -0.11  +0.040  +0.63    2.49  +0.32   3.92  -1.12  Powerball hits in total above luck [tracks]
+  24  MR10.BOTTOM.PB.RATE      129    3.3  -0.013  -0.18  +0.082  +1.27    2.74  +0.49   4.81  -0.17  bottom-weighted gain, the Powerball a draw above luck [methods]
+  25  MR0                      129    4.2  -0.013  -0.24  -0.028  -0.32    3.88  +1.64   5.47  +0.41  prizes by division, best division first [tracks]
+  26  MR4.ANY.RATE             129    7.9  -0.014  -0.32  -0.027  -0.32    2.65  +0.54   4.44  -0.64  prizes of any division a draw above luck [tracks]
+  27  MR1.RAW                  129    4.5  -0.018  -0.36  -0.020  -0.22    2.89  +0.74   5.02  +0.02  prize rarity a draw [tracks]
+  28  MR4.X.8.Z                129    5.5  -0.020  -0.37  +0.024  +0.27    2.04  -0.35   4.29  -0.68  exactly Division 8 against luck [tracks]
+  29  MR1-T                    129   91.0  -0.011  -0.40       -      -    2.36  +0.20   4.74  -0.46  the owner's top-division score a draw [tracks]
+  30  MR1.Z                    129    4.3  -0.026  -0.50  -0.003  -0.04    2.64  +0.45   4.71  -0.29  prize rarity against luck [tracks]
+  31  MR5.PB.RAW               129    3.6  -0.036  -0.51  -0.068  -1.08    1.71  -0.61   4.22  -0.60  mean rank of the drawn numbers, the Powerball, least first [methods]
+  32  MR7.PB.RATE              129    8.9  -0.022  -0.52  -0.005  -0.08    2.22  -0.08   3.87  -1.31  Powerball hits a draw above luck [tracks]
+  33  MR10.PB.Z                129    3.5  -0.036  -0.54  -0.061  -0.93    2.07  -0.26   4.47  -0.47  top-weighted gain, the Powerball against luck [methods]
+  34  MR4.C.8.Z                129    5.2  -0.033  -0.62  +0.028  +0.33    2.26  -0.02   4.34  -0.68  Division 8 or better against luck [tracks]
+  35  MR10.MAIN.RATE           129    3.3  -0.045  -0.67  -0.038  -0.51    1.55  -1.00   3.45  -1.52  top-weighted gain a draw above luck [methods]
+  36  MR4.C.6.Z                129   23.8  -0.026  -0.68  +0.090  +1.42    2.76  +0.73   5.01  +0.02  Division 6 or better against luck [tracks]
+  37  MR4.X.6.Z                129   23.8  -0.026  -0.68  +0.090  +1.42    2.76  +0.73   5.01  +0.02  exactly Division 6 against luck [tracks]
+  38  MR5.PB.Z                 129    3.5  -0.052  -0.72  -0.076  -1.17    1.55  -0.89   4.12  -0.72  mean rank of the drawn numbers, the Powerball against luck [methods]
+  39  MR10.MAIN.Z              129    3.3  -0.054  -0.79  -0.017  -0.24    2.58  +0.36   4.48  -0.46  top-weighted gain against luck [methods]
+  40  MR7.MAIN.RATE            129    3.9  -0.040  -0.79  -0.178  -2.05    1.91  -0.48   3.86  -1.10  main hits a draw above luck [tracks]
+  41  MR11.MAIN.Z              129    3.4  -0.057  -0.88  +0.018  +0.30    3.10  +0.76   3.81  -1.04  TOP against WORST against luck [methods]
+  42  MR5.MAIN.RAW             129    3.4  -0.061  -0.91  -0.053  -0.70    1.74  -0.64   3.06  -2.00  mean rank of the drawn numbers, least first [methods]
+  43  MR17.EQ.RAW              129    3.4  -0.047  -0.94  -0.077  -1.09    1.83  -0.69   3.37  -1.73  the equal-say score E [tracks]
+  44  MR10.PB.RATE             129    3.5  -0.063  -0.95  -0.056  -0.84    2.07  -0.26   4.55  -0.37  top-weighted gain, the Powerball a draw above luck [methods]
+  45  MR7.MAIN.Z               129    3.6  -0.046  -0.96  -0.177  -2.05    1.19  -1.96   2.72  -2.90  main hits against luck [tracks]
+  46  MR17.EQ.Z                129    3.4  -0.048  -0.97  -0.071  -1.00    1.83  -0.69   3.37  -1.73  both barrels with an equal say against luck [tracks]
+  47  MR16.M2.Z                129    3.9  -0.052  -0.98  -0.093  -0.91    1.56  -0.99   3.93  -0.91  draws with 2 or more main hits against luck [tracks]
+  48  MR7.MAIN.RAW             129    3.5  -0.052  -1.01  -0.172  -2.01    1.47  -1.29   2.94  -2.53  main hits in total above luck [tracks]
+  49  MR5.FROZEN.MAIN.Z        129    3.1  -0.069  -1.03  +0.008  +0.11    2.58  +0.31   3.10  -1.78  mean place of the drawn numbers, frozen order against luck [methods]
+  50  MR17.SUM.RATE            129    3.8  -0.056  -1.16  -0.161  -1.92    1.74  -0.84   4.10  -0.95  whole-ticket hits a draw above luck [tracks]
+  51  MR16.M3.Z                129    4.0  -0.071  -1.23  -0.069  -0.80    0.87  -3.65   2.70  -3.02  draws with 3 or more main hits against luck [tracks]
+  52  MR8.Z                    129    6.3  -0.070  -1.27  -0.060  -0.61    2.00  -0.43   3.30  -2.20  longest run of good draws against luck [tracks]
+  53  MR17.SUM.Z               129    3.6  -0.062  -1.31  -0.158  -1.90    1.68  -0.96   4.07  -0.92  whole-ticket hits against luck [tracks]
+  54  MR5.MAIN.Z               129    3.4  -0.087  -1.33  -0.047  -0.63    1.74  -0.64   3.13  -1.91  mean rank of the drawn numbers against luck [methods]
+  55  MR12.Z                   129    3.1  -0.114  -1.97  -0.132  -1.56    2.07  -0.29   3.29  -1.96  main-hit information against luck [tracks]
+
+LUCK'S YARDSTICK for the best and the worst of these 55 rankings: 1,000 sets of fair draws,
+scored against the same predictions and rankings (seed 20261226; numpy 2.5.3)
+  TOP 3: luck's best ranking reaches Z +1.62 in half the sets and +2.93 in 1 set of 20; its worst, -1.68 and -2.92.
+         HERE the best is +0.65 (MR10.BOTTOM.MAIN.Z): luck's best does as well in 915 of the 1,000 sets.
+         HERE the worst is -1.97 (MR12.Z): luck's worst does as badly in 323 of the 1,000 sets.
+  LIST : luck's best ranking reaches Z +1.77 in half the sets and +2.92 in 1 set of 20; its worst, -1.77 and -2.96.
+         HERE the best is +1.75 (MR4.X.7.Z): luck's best does as well in 515 of the 1,000 sets.
+         HERE the worst is -2.05 (MR7.MAIN.RATE): luck's worst does as badly in 332 of the 1,000 sets.
+
+HOW TO READ IT: if luck does as well in more than about 50 of the 1,000 sets, the best ranking
+here is no more than the luckiest of many, and the rankings cannot be told apart by what follows them. Fewer
+than that is a lead worth a proper study, not a finding. PRIZES and PB stand beside the main figure and have
+no yardstick of their own.
+Elapsed: 3 s.
