@@ -67,16 +67,11 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   are now `exchange/Future_Methods_Plan_And_Lists_v0_6_20261227.md`, and THE VIEWER IS BUILT
   (`exchange/CLAUDE_WEB_TOOLS/mv_viewer/`). The reviewer passed it for the first viewing; its jumping movie, which you
   found, is corrected (entry 1504). NEXT, YOURS: pull, make the two pages again, watch the invented movies, then the
-  first viewing's draws. The later draws are a TEMPORARY reserve, opened once what you saw is discussed. Before that,
-  THE INCOMING LEADS: THE JOINT RECOMMENDATION WAS `exchange/Future_Methods_Plan_And_Lists_v0_4_20261226.md` (entry
-  1486): two more studies (the barrel echo; orders of values that never occur), three leads taken into studies already
-  listed, no further ranking method; YOUR DECISION D (its section 9) IS NEXT, and your yes to the reviewer's one
-  clarification of the rulebook's wording on SQLite's companion files. How it got there: Claude's turn 1 is
-  `exchange/Claude_Incoming_Leads_Placement_Turn_1_20261226.md`; the reviewer's turn next (it has not read v0.2 or
-  v0.3 yet), then a joint recommendation to you. After that: your image-diffusion idea (v0.3's section 7.4). THE
-  RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485 and 1487): a task may copy DEV's databases into
-  scratch by reading instead of building them again; pull to put it in force. Then QA's screen of the release; your
-  answer on plainer descriptions; and "blurb now" when you want the reviewer to
+  first viewing's draws. The later draws are a TEMPORARY reserve, opened once what you saw is discussed. The incoming
+  leads are settled (entries 1486 to 1494; the lists v0.6 hold the result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198
+  and RAT-199, entries 1485 and 1487): a task may copy DEV's databases into scratch by reading instead of building
+  them again; pull to put it in force. Then QA's screen of the release; your answer on plainer descriptions; and
+  "blurb now" when you want the reviewer to
   read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
