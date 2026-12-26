@@ -32567,3 +32567,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   six discarded. The lists were shown to him in full in the chat.
 - **STILL HIS:** yes to the lists as a whole. **THE REVIEWER** has read neither v0.2 nor v0.3 (no blurb yet).
 - Next numbers: EX_334 (Claude's); entry 1484; RAT-198; task T056.
+
+## 1484. THE WORKING LISTS APPROVED; PLACING THE INCOMING LEADS, TURN 1; THE RUNNER AND THE DATABASES (26 December 2026)
+
+- **THE OWNER, 21:10:** "I am happy with those lists." **The lists of**
+  `exchange/Future_Methods_Plan_And_Lists_v0_3_20261226.md` **section 4 are the working lists** (its decision A:
+  yes). "But next I would like you and chatgpt to consider and recommended whether some (if any) in list "4.
+  Incoming, previously deferred, not yet placed" be moved to list 2 or 3; For that I assume 1 to 2 turns and blurbs
+  with a final joint recommendation to me. Also separately your view on whether claude code in VSCODE should/should
+  access the 2x sqlite databases to make investigations (pre-study or pre-developed) etc easier ?"
+- **CLAUDE'S TURN 1 ON THE PLACING: `exchange/Claude_Incoming_Leads_Placement_Turn_1_20261226.md`.** To list 2 as
+  studies of their own: the barrel echo (R-044 idea 8; Powerball only) and the up/down patterns that never occur
+  (the unbuilt part of the owner's Method B, R-001). To list 2 as one line in a study already there: ink and mass
+  (idea 9) in S1's test of the frequencies; the exact form of the binary syndromes (idea 10) in S2; E_32 in B3. To
+  list 3: none. Held for the owner's image-diffusion idea: the space-time block by non-local means (priorities C).
+  The rest stay incoming, each with its reason. Two lines of list 4 corrected: R-001 (it is his Methods A and B; only
+  B's up/down patterns are unbuilt) and E_69 (it is topological data analysis, that is, study S3).
+- **CLAUDE'S VIEW ON THE LOCAL RUNNER AND THE DATABASES (given in the chat; nothing changed by it):** yes in the form
+  the rulebook v0.11 already allows (section 2A item 5 with rule 7(c)): a task file, a scratch tree under
+  `D:\DELETE_ME` built from DEV's data copied by reading, the database built there, and named, committed scripts run
+  by `DB_PYTHON.bat` or `DB_QUERY.bat`, their printed figures in its report. NOT a free session, and not the real
+  trees' databases (rules 5 and 11). Reasons: looks that leave no record spoil every later yardstick; the runner
+  makes no design decisions; the databases hold draw values; a scratch run is a rehearsal and the run that counts is
+  the owner's. Worth it for batches and long runs; for a single look his own two commands are quicker. No change to
+  the rulebook is proposed. The web chat cannot reach his databases, and DEV's results are not in Git.
+- **Nothing is specified, built or run.**
+- Next numbers: EX_334 (Claude's); entry 1485; RAT-198; task T056.

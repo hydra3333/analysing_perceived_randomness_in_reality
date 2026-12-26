@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 26 December 2026, 21:05 (entries 1116 to 1483: seven families released on 14 December; E_73 and
+**Last updated:** 26 December 2026, 21:13 (entries 1116 to 1484: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -56,11 +56,12 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   voices among the 106 methods in each game. THE PLAN AND THE LISTS (entry 1481):
   `exchange/Future_Methods_Plan_And_Lists_v0_1_20261226.md`, the reviewer's positions reconciled, the deferred leads
   listed as incoming. THE BRAINSTORM IS DONE (entry 1482): seven ideas, five kept as studies or parts of studies, no
-  new ranking method; `exchange/Future_Methods_Plan_And_Lists_v0_3_20261226.md` holds the lists with YOUR DECISIONS
-  OF 21:03 (entry 1483): CG2 to be developed; three discards; E_54's wider question kept. NEXT, YOURS: yes to the
-  lists as a whole; then your image-diffusion idea (its section 7.4). THE REVIEWER has not read v0.2 or v0.3 yet.
-  NEXT, CLAUDE'S: the incoming leads placed. Then QA's screen of the release; your answer on plainer descriptions;
-  and "blurb now" when you want the reviewer to
+  new ranking method; `exchange/Future_Methods_Plan_And_Lists_v0_3_20261226.md` holds the lists with YOUR DECISIONS OF
+  21:03 (entry 1483): CG2 to be developed; three discards; E_54's wider question kept. YOU APPROVED THE LISTS (entry
+  1484). THE INCOMING LEADS ARE BEING PLACED in turns: Claude's turn 1 is
+  `exchange/Claude_Incoming_Leads_Placement_Turn_1_20261226.md`; the reviewer's turn next (it has not read v0.2 or
+  v0.3 yet), then a joint recommendation to you. After that: your image-diffusion idea (v0.3's section 7.4). Then QA's
+  screen of the release; your answer on plainer descriptions; and "blurb now" when you want the reviewer to
   read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
@@ -404,4 +405,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1484; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1485; RAT-198; task T056. The decision log's last entry is the authority.
