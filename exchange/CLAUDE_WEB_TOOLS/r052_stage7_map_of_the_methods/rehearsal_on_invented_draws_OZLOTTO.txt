@@ -1,0 +1,35 @@
+DB_OZLOTTO_d1584_20261225_184354219.sqlite   (the latest OZLOTTO database in DB, by the stamp in its name; in
+    /tmp/t5/w_DEV/DB)
+  built 20261225_184354219 in DEV at /tmp/t5/w_DEV: OZLOTTO through draw 1584
+  against this tree now (DEV, /tmp/t5/w_DEV):
+    accepted results   matches
+    science identity   matches
+    report inventory   matches
+    reporting part     matches
+    database software  differs
+
+THE MAP OF THE METHODS - OZLOTTO - predictions against predictions; no result of a draw is used
+The database: DB_OZLOTTO_d1584_20261225_184354219.sqlite. 4 methods; draws 1530 to 1585 (56, the later half); the main barrel, 47 numbers.
+
+1. HOW MANY DIFFERENT THINGS ARE BEING SAID
+   (voices: a crowd of near-copies counts for little more than one, so it falls well below the groups)
+   voices: 2.3 among 4 methods (the shuffled control: 4.0)
+   NEAR-COPY (likeness 0.90 or more):   4 groups, 4 of them one method alone (the control: 4 groups)
+   CLOSE KIN (likeness 0.70 or more):   3 groups, 2 of them one method alone (the control: 4 groups)
+   RELATED   (likeness 0.50 or more):   2 groups, 1 of them one method alone (the control: 4 groups)
+
+2. THE GROUPS AT CLOSE KIN. "counting": how much plain counting gives. "nearest": the likest other method.
+   A minus sign: it is the upside down of the group's first. = marks a near-copy (0.90) of its nearest.
+   GROUP 1: 2 methods of 1 families, mean likeness 0.83
+      E_002/RECUR_MEAN_ALL_V1                  counting +0.05  nearest +0.83  E_002/RECUR_MEAN_LAST8_V1
+      E_002/RECUR_MEAN_LAST8_V1                counting +0.02  nearest +0.83  E_002/RECUR_MEAN_ALL_V1
+
+3. THE METHODS THAT STAND ALONE at close kin, the least like any other first
+      E_001/FULL_HISTORY_RAW_COUNTS_V1         counting +1.00  nearest -0.06  E_002/RECUR_MEDIAN_ALL_V1                E_1 - Historical Appearance Frequency
+      E_002/RECUR_MEDIAN_ALL_V1                counting +0.09  nearest +0.62  E_002/RECUR_MEAN_ALL_V1                  E_2 - Expected Recurrence-Interval Alignment
+
+4. PLAIN COUNTING gives more than half of 1 methods' order, a tenth to a half of 0's, and less than a tenth of 3's.
+
+HOW TO READ IT: a method alike to another is not wrong, and one that stands alone is not better: likeness
+says only whether it adds a different view. Two methods can be alike in one game and apart in the other.
+Worked ON DISK, 0.2 s.

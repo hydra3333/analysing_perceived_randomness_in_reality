@@ -1,0 +1,6 @@
+the same   E_009/EXP_DECAY_37_38_V1 and E_006/BETA_BERNOULLI_DECAY_74_75_V1: +0.96, printed +0.96; counting +0.90, printed +0.90
+the same   E_056/FORTUNES_FULL_MEMORY_V1 and E_056/FORTUNES_DIRECT_V1: -1.00, printed -1.00; counting +0.62, printed +0.62
+the same   E_061/DBB_LABEL_RING_K1_V1 and E_028/SUMMARY_EDGE_B3_V1: -0.16, printed -0.16; counting +0.04, printed +0.04
+the same   E_028/SUMMARY_EDGE_B3_V1 and E_073/DBB_PATH_MEMORY_WAVE_AMP_V1: -0.32, printed -0.32
+the same   E_048/XMAP_E2_C52_V1 and E_046/SMAP_E2_GLOBAL_V1: +0.81, printed +0.81
+the same   E_017/HAZARD_LOGAGE_SIGN_V1 and E_056/FORTUNES_FULL_MEMORY_V1: -0.40, printed -0.40

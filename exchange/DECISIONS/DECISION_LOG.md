@@ -32385,3 +32385,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT, HIS:** pull, and any one command in DEV shows it (`Who_Uses.bat` changes nothing). Then stage 7: what to look
   at next, or a pause.
 - Next numbers: EX_334 (Claude's); entry 1478; RAT-198; task T056.
+
+## 1478. FUTURE METHODS: FIRST A MAP OF WHAT THE 106 COVER, THEN THE HUNT; THE MAP'S PROGRAM (26 December 2026)
+
+- **HIS WORDS.** 14:20: "i'll release now." 14:32: "ok we are now at future methods." To the choice put to him (A, a map
+  of what the 106 methods cover and then a hunt for new ideas in the gaps; B, straight to a parked idea; C, something
+  of his own), 14:46: "yes, map then discard variations of something we already have.  Then hunt. I have a COUPLE OF
+  AREAS TO CONSIDER TOO."
+- **What that decides:** the map; then the ideas that are variations of what is installed are discarded; then a hunt,
+  in which his own areas are considered. **Claude's reading of "discard", said to him:** the PARKED IDEAS (R-042,
+  R-047, R-048, R-050, ideas 7 to 10 of R-040, the catalogue's unbuilt families) that prove to be variations. No
+  installed method is retired by it: near-copies among the 106 are shown to him, and a retirement is his alone. An idea
+  so discarded keeps its place in the record, with the reason (his standing direction against narrowing).
+- **THE RELEASE:** his flags are committed (`7ca343ab`, 14:21): the infrastructure (root files `6041faacccd5...`,
+  installer `f091bc185ed6...`) and the database software (`c887424d3181...`), as told to him beforehand. The release's
+  name and QA's screen have not been seen.
+- **THE MAP'S PROGRAM** (`exchange/CLAUDE_WEB_TOOLS/r052_stage7_map_of_the_methods/map_the_methods.py`; its rule heads
+  it, written before any real figure was seen): it compares predictions with predictions and holds no forecast against
+  its draw's result, so it can say of no method that it is good or bad. Over the later half of the draws, the main
+  barrel: (1) the likeness of every two methods, the mean correlation of their orders of all the numbers, an upside-down
+  copy counting as a copy; (2) groups at three marks, 0.90 near-copy, 0.70 close kin, 0.50 related; (3) how many voices
+  that makes; (4) how much of each method's order three plain counts give (drawn in all; in the last 26; how long
+  since). A control with every method's numbers shuffled.
+- **Tried on invented fair draws** (DEV's whole roster, 66 draws; output beside it): 103 methods placed; 61 groups at
+  close kin, 44 of them one method alone; the control, 103 groups. Six likenesses and three countings worked again by a
+  separate program, the same. How alike two methods are rests on their mathematics more than on the draws, so his own
+  figures may well look like these; not assumed.
+- **NEXT, HIS:** the map in DEV, each game, and the two outputs; and his couple of areas, in any form. Then Claude
+  discards the variations, each with its reason, for his eye; then the hunt, on Fable.
+- Next numbers: EX_334 (Claude's); entry 1479; RAT-198; task T056.
