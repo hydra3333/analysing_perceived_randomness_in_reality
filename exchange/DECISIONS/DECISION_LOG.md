@@ -32593,3 +32593,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the rulebook is proposed. The web chat cannot reach his databases, and DEV's results are not in Git.
 - **Nothing is specified, built or run.**
 - Next numbers: EX_334 (Claude's); entry 1485; RAT-198; task T056.
+
+## 1485. RAT-198: THE LOCAL RUNNER'S RULEBOOK v0.12: A TASK MAY COPY DEV'S DATABASES INTO SCRATCH (26 December 2026)
+
+- **THE OWNER, 21:17,** on Claude's view of entry 1484 (the runner works on the databases only by task file, in a
+  scratch tree, with named scripts): "OK but it can copy databases rather than rebuild them (no need to waste
+  resources to re-do work already done) ?" Claude agreed and named the three places of the rulebook it touches.
+  **21:19: "yes to drafting this as rulebook v0.12 and it is pre ratified".**
+- **RAT-198, the local runner's rulebook v0.12,** installed as `CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md`. v0.11
+  with one addition and nothing else changed:
+  - **Rule 5:** its closing words now say that a task may copy the real DEV tree's results databases into the scratch
+    folder by reading, and that the runner never opens a database where it lies.
+  - **Rule 11:** DEV's results databases (`DB\DB_*.sqlite`) join what may be copied from DEV by reading.
+  - **Section 2A item 3:** a results database of DEV is the file `DB_<GAME>_d<draw>_<stamp>.sqlite` a task names, or
+    the latest of a game by its stamp (the runner may list the names of the `.sqlite` files there, nothing more);
+    copied whole into a scratch tree's `DB` folder and opened only there, by the commands of item 5. A companion
+    file of SQLite beside it means it is being built or is in use: a STOP. No companion file, build report or file
+    of the owner's own in `DB` is copied unless the task names it.
+- **Unchanged:** task files only; named scripts; no free session (`DB_OPEN.bat`, `DB_PYTHON.bat` as item 5 says);
+  nothing of DEV written or run; the real QA and PROD trees and the `T:` and `G:` drives closed; a scratch run is a
+  rehearsal, not a result. `.claude\settings.json` needs no change (it does not speak of the databases).
+- **Why it adds no exposure:** a task could already copy the data a database is built from.
+- **In force for the runner once the owner has pulled it.** A task file written from now checks for
+  `**Version:** v0.12`. The reviewer has not read it; it is short, and is named for its next reading.
+- **Assessed, the handover:** H-1 v139 predates stage 7's first look, R-056, the future-methods lists and this
+  rulebook. A refresh (v140) is due when the placing of the incoming leads has landed; not made now.
+- Next numbers: EX_334 (Claude's); entry 1486; RAT-199; task T056.
