@@ -32544,3 +32544,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NOT YET AGREED:** CG2's place (the reviewer's first preference; Claude proposes incoming with the condition).
 - **Nothing is decided, specified, built or run.**
 - Next numbers: EX_334 (Claude's); entry 1483; RAT-198; task T056.
+
+## 1483. FUTURE METHODS: THE OWNER'S DECISIONS OF 21:03; THE PLAN AND THE LISTS v0.3 (26 December 2026)
+
+- **THE OWNER, 21:03:** "no blurb yet. I think for CG2 we err on the side of unknowing OK-ness in this instance and
+  include it. Yes to discard Three discards both AIs propose. I like the feel of the shape of E54 so far. For my
+  image-diffusion based idea if was to borrow only the formable set of matrices possible in a draw eg 1x47 .. 47x1.
+  before we get to it, I would like to see the lists and set of contents."
+- **DECIDED BY HIM:**
+  - **CG2 (oriented two-step memory) goes on "to be developed",** against Claude's proposal of "incoming, with a
+    condition". No condition is attached; Claude's points stay on record for its specification to weigh.
+  - **Three discards: YES.** E_14 (calendar phase) as written; E_54 as a date-based method; R-048's plain variant
+    (E_78 v0.1 as specified). Each is kept with its reason and what is forgone; R-048's residual question stays
+    incoming.
+  - **E_54's wider question** (a pre-draw outside observable assigned to a draw number) is KEPT, incoming; nothing is
+    fetched or adopted without his approval.
+- **HIS IMAGE-DIFFUSION IDEA, what it borrows:** only the set of layouts of MORPH_SPACETIME_MATRIX_A (the numbers
+  filled row by row into the smallest rectangle that holds them: thirteen shapes for 47 numbers, 1x47 to 47x1). Not
+  its arms; nothing halted is reopened. NOT YET ASSESSED: first he sees the lists.
+- **THE PAPER: `exchange/Future_Methods_Plan_And_Lists_v0_3_20261226.md`** (v0.1 and v0.2 kept unchanged): installed
+  106 methods and one study; seven studies to perform; six to be developed (CG2 the sixth); nineteen incoming lines;
+  six discarded. The lists were shown to him in full in the chat.
+- **STILL HIS:** yes to the lists as a whole. **THE REVIEWER** has read neither v0.2 nor v0.3 (no blurb yet).
+- Next numbers: EX_334 (Claude's); entry 1484; RAT-198; task T056.
