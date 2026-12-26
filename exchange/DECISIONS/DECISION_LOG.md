@@ -32805,3 +32805,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   an empty box ringed by occupied ones gets a second, inner line (a hole); with four side neighbours (b) does not.
 - **K and the margin are Claude's choices for the picture, not the owner's.** Nothing is assessed, designed or run.
 - Next numbers: EX_334 (Claude's); entry 1493; RAT-200; task T056.
+
+## 1493. THE IMAGE-DIFFUSION IDEA: HOLES ARE KEPT (THE OWNER, 26 December 2026, 23:28)
+
+- **The owner:** "I prefer Hole kept: the blob is a ring, like a doughnut. There is an outer line around the four
+  boxes and a second, inner line around the empty middle. Box 13 counts as outside the blob." (The example: boxes 8,
+  12, 14 and 18 occupied, 13 not, on the 7x5 frame.) One rule, for (a) and (b).
+- **What it changes in the picture:** with the settings of entry 1492, (a) kept such a hole and (b) closed it. (b)'s
+  blending K is now 0.7 units (it was 1.5); (a)'s stays 1.5; the margin stays 1.6 in both. Checked
+  (`exchange/CLAUDE_WEB_TOOLS/diffusion_idea/check_holes.py` and its output): the ring of four gives one blob with one
+  hole in both, and boxes touching across a side or a corner still share one blob. The picture: `frames_holes_kept.html`
+  (invented boxes).
+- **The drawn hole in (b) is small** (3.8 square units, of the box's 100; 40.5 in (a)), because (b)'s circles reach
+  into box 13. By his rule the box is outside the blob all the same: the rule is by box, not by the area drawn.
+- Not assessed, designed or run. His next stage is awaited.
+- Next numbers: EX_334 (Claude's); entry 1494; RAT-200; task T056.
