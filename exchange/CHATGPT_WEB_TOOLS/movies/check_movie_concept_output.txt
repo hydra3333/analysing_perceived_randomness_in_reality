@@ -1,0 +1,14 @@
+n=35 visible frames=303 expected TOUCH per fair transition=9.880000
+  expected exposures, state=0 h=0..7  2037.030087 3344.223936 2185.662956 740.301767 135.733203 12.552240 0.490420 0.005389
+  expected exposures, state=1 h=0..6  628.694091 872.738198 469.615003 125.147853 16.784315 1.001679 0.018862
+n=47 visible frames=161 expected TOUCH per fair transition=7.652784
+  expected exposures, state=0 h=0..7  2193.894342 2620.812118 1244.720235 300.040716 38.078545 2.390517 0.063055 0.000471
+  expected exposures, state=1 h=0..6  449.451813 455.357830 178.093083 33.811926 3.154706 0.128984 0.001659
+Equal counts for every label and pair. Mean groups, mean largest
+  parity 0  6.25 1.75
+  parity 1  6.5 1.5
+ABCA weight on B in context average=0.000910 successor average=0.998180
+ACBA weight on B in context average=0.000910 successor average=0.000910
+n=35 exact 180, movie floating mask sizes -> frequency {"190":5,"192":30} box 1 has 192
+n=47 exact 180, movie floating mask sizes -> frequency {"190":11,"192":36} box 1 has 192
+Intervals between draw arrivals=14, ideal seconds at 20 fps=0.7
