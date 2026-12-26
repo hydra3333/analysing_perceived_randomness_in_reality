@@ -4,8 +4,8 @@ What this file is for
     The owner asked for these on 25 December 2026, in R-052's trial (decision log, entries 1445 to 1447): a build of
     some minutes said nothing while it worked, and looked frozen. A build shows the start, the end and the elapsed
     time of the whole command, of each game and of each of its stages, and now and then how far a long stage has
-    come; DB_QUERY shows the whole run's and each statement's; DB_SAVE the whole run's. Every line is sent to the
-    screen at once.
+    come; DB_QUERY shows the whole run's and each statement's; DB_SAVE the whole run's; DB_PYTHON the script's.
+    Every line is sent to the screen at once.
     A date and time is this PC's local time, YYYY-MM-DD HH:MM:SS.mmm. An elapsed time is ddd hh:mm:ss.mmm (days,
     hours, minutes, seconds, thousandths), measured by a clock that only runs forward, so that it is right even if
     the PC's own clock is put right meanwhile. They are for his information only: nothing is ordered or chosen by
@@ -19,7 +19,7 @@ Which of the project's own modules it uses
     None.
 
 What uses it
-    db_build.py, db_query.py, db_save.py, and the tests.
+    db_build.py, db_query.py, db_save.py, db_python.py, and the tests.
 """
 from __future__ import annotations
 

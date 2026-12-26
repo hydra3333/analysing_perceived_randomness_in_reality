@@ -44,6 +44,10 @@ ANSWERS = {'01_missing_history.sql': 2, '02_draws_in_common.sql': 1, '03_unique_
            '08_common_draws_or_whole_history.sql': 2, '09_a_join_that_multiplies_rows.sql': 2}
 
 
+# What DB_PYTHON says on the error stream of a script that has nothing to say there itself: its times, no more.
+ONLY_THE_TIMES = r'^DB_PYTHON - START - .+\nStarted .+\.\nStarted .+; ended .+; elapsed .+\.\nDB_PYTHON - END - .+\n$'
+
+
 def answers_in(said: str) -> list:
     """The tables a run printed, each as [{heading: value}, ...], the values as the words shown."""
     found = []
@@ -146,7 +150,8 @@ class TheExamples(fx.JobCase):
             return subprocess.run([sys.executable, '-I', '-B', '-u', str(self.made / 'DB/system/db_python.py'), *words],
                                   cwd=self.made / 'DB', capture_output=True, encoding='utf-8', timeout=300)
         done = start('examples/10_one_row_of_everything.py', GAME)
-        self.assertEqual((done.returncode, done.stderr), (0, ''), done.stdout)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertRegex(done.stderr, ONLY_THE_TIMES)
         self.assertIn('55 tables and views.', done.stdout)
         self.assertIn('\nv_draw_wide (view, 10 fields): ', done.stdout)
         self.assertIn('    drw_number = 1144\n', done.stdout)
@@ -156,7 +161,8 @@ class TheExamples(fx.JobCase):
         if sys.platform != 'win32':         # the size check has no RAM to read here: the refusal is its own words
             self.assertIn('RAM cannot be read from Windows', done.stderr)
         else:
-            self.assertEqual((done.returncode, done.stderr), (0, ''), done.stdout)
+            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+            self.assertRegex(done.stderr, ONLY_THE_TIMES)
             self.assertIn('SAVED:', done.stdout)
         self.assertEqual(everything_in(path), before)
         new = self.root / 'my_copy.sqlite'

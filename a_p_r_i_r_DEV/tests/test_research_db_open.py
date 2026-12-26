@@ -140,6 +140,10 @@ class HisScripts(DatabaseCase):
             (his / name).write_text('raise SystemExit("the wrong module")\n', encoding='utf-8')
         done = self.start('my_script.py', GAME, self.made, folder=his)
         self.assertEqual(done.returncode, 5, done.stdout + done.stderr)
+        self.assertRegex(done.stderr, r'^DB_PYTHON - START - my_script\.py\nStarted (\d{4}-\d\d-\d\d [\d:]{8}\.\d{3})\.\n'
+                                      r'Started \1; ended \d{4}-\d\d-\d\d [\d:]{8}\.\d{3}; elapsed 000 00:0\d:\d\d\.\d{3}\.\n'
+                                      r'DB_PYTHON - END - my_script\.py\n$')
+        self.assertNotIn('DB_PYTHON', done.stdout, 'what the script prints is its own')
         self.assertEqual(json.loads(done.stdout.strip().split('\n')[-1]),
                          [LAST_DRAW, 'his', True, True, '__main__', str(his.resolve() / 'my_script.py')])
         self.assertIn('accepted results', done.stdout, 'how the database stands is said at every opening')
@@ -155,6 +159,7 @@ class HisScripts(DatabaseCase):
         done = self.start('faulty.py', folder=self.root)
         self.assertEqual((done.returncode, done.stdout.strip()), (1, 'began'))
         self.assertIn('ZeroDivisionError', done.stderr)
+        self.assertRegex(done.stderr, r'elapsed 000 [\d:.]+\nDB_PYTHON - END - faulty\.py\n', 'the times all the same')
 
 
 class TheForm(unittest.TestCase):

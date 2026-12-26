@@ -519,6 +519,8 @@ database.close()
 
 - Run it with `DB_PYTHON.bat my_script.py`. It is an ordinary connection of Python's `sqlite3`, with foreign keys and
   recursive triggers switched on and the opening lines printed.
+- It shows when your script started and ended and the time elapsed. Those lines stay on the screen when you send what
+  the script prints to a file (`DB_PYTHON.bat my_script.py > out.txt`); they are not in the file.
 - What you change is kept at `database.commit()`. **With `memory=True`** nothing reaches a file until, after the
   commit, `db_session.save(database)` or `db_session.save_as(database, 'new.sqlite')`. Example 11 shows it, and how to
   catch a save that fails (`db_session.DatabaseRefused`) so that a long session is not lost.

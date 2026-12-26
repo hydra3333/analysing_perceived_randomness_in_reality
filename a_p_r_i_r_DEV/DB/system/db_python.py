@@ -6,6 +6,9 @@ What this file is for
     passed back. The one difference is what it can import. The supplied modules come first (db_session, the helper
     that gives a script a ready connection), and the script's own folder comes last, so that a file of his with the
     name of a supplied module, or of one of Python's own, cannot take its place.
+    It shows when the script started, when it ended and the time elapsed (the owner's request of 26 December 2026,
+    decision log entry 1475), however the script ends. These lines go to the error stream, so that they are on the
+    screen even when what the script prints is sent to a file, and never in that file.
     It opens no database and looks at nothing in the script: what the script does is the owner's.
 
 Which part of the specification it carries out
@@ -13,6 +16,7 @@ Which part of the specification it carries out
 
 Which of the project's own modules it uses
     db_build                 IMPORT_FOLDERS: the folders the supplied modules lie in
+    db_times                 the start, the end and the elapsed time of the script
     research.windows_text    set_up_standard_streams
 
 What uses it
@@ -30,6 +34,7 @@ if str(SYSTEM_FOLDER) not in sys.path:
     sys.path.insert(0, str(SYSTEM_FOLDER))
 
 import db_build                                             # noqa: E402
+import db_times                                             # noqa: E402
 
 USAGE = 'DB_PYTHON.bat my_script.py [its own words ...]'
 EXIT_REFUSED = 2
@@ -46,7 +51,13 @@ def main(words: list) -> int:
     supplied = [str(folder) for folder in db_build.IMPORT_FOLDERS]
     sys.path[:] = supplied + [folder for folder in sys.path if folder not in supplied] + [str(script.parent)]
     sys.argv = [str(script), *words[1:]]
-    runpy.run_path(str(script), run_name='__main__')
+    clock = db_times.Clock()
+    print(f'DB_PYTHON - START - {script.name}\nStarted {clock.started}.', file=sys.stderr, flush=True)
+    try:
+        runpy.run_path(str(script), run_name='__main__')
+    finally:
+        sys.stdout.flush()
+        print(f'{clock.words()}\nDB_PYTHON - END - {script.name}', file=sys.stderr, flush=True)
     return 0
 
 
