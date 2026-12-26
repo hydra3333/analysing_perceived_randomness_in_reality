@@ -119,7 +119,8 @@ def main(word: str) -> int:
     say()
     say(f'RANKING THE RANKINGS BY WHAT THEIR LEADERS DID AT THE NEXT DRAW - {game} - EXPLORATION, SUGGESTIVE ONLY')
     say(f'The database: {file_name} (tree {role}, built {stamp}, through draw {last}).')
-    say(f'Reading {len(sorts)} rankings at {len(draws)} draws and scoring {SETS:,} sets of fair draws: less than a minute.')
+    say(f'Reading {len(sorts)} rankings at {len(draws)} draws and scoring {SETS:,} sets of fair draws: less than a '
+        f'minute.')
 
     chance = numpy.random.default_rng(SEED)
     seen = {name: [[] for _ in sorts] for name in ('top', 'list', 'prize', 'second', 'lead')}
