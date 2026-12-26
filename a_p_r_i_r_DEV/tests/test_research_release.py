@@ -8,11 +8,15 @@ unimportable (the receiver runs on the PC's own Python, with the standard librar
 an install or a copy is a stand-in that says what it was given: it is the ordinary research job, tested elsewhere.
 (S7 sections 1 to 5; S8 section 1, the exit codes 2, 6 and 7; S1 section 4, the installed record.)
 """
+import contextlib
+import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import unittest
 import zipfile
@@ -490,6 +494,45 @@ class InstallingARelease(ReleaseCase):
                 count = len(said)
                 time.sleep(0.2)
                 self.assertEqual(len(said), count)
+
+    def test_a_ctrl_c_as_the_backups_words_are_about_to_begin_leaves_nothing_speaking(self):
+        # R-055, the reviewer: the thread's start lies inside what ends it, and one that never started is not waited for
+        folder, asked = self.fresh_tree(self.release(self.dev())), mock.Mock()
+        fx.write_results(folder, GAME, fx.LAST_AT_START)
+        target, threads = receiver.find_target(folder), threading.active_count()
+        with mock.patch.object(threading.Thread, 'start', side_effect=KeyboardInterrupt), \
+                self.assertRaises(KeyboardInterrupt):
+            receiver.backup_first(target, 'before install', MOMENT, asked, [].append)
+        asked.assert_not_called()
+        real = threading.Thread.start
+
+        def started_then_stopped(thread):
+            real(thread)
+            raise KeyboardInterrupt
+        with mock.patch.object(threading.Thread, 'start', started_then_stopped), self.assertRaises(KeyboardInterrupt):
+            receiver.backup_first(target, 'before install', MOMENT, asked, [].append)
+        asked.assert_not_called()
+        self.assertEqual(threading.active_count(), threads)
+
+    def test_the_two_start_programs_show_their_times_once_and_do_the_work_without_the_times_program(self):
+        # R-056: stage 2 is inside stage 1's time and says nothing of its own
+        times = self.root / 'a release' / 'tree' / 'DB' / 'system' / 'db_times.py'
+        path_before = list(sys.path)
+        try:
+            for there, words, shown in ((False, ['T'], False), (True, ['T'], True), (True, ['T', '--stage-2'], False)):
+                if there and not times.exists():
+                    times.parent.mkdir(parents=True)
+                    shutil.copyfile(TREE_OF_THIS_FILE / 'DB' / 'system' / 'db_times.py', times)
+                with contextlib.redirect_stderr(io.StringIO()) as said:
+                    self.assertEqual(start_programs.with_times(times.parents[3], 'Install_Release', words, lambda: 6), 6)
+                self.assertEqual(bool(re.fullmatch(r'Install_Release - START\nStarted .+\.\nStarted .+; ended .+; elapsed '
+                                                   r'.+\.\nInstall_Release - END\n', said.getvalue())), shown, said.getvalue())
+        finally:
+            sys.path[:] = path_before
+            sys.modules.pop('db_times', None)
+        for name in ('Install_Release', 'Copy_From_Backup'):
+            text = (TREE_OF_THIS_FILE / 'installer' / 'start' / f'{name}.py').read_text(encoding='ascii')
+            self.assertIn(f"with_times(RELEASE, '{name}', sys.argv[1:], ", text)
 
     def test_the_launchers_of_the_commands_that_make_a_backup_say_so_before_they_start(self):
         for name in ('Run_Research.bat', 'Backup.bat', 'Retire_Method.bat', 'Reinstate_Method.bat'):

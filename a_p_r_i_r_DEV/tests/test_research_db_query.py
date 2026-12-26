@@ -13,6 +13,7 @@ What uses it
 """
 import contextlib
 import csv
+import io
 import os
 import re
 import shutil
@@ -78,6 +79,23 @@ class TheTimesShown(unittest.TestCase):
             self.assertEqual(db_times.Clock().words(), 'Started 2026-12-25 10:00:00.000; ended 2026-12-25 '
                                                        '09:00:00.000; elapsed 000 00:01:02.500.')
         self.assertRegex(db_times.date_and_time(), r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}$')
+
+    def test_a_launcher_gets_the_start_and_shows_the_times_beside_its_commands_print_out_never_in_it(self):
+        # R-056: the launchers start db_times.py as a program, before and after their command
+        def start(*words) -> tuple:
+            done = subprocess.run([sys.executable, '-I', '-B', db_times.__file__, *words], capture_output=True,
+                                  encoding='utf-8', timeout=60)
+            return done.returncode, done.stdout, done.stderr
+        code, given, shown = start('START', 'Backup')
+        self.assertEqual((code, shown), (0, f'Backup - START\nStarted {given.strip()}.\n'))
+        self.assertRegex(given, r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}\n$')
+        code, given, shown = start('END', 'Backup', given.strip())
+        self.assertEqual((code, given), (0, ''))
+        self.assertRegex(shown, r'^Started .{23}; ended .{23}; elapsed 000 00:00:\d\d\.\d{3}\.\nBackup - END\n$')
+        with mock.patch.object(db_times, 'date_and_time', return_value='2026-12-26 00:01:00.500'), \
+                contextlib.redirect_stderr(io.StringIO()) as said:
+            db_times.main(['END', 'Run_Research', '2026-12-25 22:59:59.750'])
+        self.assertIn('elapsed 000 01:01:00.750.', said.getvalue(), 'over midnight')
 
 
 class TheStatementsOfAFile(unittest.TestCase):

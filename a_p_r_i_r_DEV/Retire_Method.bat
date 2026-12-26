@@ -11,9 +11,15 @@ set "TOOL=%ROOT%src\research_command.py"
 if not exist "%ROOT%ENVIRONMENT.ini" goto :missing_settings
 if not exist "%PY%" goto :missing_venv
 if not exist "%TOOL%" goto :missing_tool
+rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
+set "CLOCK=%ROOT%DB\system\db_times.py"
+set "BEGAN="
+if exist "%CLOCK%" for /f "delims=" %%T in ('""%PY%" -I -B "%CLOCK%" START %~n0"') do set "BEGAN=%%T"
 echo If this changes anything, a backup of the whole tree is made first. Nothing is shown while it is made: with large databases in DB that takes minutes.
 "%PY%" -I -B -u "%TOOL%" retire %*
-exit /b %ERRORLEVEL%
+set "CODE=%ERRORLEVEL%"
+if defined BEGAN "%PY%" -I -B "%CLOCK%" END %~n0 "%BEGAN%"
+exit /b %CODE%
 :missing_settings
 echo REFUSED: ENVIRONMENT.ini is missing beside this launcher, so this folder is not a tree. Write it from ENVIRONMENT.example.ini. 1>&2
 exit /b 2

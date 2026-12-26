@@ -30,6 +30,10 @@ from research import backup, code_identity, method_flags, research_job, settings
 
 GAME = fx.GAME
 MOMENT = datetime(2026, 12, 1, 20, 10, 12)
+# What every launcher holds before and after its command, for the times (the owner's request, R-056).
+TIMES_START = ('set "CLOCK=%ROOT%DB\\system\\db_times.py"\r\nset "BEGAN="\r\nif exist "%CLOCK%" for /f "delims=" %%T in '
+               '(\'""%PY%" -I -B "%CLOCK%" START %~n0"\') do set "BEGAN=%%T"\r\n')
+TIMES_END = 'if defined BEGAN "%PY%" -I -B "%CLOCK%" END %~n0 "%BEGAN%"\r\n'
 
 
 def run_program(program, tree: Path, *arguments) -> tuple:
@@ -419,12 +423,24 @@ class MakeInstallableAndWhoUses(fx.JobCase):
                 if name == 'Run_Research':         # RAT-188: the studies after a clean job; the job's code kept
                     self.assertIn(f'"%PY%" -I -B -u "%TOOL%" {word} %*\r\nset "CODE=%ERRORLEVEL%"\r\n', text)
                     self.assertIn('call "%ROOT%Run_Studies.bat"\r\n', text)
-                    self.assertIn(':done\r\nexit /b %CODE%\r\n', text)
-                else:
-                    self.assertIn('exit /b %ERRORLEVEL%\r\n', text)
+                    self.assertIn(f':done\r\n{TIMES_END}exit /b %CODE%\r\n', text)
+                else:                              # R-056: its times are shown, and its own exit code is kept
+                    self.assertIn(f'{word} %*\r\nset "CODE=%ERRORLEVEL%"\r\n{TIMES_END}exit /b %CODE%\r\n', text)
+                self.assertEqual(text.count(TIMES_START), 1)
+                self.assertLess(text.index('goto :missing_tool\r\n'), text.index(TIMES_START))
+                self.assertLess(text.index(TIMES_START), text.index('"%PY%" -I -B -u "%TOOL%"'))
                 self.assertIn(word, words)
                 self.assertEqual(text.count('\r\n'), text.count('\n'))
                 self.assertFalse((TREE_OF_THIS_FILE / f'{name}.py').exists(), 'no Python program beside it')
+
+    def test_the_studies_show_their_times_too_at_both_their_ends(self):
+        text = (TREE_OF_THIS_FILE / 'Run_Studies.bat').read_bytes().decode('ascii')
+        self.assertEqual(text.count(TIMES_START.replace('if exist', 'if exist "%PY%" if exist')), 1)
+        self.assertEqual([text.count(f'{TIMES_END}exit /b {code}\r\n') for code in (0, 1)], [1, 1])
+
+    def test_the_environment_scripts_stay_plain_and_alone(self):        # RAT-171
+        for name in ('create_venv', 'install_upgrade_dependencies_into_venv', 'activate_venv', 'deactivate_venv'):
+            self.assertNotIn('db_times', (TREE_OF_THIS_FILE / f'{name}.bat').read_bytes().decode('ascii'))
 
     def test_each_root_file_that_runs_is_there(self):
         # The list of root files that run (RAT-171: ten BATs and requirements.txt; RAT-188 added Run_Studies.bat)

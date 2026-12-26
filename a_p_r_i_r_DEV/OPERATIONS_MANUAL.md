@@ -12,7 +12,7 @@ E_029 and E_030, RAT-191), **and 24 December 2026** (R-052: the results database
 copy of software now carry of `DB`; `Make_Installable.bat DB`; the helper BATs, now six; the launchers' description),
 **and 25 December 2026** (the first helper BAT approves the database software too; section 13: a database holds the
 ranking reports the tree holds, and says so in a box where any are missing; section 7: how long a backup takes, and
-that it says so).
+that it says so), **and 26 December 2026** (every command shows its times: Appendix A).
 Written by the Claude web chat from the code of build stages B1 and B2 (DEV, the integrated design RAT-163 with
 RAT-164 to RAT-166). It replaces edition 3,
 the long one, which is in Git's history; the reasons behind the rules are in the specifications, the decision log
@@ -1220,6 +1220,22 @@ Every command works on the tree its file lies in, after the start checks of sect
 folder (`cd /d <tree>`). `[ ]` optional; `{ a | b }` choose one; `...` may repeat. Every launcher is a BAT: it finds
 the tree's own Python and starts the command's program (`src\research_command.py`, or in DEV `deploy\dev_command.py`)
 with its word. The four environment scripts are plain BATs alone (RAT-171).
+
+**Every command shows its times** (from 26 December 2026): when it started, first; when it ended and how long it took,
+last. `Install_Release` and `Copy_From_Backup` do too; only the four environment scripts do not. These lines stay on
+the screen when you send a command's print-out to a file, and are not in the file. For example:
+
+```
+Run_Reports - START
+Started 2026-12-26 14:02:07.412.
+...
+Started 2026-12-26 14:02:07.412; ended 2026-12-26 14:06:19.873; elapsed 000 00:04:12.461.
+Run_Reports - END
+```
+
+An elapsed time is days, hours, minutes, seconds. `Run_Research.bat` runs the studies, so theirs lie inside its own. If
+you press Ctrl+C and answer Y to "Terminate batch job", the end is not shown. The times come from
+`DB\system\db_times.py`; a tree without it runs its commands without them.
 
 ### Run_Research.bat (every tree)
 

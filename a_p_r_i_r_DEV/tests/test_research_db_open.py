@@ -81,6 +81,7 @@ class TheShell(DatabaseCase):
         self.assertLess(said.index('accepted results'), said.index('SQLite: 9.9.9 in the shell;'))
         self.assertIn(f'POWERBALL through draw {LAST_DRAW}', said)
         self.assertIn('in this tree\'s Python', said)
+        self.assertRegex(said, r'Started \S+ \S+\. .*Started \S+ \S+; ended \S+ \S+; elapsed 000 \S+\. DB_OPEN - END')
 
     def test_a_shell_that_is_missing_or_does_not_answer_and_a_wrong_word_are_refused_and_nothing_is_started(self):
         self.assertEqual(self.open()[0], REFUSED)

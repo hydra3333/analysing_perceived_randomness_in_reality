@@ -11,15 +11,22 @@ rem is compared with 0, so a negative one (a crashed program) counts as not clea
 set "ERRORLEVEL="
 set "ROOT=%~dp0"
 set "FAILED=0"
+set "PY=%ROOT%.venv\Scripts\python.exe"
+rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
+set "CLOCK=%ROOT%DB\system\db_times.py"
+set "BEGAN="
+if exist "%PY%" if exist "%CLOCK%" for /f "delims=" %%T in ('""%PY%" -I -B "%CLOCK%" START %~n0"') do set "BEGAN=%%T"
 echo STUDIES - START - the studies of this tree, one after another.
 rem ---- the list ----------------------------------------------------------------------------------------------
 call :study "src\reporting\studies\E_068\Run_Study_E68.bat" E_68
 rem ---- the end of the list ---------------------------------------------------------------------------------------
 if "%FAILED%"=="0" goto :all_clean
 echo STUDIES - END - not every study ended cleanly (see the WARNING line above for each one).
+if defined BEGAN "%PY%" -I -B "%CLOCK%" END %~n0 "%BEGAN%"
 exit /b 1
 :all_clean
 echo STUDIES - END - every study switched on ended cleanly.
+if defined BEGAN "%PY%" -I -B "%CLOCK%" END %~n0 "%BEGAN%"
 exit /b 0
 
 :study

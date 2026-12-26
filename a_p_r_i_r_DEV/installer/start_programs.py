@@ -18,6 +18,7 @@ Which of the project's own modules it uses
     installer.receiver        Install_Release's install, in its two stages; waiting for stage 2
     installer.copying         Copy_From_Backup's copies and its checks of a backup, in their two stages
     research.windows_text     the project's standard streams and the one way a line is said
+    db_times                  the release's own copy (tree\DB\system): when a command started, ended, how long (R-056)
 
 What uses it
     Install_Release.py and Copy_From_Backup.py (the start programs), and the tests.
@@ -134,6 +135,19 @@ def run_stage_two(tree: Path, work, say) -> int:
         say(f'REFUSED: the receiver\'s code could not be loaded on {sys.prefix} ({fault}). Rebuild that .venv with the '
             f'tree\'s own environment scripts, then run the same command again. Nothing was changed.')
         return EXIT_REFUSED
+
+
+def with_times(release_root: Path, name: str, arguments: list, work) -> int:
+    """work()'s exit code, with when the command started, ended and how long it took shown around it (the owner,
+    decision log entry 1477). Stage 2 says nothing of its own: stage 1 waits for it, so its time is in stage 1's. A
+    release that carries no database software has no db_times.py: the work is then done without the times."""
+    folder = Path(release_root) / 'tree' / 'DB' / 'system'
+    if STAGE_TWO in arguments or not (folder / 'db_times.py').is_file():
+        return work()
+    sys.path.append(str(folder))
+    import db_times
+    with db_times.shown(name):
+        return work()
 
 
 def with_steps(code: int, steps: str, say) -> int:

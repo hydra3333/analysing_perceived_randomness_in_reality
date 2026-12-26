@@ -533,7 +533,7 @@ database.close()
 ## 12. The SQLite shell, sqldiff, and other programs
 
 **The shell** (`DB_OPEN.bat`) is SQLite's own program. In it you have full control, transactions included, and what
-you change is changed in the file at once.
+you change is changed in the file at once. When you leave it, `DB_OPEN.bat` shows when you started and ended.
 
 | Type | For |
 |---|---|

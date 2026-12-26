@@ -19,8 +19,8 @@ def main() -> int:
     sys.path[:0] = [str(RELEASE), str(RELEASE / 'tree' / 'src'), str(RELEASE / 'tree' / 'src' / 'methods')]
     from research.windows_text import set_up_standard_streams
     set_up_standard_streams()               # UTF-8, CRLF named outright (the UTF-8 amendment, RAT-142, rule 8)
-    from installer.start_programs import install_main
-    return install_main(RELEASE, sys.argv[1:])
+    from installer.start_programs import install_main, with_times
+    return with_times(RELEASE, 'Install_Release', sys.argv[1:], lambda: install_main(RELEASE, sys.argv[1:]))
 
 
 if __name__ == '__main__':

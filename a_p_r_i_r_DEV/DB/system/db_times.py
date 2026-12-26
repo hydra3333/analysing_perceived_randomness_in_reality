@@ -10,6 +10,12 @@ What this file is for
     hours, minutes, seconds, thousandths), measured by a clock that only runs forward, so that it is right even if
     the PC's own clock is put right meanwhile. They are for his information only: nothing is ordered or chosen by
     them, and none goes into a database, a CSV file or saved work.
+    The launchers outside DB show the same (his request of 26 December 2026, R-056, decision log entry 1477). A BAT
+    cannot work out a length of time soundly, so each starts this file twice as a program:
+        db_times.py START <command's name>             says START and the time, and gives that time to the BAT
+        db_times.py END <command's name> "<that time>" says when it started and ended, the time between, and END
+    What is shown goes to the error stream, so that it is on the screen even when the command's print-out is sent to a
+    file. This is the one place where a length of time is taken from the PC's clock itself: the two are two programs.
 
 Which part of the specification it carries out
     The owner's request and his yes (decision log, entries 1446 and 1447);
@@ -19,11 +25,14 @@ Which of the project's own modules it uses
     None.
 
 What uses it
-    db_build.py, db_query.py, db_save.py, db_python.py, and the tests.
+    db_build.py, db_query.py, db_save.py, db_open.py, db_python.py; the launchers in the tree's root, as a program;
+    installer/start_programs.py, for Install_Release and Copy_From_Backup; and the tests.
 """
 from __future__ import annotations
 
+import sys
 import time
+from contextlib import contextmanager
 from datetime import datetime
 
 # How long a stage works without a word before it says how far it has come, in seconds.
@@ -100,3 +109,34 @@ class Stages:
         width = max(len(row[0]) for row in rows)
         return ['THE TIMES (by this PC\'s clock, for information only)'] + [
             f'  {stage:<{width}}  {started:<23}  {ended:<23}  {took}' for stage, started, ended, took in rows]
+
+
+@contextmanager
+def shown(name: str):
+    """Around a command's work: its START, then its times and END, on the error stream, however the work ends."""
+    clock = Clock()
+    print(f'{name} - START\nStarted {clock.started}.', file=sys.stderr, flush=True)
+    try:
+        yield
+    finally:
+        print(f'{clock.words()}\n{name} - END', file=sys.stderr, flush=True)
+
+
+def main(words: list) -> int:
+    """The program a launcher starts before and after its command (see the top). words: START and the command's name,
+    or END, the name and the time START gave. Returns 0. It is for information only: the launcher keeps its command's
+    own exit code, whatever this does."""
+    if words[0] == 'START':
+        began = date_and_time()
+        print(f'{words[1]} - START\nStarted {began}.', file=sys.stderr, flush=True)
+        print(began)                        # to the BAT, which keeps it for the END
+        return 0
+    ended = date_and_time()
+    between = (datetime.fromisoformat(ended) - datetime.fromisoformat(words[2])).total_seconds()
+    print(f'Started {words[2]}; ended {ended}; elapsed {elapsed(between)}.\n{words[1]} - END', file=sys.stderr,
+          flush=True)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

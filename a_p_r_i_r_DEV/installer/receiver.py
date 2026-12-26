@@ -335,12 +335,13 @@ def backup_first(target: Target, why: str, moment, backup, say) -> Path:
                 f'{time.monotonic() - started:.0f} s so far')
 
     words = threading.Thread(target=say_how_far, daemon=True)
-    words.start()
     try:
+        words.start()
         path = backup(target.settings, why, moment)
     finally:                                # whatever ended it, Ctrl+C too: no word of it comes after this
         ended.set()
-        words.join()
+        if words.ident is not None:         # None: a Ctrl+C came before it had started
+            words.join()
     say(f'Backup made of the {role} tree: {path}')
     say(f'    it took {time.monotonic() - started:.0f} s')
     return path

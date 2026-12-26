@@ -19,8 +19,8 @@ def main() -> int:
     sys.path[:0] = [str(RELEASE), str(RELEASE / 'tree' / 'src'), str(RELEASE / 'tree' / 'src' / 'methods')]
     from research.windows_text import set_up_standard_streams
     set_up_standard_streams()               # UTF-8, CRLF named outright (the UTF-8 amendment, RAT-142, rule 8)
-    from installer.start_programs import copy_main
-    return copy_main(RELEASE, sys.argv[1:])
+    from installer.start_programs import copy_main, with_times
+    return with_times(RELEASE, 'Copy_From_Backup', sys.argv[1:], lambda: copy_main(RELEASE, sys.argv[1:]))
 
 
 if __name__ == '__main__':
