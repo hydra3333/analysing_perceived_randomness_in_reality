@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 26 December 2026, 12:49 (entries 1116 to 1474: seven families released on 14 December; E_73 and
+**Last updated:** 26 December 2026, 13:02 (entries 1116 to 1475: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -46,8 +46,10 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   measurements 30 of 30 in each game (entry 1471), its release and software as DEV's in Git (entry 1472). STAGE 6 IS
   CLOSED: THE RESULTS DATABASE IS IN ALL FOUR TREES. STAGE 7 IS BEGUN AT YOUR DIRECTION (entry 1473). ITS FIRST LOOK
   IS A NULL (entry 1474): no ranking's leaders do better at the next draw than the luckiest of so many would by luck,
-  in either game. NEXT, YOURS: your word on R-056 (start, end and duration from every command); what to look at next;
-  your answer on plainer descriptions; and, if you wish it, the reviewer's reading of stage 6's parts B and C;**
+  in either game. YOU CLOSED THAT ENQUIRY (entry 1475). `DB_PYTHON.bat` now shows a script's start, end and duration
+  (`260b5c58`; DB's approval is due again before the next release), and the look takes the word MEMORY. NEXT, YOURS:
+  the look on disk and in memory in DEV, if you wish; then the rest of R-056 (the other launchers), to be put to you
+  before it is written; your answer on plainer descriptions; the reviewer's reading when you say "blurb now";**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
   once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
@@ -390,4 +392,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1475; RAT-198; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1476; RAT-198; task T056. The decision log's last entry is the authority.

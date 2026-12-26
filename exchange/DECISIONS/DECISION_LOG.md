@@ -32285,3 +32285,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   it is now due.
 - **NEXT:** his word on going ahead with R-056 as put to him; then what to look at next in stage 7.
 - Next numbers: EX_334 (Claude's); entry 1475; RAT-198; task T056.
+
+## 1475. THE RANKINGS ENQUIRY CLOSED BY THE OWNER; DB_PYTHON SHOWS ITS TIMES; THE LOOK IN MEMORY (26 December 2026)
+
+- **HIS WORDS, 12:51,** to the null of entry 1474 and Claude's suggestion of a next look (where methods agree): "thanks.
+  no that line of enquiry is completed unless something else arises." So the look at the rankings is CLOSED as a null,
+  and the suggested look is not taken up. It is not rejected for good: "unless something else arises".
+- **HIS QUESTIONS, 12:51 and 12:54:** "things like "DB_PYTHON" have a ..bat and a .py - are you looking at updating the
+  .bat or .py or both. I'd be interested then in re-running those 2 queries on disks again ands then in memory to see
+  the diff if any." and "do you give the ranking script an in-memory option or the runners .bat/.py ? similar question
+  for the other DB things, I'd thought there was a --memory option or something already somewhere." **Answered:**
+  `DB_QUERY.bat` has `--memory` already, for `.sql` files; a Python script chooses for itself when it opens the
+  database (`memory=True`), since `DB_PYTHON` opens none; the shell's route in memory he tabled (entry 1383). **His
+  word at 12:56: "cool, good answer. please contginue".**
+- **Claude had run ahead:** both changes below were begun in its own copy before he had answered; he stopped the
+  work and asked; it told him so, and went on only on his word. Nothing had been committed.
+- **MADE, the code commit `260b5c58`** (database software and two tests; R-056's first part):
+  `DB/system/db_python.py` says, for every script, "DB_PYTHON - START", when it started, when it ended, the time
+  elapsed and "DB_PYTHON - END", however the script ends, by `db_times`. The lines go to the error stream: they stay
+  on the screen when the script's print-out is sent to a file, and are never in that file. `DB_PYTHON.bat` is
+  unchanged. The guide, part 11, says it. **The database software's fingerprint becomes `20076295a26f...`** (it was
+  `d3af6968f891...`): DB's approval is due again before the next release (helper 1 does it). Engine, updater,
+  reporting part, root files and installer are unchanged: nothing is calculated again. Coding practices met.
+- **`rank_the_rankings.py` takes the word MEMORY** after the game: the whole database is loaded into memory first,
+  within the 75 per cent check. Its last line says which way it worked, how long the opening or loading took, and
+  how long the work. Its progress lines now stay on the screen too. The figures are the same either way.
+- **Checked** (outputs beside the program): the 16 database test files and the form's, 347 tests, 2 Windows-only
+  skips; the documents' check. **Rehearsed under Wine** with the real `DB_PYTHON.bat` on invented draws: on disk and
+  in memory the print-outs differ in two lines only, the size check's and the last; the work took 21 s on disk and
+  2.5 s in memory there, which says little about his PC. A rehearsal is not Windows evidence. Not run: the whole DEV
+  suite (nothing outside `DB` and two tests is changed). The reviewer has not read `260b5c58`.
+- **R-056, what is left:** the other launchers (`Run_Research.bat` and the rest) and his helpers. Their program,
+  `src/research_command.py`, is the engine's, so the change is to be kept out of it. Not designed; to be put to him
+  before it is written.
+- **NEXT, HIS:** pull, and run the look on disk and in MEMORY in DEV, each game, if he still wishes; send the last
+  lines.
+- Next numbers: EX_334 (Claude's); entry 1476; RAT-198; task T056.

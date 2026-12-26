@@ -1373,3 +1373,5 @@ engine, so that nothing is calculated again (an edit of `src/research_command.py
 logic in a BAT as will do; each command's own exit code kept. It is a change of root files, so it needs INFRA's
 approval (and DB's for `DB_PYTHON.bat`) and a release. If the installer's code changes with it, R-055 is due then.
 **When, definitely:** as soon as the first look of stage 7 (entry 1473) has been read with him. Status: OPEN.
+**26 December 2026 (entry 1475): `DB_PYTHON.bat` DONE** (`260b5c58`, in `db_python.py` alone; it goes out with the
+next release). **Left:** the other launchers and his helpers; the design is to be put to him before it is written.
