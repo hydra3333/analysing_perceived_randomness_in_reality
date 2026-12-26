@@ -1,0 +1,8 @@
+Powerball 7x5, q 0.00: caught at 1 in 20: TRANSPORT 0 of 60, TOUCH 2 of 60
+Powerball 7x5, q 0.05: caught at 1 in 20: TRANSPORT 19 of 60, TOUCH 34 of 60
+Powerball 7x5, q 0.10: caught at 1 in 20: TRANSPORT 48 of 60, TOUCH 59 of 60
+Powerball 7x5, q 0.15: caught at 1 in 20: TRANSPORT 59 of 60, TOUCH 60 of 60
+Oz Lotto 7x7, q 0.00: caught at 1 in 20: TRANSPORT 1 of 60, TOUCH 3 of 60
+Oz Lotto 7x7, q 0.05: caught at 1 in 20: TRANSPORT 17 of 60, TOUCH 31 of 60
+Oz Lotto 7x7, q 0.10: caught at 1 in 20: TRANSPORT 42 of 60, TOUCH 59 of 60
+Oz Lotto 7x7, q 0.15: caught at 1 in 20: TRANSPORT 58 of 60, TOUCH 60 of 60

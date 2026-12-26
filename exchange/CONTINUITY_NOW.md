@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 26 December 2026, 23:29 (entries 1116 to 1493: seven families released on 14 December; E_73 and
+**Last updated:** 27 December 2026, 00:07 (entries 1116 to 1494: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -61,19 +61,19 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   1484). YOUR DECISIONS OF 21:38 (entry 1487): the five moves, yes; the leads not moved are discarded, each kept with
   its reason (`exchange/Future_Methods_Plan_And_Lists_v0_5_20261226.md`: nine studies, six to be developed, two held
   for your word, twenty-two discarded); THE RUNNER'S RULEBOOK IS v0.13 (RAT-199). NEXT, YOURS: the two held lines
-  (decision E, ANSWERED at entry 1489: both stay; THE LISTS ARE SETTLED); then your image-diffusion idea: STAGE 1 IS
-  RECORDED IN YOUR WORDS (entry 1490), and ITERATION 2 too (entry 1491: PERCENT_FILL, partly contained sub-pixels
-  included, a blob round each group of touching boxes), with a picture for you to check; your next stage is awaited;
-  nothing is assessed yet. Before that, THE INCOMING LEADS: THE JOINT RECOMMENDATION WAS
-  `exchange/Future_Methods_Plan_And_Lists_v0_4_20261226.md` (entry 1486): two more studies (the barrel echo; orders of
-  values that never occur), three leads taken into studies already listed, no further ranking method; YOUR DECISION D
-  (its section 9) IS NEXT, and your yes to the reviewer's one clarification of the rulebook's wording on SQLite's
-  companion files. How it got there: Claude's turn 1 is `exchange/Claude_Incoming_Leads_Placement_Turn_1_20261226.md`;
-  the reviewer's turn next (it has not read v0.2 or v0.3 yet), then a joint recommendation to you. After that: your
-  image-diffusion idea (v0.3's section 7.4). THE RUNNER'S RULEBOOK IS v0.12 (RAT-198, entry 1485, pre-ratified by
-  you): a task may copy DEV's databases into scratch by reading instead of building them again; pull to put it in
-  force. Then QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the
-  reviewer to
+  (decision E, ANSWERED at entry 1489: both stay; THE LISTS ARE SETTLED); then your image-diffusion idea: DEFINED BY
+  YOU IN THREE ITERATIONS (entries 1490 to 1494); CLAUDE'S PAPER IS
+  `exchange/Claude_Draws_As_Movies_Concept_Paper_v0_1_20261227.md`; NEXT, THE REVIEWER'S TURN on it, then your
+  decision. No movie of real draws is made or played before you decide on its line-up test. Before that, THE INCOMING
+  LEADS: THE JOINT RECOMMENDATION WAS `exchange/Future_Methods_Plan_And_Lists_v0_4_20261226.md` (entry 1486): two more
+  studies (the barrel echo; orders of values that never occur), three leads taken into studies already listed, no
+  further ranking method; YOUR DECISION D (its section 9) IS NEXT, and your yes to the reviewer's one clarification of
+  the rulebook's wording on SQLite's companion files. How it got there: Claude's turn 1 is
+  `exchange/Claude_Incoming_Leads_Placement_Turn_1_20261226.md`; the reviewer's turn next (it has not read v0.2 or
+  v0.3 yet), then a joint recommendation to you. After that: your image-diffusion idea (v0.3's section 7.4). THE
+  RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485 and 1487): a task may copy DEV's databases into
+  scratch by reading instead of building them again; pull to put it in force. Then QA's screen of the release; your
+  answer on plainer descriptions; and "blurb now" when you want the reviewer to
   read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
@@ -417,4 +417,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1494; RAT-200; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1495; RAT-200; task T056. The decision log's last entry is the authority.

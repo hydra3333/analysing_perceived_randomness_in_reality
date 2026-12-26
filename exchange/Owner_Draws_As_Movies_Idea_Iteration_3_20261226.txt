@@ -1,0 +1,124 @@
+About the diffusion idea: the "draws as frames of a movie" lead (non-local means). 
+Both bring an image technique to draws laid out as different frame groups (1x47 group ... 47x1 group) or whatever powerball is ignored, so each group can be seen as a movies's set of frames 0..N.
+Some of this proposal may not be applicable where either dimension is 1, and probably moreso where both dimensions are 3 or more.
+There may be other ideas which could be applied to the matrix groups so see if anything unexpected arises.
+
+For the purpose of ilustrating and example, let us consider one of the 6x6 group of frames for draws 0..N, processing of other frame sizes can be inferred form this example.
+
+We are looking for patterns.
+
+A 5x7 (or is it 7x5 ?) frame looks like this for the 35 numbers:
+XXXXX   for position boxes 12345
+XXXXX
+XXXXX
+XXXXX
+XXXXX
+XXXXX
+XXXXX
+
+NOTE: below I mention p x p (10 x 10) square subpixels so treat p as a parameter default 10: for now leave it at 10, later I may choose any integer parameter number from 10 to 100.
+
+Each projected or drawn number for a draw occupies a p unit x p unit dimension square position box (a pixel) in it's "position".
+An Occupied square position box is marked with 100% black colour fill, an Unoccupied square position box is 100% white colour fill.
+Further imagine we want to process with sub-pixel accuracy so we subdivide each position box into 10x10 subpixels of the same colour fill.
+The we further separate the group into to 2 cases - split the group into 2 sub-groups: (a) inner-circle sub-group, and (b) outer circle sub-group, to process these separately as if separate groups.
+Lets define the sub-groups:
+Imagine a parameter PERCENT_FILL default as 50% but alowed to be 0% to 100% inclusive, it denotes the strength of black of each subpixel on its way out from the center 100% down to PERCENT_FILL at the outer edge ... a smooth-ish graduation outward.
+(a) inner-circle sub-group (sub-pixels remain in the same positions)
+- Imagine a circle having its center as the center of the box
+- The circle radius is 1/2 of the box width, in this case 5, so that the circle touches the box only at the 4 midpoints netween corners and thus the circle is contained within the box
+- The fill colour for occupied boxes is adjusted so that it is 100% black at the center of the circle, linearly diminishing to PERCENT_FILL of black (greyscale, so a grey) at the circle edge so that the middle is black the next outer layer slightly less so etc
+(b) outer circle sub-group, similar to but not the same as sub-group (a)
+- Imagine a circle having its center as the center of the box
+- The circle radius is ?? of the box width, in this case ??, so that the circle touches the box only at each of the 4 corners and thus the box is contained within the circle
+- the fill colour for occupied boxes is adjusted so that it is 100% black at the center of the circle, linearly diminishing to PERCENT_FILL of black (greyscale, so a grey) at the circle edge so that the middle is black the next outer layer slightly less so etc
+
+So far we have occupied boxes with greyscale coloured circles, and subpixel squares wholly or partially contained within those circles;
+I am undecided whether to consider partially contained subpixels as a part of the circles subpixels, I currently lean to INcluding partially contained subpixels.
+
+OK so we should have smooth-ish colour graduations from the circles centers to their outer edge, with (a) and (b) being different.
+
+In some sense I wonder if the colour graduations could be considered as a probability density distribition around the middles of circles ?
+
+Does that make sense so far ? 
+If so can you draw a picture of the two 5x7 subframe groups frame #1 with 7 occupied boxes so that I can check we are thinking the same things ?
+
+Some of the occupied boxes will touch the edge a neighouring occupied box box (sides and diagonals).
+Given we are, for now, INcluding partially contained subpixels, the circles will also touch their neighbour.
+Where sets of boxes (circles) touch, that forms a group of boxes.
+
+SubConcept B1: loose blobs - some sort of loosely fitted blob of curves (some sort of 
+parametric spline or other curve fitting idea you prefer as better to fit) can be formed around and contain 
+each group of circles (one blobs for each group), where the blob outline may bend inward and outward and may or 
+may not touch one or more circle circumferences but never intrude into any circle.
+I have seen the following method used to calculate a blob outline:
+```
+### Blob curve outline
+
+It isn't fitted to anything. 
+It is calculated directly as a contour line, like a height line on a map, from a **smooth minimum of distances**. 
+It is a close cousin of the "metaballs" used in computer graphics.
+
+## How it works
+
+1. **Distance to each circle.** For any point on the frame, take its distance to the edge of each circle in the group: `d = distance to the circle's centre - radius`. It is zero on the edge and positive outside.
+2. **Blend the distances into one number.** `f = -K x ln( sum of e^(-d/K) )`. Near one circle, this is almost exactly the distance to that circle. Between two circles, both contribute, so `f` drops and the line is pulled across the gap. That gives the smooth necks and inward bends.
+3. **Draw the line where `f` equals a chosen margin.** I used 1.6 units.
+
+Each group is calculated from its own circles only.
+
+## The two settings (my choices, yours to change)
+
+| Setting | Value | Effect |
+|---|---|---|
+| K, the blending | 1.5 units | Larger gives rounder, fatter joins; smaller hugs the circles with sharper creases |
+| Margin | 1.6 units | Larger gives a looser blob; smaller a tighter one |
+
+## What it guarantees
+
+- **It never intrudes into a circle.** The line is always at least 1.6 units outside every circle in its group. I said earlier it was "kept 1.6 units outside"; that is exact only for a circle on its own. Where circles join it sits further out, by up to about 1 unit more for two circles and 1.6 more for three.
+- **Touching boxes always share one blob,** across sides and corners, in both (a) and (b).
+
+## One thing to know
+
+A group can enclose an empty box. If the four boxes around it are occupied, version (a) draws a second, inner line around the hole, while (b) closes over it. Holes might be a useful pattern in themselves, or you may prefer only the outer line.
+My other two assumptions still stand unless you say otherwise: the darker shade wins where circles overlap, and circles are not cut off at the frame's edge.
+I perferred (a) Blob Hole kept: the blob is a ring, like a doughnut. There is an outer line around the four boxes and a second, inner line around the empty middle.
+```
+
+SubConcept B2: tight blobs - a tightly fitted blob of curves matching the external outline of the external circles which form a group of circles; inner circles may not have outlines touching the exterior blob curve.
+
+Hence 
+- inner-circle sub-group (a) will be further sub-divided into B1 blob fitting and B2 blob fitting... (a).B1 (a).B2
+- outer-circle sub-group (b) will be further sub-divided into B1 blob fitting and B2 blob fitting... (b).B1 (b).B2
+
+OK assume each of the 4 is a separate blob space, i.e. in this case each showing frame 0 of movies of N frames.
+Perhaps it shows a probability density distribition evolving/morphing over time, perhaps not. Almost certainly not.
+
+Questions could be posted about each movie about how to evolve it form frame to frame.
+eg
+
+q1: can we interpolate/morph a number of frames in between a "real" frame pair eg f0 f1 such as 
+f0 i0 i1 i2 i2 i4 i5 i6 i7 i8 i9 f1 i0 i1 i2 i2 i4 i5 i6 i7 i8 i9 f2 i0 i1 i2 i2 i4 i5 i6 i7 i8 i9 f3 ... 
+and learn anything from that visually (when alayed as amovie at say 10fps) or mathematically or statistically ?
+There are video interpolation methods available, however I am unsure if they work well (or at all) over such short times and such (presumedly) wildly varying blobs.
+Hence from the final frame N is it possible to project a likely frame N+1 form which we can derive a prediction (eg 7 non-powerball numbers for xlotto) ?
+
+q2: does a diffusion idea make any sense in this context, 
+eg somehow derived and simplified from https://github.com/Selur/VOVR maybe sections "Blocks" "How it Works" "Models" ?
+No is an OK answer.
+
+q3: does NLMEANS or derivatve or a loosely associated idea make any sense in this context ?
+
+q4 onward ... do you have any halfway sensible ideas around how this could be investigated (which may or may not include interpolation and/or morphing) ?
+
+We appear to have run out of Fable which is a real pity, so we need to let chatgpt know to be a tad extra vigilant.
+
+Please create a detailed paper outlining 
+- the concepts and parameters and defaults etc and how to fit curves etc
+- your ideas on this, if any
+for claude to also consider ?
+
+Then a blurb for chatgpt.
+
+Then please update your handover.

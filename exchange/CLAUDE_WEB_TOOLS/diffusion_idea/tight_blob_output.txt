@@ -1,0 +1,22 @@
+(a) inner: circles R = 0.500 p. One blob across a corner needs r > 0.250 p; the hole of a ring of 4 needs r < 0.500 p
+(b) outer: circles R = 0.707 p. One blob across a corner needs r > 0.000 p; the hole of a ring of 4 needs r < 0.293 p
+p 10 (a).B2 r 0.4 p: ring of 4 about box 13: blobs 1, holes 1 (areas in boxes [0.88]), points inside a circle but outside the blob 0
+p 10 (a).B2 r 0.4 p: corner pair: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 10 (a).B2 r 0.4 p: side pair: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 10 (a).B2 r 0.4 p: L of three: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 10 (a).B2 r 0.4 p: block of 9: box 13 is inner: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 10 (b).B2 r 0.2 p: ring of 4 about box 13: blobs 1, holes 1 (areas in boxes [0.33]), points inside a circle but outside the blob 0
+p 10 (b).B2 r 0.2 p: corner pair: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 10 (b).B2 r 0.2 p: side pair: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 10 (b).B2 r 0.2 p: L of three: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 10 (b).B2 r 0.2 p: block of 9: box 13 is inner: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 20 (a).B2 r 0.4 p: ring of 4 about box 13: blobs 1, holes 1 (areas in boxes [0.88]), points inside a circle but outside the blob 0
+p 20 (a).B2 r 0.4 p: corner pair: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 20 (a).B2 r 0.4 p: side pair: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 20 (a).B2 r 0.4 p: L of three: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 20 (a).B2 r 0.4 p: block of 9: box 13 is inner: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 20 (b).B2 r 0.2 p: ring of 4 about box 13: blobs 1, holes 1 (areas in boxes [0.33]), points inside a circle but outside the blob 0
+p 20 (b).B2 r 0.2 p: corner pair: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 20 (b).B2 r 0.2 p: side pair: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 20 (b).B2 r 0.2 p: L of three: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0
+p 20 (b).B2 r 0.2 p: block of 9: box 13 is inner: blobs 1, holes 0 (areas in boxes []), points inside a circle but outside the blob 0

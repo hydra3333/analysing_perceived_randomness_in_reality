@@ -32820,3 +32820,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   into box 13. By his rule the box is outside the blob all the same: the rule is by box, not by the area drawn.
 - Not assessed, designed or run. His next stage is awaited.
 - Next numbers: EX_334 (Claude's); entry 1494; RAT-200; task T056.
+
+## 1494. THE OWNER'S DIFFUSION IDEA, ITERATION 3 (HIS TEXT IN FULL); CLAUDE'S CONCEPT PAPER v0.1 (27 December 2026)
+
+- **THE OWNER, 26 December, 23:52:** his whole text is `exchange/Owner_Draws_As_Movies_Idea_Iteration_3_20261226.txt`.
+  New in it: p, the sub-pixels across a box, a parameter (10; later 10 to 100); SubConcept B1, loose blobs, and B2,
+  tight blobs; so four blob spaces, each a movie; questions q1 (morphing, and projecting frame N+1), q2 (diffusion,
+  VOVR; "No is an OK answer"), q3 (NL-means), q4 (other ideas). He asks for a detailed paper, a blurb for the
+  reviewer, and the handover. **"We appear to have run out of Fable which is a real pity, so we need to let chatgpt
+  know to be a tad extra vigilant."** This work and all after it is under Opus 5.6 until he says otherwise.
+- **THE PAPER: `exchange/Claude_Draws_As_Movies_Concept_Paper_v0_1_20261227.md`.** A concept paper: not a
+  specification, not a study design. No real draw was read for it. In short:
+  - Everything is defined exactly, B2 included (a disc rolled round the outside of the group; Claude's definition).
+  - The four spaces differ in outline only; blobs, members and holes are decided by box and are the same in all.
+  - Morphs add nothing to learn from; their LENGTH is measurable, but on invented draws a plain count of touching
+    boxes between frames did better. Diffusion as in VOVR: no. NL-means is what it shrinks to at this length.
+  - **Already done for Oz Lotto on 18 December (MATRIX_A):** HEAT, LOCAL4, LOCAL8, CENTRE, CURVE; all within chance.
+  - **A correction by Claude:** the lists paper called priorities C "never decided" without saying that LOCAL4 and
+    LOCAL8 had tried a simple form of it.
+  - **Proposed, for him after the reviewer's turn:** one study, MV (the order of the frames; the blobs' shapes; the
+    line-up, in which his eye picks the real movie out of twenty). No ranking method. Priorities C: a lean to discard.
+- **WARNING FOR ALL:** the line-up is spent for a game once he has watched that game's real movie. Nobody makes or
+  plays a movie of real draws before he has decided on MV3.
+- Scripts, outputs and the picture: `exchange/CLAUDE_WEB_TOOLS/diffusion_idea/`.
+- **Nothing is decided, designed or run.** The reviewer's turn is next.
+- Next numbers: EX_334 (Claude's); entry 1495; RAT-200; task T056.

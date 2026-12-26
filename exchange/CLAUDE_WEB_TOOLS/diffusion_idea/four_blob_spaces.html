@@ -1,0 +1,50 @@
+<h2 class="sr-only">One 7 by 5 frame with seven invented occupied boxes, drawn four times: inner and outer circles, each with a loose and a tight blob outline. Boxes 8, 12, 14 and 18 ring the empty box 13, and every outline keeps that hole.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:13px;color:var(--text-secondary);padding:4px 0 12px">
+<label for="pf">PERCENT_FILL</label>
+<input type="range" id="pf" min="0" max="100" step="10" value="50" style="width:140px">
+<span id="pfv" style="min-width:36px;color:var(--text-primary)">50%</span>
+<label for="pp">p, sub-pixels across a box</label>
+<select id="pp"><option>10</option><option>20</option><option>50</option></select>
+</div>
+<div id="g" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(214px,1fr));gap:16px"></div>
+<script>
+const OCC=[1,8,12,14,18,27,33],COLS=5,ROWS=7,U=32,M=.8,Q=Math.SQRT1_2;
+const V=[['(a).B1 inner circles, loose',.5,1,.15],['(a).B2 inner circles, tight',.5,2,.4],['(b).B1 outer circles, loose',Q,1,.07],['(b).B2 outer circles, tight',Q,2,.2]];
+const C=OCC.map(n=>({x:(n-1)%COLS+.5,y:Math.floor((n-1)/COLS)+.5,g:-1})),G=[];
+C.forEach(c=>{if(c.g<0){c.g=G.length;G.push([]);const st=[c];while(st.length){const a=st.pop();G[a.g].push(a);C.forEach(b=>{if(b.g<0&&Math.abs(a.x-b.x)<1.01&&Math.abs(a.y-b.y)<1.01){b.g=a.g;st.push(b)}})}}});
+const box=document.getElementById('g');
+V.forEach((v,i)=>{const d=document.createElement('div');d.innerHTML='<div style="font-size:14px;font-weight:500;color:var(--text-primary);padding-bottom:4px">'+v[0]+'</div><canvas id="c'+i+'" role="img" aria-label="'+v[0]+'" style="width:211px;height:275px"></canvas>';box.appendChild(d)});
+function loose(x,y,g,R,K){let s=0;for(const c of g)s+=Math.exp(-(Math.hypot(x-c.x,y-c.y)-R)/K);return -K*Math.log(s)-.16}
+function tight(x,y,g,R,r){
+const B=R+r,free=(a,b)=>g.every(c=>Math.hypot(a-c.x,b-c.y)>=B-1e-7);
+if(free(x,y))return r;
+let m=9;const t=(a,b)=>{const h=Math.hypot(x-a,y-b);if(h<m&&free(a,b))m=h};
+g.forEach((c,i)=>{const h=Math.hypot(x-c.x,y-c.y);if(h>1e-7)t(c.x+(x-c.x)*B/h,c.y+(y-c.y)*B/h);
+for(let j=0;j<i;j++){const e=g[j],w=Math.hypot(e.x-c.x,e.y-c.y);if(w<2*B){const k=Math.sqrt(B*B-w*w/4);for(const s of [1,-1])t((c.x+e.x)/2-s*k*(e.y-c.y)/w,(c.y+e.y)/2+s*k*(e.x-c.x)/w)}}});
+return r-m}
+const pf=document.getElementById('pf'),pp=document.getElementById('pp');
+function draw(i){
+const [,R,kind,k]=V[i],cv=document.getElementById('c'+i),d=Math.min(window.devicePixelRatio||1,2),s=U*d,W=Math.round((COLS+2*M)*s),H=Math.round((ROWS+2*M)*s),p=+pp.value,f=+pf.value;
+cv.width=W;cv.height=H;
+const x=cv.getContext('2d'),im=x.createImageData(W,H),D=im.data;
+for(let b=0;b<H;b++)for(let a=0;a<W;a++){
+const ux=(a+.5)/s-M,uy=(b+.5)/s-M,sx=Math.floor(ux*p),sy=Math.floor(uy*p);
+let bk=-1,line=false;
+for(const c of C){
+const nx=Math.max(sx/p-c.x,c.x-(sx+1)/p,0),ny=Math.max(sy/p-c.y,c.y-(sy+1)/p,0);
+if(Math.hypot(nx,ny)<R-1e-9)bk=Math.max(bk,100-(100-f)*Math.min(Math.hypot((sx+.5)/p-c.x,(sy+.5)/p-c.y)/R,1))}
+for(const g of G){let n=9;for(const c of g)n=Math.min(n,Math.hypot(ux-c.x,uy-c.y)-R);if(n>.7||n<-.05)continue;
+if(Math.abs(kind==1?loose(ux,uy,g,R,k):tight(ux,uy,g,R,k))<.025)line=true}
+const o=(b*W+a)*4,inn=ux>=0&&ux<COLS&&uy>=0&&uy<ROWS,v=bk<0?255:Math.round(255*(1-bk/100));
+if(line){D[o]=216;D[o+1]=90;D[o+2]=48;D[o+3]=255}else{D[o]=D[o+1]=D[o+2]=v;D[o+3]=bk>=0||inn?255:0}}
+x.putImageData(im,0,0);x.setTransform(s,0,0,s,M*s,M*s);
+x.lineWidth=.012;x.strokeStyle='#878787';x.beginPath();
+for(let q=0;q<=COLS;q++){x.moveTo(q,0);x.lineTo(q,ROWS)}
+for(let q=0;q<=ROWS;q++){x.moveTo(0,q);x.lineTo(COLS,q)}
+x.stroke();x.setTransform(1,0,0,1,0,0);
+x.font=11*d+'px sans-serif';x.textAlign='center';x.textBaseline='middle';
+for(let n=1;n<=COLS*ROWS;n++){x.fillStyle=OCC.includes(n)?'#FFFFFF':'#5E5E5E';x.fillText(n,((n-1)%COLS+.5+M)*s,(Math.floor((n-1)/COLS)+.52+M)*s)}
+}
+function all(){document.getElementById('pfv').textContent=pf.value+'%';V.forEach((v,i)=>draw(i))}
+pf.oninput=pp.onchange=all;all();
+</script>

@@ -1,0 +1,20 @@
+Powerball 7x5: fair, 60000 invented frames
+  blobs in a frame, 1 to 7, per cent: 1.7 11.1 28.1 33.7 19.7 5.2 0.6 ; mean 3.77
+  boxes in the largest blob, 1 to 7, per cent: 0.6 21.9 35.1 23.1 12.1 5.4 1.7
+  frames with at least one hole: 0.93 per cent, about 4.2 in 452 draws
+  q 0.00: mean transport 10.99 boxes; caught at 1 in 20: TRANSPORT 6 of 100, OVERLAP 3 of 100
+  q 0.05: mean transport 10.89 boxes; caught at 1 in 20: TRANSPORT 22 of 100, OVERLAP 4 of 100
+  q 0.10: mean transport 10.76 boxes; caught at 1 in 20: TRANSPORT 69 of 100, OVERLAP 1 of 100
+  q 0.15: mean transport 10.62 boxes; caught at 1 in 20: TRANSPORT 95 of 100, OVERLAP 1 of 100
+  q 0.20: mean transport 10.44 boxes; caught at 1 in 20: TRANSPORT 100 of 100, OVERLAP 3 of 100
+  q 0.30: mean transport 10.12 boxes; caught at 1 in 20: TRANSPORT 100 of 100, OVERLAP 1 of 100
+Oz Lotto 7x7: fair, 60000 invented frames
+  blobs in a frame, 1 to 7, per cent: 0.4 4.3 16.9 31.6 30.5 14.0 2.4 ; mean 4.39
+  boxes in the largest blob, 1 to 7, per cent: 2.4 37.0 35.2 16.6 6.4 2.1 0.4
+  frames with at least one hole: 0.46 per cent, about 1.1 in 240 draws
+  q 0.00: mean transport 13.01 boxes; caught at 1 in 20: TRANSPORT 2 of 100, OVERLAP 3 of 100
+  q 0.05: mean transport 12.82 boxes; caught at 1 in 20: TRANSPORT 17 of 100, OVERLAP 2 of 100
+  q 0.10: mean transport 12.61 boxes; caught at 1 in 20: TRANSPORT 61 of 100, OVERLAP 3 of 100
+  q 0.15: mean transport 12.41 boxes; caught at 1 in 20: TRANSPORT 93 of 100, OVERLAP 0 of 100
+  q 0.20: mean transport 12.25 boxes; caught at 1 in 20: TRANSPORT 100 of 100, OVERLAP 3 of 100
+  q 0.30: mean transport 11.80 boxes; caught at 1 in 20: TRANSPORT 100 of 100, OVERLAP 0 of 100
