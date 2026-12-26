@@ -32414,3 +32414,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT, HIS:** the map in DEV, each game, and the two outputs; and his couple of areas, in any form. Then Claude
   discards the variations, each with its reason, for his eye; then the hunt, on Fable.
 - Next numbers: EX_334 (Claude's); entry 1479; RAT-198; task T056.
+
+## 1479. THE OWNER'S RULE FOR NEW IDEAS, AND HIS FOUR AREAS ASSESSED: ONE CANDIDATE, A STUDY (26 December 2026)
+
+- **HIS RULE, 18:33:** "I reckon things that are already implemented we leave in place as "sunk cost" and just keep
+  running them, for new or parked ideads we assess how close/similar they are that are to implemented ones and decide
+  whether to put them on our "to be developed" list or to park them on a "considered but discarded" list." This is
+  Claude's reading of entry 1478, now in his own words: no installed method is retired by the map; two lists.
+- **HIS FOUR AREAS** ("Some ideas to briefly consider and if warranted put a little research into. I expect zero will
+  arise however if we don't look then we won't find the unexpected."): Jim Simons's codebreaking mathematics; whether
+  statistics or quantum mechanics resting on the Riemann hypothesis can be used; whether there is an idea as useful
+  here as treating "i" as another dimension; the "absolute shtuka". At 18:34: "lets restart under Fable"; the session
+  then reported Fable 5.2.
+- **THE ASSESSMENT:** `exchange/Claude_Owner_Four_Areas_Assessment_20261226.md` (nine sources fetched today; no draw
+  read). In short:
+  - **One new candidate: a random-matrix study of how the numbers move together** (from areas 2 and 4): are the
+    largest eigenvalues of the same-draw and next-draw covariance of the numbers outside what fair draws give? Nothing
+    in R1 or R2 asks it. A study as E_68's, not a ranking method. It would also settle R-050 (a learnt map of the
+    numbers is those eigenvectors) and show a hidden state of the machine. **Its limit, sized on invented draws**
+    (`exchange/CLAUDE_WEB_TOOLS/four_areas/`): at Powerball's length a favoured half of the numbers must be about 1.9
+    times as likely to be caught nearly always; at 1.5 times, 16 times in 100; below, not at all. Gross structure only.
+  - **Simons's own tool, the hidden-state model fitted by Baum-Welch:** a variation of E_12, already compared with it
+    on invented histories and kept by the owner as "a named later step" (E_12's specification, section 2.4).
+  - **Installed already:** zero repulsion and level spacings (E_57 is their mathematics; E_2, E_17, E_19); "i", phases,
+    amplitudes that cancel, more dimensions from the past (E_68, E_77, E_40, E_33, E_73, E_58, E_59, E_45 to E_48).
+  - **Proposed for "considered but discarded", each with what is forgone:** the Riemann hypothesis itself; the
+    shift-register and lattice looks (tests for a computer generator); negative probabilities and the arithmetic of
+    the labels; the absolute shtuka (unverified: 41 Lean files that prove nothing, its definition not released).
+  - **Said to him plainly:** Claude has no inside knowledge of the shtuka work; it knows what a search shows.
+- **The places on the two lists are PROPOSED (the note's section 4); the decision is his.** No lists file is made
+  until he decides.
+- **Still awaited:** his two outputs of the map (entry 1478), before the parked ideas are placed and the hunt begins;
+  QA's screen of the release; his answer on plainer descriptions.
+- Next numbers: EX_334 (Claude's); entry 1480; RAT-198; task T056.
