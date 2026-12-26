@@ -32989,3 +32989,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** the reviewer reads the viewer (an opportunity, not a gate); the owner runs it.
 - No installer, engine or database software changed; no release is needed.
 - Next numbers: EX_334 (Claude's); entry 1504; RAT-200; task T056.
+
+## 1504. THE OWNER'S FIRST RUN: THE MOVIE JUMPED LEFT AND RIGHT; CORRECTED, WITH THE REVIEW'S POINTS (27 December 2026)
+
+- The owner (09:56): "very close. the movie box with the blobs jags to the left and then to the right fairly quickly,
+  unfortunately unwatchable", and his cause: the text beside it changes length and moves the box. **He was right.** The
+  viewer has now run on his Windows PC.
+- **Corrected in `exchange/CLAUDE_WEB_TOOLS/mv_viewer/viewer_page.html`:** the controls have a fixed width, and the
+  draw's place now stands over the movie, where its length sets nothing. A check that was missing is added to
+  `check_page.js`: the movie's place at every step of four draws, in every layout and five window widths. The page of
+  `a9a5c82d` FAILS it (1,316 and 1,506 shifts); the new one shows none in 3,080 and 3,640 steps.
+- **The reviewer's reading** (`exchange/ChatGPT_MV_Viewer_Review_20261227.md`, `d02a72e4`; its script and output
+  `2bea1980`, `57132378`): **PASS for the first viewing;** small findings, each taken but one part:
+  - MV-1: notes are now kept, and saved, by game AND range, so notes on the whole history cannot turn up in the first
+    page; notes already made are still offered there. A note also gives PERCENT_FILL. The invented movie's number is
+    put right on the screen when it is not a whole number from 1.
+  - MV-2: the two agreed last draws, 1446 and 1634, are now written on their own in `check_viewer.py`. Not taken: to
+    refuse a database that ends early. His end at 1597 and 1714, and the command and the banner both say the range.
+  - MV-3: with circles and blobs both off, the drawn boxes are now coloured, as the paper (7.8) says the viewer can. A
+    line under the movie says that the movement between draws is drawn in.
+  - Both check scripts now end with a failing exit code when a check fails.
+- Checks, on invented draws only: 16 of the script, 16 of the page for each game, ALL PASS. `draws_as_movies.py` is not
+  changed. The corrected page is not yet seen on Windows.
+- **NEXT, the owner's:** pull, make the two pages again, watch the invented movies, then the first viewing's draws.
+- No installer, engine or database software changed; no release is needed.
+- Next numbers: EX_334 (Claude's); entry 1505; RAT-200; task T056.

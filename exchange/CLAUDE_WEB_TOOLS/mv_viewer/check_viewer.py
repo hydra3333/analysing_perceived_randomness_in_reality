@@ -12,6 +12,7 @@ from pathlib import Path
 
 tool = runpy.run_path(str(Path(__file__).with_name('draws_as_movies.py')))
 SIZE = {'POWERBALL': (1144, 1597, 35), 'OZLOTTO': (1474, 1714, 47)}
+AGREED = {'POWERBALL': 1446, 'OZLOTTO': 1634}  # the first viewing's last draw (entry 1503), written here on its own
 
 
 def invented(game, reserve_seed, spoil=None):
@@ -41,6 +42,7 @@ def check(words, good):
 
 for game, (first, last, high) in SIZE.items():
     cut = tool['FIRST_VIEWING'][game]
+    check(f'{game}: the first viewing ends at draw {AGREED[game]}, as agreed', cut == AGREED[game])
     pages = [tool['make_page'](tool['read_draws'](invented(game, seed), False)) for seed in (2, 3)]
     check(f'{game}: two databases that differ only after draw {cut} give the same page, byte for byte', pages[0] == pages[1])
     given = json.loads(re.search(r'const GIVEN=(\{.*?\});', pages[0]).group(1))
@@ -59,3 +61,4 @@ for game, (first, last, high) in SIZE.items():
             refused = str(fault).startswith(f'draw {spoil} does not hold')
         check(f'{game}: {words}', refused == (spoil < cut))
 print('ALL PASS' if not failed else f'{failed} FAILED')
+raise SystemExit(1 if failed else 0)

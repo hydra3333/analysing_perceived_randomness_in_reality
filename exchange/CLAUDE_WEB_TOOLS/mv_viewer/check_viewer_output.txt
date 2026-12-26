@@ -1,3 +1,4 @@
+PASS: POWERBALL: the first viewing ends at draw 1446, as agreed
 PASS: POWERBALL: two databases that differ only after draw 1446 give the same page, byte for byte
 PASS: POWERBALL: the page holds draws 1144 to 1446 and no other (303)
 PASS: POWERBALL: no draw number of the reserve is anywhere in the page's text
@@ -5,6 +6,7 @@ PASS: POWERBALL: 7 different numbers a draw, sorted, 1 to 35
 PASS: POWERBALL: WHOLE_HISTORY gives 1144 to 1597
 PASS: POWERBALL: a fault in the first viewing is refused
 PASS: POWERBALL: a fault in the reserve is not even seen
+PASS: OZLOTTO: the first viewing ends at draw 1634, as agreed
 PASS: OZLOTTO: two databases that differ only after draw 1634 give the same page, byte for byte
 PASS: OZLOTTO: the page holds draws 1474 to 1634 and no other (161)
 PASS: OZLOTTO: no draw number of the reserve is anywhere in the page's text

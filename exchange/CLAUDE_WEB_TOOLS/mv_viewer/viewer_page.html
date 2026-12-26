@@ -8,9 +8,13 @@
 body{font-family:"Segoe UI",Arial,sans-serif;margin:18px;background:#FFFFFF;color:#222222;font-size:14px}
 #banner{display:inline-block;padding:6px 14px;border-radius:6px;font-size:16px;font-weight:bold;margin-bottom:10px}
 .invented{background:#E6F1FB;color:#042C53}.real{background:#FAEEDA;color:#412402}
-#all{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+/* The controls have a fixed width, and the words over the movie never set a width: nothing that changes while it plays
+   can move the movie. */
+#all{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}#controls{flex:none;width:480px}#screen{flex:none}
+#posv{height:26px;line-height:26px;font-size:18px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+#mv{display:block}#play{width:70px}
 .row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:8px}
-.grid{display:grid;grid-template-columns:auto 200px auto;gap:6px 12px;align-items:center;margin-bottom:10px;justify-content:start}
+.grid{display:grid;grid-template-columns:165px 200px 90px;gap:6px 12px;align-items:center;margin-bottom:10px;justify-content:start}
 input[type=number]{width:78px}button{padding:4px 10px}textarea{width:420px;height:150px;font:13px Consolas,monospace}
 .small{color:#555555;font-size:13px;max-width:430px}
 </style>
@@ -18,10 +22,10 @@ input[type=number]{width:78px}button{padding:4px 10px}textarea{width:420px;heigh
 <body>
 <div id="banner"></div>
 <div id="all">
-<div>
+<div id="controls">
 <div class="row"><label>Show <select id="show"></select></label><label id="seedbox">Invented movie number <input type="number" id="seed" min="1" step="1" value="1"></label></div>
 <div class="row"><label>Layout <select id="lay"></select></label>
-<label><input type="checkbox" id="cir" checked> Grey shaded circles</label><label><input type="checkbox" id="blo" checked> Orange filled blobs</label></div>
+<label><input type="checkbox" id="cir" checked> Grey shaded circles</label><label><input type="checkbox" id="blo" checked> Orange filled blobs</label><span class="small">With both off, the drawn boxes are coloured.</span></div>
 <div class="row"><label>First draw <input type="number" id="from" step="1"></label><label>Last draw <input type="number" id="to" step="1"></label><button id="full">All of them</button></div>
 <div class="grid">
 <label for="fps">Frames a second</label><input type="range" id="fps" min="1" max="60" value="20"><span id="fpsv"></span>
@@ -29,7 +33,7 @@ input[type=number]{width:78px}button{padding:4px 10px}textarea{width:420px;heigh
 <label for="hold">Extra hold on each draw</label><input type="range" id="hold" min="0" max="20" value="3"><span id="holdv"></span>
 <label for="pct">PERCENT_FILL</label><input type="range" id="pct" min="0" max="100" step="5" value="50"><span id="pctv"></span>
 <span>Time for one draw</span><span id="pace"></span><span></span>
-<label for="pos">Draw</label><input type="range" id="pos" step="1"><span id="posv"></span>
+<label for="pos">Draw</label><input type="range" id="pos" step="1"><span></span>
 </div>
 <div class="row"><button id="play"></button><button id="back">One draw back</button><button id="next">One draw on</button><button id="start">To the first</button></div>
 <p><b>What you spot</b>, in your own words, real or not:</p>
@@ -37,7 +41,11 @@ input[type=number]{width:78px}button{padding:4px 10px}textarea{width:420px;heigh
 <textarea id="notes" spellcheck="false"></textarea>
 <p class="small">"Note this moment" writes where the movie is and how it is set; type what you saw after it. The notes are kept in this browser where it allows that; save them to a file to be sure.</p>
 </div>
+<div id="screen">
+<div id="posv"></div>
 <canvas id="mv" role="img" aria-label="The movie"></canvas>
+<p class="small">When one draw's number stands alone above, the picture is that draw. The movement from one draw to the next is drawn in, to help the eye.</p>
+</div>
 </div>
 <script>
 const GIVEN=/*THE DRAWS*/null;
@@ -52,7 +60,7 @@ function match(a,b){const full=(1<<EACH)-1,best=new Array(full+1).fill(1e9),via=
 for(let m=0;m<full;m++){let i=0;for(let q=m;q;q&=q-1)i++;for(let j=0;j<EACH;j++)if(!(m>>j&1)){const c=best[m]+Math.hypot(a[i][0]-b[j][0],a[i][1]-b[j][1]),t=m|1<<j;if(c<best[t]-1e-12){best[t]=c;via[t]=j}}}
 const out=[];for(let m=full,i=EACH-1;i>=0;i--){out[i]=via[m];m^=1<<via[m]}return out}
 
-function load(){D=real()?GIVEN.draws:invented(Math.max(1,Math.floor(+$('seed').value)||1),GIVEN.draws.length);
+function load(){$('seed').value=Math.max(1,Math.floor(+$('seed').value)||1);D=real()?GIVEN.draws:invented(+$('seed').value,GIVEN.draws.length);
 $('seedbox').style.display=real()?'none':'';$('banner').className=real()?'real':'invented';
 $('banner').textContent=real()?'REAL DRAWS: '+GIVEN.name+', main numbers, '+D[0][0]+' to '+D[D.length-1][0]+(GIVEN.whole?', the whole history':'. Later draws are not in this page'):'INVENTED DRAWS: '+GIVEN.name+'-like, '+D.length+' of them, every one pure chance';
 $('from').min=$('to').min=D[0][0];$('from').max=$('to').max=D[D.length-1][0];all()}
@@ -80,16 +88,17 @@ for(const q of c){const nx=Math.max(Math.abs(ux-q[0])-.5/P,0),ny=Math.max(Math.a
 if(k>=0){const o=(b*w+a)*4,v=Math.round(255*(1-k));im.data[o]=im.data[o+1]=im.data[o+2]=v;im.data[o+3]=255}}
 tx.putImageData(im,0,0)}
 function draw(){const cv=$('mv'),d=Math.min(window.devicePixelRatio||1,2),s=U*d,W=Math.round((COLS+2*M)*s),H=Math.round((ROWS+2*M)*s),c=spots();
-if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cv.style.width=(COLS+2*M)*U+'px'}
+if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cv.style.width=(COLS+2*M)*U+'px';$('screen').style.width=Math.max(430,(COLS+2*M)*U)+'px'}
 const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.setTransform(s,0,0,s,M*s,M*s);
 x.fillStyle='#EFEFEF';for(let n=TOP;n<COLS*ROWS;n++)x.fillRect(n%COLS,Math.floor(n/COLS),1,1);
+if(!$('cir').checked&&!$('blo').checked){x.fillStyle='#B5D4F4';for(const n of D[at].slice(1))x.fillRect((n-1)%COLS,Math.floor((n-1)/COLS),1,1)}
 const line=$('blo').checked?outline(c):null;if(line){x.fillStyle='#F5C4B3';x.fill(line,'evenodd')}
 x.lineWidth=.6/U;x.strokeStyle='#B3B3B3';x.beginPath();for(let q=0;q<=COLS;q++){x.moveTo(q,0);x.lineTo(q,ROWS)}for(let q=0;q<=ROWS;q++){x.moveTo(0,q);x.lineTo(COLS,q)}x.stroke();
 x.setTransform(1,0,0,1,0,0);x.font=Math.min(11,U*.6)*d+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#878787';
 for(let n=0;n<TOP;n++)x.fillText(n+1,(n%COLS+.5+M)*s,(Math.floor(n/COLS)+.5+M)*s);
 if($('cir').checked){shade(c);x.imageSmoothingEnabled=false;x.drawImage(tiny,0,0,W,H)}
 if(line){x.setTransform(s,0,0,s,M*s,M*s);x.lineWidth=Math.max(.045,1.2/U);x.lineJoin='round';x.strokeStyle='#D85A30';x.stroke(line)}
-$('pos').value=at;$('posv').textContent=where();$('play').textContent=on?'Pause':'Play';
+$('pos').value=at;$('posv').textContent='Draw '+D[at][0]+(sub?', moving to '+D[at+1][0]+' ('+sub+' of '+$('mid').value+')':'');$('play').textContent=on?'Pause':'Play';
 $('fpsv').textContent=$('fps').value;$('midv').textContent=$('mid').value;$('holdv').textContent=$('hold').value+' frames';$('pctv').textContent=$('pct').value+'%';
 $('pace').textContent=((+$('mid').value+1+ +$('hold').value)/$('fps').value).toFixed(2)+' seconds'}
 function where(){return sub?'between '+D[at][0]+' and '+D[at+1][0]+' ('+sub+' of '+$('mid').value+')':'draw '+D[at][0]}
@@ -97,12 +106,12 @@ function step(){if(!sub&&held<+$('hold').value&&at<hi){held++;return}held=0;if(a
 function loop(t){if(on&&t-last>=1000/$('fps').value-2){last=t;step();draw()}requestAnimationFrame(loop)}
 function go(k){on=false;at=Math.min(hi,Math.max(lo,k));sub=0;held=0;draw()}
 
-const KEEP='MV notes '+GIVEN.game;function keep(){try{localStorage.setItem(KEEP,$('notes').value)}catch(e){}}
-try{$('notes').value=localStorage.getItem(KEEP)||''}catch(e){}
-$('note').onclick=()=>{on=false;draw();const n=$('notes');n.value+=(n.value&&!n.value.endsWith('\n')?'\n':'')+'['+(real()?'REAL ':'INVENTED movie '+$('seed').value+' ')+GIVEN.name+', '+where()+'; watching '+D[lo][0]+' to '+D[hi][0]+'; layout '+$('lay').value+'; '+$('fps').value+' a second, '+$('mid').value+' in-between, hold '+$('hold').value+'; '+($('cir').checked?'circles ':'')+($('blo').checked?'blobs':'')+'] ';
+const SPAN=GIVEN.draws[0][0]+' to '+GIVEN.draws[GIVEN.draws.length-1][0],OLD='MV notes '+GIVEN.game,KEEP=OLD+' '+SPAN;function keep(){try{localStorage.setItem(KEEP,$('notes').value)}catch(e){}}
+try{$('notes').value=localStorage.getItem(KEEP)??((!GIVEN.whole&&localStorage.getItem(OLD))||'')}catch(e){}
+$('note').onclick=()=>{on=false;draw();const n=$('notes');n.value+=(n.value&&!n.value.endsWith('\n')?'\n':'')+'['+(real()?'REAL ':'INVENTED movie '+$('seed').value+' ')+GIVEN.name+', '+where()+'; watching '+D[lo][0]+' to '+D[hi][0]+'; layout '+$('lay').value+'; '+$('fps').value+' a second, '+$('mid').value+' in-between, hold '+$('hold').value+', fill '+$('pct').value+'%; '+($('cir').checked?'circles ':'')+($('blo').checked?'blobs':'')+'] ';
 n.focus();n.setSelectionRange(n.value.length,n.value.length);n.scrollTop=n.scrollHeight;keep()};
 $('notes').oninput=keep;
-$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('notes').value.replace(/\n/g,'\r\n')],{type:'text/plain'}));a.download='MV_notes_'+GIVEN.game+'.txt';a.click()};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('notes').value.replace(/\n/g,'\r\n')],{type:'text/plain'}));a.download='MV_notes_'+GIVEN.game+'_'+SPAN.replaceAll(' ','_')+'.txt';a.click()};
 
 for(const [v,t] of [['invented','Invented draws (pure chance)'],['real','Real draws']])$('show').add(new Option(t,v));
 for(let r=1;r<=TOP;r++){const c=Math.ceil(TOP/r);if(Math.ceil(TOP/c)===r)$('lay').add(new Option(r+'x'+c+' (rows x columns)',r+'x'+c))}
