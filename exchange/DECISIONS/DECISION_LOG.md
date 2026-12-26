@@ -32249,3 +32249,39 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT, HIS:** in DEV's `DB` folder, `DB_PYTHON.bat` with that program for POWERBALL and for OZLOTTO (less than a
   minute each; read-only; it writes nothing), and the two outputs sent. Then Claude reads them with him.
 - Next numbers: EX_334 (Claude's); entry 1474; RAT-198; task T056.
+
+## 1474. STAGE 7, THE FIRST LOOK: NO RANKING'S LEADERS DO BETTER AT THE NEXT DRAW THAN LUCK; R-056 (26 December 2026)
+
+- **What the owner ran and sent at 12:48,** DEV on the 3900X, on his databases of 26 December (kept whole:
+  `exchange/Owner_R052_Stage_7_Rank_The_Rankings_POWERBALL_20261226.txt` and `..._OZLOTTO_20261226.txt`). EXPLORATION,
+  by the rule of entry 1473, written before any result was seen. Suggestive only.
+
+  | | POWERBALL | OZLOTTO |
+  |---|---|---|
+  | rankings; next draws looked at | 55; 452 | 36; 239 |
+  | the best ranking's TOP 3, hits above luck | +0.067, Z +1.85 (MR10.BOTTOM.PB.RATE) | +0.044, Z +1.63 (MR8.Z) |
+  | luck's best does as well in | 504 of 1,000 sets | 483 of 1,000 sets |
+  | the worst ranking's TOP 3 | -0.067, Z -2.10 (MR5.PB.RAW) | -0.034, Z -0.78 (MR11.MAIN.Z) |
+  | luck's worst does as badly in | 359 of 1,000 | 891 of 1,000 |
+  | the whole list (LIST), best and worst: luck in | 253 and 440 of 1,000 | 788 and 88 of 1,000 |
+  | the control that cheats | +2.049, Z +63.89 | +1.841, Z +39.15 |
+  | every TOP; every WORST prediction, Z | -1.01; +0.28 | -0.30; +1.22 |
+
+- **THE READING: A NULL, and a plain one.** The best of the rankings is almost exactly what the luckiest of so many is
+  on fair draws. Nothing passes the mark of about 50 in 1,000, at either end, in either game, by TOP 3 or by LIST.
+- **Also looked at** (`exchange/CLAUDE_WEB_TOOLS/r052_stage7_rank_the_rankings/read_the_two_looks.py` and its output):
+  - the two games do not agree on which rankings do well: over the 36 rankings both have, Kendall's tau of the TOP 3
+    Zs is -0.07. (Set side by side, not pooled.) A ranking with real foresight might be expected to show in both;
+  - PRIZES has no yardstick of its own. Its largest figure is a low one, Z -3.18 (Powerball, MR11.MAIN.Z). Prizes are
+    few, so low Zs come easily: the rehearsal on invented fair draws had -3.65. Not a lead.
+- **WHAT IT COULD NOT HAVE SEEN:** one ranking's figure is uncertain by about 0.03 hits a ticket, so a gain of less than
+  about 0.08 (Powerball, of luck's 1.40) or 0.09 (Oz Lotto, of 1.04) would not have stood out from luck. A smaller
+  real effect is neither shown nor ruled out. And it speaks of the rankings as a way of choosing for the next draw,
+  not of every question that can be asked of a method.
+- **It took** 92 s and 27 s, where the program and Claude had said less than a minute, with nothing on the screen since
+  the output went to a file. The program's words are put right.
+- **HIS REQUEST, 12:47** (R-056 in `exchange/OWNER_REMINDERS.md`): "after this comparison can we edit (all of) the
+  runners or something to emit start datetime then the end datetime and then duration ?" The comparison is read, so
+  it is now due.
+- **NEXT:** his word on going ahead with R-056 as put to him; then what to look at next in stage 7.
+- Next numbers: EX_334 (Claude's); entry 1475; RAT-198; task T056.
