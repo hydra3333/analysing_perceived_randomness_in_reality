@@ -33629,3 +33629,51 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** the reviewer reads `e074ab9a`, that change alone; its findings are met. **The owner's:** pull; say whether
   only the first real run is the test; then his GO, or not, for the run on real draws.
 - Next numbers: EX_334 (Claude's); entry 1528; RAT-200; task T056.
+
+## 1528. AVERAGE VECTORS: THE REVIEWER'S FOCUSED REVIEW OF "EVERY DRAW"; ITS CORRECTIONS ARE MET (28 December 2026)
+
+- **THE REVIEW:** `exchange/ChatGPT_AV_Step_1_Every_Draw_Focused_Review_20261228.md` (`4d071e30`), of `e074ab9a`,
+  relayed by the owner at 04:33: "Please address the corrections proportionately, identify any disagreement and provide
+  the focused regression evidence." Six findings. Claude held each to the code: all are right, and there is no
+  disagreement. Met in `82ebbe10`, on INVENTED DRAWS ONLY. No real draw has been used.
+- **1, A WAY ROUND THE CHECK, CLOSED.** If the tree's accepted results could not be read, `REAL` said "not checked" and
+  went on. It also took a database built before a correction to the results, if both ended at the same draw, and one
+  that ended later than the tree's results. Now each game's results database must be built from exactly the results the
+  tree accepts: its last draw by its name, its build record and its drawn numbers is theirs, and so is the SHA-256 it
+  was built from. Otherwise nothing is made for either game, and it says why and what to do: nearly always
+  `DB_BUILD.bat BOTH`, then again.
+- **2, THE FIRST RUN IS NOW IN THE ANSWER ITSELF:** "Against the first run's limits: ..."; and straight under it, that
+  only the FIRST run of both games on real draws answers the question, that a later one only describes, and that the
+  report cannot know which run it is. **Every real report has a name of its own,** with its last draws and its stamp,
+  so no run replaces another's; "What was run" gives the version of the accepted results.
+- **3, the longer histories and the comparison with luck:** passed as they are.
+- **4, ENTRY 1526 AND `make_chance.py` CORRECTED:** at its first length the new file was compared with the old one as
+  each total's values over all the histories together, in order of size. That is less than "history for history", which
+  the program printed. History by history is shown by `compare_later.py`, for five histories of each game at all 105
+  lengths. The output printed at the time is kept as it is.
+- **5, ENTRY 1526 CORRECTED:** where forecasts fall in a longer run, the average grows exactly as the draws forecast;
+  the spread, carried on as their square root, is close and not exact, because neighbouring forecasts share earlier
+  draws. "Within about 1 in 100" is 95 in 100 of the places, at the longest length only, leaving out places hardly
+  anything falls in; it is no bound. The report now says so where these figures stand, in a run past 1597 or 1714.
+  They feed no test.
+- **6, the rankings:** passed. R-058 and R-059 stay parked until the first real run is in. The reviewer's note on the
+  GEOMETRY, in which the owner is particularly interested, is now in R-059, with what that question would need.
+- **TWO DIFFERENCES FROM WHAT THE OWNER ASKED FOR OR WAS SHOWN:** (a) the stops of finding 1: he asked for every draw,
+  not for a stop, and had been told of one part of it; (b) a real report's own name each time: he was shown one fixed
+  name. Both are in the paper's section 10.
+- **THE CHECKS, in the cloud:** the study's 62 tests pass (59 before), among them one on databases that `DB_BUILD`
+  itself made, before and after a correction to the results. The whole command, both games at full length, on a tree
+  whose results, job and databases were made by the project's own programs from invented draws, 40 draws further:
+  INVENTED and REAL both complete, then one draw more is accepted and REAL refuses, making nothing. The page: 67
+  checks of 67 on the INVENTED report, 66 of 66 on the other. The DB part's other tests were not run again, since
+  nothing outside `DB/AV` and its tests changed. **Nothing after the owner's preview has run on Windows.**
+- **THE OWNER ASKED, 04:36,** where the replacement chance files were after his pull. They are two NEW files beside the
+  two old ones, which are unchanged: `chance_POWERBALL_by_length.csv` and `chance_OZLOTTO_by_length.csv`, in `DB\AV`,
+  since `e074ab9a`.
+- **FINGERPRINTS:** database software `ea5995533135` (72 files; was `a0fabdacb429`); engine, reporting, updater and
+  installer unchanged. A release that carries this needs INFRA and DB approved again.
+- **HANDOVERS:** H-1 v146 and H-2 v157 stay in force; this entry and the continuity page carry what has changed since.
+- **NOT AUTHORISED:** `AV_RUN.bat REAL`; any install, approval, release or method family.
+- **WITH THE OWNER:** (1) is only the first real run of both games to be the test, and every later one a description?
+  Both AIs recommend yes. (2) His GO, or not, for that run, once the reviewer has read these corrections.
+- Next numbers: EX_334 (Claude's); entry 1529; RAT-200; task T056.
