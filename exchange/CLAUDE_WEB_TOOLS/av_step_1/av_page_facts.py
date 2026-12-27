@@ -9,8 +9,8 @@ for path in sys.argv[1:]:
     data = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
     first, targets, game = data.execute('SELECT run_first_target, run_last_draw - run_first_target + 1, run_game FROM run').fetchone()
     column = lambda sql: [row[0] for row in data.execute(sql)]                       # noqa: E731
-    after = first + 99
-    fact = {'game': game, 'keys': column('SELECT cmb_key FROM combination ORDER BY cmb_id'),
+    after, hard = first + 99, {'POWERBALL': '7x5', 'OZLOTTO': '7x7'}[game]
+    fact = {'game': game, 'first': first, 'last': first + targets - 1, 'keys': column('SELECT cmb_key FROM combination ORDER BY cmb_id'),
             'hits': column('SELECT sum(fct_hits) FROM forecast GROUP BY fct_cmb_id ORDER BY fct_cmb_id'),
             'points': column('SELECT sum(fct_points) FROM forecast GROUP BY fct_cmb_id ORDER BY fct_cmb_id'),
             'worst': {rule: column(f"SELECT sum(wst_hits) FROM worst WHERE wst_rule = '{rule}' GROUP BY wst_cmb_id ORDER BY wst_cmb_id")
@@ -23,7 +23,18 @@ for path in sys.argv[1:]:
             'board': dict(zip(('after', 'key', 'hits'), data.execute(
                 'SELECT fct_target, cmb_key, fct_hits_so_far FROM forecast JOIN combination ON cmb_id = fct_cmb_id WHERE fct_target = ? ORDER BY '
                 'fct_hits_so_far DESC, fct_points_so_far DESC, cmb_id LIMIT 1', (after,)).fetchone())),
-            'followers': {}, 'above': {}}
+            'followers': {}, 'above': {},
+            # the average arrows of some settings, in boxes, every draw and every position: the hardest to draw among them
+            'arrows': [(m, place, number, across, down) for shape, rest in ((hard, 'FAR_X1_COMES_BACK'), (hard, 'FAR_X1_STOPS'),
+                       ('1x35' if game == 'POWERBALL' else '1x47', 'FAR_X1_COMES_BACK'), (hard, 'DIST_X3_COMES_BACK'), (hard, 'TOGETHER_X1_STOPS'))
+                       for m, place, number, across, down in data.execute(
+                           'SELECT cmb_id, lnd_target - ?, lnd_number, 1.0 * lnd_across_sum / cmb_divisor, 1.0 * lnd_down_sum / cmb_divisor '
+                           'FROM landing JOIN combination ON cmb_id = lnd_cmb_id WHERE cmb_key = ? ORDER BY 2, 3', (first, f'{shape}_{rest}'))],
+            # what the leaders' followers take for the draw after the scoreboard's
+            'takes': column(f'SELECT cmb_key FROM follower_choice JOIN combination ON cmb_id = fol_cmb_id WHERE fol_target = {after + 1} ORDER BY '
+                            'fol_rule'),
+            'repeats': column('SELECT total(repeats_last) FROM combination JOIN v_forecast USING (cmb_key) GROUP BY cmb_id ORDER BY cmb_id'),
+            'divisions': column('SELECT by_division FROM v_final JOIN combination USING (cmb_key) ORDER BY cmb_id')}
     for rule in ('FOLLOW_HITS', 'FOLLOW_POINTS'):
         draws, hits, points = data.execute('SELECT count(*), sum(fct_hits), sum(fct_points) FROM follower_choice JOIN forecast ON fct_cmb_id = '
                                            'fol_cmb_id AND fct_target = fol_target WHERE fol_rule = ?', (rule,)).fetchone()

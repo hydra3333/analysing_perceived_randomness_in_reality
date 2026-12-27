@@ -3,8 +3,11 @@
 On invented draws and invented counts, but for TheChanceFiles, which reads the two real chance files (no real draw is
 in them) and makes one of their histories again.
 """
+import tempfile
 import unittest
 from collections import Counter
+from dataclasses import replace
+from pathlib import Path
 from unittest import mock
 
 import numpy as np
@@ -137,7 +140,7 @@ class BesideLuck(unittest.TestCase):
         self.assertEqual(av_chance.cutoff(np.arange(999), .05), 950)        # 49 as good, and the real one: 50 in 1,000
         self.assertEqual(av_chance.cutoff(np.arange(999), .05, low=True), 48)
         row = {'bes_side': 'LOW', 'bes_value': 0, 'bes_usual': 0, 'bes_cutoff': None, 'bes_as_extreme': 98, 'bes_histories': 99,
-               'bes_chance': .99, 'bes_uncertainty': .01}
+               'bes_chance': .99, 'bes_uncertainty': .01, 'bes_is_main': 0}
         self.assertIn('there is no value so low that luck reaches it only 1 time in 20', av_report.beside_words(row, 'x'))
 
     def test_the_exact_law_is_the_reviewers(self):
@@ -146,16 +149,41 @@ class BesideLuck(unittest.TestCase):
         self.assertEqual([value for value, _ in found], [590, 265, 214, 11])
         self.assertEqual([round(chance, 6) for _, chance in found], [.046482, .047604, .043335, .028707])
 
-    def test_the_answer_follows_the_rule_fixed_beforehand(self):
-        def each(first, second):
-            """What is said of two games with these chances."""
-            return av_report.verdict({'A': first, 'B': second})[1]
-        self.assertEqual(each(.0251, .0001), {'A': 'STANDS OUT', 'B': 'STANDS OUT'})
-        self.assertEqual(each(.0251, .0252), {'A': 'NOT BEYOND LUCK', 'B': 'NOT BEYOND LUCK'})
-        self.assertEqual(each(.025, .0501), {'A': 'STANDS OUT', 'B': 'NOT BEYOND LUCK'}, 'a failure at the second leaves the first')
-        self.assertEqual(each(.05, .025), {'A': 'STANDS OUT', 'B': 'STANDS OUT'})
-        words, one = av_report.verdict({'A': .0001})
-        self.assertEqual((one, words[:8]), ({'A': 'PENDING'}, 'PENDING.'))
+    def test_the_answer_follows_the_rule_fixed_beforehand_and_its_table_shows_how_at_each_side_of_the_limits(self):
+        def shown(first, second):
+            """The report's table for two games, by how many invented histories got as many or more: {game: [chance, limit, outcome]}."""
+            games = [{'shown': name, 'beside': {'best_hits': {'bes_value': 700, 'bes_as_extreme': n, 'bes_histories': 9999,
+                                                              'bes_chance': (1 + n) / 10000}}} for name, n in (('A', first), ('B', second))]
+            words, rows = av_report.decision(games)
+            self.assertEqual([row[2:4] for row in rows], [[str(n), '9,999'] for n in sorted((first, second))], 'the smaller is tried first')
+            return words, {row[0]: row[4:] for row in rows}
+        first_limit, second_limit = 'at most 0.0250', 'at most 0.0500'
+        words, rows = shown(249, 499)
+        self.assertEqual(rows, {'A': ['0.0250', first_limit, 'STANDS OUT'], 'B': ['0.0500', second_limit, 'STANDS OUT']})
+        words, rows = shown(500, 249)
+        self.assertEqual(rows, {'B': ['0.0250', first_limit, 'STANDS OUT'], 'A': ['0.0501', second_limit, 'MISSES']})
+        self.assertIn('B STANDS OUT; A does not. A result as good as B\'s comes by luck in at most 1 history in 40', words)
+        words, rows = shown(250, 250)
+        self.assertEqual(rows, {'A': ['0.0251', first_limit, 'MISSES'], 'B': ['0.0251', '-', 'NOT TESTED under this rule']})
+        self.assertIn('NOT BEYOND LUCK, in either game', words)
+        words, rows = av_report.verdict({'A': .0001})
+        self.assertEqual((rows, words[:8]), ([('A', None, av_report.PENDING)], 'PENDING.'))
+
+    def test_a_chance_is_said_in_one_unit_and_never_as_certain(self):
+        def said(extreme, main=0):
+            """The sentence for a total that so many of 9,999 invented histories reached."""
+            chance = (1 + extreme) / 10000
+            return av_report.beside_words({
+                'bes_side': 'HIGH', 'bes_value': 700, 'bes_usual': 683., 'bes_cutoff': 702, 'bes_as_extreme': extreme,
+                'bes_histories': 9999, 'bes_chance': chance,
+                'bes_uncertainty': (chance * (1 - chance) / 9999) ** .5, 'bes_is_main': main}, 'x')
+        for extreme, words in ((5, '0.06 in 100; give or take 0.02. UNUSUAL, by itself.'), (249, '2.50 in 100; give or take 0.16. UNUSUAL'),
+                               (250, '2.51 in 100; give or take 0.16. UNUSUAL'), (499, '5.00 in 100; give or take 0.22. UNUSUAL'),
+                               (500, '5.01 in 100; give or take 0.22. Ordinary.'),
+                               (0, "0.01 in 100; luck's own chance is below 0.03 in 100, said with 95 in 100 confidence. UNUSUAL"),
+                               (9999, "100.00 in 100; luck's own chance is above 99.97 in 100, said with 95 in 100 confidence. Ordinary.")):
+            self.assertIn(words, said(extreme))
+        self.assertTrue(said(249, main=1).endswith('give or take 0.16.'), 'the main question is decided for the two games together')
 
 
 class TheChanceFiles(unittest.TestCase):
@@ -189,27 +217,23 @@ class TheChanceFiles(unittest.TestCase):
                     self.assertLess(abs((found >= mark).mean() - chance), 4 * (chance * (1 - chance) / 9999) ** .5,
                                     (game.id, follower, score))
 
-    def test_a_file_that_is_not_whole_or_is_for_other_rules_or_draws_is_refused(self):
-        import tempfile
-        from pathlib import Path
-        name = av_chance.file_name('POWERBALL')
-        whole = (af.REPOSITORY_ROOT / 'DB/AV' / name).read_bytes()
-        lines = whole.split(b'\r\n')
-        at = next(i for i, line in enumerate(lines) if line.startswith(b'500,'))
-        place = next(i for i, line in enumerate(lines) if line.startswith(b'P,7,GIVEN,K1,'))
-        planted = {'does not end as a whole one': whole[:-5], 'its histories are not 1 to 9999': b'\r\n'.join(lines[:at] + lines[at + 1:]),
-                   'each once and in order': b'\r\n'.join(lines[:at] + [lines[at - 1]] + lines[at + 1:]),
-                   'its rules is AV-0': whole.replace(b'rules,AV-1', b'rules,AV-0'),
-                   'its last_draw is 1596': whole.replace(b'last_draw,1597', b'last_draw,1596'),
-                   'does not have all its totals': b'\r\n'.join(lines[:at] + [lines[at].rsplit(b',', 1)[0] + b','] + lines[at + 1:]),
-                   'where forecasts fell are not whole': b'\r\n'.join(lines[:place] + lines[place + 1:])}
-        with tempfile.TemporaryDirectory() as folder:
-            with self.assertRaisesRegex(av_chance.ChanceRefused, 'it is not there'):
-                av_chance.read(POWERBALL, Path(folder))
-            for words, data in planted.items():
-                (Path(folder) / name).write_bytes(data)
-                with self.assertRaisesRegex(av_chance.ChanceRefused, words):
-                    av_chance.read(POWERBALL, Path(folder))
+    def test_only_the_agreed_file_is_taken_and_only_by_the_rules_and_draws_it_was_made_for(self):
+        for game in av_games.GAMES.values():
+            name = av_chance.file_name(game.id)
+            lines = (af.REPOSITORY_ROOT / 'DB/AV' / name).read_bytes().split(b'\r\n')
+            at = next(i for i, line in enumerate(lines) if line.startswith(b'2000,'))
+            number, best, rest = lines[at].split(b',', 2)
+            other = b'\r\n'.join(lines[:at] + [b','.join((number, str(int(best) + 1).encode(), rest))] + lines[at + 1:])
+            with tempfile.TemporaryDirectory() as folder:
+                with self.assertRaisesRegex(av_chance.ChanceRefused, 'it is not there'):
+                    av_chance.read(game, Path(folder))
+                (Path(folder) / name).write_bytes(other)            # one hit more, in one history of 9,999
+                with self.assertRaisesRegex(av_chance.ChanceRefused, f'{name}: it is not the agreed file: its SHA-256 is'):
+                    av_chance.read(game, Path(folder))
+            with mock.patch.object(av_rules, 'RULES', 'AV-2'), self.assertRaisesRegex(av_chance.ChanceRefused, 'its rules is AV-1, and'):
+                av_chance.read(game)
+            with self.assertRaisesRegex(av_chance.ChanceRefused, f'its last_draw is {game.last}, and this program needs {game.last + 1}'):
+                av_chance.read(replace(game, last=game.last + 1))
 
 
 if __name__ == '__main__':

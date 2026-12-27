@@ -20,8 +20,6 @@ What uses it
 """
 from __future__ import annotations
 
-import time
-from collections import Counter
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -48,6 +46,8 @@ FROM, NEXT, WANTED, GIVEN, HIT, RAW = 'FROM', 'NEXT', 'WANTED', 'GIVEN', 'HIT', 
 # from those, next to an empty box. Each kind is added up within a history, since boxes do not vary by themselves.
 KINDS = ('K0', 'K1', 'K2', 'KE')
 SIDES = ('LEFT', 'RIGHT', 'TOP', 'BOTTOM', 'ANY', 'SEAM')
+# The parts of the work here, as they are timed (av_rules names its own).
+PAIRING, SCORING, FOLLOWING = 'pairing', 'scoring', 'the two followers'
 
 
 @dataclass
@@ -68,7 +68,7 @@ class Walk:
     top: the Scores of every forecast.  sevens: (settings, draws forecast), each seven as one whole number, bit n for
     the number n + 1.  worst: {rule: its Scores}, empty if WORST was left out.  last: the Scores of LAST, one row.
     chosen: {follower: (draws followed,) the setting taken}.  level: {follower: (draws followed, 2) how many were level
-    on its first score, and how many of those on its second}.  seconds: {part: how long it took}.
+    on its first score, and how many of those on its second}.
     """
     game: av_games.Game
     settings: list
@@ -79,7 +79,6 @@ class Walk:
     last: Scores
     chosen: dict = field(default_factory=dict)
     level: dict = field(default_factory=dict)
-    seconds: Counter = field(default_factory=Counter)
 
 
 class Scorer:
@@ -117,7 +116,8 @@ def as_one_number(sevens: np.ndarray) -> np.ndarray:
     return (np.int64(1) << sevens).sum(axis=1)
 
 
-def walk(game: av_games.Game, mains, supplementaries, with_worst: bool = True, keep=None) -> Walk:
+def walk(game: av_games.Game, mains, supplementaries, with_worst: bool = True, keep=None,
+         lap=av_rules.no_lap) -> Walk:
     """The whole experiment on one history.
 
     mains: every draw's seven, in the order published.  supplementaries: every draw's, empty for Powerball.
@@ -125,38 +125,35 @@ def walk(game: av_games.Game, mains, supplementaries, with_worst: bool = True, k
     keep: called with each setting's place and its Forecasts as they are made, for whoever wants the paths and landings
     too, which are not kept here; and with each matrix and pairing's links, as keep(None, (layout, way, links()'s
     answer)).
+    lap: called with the name of each part of the work as it ends, to time it.
     """
     history, settings = av_rules.History(mains, game.numbers), av_rules.settings(game.numbers)
     origins = np.arange(av_games.FIRST_TARGET_PLACE - 1, game.draws - 1)
-    scorer, seconds = Scorer(game, mains, supplementaries), Counter()
+    scorer = Scorer(game, mains, supplementaries)
     top = _empty_scores(len(settings), len(origins))
     worst = {rule: _empty_scores(len(settings), len(origins)) for rule in WORST_RULES} if with_worst else {}
     sevens, back = np.zeros((len(settings), len(origins)), dtype=np.int64), {}
     for place, setting in enumerate(settings):
-        begun, pairing = time.perf_counter(), (setting.layout, setting.way)
+        pairing = setting.layout, setting.way
         if setting.way != av_rules.TOGETHER and pairing not in back:
             back = {pairing: av_rules.links(history, *pairing)}
+            lap(PAIRING)
             if keep:
                 keep(None, (*pairing, back[pairing]))
-            seconds['pairing'] += time.perf_counter() - begun
-            begun = time.perf_counter()
-        found = av_rules.forecasts(history, setting, origins, back.get(pairing, (None,))[0], with_worst)
-        seconds['forecasts, WORST among them' if with_worst else 'forecasts'] += time.perf_counter() - begun
-        begun = time.perf_counter()
+        found = av_rules.forecasts(history, setting, origins, back.get(pairing, (None,))[0], with_worst, lap)
         sevens[place] = as_one_number(found.given)
         _put(top, place, scorer.score(found.given))
         for rule, scores in worst.items():
             _put(scores, place, scorer.score(found.worst[rule]))
-        seconds['scoring'] += time.perf_counter() - begun
+        lap(SCORING)
         if keep:
             keep(place, found)
     last = _empty_scores(1, len(origins))
     _put(last, 0, scorer.score(history.mains[origins]))
-    whole = Walk(game, settings, history, top, sevens, worst, last, seconds=seconds)
-    begun = time.perf_counter()
+    whole = Walk(game, settings, history, top, sevens, worst, last)
     for follower in FOLLOWERS:
         whole.chosen[follower], whole.level[follower] = follow(top, follower)
-    seconds['followers'] += time.perf_counter() - begun
+    lap(FOLLOWING)
     return whole
 
 

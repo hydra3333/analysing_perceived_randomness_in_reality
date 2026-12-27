@@ -12,8 +12,39 @@ const fs = require('fs');
   const facts = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')), text = id => p.locator('#' + id).innerText();
   await p.goto('file://' + process.argv[2]);
   ok('it says what it is: ' + await text('banner'), /^INVENTED DRAWS: PURE CHANCE$/.test(await text('banner')));
+  const decided = await p.locator('#decision tr').allInnerTexts();
+  ok('the decision is there for both games, the smaller chance first: ' + decided.slice(1).join(' | ').replace(/\t/g, ' '), decided.length === 3
+     && /at most 0\.0250/.test(decided[1]) && +decided[1].split('\t')[4] <= +decided[2].split('\t')[4]);
   for (const [g, fact] of facts.entries()) {
     await p.selectOption('#game', String(g));
+    // what is drawn: every average arrow points where the database's does, ends inside the picture, and is marked if it was shortened
+    const drawn = await p.evaluate(rows => {
+      const found = { lines: 0, turned: 0, outside: 0, short: 0, unmarked: 0, ends: 0 }, was = [at, target, step];
+      step = 2;
+      for (let i = 0; i < rows.length; i += 7) {
+        choose(rows[i][0], rows[i][1]);
+        const svg = document.querySelector('#picture svg'), unit = +svg.querySelector('rect').getAttribute('width');
+        const wide = +svg.getAttribute('width'), tall = +svg.getAttribute('height'), marks = svg.querySelectorAll('.onward').length;
+        let shortened = 0;
+        for (const [, , number, across, down] of rows.slice(i, i + 7)) {
+          const line = svg.querySelector(`line.average[data-from="${number}"]`);
+          const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map(name => +line.getAttribute(name));
+          const dx = (x2 - x1) / unit, dy = (y2 - y1) / unit, long = Math.hypot(across, down), here = Math.hypot(dx, dy);
+          found.lines++;
+          if (Math.abs(dx * down - dy * across) > 1e-6 * Math.max(1, long) || dx * across + dy * down < -1e-9) found.turned++;
+          if (x2 < 0 || y2 < 0 || x2 > wide || y2 > tall) found.outside++;
+          if (here < long - 1e-6) shortened++; else if (Math.abs(here - long) > 1e-6) found.ends++;
+        }
+        found.short += shortened;
+        if (shortened !== marks) found.unmarked++;
+      }
+      step = was[2]; choose(was[0], was[1]);
+      return found;
+    }, fact.arrows);
+    ok(`${fact.game}: ${drawn.lines.toLocaleString()} average arrows as drawn: ${drawn.turned} turned from the database's, ${drawn.outside} end outside `
+       + `the picture, ${drawn.short.toLocaleString()} shortened (${drawn.unmarked} pictures without their marks), ${drawn.ends} others of the wrong length`,
+       drawn.lines === fact.arrows.length && drawn.short > 0 && !drawn.turned && !drawn.outside && !drawn.unmarked && !drawn.ends);
+    ok(`${fact.game}: 19 second results listed`, await p.locator('#second tr').count() === 20);
     const found = await p.evaluate(() => ({ hits: game.total.hits, points: game.total.points, keys: game.settings.map(s => s.key),
       worst: Object.fromEntries(Object.entries(game.last_seven).map(([rule, s]) => [rule, game.settings.map((_, m) => sum(s.hits, m, game.targets))])) }));
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -34,7 +65,14 @@ const fs = require('fs');
     ok(`${fact.game}: ${fact.landings.length.toLocaleString()} positions drawn as the database has them (path, arrow, goal, boxes): ${goals} differ`, goals === 0);
     await p.fill('#after', String(fact.board.after)); await p.dispatchEvent('#after', 'change');
     const board = await p.locator('#boardhits tr').nth(1).locator('td').allInnerTexts();
-    ok(`${fact.game}: after draw ${fact.board.after} the scoreboard is led by ${board[1]}, ${board[2]} hits`, board[1] === fact.board.key && +board[2] === fact.board.hits && /Chosen as it went/.test(await text('afterwords')));
+    ok(`${fact.game}: after draw ${fact.board.after} the scoreboard is led by ${board[1]}, ${board[2]} hits`, board[1] === fact.board.key && +board[2] === fact.board.hits);
+    const next = await text('afterwords');
+    ok(`${fact.game}: and it says whom each follower takes next: ${next}`, fact.takes.length === 2 && next.includes('FOLLOW THE MOST HITS takes ' + fact.takes[0])
+       && next.includes('FOLLOW THE MOST POINTS takes ' + fact.takes[1]));
+    for (const [draw, words] of [[fact.first + 48, /Standings only.*no follower has chosen yet/], [fact.first + 49, /takes .* takes /], [fact.last, /with hindsight/]]) {
+      await p.fill('#after', String(draw)); await p.dispatchEvent('#after', 'change');
+      ok(`${fact.game}: after draw ${draw}: ${(await text('afterwords')).slice(0, 60)}...`, words.test(await text('afterwords')));
+    }
     for (const rule of ['FOLLOW_HITS', 'FOLLOW_POINTS']) {
       await p.selectOption('#which', rule);
       const rows = await p.locator('#bydraw tr').count(), last = await p.locator('#bydraw tr').last().locator('td').allInnerTexts();
@@ -43,7 +81,20 @@ const fs = require('fs');
     }
     await p.check('#differ');
     ok(`${fact.game}: the two took different combinations on ${await p.locator('#bydraw tr').count() - 1} draws`, await p.locator('#bydraw tr').count() - 1 === fact.differ);
+    ok(`${fact.game}: with only those shown, the totals say that the others are in them`, /with the draws not shown/.test(await text('bydraw')));
     await p.uncheck('#differ');
+    const kept = [];
+    for (const step of [0, 1, 2, 3, 4]) {
+      await p.locator('.step').nth(step).click();
+      kept.push((await text('outcome')) + /drawn\?/.test(await text('positions')) + /Drawn|got \d/.test(await text('result')));
+    }
+    await p.locator('.step').nth(5).click();
+    ok(`${fact.game}: the outcome is shown at step 6 and not before`, kept.every(words => words === 'falsefalse') && /Then drawn.*hindsight/s.test(await text('outcome')));
+    const chosen = await p.evaluate(() => { const rows = [], was = [at, target]; for (let m = 0; m < game.settings.length; m += 23) { choose(m, 5); rows.push([m,
+      +$('last').innerText.match(/last draw in (\d+) of/)[1], $('divisions').innerText]); } choose(...was); return rows; });
+    ok(`${fact.game}: how often ${chosen.length} combinations repeat the last draw, and what they won, are the database's`, chosen.every(([m, times, won]) =>
+      times === fact.repeats[m] && (fact.divisions[m] || '0:0').split(' ').every(one => { const [division, count] = one.split(':');
+        return !+division || won.includes(`${+division ? 'Division ' + division : 'no prize'}, ${(+count).toLocaleString('en-AU')} time`); })));
     const pictures = new Set();
     for (const step of [0, 1, 2, 3, 4, 5]) { await p.locator('.step').nth(step).click(); pictures.add(await p.locator('#picture').innerHTML()); }
     ok(`${fact.game}: the six steps draw six different pictures; the last has ${await p.locator('#picture rect.given').count()} boxes outlined`, pictures.size === 6 && await p.locator('#picture rect.given').count() === 7);
@@ -57,7 +108,7 @@ const fs = require('fs');
     await p.locator('#apart .pick').nth(9).click();
     ok(`${fact.game}: pressing a square shows that combination: ${await text('where7')}`, (await text('result')).startsWith(await text('where7')));
     const words = (await p.locator('body').innerText()).replace(/\s+/g, ' ');
-    ok(`${fact.game}: each follower's rule stands beside its result, ties and all`, (words.match(/the first in the published order\. It earned only what that one got on this ONE draw/g) || []).length === 2);
+    ok(`${fact.game}: each follower's rule stands beside its result, ties and all`, (words.match(/the first in the published order \(this study's fixed list of combinations, not the order the balls came out\)\. It earned only what that one got on this ONE draw/g) || []).length === 2);
     ok(`${fact.game}: nothing undefined or NaN is shown`, !/undefined|NaN|null/.test(words.replace(/NULL/g, '')));
   }
   await p.setViewportSize({ width: 800, height: 900 });

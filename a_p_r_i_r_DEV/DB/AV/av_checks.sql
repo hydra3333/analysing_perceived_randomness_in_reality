@@ -3,7 +3,19 @@
 -- each can be asked of any AV database by itself. The form is that of DB\system\check_<GAME>.sql (db_checks.py).
 -- They COUNT as well as compare, so that a row that is missing is found too, and work the scores and the followers'
 -- choices out a second time, from the draws and the numbers written, not from what the program kept.
--- The last two find nothing to look at where WORST was not made.
+-- What concerns WORST finds nothing to look at where WORST was not made.
+
+-- CHECK the_run_is_the_study
+--   Must return no rows. A row says that the run is not the study as fixed: its first draw, first draw forecast, first
+--   draw followed, last draw (of REAL draws: the tests run a shorter INVENTED game), or how many combinations it has.
+SELECT run_game AS chk_game, run_first_draw AS chk_first, run_first_target AS chk_first_target,
+    run_first_followed AS chk_first_followed, run_last_draw AS chk_last,
+    (SELECT count(DISTINCT cmb_key) FROM combination) AS chk_settings
+FROM run LEFT JOIN (SELECT 'POWERBALL' AS game, 1144 AS first, 1597 AS last, 500 AS settings
+                    UNION ALL SELECT 'OZLOTTO', 1474, 1714, 600) ON game = run_game
+WHERE run_first_draw IS NOT first OR run_first_target IS NOT first + 6 OR run_first_followed IS NOT first + 56
+    OR (run_kind = 'REAL' AND run_last_draw IS NOT last)
+    OR (SELECT count(DISTINCT cmb_key) FROM combination) IS NOT settings;
 
 -- CHECK draws_run_unbroken
 --   Must return no rows. A row says that the draws are not exactly those from the run's first to its last.
@@ -116,11 +128,19 @@ WHERE lnd_across_sum IS NOT CASE cmb_motion WHEN 'APART' THEN n.box_col - s.box_
                                            ELSE a.cen_row_sum - b.cen_row_sum END;
 
 -- CHECK a_goal_is_in_the_box_it_wants
---   Must return no rows. A row is a goal more than half a box from the middle of the box it wants, either way.
+--   Must return no rows. A row is a goal more than half a box from the middle of the box it wants, either way; one that
+--   wants, or is given, a number that is not in the matrix; or one said to want an empty box where the matrix has none,
+--   or where the goal lies inside a number's box.
 SELECT cmb_key AS chk_setting, lnd_target AS chk_target, lnd_number AS chk_number
-FROM landing JOIN combination ON cmb_id = lnd_cmb_id JOIN box ON box_lay_id = cmb_lay_id AND box_number = lnd_wanted
-WHERE abs(lnd_goal_across - 2 * cmb_divisor * box_col) > cmb_divisor
-    OR abs(lnd_goal_down - 2 * cmb_divisor * box_row) > cmb_divisor;
+FROM landing JOIN combination ON cmb_id = lnd_cmb_id JOIN layout ON lay_id = cmb_lay_id
+    LEFT JOIN box w ON w.box_lay_id = cmb_lay_id AND w.box_number = lnd_wanted
+    LEFT JOIN box g ON g.box_lay_id = cmb_lay_id AND g.box_number = lnd_given
+WHERE g.box_number IS NULL OR CASE WHEN lnd_wanted IS NULL
+    THEN lay_empty = 0 OR EXISTS (SELECT 1 FROM box b WHERE b.box_lay_id = cmb_lay_id
+        AND abs(lnd_goal_across - 2 * cmb_divisor * b.box_col) < cmb_divisor
+        AND abs(lnd_goal_down - 2 * cmb_divisor * b.box_row) < cmb_divisor)
+    ELSE w.box_number IS NULL OR abs(lnd_goal_across - 2 * cmb_divisor * w.box_col) > cmb_divisor
+        OR abs(lnd_goal_down - 2 * cmb_divisor * w.box_row) > cmb_divisor END;
 
 -- CHECK scores_are_those_of_the_draw
 --   Must return no rows. A row is a forecast whose hits or supplementaries are not those of the numbers written in it.
@@ -133,15 +153,21 @@ GROUP BY fct_cmb_id, fct_target
 HAVING count(dwn_number) <> fct_hits OR count(sco_number) <> fct_supplementaries;
 
 -- CHECK divisions_and_points_follow_from_the_scores
---   Must return no rows. A row is a way of scoring that has two divisions or two points, a division whose points are
---   not the owner's (the lowest 1, one more for each above it, Division 1 double), or more hits with fewer points.
-SELECT fct_hits AS chk_hits, fct_supplementaries AS chk_supplementaries, min(fct_division) AS chk_division,
-    min(fct_points) AS chk_points
-FROM forecast JOIN run GROUP BY fct_hits, fct_supplementaries
-HAVING min(fct_division) <> max(fct_division) OR min(fct_points) <> max(fct_points)
-    OR min(fct_points) <> CASE min(fct_division) WHEN 0 THEN 0
-        WHEN 1 THEN CASE run_game WHEN 'OZLOTTO' THEN 14 ELSE 18 END
-        ELSE CASE run_game WHEN 'OZLOTTO' THEN 8 ELSE 10 END - min(fct_division) END;
+--   Must return no rows. A row is a score, of a forecast or of a WORST, whose division is not the highest that its hits
+--   and supplementaries reach (written out here; the Powerball matched), or whose points are not the owner's for that
+--   division: the lowest 1, one more for each above it, Division 1 double.
+WITH scored (hits, more, division, points) AS (
+        SELECT fct_hits, fct_supplementaries, fct_division, fct_points FROM forecast
+        UNION SELECT wst_hits, wst_supplementaries, wst_division, wst_points FROM worst),
+    prize (game, won, needs, reached) AS (VALUES
+        ('POWERBALL', 7, 0, 1), ('POWERBALL', 6, 0, 3), ('POWERBALL', 5, 0, 5), ('POWERBALL', 4, 0, 6),
+        ('POWERBALL', 3, 0, 8), ('POWERBALL', 2, 0, 9), ('OZLOTTO', 7, 0, 1), ('OZLOTTO', 6, 1, 2),
+        ('OZLOTTO', 6, 0, 3), ('OZLOTTO', 5, 1, 4), ('OZLOTTO', 5, 0, 5), ('OZLOTTO', 4, 0, 6), ('OZLOTTO', 3, 1, 7))
+SELECT hits AS chk_hits, more AS chk_supplementaries, division AS chk_division, points AS chk_points
+FROM scored JOIN run
+WHERE division IS NOT ifnull((SELECT min(reached) FROM prize WHERE game = run_game AND won = hits AND needs <= more), 0)
+    OR points IS NOT CASE division WHEN 0 THEN 0 WHEN 1 THEN CASE run_game WHEN 'OZLOTTO' THEN 14 ELSE 18 END
+        ELSE CASE run_game WHEN 'OZLOTTO' THEN 8 ELSE 10 END - division END;
 
 -- CHECK totals_so_far_add_up
 --   Must return no rows. A row is a forecast whose totals so far are not its setting's scores added up.
@@ -188,29 +214,84 @@ FROM landing JOIN combination ON cmb_id = lnd_cmb_id
 GROUP BY lnd_cmb_id, lnd_given HAVING count(*) IS NOT min(plc_times);
 
 -- CHECK totals_beside_luck_are_this_history_s
---   Must return no rows. A row is a total beside luck that the tables do not add up to.
-WITH found (name, value) AS (
+--   Must return no rows. A row is a total beside luck that the tables do not add up to, or one that is not there.
+--   LAST's points are worked out from the draws, by the prizes written out here (hits, supplementaries, points).
+WITH earns (game, won, needs, points) AS (VALUES
+        ('POWERBALL', 7, 0, 18), ('POWERBALL', 6, 0, 7), ('POWERBALL', 5, 0, 5), ('POWERBALL', 4, 0, 4),
+        ('POWERBALL', 3, 0, 2), ('POWERBALL', 2, 0, 1), ('OZLOTTO', 7, 0, 14), ('OZLOTTO', 6, 1, 6),
+        ('OZLOTTO', 6, 0, 5), ('OZLOTTO', 5, 1, 4), ('OZLOTTO', 5, 0, 3), ('OZLOTTO', 4, 0, 2), ('OZLOTTO', 3, 1, 1)),
+    repeated AS (
+        SELECT target, hits, (SELECT max(points) FROM earns WHERE game = run_game AND won = hits AND needs <= more) AS p
+        FROM run JOIN (
+            SELECT b.dwn_drw_number + 1 AS target, count(n.dwn_number) AS hits, count(sco_number) AS more
+            FROM drawn b LEFT JOIN drawn n ON n.dwn_drw_number = b.dwn_drw_number + 1 AND n.dwn_number = b.dwn_number
+                LEFT JOIN scoring_only ON sco_drw_number = b.dwn_drw_number + 1 AND sco_number = b.dwn_number
+            GROUP BY b.dwn_drw_number) ON target BETWEEN run_first_target AND run_last_draw),
+    last_seven AS (
+        SELECT 'worst_' || lower(wst_rule) AS rule, sum(wst_hits) AS hits, sum(wst_points) AS points
+        FROM worst GROUP BY wst_rule, wst_cmb_id),
+    found (name, value) AS (
     SELECT 'best_hits', max(hits) FROM v_final UNION ALL SELECT 'best_points', max(points) FROM v_final
     UNION ALL SELECT 'lowest_hits', min(hits) FROM v_final UNION ALL SELECT 'lowest_points', min(points) FROM v_final
     UNION ALL SELECT lower(fol_rule) || '_hits', sum(hits_earned) FROM v_follower GROUP BY fol_rule
     UNION ALL SELECT lower(fol_rule) || '_points', sum(points_earned) FROM v_follower GROUP BY fol_rule
-    UNION ALL SELECT 'last_hits', count(*) FROM drawn n JOIN run JOIN drawn b ON b.dwn_number = n.dwn_number
-        AND b.dwn_drw_number = n.dwn_drw_number - 1 WHERE n.dwn_drw_number >= run_first_target
-    UNION ALL SELECT 'last_followed_hits', count(*) FROM drawn n JOIN run JOIN drawn b ON b.dwn_number = n.dwn_number
-        AND b.dwn_drw_number = n.dwn_drw_number - 1 WHERE n.dwn_drw_number >= run_first_followed)
-SELECT name AS chk_total, value AS chk_should_be, bes_value AS chk_is
-FROM found LEFT JOIN beside_luck ON bes_total = name
+    UNION ALL SELECT 'last_hits', sum(hits) FROM repeated UNION ALL SELECT 'last_points', total(p) FROM repeated
+    UNION ALL SELECT 'last_followed_hits', sum(hits) FROM repeated JOIN run WHERE target >= run_first_followed
+    UNION ALL SELECT 'last_followed_points', total(p) FROM repeated JOIN run WHERE target >= run_first_followed
+    UNION ALL SELECT rule || '_hits_low', min(hits) FROM last_seven GROUP BY rule
+    UNION ALL SELECT rule || '_hits_high', max(hits) FROM last_seven GROUP BY rule
+    UNION ALL SELECT rule || '_points_low', min(points) FROM last_seven GROUP BY rule
+    UNION ALL SELECT rule || '_points_high', max(points) FROM last_seven GROUP BY rule)
+SELECT coalesce(name, bes_total) AS chk_total, value AS chk_should_be, bes_value AS chk_is
+FROM found FULL JOIN beside_luck ON bes_total = name
 WHERE bes_value IS NOT value;
 
 -- CHECK chances_are_counted_from_the_invented_histories
---   Must return no rows. A row is a chance that is not (1 + as extreme) / (1 + histories), or a wrong count of
---   histories: 9999, or 999 for WORST. For the main question the invented histories are counted again.
-SELECT bes_total AS chk_total, bes_as_extreme AS chk_as_extreme, bes_histories AS chk_histories FROM beside_luck
-WHERE abs(bes_chance - (1.0 + bes_as_extreme) / (1 + bes_histories)) > 1e-12
-    OR bes_histories <> CASE WHEN bes_total GLOB 'worst_*' THEN 999 ELSE 9999 END
-UNION ALL
-SELECT bes_total, bes_as_extreme, (SELECT count(*) FROM luck WHERE luk_best_hits >= bes_value) FROM beside_luck
-WHERE bes_total = 'best_hits' AND bes_as_extreme <> (SELECT count(*) FROM luck WHERE luk_best_hits >= bes_value);
+--   Must return no rows. A row is a total whose place beside luck is not what the invented histories give, counted here
+--   a second time for every total: how many did as well (or as badly, for a low one), equals counted; the chance, (1 +
+--   those) / (1 + all); and the cutoff, the nearest value to the usual whose own chance is at most 1 in 20, none if
+--   there is none. Or one with another number of histories than 9999, 999 for WORST; or on the wrong side; or a second
+--   main question.
+WITH one AS (
+        SELECT 'best_hits' AS total, luk_best_hits AS value FROM luck
+        UNION ALL SELECT 'best_points', luk_best_points FROM luck
+        UNION ALL SELECT 'lowest_hits', luk_lowest_hits FROM luck
+        UNION ALL SELECT 'lowest_points', luk_lowest_points FROM luck
+        UNION ALL SELECT 'follow_hits_hits', luk_follow_hits_hits FROM luck
+        UNION ALL SELECT 'follow_hits_points', luk_follow_hits_points FROM luck
+        UNION ALL SELECT 'follow_points_hits', luk_follow_points_hits FROM luck
+        UNION ALL SELECT 'follow_points_points', luk_follow_points_points FROM luck
+        UNION ALL SELECT 'last_hits', luk_last_hits FROM luck
+        UNION ALL SELECT 'last_points', luk_last_points FROM luck
+        UNION ALL SELECT 'last_followed_hits', luk_last_followed_hits FROM luck
+        UNION ALL SELECT 'last_followed_points', luk_last_followed_points FROM luck
+        UNION ALL SELECT 'worst_cost_hits_low', luk_worst_cost_hits_low FROM luck
+        UNION ALL SELECT 'worst_cost_hits_high', luk_worst_cost_hits_high FROM luck
+        UNION ALL SELECT 'worst_cost_points_low', luk_worst_cost_points_low FROM luck
+        UNION ALL SELECT 'worst_cost_points_high', luk_worst_cost_points_high FROM luck
+        UNION ALL SELECT 'worst_density_hits_low', luk_worst_density_hits_low FROM luck
+        UNION ALL SELECT 'worst_density_hits_high', luk_worst_density_hits_high FROM luck
+        UNION ALL SELECT 'worst_density_points_low', luk_worst_density_points_low FROM luck
+        UNION ALL SELECT 'worst_density_points_high', luk_worst_density_points_high FROM luck),
+    each AS (
+        SELECT bes_total AS id, value, count(*) AS times,
+            sum(count(*)) OVER (PARTITION BY bes_total ORDER BY iif(bes_side = 'HIGH', -value, value)) AS reached
+        FROM beside_luck JOIN one ON total = bes_total AND value IS NOT NULL GROUP BY bes_total, value),
+    due AS (
+        SELECT bes_total AS id, sum(times) AS histories,
+            coalesce(max(reached) FILTER (WHERE iif(bes_side = 'HIGH', value >= bes_value, value <= bes_value)), 0)
+                AS n,
+            iif(bes_side = 'HIGH', min(value) FILTER (WHERE (1.0 + reached) / (1 + bes_histories) <= .05),
+                max(value) FILTER (WHERE (1.0 + reached) / (1 + bes_histories) <= .05)) AS mark
+        FROM beside_luck LEFT JOIN each ON id = bes_total GROUP BY bes_total)
+SELECT bes_total AS chk_total, bes_as_extreme AS chk_as_extreme, n AS chk_should_be, bes_cutoff AS chk_cutoff,
+    mark AS chk_cutoff_should_be, bes_histories AS chk_histories
+FROM beside_luck JOIN due ON id = bes_total
+WHERE bes_as_extreme IS NOT n OR bes_cutoff IS NOT mark OR bes_histories IS NOT histories
+    OR bes_histories <> iif(bes_total GLOB 'worst_*', 999, 9999)
+    OR abs(bes_chance - (1.0 + n) / (1 + histories)) > 1e-12
+    OR (bes_side = 'LOW') <> (bes_total GLOB 'lowest_*' OR bes_total GLOB '*_low')
+    OR bes_is_main <> (bes_total = 'best_hits');
 
 -- CHECK every_column_is_in_the_dictionary
 --   Must return no rows. A row is a column of a table or view without its words, or words for a column that is not.

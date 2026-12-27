@@ -6,7 +6,8 @@ What this file is for
     step by step; and AV_REPORT_<KIND>.txt, the findings, rules, settings and times in words, with no drawn number in
     it, which can be kept as the evidence of a run. KIND is REAL or INVENTED, and both say everywhere which they are.
     What is said of the one main question follows from the numbers by the rule fixed before any real draw was used:
-    verdict(). Every other result stands beside its own luck and raises no claim.
+    verdict(), with both games' counts, chances, limits and outcomes beside it. Every other result stands beside its own
+    luck and raises no claim, and every one that is counted is listed.
 
 Which part of the specification it carries out
     exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md, sections 3.3, 6.1 and 6.2, with the reviewer's
@@ -40,12 +41,27 @@ from research.windows_text import line_feeds_only, text_bytes, text_of
 TEMPLATE = Path(__file__).resolve().parent / 'av_page.txt'
 PLACE = '/*THE GAMES*/null'
 PAGE_NAME, TEXT_NAME = 'AV_REPORT_{kind}.html', 'AV_REPORT_{kind}.txt'
-# The two tests of the main question, one for each game: the smaller chance must be no more than the first mark, and
-# only then is the other tried against the second (Holm's rule), so that a false alarm in either of these two tests
-# comes at most 1 time in 20.
-FIRST_MARK, SECOND_MARK = .025, .05
+# The two tests of the main question, one for each game: the smaller chance must be at most the first limit, and only
+# then is the other tried against the second (Holm's rule), so that a false alarm in either of these two tests comes at
+# most 1 time in 20.
+FIRST_LIMIT, SECOND_LIMIT = .025, .05
+STANDS_OUT, MISSES = 'STANDS OUT', 'MISSES'
+NOT_TESTED, PENDING = 'NOT TESTED under this rule', 'PENDING: both games are needed'
+# How sure a bound is, where none or all of the invented histories did as well: 95 in 100.
+SURE = .95
 WIDTH = 118
 FOLLOWER_NAMES = {'FOLLOW_HITS': 'FOLLOW THE MOST HITS', 'FOLLOW_POINTS': 'FOLLOW THE MOST POINTS'}
+# What each total laid beside luck is called in the list of them; WORST's by the rule, the end and the score.
+TOTAL_NAMES = {
+    'best_hits': 'BEST: the most hits', 'best_points': 'BEST: the most points',
+    'lowest_hits': 'LOWEST: the fewest hits', 'lowest_points': 'LOWEST: the fewest points',
+    'follow_hits_hits': 'FOLLOW THE MOST HITS: hits', 'follow_hits_points': 'FOLLOW THE MOST HITS: points',
+    'follow_points_hits': 'FOLLOW THE MOST POINTS: hits', 'follow_points_points': 'FOLLOW THE MOST POINTS: points',
+    'last_hits': 'LAST: hits', 'last_points': 'LAST: points',
+    'last_followed_hits': "LAST, on the followers' draws: hits",
+    'last_followed_points': "LAST, on the followers' draws: points",
+    **{f'worst_{rule}_{score}_{end}': f'WORST by {rule}: the {word} {score}' for rule in ('cost', 'density')
+       for score in ('hits', 'points') for end, word in (('low', 'fewest'), ('high', 'most'))}}
 ONE_IN_TWENTY = av_database.ONE_IN_TWENTY
 
 
@@ -76,7 +92,8 @@ def facts_of(path: Path) -> dict:
         facts = {
             'run': run, 'database': Path(path).name, 'shown': game.shown, 'numbers': game.numbers,
             'first_target': game.first_target, 'targets': targets, 'followed': followed,
-            'parts': _dicts(database, 'SELECT * FROM run_part'),
+            'parts': sorted(_dicts(database, 'SELECT * FROM run_part'),
+                            key=lambda part: av_database.PARTS.index(part['prt_name'])),
             'beside': {row['bes_total']: row for row in _dicts(database, 'SELECT * FROM beside_luck')},
             'settings': database.execute('SELECT count(*) FROM combination').fetchone()[0],
             'best': [row['cmb_key'] for row in _dicts(database, 'SELECT cmb_key FROM v_final WHERE place_by_hits = 1')],
@@ -101,7 +118,7 @@ def facts_of(path: Path) -> dict:
                 "SELECT count(*) FROM v_follower a JOIN v_follower b ON b.fol_target = a.fol_target AND b.fol_rule = "
                 "'FOLLOW_POINTS' WHERE a.fol_rule = 'FOLLOW_HITS' AND a.seven_followed = "
                 "b.seven_followed").fetchone()[0],
-            'examples': _examples(database),
+            'examples': _examples(database), 'rules': _worst_rules(run['run_worst']),
             'repeats_last': _dicts(database, 'SELECT cmb_arrows, 100.0 * avg(repeats_last) AS in_100 FROM v_forecast '
                                              'JOIN combination USING (cmb_key) GROUP BY cmb_arrows'),
             'worst_alike': _worst_alike(database) if run['run_worst'] != av_database.OFF else None,
@@ -126,9 +143,8 @@ def _one_setting(game: av_games.Game, score: str, draws: int) -> dict:
 
 
 def _follower(database, game: av_games.Game, rule: str) -> dict:
-    """What a follower did, in totals: what it earned, by division, how often it changed whom it followed, how its "
-    "choice
-    was settled, and what the last draw repeated earned over the same draws."""
+    """What a follower did, in totals: what it earned, by division, how often it changed whom it followed, how its
+    choice was settled, and what the last draw repeated earned over the same draws."""
     draws = game.last - game.first_followed + 1
     totals = _dicts(database, 'SELECT sum(hits_earned) AS hits, sum(points_earned) AS points, count(*) AS draws FROM '
                               'v_follower WHERE fol_rule = ?', rule)[0]
@@ -160,6 +176,12 @@ def _examples(database) -> dict:
     return {'differ': both(differ and differ[0]), 'nothing': both(nothing and nothing[0])}
 
 
+def _worst_rules(shown_first: str) -> list:
+    """The rules of WORST that were made, the one asked for first coming first."""
+    rules = [av_rules.BY_COST, av_rules.BY_DENSITY]
+    return [] if shown_first == av_database.OFF else sorted(rules, key=lambda rule: rule != shown_first)
+
+
 def _worst_alike(database) -> float:
     """How many of their seven numbers the two WORST sevens share, on average."""
     return database.execute(
@@ -169,65 +191,138 @@ def _worst_alike(database) -> float:
 
 
 def _where_most(database) -> list:
-    """The combination drawn most, and the one drawn least, to corners (ends, in a line): how the calculation itself "
-    "leans
-    by the average of the invented histories, and what this history gave."""
+    """The combination drawn most, and the one drawn least, to corners (ends, in a line): how the calculation itself
+    leans by the average of the invented histories, and what this history gave."""
     order = 'SELECT * FROM v_where WHERE kind = \'CORNER\' ORDER BY luck_share_of_fair {}, cmb_key LIMIT 1'
     return [_dicts(database, order.format(way))[0] for way in ('DESC', 'ASC')]
 
 
-def chance_words(chance: float) -> str:
-    """A chance as a reader takes it: 0.0412 is '4.1 in 100', 0.0009 is '0.9 in 1,000'."""
-    return f'{100 * chance:.1f} in 100' if chance >= .01 else f'{1000 * chance:.1f} in 1,000'
+def in_100(share: float) -> str:
+    """A share as a reader takes it, always in the one unit: 0.0412 is '4.12 in 100', 0.0001 is '0.01 in 100'. Exact
+    for a chance counted from 9,999 histories."""
+    return f'{100 * share:.2f} in 100'
 
 
 def verdict(chances: dict) -> tuple:
     """What the one main question comes to, by the rule fixed beforehand.
 
-    chances: {game shown: its chance}, of one game or of both. Returns (words, {game shown: 'STANDS OUT', 'NOT BEYOND
-    LUCK' or 'PENDING'}). With both games the smaller chance is held to FIRST_MARK, and only if it passes the other to
-    SECOND_MARK; a failure there leaves the first as it is. With one, nothing can be said yet.
+    chances: {game shown: its chance}, of one game or of both. Returns (words, [(game shown, the limit its chance is
+    held to, or None; what comes of it), ...]), in the order they are tried. With both games the smaller chance is held
+    to FIRST_LIMIT, and only if it passes is the other held to SECOND_LIMIT; a miss there leaves the first as it is.
+    With one, nothing can be said yet.
     """
     if len(chances) < 2:
         game, chance = next(iter(chances.items()))
-        return (f'PENDING. The rule was fixed for the two games together, and only {game} has been run here. By itself '
-                f'its chance is {chance_words(chance)}.', {game: 'PENDING'})
+        return (f'PENDING. The rule was fixed for the two games together, and only {game} has been run here.',
+                [(game, None, PENDING)])
     (first, small), (second, large) = sorted(chances.items(), key=lambda item: item[1])
-    if small > FIRST_MARK:
+    if small > FIRST_LIMIT:
         return ('NOT BEYOND LUCK, in either game. This search did not stand out in this many draws, and no more than '
                 'that is said: weak movement of the kinds tried on invented draws was often missed.',
-                {first: 'NOT BEYOND LUCK', second: 'NOT BEYOND LUCK'})
-    if large > SECOND_MARK:
-        return (f'{first.upper()} STANDS OUT; {second} does not. A result this good comes by luck in fewer than 1 '
-                f'history in 40.', {first: 'STANDS OUT', second: 'NOT BEYOND LUCK'})
-    return ('BOTH GAMES STAND OUT, beyond what the rule allows for luck.', {first: 'STANDS OUT', second: 'STANDS OUT'})
+                [(first, FIRST_LIMIT, MISSES), (second, None, NOT_TESTED)])
+    if large > SECOND_LIMIT:
+        return (f'{first.upper()} STANDS OUT; {second} does not. A result as good as {first}\'s comes by luck in at '
+                f'most 1 history in 40.', [(first, FIRST_LIMIT, STANDS_OUT), (second, SECOND_LIMIT, MISSES)])
+    return ('BOTH GAMES STAND OUT, beyond what the rule allows for luck.',
+            [(first, FIRST_LIMIT, STANDS_OUT), (second, SECOND_LIMIT, STANDS_OUT)])
 
 
+def decision(games: list) -> tuple:
+    """verdict() on the games of a report: (words, rows), each row what a reader needs to work the outcome out again:
+    [game, most hits, how many invented histories got as many or more, of how many, chance, limit, outcome]."""
+    beside = {game['shown']: game['beside']['best_hits'] for game in games}
+    words, outcomes = verdict({shown: row['bes_chance'] for shown, row in beside.items()})
+    rows = [[shown, f'{beside[shown]["bes_value"]:,}', f'{beside[shown]["bes_as_extreme"]:,}',
+             f'{beside[shown]["bes_histories"]:,}', f'{beside[shown]["bes_chance"]:.4f}',
+             '-' if limit is None else f'at most {limit:.4f}', outcome] for shown, limit, outcome in outcomes]
+    return words, rows
+
+
+DECISION_HEAD = ['game', 'most hits', 'as many or more', 'of invented', 'chance', 'limit', 'outcome']
+HOW_DECIDED = (
+    'The chance is (1 + as many or more) / (1 + all the invented histories). The smaller of the two is tried first, '
+    'against 0.0250. Only if it is at most that is the other tried, against 0.0500. A value that comes "1 time in 20" '
+    'for one game by itself, as below, is not yet a pass.')
 # What the two tests protect, said beside the verdict every time.
 WHAT_IT_MEANS = (
-    'What this protects: a false alarm in either of these two tests comes at most 1 time in 20. It does not cover the '
-    'movies watched before, other studies, the choice of this idea, or anything looked at afterwards. These draws had '
-    'been seen already, so this compares known draws with a model of chance and is not a fresh trial. "Chance" means: '
-    'every draw independent; seven different numbers in a random order; Oz Lotto\'s supplementaries from the rest. If '
-    'a result stands out, an oddity in the order published or in how often some numbers came could be the reason, and '
-    'not movement. The next step would then be the same search on the real draws in shuffled orders, with a go-ahead '
-    'of its own: it tests whether the draws are compatible with any order being as good as another, and cannot say '
-    'what the cause is.')
+    'What this protects: these two tests were fixed beforehand, and if the draws are fair a false alarm in either '
+    'comes at most 1 time in 20. It does not cover the movies watched before, other studies, the choice of this idea, '
+    'or anything looked at afterwards. These draws had been seen already, so this compares known draws with a model of '
+    'chance and is not a fresh trial. "Fair" means: every draw independent; seven different numbers in a random order; '
+    'Oz Lotto\'s supplementaries from the rest. A miss leaves weak effects open. If a result stands out, that does not '
+    'show movement, a use in forecasting, or a profit: an oddity in the order published or in how often some numbers '
+    'came could be the reason. The next step would then be the same search on the real draws in shuffled orders, with '
+    'a go-ahead of its own: it tests whether the draws are compatible with any order being as good as another, and '
+    'cannot say what the cause is.')
+GIVE_OR_TAKE = (
+    '"Give or take" is the simulation\'s standard error: the invented histories are a sample, and as many others would '
+    'move the figure by about that much.')
 
 
 def beside_words(row: dict, what: str) -> str:
-    """One total beside luck, in a sentence: what it is, luck's usual, the value luck reaches 1 time in 20, the "
-    "count."""
-    low = row['bes_side'] == 'LOW'
+    """One total beside luck, in a sentence: what it is, luck's usual, the value luck reaches 1 time in 20, the count
+    and the chance. The main question's is not called ordinary or not: that is for the two games together."""
+    low, extreme, histories = row['bes_side'] == 'LOW', row['bes_as_extreme'], row['bes_histories']
     reach = 'or fewer' if low else 'or more'
-    rare = (f'{row["bes_cutoff"]:,} {reach} comes no more than 1 time in 20' if row['bes_cutoff'] is not None else
+    rare = (f'{row["bes_cutoff"]:,} {reach} comes at most 1 time in 20' if row['bes_cutoff'] is not None else
             f'there is no value so {"low" if low else "high"} that luck reaches it only 1 time in 20')
-    return (f'{what}: {row["bes_value"]:,}. Luck: usually {row["bes_usual"]:,.0f}; {rare}. {row["bes_as_extreme"]:,} '
-            f'of {row["bes_histories"]:,} invented histories gave {row["bes_value"]:,} {reach}: a chance of (1 + '
-            f'{row["bes_as_extreme"]:,}) / {row["bes_histories"] + 1:,}, {chance_words(row["bes_chance"])}, give or '
-            f'take {100 * row["bes_uncertainty"]:.1f}. ' + ('OUT OF THE ORDINARY, by '
-            'itself.' if row['bes_chance'] <= ONE_IN_TWENTY
-                                                       else 'Ordinary.'))
+    if extreme in (0, histories):       # a standard error of nought would claim to be certain
+        bound = (1 - SURE) ** (1 / histories)
+        sure = (f'luck\'s own chance is below {in_100(1 - bound)}' if extreme == 0 else
+                f'luck\'s own chance is above {in_100(bound)}') + f', said with {100 * SURE:.0f} in 100 confidence'
+    else:
+        sure = f'give or take {100 * row["bes_uncertainty"]:.2f}'
+    ending = ('' if row['bes_is_main'] else ' UNUSUAL, by itself.' if row['bes_chance'] <= ONE_IN_TWENTY else
+              ' Ordinary.')
+    return (f'{what}: {row["bes_value"]:,}. Luck: usually {row["bes_usual"]:,.0f}; {rare}. {extreme:,} of '
+            f'{histories:,} invented histories gave {row["bes_value"]:,} {reach}: a chance of (1 + {extreme:,}) / '
+            f'{histories + 1:,}, {in_100(row["bes_chance"])}; {sure}.{ending}')
+
+
+SECOND_HEAD = ['what', 'here', 'luck: usual', '1 in 20', 'as extreme', 'of', 'chance in 100', 'by itself']
+
+
+def second_rows(facts: dict) -> list:
+    """Every total beside luck but the main one, a row each under SECOND_HEAD: all that second_words counts."""
+    names = [name for name in TOTAL_NAMES if name in facts['beside'] and not facts['beside'][name]['bes_is_main']]
+    names.sort(key=lambda name: name.startswith('worst_') and not name.startswith(f'worst_{facts["rules"][0].lower()}'))
+    rows = []
+    for name in names:
+        row, sign = facts['beside'][name], '<=' if facts['beside'][name]['bes_side'] == 'LOW' else '>='
+        rows.append([TOTAL_NAMES[name], f'{row["bes_value"]:,}', f'{row["bes_usual"]:,.0f}',
+                     'none' if row['bes_cutoff'] is None else f'{sign} {row["bes_cutoff"]:,}',
+                     f'{row["bes_as_extreme"]:,}', f'{row["bes_histories"]:,}', f'{100 * row["bes_chance"]:.2f}',
+                     'UNUSUAL' if row['bes_chance'] <= ONE_IN_TWENTY else 'ordinary'])
+    return rows
+
+
+def second_words(facts: dict) -> str:
+    """How many results are second, how many of them are unusual by themselves, and what luck alone would give."""
+    rows = second_rows(facts)
+    odd = sum(row[-1] == 'UNUSUAL' for row in rows)
+    return (f'{facts["shown"]}: {len(rows)} results of this kind are laid beside luck, all listed here. In fair draws '
+            f'each of them comes out unusual, by itself, at most 1 time in 20 on average, many of them more seldom, '
+            f'because whole numbers cannot be cut exactly there; and they are not independent of one another. Here '
+            f'{odd} {"is" if odd == 1 else "are"}.')
+
+
+# What is said of a run on invented draws.
+OF_INVENTED = ('This shows how the report looks. It says nothing about any lottery. The history is itself one of those '
+               'it is laid beside.')
+
+
+def points_note(run: dict) -> str:
+    """What is said beside points and divisions wherever they are read by themselves."""
+    return ' (Powerball assumed matched)' if run['run_powerball_assumed'] else ''
+
+
+def game_note(run: dict) -> str:
+    """What must be known of a game to read its points and divisions, in a line."""
+    if run['run_powerball_assumed']:
+        return ('Powerball: no Powerball number is forecast. Divisions and points are worked out as if it had been '
+                'matched every time.')
+    return ('Oz Lotto: supplementaries only score a seven, in divisions and points. They are never in a forecast, nor '
+            'in the hits.')
 
 
 def follower_rule(rule: str) -> str:
@@ -235,8 +330,9 @@ def follower_rule(rule: str) -> str:
     own, other = ('main hits', 'prize points') if rule == 'FOLLOW_HITS' else ('prize points', 'main hits')
     return (f'Before each draw it compared all the combinations of this game, using only the earlier draws. It took '
             f'the one with the most {own} so far. If several were level, the one of those with the most {other}; if '
-            f'still level, the first in the published order. It earned only what that one got on this ONE draw, and '
-            f'never anyone\'s past. Then it chose again.')
+            f'still level, the first in the published order (this study\'s fixed list of combinations, not the order '
+            f'the balls came out). It earned only what that one got on this ONE draw, and never anyone\'s past. Then '
+            f'it chose again.')
 
 
 def example_words(example: dict, shown: str) -> list:
@@ -255,6 +351,15 @@ def example_words(example: dict, shown: str) -> list:
     return lines
 
 
+def example_title(name: str, example: dict) -> str:
+    """What one of _examples' draws shows, naming the follower a tie left with nothing."""
+    if name == 'differ':
+        return 'A draw on which they chose differently'
+    without = [FOLLOWER_NAMES[rule] for rule in FOLLOWER_NAMES
+               if example[rule]['settled_by'] == 'THE PUBLISHED ORDER' and not example[rule]['points_earned']]
+    return f'A draw on which a tie went to the published order, and {" and ".join(without)} won nothing'
+
+
 def _many(count: int, word: str) -> str:
     """A count and its word: '1 hit', '2 hits'."""
     return f'{count:,} {word}{"" if count == 1 else "s"}'
@@ -264,6 +369,14 @@ def _wrap(line: str, first: str = '', after: str | None = None) -> list:
     """A line of the text report, broken at WIDTH."""
     return textwrap.wrap(line, WIDTH, initial_indent=first, subsequent_indent=first if after is None else after,
                          break_long_words=False, break_on_hyphens=False)
+
+
+def _lined_up(head: list, rows: list) -> list:
+    """A table for the text report: the first and the last column to the left, the others to the right."""
+    lines = [head, *rows]
+    widths = [max(len(line[at]) for line in lines) for at in range(len(head))]
+    return ['  ' + '  '.join(cell.ljust(wide) if at in (0, len(head) - 1) else cell.rjust(wide)
+                             for at, (cell, wide) in enumerate(zip(line, widths))).rstrip() for line in lines]
 
 
 def text_of_report(games: list) -> str:
@@ -278,37 +391,38 @@ def text_of_report(games: list) -> str:
         """A heading."""
         out.extend(['', words, '-' * len(words)])
     out += ['AVERAGE VECTORS IN THE MOVIES: THE REPORT IN SHORT', '=' * 50]
-    say('INVENTED DRAWS: PURE CHANCE. This shows how the report looks. It says nothing about any lottery.'
+    say(f'INVENTED DRAWS: PURE CHANCE. {OF_INVENTED}'
         if kind == av_database.INVENTED else 'REAL DRAWS. Everything here is a comparison of known draws with chance.')
     head('1. THE ONE MAIN QUESTION')
     say('Did the best of all combinations get more hits than luck gives the best of as many?')
-    words, _ = verdict({game['shown']: game['beside']['best_hits']['bes_chance'] for game in games})
+    words, rows = decision(games)
     say(words)
+    out += ['', *_lined_up(DECISION_HEAD, rows), '']
+    say(HOW_DECIDED)
     for game in games:
         say(f'{game["shown"]}: ' + beside_words(game['beside']['best_hits'], f'the best of {game["settings"]} '
                                                 f'combinations, over {game["targets"]} draws, got this many '
                                                 f'hits'), '- ', '  ')
         say(f'Best: {", ".join(game["best"])}.', '  ')
+    say(GIVE_OR_TAKE)
     say(WHAT_IT_MEANS)
     head('2. EVERYTHING ELSE IS SECOND, AND RAISES NO CLAIM')
     for game in games:
-        others = [row for row in game['beside'].values() if not row['bes_is_main']]
-        odd = sum(row['bes_chance'] <= ONE_IN_TWENTY for row in others)
-        say(f'{game["shown"]}: {len(others)} results of this kind are laid beside luck, here and below. By luck alone '
-            f'about 1 in 20 of them would be "out of the ordinary, by itself", though they are not independent of one '
-            f'another; here {odd} {"is" if odd == 1 else "are"}.', '- ', '  ')
+        say(game_note(game['run']), '- ', '  ')
     for game in games:
-        beside, assumed = game['beside'], ' (Powerball assumed won)' if game['run']['run_powerball_assumed'] else ''
+        beside, assumed = game['beside'], points_note(game['run'])
         out.append('')
-        say(game['shown'].upper())
+        say(second_words(game))
+        out += ['', *_lined_up(SECOND_HEAD, second_rows(game)), '']
         say(beside_words(beside['best_points'], f'The most points of any combination{assumed}'), '- ', '  ')
-        say(f'By itself, one combination usually gets {game["one"]["hits"]["usual"]:.0f} hits, and '
-            f'{game["one"]["hits"]["cutoff"]} or more {chance_words(game["one"]["hits"]["chance"])}. So luck alone '
+        say(f'By itself, one combination usually gets {game["one"]["hits"]["usual"]:.0f} hits, and gets '
+            f'{game["one"]["hits"]["cutoff"]} or more {in_100(game["one"]["hits"]["chance"])} times. So luck alone '
             f'would put about {game["settings"] * game["one"]["hits"]["chance"]:.0f} of the {game["settings"]} there; '
             f'here {game["above"]["hits"]} are. By points: {game["one"]["points"]["cutoff"]} or more, about '
             f'{game["settings"] * game["one"]["points"]["chance"]:.0f} by luck, {game["above"]["points"]} '
-            f'here.', '- ', '  ')
+            f'here{assumed}.', '- ', '  ')
         say(beside_words(beside['last_hits'], 'LAST, the draw before simply repeated, hits'), '- ', '  ')
+        say(beside_words(beside['last_points'], f'LAST, points{assumed}'), '- ', '  ')
         say(beside_words(beside['lowest_hits'], 'LOWEST, the fewest hits of any combination')
             + f' {_some(game["lowest"])}.', '- ', '  ')
         say(beside_words(beside['lowest_points'], f'LOWEST, the fewest points{assumed}')
@@ -317,7 +431,7 @@ def text_of_report(games: list) -> str:
               f'points at all.', '- ', '  ')
     head('3. WHAT IF I HAD FOLLOWED THE LEADER? Two make-believe followers, apart from the experiment')
     for game in games:
-        beside, assumed = game['beside'], ' (Powerball assumed won)' if game['run']['run_powerball_assumed'] else ''
+        beside, assumed = game['beside'], points_note(game['run'])
         for rule, name in FOLLOWER_NAMES.items():
             found = game['followers'][rule]
             out.append('')
@@ -330,8 +444,8 @@ def text_of_report(games: list) -> str:
                 f'hits, {beside["last_followed_points"]["bes_value"]:,} points.', '  ')
             say(beside_words(beside[f'{rule.lower()}_points'], f'Points earned{assumed}'), '  ')
             say(f'Worked out exactly, with no simulation, luck gives {found["law"]["hits"]["cutoff"]} hits or more '
-                f'{chance_words(found["law"]["hits"]["chance"])}, and {found["law"]["points"]["cutoff"]} points or '
-                f'more {chance_words(found["law"]["points"]["chance"])}.', '  ')
+                f'{in_100(found["law"]["hits"]["chance"])}, and {found["law"]["points"]["cutoff"]} points or '
+                f'more {in_100(found["law"]["points"]["chance"])}.', '  ')
             say('What it won: ' + '; '.join(f'Division {row["division"]}, '
                 f'{_many(row["times"], "time")}' if row['division'] else
                                             f'no prize, {_many(row["times"], "time")}' for row in found['divisions'])
@@ -342,11 +456,9 @@ def text_of_report(games: list) -> str:
         out.append('')
         say(f'{game["shown"]}: the two took the same COMBINATION on {game["same_combination"]} of {game["followed"]} '
             f'draws, and held the same SEVEN NUMBERS on {game["same_seven"]}.', '  ')
-        for words, example in (('A draw on which they chose differently.', game['examples']['differ']),
-                               ('A draw on which a tie went to the published order, and nothing was won.',
-                                game['examples']['nothing'])):
+        for name, example in game['examples'].items():
             if example:
-                say(words, '  ')
+                say(example_title(name, example) + '.', '  ')
                 for line in example_words(example, game['shown']):
                     say(line, '    ', '      ')
         if game['run']['run_game'] == av_games.OZLOTTO:
@@ -365,16 +477,16 @@ def text_of_report(games: list) -> str:
     else:
         say('TOP is the forecast. After those seven, every other number is ranked by one of two rules, and the last '
             'seven are WORST. By cost: how much longer the least total distance would be if one of the seven had to go '
-            'to that box, equal costs settled by density. By density: how little that box is crowded by the seven '
+            'to that box; density settles equal costs. By density: how little that box is crowded by the seven '
             'goals. Luck here is the first 999 invented histories. It describes, and raises no claim.')
         for game in games:
             say(f'{game["shown"]}: the two rules share {game["worst_alike"]:.1f} of their 7 numbers, partly because '
-                f'the first settles its ties by the second. ' + ' '.join(
+                f'cost settles its ties by density. ' + ' '.join(
                     f'By {row["wst_rule"].lower()}, the last place was equal with the next in '
                     f'{row["equal_in_100"]:.0f} '
                     f'of 100, and the higher number had to decide in {row["by_number_in_100"]:.0f}.'
                     for row in game['worst_ties']), '- ', '  ')
-            for rule in ('cost', 'density'):
+            for rule in map(str.lower, game['rules']):
                 for end, what in (('low', 'fewest'), ('high', 'most')):
                     say(beside_words(game['beside'][f'worst_{rule}_hits_{end}'],
                                      f'{game["shown"]}, WORST by {rule}, the {what} hits of any '
@@ -403,8 +515,9 @@ def text_of_report(games: list) -> str:
     head('8. WHAT WAS RUN')
     for game in games:
         run = game['run']
-        say(f'{game["shown"]}: draws {run["run_first_draw"]} to {run["run_last_draw"]}, forecasts from draw '
-            f'{run["run_first_target"]}, from {run["run_source"]}.', '- ', '  ')
+        say(f'{game["shown"]}: draws {run["run_first_draw"]} to {run["run_last_draw"]} from {run["run_source"]}; '
+            f'forecasts for draws {run["run_first_target"]} to {run["run_last_draw"]}. No later draw is read.',
+            '- ', '  ')
         say(f'Fingerprint of the draws: {run["run_draws_sha256"]}', '  ')
         say(f'Fingerprint of the chance file: {run["run_chance_sha256"]}', '  ')
         say(f'Rules {run["run_rules"]}; WORST shown first: {run["run_worst"]}; {run["run_python"]}.', '  ')
@@ -465,11 +578,13 @@ def page_facts(path: Path, facts: dict) -> dict:
             'had_equal': _packed(links[:, 1]), 'worst': worst, 'where': where, 'choices': choices,
             'division_table': game.division_table().tolist(), 'points_table': game.points_table().tolist(),
             'luck': {name: [values.tolist(), times.tolist()] for name, (values, times) in luck.items()},
-            'words': {'beside': {name: beside_words(row, '').removeprefix(': ') for name,
-                row in facts['beside'].items()},
+            'words': {'beside': {name: beside_words(row, '').removeprefix(': ') for name, row in
+                                 facts['beside'].items()},
                       'rules': {rule: follower_rule(rule) for rule in FOLLOWER_NAMES},
-                      'examples': {name: example_words(example, facts['shown']) for name, example in
-                                   facts['examples'].items() if example}}}
+                      'examples': [[example_title(name, example), example_words(example, facts['shown'])]
+                                   for name, example in facts['examples'].items() if example],
+                      'note': game_note(facts['run']), 'points': points_note(facts['run']),
+                      'second': second_words(facts), 'second_rows': second_rows(facts)}}
 
 
 def make(paths: list, folder: Path, kind: str) -> tuple:
@@ -483,8 +598,9 @@ def make(paths: list, folder: Path, kind: str) -> tuple:
     if template.count(PLACE) != 1:
         raise NotReported(f'{TEMPLATE} does not have the one place the facts go in. Install a release that carries DB '
                           f'again (in DEV: take it from Git)')
-    words, each = verdict({game['shown']: game['beside']['best_hits']['bes_chance'] for game in games})
-    held = {'kind': kind, 'verdict': words, 'each': each, 'means': WHAT_IT_MEANS,
+    words, rows = decision(games)
+    held = {'kind': kind, 'invented': OF_INVENTED, 'verdict': words, 'decision': [DECISION_HEAD, rows],
+            'decided': HOW_DECIDED, 'means': f'{GIVE_OR_TAKE} {WHAT_IT_MEANS}', 'second': SECOND_HEAD,
             'games': [page_facts(path, facts) for path, facts in zip(paths, games)]}
     page = template.replace(PLACE, json.dumps(held, separators=(',', ':')).replace('</', '<\\/'))
     made = []

@@ -19,7 +19,7 @@ PRAGMA user_version = 1;
 --   run_rules: the version of the rules of forecasting
 --   run_chance_sha256: the fingerprint of the chance file these results were laid beside
 --   run_worst: the rule of WORST shown first, COST or DENSITY; or OFF if WORST was not made
---   run_powerball_assumed: 1 if points are counted as though the Powerball had been won
+--   run_powerball_assumed: 1 if divisions and points are counted as though the Powerball had been matched every time
 --   run_stamp: when this was made, by this PC's clock
 --   run_python: the versions it was made with
 CREATE TABLE run (
@@ -40,7 +40,7 @@ CREATE TABLE run (
 ) STRICT;
 
 -- run_part: a part of the work, and how long it took on this PC
---   prt_name: the part
+--   prt_name: the part; work that two parts share is counted once (the density is worked out for both rules of WORST)
 --   prt_seconds: how many seconds it took
 CREATE TABLE run_part (
     prt_name TEXT NOT NULL PRIMARY KEY,
@@ -264,7 +264,7 @@ CREATE TABLE follower_choice (
 --   plc_boxes: how many boxes of the matrix that place has; none for EMPTY and for the sides
 --   plc_times: how often
 --   plc_usual: the average over the invented fair histories
---   plc_spread: their standard deviation: about 95 in 100 of them lie within two of these of the usual
+--   plc_spread: their standard deviation, a measure of how far they lie from the usual; not a chance
 CREATE TABLE place (
     plc_lay_id TEXT NOT NULL REFERENCES layout,
     plc_cmb_id INTEGER NOT NULL,

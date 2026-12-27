@@ -55,6 +55,13 @@ EQUAL = 1e-10
 STANDS_STILL = {LEAST: 1024., SQUARES: 32768., GREATEST: 1024.}
 # The two rules of WORST.
 BY_COST, BY_DENSITY = 'COST', 'DENSITY'
+# The parts of the work here, as they are timed. The density, which also settles equal costs, is worked out once.
+PATHS, SETTLING = 'paths, average arrows and goals', 'settling the boxes'
+WORST_BY_DENSITY, WORST_BY_COST = 'WORST by density', 'WORST by cost'
+
+
+def no_lap(part: str) -> None:
+    """What is called at the end of each part of the work when nobody times it."""
 
 
 @dataclass(frozen=True)
@@ -218,13 +225,13 @@ class Forecasts:
     worst_by_number: dict
 
 
-def forecasts(history: History, setting: Setting, origins, back=None, with_worst: bool = True) -> Forecasts:
+def forecasts(history: History, setting: Setting, origins, back=None, with_worst: bool = True, lap=no_lap) -> Forecasts:
     """What a setting forecasts from each of some draws, by the draws up to each and nothing later.
 
     history: the draws.  setting: the combination.  origins: places in the history, from 0, to forecast from; each needs
     as many draws before it as the setting has arrows.  back: links()'s for this matrix and pairing, if it is at hand
     (it is worked out otherwise; it is the same whatever the arrows and the edge rule).  with_worst: False to leave
-    WORST out; nothing else changes.
+    WORST out; nothing else changes.  lap: called with the name of each part of the work as it ends, to time it.
     """
     layout, origins = setting.layout, np.asarray(origins)
     now, then = history.mains[origins], history.mains[origins - setting.arrows]
@@ -245,12 +252,14 @@ def forecasts(history: History, setting: Setting, origins, back=None, with_worst
     wanted = row * layout.cols + col
     wanted[wanted >= layout.numbers] = -1
     distance = _distances(goal_across / (2. * setting.divisor), goal_down / (2. * setting.divisor), layout)
+    lap(PATHS)
     in_line = np.sort(wanted, axis=1)
     settled = (wanted < 0).any(axis=1) | (in_line[:, 1:] == in_line[:, :-1]).any(axis=1)
     given = wanted.copy()
     if settled.any():
         given[settled] = _settle(distance[settled], wanted[settled])
-    worst, worst_equal, worst_by_number = _worst(distance, given) if with_worst else ({}, {}, {})
+    lap(SETTLING)
+    worst, worst_equal, worst_by_number = _worst(distance, given, lap) if with_worst else ({}, {}, {})
     return Forecasts(setting, now, start, across, down, raw_across, raw_down, goal_across, goal_down, wanted, given,
                      settled, worst, worst_equal, worst_by_number)
 
@@ -337,7 +346,7 @@ def _extra_costs(distance: np.ndarray, given: np.ndarray) -> np.ndarray:
     return change + np.take_along_axis(chain, holder[:, :, None], axis=1)[:, :, :SEVEN].transpose(0, 2, 1)
 
 
-def _worst(distance: np.ndarray, given: np.ndarray) -> tuple:
+def _worst(distance: np.ndarray, given: np.ndarray, lap) -> tuple:
     """The seven numbers a setting would choose last, by both rules, from the seven goals after the edge rule.
 
     The seven given come first in the ranking and are never in it. Of the others:
@@ -347,15 +356,19 @@ def _worst(distance: np.ndarray, given: np.ndarray) -> tuple:
     goal, added up; it is compared by its logarithm, so that nothing is lost in a long thin matrix.
     Of equals still, the higher number is the later.
     Returns three dictionaries by rule: the seven, (sets, 7), lowest number first; whether the rule's own measure was
-    equal across the edge; and whether the higher number had to decide it. (Forecasts says more.)
+    equal across the edge; and whether the higher number had to decide it. (Forecasts says more.) lap: as in forecasts;
+    the density is worked out once, for both rules, and is timed with density.
     """
     squares = distance * distance
     nearest = squares.min(axis=1)
     emptiness = .5 * nearest - np.log(np.exp(-.5 * (squares - nearest[:, None, :])).sum(axis=1))
-    cost = _extra_costs(distance, given).min(axis=1)
-    top = np.zeros(cost.shape, dtype=bool)
+    top = np.zeros(emptiness.shape, dtype=bool)
     np.put_along_axis(top, given, True, axis=1)
-    chosen = {BY_COST: _last_seven((cost, emptiness), top), BY_DENSITY: _last_seven((emptiness,), top)}
+    by_density = _last_seven((emptiness,), top)
+    lap(WORST_BY_DENSITY)
+    cost = _extra_costs(distance, given).min(axis=1)
+    chosen = {BY_COST: _last_seven((cost, emptiness), top), BY_DENSITY: by_density}
+    lap(WORST_BY_COST)
     return tuple({rule: found[part] for rule, found in chosen.items()} for part in range(3))
 
 

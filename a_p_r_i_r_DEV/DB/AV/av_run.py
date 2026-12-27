@@ -6,8 +6,10 @@ What this file is for
     everywhere. REAL runs it on the drawn history. Each game's draws become a new database in the DB folder
     (av_database), and the report is made afresh from the databases of this run (av_report).
     REAL reads the draws of the study's fixed range and no later one, from the latest results database of each game,
-    READ-ONLY, and holds them to be whole. It changes no results database, takes no lock, and is run by hand only: with
-    the range fixed, the same draws and rules give the same figures every time.
+    READ-ONLY, and holds them to be whole. It asks nothing else of that database but which build it is, and does not
+    look at how it stands against the tree's results, which go on past the study's last draw. It changes no results
+    database, takes no lock, and is run by hand only: with the range fixed, the same draws and rules give the same
+    figures every time.
     An invented history from 1 to 9999 is one of those behind the chance file, so its totals must be that history's
     line there. That is checked and said: it shows that this PC and the cloud make the same of the same draws.
 
@@ -17,7 +19,8 @@ Which part of the specification it carries out
 Which of the project's own modules it uses
     av_games, av_rules, av_chance, av_invented, av_database, av_report    the study
     db_build                 DB_FOLDER, TREE_ROOT, IMPORT_FOLDERS
-    db_find, db_session      DatabaseRefused; connect: the latest results database of a game, read-only
+    db_find, db_session      find: the latest results database of a game; build_facts: what it says it is; open_file:
+                             read-only; DatabaseRefused
     db_times                 the start, the end and the elapsed time
     research.settings        read_settings: the tree
     research.windows_text    set_up_standard_streams, TextRefused
@@ -85,11 +88,12 @@ def real_source(game: av_games.Game, tree_folder: Path) -> av_database.Source:
     """The drawn history of the study's range, from the game's latest results database.
 
     Refuses (NotRun) one that does not reach the study's last draw, or in whose range a draw is missing or not whole;
-    and whatever db_session refuses.
+    and whatever db_find refuses.
     """
-    database = db_session.connect(game.id, readonly=True, say=lambda line: None, tree_folder=tree_folder)
+    found = db_find.find(game.id, read_settings(Path(tree_folder)).tree_root / db_build.DB_FOLDER)
+    database, name = db_session.open_file(found.path, readonly=True, isolation_level=None), found.path.name
     try:
-        name = database.found.path.name
+        db_find.build_facts(database, found)
         drawn = {draw: {MAIN: [], SUPPLEMENTARY: []} for draw in range(game.first, game.last + 1)}
         for draw, role, number in database.execute(
                 'SELECT dnm_drw_number, dnm_role, dnm_number FROM drawn_number WHERE dnm_drw_number BETWEEN ? AND ? '
@@ -112,9 +116,8 @@ def real_source(game: av_games.Game, tree_folder: Path) -> av_database.Source:
 
 
 def held_to_the_chance_file(path: Path, game: av_games.Game, number: int) -> str:
-    """Hold an invented history's totals to its own line of the chance file. Returns what to say. Refuses (NotRun) if "
-    "any
-    differs: this PC and the cloud then do not make the same of the same draws."""
+    """Hold an invented history's totals to its own line of the chance file. Returns what to say. Refuses (NotRun) if
+    any differs: this PC and the cloud then do not make the same of the same draws."""
     chance = av_chance.read(game)
     database = sqlite3.connect(f'{path.resolve().as_uri()}?mode=ro', uri=True)
     try:

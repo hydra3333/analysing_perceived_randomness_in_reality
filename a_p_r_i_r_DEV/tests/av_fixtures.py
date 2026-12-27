@@ -23,10 +23,24 @@ import av_chance                                            # noqa: E402  (after
 import av_database                                          # noqa: E402
 import av_games                                             # noqa: E402
 import av_invented                                          # noqa: E402
+import av_rules                                             # noqa: E402
 import av_walk                                              # noqa: E402
 
 DRAWS = 61
 SHORT = {game.id: replace(game, last=game.first + DRAWS - 1) for game in av_games.GAMES.values()}
+
+
+def places_wanted(game: av_games.Game) -> list:
+    """Every (setting, stage, place) a chance file has: for each matrix, where the numbers forecast from and those drawn
+    next lie; for each setting, each stage's boxes and kinds of box, and the sides passed."""
+    boxes = [str(number) for number in range(1, game.numbers + 1)]
+    found = [(f'M{place}', stage, at) for place in range(len(av_rules.layouts(game.numbers)))
+             for stage in (av_walk.FROM, av_walk.NEXT) for at in (*boxes, *av_walk.KINDS)]
+    for place in range(len(av_rules.settings(game.numbers))):
+        found += [(str(place), av_walk.WANTED, at) for at in ('0', *boxes, *av_walk.KINDS)]
+        found += [(str(place), stage, at) for stage in (av_walk.GIVEN, av_walk.HIT) for at in (*boxes, *av_walk.KINDS)]
+        found += [(str(place), av_walk.RAW, side) for side in av_walk.SIDES]
+    return found
 
 
 def stand_in_chance(game: av_games.Game) -> av_chance.Chance:
@@ -34,7 +48,7 @@ def stand_in_chance(game: av_games.Game) -> av_chance.Chance:
     dice = np.random.default_rng(1)
     totals = {name: dice.integers(40, 90, av_chance.HISTORIES) for name in av_walk.TOTALS}
     totals.update({name: dice.integers(40, 90, av_chance.WITH_WORST) for name in av_walk.WORST_TOTALS})
-    places = {key: (av_chance.HISTORIES * 10, av_chance.HISTORIES * 104) for key in av_chance.places_wanted(game)}
+    places = {key: (av_chance.HISTORIES * 10, av_chance.HISTORIES * 104) for key in places_wanted(game)}
     return av_chance.Chance(game, {'rules': 'invented', 'sha256': 'c' * 64}, totals, places)
 
 

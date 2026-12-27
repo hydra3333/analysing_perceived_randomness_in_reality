@@ -67,6 +67,11 @@ MAIN_TOTAL = 'best_hits'
 NOT_JUDGED = ('followers_same_combination', 'followers_same_seven')
 # A result luck gives no more often than this is called out of the ordinary, by itself.
 ONE_IN_TWENTY = .05
+# The parts of the work here, as they are timed; and every part, in the order it is shown.
+READING, WRITING, WHERE = 'reading the chance file', 'writing the database', 'counting where forecasts fell'
+CENTRE, CHECKING = 'the look at the centre', 'checking the database'
+PARTS = (READING, av_walk.PAIRING, av_rules.PATHS, av_rules.SETTLING, av_rules.WORST_BY_COST, av_rules.WORST_BY_DENSITY,
+         av_walk.SCORING, av_walk.FOLLOWING, WHERE, CENTRE, WRITING, CHECKING)
 # The look at the centre: how many shuffled orders, which of them the low and high marks are (1 in 40 each way), and the
 # number of the stream they are shuffled by.
 ORDERS, MARK, SHUFFLED_BY = 999, 25, 0
@@ -74,6 +79,20 @@ ORDERS, MARK, SHUFFLED_BY = 999, 25, 0
 
 class NotMade(Exception):
     """The database is not made. The words say what was found; no file of it is left."""
+
+
+class Laps:
+    """Times a run's parts. lap(part) gives a part all the time since the lap before, so that every moment is counted
+    once, whoever shares the work. seconds: {part: its seconds}."""
+
+    def __init__(self) -> None:
+        self.seconds, self.ended = dict.fromkeys(PARTS, 0.), time.perf_counter()
+
+    def lap(self, part: str) -> None:
+        """Say that a part of the work has just ended."""
+        now = time.perf_counter()
+        self.seconds[part] += now - self.ended
+        self.ended = now
 
 
 @dataclass(frozen=True)
@@ -129,15 +148,15 @@ def _rows(database, table: str, rows) -> None:
 
 class Writer:
     """Writes one history's experiment as av_walk makes it. database: a new one.  source: a Source.  chance: its
-    game's."""
+    game's.  lap: Laps' own, to time it."""
 
-    def __init__(self, database, source: Source, chance: av_chance.Chance) -> None:
+    def __init__(self, database, source: Source, chance: av_chance.Chance, lap) -> None:
+        self.lap = lap
         self.database, self.source, self.game, self.chance = database, source, source.game, chance
         self.history = av_rules.History(source.mains, self.game.numbers)
         self.scorer = av_walk.Scorer(self.game, source.mains, source.supplementaries)
         self.targets = np.arange(self.game.first_target, self.game.last + 1)
         self.layouts, self.settings = av_rules.layouts(self.game.numbers), av_rules.settings(self.game.numbers)
-        self.seconds = 0.
 
     def frame(self) -> None:
         """The matrices, boxes, settings and draws: what every forecast stands on."""
@@ -173,12 +192,11 @@ class Writer:
 
     def keep(self, place: int | None, found) -> None:
         """Take what av_walk.walk makes, as it makes it: a matrix and pairing's links, or a setting's Forecasts."""
-        begun = time.perf_counter()
         if place is None:
             self.links(*found)
         else:
             self.setting(place, found)
-        self.seconds += time.perf_counter() - begun
+        self.lap(WRITING)
 
     def links(self, layout: av_rules.Layout, way: str, answer: tuple) -> None:
         """Every arrow of one matrix and pairing."""
@@ -212,7 +230,10 @@ class Writer:
             _rows(self.database, 'worst',
                   zip([place] * len(sevens), self.targets.tolist(), [rule] * len(sevens), seven_text(sevens), *scores,
                       found.worst_equal[rule].astype(int).tolist(), found.worst_by_number[rule].astype(int).tolist()))
-        self.places(found.setting.layout, place, str(place), av_walk.setting_places(found, self.scorer.main))
+        self.lap(WRITING)
+        fell = av_walk.setting_places(found, self.scorer.main)
+        self.lap(WHERE)
+        self.places(found.setting.layout, place, str(place), fell)
 
     def places(self, layout: av_rules.Layout, setting: int, luck_name: str, stages: dict) -> None:
         """Where forecasts fell, beside luck. stages: av_walk's counts.  luck_name: the setting's in the chance file."""
@@ -247,8 +268,10 @@ class Writer:
         totals = av_walk.summary(whole)
         _rows(self.database, 'beside_luck', (beside_luck(self.chance, name, value) for name, value in totals.items()
                                              if name not in NOT_JUDGED))
-        for layout in self.layouts:
-            _rows(self.database, 'centre_look', centre_look(self.game, self.history, layout))
+        self.lap(WRITING)
+        looks = [row for layout in self.layouts for row in centre_look(self.game, self.history, layout)]
+        self.lap(CENTRE)
+        _rows(self.database, 'centre_look', looks)
         return totals
 
 
@@ -297,7 +320,8 @@ def make(source: Source, folder: Path, worst: str, say=print) -> Path:
     Returns its path, AV_<GAME>_<name>_<stamp>.sqlite. Refuses (NotMade, or av_chance.ChanceRefused before any work),
     leaving no file of it.
     """
-    game, chance = source.game, av_chance.read(source.game)
+    laps, game, chance = Laps(), source.game, av_chance.read(source.game)
+    laps.lap(READING)
     definition = _text(DEFINITION)
     checks = db_checks.read_checks(_text(CHECKS))
     stamp = db_build.stamp_now()
@@ -307,26 +331,24 @@ def make(source: Source, folder: Path, worst: str, say=print) -> Path:
     try:
         database = db_writer.open_claimed(working, definition)
         try:
-            began = time.perf_counter()
             _rows(database, 'dictionary', dictionary_of(definition))
             _rows(database, 'run', [(
                 game.id, source.kind, source.words, game.first, game.last, game.first_target, game.first_followed,
                 source.sha256, av_rules.RULES, chance.facts['sha256'], worst, int(game.powerball_assumed), stamp,
                 f'Python {sys.version.split()[0]}, NumPy {np.__version__}, SciPy {scipy.__version__}, SQLite '
                 f'{sqlite3.sqlite_version}')])
-            writer = Writer(database, source, chance)
+            writer = Writer(database, source, chance, laps.lap)
             writer.frame()
-            whole = av_walk.walk(game, source.mains, source.supplementaries, worst != OFF, writer.keep)
-            writer.after(whole)
-            database.commit()
-            calculated = sum(whole.seconds.values())
-            parts = {**whole.seconds, 'writing the database': time.perf_counter() - began - calculated}
-            began = time.perf_counter()
+            laps.lap(WRITING)
+            writer.after(av_walk.walk(game, source.mains, source.supplementaries, worst != OFF, writer.keep, laps.lap))
             database.execute('ANALYZE')
+            database.commit()
+            laps.lap(WRITING)
             found = db_writer.check_findings(database, checks)
             if found:
                 raise NotMade(f'{game.id}: the finished database failed its own checks: ' + '; '.join(found))
-            parts['checking the database'] = time.perf_counter() - began
+            laps.lap(CHECKING)
+            parts = {part: seconds for part, seconds in laps.seconds.items() if seconds}
             _rows(database, 'run_part', parts.items())
             database.commit()
         finally:
@@ -336,6 +358,6 @@ def make(source: Source, folder: Path, worst: str, say=print) -> Path:
         raise NotMade(f'{game.id}: {type(fault).__name__}: {fault}') from None
     finally:
         working.unlink(missing_ok=True)
-    for part, seconds in parts.items():
-        say(f'    {part:<28s} {seconds:8.1f} s')
+    for part, seconds in (*parts.items(), ('all of it', sum(parts.values()))):
+        say(f'    {part:<32s} {seconds:7.1f} s')
     return final

@@ -15,3 +15,8 @@ Planted faults: can the comparison fail? History 111 of each game alone, the fas
 4 differences found
 -- a follower counts the draw it follows
 4 differences found
+
+Run again on the corrected code (entry 1522), the whole of it:
+PASS: POWERBALL: 20 histories: 4,480,000 forecasts, 31,360,000 positions, 8,960,000 WORST sevens; 469,012,580 figures compared; 0 differences; 259 s
+PASS: OZLOTTO: 20 histories: 2,820,000 forecasts, 19,740,000 positions, 5,640,000 WORST sevens; 296,467,640 figures compared; 0 differences; 204 s
+ALL THE SAME

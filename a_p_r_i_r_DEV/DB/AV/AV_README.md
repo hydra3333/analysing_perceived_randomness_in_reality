@@ -25,7 +25,9 @@ AV_RUN.bat REAL
 | `--worst assignment`, `density` or `off` | which rule of WORST is shown first (`assignment`, that is by cost, if you say nothing), or none |
 
 - **It is run by hand only.** The last draws are fixed at 1597 and 1714, so running it again gives the same answer.
-- **It takes about a minute** (measured in the cloud, both games; each run shows its own times).
+- **It takes one to two minutes** (measured in the cloud, both games: 53 to 103 seconds, as busy as it was). Each run
+  shows its own times, part by part: pairing, settling, WORST by each rule and the rest. Work that two parts share is
+  counted once.
 - **Each run makes a NEW database for each game** in the `DB` folder, `AV_POWERBALL_d1597_<date>_<time>.sqlite` or
   `AV_POWERBALL_INVENTED_1_<date>_<time>.sqlite`: about 150 MB for both games. They go into every backup of the tree
   while they are there. Delete the ones you no longer want.
@@ -44,8 +46,10 @@ DB_OPEN.bat AV_POWERBALL_d1597_<date>_<time>.sqlite
 ```
 
 - Every table, view and column is explained inside: `SELECT * FROM dictionary WHERE dic_object = 'v_landing';`
-- The views to open first: `v_final` (every combination at the end), `v_landing` and `v_trail` (one forecast, position by
-  position, and its paths), `v_arrow` and `v_average_arrow` (how far, which way, and how it turned), `v_scoreboard`, `v_follower`, `v_top_and_worst`, `v_where`.
+- The views to open first: `v_final` (every combination at the end, with its divisions), `v_landing` and `v_trail` (one
+  forecast, position by position, and its paths), `v_arrow` and `v_average_arrow` (how far, which way, and how it
+  turned), `v_scoreboard`, `v_follower`, `v_top_and_worst`, `v_where`.
+- Columns and rows of the matrix are counted from 0 in the database, and from 1 on the report's page.
 - SQLite's own mathematics (`sqrt`, `degrees`, `atan2`, `ln`, `exp`, `power` and the rest) can be used in your queries
   and views: seen on the 3900X in the tree's Python and in the shell. In SQLite `log(x)` is base 10; `ln(x)` is the
   natural one.
@@ -61,12 +65,12 @@ DB_OPEN.bat AV_POWERBALL_d1597_<date>_<time>.sqlite
 | `av_walk.py`, `av_games.py` | every combination at every draw, the scores, the two followers; the games' ranges and points |
 | `av_invented.py` | invented fair histories, each made again exactly from its number |
 | `chance_POWERBALL.csv`, `chance_OZLOTTO.csv` | what 9,999 invented fair histories gave (WORST: the first 999): what every result is laid beside. No real draw is in them |
-| `av_chance.py` | reads those files, or refuses them; works out the chances |
+| `av_chance.py` | reads those files, and no others: each is held to its agreed SHA-256; works out the chances |
 | `av_definition.sql`, `av_checks.sql`, `av_database.py` | the database, the checks every one must pass, and the program that makes it |
 | `av_report.py`, `av_page.txt` | the report |
 | `av_run.py`, `AV_RUN.bat` | the command |
 
-The chance files were made in the cloud by a second program, written apart from this one. The two were compared number by
-number on 40 whole invented histories, 7.3 million forecasts, with no difference
-(`exchange/CLAUDE_WEB_TOOLS/av_step_1`). An INVENTED run checks on your own PC that its history's totals are the ones in
-the chance file, and says so.
+The chance files were made in the cloud by a second program, written apart from this one. The two were compared number
+by number on 40 whole invented histories, 7.3 million forecasts, with no difference
+(`exchange/CLAUDE_WEB_TOOLS/av_step_1`). An INVENTED run checks on your own PC that its history's totals are the ones
+in the chance file, and says so.

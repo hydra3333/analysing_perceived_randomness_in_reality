@@ -7,11 +7,11 @@ What this file is for
     (exchange/CLAUDE_WEB_TOOLS/av_step_1/av_fair.c), which was compared with this study's own Python number by number.
     It holds no real draw. It travels with the programs, because a result is nothing without it.
 
-    read() refuses a file that is not whole, or made by other rules or for other draws: laying a result beside it would
-    compare unlike things. tail() gives the chance of doing as well (or as badly) by luck, the real history counted
-    among the invented ones: (1 + those as extreme) / (1 + all of them). cutoff() gives the first value that luck
-    reaches no more than so often, or None where no value does: a total that cannot go below nought, and is nearly
-    always nought, has no rare low value.
+    read() takes the agreed file of each game and no other, to the byte, and holds it to this program's own rules and
+    draws: laying a result beside another would compare unlike things. tail() gives the chance of doing as well (or as
+    badly) by luck, the real history counted among the invented ones: (1 + those as extreme) / (1 + all of them).
+    cutoff() gives the first value that luck reaches no more than so often, or None where no value does: a total that
+    cannot go below nought, and is nearly always nought, has no rare low value.
     fair_law() is what one seven chosen by the past alone must earn in fair draws, worked out exactly from the chances
     of a single draw. A follower earns just that, however it chooses; so it checks the simulation.
 
@@ -43,6 +43,10 @@ from research.windows_text import line_feeds_only, text_bytes, text_of
 
 # The histories of a chance file, numbered from 1; and how many of them, the first ones, have WORST worked out too.
 HISTORIES, WITH_WORST = 9999, 999
+# The SHA-256 of each game's file, as agreed on 27 December 2026 (decision log, entry 1521). A result is laid beside no
+# other file: one history changed by one hit could change what is said. New files, for new rules, change these too.
+AGREED = {av_games.POWERBALL: '994e0a7118404a65eb08339b52f9a2ef16608cad05a270de0a54b68accfad984',
+          av_games.OZLOTTO: 'b572992b4a9be206f310e20db837fed427c4f1526d6ed2c63168e31adaf3f3be'}
 # What a chance file's first line says, and the word it ends with if it is whole.
 FORM, END = 'AV-CHANCE-1', 'END'
 HOW_DRAWN = 'splitmix64: a stream for each history from its game and number (av_invented.py)'
@@ -88,8 +92,8 @@ def text_of_file(game: av_games.Game, digest: str, lines: list, places: list) ->
 
 
 def read(game: av_games.Game, folder: Path = Path(__file__).resolve().parent) -> Chance:
-    """Read a game's chance file. Refuses (ChanceRefused) one that is missing, not whole, made by other rules or for
-    other draws, or in which a history is missing, doubled or out of its place."""
+    """Read a game's chance file. Refuses (ChanceRefused) one that is missing, that is not the agreed file to the byte,
+    or that was made for other rules or draws than this program's."""
     path = Path(folder) / file_name(game.id)
 
     def refuse(why: str):
@@ -98,42 +102,21 @@ def read(game: av_games.Game, folder: Path = Path(__file__).resolve().parent) ->
                             f'carries DB again (in DEV: take the file from Git).')
     if not path.is_file():
         refuse('it is not there')
-    lines = line_feeds_only(text_of(path.read_bytes(), str(path))).split('\n')
-    if lines[-2:] != [END, '']:
-        refuse('it does not end as a whole one does')
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != AGREED[game.id]:
+        refuse(f'it is not the agreed file: its SHA-256 is {digest}, not {AGREED[game.id]}')
+    lines = line_feeds_only(text_of(data, str(path))).split('\n')
     heads = [place for place, line in enumerate(lines) if line.startswith(('HISTORY,', 'PLACE,'))]
-    names = av_walk.TOTALS + av_walk.WORST_TOTALS
-    if len(heads) != 2 or lines[heads[0]] != ','.join(('HISTORY',) + names):
-        refuse('its headings are not the ones this program knows')
     facts = dict(line.split(',', 1) for line in lines[:heads[0]])
     for name, wanted in facts_wanted(game).items():
         if facts.get(name) != wanted:
             refuse(f'its {name} is {facts.get(name)}, and this program needs {wanted}')
     rows = [line.split(',') for line in lines[heads[0] + 1:heads[1]]]
-    if [row[0] for row in rows] != [str(number) for number in range(1, HISTORIES + 1)]:
-        refuse(f'its histories are not 1 to {HISTORIES}, each once and in order')
-    if any(len(row) != len(names) + 1 or ('' in row) != (number > WITH_WORST) for number, row in enumerate(rows, 1)):
-        refuse(f'a history does not have all its totals, or WORST is not there for exactly the first {WITH_WORST}')
     totals = {name: np.array([int(row[place]) for row in rows[:WITH_WORST if name in av_walk.WORST_TOTALS else None]])
-              for place, name in enumerate(names, 1)}
+              for place, name in enumerate(lines[heads[0]].split(',')[1:], 1)}
     places = {tuple(line.split(',')[1:4]): tuple(map(int, line.split(',')[4:])) for line in lines[heads[1] + 1:-2]}
-    if len(places) != len(lines) - heads[1] - 3 or set(places) != set(places_wanted(game)):
-        refuse('its counts of where forecasts fell are not whole')
-    facts['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
-    return Chance(game, facts, totals, places)
-
-
-def places_wanted(game: av_games.Game) -> list:
-    """Every (setting, stage, place) a chance file has: for each matrix, where the numbers forecast from and those drawn
-    next lie; for each setting, each stage's boxes and kinds of box, and the sides passed."""
-    boxes = [str(number) for number in range(1, game.numbers + 1)]
-    found = [(f'M{place}', stage, at) for place in range(len(av_rules.layouts(game.numbers)))
-             for stage in (av_walk.FROM, av_walk.NEXT) for at in (*boxes, *av_walk.KINDS)]
-    for place in range(len(av_rules.settings(game.numbers))):
-        found += [(str(place), av_walk.WANTED, at) for at in ('0', *boxes, *av_walk.KINDS)]
-        found += [(str(place), stage, at) for stage in (av_walk.GIVEN, av_walk.HIT) for at in (*boxes, *av_walk.KINDS)]
-        found += [(str(place), av_walk.RAW, side) for side in av_walk.SIDES]
-    return found
+    return Chance(game, {**facts, 'sha256': digest}, totals, places)
 
 
 def tail(invented: np.ndarray, value: int, low: bool = False) -> tuple:

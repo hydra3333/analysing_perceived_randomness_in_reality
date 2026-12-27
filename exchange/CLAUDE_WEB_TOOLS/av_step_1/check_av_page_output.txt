@@ -1,12 +1,22 @@
 node check_av_page.js AV_REPORT_INVENTED.html facts.json   (invented history 1 of each game)
 PASS: it says what it is: INVENTED DRAWS: PURE CHANCE
+PASS: the decision is there for both games, the smaller chance first: Oz Lotto 286 3,860 9,999 0.3861 at most 0.0250 MISSES | Powerball 678 7,054 9,999 0.7055 - NOT TESTED under this rule
+PASS: POWERBALL: 15,680 average arrows as drawn: 0 turned from the database's, 0 end outside the picture, 6,248 shortened (0 pictures without their marks), 0 others of the wrong length
+PASS: POWERBALL: 19 second results listed
 PASS: POWERBALL: the names of the 500 combinations, their hits and their points are the database's
 PASS: POWERBALL: WORST's hits by both rules are the database's
 PASS: POWERBALL: 17,500 positions drawn as the database has them (path, arrow, goal, boxes): 0 differ
 PASS: POWERBALL: after draw 1249 the scoreboard is led by 9x4_FAR_X4_COMES_BACK, 166 hits
+PASS: POWERBALL: and it says whom each follower takes next: Known after draw 1249, before draw 1250. For draw 1250, FOLLOW THE MOST HITS takes 9x4_FAR_X4_COMES_BACK, and FOLLOW THE MOST POINTS takes 3x12_DRAWN_X1_COMES_BACK.
+PASS: POWERBALL: after draw 1198: Standings only, after draw 1198. The first 50 forecasts are ...
+PASS: POWERBALL: after draw 1199: Known after draw 1199, before draw 1200. For draw 1200, FOLL...
+PASS: POWERBALL: after draw 1597: At the end, with hindsight. No one could have known beforeha...
 PASS: POWERBALL, FOLLOW_HITS: 398 draws; the last line adds up to 544 hits and 222 points
 PASS: POWERBALL, FOLLOW_POINTS: 398 draws; the last line adds up to 530 hits and 209 points
 PASS: POWERBALL: the two took different combinations on 269 draws
+PASS: POWERBALL: with only those shown, the totals say that the others are in them
+PASS: POWERBALL: the outcome is shown at step 6 and not before
+PASS: POWERBALL: how often 22 combinations repeat the last draw, and what they won, are the database's
 PASS: POWERBALL: the six steps draw six different pictures; the last has 7 boxes outlined
 PASS: POWERBALL: 216 choices of combination and draw drawn without a fault
 PASS: POWERBALL: squares coloured by hits: 6, as the words say
@@ -14,13 +24,22 @@ PASS: POWERBALL: squares coloured by points: 8, as the words say
 PASS: POWERBALL: pressing a square shows that combination: 3x12_SQUARES_X5_STOPS
 PASS: POWERBALL: each follower's rule stands beside its result, ties and all
 PASS: POWERBALL: nothing undefined or NaN is shown
+PASS: OZLOTTO: 8,225 average arrows as drawn: 0 turned from the database's, 0 end outside the picture, 3,393 shortened (0 pictures without their marks), 0 others of the wrong length
+PASS: OZLOTTO: 19 second results listed
 PASS: OZLOTTO: the names of the 600 combinations, their hits and their points are the database's
 PASS: OZLOTTO: WORST's hits by both rules are the database's
 PASS: OZLOTTO: 8,400 positions drawn as the database has them (path, arrow, goal, boxes): 0 differ
 PASS: OZLOTTO: after draw 1579 the scoreboard is led by 2x24_FAR_X1_COMES_BACK, 123 hits
+PASS: OZLOTTO: and it says whom each follower takes next: Known after draw 1579, before draw 1580. For draw 1580, FOLLOW THE MOST HITS takes 2x24_FAR_X1_COMES_BACK, and FOLLOW THE MOST POINTS takes 2x24_FAR_X1_COMES_BACK.
+PASS: OZLOTTO: after draw 1528: Standings only, after draw 1528. The first 50 forecasts are ...
+PASS: OZLOTTO: after draw 1529: Known after draw 1529, before draw 1530. For draw 1530, FOLL...
+PASS: OZLOTTO: after draw 1714: At the end, with hindsight. No one could have known beforeha...
 PASS: OZLOTTO, FOLLOW_HITS: 185 draws; the last line adds up to 205 hits and 5 points
 PASS: OZLOTTO, FOLLOW_POINTS: 185 draws; the last line adds up to 213 hits and 8 points
 PASS: OZLOTTO: the two took different combinations on 151 draws
+PASS: OZLOTTO: with only those shown, the totals say that the others are in them
+PASS: OZLOTTO: the outcome is shown at step 6 and not before
+PASS: OZLOTTO: how often 27 combinations repeat the last draw, and what they won, are the database's
 PASS: OZLOTTO: the six steps draw six different pictures; the last has 7 boxes outlined
 PASS: OZLOTTO: 258 choices of combination and draw drawn without a fault
 PASS: OZLOTTO: squares coloured by hits: 16, as the words say
@@ -32,3 +51,8 @@ PASS: at 800 wide nothing but the wide tables runs past the side: 884
 PASS: it asks nothing of the network: 0
 PASS: no faults:
 ALL PASS
+
+The same check on a page with the fault the reviewer found put back (each way of a long arrow cut by itself):
+FAIL: POWERBALL: 15,680 average arrows as drawn: 3541 turned from the database's, 0 end outside the picture, 6,248 shortened (0 pictures without their marks), 0 others of the wrong length
+FAIL: OZLOTTO: 8,225 average arrows as drawn: 2012 turned from the database's, 0 end outside the picture, 3,393 shortened (0 pictures without their marks), 0 others of the wrong length
+3 FAILED

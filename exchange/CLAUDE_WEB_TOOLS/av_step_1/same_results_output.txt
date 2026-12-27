@@ -1,0 +1,40 @@
+python3 -B same_results.py <made by f80cd574> <made by the corrected code>
+(run: its stamp and program versions; run_part: the times; dictionary: words put right)
+POWERBALL run                      1 rows  DIFFERS
+POWERBALL run_part                12 rows  DIFFERS
+POWERBALL layout                  10 rows  the same
+POWERBALL box                    350 rows  the same
+POWERBALL combination            500 rows  the same
+POWERBALL draw                   454 rows  the same
+POWERBALL drawn                3,178 rows  the same
+POWERBALL scoring_only             0 rows  the same
+POWERBALL link               126,840 rows  the same
+POWERBALL centre               4,540 rows  the same
+POWERBALL landing          1,568,000 rows  the same
+POWERBALL forecast           224,000 rows  the same
+POWERBALL worst              448,000 rows  the same
+POWERBALL follower_choice        796 rows  the same
+POWERBALL place               61,868 rows  the same
+POWERBALL luck                 9,999 rows  the same
+POWERBALL beside_luck             20 rows  the same
+POWERBALL centre_look             19 rows  the same
+POWERBALL dictionary             318 rows  DIFFERS
+OZLOTTO   run                      1 rows  DIFFERS
+OZLOTTO   run_part                12 rows  DIFFERS
+OZLOTTO   layout                  12 rows  the same
+OZLOTTO   box                    564 rows  the same
+OZLOTTO   combination            600 rows  the same
+OZLOTTO   draw                   241 rows  the same
+OZLOTTO   drawn                1,687 rows  the same
+OZLOTTO   scoring_only           723 rows  the same
+OZLOTTO   link                80,640 rows  the same
+OZLOTTO   centre               2,892 rows  the same
+OZLOTTO   landing            987,000 rows  the same
+OZLOTTO   forecast           141,000 rows  the same
+OZLOTTO   worst              282,000 rows  the same
+OZLOTTO   follower_choice        370 rows  the same
+OZLOTTO   place               96,616 rows  the same
+OZLOTTO   luck                 9,999 rows  the same
+OZLOTTO   beside_luck             20 rows  the same
+OZLOTTO   centre_look             23 rows  the same
+OZLOTTO   dictionary             318 rows  DIFFERS

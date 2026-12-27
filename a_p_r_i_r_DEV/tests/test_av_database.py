@@ -27,6 +27,7 @@ import db_lists
 import db_query
 import db_save
 import db_session
+import db_status
 import db_writer
 import file_form
 from db_fixtures import DatabaseCase, printed
@@ -39,6 +40,7 @@ NEW_FILES = tuple(f'DB/AV/{name}' for name in (
                                                                   'test_av_database.py'))
 # A fault for each check: what it must find once this SQL has been run on a sound database.
 FAULTS = {
+    'the_run_is_the_study': "UPDATE run SET run_kind = 'REAL'",             # the tests' game ends before the study's
     'draws_run_unbroken': 'DELETE FROM draw WHERE drw_number = 1160',
     'targets_begin_where_the_run_says': 'UPDATE draw SET drw_is_target = 0 WHERE drw_number = 1150',
     'every_draw_has_seven_mains_in_places_1_to_7': 'UPDATE drawn SET dwn_order = 6 WHERE dwn_drw_number = 1160 AND dwn_order = 7',
@@ -80,6 +82,27 @@ FAULTS = {
     'worst_shares_nothing_with_the_forecast_and_is_scored_like_it':
         'UPDATE worst SET wst_seven = (SELECT fct_seven FROM forecast WHERE fct_cmb_id = wst_cmb_id AND fct_target = wst_target) '
         'WHERE wst_cmb_id = 1 AND wst_target = 1160'}
+
+
+# Faults the reviewer planted that every check let by (27 December 2026), and more of their kind: (the check that must find
+# it now, the SQL). In either game.
+LET_BY = (
+    ('divisions_and_points_follow_from_the_scores', "UPDATE worst SET wst_points = 99 WHERE wst_cmb_id = 0 AND wst_rule = 'COST'"),
+    ('divisions_and_points_follow_from_the_scores', 'UPDATE worst SET wst_division = 1 WHERE wst_cmb_id = 0 AND wst_hits = 1'),
+    ('totals_beside_luck_are_this_history_s', "UPDATE beside_luck SET bes_value = 99999 WHERE bes_total = 'worst_density_hits_high'"),
+    ('totals_beside_luck_are_this_history_s', "UPDATE beside_luck SET bes_value = bes_value + 1 WHERE bes_total = 'last_followed_points'"),
+    ('totals_beside_luck_are_this_history_s', "DELETE FROM beside_luck WHERE bes_total = 'worst_cost_points_low'"),
+    ('chances_are_counted_from_the_invented_histories', "UPDATE beside_luck SET bes_cutoff = 1 WHERE bes_total = 'best_hits'"),
+    ('chances_are_counted_from_the_invented_histories', "UPDATE beside_luck SET bes_cutoff = bes_cutoff + 1 WHERE bes_total = 'best_hits'"),
+    ('chances_are_counted_from_the_invented_histories', "UPDATE beside_luck SET bes_cutoff = NULL WHERE bes_total = 'lowest_hits'"),
+    ('chances_are_counted_from_the_invented_histories',
+     "UPDATE beside_luck SET bes_as_extreme = bes_as_extreme + 1, bes_chance = (2.0 + bes_as_extreme) / 1000 WHERE bes_total = "
+     "'worst_cost_hits_low'"),
+    ('a_goal_is_in_the_box_it_wants', 'UPDATE landing SET lnd_wanted = NULL WHERE lnd_cmb_id = 0 AND lnd_wanted IS NOT NULL'),
+    ('a_goal_is_in_the_box_it_wants', "UPDATE landing SET lnd_wanted = NULL WHERE lnd_wanted = 1 AND lnd_cmb_id = (SELECT min(cmb_id) FROM "
+                                      "combination JOIN layout ON lay_id = cmb_lay_id WHERE lay_empty > 0)"),
+    ('a_goal_is_in_the_box_it_wants', 'UPDATE landing SET lnd_given = 99 WHERE lnd_cmb_id = 0 AND lnd_given = 1'),
+    ('the_run_is_the_study', 'DELETE FROM combination WHERE cmb_id = 499'))
 
 
 def made(folder: Path, game_id: str = 'POWERBALL', worst: str = 'COST') -> Path:
@@ -129,6 +152,28 @@ class TheChecks(OneDatabase):
                 database.execute(sql)
                 self.assertGreater(database.execute('SELECT total_changes()').fetchone()[0], 0)
                 self.assertTrue(db_checks.run_check(database, checks[name]).rows, name)
+
+    def test_faults_that_were_once_let_by_are_found_in_either_game(self):
+        checks = {check.name: check for check in self.checks()}
+        for path in (self.powerball, self.ozlotto):
+            database = self.copy(path)
+            for name, sql in LET_BY:
+                with self.subTest(path.name[:9], sql=sql):
+                    self.assertGreater(database.execute(sql).rowcount, 0)
+                    self.assertTrue(db_checks.run_check(database, checks[name]).rows)
+                    database.rollback()
+            self.assertEqual(db_writer.check_findings(database, self.checks()), [], 'sound again')
+
+    def test_every_moment_is_timed_once_and_worst_by_each_rule_apart(self):
+        with contextlib.closing(sqlite3.connect(self.powerball)) as database:
+            seconds = dict(database.execute('SELECT * FROM run_part'))
+        self.assertEqual(set(seconds), set(av_database.PARTS))
+        laps = av_database.Laps()
+        with mock.patch.object(av_database.time, 'perf_counter', side_effect=[laps.ended + 2, laps.ended + 5, laps.ended + 6]):
+            for part in (av_database.READING, av_database.WRITING, av_database.READING):
+                laps.lap(part)
+        self.assertAlmostEqual(laps.seconds[av_database.READING], 3)
+        self.assertAlmostEqual(laps.seconds[av_database.WRITING], 3)
 
     def test_the_arrows_are_measured_as_told_on_paths_laid_by_hand(self):
         database = self.copy(self.powerball)
@@ -186,6 +231,22 @@ class TheReport(OneDatabase):
         for rule in av_report.FOLLOWER_NAMES:
             self.assertEqual(' '.join(words.split()).count(av_report.follower_rule(rule)), 2, 'beside each result')
         self.assertEqual([path.name for path in self.folder.glob('*.writing')], [])
+        for facts in (av_report.facts_of(self.powerball), av_report.facts_of(self.ozlotto)):
+            rows = av_report.second_rows(facts)
+            self.assertEqual(len(rows), 19, 'every total but the main one is listed')
+            self.assertIn(f'{len(rows)} results of this kind are laid beside luck, all listed here', ' '.join(words.split()))
+            for row in rows:
+                self.assertIn('  '.join(row[:1]), words)
+        self.assertNotIn('assumed won', words + held)
+
+    def test_the_rule_of_worst_asked_for_comes_first(self):
+        with tempfile.TemporaryDirectory() as folder:
+            facts = av_report.facts_of(made(Path(folder), worst='DENSITY'))
+        names = [row[0] for row in av_report.second_rows(facts) if row[0].startswith('WORST')]
+        self.assertEqual([name[:16] for name in names], ['WORST by density'] * 4 + ['WORST by cost: t'] * 4)
+        words = av_report.text_of_report([facts])
+        self.assertLess(words.index('WORST by density, the fewest hits'), words.index('WORST by cost, the fewest hits'))
+        self.assertIn('cost settles its ties by density', ' '.join(words.split()))
 
     def test_one_game_alone_leaves_the_answer_pending(self):
         self.assertIn('PENDING. The rule was fixed for the two games together',
@@ -226,6 +287,10 @@ class TheCommand(DatabaseCase):
         self.assertEqual(av_run.real_source(game, self.made).sha256, first.sha256, 'a later draw changes nothing')
         self.fill(game.last + 5, {game.last: [1, 2, 3, 4, 5, 6, 7]})
         self.assertNotEqual(av_run.real_source(game, self.made).sha256, first.sha256)
+        # nor is the tree's own results file looked at, which goes on past the study's last draw
+        with mock.patch.object(db_status, 'status_lines', side_effect=AssertionError), mock.patch.object(
+                db_status, 'reports_notice', side_effect=AssertionError):
+            av_run.real_source(game, self.made)
         self.fill(game.last - 1)
         with self.assertRaisesRegex(av_run.NotRun, f'draw {game.last} has 0 numbers of the role MAIN'):
             av_run.real_source(game, self.made)
