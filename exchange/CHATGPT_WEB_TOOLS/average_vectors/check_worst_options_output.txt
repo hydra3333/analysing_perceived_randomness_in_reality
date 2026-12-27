@@ -1,0 +1,6 @@
+Linux 3.12.16 numpy 2.3.5 scipy 1.17.0
+7x5 n=35, 1120 constrained costs checked, max abs error 1.8e-15; 1024 cases, median ms: penalties 2.52, field 0.64
+7x7 n=47, 1504 constrained costs checked, max abs error 1.8e-15; 1024 cases, median ms: penalties 2.70, field 0.82
+1x35 n=35, 1120 constrained costs checked, max abs error 8.9e-16; 1024 cases, median ms: penalties 3.09, field 0.59
+4x12 n=47, 1504 constrained costs checked, max abs error 1.8e-15; 1024 cases, median ms: penalties 2.89, field 0.83
+PASS. No AV histories, ticket ranking or installed commands run.
