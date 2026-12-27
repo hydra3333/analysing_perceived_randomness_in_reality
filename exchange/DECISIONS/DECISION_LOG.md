@@ -33195,3 +33195,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   the pairings, repeats standing still, and other lengths.
 - **NEXT:** his answers on Claude's re-wording. Its statistical design is Fable's; ask him whether it is back.
 - Next numbers: EX_334 (Claude's); entry 1512; RAT-200; task T056.
+
+## 1512. AVERAGE VECTORS: THE OWNER'S CORE STEP, THREE DRAWS AND TWO ARROWS (27 December 2026)
+
+- **The owner, 14:53:** "nearly. take 3 frames i-2, i-1, i ... i-2 drawn number to companion drawn in i-1 yields a 3d
+  vector, similarly for it in i-1 to companion drawn in i yields another 3d vector, so those 2 3d vectors can be
+  averaged and used to predict via the averaged 3d vector a new occupied position in draw i+1 .,.. is that what we are
+  trying to say ?"
+- **Claude: yes.** It is the case "the last 2 steps" of entry 1511. Found on invented draws
+  (`exchange/CLAUDE_WEB_TOOLS/average_vectors/two_arrows_between_boxes.py`): about 72 in 100 such averages end exactly
+  between boxes, so a rule must choose. Claude recommends the further box, in the direction of travel.
+- **Put to him:** whether two arrows is the whole experiment or its core, with 1, 3 and 5 beside it. Nothing has run.
+- Next numbers: EX_334 (Claude's); entry 1513; RAT-200; task T056.
