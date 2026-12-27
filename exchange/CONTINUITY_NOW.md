@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 27 December 2026, 10:02 (entries 1116 to 1504: seven families released on 14 December; E_73 and
+**Last updated:** 27 December 2026, 10:32 (entries 1116 to 1505: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -66,12 +66,13 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   `exchange/Claude_Draws_As_Movies_Concept_Paper_v0_3_20261227.md`. YOU SAID YES TO ITS A TO D (entry 1503): the lists
   are now `exchange/Future_Methods_Plan_And_Lists_v0_6_20261227.md`, and THE VIEWER IS BUILT
   (`exchange/CLAUDE_WEB_TOOLS/mv_viewer/`). The reviewer passed it for the first viewing; its jumping movie, which you
-  found, is corrected (entry 1504). NEXT, YOURS: pull, make the two pages again, watch the invented movies, then the
-  first viewing's draws. The later draws are a TEMPORARY reserve, opened once what you saw is discussed. The incoming
-  leads are settled (entries 1486 to 1494; the lists v0.6 hold the result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198
-  and RAT-199, entries 1485 and 1487): a task may copy DEV's databases into scratch by reading instead of building
-  them again; pull to put it in force. Then QA's screen of the release; your answer on plainer descriptions; and
-  "blurb now" when you want the reviewer to
+  found, is corrected (entry 1504). You have begun watching: YOUR FIRST SIGHTING (clumping, Powerball) is counted, and
+  is what chance also gives (entry 1505). NEXT, YOURS: say whether the viewer gets a choice of pairing; go on
+  watching. The later draws are a TEMPORARY reserve, opened once what you saw is discussed. The incoming leads are
+  settled (entries 1486 to 1489 and 1503; the lists v0.6 hold the result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and
+  RAT-199, entries 1485 and 1487): a task may copy DEV's databases into scratch by reading instead of building them
+  again; pull to put it in force. Then QA's screen of the release; your answer on plainer descriptions; and "blurb
+  now" when you want the reviewer to
   read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
@@ -415,4 +416,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1505; RAT-200; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1506; RAT-200; task T056. The decision log's last entry is the authority.

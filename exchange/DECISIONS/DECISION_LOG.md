@@ -33014,3 +33014,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT, the owner's:** pull, make the two pages again, watch the invented movies, then the first viewing's draws.
 - No installer, engine or database software changed; no release is needed.
 - Next numbers: EX_334 (Claude's); entry 1505; RAT-200; task T056.
+
+## 1505. STUDY MV: THE OWNER'S FIRST SIGHTING, COUNTED IN THE DRAWS HE WATCHED (27 December 2026)
+
+- **His note (10:29), in his words:** "[REAL Powerball, draw 1180; watching 1144 to 1446; layout 7x5; 10 a second, 10
+  in-between, hold 4, fill 50%; circles blobs] about 50% or more of the time the numbers tend to like to clump onto a
+  couple of larger blobs, moreso that I recall in the invented draws. Separate query: do numbers tend to "move" with
+  brownian type motion ? Also, The morphing visual movements of individual numbers could depend on the type of
+  algorythm chosen to show a movement from one number to another (which is separate to blob identification) are there
+  other types or even a mathementically "best fit" (least distance, or least squares, maximum distance, etc) to choose
+  which number is chosen to pair with a subsequent draw number and visually moves ?"
+- **The rule was written and committed before any real draw was counted** (`0e38a61d`), in
+  `exchange/CLAUDE_WEB_TOOLS/mv_sighting_1/`. Only draws 1144 to 1446 were used; the reserve is not opened and not
+  counted. The draws were read from Git's history (tag `before_tidy_20261201`), in memory; the output holds no draw.
+- **SUGGESTIVE. Clumping:** a draw is clumped when its two largest blobs hold 5 or more of the 7 numbers. Real: 218 of
+  303 (71.9 in 100). Pure chance: 69.5 in 100, exact, from all 6,724,520 possible draws; 19 histories in 20 give 195
+  to 226, and about 1 in 5 give 218 or more. So what he saw is there, and chance does it too. Up to draw 1180: 24 of
+  37.
+- **SUGGESTIVE. Movement:** drifting numbers would have moved little after one draw and further with waiting. Mean
+  slide one draw apart 1.567 boxes; the same draws shuffled 1.580 (19 in 20 give 1.541 to 1.618). It is flat from 1
+  draw apart to 20. No sign of drift. It is one test, in one layout, on 303 draws.
+- **Ways of pairing,** on invented draws (`ways_to_pair.py`): least distance (now): no crossings, and 93 in 100
+  repeated numbers stand still. Least squares: shorter longest slides, but only 56 in 100 repeats stand still; it is
+  the likeliest pairing IF the numbers moved in a Brownian way. Drawn order and greatest distance: long, crossing
+  slides. On a real draw the blobs are the same whatever the pairing; only the movement between draws changes.
+- **For the owner:** whether the viewer gets a choice of pairing (Claude recommends yes). Claude also recommends no
+  check of this sighting in the reserve now: it is kept, to be counted with any others, once, before the reserve
+  opens.
+- Written under Opus 5.6. The reviewer has not read it. Nothing installed; no engine or database software changed.
+- Next numbers: EX_334 (Claude's); entry 1506; RAT-200; task T056.

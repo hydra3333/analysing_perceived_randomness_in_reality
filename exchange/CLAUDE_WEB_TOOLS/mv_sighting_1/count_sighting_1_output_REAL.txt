@@ -1,0 +1,18 @@
+1. CLUMPING
+REAL Powerball draws 1144 to 1446: 303 draws
+  CLUMPED: 218 of 303 = 71.9 in 100. Pure chance: 69.5 in 100, so about 211; 19 histories in 20 give 195 to 226
+  chance of 218 or more: 0.196
+  mean blobs: 3.70; pure chance 3.77, give or take 0.07
+  mean largest: 3.54; pure chance 3.47, give or take 0.07
+The same, only up to the draw his note was made at (1180): 37 draws
+  CLUMPED: 24 of 37 = 64.9 in 100. Pure chance: 69.5 in 100, so about 26; 19 histories in 20 give 20 to 31
+  chance of 24 or more: 0.788
+  mean blobs: 3.68; pure chance 3.77, give or take 0.19
+  mean largest: 3.57; pure chance 3.47, give or take 0.20
+2. MOVEMENT: mean slide of a number, in boxes, least total distance
+  REAL Powerball draws 1144 to 1446, one draw apart: 1.567. Shuffled order: 1.580; 19 in 20 give 1.541 to 1.618
+  shuffles as short or shorter: 0.251
+  draws apart:                      1      2      3      5     10     20
+  these draws                    1.57   1.57   1.58   1.58   1.56   1.57
+  invented drift, step 0.5       0.59   0.76   0.86   1.01   1.18   1.34
+  invented drift, step 1.0       0.95   1.11   1.20   1.27   1.33   1.38
