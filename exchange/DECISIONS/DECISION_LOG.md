@@ -33156,3 +33156,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **For the owner:** the runner's rulebook does not yet name `DB_MOVIE.bat` (rule 7b) nor the page, which holds draw
   values (rule 5). Claude recommends a v0.14 that adds both, on his word.
 - Next numbers: EX_334 (Claude's); entry 1510; RAT-200; task T056.
+
+## 1510. H-1 v143, THE CLAUDE WEB CHAT'S HANDOVER (27 December 2026)
+
+- **H-1 v143 is in force under RAT-153:** `doc/HANDOVER/Claude_Primary_Handover_H1_v143.md` and its introductory
+  blurb, made by `exchange/CLAUDE_WEB_TOOLS/h1v143/make_h1_v143.py` from v142: section 6ZQ written afresh (entries
+  1489 to 1510: the study MV played, the reserve open, the command DB_MOVIE), and the lines of sections 1, 6ZP, 7, 8
+  and 9 that it touches put right. Nothing else changed.
+- SHA-256: `74de9afd0e2ba27a07286006d056b74e65f331038b73ae3b88679f2c0606a5c3`; its blurb
+  `6619ebf384aeb6be59754f1c3529e36e02aa589cc8d1d09339bdddc12f0f79e1`.
+- Next numbers: EX_334 (Claude's); entry 1511; RAT-200; task T056.
