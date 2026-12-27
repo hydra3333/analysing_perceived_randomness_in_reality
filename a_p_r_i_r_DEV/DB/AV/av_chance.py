@@ -12,8 +12,8 @@ What this file is for
     among the invented ones: (1 + those as extreme) / (1 + all of them). cutoff() gives the first value that luck
     reaches no more than so often, or None where no value does: a total that cannot go below nought, and is nearly
     always nought, has no rare low value.
-    fair_law() is what one seven chosen by the past alone must earn in fair draws, worked out exactly from the chances of
-    a single draw. A follower earns just that, however it chooses; so it checks the simulation.
+    fair_law() is what one seven chosen by the past alone must earn in fair draws, worked out exactly from the chances
+    of a single draw. A follower earns just that, however it chooses; so it checks the simulation.
 
 Which part of the specification it carries out
     exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md, sections 4.5 and 6.1; the reviewer's

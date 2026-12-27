@@ -45,7 +45,10 @@ DB_OPEN.bat AV_POWERBALL_d1597_<date>_<time>.sqlite
 
 - Every table, view and column is explained inside: `SELECT * FROM dictionary WHERE dic_object = 'v_landing';`
 - The views to open first: `v_final` (every combination at the end), `v_landing` and `v_trail` (one forecast, position by
-  position, and its paths), `v_scoreboard`, `v_follower`, `v_top_and_worst`, `v_where`.
+  position, and its paths), `v_arrow` and `v_average_arrow` (how far, which way, and how it turned), `v_scoreboard`, `v_follower`, `v_top_and_worst`, `v_where`.
+- SQLite's own mathematics (`sqrt`, `degrees`, `atan2`, `ln`, `exp`, `power` and the rest) can be used in your queries
+  and views: seen on the 3900X in the tree's Python and in the shell. In SQLite `log(x)` is base 10; `ln(x)` is the
+  natural one.
 - Total scores from `forecast` or `v_final`, never from `landing`, which has seven rows for each forecast.
 - Your own tables and views in it are kept. `--memory`, `--save` and `DB_SAVE.bat` are refused for these databases: to
   keep a copy, copy the file.

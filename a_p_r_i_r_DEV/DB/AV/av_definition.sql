@@ -481,6 +481,64 @@ FROM landing JOIN combination ON cmb_id = lnd_cmb_id AND cmb_motion = 'APART' JO
     LEFT JOIN link e ON n >= 5 AND e.lnk_lay_id = cmb_lay_id AND e.lnk_pairing = cmb_pairing
         AND e.lnk_drw_number = lnd_target - 5 AND e.lnk_number = d.lnk_companion;
 
+-- v_arrow: one arrow: a number's movement from its companion in the draw before, for a matrix and a pairing, measured
+--   lnk_lay_id: the matrix
+--   lnk_pairing: the pairing
+--   lnk_drw_number: the draw it ends at
+--   from_number: the number it comes from
+--   to_number: the number it ends at
+--   across: boxes across, to the right
+--   down: boxes down
+--   distance: its length in boxes, across and down together
+--   length_3d: its length with its one draw forward too
+--   direction: its direction in degrees: 0 to the right, 90 down, 180 or -180 to the left, -90 up; NULL if it stood
+--     still
+--   turned: how far that is from the direction of the arrow before it on the same path, in degrees from -180 to 180,
+--     a turn towards the clock's way above 0; NULL if either stood still, or there is none before
+CREATE VIEW v_arrow AS
+WITH arrow AS (
+    SELECT lnk_lay_id, lnk_pairing, lnk_drw_number, lnk_companion, lnk_number, n.box_col - b.box_col AS across,
+        n.box_row - b.box_row AS down
+    FROM link JOIN box n ON n.box_lay_id = lnk_lay_id AND n.box_number = lnk_number
+        JOIN box b ON b.box_lay_id = lnk_lay_id AND b.box_number = lnk_companion)
+SELECT lnk_lay_id, lnk_pairing, lnk_drw_number, a.lnk_companion AS from_number, lnk_number AS to_number, a.across,
+    a.down,
+    sqrt(a.across * a.across + a.down * a.down) AS distance,
+    sqrt(a.across * a.across + a.down * a.down + 1) AS length_3d,
+    CASE WHEN a.across <> 0 OR a.down <> 0 THEN degrees(atan2(a.down, a.across)) END AS direction,
+    (SELECT CASE WHEN (a.across <> 0 OR a.down <> 0) AND (e.box_col <> f.box_col OR e.box_row <> f.box_row)
+        THEN degrees(atan2((e.box_col - f.box_col) * a.down - (e.box_row - f.box_row) * a.across,
+                           (e.box_col - f.box_col) * a.across + (e.box_row - f.box_row) * a.down)) END
+     FROM link p JOIN box e ON e.box_lay_id = p.lnk_lay_id AND e.box_number = p.lnk_number
+         JOIN box f ON f.box_lay_id = p.lnk_lay_id AND f.box_number = p.lnk_companion
+     WHERE p.lnk_lay_id = a.lnk_lay_id AND p.lnk_pairing = a.lnk_pairing AND p.lnk_drw_number = a.lnk_drw_number - 1
+         AND p.lnk_number = a.lnk_companion) AS turned
+FROM arrow a;
+
+-- v_average_arrow: the average arrow of one of the seven positions of a forecast, measured
+--   cmb_key: the setting
+--   lnd_target: the draw forecast
+--   lnd_number: the number it starts from
+--   average_across: boxes across, to the right
+--   average_down: boxes down
+--   distance: its length in boxes, across and down together
+--   length_3d: its length with its one draw forward too
+--   direction: its direction in degrees, as in v_arrow; NULL if it is still
+--   from_side_before: how many boxes from the nearest side it starts
+--   from_side_after: how many boxes from the nearest side the box given is
+CREATE VIEW v_average_arrow AS
+SELECT cmb_key, lnd_target, lnd_number, 1.0 * lnd_across_sum / cmb_divisor AS average_across,
+    1.0 * lnd_down_sum / cmb_divisor AS average_down,
+    sqrt(1.0 * lnd_across_sum * lnd_across_sum + lnd_down_sum * lnd_down_sum) / cmb_divisor AS distance,
+    sqrt((1.0 * lnd_across_sum * lnd_across_sum + lnd_down_sum * lnd_down_sum) / (cmb_divisor * cmb_divisor) + 1)
+        AS length_3d,
+    CASE WHEN lnd_across_sum <> 0 OR lnd_down_sum <> 0 THEN degrees(atan2(lnd_down_sum, lnd_across_sum)) END
+        AS direction,
+    h.box_from_side AS from_side_before, g.box_from_side AS from_side_after
+FROM landing JOIN combination ON cmb_id = lnd_cmb_id
+    JOIN box h ON h.box_lay_id = cmb_lay_id AND h.box_number = lnd_number
+    JOIN box g ON g.box_lay_id = cmb_lay_id AND g.box_number = lnd_given;
+
 -- v_centre_step: one movement of the centre of a draw's seven boxes, from the draw before
 --   lay_id: the matrix
 --   drw_number: the draw it ends at

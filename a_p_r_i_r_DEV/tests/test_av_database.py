@@ -130,6 +130,22 @@ class TheChecks(OneDatabase):
                 self.assertGreater(database.execute('SELECT total_changes()').fetchone()[0], 0)
                 self.assertTrue(db_checks.run_check(database, checks[name]).rows, name)
 
+    def test_the_arrows_are_measured_as_told_on_paths_laid_by_hand(self):
+        database = self.copy(self.powerball)
+        # in 7x5: 1 to 8 is 2 across and 1 down; 8 to 13 straight down; 13 stands still; 13 to 11 is 2 to the left
+        for draw, came_from, number in ((1145, 1, 8), (1146, 8, 13), (1147, 13, 13), (1148, 13, 11)):
+            database.execute("DELETE FROM link WHERE lnk_lay_id = '7x5' AND lnk_pairing = 'DIST' AND lnk_drw_number = ?", (draw,))
+            database.execute("INSERT INTO link VALUES ('7x5', 'DIST', ?, ?, ?, 0)", (draw, number, came_from))
+        found = database.execute("SELECT across, down, round(distance, 4), round(length_3d, 4), round(direction, 3), round(turned, 3) FROM "
+                                 "v_arrow WHERE lnk_lay_id = '7x5' AND lnk_pairing = 'DIST' AND lnk_drw_number BETWEEN 1145 AND 1148 "
+                                 "ORDER BY lnk_drw_number").fetchall()
+        self.assertEqual(found, [(2, 1, 2.2361, 2.4495, 26.565, None), (0, 1, 1.0, 1.4142, 90.0, 63.435), (0, 0, 0.0, 1.0, None, None),
+                                 (-2, 0, 2.0, 2.2361, 180.0, None)])
+        plain = database.execute('SELECT count(*) FROM v_average_arrow a JOIN v_landing l USING (cmb_key, lnd_target, lnd_number) WHERE '
+                                 'abs(a.distance * a.distance - l.average_across * l.average_across - l.average_down * '
+                                 'l.average_down) > 1e-9').fetchone()[0]
+        self.assertEqual(plain, 0)
+
     def test_a_missing_link_shows_as_a_gap_and_never_as_a_missing_row(self):
         database = self.copy(self.powerball)
         steps = database.execute('SELECT count(*) FROM v_trail').fetchone()[0]
@@ -227,7 +243,8 @@ class TheCommand(DatabaseCase):
                          sorted(Path(name).name for name in NEW_FILES if name.startswith('DB/AV')), 'nothing is written there')
 
     def test_words_it_does_not_know_make_nothing(self):
-        for words in ([], ['BOTH'], ['REAL', '5'], ['INVENTED', '0'], ['INVENTED', '10000'], ['INVENTED', '--worst', 'top'], ['REAL', '--game', 'KENO']):
+        for words in ([], ['BOTH'], ['REAL', '5'], ['INVENTED', '0'], ['INVENTED', '10000'], ['INVENTED', '--worst', 'top'],
+                      ['REAL', '--game', 'KENO']):
             code, said = printed(av_run.main, words, self.made)
             self.assertEqual((code, 'NOT DONE: ' in said), (2, True), words)
         self.assertEqual(list(self.db.glob('AV_*')), [])
@@ -261,7 +278,8 @@ class TheDbCommands(DatabaseCase):
     def test_a_query_answers_and_says_what_it_is_of_and_his_own_tables_are_kept(self):
         code, said = self.query('SELECT count(*) AS settings FROM combination;')
         self.assertEqual((code, '500' in said), (0, True), said)
-        self.assertIn('a database of the study AV, average vectors; not a results database. INVENTED DRAWS, PURE CHANCE', ' '.join(said.split()))
+        self.assertIn('a database of the study AV, average vectors; not a results database. INVENTED DRAWS, PURE CHANCE',
+                      ' '.join(said.split()))
         self.assertNotIn('against this tree now', said)
         answer = self.root / 'answer.csv'
         self.assertEqual(self.query('SELECT cmb_key FROM combination ORDER BY cmb_id;', '--csv', str(answer))[0], 0)
@@ -310,13 +328,15 @@ class TheForm(unittest.TestCase):
             self.assertTrue(data.isascii(), path)
             limit = 140 if path.startswith('tests/') else 120
             if not path.endswith(('.md', '.csv')):
-                self.assertEqual([number for number, line in enumerate(data.decode('ascii').split('\r\n'), 1) if len(line) > limit], [], path)
+                lines = data.decode('ascii').split('\r\n')
+                self.assertEqual([number for number, line in enumerate(lines, 1) if len(line) > limit], [], path)
         self.assertNotRegex((AV / 'av_page.txt').read_text(encoding='ascii'), r'https?://|src=|fetch\(|import ')
 
     def test_the_projects_list_carries_the_whole_folder_and_git_keeps_no_report(self):
         listed = db_lists.read_list(af.REPOSITORY_ROOT / 'DB', db_lists.PROJECT_LIST)
         self.assertTrue(listed.sound)
-        self.assertEqual({name for name in listed.files if name.startswith('AV/')}, {name[3:] for name in NEW_FILES if name.startswith('DB/AV/')})
+        self.assertEqual({name for name in listed.files if name.startswith('AV/')},
+                         {name[3:] for name in NEW_FILES if name.startswith('DB/AV/')})
         ignored = (af.REPOSITORY_ROOT / '.gitignore').read_text(encoding='utf-8')
         self.assertIn('/DB/AV_REPORT_*.html\n/DB/AV_REPORT_*.txt\n', ignored)
         self.assertIn('*.sqlite\n', ignored)

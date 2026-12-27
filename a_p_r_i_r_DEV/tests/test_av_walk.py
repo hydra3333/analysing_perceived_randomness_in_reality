@@ -31,7 +31,8 @@ class TheGames(unittest.TestCase):
     def test_the_ranges_are_the_ones_decided_and_the_points_are_the_owners(self):
         self.assertEqual([(g.first, g.last, g.targets, g.first_target, g.first_followed) for g in av_games.GAMES.values()],
                          [(1144, 1597, 448, 1150, 1200), (1474, 1714, 235, 1480, 1530)])
-        points = [[int(g.points_table()[g.division_table()[h, s]]) for h in range(8)] for g, s in ((POWERBALL, 0), (OZLOTTO, 0), (OZLOTTO, 1))]
+        points = [[int(g.points_table()[g.division_table()[h, s]]) for h in range(8)]
+                  for g, s in ((POWERBALL, 0), (OZLOTTO, 0), (OZLOTTO, 1))]
         self.assertEqual(points, [[0, 0, 1, 2, 4, 5, 7, 18], [0, 0, 0, 0, 2, 3, 5, 14], [0, 0, 0, 1, 2, 4, 6, 0]])
 
 
@@ -185,7 +186,8 @@ class TheChanceFiles(unittest.TestCase):
                 for follower in ('follow_hits', 'follow_points'):
                     found = self.files[game.id].totals[f'{follower}_{score}']
                     self.assertLess(abs(found.mean() - mean), 4 * spread / 9999 ** .5, (game.id, follower, score))
-                    self.assertLess(abs((found >= mark).mean() - chance), 4 * (chance * (1 - chance) / 9999) ** .5, (game.id, follower, score))
+                    self.assertLess(abs((found >= mark).mean() - chance), 4 * (chance * (1 - chance) / 9999) ** .5,
+                                    (game.id, follower, score))
 
     def test_a_file_that_is_not_whole_or_is_for_other_rules_or_draws_is_refused(self):
         import tempfile

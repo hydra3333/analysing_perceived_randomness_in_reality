@@ -211,9 +211,11 @@ class TheWorst(unittest.TestCase):
         first = np.array([[9., 8, 8, 8, 8, 8, 8, 1, 1]])
         second = np.array([[0., 1, 1, 1, 1, 1, 1, 2, 3]])
         last, equal, by_number = rules._last_seven((first, second), top)
-        self.assertEqual((last.tolist(), equal.tolist(), by_number.tolist()), ([[1, 2, 3, 4, 5, 6, 8]], [True], [False]), 'the second measure')
+        self.assertEqual((last.tolist(), equal.tolist(), by_number.tolist()), ([[1, 2, 3, 4, 5, 6, 8]], [True], [False]),
+                         'the second measure')
         last, equal, by_number = rules._last_seven((first,), top)
-        self.assertEqual((last.tolist(), equal.tolist(), by_number.tolist()), ([[1, 2, 3, 4, 5, 6, 8]], [True], [True]), 'the higher number')
+        self.assertEqual((last.tolist(), equal.tolist(), by_number.tolist()), ([[1, 2, 3, 4, 5, 6, 8]], [True], [True]),
+                         'the higher number')
         step = rules.EQUAL * .7
         chain = np.array([[9., 1 + 2 * step, 1 + step, 1, 8, 8, 8, 8, 8]])
         self.assertEqual(rules._last_seven((chain,), top)[0].tolist(), [[1, 2, 4, 5, 6, 7, 8]])
