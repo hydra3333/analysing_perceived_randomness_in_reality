@@ -33456,3 +33456,52 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** the reviewer reads the whole build; its findings are met; the owner's preview, `AV_RUN.bat INVENTED`; then
   his GO, or not, for the run on real draws.
 - Next numbers: EX_334 (Claude's); entry 1522; RAT-200; task T056.
+
+## 1522. AVERAGE VECTORS: THE WHOLE-BUILD REVIEW IS MET; THE BUILD IS READY FOR THE OWNER'S PREVIEW (27 December 2026)
+
+- **THE REVIEW** (`exchange/ChatGPT_AV_Step_1_Whole_Build_Review_20261227.md`, `1a69b26f`; its scripts and outputs
+  under `exchange/CHATGPT_WEB_TOOLS/av_step_1/`), relayed by the owner at 23:24: PASS WITH CORRECTIONS, findings AV1-1
+  to AV1-7. The calculation, scoring, followers, statistics, chance files and fixed ends stand; no look-ahead was
+  found. No second review of the whole is asked for.
+- **CLAUDE CHECKED EACH FINDING AGAINST THE CODE AND ACCEPTS ALL SEVEN.** All are met together in `3bf77720`, those
+  the reviewer would have left until the real run included.
+- **AV1-1, long arrows:** the page cut a long arrow's two ways apart, and so could turn it. Both are now shortened
+  alike; an arrow that goes on outside the picture ends in a point, and the raw goal is in the table. The browser
+  check now measures what is DRAWN: 23,905 arrows, none turned; with the old fault put back it finds 5,553.
+- **AV1-2, the decision:** both games in one table: hits, count, chance to four places, limit, outcome; the second is
+  "not tested" if the first misses. Chances are said in one unit and are exact; none is ever said as certain; "1 time
+  in 20" for one game by itself is said not to be a pass.
+- **AV1-3, known, chosen, earned:** the page opens at step 1 and shows what was drawn only at step 6; before the 50th
+  score it says standings only, and after it whom each follower takes next; Powerball is said to be ASSUMED MATCHED
+  wherever points are read ("assumed won" before); all 19 second results are listed; divisions and repeats of the last
+  draw are given for the combination chosen.
+- **AV1-4, the chance files:** each is held to the SHA-256 of entry 1521, and no other file is taken.
+- **AV1-5, the checks:** 27 now (26 before). The reviewer's four planted faults, and nine more of their kind, are
+  found in both games. Every total beside luck, every tail and every cutoff is worked out a second time.
+- **AV1-6, the fixed ends:** `REAL` no longer looks at how the results database stands against the tree's results
+  file, which goes on past 1597 and 1714. The study holds the whole history, the movies' former reserve included
+  (decision G); the owner asked about this during the review and changed nothing.
+- **AV1-7, the times:** twelve parts, each moment counted once, WORST by each rule apart. In the cloud a whole run
+  took 100 seconds late this evening and 53 earlier (the reviewed code also took 97 late this evening): "one to two
+  minutes" is now said. The checks take about two thirds of it, settling the boxes 8 seconds, WORST 5, the two rules
+  together.
+- **NO RESULT MOVED:** of history 1 in each game, every table of draws, arrows, forecasts, WORST, followers, places
+  and totals is the same, row by row, from the reviewed code and the corrected (`same_results_output.txt`); and the
+  comparison with the second program was run again whole: 7.3 million forecasts, 0 differences.
+- **THE CHECKS, in the cloud, invented draws only:** the study's 54 tests pass; the page's 51 checks pass. The rest of
+  the DB tests were not run again: no file they concern has changed. STILL NOTHING ON WINDOWS.
+- **FINGERPRINT:** database software `ae18d69916fc` (70 files; was `f6c117b2d5bf`); all others as in entry 1521. H-1
+  v144 gives the older one; H-1 v145 follows the owner's preview, which may move it again.
+- **THE PAPER v0.5** is put right in its header, 4.5, 6.1, 6.2 and 7. The design is as approved: no difference from
+  what the owner decided.
+- **THE REVIEWER'S H-2 v153 RECORDED,** ratified as committed under RAT-153 (`9c28c4eb`; blurb `8f47e432`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v153_20261227.md` (SHA-256
+  `69474d30fcdc052e20a871e711d1b28dcd3162c866ba3b79951bf19c5fa2294b`) and its blurb beside it (SHA-256
+  `039bf9fc701ee011b45053ced5f6193397b83b777a062619f187de94c0de82b3`). v152 is history.
+- **HOW THE PROCESS WENT (Claude's note):** the review found what Claude's own checks could not: they compared what
+  the page HELD, not what it DREW, and each SQL check was tried only against its own fault. Both kinds of test are
+  there now.
+- **NOT AUTHORISED:** `AV_RUN.bat REAL`; any install, approval, release or method family.
+- **NEXT, the owner's:** pull; then the preview, `AV_RUN.bat INVENTED` in DEV, and what he makes of it. Then his GO,
+  or not, for the run on real draws.
+- Next numbers: EX_334 (Claude's); entry 1523; RAT-200; task T056.

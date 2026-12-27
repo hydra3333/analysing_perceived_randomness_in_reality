@@ -10,7 +10,8 @@ invented draws only. K was changed first: WORST is worked out for the first 999 
 draws (step 2) waits for a GO of its own. NO REAL DRAW HAS BEEN USED for this paper. Written under Opus 5.6; Fable is
 still out. **Corrected the same evening at the reviewer's focused review (a pass with corrections, entry 1520): the
 wording of 2.5, 2.6, 4.1, 4.3 and 6.1, and the marks for low totals; and Claude's own estimates of time, which were far
-too high.** The design is as approved.
+too high. And at the reviewer's reading of the whole build (a pass with corrections, entry 1522): the limits in 6.1, the
+final marks in 6.2, and 4.5 and 7 on the agreed files, the fixed ends and the times.** The design is as approved.
 
 | Read | For |
 |---|---|
@@ -377,7 +378,7 @@ The 100 would only have let him browse the paths of invented draws.
 | What | Where it is made | Size | Kept |
 |---|---|---|---|
 | **The chance file,** from 9,999 fair histories of each game | Claude's cloud: about an hour, WORST for the first 999 among it (estimated from 200; decision K), saved batch by batch | **about 6 MB as plain text, both games** (measured on stand-in figures; 2.4 MB zipped) | In Git and installed, with the code |
-| The preview: one invented history of each game, whole | His PC, about a minute (measured in the cloud: 54 seconds) | about 150 MB with WORST | Until he has read it, then deleted: he is told which two files |
+| The preview: one invented history of each game, whole | His PC, one to two minutes (measured in the cloud: 53 to 103 seconds) | about 150 MB with WORST | Until he has read it, then deleted: he is told which two files |
 | Any other single history | His PC, the same, from its number | about 155 MB | As he likes |
 
 **What the chance file holds:** for each history, every figure of section 6, LOWEST's two among them; for each
@@ -402,7 +403,8 @@ history 7 made alone equals history 7 in the batch.
    uncertainty.
 3. On his PC, the preview's own history is one of the 9,999, so its figures must equal its line in the chance file.
    That shows that the two agree on his Windows. It is not a finding of any kind.
-4. The file and the procedure are frozen, with the file's SHA-256 in the record, before any real draw is used.
+4. The file and the procedure are frozen, with the file's SHA-256 in the record, before any real draw is used. The
+   program holds each file to that SHA-256 and takes no other.
 
 ### 4.6 Where it lives, and how he opens it
 
@@ -500,9 +502,9 @@ invented draws, and the real best is laid beside those bests. Everything else is
 
 **Fixed before any real draw is used:** the last draws (2.5), 9,999 histories, numbered 1 to 9,999, and what counts:
 
-- **Two main tests, one for each game.** The stronger must be beyond 1 in 40; if it is, the other must be beyond 1 in
-  20 (Holm's rule). So a false alarm in either of these two tests comes at most 1 time in 20. If the first passes and
-  the second fails, the first still stands.
+- **Two main tests, one for each game.** The smaller chance must be at most 1 in 40; if it is, the other must be at
+  most 1 in 20 (Holm's rule). So a false alarm in either of these two tests comes at most 1 time in 20. If the first
+  passes and the second fails, the first still stands.
 - The chance is (1 + the invented histories that do as well or better) / 10,000, given with its uncertainty. In whole
   numbers: the smaller of the two chances needs at most 249 such histories; only then is the other tried, at 499.
 - **What that protects, and what it does not (R1).** The two tests, and nothing else: not the movies watched before,
@@ -578,7 +580,7 @@ earn about 5 points in the whole history: **for Oz Lotto, points are for interes
 The game is chosen at the top, as in the movie. In this order:
 
 1. **The answer, in words,** with both games' chances, or "pending" until the other game has been run. "The best of
-   500 combinations got N hits. Luck gives the best of 500 about 683, and 703 or more only 1 time in 20. So ..."
+   500 combinations got N hits. Luck gives the best of 500 about 683, and 702 or more only 1 time in 20. So ..."
 2. **How the seven are made:** one real forecast drawn step by step: paths, average arrows, goals, edge, settled
    boxes, what was drawn. Any combination and draw can be chosen.
 3. **Together, and apart:** AV-A and AV-B each with its own table: matrices down, pairings across, one for each number
@@ -604,7 +606,7 @@ else:
 > level, the first in the published order. It earned only what that one got on this ONE draw, and never anyone's past.
 > Then it chose again.
 > The first 50 forecasts were only scored, so that there was a record to go by. It followed from draw 1200 to 1597: 398
-> draws. Hits earned: 557. Luck: about 557; 589 or more 1 time in 20. **Ordinary.** Repeating the last draw instead,
+> draws. Hits earned: 557. Luck: about 557; 590 or more 1 time in 20. **Ordinary.** Repeating the last draw instead,
 > on the same draws: so many.
 > Points earned (Powerball assumed won): 236. Luck: about 236; 265 or more 1 time in 20. **Ordinary.** Division 9, so
 > many times; Division 8, so many; no prize, so many. Points are not money.
@@ -631,7 +633,7 @@ He prefers larger steps, so there are two, each with its own GO.
 | Step | What | Real draws? |
 |---|---|---|
 | **1. Build it all** | The calculation, as one pure function of its settings; the databases; the report; the commands' acceptance of an AV database; the movie's corrections (8.5); WORST by both rules; tests; the chance file; the preview. The reviewer reads it once, whole. The owner looks at the preview | **None** |
-| **2. Run it** | One command in DEV, on the latest results databases, read-only. About a minute for both games (measured in the cloud: 54 seconds). Then the findings, discussed | **Yes: a GO of its own** |
+| **2. Run it** | One command in DEV, on the latest results databases, read-only. One to two minutes for both games (measured in the cloud: 53 to 103 seconds). Then the findings, discussed | **Yes: a GO of its own** |
 
 - **The calculation is in Python** and runs with what the trees have. The C program is Claude's, in the cloud, and makes
   the 9,999 fair histories. Python alone, as built, takes about 5 seconds for one history of both games, 8 with WORST:
@@ -644,12 +646,15 @@ He prefers larger steps, so there are two, each with its own GO.
   and travels with his next release.
 - **DEV first.** Being installed runs nothing. In QA or PROD he may run it later if he wishes; on the same draws it
   must give the same figures.
-- **The times on his PC are measured in the preview** and told to him before step 2. Every run times its parts and says
-  so: pairing and paths, settling, WORST by cost, WORST by density, scoring and followers, writing the database, the
-  report. Turning a part off never changes another part's figures.
-- **The end of the range is a wall (R2).** Only draws up to 1597 and 1714 are read, each checked whole, and their
-  fingerprint is kept in the run's record. No forecast for 1598 or 1715 is made or shown. A test adds and alters later
-  draws and sees that nothing changes.
+- **The times on his PC are measured in the preview** and told to him before step 2. Every run times its parts and
+  says so: pairing, paths, settling, WORST by cost, WORST by density, scoring, the followers, where forecasts fell,
+  the look at the centre, writing and checking the database, the report. What two parts share is counted once: the
+  density, which also settles equal costs, is timed with density. Turning a part off never changes another part's
+  figures.
+- **The end of the range is a wall (R2).** Only draws up to 1597 and 1714 are read, each checked whole, and the tree's
+  own results file, which goes on past them, is not looked at. All draws from 1144 and from 1474 are in it, the former
+  reserve of the movies included (G). The draws' fingerprint is kept in the run's record. No forecast for 1598 or 1715
+  is made or shown. A test adds and alters later draws and sees that nothing changes.
 - **The one function of its settings** is what a method family could use later. Building it that way costs nothing and
   decides nothing.
 
