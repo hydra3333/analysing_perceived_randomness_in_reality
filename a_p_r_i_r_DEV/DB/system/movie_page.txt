@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- The page of DB_MOVIE (db_movie.py beside this file puts the draws in it and writes it as DB/DB_MOVIE.html).
+     It plays the main numbers of each game's draws as a movie of blobs. It holds everything it needs, asks nothing of
+     the network, and keeps only the owner's notes, in the browser. It is for looking: it calculates nothing about the
+     draws. What the drawing means: exchange/Claude_Draws_As_Movies_Concept_Paper_v0_3_20261227.md, sections 2, 3
+     and 7, and the decision log's entries 1503 to 1509. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Draws as movies</title>
+<style>
+body { font-family: "Segoe UI", Arial, sans-serif; margin: 18px; background: #FFFFFF; color: #222222; font-size: 14px }
+canvas { display: block }
+textarea { width: 420px; height: 150px; font: 13px Consolas, monospace }
+button { padding: 4px 10px }
+input[type=number] { width: 78px }
+#top { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 10px }
+#game { font-size: 16px; padding: 4px }
+#banner { padding: 6px 14px; border-radius: 6px; font-size: 16px; font-weight: bold }
+.invented { background: #E6F1FB; color: #042C53 }
+.real { background: #FAEEDA; color: #412402 }
+.row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 8px }
+.grid { display: grid; grid-template-columns: 165px 200px 90px; gap: 6px 12px; align-items: center;
+        margin-bottom: 10px }
+.small { color: #555555; font-size: 13px; max-width: 430px }
+.name { text-align: center; color: #555555 }
+#play { width: 70px }
+/* The controls have a fixed width, and the words over the movie never set one: nothing that changes while it plays can
+   move the movie. */
+#all { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start }
+#controls { flex: none; width: 480px }
+#screen { flex: none }
+#place { height: 26px; line-height: 26px; font-size: 18px; white-space: nowrap; overflow: hidden;
+         font-variant-numeric: tabular-nums }
+.line { display: flex; align-items: center; justify-content: center; gap: 10px }
+/* Eight in two rows: both are drawn in towards the line between them, to keep them in the middle of the eye. */
+#all.eight #line1 { align-items: flex-end }
+#all.eight #line2 { align-items: flex-start }
+/* Five in a row: the notes go beside the settings, and the movies underneath, across the window. */
+#all.five { display: block }
+.five #controls { display: flex; gap: 24px; width: 944px }
+.five #settings { flex: none; width: 480px }
+.five .small { max-width: none }
+</style>
+</head>
+<body>
+<div id="top"><label>Game <select id="game"></select></label><div id="banner"></div></div>
+<div id="all">
+<div id="controls">
+<div id="settings">
+<div class="row">
+<label>Show <select id="show"></select></label>
+<label id="seedbox">Invented movie number <input type="number" id="seed" min="1" step="1" value="1"></label>
+</div>
+<div class="row">
+<label>Layout <select id="layout"></select></label>
+<label><input type="checkbox" id="circles" checked> Grey shaded circles</label>
+<label><input type="checkbox" id="blobs" checked> Orange filled blobs</label>
+<span class="small">With both off, the drawn boxes are coloured.</span>
+</div>
+<div class="row">
+<label>Pairing <select id="pairing"></select></label>
+<label><input type="checkbox" id="still" checked> Repeated numbers stand still</label>
+</div>
+<div class="row">
+<label>First draw <input type="number" id="from" step="1"></label>
+<label>Last draw <input type="number" id="to" step="1"></label>
+<button id="full">All of them</button>
+</div>
+<div class="grid">
+<label for="speed">Frames a second</label>
+<input type="range" id="speed" min="1" max="60" value="20"><span id="speedsaid"></span>
+<label for="between">In-between frames</label>
+<input type="range" id="between" min="0" max="30" value="10"><span id="betweensaid"></span>
+<label for="hold">Extra hold on each draw</label>
+<input type="range" id="hold" min="0" max="20" value="3"><span id="holdsaid"></span>
+<label for="fill">PERCENT_FILL</label>
+<input type="range" id="fill" min="0" max="100" step="5" value="50"><span id="fillsaid"></span>
+<label for="big">Size of the picture</label>
+<input type="range" id="big" min="30" max="100" step="5" value="100"><span id="bigsaid"></span>
+<span>Time for one draw</span><span id="pace"></span><span></span>
+<label for="slider">Draw</label><input type="range" id="slider" step="1"><span></span>
+</div>
+<div class="row">
+<button id="play">Play</button><button id="back">One draw back</button>
+<button id="next">One draw on</button><button id="first">To the first</button>
+</div>
+</div>
+<div>
+<p><b>What you spot</b>, in your own words, real or not:</p>
+<div class="row"><button id="note">Note this moment</button><button id="save">Save the notes to a file</button></div>
+<textarea id="notes" spellcheck="false"></textarea>
+<p class="small">"Note this moment" writes where the movie is and how it is set; type what you saw after it. Each
+game has its own notes. They are kept in this browser where it allows that, and stay when the page is made
+again; save them to a file to be sure.</p>
+</div>
+</div>
+<div id="screen">
+<div id="place"></div>
+<div class="line" id="line1"></div>
+<div class="line" id="line2"></div>
+<p class="small">When one draw's number stands alone above, the picture is that draw. The movement from one draw to the
+next is drawn in, to help the eye.</p>
+</div>
+</div>
+<script>
+'use strict';
+// What db_movie.py puts in: one entry for each game, {game, name, numbers, layout, database, draws: [[draw, the seven
+// numbers in the order drawn], ...]}.
+const GAMES = /*THE GAMES*/null;
+
+// Lengths are in boxes, a box being 1 wide. RADIUS: a number's circle, through its box's corners. BLEND and MARGIN: how
+// softly a blob's line bends in between circles, and how far outside them it runs. SUBPIXELS: across a box, for the
+// shading. MESH: points across a box, for finding the blob's line. HELD: outweighs any distance in the pairing.
+const RADIUS = Math.SQRT1_2, BLEND = .07, MARGIN = .16, SUBPIXELS = 10, MESH = 16, HELD = 1e5;
+const DRAWN = 7, MOST_BOARDS = 8;
+// The first page's names for its notes (27 December 2026), so that notes made there are offered here once.
+const EARLIER_NOTES = { POWERBALL: ['MV notes POWERBALL 1144 to 1446', 'MV notes POWERBALL'],
+                        OZLOTTO: ['MV notes OZLOTTO 1474 to 1634', 'MV notes OZLOTTO'] };
+const COST = { distance: d => d, squares: d => d * d, greatest: d => -d };      // drawn order has no cost
+const $ = id => document.getElementById(id);
+
+let game;                       // the entry of GAMES shown now
+let draws = [];                 // what is played: the game's own draws, or as many invented ones
+let first = 0, last = 0;        // the first and last of them to play, by place in draws
+let at = 0, sub = 0;            // the draw shown, and how many in-between frames past it
+let held = 0;                   // how many frames of extra hold it has had
+let playing = false, shownAt = 0;
+let boards = [];                // the layouts on the screen: {shape, rows, cols, room, spots, pairs, canvas}
+let unit = 20;                  // a box, in screen pixels
+const shading = document.createElement('canvas');
+const notesNow = new Map();     // each game's notes while the page is open, should the browser keep none
+
+const real = () => $('show').value === 'real';
+const number = id => +$(id).value;
+const between = (low, value, high) => Math.min(high, Math.max(low, value));
+
+// ---- what is played -------------------------------------------------------------------------------------------------
+
+// Random numbers from a seed, so that an invented movie comes back by its number.
+function chance(seed) {
+  let state = (seed * 2654435761 + game.numbers) >>> 0;
+  return () => {
+    state = (state + 0x6D2B79F5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function invented(seed, count) {
+  const next = chance(seed), made = [];
+  for (let draw = 1; draw <= count; draw++) {
+    const balls = Array.from({ length: game.numbers }, (_, i) => i + 1);
+    for (let i = 0; i < DRAWN; i++) {
+      const j = i + Math.floor(next() * (game.numbers - i));
+      [balls[i], balls[j]] = [balls[j], balls[i]];
+    }
+    made.push([draw, ...balls.slice(0, DRAWN)]);
+  }
+  return made;
+}
+
+// The layouts of a barrel: every number of rows whose rectangle is the smallest for its columns, 1 x 35 to 35 x 1.
+function shapesOf(numbers) {
+  const shapes = [];
+  for (let rows = 1; rows <= numbers; rows++) {
+    const cols = Math.ceil(numbers / rows);
+    if (Math.ceil(numbers / cols) === rows) shapes.push(rows + 'x' + cols);
+  }
+  return shapes;
+}
+
+// The layouts chosen: one; the middle one with two either side (the middle four, were there no middle one); or eight,
+// the middle one with three before it and four after.
+function shapesChosen() {
+  const all = shapesOf(game.numbers), choice = $('layout').value;
+  if (choice === 'eight') return all.slice((all.length - 1) / 2 - 3).slice(0, 8);
+  const count = all.length % 2 ? 5 : 4;
+  return choice === 'five' ? all.slice((all.length - count) / 2).slice(0, count) : [choice];
+}
+
+function chooseGame() {
+  const kept = $('layout').value;
+  stop();
+  game = GAMES[number('game')];
+  $('layout').replaceChildren(new Option('Eight, in 2 rows of 4', 'eight'), new Option('Middle 5 in a row', 'five'),
+                              ...shapesOf(game.numbers).map(shape => new Option(shape + ' (rows x columns)', shape)));
+  $('layout').value = kept === '' ? 'eight' : ['eight', 'five'].includes(kept) ? kept : game.layout;
+  $('notes').value = notesKept();
+  at = 0;
+  load();
+}
+
+function load() {
+  $('seed').value = Math.max(1, Math.floor(number('seed')) || 1);
+  draws = real() ? game.draws : invented(number('seed'), game.draws.length);
+  $('seedbox').style.display = real() ? 'none' : '';
+  $('banner').className = real() ? 'real' : 'invented';
+  $('banner').textContent = real()
+    ? `REAL DRAWS: ${game.name}, main numbers, ${draws[0][0]} to ${draws[draws.length - 1][0]}`
+    : `INVENTED DRAWS: ${game.name}-like, ${draws.length} of them, every one pure chance`;
+  $('banner').title = 'From ' + game.database;
+  playAll();
+}
+
+function playAll() {
+  $('from').value = draws[0][0];
+  $('to').value = draws[draws.length - 1][0];
+  setRange();
+}
+
+function setRange() {
+  const low = draws[0][0], high = draws[draws.length - 1][0];
+  const from = between(low, Math.round(number('from')) || low, high);
+  const to = between(from, Math.round(number('to')) || high, high);
+  $('from').value = from;
+  $('to').value = to;
+  first = from - low;
+  last = to - low;
+  $('slider').min = first;
+  $('slider').max = last;
+  lay();
+}
+
+// ---- the boards -----------------------------------------------------------------------------------------------------
+
+// The boards chosen. Every board shows the same draw at the same moment, with its own places and its own pairing.
+function lay() {
+  const shapes = shapesChosen();
+  boards = shapes.map((shape, i) => {
+    const [rows, cols] = shape.split('x').map(Number);
+    const spot = n => [(n - 1) % cols + .5, Math.floor((n - 1) / cols) + .5];
+    return { shape, rows, cols, room: shapes.length > 5 ? .5 : 1, pairs: [], canvas: $('board' + i),
+             spots: draws.map(draw => draw.slice(1).map(spot)) };
+  });
+  $('all').className = shapes.length > 5 ? 'eight' : shapes.length > 1 ? 'five' : '';
+  for (let i = 0; i < MOST_BOARDS; i++) $('board' + i).parentNode.style.display = boards[i] ? '' : 'none';
+  lines().forEach((line, i) => line.forEach(board => $('line' + (i + 1)).append(board.canvas.parentNode)));
+  boards.forEach(board => { board.canvas.previousSibling.textContent = board.shape; });
+  at = between(first, at, last);
+  sub = held = 0;
+  resize();
+}
+
+const lines = () => boards.length > 5 ? [boards.slice(0, 4), boards.slice(4)] : [boards];
+
+// The box, in screen pixels: the largest that fits the room there is, then the size the owner has chosen.
+function resize() {
+  const wide = Math.max(...lines().map(line => line.reduce((sum, b) => sum + b.cols + 2 * b.room, 0)));
+  const high = lines().reduce((sum, line) => sum + Math.max(...line.map(b => b.rows + 2 * b.room)), 0);
+  const beside = window.innerWidth - 640, across = window.innerWidth - 100;
+  let width = 640, height = 640;
+  if (boards.length > 5) {
+    width = beside > 500 ? beside : across;
+    height = window.innerHeight - 190;
+  } else if (boards.length > 1) {
+    width = across;
+    height = window.innerHeight - $('controls').offsetHeight - 160;
+  }
+  const fits = between(14, Math.min(Math.floor(width / wide), Math.floor(height / high)), 56);
+  unit = Math.max(7, Math.round(fits * number('big') / 100));
+  $('screen').style.width = Math.max(430, wide * unit + 40) + 'px';
+  draw();
+}
+
+// Which number slides to which, from the places a to the places b: for each of a, its place in b. A number drawn twice
+// running stands still if that is ticked; the others are paired by the rule chosen, exactly (every set of partners is
+// weighed, by how many of a have one: best[set] is the least cost, came[set] the last partner taken).
+function match(a, b) {
+  const still = $('still').checked, far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+  const rule = COST[$('pairing').value];
+  if (!rule) {                                          // drawn order: first to first, of those not standing still
+    const partner = a.map(p => still ? b.findIndex(q => far(p, q) === 0) : -1);
+    const free = b.map((q, j) => j).filter(j => !partner.includes(j));
+    return partner.map(j => j < 0 ? free.shift() : j);
+  }
+  const cost = a.map(p => b.map(q => still && far(p, q) === 0 ? -HELD : rule(far(p, q))));
+  const full = (1 << DRAWN) - 1, best = new Array(full + 1).fill(1e9), came = new Array(full + 1).fill(0);
+  best[0] = 0;
+  for (let set = 0; set < full; set++) {
+    let i = 0;
+    for (let rest = set; rest; rest &= rest - 1) i++;
+    for (let j = 0; j < DRAWN; j++) {
+      const larger = set | 1 << j;
+      if (larger !== set && best[set] + cost[i][j] < best[larger] - 1e-9) {
+        best[larger] = best[set] + cost[i][j];
+        came[larger] = j;
+      }
+    }
+  }
+  const partner = [];
+  for (let set = full, i = DRAWN - 1; i >= 0; i--) {
+    partner[i] = came[set];
+    set ^= 1 << came[set];
+  }
+  return partner;
+}
+
+// Where a board's seven circles are now.
+function circlesOf(board) {
+  const here = board.spots[at];
+  if (!sub || at >= last) return here;
+  const there = board.spots[at + 1], share = sub / (number('between') + 1);
+  const partner = board.pairs[at] || (board.pairs[at] = match(here, there));
+  return here.map(([x, y], i) => {
+    const [toX, toY] = there[partner[i]];
+    return [x + (toX - x) * share, y + (toY - y) * share];
+  });
+}
+
+// ---- the drawing ----------------------------------------------------------------------------------------------------
+
+// The blobs' line, as a path in boxes: the level MARGIN of a smooth least distance to the circles, found on a mesh.
+function outline(board, circles) {
+  const wide = (board.cols + 2 * board.room) * MESH + 1, high = (board.rows + 2 * board.room) * MESH + 1;
+  const level = new Float64Array(wide * high), points = new Map(), joined = new Map(), path = new Path2D();
+  for (let b = 0; b < high; b++) {
+    for (let a = 0; a < wide; a++) {
+      let sum = 1e-30;
+      for (const [x, y] of circles) {
+        const outside = Math.hypot(a / MESH - board.room - x, b / MESH - board.room - y) - RADIUS;
+        if (outside < 1) sum += Math.exp(-outside / BLEND);
+      }
+      level[b * wide + a] = -BLEND * Math.log(sum) - MARGIN;
+    }
+  }
+  const join = (p, q) => { if (joined.has(p)) joined.get(p).push(q); else joined.set(p, [q]); };
+  for (let b = 0; b < high - 1; b++) {
+    for (let a = 0; a < wide - 1; a++) {
+      const corner = [b * wide + a, b * wide + a + 1, (b + 1) * wide + a + 1, (b + 1) * wide + a], crossed = [];
+      for (let i = 0; i < 4; i++) {                     // where the line crosses the four sides of this mesh cell
+        const u = Math.min(corner[i], corner[(i + 1) % 4]), v = Math.max(corner[i], corner[(i + 1) % 4]);
+        if (level[u] < 0 !== level[v] < 0) {
+          const along = v - u === 1, t = level[u] / (level[u] - level[v]), key = u * 2 + (along ? 0 : 1);
+          points.set(key, [(u % wide + (along ? t : 0)) / MESH - board.room,
+                           (Math.floor(u / wide) + (along ? 0 : t)) / MESH - board.room]);
+          crossed.push(key);
+        }
+      }
+      if (crossed.length === 4 && corner.reduce((sum, c) => sum + level[c], 0) < 0 !== level[corner[0]] < 0) {
+        crossed.push(crossed.shift());
+      }
+      for (let i = 0; i < crossed.length; i += 2) {
+        join(crossed[i], crossed[i + 1]);
+        join(crossed[i + 1], crossed[i]);
+      }
+    }
+  }
+  const seen = new Set();
+  for (const start of joined.keys()) {
+    if (seen.has(start)) continue;
+    path.moveTo(...points.get(start));
+    for (let key = start; key !== undefined; key = joined.get(key).find(other => !seen.has(other))) {
+      seen.add(key);
+      path.lineTo(...points.get(key));
+    }
+    path.closePath();
+  }
+  return path;
+}
+
+// The circles' shades, one point a sub-pixel, on the canvas "shading": black in the middle, PERCENT_FILL at the edge. A
+// sub-pixel only partly inside a circle is included; where two circles cover one, the darker wins.
+function shade(board, circles) {
+  const wide = (board.cols + 2 * board.room) * SUBPIXELS, high = (board.rows + 2 * board.room) * SUBPIXELS;
+  const fade = 1 - number('fill') / 100, half = .5 / SUBPIXELS;
+  shading.width = wide;
+  shading.height = high;
+  const pen = shading.getContext('2d'), image = pen.createImageData(wide, high);
+  for (let b = 0; b < high; b++) {
+    for (let a = 0; a < wide; a++) {
+      const x = (a + .5) / SUBPIXELS - board.room, y = (b + .5) / SUBPIXELS - board.room;
+      let black = -1;
+      for (const [cx, cy] of circles) {
+        const nearX = Math.max(Math.abs(x - cx) - half, 0), nearY = Math.max(Math.abs(y - cy) - half, 0);
+        if (nearX * nearX + nearY * nearY < RADIUS * RADIUS - 1e-9) {
+          black = Math.max(black, 1 - fade * Math.min(Math.hypot(x - cx, y - cy) / RADIUS, 1));
+        }
+      }
+      if (black >= 0) {
+        const place = (b * wide + a) * 4;
+        image.data[place] = image.data[place + 1] = image.data[place + 2] = Math.round(255 * (1 - black));
+        image.data[place + 3] = 255;
+      }
+    }
+  }
+  pen.putImageData(image, 0, 0);
+}
+
+function paint(board) {
+  const { rows, cols, room, canvas } = board, sharp = Math.min(window.devicePixelRatio || 1, 2), scale = unit * sharp;
+  const width = Math.round((cols + 2 * room) * scale), height = Math.round((rows + 2 * room) * scale);
+  const circles = circlesOf(board), pen = canvas.getContext('2d');
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+    canvas.style.width = (cols + 2 * room) * unit + 'px';
+  }
+  const inBoxes = () => pen.setTransform(scale, 0, 0, scale, room * scale, room * scale);
+  const inPixels = () => pen.setTransform(1, 0, 0, 1, 0, 0);
+  inPixels();
+  pen.clearRect(0, 0, width, height);
+  inBoxes();
+  pen.fillStyle = '#EFEFEF';                            // the empty boxes at the end of a layout
+  for (let i = game.numbers; i < cols * rows; i++) pen.fillRect(i % cols, Math.floor(i / cols), 1, 1);
+  if (!$('circles').checked && !$('blobs').checked) {
+    pen.fillStyle = '#B5D4F4';
+    for (const [x, y] of board.spots[at]) pen.fillRect(x - .5, y - .5, 1, 1);
+  }
+  const line = $('blobs').checked ? outline(board, circles) : null;
+  if (line) {
+    pen.fillStyle = '#F5C4B3';
+    pen.fill(line, 'evenodd');
+  }
+  pen.lineWidth = .6 / unit;
+  pen.strokeStyle = '#B3B3B3';
+  pen.beginPath();
+  for (let i = 0; i <= cols; i++) { pen.moveTo(i, 0); pen.lineTo(i, rows); }
+  for (let i = 0; i <= rows; i++) { pen.moveTo(0, i); pen.lineTo(cols, i); }
+  pen.stroke();
+  inPixels();
+  pen.font = Math.min(11, unit * .6) * sharp + 'px sans-serif';
+  pen.textAlign = 'center';
+  pen.textBaseline = 'middle';
+  pen.fillStyle = '#878787';
+  for (let i = 0; i < game.numbers; i++) {
+    pen.fillText(i + 1, (i % cols + .5 + room) * scale, (Math.floor(i / cols) + .5 + room) * scale);
+  }
+  if ($('circles').checked) {
+    shade(board, circles);
+    pen.imageSmoothingEnabled = false;
+    pen.drawImage(shading, 0, 0, width, height);
+  }
+  if (line) {
+    inBoxes();
+    pen.lineWidth = Math.max(.045, 1.2 / unit);
+    pen.lineJoin = 'round';
+    pen.strokeStyle = '#D85A30';
+    pen.stroke(line);
+  }
+}
+
+function draw() {
+  boards.forEach(paint);
+  $('slider').value = at;
+  $('place').textContent = `Draw ${draws[at][0]}`
+    + (sub ? `, moving to ${draws[at + 1][0]} (${sub} of ${number('between')})` : '');
+  $('play').textContent = playing ? 'Pause' : 'Play';
+  $('speedsaid').textContent = number('speed');
+  $('betweensaid').textContent = number('between');
+  $('holdsaid').textContent = number('hold') + ' frames';
+  $('fillsaid').textContent = number('fill') + '%';
+  $('bigsaid').textContent = number('big') + '%';
+  $('pace').textContent = ((number('between') + 1 + number('hold')) / number('speed')).toFixed(2) + ' seconds';
+}
+
+// ---- the playing ----------------------------------------------------------------------------------------------------
+
+function step() {
+  if (!sub && held < number('hold') && at < last) { held++; return; }
+  held = 0;
+  if (at >= last) { playing = false; return; }
+  sub++;
+  if (sub > number('between')) { sub = 0; at++; }
+}
+
+function run(now) {
+  if (playing && now - shownAt >= 1000 / number('speed') - 2) {
+    shownAt = now;
+    step();
+    draw();
+  }
+  requestAnimationFrame(run);
+}
+
+function stop() { playing = false; }
+
+function go(to) {
+  stop();
+  at = between(first, to, last);
+  sub = held = 0;
+  draw();
+}
+
+// ---- the notes ------------------------------------------------------------------------------------------------------
+
+const notesName = () => 'DB_MOVIE notes ' + game.game;
+
+function notesKept() {
+  if (notesNow.has(game.game)) return notesNow.get(game.game);
+  try {
+    for (const name of [notesName(), ...EARLIER_NOTES[game.game] || []]) {
+      const kept = localStorage.getItem(name);
+      if (kept !== null) return kept;
+    }
+  } catch (fault) { /* this browser keeps nothing for a page from a file: the notes last while the page is open */ }
+  return '';
+}
+
+function keepNotes() {
+  notesNow.set(game.game, $('notes').value);
+  try { localStorage.setItem(notesName(), $('notes').value); } catch (fault) { /* as above */ }
+}
+
+function noteThis() {
+  stop();
+  draw();
+  const notes = $('notes'), what = real() ? 'REAL' : 'INVENTED movie ' + number('seed');
+  const where = sub ? `between ${draws[at][0]} and ${draws[at + 1][0]} (${sub} of ${number('between')})`
+                    : `draw ${draws[at][0]}`;
+  const drawn = ['circles', 'blobs'].filter(id => $(id).checked).join(' ') || 'boxes';
+  notes.value += (notes.value && !notes.value.endsWith('\n') ? '\n' : '')
+    + `[${what} ${game.name}, ${where}; watching ${draws[first][0]} to ${draws[last][0]}; layout `
+    + `${boards.map(board => board.shape).join(' ')}; ${number('speed')} a second, ${number('between')} in-between, `
+    + `hold ${number('hold')}, fill ${number('fill')}%; ${drawn}; pairing ${$('pairing').selectedOptions[0].text}, `
+    + `repeats ${$('still').checked ? 'stand still' : 'as it falls'}] `;
+  notes.focus();
+  notes.setSelectionRange(notes.value.length, notes.value.length);
+  notes.scrollTop = notes.scrollHeight;
+  keepNotes();
+}
+
+function saveNotes() {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([$('notes').value.replace(/\n/g, '\r\n')], { type: 'text/plain' }));
+  link.download = `DB_MOVIE_notes_${game.game}.txt`;
+  link.click();
+}
+
+// ---- the start ------------------------------------------------------------------------------------------------------
+
+function options(id, list) { list.forEach(([value, words]) => $(id).add(new Option(words, value))); }
+
+options('game', GAMES.map((entry, i) => [i, entry.name]));
+options('show', [['real', 'Real draws'], ['invented', 'Invented draws (pure chance)']]);
+options('pairing', [['distance', 'least distance'], ['squares', 'least squares'], ['drawn', 'drawn order'],
+                    ['greatest', 'greatest distance']]);
+for (let i = 0; i < MOST_BOARDS; i++) {
+  const box = document.createElement('div'), name = document.createElement('div');
+  const canvas = document.createElement('canvas');
+  name.className = 'name';
+  canvas.id = 'board' + i;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', 'The movie');
+  box.append(name, canvas);
+  $('line1').append(box);
+}
+
+$('game').onchange = chooseGame;
+$('show').onchange = $('seed').onchange = () => { stop(); at = 0; load(); };
+$('layout').onchange = lay;
+$('from').onchange = $('to').onchange = () => { stop(); setRange(); };
+$('full').onclick = () => { stop(); playAll(); };
+$('pairing').onchange = $('still').onchange = () => { boards.forEach(board => { board.pairs = []; }); draw(); };
+$('big').oninput = window.onresize = resize;
+$('between').oninput = () => { sub = held = 0; draw(); };
+for (const id of ['speed', 'hold', 'fill', 'circles', 'blobs']) $(id).oninput = draw;
+$('play').onclick = () => {
+  playing = !playing;
+  if (playing && at >= last) { at = first; sub = held = 0; }
+  draw();
+};
+$('back').onclick = () => go(sub ? at : at - 1);
+$('next').onclick = () => go(at + 1);
+$('first').onclick = () => go(first);
+$('slider').oninput = () => go(number('slider'));
+$('notes').oninput = keepNotes;
+$('note').onclick = noteThis;
+$('save').onclick = saveNotes;
+
+chooseGame();
+requestAnimationFrame(run);
+</script>
+</body>
+</html>

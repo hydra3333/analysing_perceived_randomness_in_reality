@@ -34,6 +34,8 @@ DONE, REFUSED = 0, 2
 NEW_FILES = ('DB/DB_OPEN.bat', 'DB/DB_PYTHON.bat', 'DB/system/db_open.py', 'DB/system/db_python.py',
              'DB/system/shell_start.sql', 'tests/test_research_db_open.py')
 ON_WINDOWS = sys.platform == 'win32'
+# How DB_BUILD.bat ends, where every other launcher ends with its program's exit code.
+THEN_THE_PAGE = 'if not "%ERRORLEVEL%"=="0" exit /b %ERRORLEVEL%\ncall "%HERE%DB_MOVIE.bat"\nexit /b 0\n'
 # A stand-in for the shell: it says a version, or writes down the words it was started with and ends with code 7.
 STAND_IN = ('@echo off\r\nif "%~1"=="-version" (echo 9.9.9 stand-in& exit /b 0)\r\necho %*>"%~dp0given.txt"\r\nexit /b 7\r\n'
             if ON_WINDOWS else
@@ -177,16 +179,20 @@ class TheForm(unittest.TestCase):
             self.assertTrue(bat.isascii())
             self.assertIn(b'"%PY%" -I -B -u "%TOOL%" %*\r\nexit /b %ERRORLEVEL%\r\n', bat)
 
-    def test_every_launcher_is_on_the_projects_list_and_they_differ_only_in_their_words_and_their_program(self):
+    def test_every_launcher_is_on_the_projects_list_and_they_differ_only_in_their_words_their_program_and_the_page(self):
         import db_lists
         listed = db_lists.read_list(REPOSITORY_ROOT / 'DB', db_lists.PROJECT_LIST)
         launchers = sorted(path.name for path in (REPOSITORY_ROOT / 'DB').glob('*.bat'))
-        self.assertEqual(launchers, ['DB_BUILD.bat', 'DB_OPEN.bat', 'DB_PYTHON.bat', 'DB_QUERY.bat', 'DB_SAVE.bat'])
+        self.assertEqual(launchers, ['DB_BUILD.bat', 'DB_MOVIE.bat', 'DB_OPEN.bat', 'DB_PYTHON.bat', 'DB_QUERY.bat',
+                                     'DB_SAVE.bat'])
         self.assertEqual([name for name in launchers if name not in listed.files], [])
         bodies = set()
         for name in launchers:
             lines = (REPOSITORY_ROOT / 'DB' / name).read_text(encoding='ascii').split('\n')
             body = '\n'.join(line for line in lines if not line.startswith('rem '))
+            if name == 'DB_BUILD.bat':          # the one that goes on to another: the page of movies, after its build
+                self.assertEqual(body.count(THEN_THE_PAGE), 1)
+                body = body.replace(THEN_THE_PAGE, 'exit /b %ERRORLEVEL%\n')
             bodies.add(body.replace(name, '<NAME>').replace(name[:-4].lower(), '<program>'))
         self.assertEqual(len(bodies), 1)
 

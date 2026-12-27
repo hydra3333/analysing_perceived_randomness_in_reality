@@ -1129,7 +1129,8 @@ class TheForm(unittest.TestCase):
             self.assertEqual([number for number, line in enumerate(lines, 1) if len(line) > limit], [], path)
         bat = (REPO_DB / 'DB_BUILD.bat').read_bytes()
         self.assertTrue(bat.isascii())
-        self.assertIn(b'"%PY%" -I -B -u "%TOOL%" %*\r\nexit /b %ERRORLEVEL%\r\n', bat)
+        self.assertIn(b'"%PY%" -I -B -u "%TOOL%" %*\r\nif not "%ERRORLEVEL%"=="0" exit /b %ERRORLEVEL%\r\n'
+                      b'call "%HERE%DB_MOVIE.bat"\r\nexit /b 0\r\n', bat)
         self.assertEqual(GAMES, db_build.GAMES)
 
     def test_the_projects_list_is_sound_and_names_the_launcher_itself_and_the_reserved_folder(self):
@@ -1141,7 +1142,7 @@ class TheForm(unittest.TestCase):
                          + [('file', name) for name in (
                              'DB_BUILD.bat', 'DB_DIAGRAMS_OZLOTTO.md', 'DB_DIAGRAMS_POWERBALL.md',
                              'DB_FIELD_REPORT_OZLOTTO.md', 'DB_FIELD_REPORT_POWERBALL.md', 'DB_INSTALL_PROJECT.ini',
-                             'DB_OPEN.bat', 'DB_PYTHON.bat', 'DB_QUERY.bat', 'DB_README.md', 'DB_SAVE.bat')])
+                             'DB_MOVIE.bat', 'DB_OPEN.bat', 'DB_PYTHON.bat', 'DB_QUERY.bat', 'DB_README.md', 'DB_SAVE.bat')])
         self.assertEqual([path for path in reading.files if path.endswith(('.sqlite', db_build.REPORT_ENDING))], [])
 
 

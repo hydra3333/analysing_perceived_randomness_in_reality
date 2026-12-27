@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 27 December 2026, 12:52 (entries 1116 to 1508: seven families released on 14 December; E_73 and
+**Last updated:** 27 December 2026, 14:07 (entries 1116 to 1509: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -69,11 +69,13 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   found, is corrected (entry 1504). You have begun watching: YOUR FIRST SIGHTING (clumping, Powerball) is counted, and
   is what chance also gives (entry 1505). The viewer now has a choice of pairing, and repeated numbers stand still
   (entry 1506). Nothing stands out to you so far; the viewer now also shows the middle five matrices together, or
-  eight in two rows of four (entries 1507 and 1508). NEXT, YOURS: pull, make the two pages again, watch the eight. The
-  later draws are a TEMPORARY reserve, opened once what you saw is discussed. The incoming leads are settled (entries
-  1486 to 1489 and 1503; the lists v0.6 hold the result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries
-  1485 and 1487): a task may copy DEV's databases into scratch by reading instead of building them again; pull to put
-  it in force. Then QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the
+  eight in two rows of four (entries 1507 and 1508). YOU OPENED THE RESERVE (entry 1509): every draw is shown from now
+  on; the one check made first found nothing unusual. THE MOVIES ARE NOW A DATABASE COMMAND: `DB\DB_MOVIE.bat` makes
+  `DB\DB_MOVIE.html` for both games, and `DB_BUILD.bat` calls it. NEXT, YOURS: pull and run it once in DEV; then a
+  release when you want it in QA and PROD (INFRA and DB approved). The incoming leads are settled (entries 1486 to
+  1489 and 1503; the lists v0.6 hold the result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485
+  and 1487): a task may copy DEV's databases into scratch by reading instead of building them again; pull to put it in
+  force. Then QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the
   reviewer to
   read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;**
   where each slice stands is in section 5 of
@@ -418,4 +420,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1509; RAT-200; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1510; RAT-200; task T056. The decision log's last entry is the authority.

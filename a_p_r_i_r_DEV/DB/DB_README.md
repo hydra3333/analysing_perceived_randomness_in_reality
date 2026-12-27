@@ -18,7 +18,7 @@ database is exploration and counts as suggestive only: the project's results com
 **What is in this guide**
 
 1. The first ten minutes
-2. The five commands, and how to name a database
+2. The six commands, and how to name a database
 3. What an opening tells you
 4. What a database holds, and what it does not
 5. Your own work: making it, saving it, carrying it to a newer build
@@ -54,7 +54,7 @@ DB_OPEN.bat POWERBALL
 
 Then copy an example into `DB` under a name of your own, change it, and run your copy.
 
-## 2. The five commands, and how to name a database
+## 2. The six commands, and how to name a database
 
 | Command | What it does |
 |---|---|
@@ -63,6 +63,7 @@ Then copy an example into `DB` under a name of your own, change it, and run your
 | `DB_SAVE.bat <database> <what> [<file to write>]` | backs up the schema, a table, everything, or your work alone |
 | `DB_OPEN.bat <database>` | starts the SQLite shell on it |
 | `DB_PYTHON.bat my_script.py [its words]` | runs a Python script of yours with this tree's Python |
+| `DB_MOVIE.bat` | makes `DB_MOVIE.html`, the page that plays the draws as movies |
 
 **`<database>`** is a file's name or path, or a game's name. **A game's name means the latest database of that game**
 among the files directly in this folder that still have the name a build or a save gave them,
@@ -97,6 +98,8 @@ says which file it is using before it does anything; a game's name is for lookin
   says so near its top; the science does not depend on it. A draw whose reports are still pending has none of its
   three loaded. What does stop a build is software that does not fit the tree's reporting part, or a fault the checks
   did not foresee.
+- **When every database asked for was built, it then runs `DB_MOVIE.bat`,** so that the page of movies goes through the
+  same draws. If that page cannot be made, the screen says why, and the build is no less sound for it.
 - It ends with 0 (all built), 2 (refused before any work) or 3 (a game was not built).
 
 ### DB_QUERY.bat
@@ -147,6 +150,19 @@ It shows when it started and ended and the time elapsed. No file is ever written
 ### DB_OPEN.bat and DB_PYTHON.bat
 
 Parts 12 and 11.
+
+### DB_MOVIE.bat
+
+It makes one page, `DB_MOVIE.html`, in this folder. Open it in any browser and choose the game at its top: the main
+numbers of every draw play as a movie of blobs, in eight layouts at once, five, or any one.
+
+- It takes no words. It reads the latest database of each game (by the time in its name) and changes none; a game that
+  has no database here is left out, and the screen says so.
+- **The page always has the same name and is made afresh each time,** after a build or whenever you run this. Your notes
+  are not in the page: the browser keeps them, for each game, and a button saves them to a file.
+- It is for this PC. Git does not keep it and no release carries it: each tree makes its own.
+- It can also play invented draws, pure chance, to compare. What you see is for looking, and is suggestive only.
+- It ends with 0 (made) or 2 (not made; the page made before is as it was).
 
 ## 3. What an opening tells you
 

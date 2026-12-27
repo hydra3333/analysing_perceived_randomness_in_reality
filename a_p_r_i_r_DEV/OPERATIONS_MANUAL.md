@@ -1206,6 +1206,8 @@ tables join are in the two documents of each game there. In short, from the tree
   and `DB_BUILD.bat` and every opening then say so in a box of asterisks, with what to do. For every draw's reports:
   `Run_Reports.bat ALL` once in that tree (from then on every run keeps them all: Appendix A, `Run_Reports.bat`), then
   `DB_BUILD.bat`.
+- **`DB_MOVIE.html` plays the draws as movies.** `DB_BUILD.bat` makes it again after each build, and `DB_MOVIE.bat`
+  whenever you like, always under that name. Open it in a browser and choose the game. It is for looking only.
 - **Two lists in DEV's `DB` folder say what travels** (11.1 to 11.3): `DB_INSTALL_PROJECT.ini`, the database software,
   approved by `Make_Installable.bat DB`; and your own `DB_INSTALL_OWNER.ini`, which needs no approval and which no
   approval touches. A fault in either stops `Make_Release.bat`, naming the line.
@@ -1482,7 +1484,7 @@ Copy_From_Backup.bat --check backup.zip [tree_folder]
     Copy_From_Backup.bat T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_after_job.zip E:\...\a_p_r_i_r_DEV data
 ```
 
-### DB\DB_BUILD.bat, DB_QUERY.bat, DB_SAVE.bat, DB_OPEN.bat, DB_PYTHON.bat (every tree)
+### DB\DB_BUILD.bat, DB_QUERY.bat, DB_SAVE.bat, DB_OPEN.bat, DB_PYTHON.bat, DB_MOVIE.bat (every tree)
 
 Section 13; their syntax, options and exit codes are in `DB\DB_README.md`, part 2.
 

@@ -1,0 +1,26 @@
+PASS: opens on REAL DRAWS: Powerball, main numbers, 1144 to 1254; 3x12 4x9 5x7 6x6 7x5 9x4 12x3 18x2
+PASS: a list at the top names the games: Powerball,Oz Lotto
+PASS: choosing the other game stops the first and shows only the other: REAL DRAWS: Oz Lotto, main numbers, 1474 to 1584
+PASS: the other game has its own notes, empty
+PASS: Play runs the game chosen: Draw 1475
+PASS: back again: [REAL Powerball, draw 1144; watching 1144 to 1254; layout 3x12 4x9 5x7 6x6 7x5 9x4 12x3 18x2; 20 a second, 10 in-between, hold 3, fill 50%; circles blobs; pairing least distance, repeats stand still] a powerball note
+PASS: each game's notes are there after the page is opened again
+PASS: and save as DB_MOVIE_notes_OZLOTTO.txt
+PASS: notes made on the study's first pages are offered
+PASS: Powerball: 384 boards between draws: circles out of place 0, pairings not the best 0, repeats that moved 0
+PASS: Powerball: the movie stays in one place: 1092 steps, 0 other places; layouts 13
+PASS: Powerball, eight: on a 1920 by 950 window; 61 steps in 3 s at 20 a second
+PASS: Powerball, five: on a 1920 by 950 window; 61 steps in 3 s at 20 a second
+PASS: Powerball, 7x5: on a 1920 by 950 window; 61 steps in 3 s at 20 a second
+PASS: Oz Lotto: 384 boards between draws: circles out of place 0, pairings not the best 0, repeats that moved 0
+PASS: Oz Lotto: the movie stays in one place: 1260 steps, 0 other places; layouts 15
+PASS: Oz Lotto, eight: on a 1920 by 950 window; 61 steps in 3 s at 20 a second
+PASS: Oz Lotto, five: on a 1920 by 950 window; 61 steps in 3 s at 20 a second
+PASS: Oz Lotto, 7x7: on a 1920 by 950 window; 61 steps in 3 s at 20 a second
+PASS: invented: INVENTED DRAWS: Oz Lotto-like, 111 of them, every one pure chance, movie 2
+PASS: invented draws use every number about equally (figure near 1): 0.80
+PASS: a range starts and stops where it is set: 1164, 1254, Draw 1164, 1164, 1254, false, 1166
+PASS: a draw's own picture is the same whatever the pairing; only the movement differs
+PASS: every board is the study's page's, to the pixel, at three moments
+PASS: no fault, and nothing asked of the network
+ALL PASS

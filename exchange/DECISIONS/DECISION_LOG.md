@@ -33115,3 +33115,44 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT, the owner's:** as in entry 1507, with the eight.
 - No installer, engine or database software changed; no release is needed.
 - Next numbers: EX_334 (Claude's); entry 1509; RAT-200; task T056.
+
+## 1509. STUDY MV: THE RESERVE IS OPENED; THE MOVIES BECOME A DATABASE COMMAND, DB_MOVIE.bat (27 December 2026)
+
+- **The owner, 13:57, in his words:** "that is excellent... no movement patterns hits me in the eye. can we unlock the
+  lot now from whatever the prevailing draw is and make that ongoing ? is it possible to have a single html with a
+  drop-down at the top to choose the game and make it visible and hide the other and the play button only runs that
+  chosen game ? Then, since it is a DB based query to generate data for the html ... can we make build_db call a
+  separate .bat in the DB root folder to generate the html in the same db root folder from the prevailing DB (not sure
+  if to name the html with suffix like the prevailing db or more likely a fix filename to be overwritten ... lean to
+  the latter) and the I could re-run the html generator any time i liked as well." And 14:02: "oh, and add the movie
+  generator et al to be installable".
+- **THE RESERVE IS OPEN, by his word, and stays open:** every draw is shown from now on. The first viewing's result:
+  nothing spotted in the movement; one sighting, clumping (entry 1505).
+- **THE ONE CHECK, made just before opening** (`mv_sighting_1/check_sighting_1_in_the_reserve.py`; the rule of
+  `0e38a61d`, unchanged). SUGGESTIVE. Powerball draws 1447 to 1591, not watched: clumped 102 of 145 (70.3 in 100);
+  pure chance 69.5. The movement: 1.557 boxes against 1.589 shuffled (19 in 20 give 1.530 to 1.647). Neither is
+  unusual. Draws 1592 to 1597 are not in it: the copy of the draws in Git's history ends at 1591. The clumping
+  sighting is closed.
+- **BUILT, in DEV:** `DB\DB_MOVIE.bat`, `DB\system\db_movie.py` and `DB\system\movie_page.txt`. It reads the latest
+  database of each game, read-only, and writes one page, `DB\DB_MOVIE.html`, always under that name. `DB_BUILD.bat`
+  calls `DB_MOVIE.bat` when every database asked for was built; the build's exit code does not depend on it. The page
+  opens on real draws, the eight layouts, with the game chosen at its top; each game has its own notes, which the
+  browser keeps when the page is made again; the notes of the first pages are offered once. Git keeps no page
+  (`.gitignore`).
+- **INSTALLABLE:** `DB_MOVIE.bat` is on `DB_INSTALL_PROJECT.ini`; its two other files are in the listed folder
+  `system`. The page is not: each tree makes its own.
+- **Claude's choices:** a fixed name (the owner's lean); the page opens with real draws and the eight; the program is
+  in the project's own form, rewritten from the study's page, and draws the same picture to the pixel.
+- **Fingerprints:** database software `c887424d3181` to `d4062bb29f7c` (55 files). Engine `821891e4459b`, reporting
+  `570792214c17`: unchanged; no science is calculated again. The manual has two changes, so a release needs INFRA
+  approved as well as DB. No installer program is changed. Databases built before say "database software differs"
+  until they are built again; that harms nothing.
+- **Checks, invented draws only:** `tests/test_research_db_movie.py` (6); all 341 database tests, PASS, 2 skipped
+  (Windows only); the page in a real browser, 25 checks, ALL PASS (`exchange/CLAUDE_WEB_TOOLS/db_movie/`). **The two
+  launchers have not been run: they are Windows files.** The whole DEV suite was not run: nothing outside `DB` changed
+  but the manual and `.gitignore`.
+- The study's own viewer (`exchange/CLAUDE_WEB_TOOLS/mv_viewer/`) stays as the study's record; the living one is
+  DB_MOVIE.
+- **For the owner:** the runner's rulebook does not yet name `DB_MOVIE.bat` (rule 7b) nor the page, which holds draw
+  values (rule 5). Claude recommends a v0.14 that adds both, on his word.
+- Next numbers: EX_334 (Claude's); entry 1510; RAT-200; task T056.
