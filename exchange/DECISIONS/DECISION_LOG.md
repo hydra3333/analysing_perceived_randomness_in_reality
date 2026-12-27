@@ -33207,3 +33207,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   between boxes, so a rule must choose. Claude recommends the further box, in the direction of travel.
 - **Put to him:** whether two arrows is the whole experiment or its core, with 1, 3 and 5 beside it. Nothing has run.
 - Next numbers: EX_334 (Claude's); entry 1513; RAT-200; task T056.
+
+## 1513. AVERAGE VECTORS: THE PROPOSAL FOR THE REVIEWER, WITH THE FINAL MOVIE (27 December 2026)
+
+- **The owner, 15:02:** "yes, can we make the "last x steps" the last 1,2,3,4,5 ? it makes for up to another 5 set of
+  predictions to measure within those parameter combinations but seems worth it. Acknowledge a prediction may be off
+  the chart (maybe wrap around in 3d space ?) as is what to do about predicting an already-occupied prediction
+  (suggestions welcome) ? Measuring predictive success of each as it goes is the key. numbers drawn twice stand still.
+  fable is not back yet hence put all of this (including the final wonderful movie thing and its configs) into a
+  comprehensive proposal for chatgpt to review."
+- **THE PROPOSAL:** `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_1_20261227.md`: his words; the design; the
+  final movie with every setting and what changed since the reviewer read it; five decisions for him; where it differs
+  from his words; questions for the reviewer. Written under Opus 5.6.
+- **DECIDED BY HIM:** the last 1, 2, 3, 4 and 5 arrows; numbers drawn twice running stand still.
+- **SUGGESTED, sized on invented draws** (`exchange/CLAUDE_WEB_TOOLS/average_vectors/sizing.py`): off the chart (35 in
+  100 landings), both coming back on the other side and stopping at the edge; between boxes, the further one; two on
+  one box, seven different boxes with the least total distance. Success is judged by BEST, against the best that luck
+  throws up, and LEADER, which always backs the combination that has done best so far.
+- **FOUND:** about 3 draws in 10 have more than one equally good pairing; the study needs a rule for it, and the movie
+  should take the same rule (decision E). A C program and an independent Python version agree on all 1,100 sums.
+- **NO REAL DRAW HAS BEEN USED for average vectors.** Nothing is authorised beyond the proposal. The reviewer has not
+  read entries 1504 to 1513.
+- **NEXT:** the reviewer's review; then the owner's decisions A to E.
+- Next numbers: EX_334 (Claude's); entry 1514; RAT-200; task T056.

@@ -1,0 +1,42 @@
+== Powerball: 454 draws, 448 forecasts, 10 layouts x 5 ways x 5 lengths = 250 combinations; chance 1.400 hits a draw; 1000 fair histories
+LANDINGS off 35.0 between 20.8 same 7.5 empty 2.5; sets needing the joint rule 54.3 (in 100)
+TIES more than one best pairing: least distance 29, least squares 35, greatest 22 (in 100)
+  comes back on the other side: BEST of all, typically 1.519, 1 in 20 above 1.560; LOWEST typically 1.281, 1 in 20 below 1.243
+     LEADER mean 1.400, 1 in 20 above 1.477; LATER mean 1.400, 1 in 20 above 1.509; ALL mean 1.400, 1 in 20 above 1.426
+  stops at the edge: BEST of all, typically 1.509, 1 in 20 above 1.560; LOWEST typically 1.290, 1 in 20 below 1.246
+     LEADER mean 1.398, 1 in 20 above 1.480; LATER mean 1.398, 1 in 20 above 1.504; ALL mean 1.400, 1 in 20 above 1.437
+  BOTH edge rules together: 1 in 20 above 1.569
+  Planted worlds, caught at 1 in 20 (of 100):  edge rule used | BEST  LEADER  LATER  ALL  (BOTH)
+    each number carries on with chance 0.1, and comes back on the other side | comes back on the other side |     5     7     3    12
+    each number carries on with chance 0.1, and comes back on the other side | stops at the edge            |     5     6     6     7   (4)
+    each number carries on with chance 0.2, and comes back on the other side | comes back on the other side |    30    27    17    15
+    each number carries on with chance 0.2, and comes back on the other side | stops at the edge            |    10    10    10    11   (23)
+    each number carries on with chance 0.3, and comes back on the other side | comes back on the other side |    66    45    42    21
+    each number carries on with chance 0.3, and comes back on the other side | stops at the edge            |    11    10    11    12   (50)
+    each number carries on with chance 0.1, and stops at the edge            | comes back on the other side |    71    39    32    93
+    each number carries on with chance 0.1, and stops at the edge            | stops at the edge            |    99    96    79   100   (99)
+    each number carries on with chance 0.2, and stops at the edge            | comes back on the other side |   100    97    76   100
+    each number carries on with chance 0.2, and stops at the edge            | stops at the edge            |   100   100   100   100   (100)
+    each number carries on with chance 0.3, and stops at the edge            | comes back on the other side |   100   100   100   100
+    each number carries on with chance 0.3, and stops at the edge            | stops at the edge            |   100   100   100   100   (100)
+== Oz Lotto: 241 draws, 235 forecasts, 12 layouts x 5 ways x 5 lengths = 300 combinations; chance 1.043 hits a draw; 1000 fair histories
+LANDINGS off 36.1 between 21.5 same 5.7 empty 3.5; sets needing the joint rule 50.8 (in 100)
+TIES more than one best pairing: least distance 26, least squares 34, greatest 20 (in 100)
+  comes back on the other side: BEST of all, typically 1.196, 1 in 20 above 1.247; LOWEST typically 0.889, 1 in 20 below 0.843
+     LEADER mean 1.039, 1 in 20 above 1.146; LATER mean 1.039, 1 in 20 above 1.169; ALL mean 1.042, 1 in 20 above 1.071
+  stops at the edge: BEST of all, typically 1.187, 1 in 20 above 1.247; LOWEST typically 0.898, 1 in 20 below 0.851
+     LEADER mean 1.043, 1 in 20 above 1.146; LATER mean 1.039, 1 in 20 above 1.178; ALL mean 1.042, 1 in 20 above 1.082
+  BOTH edge rules together: 1 in 20 above 1.260
+  Planted worlds, caught at 1 in 20 (of 100):  edge rule used | BEST  LEADER  LATER  ALL  (BOTH)
+    each number carries on with chance 0.1, and comes back on the other side | comes back on the other side |    10     8     6     5
+    each number carries on with chance 0.1, and comes back on the other side | stops at the edge            |     3     6     8     5   (7)
+    each number carries on with chance 0.2, and comes back on the other side | comes back on the other side |    14    14    16    12
+    each number carries on with chance 0.2, and comes back on the other side | stops at the edge            |     9     8     5    13   (11)
+    each number carries on with chance 0.3, and comes back on the other side | comes back on the other side |    59    37    27    20
+    each number carries on with chance 0.3, and comes back on the other side | stops at the edge            |    17    13     6    12   (48)
+    each number carries on with chance 0.1, and stops at the edge            | comes back on the other side |    28    10    14    62
+    each number carries on with chance 0.1, and stops at the edge            | stops at the edge            |    91    63    52    80   (85)
+    each number carries on with chance 0.2, and stops at the edge            | comes back on the other side |    97    67    49   100
+    each number carries on with chance 0.2, and stops at the edge            | stops at the edge            |   100   100    99   100   (100)
+    each number carries on with chance 0.3, and stops at the edge            | comes back on the other side |   100    98    97   100
+    each number carries on with chance 0.3, and stops at the edge            | stops at the edge            |   100   100   100   100   (100)
