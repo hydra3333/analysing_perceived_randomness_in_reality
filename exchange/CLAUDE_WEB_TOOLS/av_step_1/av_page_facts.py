@@ -3,6 +3,20 @@ Run: python3 -B av_page_facts.py <POWERBALL database> <OZLOTTO database> > facts
 import json
 import sqlite3
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'a_p_r_i_r_DEV/DB/AV'))
+import av_chance        # noqa: E402  (the exact law of a fair draw, which the reviewer worked out too)
+import av_games         # noqa: E402
+
+# Every entry of some selections, ranked by a score, by SQL alone: its place, selection, combination, points and hits.
+RANKING = '''WITH entry (fixed, kind, id, hits, points) AS (
+        SELECT 0, 'TOP', fct_cmb_id, sum(fct_hits), sum(fct_points) FROM forecast GROUP BY fct_cmb_id
+        UNION ALL SELECT iif(wst_rule = 'COST', 1, 2), 'WORST by ' || lower(wst_rule), wst_cmb_id, sum(wst_hits), sum(wst_points)
+        FROM worst GROUP BY wst_rule, wst_cmb_id)
+    SELECT rank() OVER (ORDER BY {0} DESC), kind, cmb_key, points, hits FROM entry JOIN combination ON cmb_id = id
+    WHERE fixed IN ({2}) ORDER BY {0} DESC, {1} DESC, id, fixed'''
+SELECTIONS = {'TOP COST DENSITY': '0, 1, 2', 'TOP': '0', 'COST': '1', 'DENSITY': '2', 'TOP COST': '0, 1', 'TOP DENSITY': '0, 2'}
 
 found = []
 for path in sys.argv[1:]:
@@ -10,7 +24,7 @@ for path in sys.argv[1:]:
     first, targets, game = data.execute('SELECT run_first_target, run_last_draw - run_first_target + 1, run_game FROM run').fetchone()
     column = lambda sql: [row[0] for row in data.execute(sql)]                       # noqa: E731
     after, hard = first + 99, {'POWERBALL': '7x5', 'OZLOTTO': '7x7'}[game]
-    fact = {'game': game, 'first': first, 'last': first + targets - 1, 'keys': column('SELECT cmb_key FROM combination ORDER BY cmb_id'),
+    fact = {'game': game, 'kind': data.execute('SELECT run_kind FROM run').fetchone()[0], 'first': first, 'last': first + targets - 1, 'keys': column('SELECT cmb_key FROM combination ORDER BY cmb_id'),
             'hits': column('SELECT sum(fct_hits) FROM forecast GROUP BY fct_cmb_id ORDER BY fct_cmb_id'),
             'points': column('SELECT sum(fct_points) FROM forecast GROUP BY fct_cmb_id ORDER BY fct_cmb_id'),
             'worst': {rule: column(f"SELECT sum(wst_hits) FROM worst WHERE wst_rule = '{rule}' GROUP BY wst_cmb_id ORDER BY wst_cmb_id")
@@ -30,6 +44,8 @@ for path in sys.argv[1:]:
                        for m, place, number, across, down in data.execute(
                            'SELECT cmb_id, lnd_target - ?, lnd_number, 1.0 * lnd_across_sum / cmb_divisor, 1.0 * lnd_down_sum / cmb_divisor '
                            'FROM landing JOIN combination ON cmb_id = lnd_cmb_id WHERE cmb_key = ? ORDER BY 2, 3', (first, f'{shape}_{rest}'))],
+            'rankings': {kinds: {score: data.execute(RANKING.format(score, other, fixed)).fetchall()
+                                 for score, other in (('points', 'hits'), ('hits', 'points'))} for kinds, fixed in SELECTIONS.items()},
             # what the leaders' followers take for the draw after the scoreboard's
             'takes': column(f'SELECT cmb_key FROM follower_choice JOIN combination ON cmb_id = fol_cmb_id WHERE fol_target = {after + 1} ORDER BY '
                             'fol_rule'),
@@ -43,7 +59,8 @@ for path in sys.argv[1:]:
         fact['followers'][rule] = {'draws': draws, 'hits': hits, 'points': points, 'last': last}
     fact['differ'] = data.execute("SELECT count(*) FROM follower_choice a JOIN follower_choice b ON b.fol_target = a.fol_target AND b.fol_rule = "
                                   "'FOLLOW_POINTS' WHERE a.fol_rule = 'FOLLOW_HITS' AND a.fol_cmb_id <> b.fol_cmb_id").fetchone()[0]
-    for score, mark in (('hits', {'POWERBALL': 662, 'OZLOTTO': 268}[game]), ('points', {'POWERBALL': 296, 'OZLOTTO': 12}[game])):
+    for score in ('hits', 'points'):
+        mark = av_chance.law_cutoff(av_chance.fair_law(av_games.GAMES[game], score, targets), .05)[0]
         fact['above'][score] = sum(value >= mark for value in fact[score])
     found.append(fact)
 print(json.dumps(found))

@@ -42,6 +42,10 @@ summary { cursor: pointer; color: #0F4C81 }
 .small { color: #555555; font-size: 13px }
 .over { background: #FFE2A8 }
 .pick { cursor: pointer }
+/* Two rankings side by side on an ordinary screen. */
+.tight { gap: 18px }
+.tight > div { width: min-content }
+.tight th, .tight td { font-size: 13px; padding: 2px 5px; white-space: nowrap }
 .pick:hover { outline: 2px solid #0F4C81 }
 .chosen { outline: 3px solid #0F4C81 }
 .step.on { background: #0F4C81; color: #FFFFFF }
@@ -55,7 +59,7 @@ summary { cursor: pointer; color: #0F4C81 }
 <a href="#s1">1 The answer</a><a href="#s2">2 How the seven are made</a><a href="#s3">3 All combinations</a>
 <a href="#s4">4 Who was in front</a><a href="#s5">5 The followers</a><a href="#s6">6 The last draw</a>
 <a href="#s7">7 Where they fell</a><a href="#s8">8 LOWEST, WORST</a><a href="#s9">9 Look further</a>
-<a href="#s10">10 What was run</a><span id="note"></span></div>
+<a href="#s10">10 What was run</a><a href="#s11">11 Final rankings</a><span id="note"></span></div>
 <h1>Average vectors in the movies</h1>
 
 <h2 id="s1">1. The answer to the one main question</h2>
@@ -148,11 +152,29 @@ database's name: <code id="command"></code></p>
 
 <h2 id="s10">10. What was run</h2>
 <div id="ran"></div>
+
+<h2 id="s11">11. Final rankings of all combinations, TOP and WORST</h2>
+<p>Every combination's forecasts (<b>TOP</b>) and the sevens it would have chosen last (<b>WORST</b>), each scored over
+all the draws and ranked by its total. Each is an entry of its own, however alike some are.</p>
+<p><b>These describe what has happened, and raise no claim.</b> The comparison with luck in part 1 is for the best TOP
+alone: it is not the chance of whoever leads here, where TOP and WORST are ranked together. Many combinations forecast
+alike, so the places are not independent of one another.</p>
+<div class="row">
+<label>Rank <select id="ranked"></select></label>
+<label>Show <select id="howmany"></select></label>
+</div>
+<div class="beside tight"><div><h3 id="rankpoints"></h3><div id="bypointstable"></div></div>
+<div><h3>By hits</h3><div id="byhitstable"></div></div></div>
+<p class="small">Those with the same total share a place. They are listed by the other score, then in the published
+order (the study's fixed list of combinations), then TOP, WORST by cost, WORST by density. Press a combination to see
+it: a TOP in part 2, a WORST beside its TOP in part 8.</p>
 <script>
 'use strict';
 // What av_report.py puts in: {kind, invented, verdict, decision: [head, rows], decided, means, second, games: [...]}.
 const HELD = /*THE GAMES*/null;
-const SEVEN = 7, WAIT = 50, SCOREBOARD = 10;
+const SEVEN = 7, WAIT = 50, SCOREBOARD = 10, RANKED = 50;
+// The selections ranked together in part 11, in the order that settles their last ties.
+const SELECTIONS = { TOP: 'TOP', COST: 'WORST by cost', DENSITY: 'WORST by density' };
 const WAYS = { DIST: 'least distance', SQUARES: 'least squares', DRAWN: 'order drawn', FAR: 'greatest distance',
                TOGETHER: 'together' };
 const EDGES = { COMES_BACK: 'comes back on the other side', STOPS: 'stops at the edge' };
@@ -427,7 +449,8 @@ function choose(m, place) {
   last();
   divisions();
   queries();
-  document.querySelectorAll('.pick').forEach(cell => cell.classList.toggle('chosen', +cell.dataset.m === at));
+  document.querySelectorAll('.pick:not(.entry)').forEach(cell =>
+    cell.classList.toggle('chosen', +cell.dataset.m === at));
 }
 
 const place_of = (l, w, arrows, edge) => ((l * 5 + w) * 5 + arrows - 1) * 2 + game.edges.indexOf(edge);
@@ -452,7 +475,7 @@ function all() {
     + `So <b>luck alone would colour about ${(many * one.chance).toFixed(0)} of the ${many}</b> squares over all the `
     + `arrows and both edge rules${score === 'points' ? game.words.points : ''}. Here ${here} are. `
     + 'They are not independent: many combinations forecast alike.';
-  document.querySelectorAll('.pick').forEach(square => { square.onclick = () => {
+  document.querySelectorAll('.pick:not(.entry)').forEach(square => { square.onclick = () => {
     choose(+square.dataset.m, target);
     $('s2').scrollIntoView();
   }; });
@@ -665,14 +688,21 @@ function queries() {
     `SELECT * FROM v_two_edges WHERE cmb_lay_id = '${s.shape}' AND cmb_pairing = '${s.way}' AND cmb_arrows = `
       + `${s.arrows};`, '',
     '-- Part 8: TOP and both WORST sevens side by side.',
-    `SELECT * FROM v_top_and_worst WHERE cmb_key = '${s.key}' ORDER BY fct_target DESC LIMIT 20;`].join('\n');
+    `SELECT * FROM v_top_and_worst WHERE cmb_key = '${s.key}' ORDER BY fct_target DESC LIMIT 20;`, '',
+    '-- Part 11: every TOP and WORST with its totals, the most points first.',
+    "SELECT 'TOP' AS selection, cmb_key, points, hits FROM v_final",
+    "UNION ALL SELECT 'WORST by ' || lower(wst_rule), cmb_key, sum(wst_points), sum(wst_hits)",
+    '    FROM worst JOIN combination ON cmb_id = wst_cmb_id GROUP BY wst_rule, cmb_id ORDER BY points DESC, hits DESC;'
+    ].join('\n');
 }
 
 function ran() {
   const run = game.run, lines = [['draws', `${run.run_first_draw} to ${run.run_last_draw}, from ${run.run_source}`],
-    ['forecasts', `for draws ${run.run_first_target} to ${run.run_last_draw}; no later draw is read or shown`],
+    ['forecasts', `for draws ${run.run_first_target} to ${run.run_last_draw}`
+      + (HELD.kind === 'REAL' ? ', the last there was in it' : '')],
     ['database', game.database], ['rules', run.run_rules], ['WORST shown first', run.run_worst],
     ['fingerprint of the draws', run.run_draws_sha256], ['fingerprint of the chance file', run.run_chance_sha256],
+    ['and of the one by length', run.run_by_length_sha256],
     ['made with', run.run_python], ['made at', run.run_stamp]];
   $('ran').innerHTML = '<table>' + lines.map(([name, value]) => row([[name, 'words'], [value, 'words']])).join('')
     + '</table>'
@@ -680,6 +710,56 @@ function ran() {
       [...game.parts.map(part => [part.prt_name, part.prt_seconds]), ['all of it, without this report',
         game.parts.reduce((total, part) => total + part.prt_seconds, 0)]].map(([name, seconds]) =>
         row([[name, 'words'], seconds.toFixed(1)])));
+}
+
+// ---- 11. the final rankings -----------------------------------------------------------------------------------------
+
+// Every entry of some selections, ranked by a score, the most first: [{kind, m, hits, points, place}].
+function ranking(kinds, score) {
+  const other = score === 'hits' ? 'points' : 'hits', fixed = Object.keys(SELECTIONS), entries = [];
+  for (const kind of kinds) {
+    const scored = kind === 'TOP' ? game.top : game.last_seven[kind];
+    game.settings.forEach((s, m) => entries.push({ kind, m, hits: sum(scored.hits, m, game.targets),
+                                                   points: sum(scored.points, m, game.targets) }));
+  }
+  entries.sort((a, b) => b[score] - a[score] || b[other] - a[other] || a.m - b.m
+    || fixed.indexOf(a.kind) - fixed.indexOf(b.kind));
+  entries.forEach((one, i) => {
+    one.place = i && entries[i - 1][score] === one[score] ? entries[i - 1].place : i + 1;
+  });
+  return entries;
+}
+
+function rankings() {
+  const kinds = $('ranked').value.split(' '), how = $('howmany').value;
+  $('rankpoints').textContent = `By points${game.words.points}`;
+  for (const [id, score] of [['bypointstable', 'points'], ['byhitstable', 'hits']]) {
+    const entries = ranking(kinds, score), last = entries[Math.min(RANKED, entries.length) - 1][score];
+    const reaching = entries.filter(one => one[score] >= last).length;
+    const shown = how === 'ALL' ? entries.length : how === 'TIES' ? reaching : Math.min(RANKED, entries.length);
+    $(id).innerHTML = table(['place', ['selection', 'words'], ['combination', 'words'], 'points', 'hits'],
+      entries.slice(0, shown).map(one => row([one.place, [SELECTIONS[one.kind], 'words'],
+        [`<span class="pick entry" data-kind="${one.kind}" data-m="${one.m}">${game.settings[one.m].key}</span>`,
+          'words'], one.points, one.hits])))
+      + `<p class="small">${comma(shown)} of ${comma(entries.length)} entries.${shown < reaching
+        ? ` The list stops in the middle of a tie: ${comma(reaching - shown)} more with ${last} ${score}, the same as `
+        + 'the last one shown, are left out.' : ''}</p>`;
+  }
+  document.querySelectorAll('.entry').forEach(one => { one.onclick = () => {
+    choose(+one.dataset.m, target);
+    $(one.dataset.kind === 'TOP' ? 's2' : 'worst').scrollIntoView();
+  }; });
+}
+
+// Which selections can be ranked together: as many as this run made.
+function selections() {
+  const made = ['TOP', ...Object.keys(SELECTIONS).filter(kind => kind in game.last_seven)];
+  const groups = [made, ...made.map(kind => [kind]), ...made.slice(1).map(kind => ['TOP', kind])];
+  const seen = new Map(groups.map(kinds => [kinds.join(' '), kinds.map(kind => SELECTIONS[kind]).join(' and ')
+    + (kinds.length === 1 ? ' only' : ' together')]));
+  const before = $('ranked').value;
+  fill('ranked', [...seen]);
+  if (seen.has(before)) $('ranked').value = before;
 }
 
 // ---- the start ------------------------------------------------------------------------------------------------------
@@ -706,6 +786,8 @@ function chooseGame() {
   ran();
   choose(place_of(middle, 0, 2, 'COMES_BACK'), 100);
   all();
+  selections();
+  rankings();
 }
 
 $('banner').textContent = HELD.kind === 'REAL' ? 'REAL DRAWS' : 'INVENTED DRAWS: PURE CHANCE';
@@ -717,6 +799,8 @@ for (const id of ['edge', 'edge3']) fill(id, Object.entries(EDGES));
 $('arrows3').value = 2;
 fill('which', Object.entries(FOLLOWERS));
 fill('score3', [['hits', 'hits'], ['points', 'points']]);
+fill('howmany', [['FIRST', `the first ${RANKED}`], ['TIES', `the first ${RANKED}, and all level with the last of them`],
+  ['ALL', 'all of them']]);
 STEPS.forEach(([name], n) => {
   const button = document.createElement('button');
   button.className = 'step';
@@ -737,6 +821,7 @@ for (const id of ['arrows3', 'edge3', 'score3']) $(id).onchange = all;
 $('after').onchange = board;
 $('afterslider').oninput = () => { $('after').value = numberOf(+$('afterslider').value - 1); board(); };
 $('which').onchange = $('differ').onchange = bydraw;
+$('ranked').onchange = $('howmany').onchange = rankings;
 chooseGame();
 </script>
 </body>

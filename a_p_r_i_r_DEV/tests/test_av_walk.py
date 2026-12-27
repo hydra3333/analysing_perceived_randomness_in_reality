@@ -6,7 +6,6 @@ in them) and makes one of their histories again.
 import tempfile
 import unittest
 from collections import Counter
-from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
@@ -117,6 +116,14 @@ class TheInventedHistories(unittest.TestCase):
                 self.assertEqual((len(set(seven + others)), len(others)), (7 + game.supplementaries, game.supplementaries))
                 self.assertTrue(all(1 <= n <= game.numbers for n in seven + others))
 
+    def test_a_longer_history_begins_with_the_shorter_one_and_its_later_draws_are_whole(self):
+        for game in av_games.GAMES.values():
+            shorter, longer = av_invented.history(game, 7), av_invented.history(game.through(game.last + 104), 7)
+            self.assertEqual((longer[0][:game.draws], longer[1][:game.draws]), shorter)
+            self.assertEqual(av_invented.history(game.through(game.last + 3), 7)[0], longer[0][:game.draws + 3])
+            for seven, others in zip(longer[0][game.draws:], longer[1][game.draws:], strict=True):
+                self.assertEqual((len(set(seven + others)), len(others)), (7 + game.supplementaries, game.supplementaries))
+
     def test_every_number_and_every_place_is_about_as_likely_as_another(self):
         times = Counter((place, n) for number in range(1, 41) for seven in av_invented.history(POWERBALL, number)[0]
                         for place, n in enumerate(seven))
@@ -132,6 +139,13 @@ class BesideLuck(unittest.TestCase):
         self.assertEqual(av_chance.tail(invented, 7)[:2], (4, 5 / 20))
         self.assertEqual(av_chance.tail(invented, 8)[:2], (0, 1 / 20))
         self.assertEqual(av_chance.tail(invented, 5, low=True)[:2], (10, 11 / 20))
+
+    def test_where_luck_puts_forecasts_grows_with_the_draws_and_its_spread_as_their_root(self):
+        places = {('0', 'GIVEN', '5'): (9999 * 90, 9999 * (90 * 90 + 81))}
+        for further, usual, spread in ((0, 90, 9), (104, 90 * 552 / 448, 9 * (552 / 448) ** .5)):
+            chance = av_chance.Chance(POWERBALL.through(1597 + further), {}, {}, {}, places)
+            for found, wanted in zip(chance.usual_place('0', 'GIVEN', '5'), (usual, spread), strict=True):
+                self.assertAlmostEqual(found, wanted)
 
     def test_there_is_no_mark_where_no_value_is_rare_enough(self):
         nearly_always_nought = np.array([0] * 98 + [1] * 1)
@@ -196,7 +210,7 @@ class TheChanceFiles(unittest.TestCase):
         for game, number in ((POWERBALL, 999), (OZLOTTO, 5000)):
             chance = self.files[game.id]
             found = av_walk.summary(av_walk.walk(game, *av_invented.history(game, number), with_worst=number <= 999))
-            self.assertEqual(found, {name: int(chance.totals[name][number - 1]) for name in found})
+            self.assertEqual(found, {name: int(chance.histories[name][number - 1]) for name in found})
             positions = av_chance.HISTORIES * 7 * game.targets
             for setting in ('0', '273'):
                 for stage in (av_walk.WANTED, av_walk.GIVEN):
@@ -217,23 +231,43 @@ class TheChanceFiles(unittest.TestCase):
                     self.assertLess(abs((found >= mark).mean() - chance), 4 * (chance * (1 - chance) / 9999) ** .5,
                                     (game.id, follower, score))
 
-    def test_only_the_agreed_file_is_taken_and_only_by_the_rules_and_draws_it_was_made_for(self):
+    def test_the_file_by_length_begins_with_the_other_ones_totals_and_has_every_length(self):
         for game in av_games.GAMES.values():
-            name = av_chance.file_name(game.id)
-            lines = (af.REPOSITORY_ROOT / 'DB/AV' / name).read_bytes().split(b'\r\n')
-            at = next(i for i, line in enumerate(lines) if line.startswith(b'2000,'))
-            number, best, rest = lines[at].split(b',', 2)
-            other = b'\r\n'.join(lines[:at] + [b','.join((number, str(int(best) + 1).encode(), rest))] + lines[at + 1:])
-            with tempfile.TemporaryDirectory() as folder:
-                with self.assertRaisesRegex(av_chance.ChanceRefused, 'it is not there'):
-                    av_chance.read(game, Path(folder))
-                (Path(folder) / name).write_bytes(other)            # one hit more, in one history of 9,999
-                with self.assertRaisesRegex(av_chance.ChanceRefused, f'{name}: it is not the agreed file: its SHA-256 is'):
-                    av_chance.read(game, Path(folder))
+            first = self.files[game.id]
+            for name, invented in first.histories.items():
+                self.assertEqual(np.sort(invented).tolist(), first.totals[name].tolist(), name)
+            middle = {}
+            for further in (0, 1, 52, 104):
+                chance = av_chance.read(game.through(game.last + further))
+                self.assertEqual({name: len(found) for name, found in chance.totals.items()},
+                                 {name: 999 if name in av_walk.WORST_TOTALS else 9999 for name in av_walk.TOTALS + av_walk.WORST_TOTALS})
+                middle[further] = np.median(chance.totals['best_hits'])
+            self.assertEqual(sorted(middle.values()), list(middle.values()), 'more draws, more hits')
+            for last in (game.last - 1, game.last + 105):
+                with self.assertRaisesRegex(av_chance.ChanceRefused, f'worked out for the last draws {game.last} to {game.last + 104}'):
+                    av_chance.read(game.through(last))
+
+    def test_only_the_agreed_files_are_taken_and_only_by_the_rules_they_were_made_for(self):
+        folder_of = af.REPOSITORY_ROOT / 'DB/AV'
+        for game in av_games.GAMES.values():
+            by_history, by_length = av_chance.file_name(game.id), av_chance.file_name(game.id, by_length=True)
+            first, second = (folder_of / by_history).read_bytes(), (folder_of / by_length).read_bytes()
+            line = next(line for line in first.split(b'\r\n') if line.startswith(b'2000,'))
+            number, best, rest = line.split(b',', 2)
+            one_hit_more = first.replace(line, b','.join((number, str(int(best) + 1).encode(), rest)))
+            line = next(line for line in second.split(b'\r\n') if line.startswith(f'best_hits,{game.last + 9},'.encode()))
+            value, times = line.split(b' ')[-1].split(b':')
+            one_hit_less = second.replace(line, line[:line.rindex(b' ')] + b' %d:%s' % (int(value) - 1, times))
+            for spoilt, files in ((by_history, (None, second)), (by_length, (first, None)), (by_history, (one_hit_more, second)),
+                                  (by_length, (first, one_hit_less))):
+                with tempfile.TemporaryDirectory() as folder, self.subTest(spoilt):
+                    for name, data in zip((by_history, by_length), files):
+                        if data is not None:
+                            (Path(folder) / name).write_bytes(data)
+                    with self.assertRaisesRegex(av_chance.ChanceRefused, f'{spoilt}: it is not (there|the agreed file: its SHA-256 is)'):
+                        av_chance.read(game, Path(folder))
             with mock.patch.object(av_rules, 'RULES', 'AV-2'), self.assertRaisesRegex(av_chance.ChanceRefused, 'its rules is AV-1, and'):
                 av_chance.read(game)
-            with self.assertRaisesRegex(av_chance.ChanceRefused, f'its last_draw is {game.last}, and this program needs {game.last + 1}'):
-                av_chance.read(replace(game, last=game.last + 1))
 
 
 if __name__ == '__main__':

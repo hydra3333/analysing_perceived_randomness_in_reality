@@ -87,7 +87,7 @@ def facts_of(path: Path) -> dict:
     database = _open(path)
     try:
         run = _dicts(database, 'SELECT * FROM run')[0]
-        game = av_games.GAMES[run['run_game']]
+        game = av_games.GAMES[run['run_game']].through(run['run_last_draw'])
         targets, followed = game.targets, game.last - game.first_followed + 1
         facts = {
             'run': run, 'database': Path(path).name, 'shown': game.shown, 'numbers': game.numbers,
@@ -103,7 +103,9 @@ def facts_of(path: Path) -> dict:
                 database, 'SELECT cmb_key FROM v_final WHERE hits = (SELECT min(hits) FROM v_final)')],
             'lowest_points': [row['cmb_key'] for row in _dicts(
                 database, 'SELECT cmb_key FROM v_final WHERE points = (SELECT min(points) FROM v_final)')],
-            'no_points_in_luck': database.execute('SELECT avg(luk_lowest_points = 0) FROM luck').fetchone()[0],
+            'no_points_in_luck': database.execute(
+                "SELECT total(luk_times) FILTER (WHERE luk_value = 0) / total(luk_times) FROM luck WHERE luk_total = "
+                "'lowest_points'").fetchone()[0],
             'one': {score: _one_setting(game, score, targets) for score in ('hits', 'points')},
             'above': {score: database.execute(
                 f'SELECT count(*) FROM v_final WHERE {score} >= ?',
@@ -254,6 +256,10 @@ WHAT_IT_MEANS = (
     'came could be the reason. The next step would then be the same search on the real draws in shuffled orders, with '
     'a go-ahead of its own: it tests whether the draws are compatible with any order being as good as another, and '
     'cannot say what the cause is.')
+FIRST_AND_LATER = (
+    'The question is answered once, by the FIRST run of both games on real draws. A run made later, with more draws, '
+    'is an update of it and not a new test: nearly all its draws are the same ones, and each further look is another '
+    'chance to be fooled by luck, which "at most 1 time in 20" does not cover.')
 GIVE_OR_TAKE = (
     '"Give or take" is the simulation\'s standard error: the invented histories are a sample, and as many others would '
     'move the figure by about that much.')
@@ -404,6 +410,7 @@ def text_of_report(games: list) -> str:
                                                 f'combinations, over {game["targets"]} draws, got this many '
                                                 f'hits'), '- ', '  ')
         say(f'Best: {", ".join(game["best"])}.', '  ')
+    say(FIRST_AND_LATER)
     say(GIVE_OR_TAKE)
     say(WHAT_IT_MEANS)
     head('2. EVERYTHING ELSE IS SECOND, AND RAISES NO CLAIM')
@@ -516,10 +523,11 @@ def text_of_report(games: list) -> str:
     for game in games:
         run = game['run']
         say(f'{game["shown"]}: draws {run["run_first_draw"]} to {run["run_last_draw"]} from {run["run_source"]}; '
-            f'forecasts for draws {run["run_first_target"]} to {run["run_last_draw"]}. No later draw is read.',
-            '- ', '  ')
+            f'forecasts for draws {run["run_first_target"]} to {run["run_last_draw"]}'
+            + ('.' if kind == av_database.INVENTED else ', the last there was in it.'), '- ', '  ')
         say(f'Fingerprint of the draws: {run["run_draws_sha256"]}', '  ')
-        say(f'Fingerprint of the chance file: {run["run_chance_sha256"]}', '  ')
+        say(f'Fingerprints of the chance files: {run["run_chance_sha256"]}', '  ')
+        say(f'and, by length, {run["run_by_length_sha256"]}', '  ')
         say(f'Rules {run["run_rules"]}; WORST shown first: {run["run_worst"]}; {run["run_python"]}.', '  ')
         say(f'Database: {game["database"]}', '  ')
         say('Times on this PC: ' + '; '.join(f'{part["prt_name"]} {part["prt_seconds"]:.1f} '
@@ -541,7 +549,7 @@ def _packed(numbers) -> str:
 def page_facts(path: Path, facts: dict) -> dict:
     """What the page is given of one game: facts_of's, and every forecast's boxes, the paths, the followers' choices and
     where forecasts fell, small enough to hold."""
-    game = av_games.GAMES[facts['run']['run_game']]
+    game = av_games.GAMES[facts['run']['run_game']].through(facts['run']['run_last_draw'])
     database = _open(path)
     try:
         landing = np.array(database.execute('SELECT ifnull(lnd_wanted, 0), lnd_given FROM landing ORDER BY lnd_cmb_id, '
@@ -568,8 +576,8 @@ def page_facts(path: Path, facts: dict) -> dict:
             'fol_target', (rule,))] for rule in FOLLOWER_NAMES}
         layouts = [list(row) for row in database.execute('SELECT lay_id, lay_rows, lay_cols FROM layout ORDER BY '
             'lay_place')]
-        luck = {name: np.unique(np.array(database.execute(f'SELECT luk_{name} FROM luck').fetchall()).ravel(),
-                                return_counts=True) for name in ('best_hits', 'best_points')}
+        luck = {'best_hits': list(zip(*database.execute(
+            "SELECT luk_value, luk_times FROM luck WHERE luk_total = 'best_hits' ORDER BY 1")))}
     finally:
         database.close()
     return {**facts, 'draws': draws, 'supplementaries': [more.get(draw[0], []) for draw in draws],
@@ -577,7 +585,7 @@ def page_facts(path: Path, facts: dict) -> dict:
             'wanted': _packed(landing[:, 0]), 'given': _packed(landing[:, 1]), 'companion': _packed(links[:, 0]),
             'had_equal': _packed(links[:, 1]), 'worst': worst, 'where': where, 'choices': choices,
             'division_table': game.division_table().tolist(), 'points_table': game.points_table().tolist(),
-            'luck': {name: [values.tolist(), times.tolist()] for name, (values, times) in luck.items()},
+            'luck': luck,
             'words': {'beside': {name: beside_words(row, '').removeprefix(': ') for name, row in
                                  facts['beside'].items()},
                       'rules': {rule: follower_rule(rule) for rule in FOLLOWER_NAMES},
@@ -600,7 +608,8 @@ def make(paths: list, folder: Path, kind: str) -> tuple:
                           f'again (in DEV: take it from Git)')
     words, rows = decision(games)
     held = {'kind': kind, 'invented': OF_INVENTED, 'verdict': words, 'decision': [DECISION_HEAD, rows],
-            'decided': HOW_DECIDED, 'means': f'{GIVE_OR_TAKE} {WHAT_IT_MEANS}', 'second': SECOND_HEAD,
+            'decided': f'{HOW_DECIDED} {FIRST_AND_LATER}', 'means': f'{GIVE_OR_TAKE} {WHAT_IT_MEANS}',
+            'second': SECOND_HEAD,
             'games': [page_facts(path, facts) for path, facts in zip(paths, games)]}
     page = template.replace(PLACE, json.dumps(held, separators=(',', ':')).replace('</', '<\\/'))
     made = []

@@ -1,5 +1,5 @@
-python3 -B same_results.py <made by f80cd574> <made by the corrected code>
-(run: its stamp and program versions; run_part: the times; dictionary: words put right)
+python3 -B same_results.py <made by 617c2403> <made with every draw used, the chance files by length and part 11>
+(run: a column more; run_part: the times; luck: how many histories had each value, not a row for each history; dictionary: its words)
 POWERBALL run                      1 rows  DIFFERS
 POWERBALL run_part                12 rows  DIFFERS
 POWERBALL layout                  10 rows  the same
@@ -15,10 +15,10 @@ POWERBALL forecast           224,000 rows  the same
 POWERBALL worst              448,000 rows  the same
 POWERBALL follower_choice        796 rows  the same
 POWERBALL place               61,868 rows  the same
-POWERBALL luck                 9,999 rows  the same
+POWERBALL luck                 2,435 rows  DIFFERS
 POWERBALL beside_luck             20 rows  the same
 POWERBALL centre_look             19 rows  the same
-POWERBALL dictionary             318 rows  DIFFERS
+POWERBALL dictionary             299 rows  DIFFERS
 OZLOTTO   run                      1 rows  DIFFERS
 OZLOTTO   run_part                12 rows  DIFFERS
 OZLOTTO   layout                  12 rows  the same
@@ -34,7 +34,7 @@ OZLOTTO   forecast           141,000 rows  the same
 OZLOTTO   worst              282,000 rows  the same
 OZLOTTO   follower_choice        370 rows  the same
 OZLOTTO   place               96,616 rows  the same
-OZLOTTO   luck                 9,999 rows  the same
+OZLOTTO   luck                 1,047 rows  DIFFERS
 OZLOTTO   beside_luck             20 rows  the same
 OZLOTTO   centre_look             23 rows  the same
-OZLOTTO   dictionary             318 rows  DIFFERS
+OZLOTTO   dictionary             299 rows  DIFFERS

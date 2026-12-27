@@ -68,7 +68,7 @@ NOT_JUDGED = ('followers_same_combination', 'followers_same_seven')
 # A result luck gives no more often than this is called out of the ordinary, by itself.
 ONE_IN_TWENTY = .05
 # The parts of the work here, as they are timed; and every part, in the order it is shown.
-READING, WRITING, WHERE = 'reading the chance file', 'writing the database', 'counting where forecasts fell'
+READING, WRITING, WHERE = 'reading the chance files', 'writing the database', 'counting where forecasts fell'
 CENTRE, CHECKING = 'the look at the centre', 'checking the database'
 PARTS = (READING, av_walk.PAIRING, av_rules.PATHS, av_rules.SETTLING, av_rules.WORST_BY_COST, av_rules.WORST_BY_DENSITY,
          av_walk.SCORING, av_walk.FOLLOWING, WHERE, CENTRE, WRITING, CHECKING)
@@ -245,11 +245,8 @@ class Writer:
                 many = int(boxes[av_walk.KINDS.index(at)]) if kind else 1 if at.isdigit() and at != '0' else None
                 if (kind and not many) or (at == '0' and stage != av_walk.WANTED):
                     continue                                # the matrix has no such boxes, or none can be empty here
-                total, squares = self.chance.places[luck_name, stage, at]
-                usual = total / av_chance.HISTORIES
-                spread = max(squares / av_chance.HISTORIES - usual * usual, 0.) ** .5
                 rows.append((layout.name, setting, stage, EMPTY if at == '0' else self.kind_name(layout, at), many,
-                             times, usual, spread))
+                             times, *self.chance.usual_place(luck_name, stage, at)))
         _rows(self.database, 'place', rows)
 
     def after(self, whole: av_walk.Walk) -> dict:
@@ -261,10 +258,9 @@ class Writer:
             _rows(self.database, 'follower_choice',
                   ((follower, self.game.first_followed + at, int(chosen), *map(int, level))
                    for at, (chosen, level) in enumerate(zip(whole.chosen[follower], whole.level[follower]))))
-        names = av_walk.TOTALS + av_walk.WORST_TOTALS
-        columns = [self.chance.totals[name].tolist() for name in names]
-        columns = [column + [None] * (av_chance.HISTORIES - len(column)) for column in columns]
-        _rows(self.database, 'luck', zip(range(1, av_chance.HISTORIES + 1), *columns))
+        for name, invented in self.chance.totals.items():
+            values, times = np.unique(invented, return_counts=True)
+            _rows(self.database, 'luck', zip([name] * len(values), values.tolist(), times.tolist()))
         totals = av_walk.summary(whole)
         _rows(self.database, 'beside_luck', (beside_luck(self.chance, name, value) for name, value in totals.items()
                                              if name not in NOT_JUDGED))
@@ -334,7 +330,8 @@ def make(source: Source, folder: Path, worst: str, say=print) -> Path:
             _rows(database, 'dictionary', dictionary_of(definition))
             _rows(database, 'run', [(
                 game.id, source.kind, source.words, game.first, game.last, game.first_target, game.first_followed,
-                source.sha256, av_rules.RULES, chance.facts['sha256'], worst, int(game.powerball_assumed), stamp,
+                source.sha256, av_rules.RULES, chance.facts['sha256'], chance.facts['sha256_by_length'], worst,
+                int(game.powerball_assumed), stamp,
                 f'Python {sys.version.split()[0]}, NumPy {np.__version__}, SciPy {scipy.__version__}, SQLite '
                 f'{sqlite3.sqlite_version}')])
             writer = Writer(database, source, chance, laps.lap)

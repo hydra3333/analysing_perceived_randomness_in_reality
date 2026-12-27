@@ -1,4 +1,4 @@
-node check_av_page.js AV_REPORT_INVENTED.html facts.json   (invented history 1 of each game)
+node check_av_page.js AV_REPORT_INVENTED.html facts.json <the page of a run with --worst off>   (invented history 1 of each game)
 PASS: it says what it is: INVENTED DRAWS: PURE CHANCE
 PASS: the decision is there for both games, the smaller chance first: Oz Lotto 286 3,860 9,999 0.3861 at most 0.0250 MISSES | Powerball 678 7,054 9,999 0.7055 - NOT TESTED under this rule
 PASS: POWERBALL: 15,680 average arrows as drawn: 0 turned from the database's, 0 end outside the picture, 6,248 shortened (0 pictures without their marks), 0 others of the wrong length
@@ -22,6 +22,12 @@ PASS: POWERBALL: 216 choices of combination and draw drawn without a fault
 PASS: POWERBALL: squares coloured by hits: 6, as the words say
 PASS: POWERBALL: squares coloured by points: 8, as the words say
 PASS: POWERBALL: pressing a square shows that combination: 3x12_SQUARES_X5_STOPS
+PASS: POWERBALL: the first shown are the first 50 of TOP and both WORSTs together
+PASS: POWERBALL: the choices: TOP COST DENSITY, TOP, COST, DENSITY, TOP COST, TOP DENSITY
+PASS: POWERBALL: the rankings: 6 selections by both scores, all, the first 50, and with those level: 11,234 rows are SQL's, in its order and places; the cut of a tie is said 11 times and needed as often; 0 wrong
+PASS: POWERBALL: pressing a TOP entry shows 9x4_DRAWN_X1_COMES_BACK
+PASS: POWERBALL: pressing a COST entry shows 4x9_TOGETHER_X4_COMES_BACK
+PASS: POWERBALL: the two rankings stand side by side, 1280 wide
 PASS: POWERBALL: each follower's rule stands beside its result, ties and all
 PASS: POWERBALL: nothing undefined or NaN is shown
 PASS: OZLOTTO: 8,225 average arrows as drawn: 0 turned from the database's, 0 end outside the picture, 3,393 shortened (0 pictures without their marks), 0 others of the wrong length
@@ -45,6 +51,79 @@ PASS: OZLOTTO: 258 choices of combination and draw drawn without a fault
 PASS: OZLOTTO: squares coloured by hits: 16, as the words say
 PASS: OZLOTTO: squares coloured by points: 12, as the words say
 PASS: OZLOTTO: pressing a square shows that combination: 3x16_SQUARES_X5_STOPS
+PASS: OZLOTTO: the first shown are the first 50 of TOP and both WORSTs together
+PASS: OZLOTTO: the choices: TOP COST DENSITY, TOP, COST, DENSITY, TOP COST, TOP DENSITY
+PASS: OZLOTTO: the rankings: 6 selections by both scores, all, the first 50, and with those level: 13,343 rows are SQL's, in its order and places; the cut of a tie is said 11 times and needed as often; 0 wrong
+PASS: OZLOTTO: pressing a TOP entry shows 5x10_DRAWN_X5_COMES_BACK
+PASS: OZLOTTO: pressing a COST entry shows 2x24_DRAWN_X2_STOPS
+PASS: OZLOTTO: the two rankings stand side by side, 1280 wide
+PASS: OZLOTTO: each follower's rule stands beside its result, ties and all
+PASS: OZLOTTO: nothing undefined or NaN is shown
+PASS: with --worst off only TOP can be ranked: TOP only; 50 of 500 entries.
+PASS: at 800 wide nothing but the wide tables runs past the side: 884
+PASS: it asks nothing of the network: 0
+PASS: no faults:
+ALL PASS
+
+node check_av_page.js AV_REPORT_REAL.html facts.json   (the REAL form, on INVENTED draws, 40 draws past 1597 and 1714: 1637 and 1754)
+PASS: it says what it is: REAL DRAWS
+PASS: the decision is there for both games, the smaller chance first: Oz Lotto 348 122 9,999 0.0123 at most 0.0250 STANDS OUT | Powerball 754 1,452 9,999 0.1453 at most 0.0500 MISSES
+PASS: POWERBALL: 17,080 average arrows as drawn: 0 turned from the database's, 0 end outside the picture, 6,635 shortened (0 pictures without their marks), 0 others of the wrong length
+PASS: POWERBALL: 19 second results listed
+PASS: POWERBALL: the names of the 500 combinations, their hits and their points are the database's
+PASS: POWERBALL: WORST's hits by both rules are the database's
+PASS: POWERBALL: 17,500 positions drawn as the database has them (path, arrow, goal, boxes): 0 differ
+PASS: POWERBALL: after draw 1249 the scoreboard is led by 7x5_DIST_X1_COMES_BACK, 168 hits
+PASS: POWERBALL: and it says whom each follower takes next: Known after draw 1249, before draw 1250. For draw 1250, FOLLOW THE MOST HITS takes 7x5_DIST_X1_COMES_BACK, and FOLLOW THE MOST POINTS takes 7x5_DIST_X1_COMES_BACK.
+PASS: POWERBALL: after draw 1198: Standings only, after draw 1198. The first 50 forecasts are ...
+PASS: POWERBALL: after draw 1199: Known after draw 1199, before draw 1200. For draw 1200, FOLL...
+PASS: POWERBALL: after draw 1637: At the end, with hindsight. No one could have known beforeha...
+PASS: POWERBALL, FOLLOW_HITS: 438 draws; the last line adds up to 625 hits and 277 points
+PASS: POWERBALL, FOLLOW_POINTS: 438 draws; the last line adds up to 622 hits and 267 points
+PASS: POWERBALL: the two took different combinations on 193 draws
+PASS: POWERBALL: with only those shown, the totals say that the others are in them
+PASS: POWERBALL: the outcome is shown at step 6 and not before
+PASS: POWERBALL: how often 22 combinations repeat the last draw, and what they won, are the database's
+PASS: POWERBALL: the six steps draw six different pictures; the last has 7 boxes outlined
+PASS: POWERBALL: 216 choices of combination and draw drawn without a fault
+PASS: POWERBALL: squares coloured by hits: 14, as the words say
+PASS: POWERBALL: squares coloured by points: 15, as the words say
+PASS: POWERBALL: pressing a square shows that combination: 3x12_SQUARES_X5_STOPS
+PASS: POWERBALL: the first shown are the first 50 of TOP and both WORSTs together
+PASS: POWERBALL: the choices: TOP COST DENSITY, TOP, COST, DENSITY, TOP COST, TOP DENSITY
+PASS: POWERBALL: the rankings: 6 selections by both scores, all, the first 50, and with those level: 11,244 rows are SQL's, in its order and places; the cut of a tie is said 10 times and needed as often; 0 wrong
+PASS: POWERBALL: pressing a TOP entry shows 7x5_FAR_X4_STOPS
+PASS: POWERBALL: pressing a COST entry shows 3x12_TOGETHER_X1_STOPS
+PASS: POWERBALL: the two rankings stand side by side, 1280 wide
+PASS: POWERBALL: each follower's rule stands beside its result, ties and all
+PASS: POWERBALL: nothing undefined or NaN is shown
+PASS: OZLOTTO: 9,625 average arrows as drawn: 0 turned from the database's, 0 end outside the picture, 4,071 shortened (0 pictures without their marks), 0 others of the wrong length
+PASS: OZLOTTO: 19 second results listed
+PASS: OZLOTTO: the names of the 600 combinations, their hits and their points are the database's
+PASS: OZLOTTO: WORST's hits by both rules are the database's
+PASS: OZLOTTO: 12,600 positions drawn as the database has them (path, arrow, goal, boxes): 0 differ
+PASS: OZLOTTO: after draw 1579 the scoreboard is led by 10x5_DIST_X3_COMES_BACK, 131 hits
+PASS: OZLOTTO: and it says whom each follower takes next: Known after draw 1579, before draw 1580. For draw 1580, FOLLOW THE MOST HITS takes 10x5_DIST_X3_COMES_BACK, and FOLLOW THE MOST POINTS takes 4x12_TOGETHER_X1_STOPS.
+PASS: OZLOTTO: after draw 1528: Standings only, after draw 1528. The first 50 forecasts are ...
+PASS: OZLOTTO: after draw 1529: Known after draw 1529, before draw 1530. For draw 1530, FOLL...
+PASS: OZLOTTO: after draw 1754: At the end, with hindsight. No one could have known beforeha...
+PASS: OZLOTTO, FOLLOW_HITS: 225 draws; the last line adds up to 278 hits and 10 points
+PASS: OZLOTTO, FOLLOW_POINTS: 225 draws; the last line adds up to 259 hits and 5 points
+PASS: OZLOTTO: the two took different combinations on 224 draws
+PASS: OZLOTTO: with only those shown, the totals say that the others are in them
+PASS: OZLOTTO: the outcome is shown at step 6 and not before
+PASS: OZLOTTO: how often 27 combinations repeat the last draw, and what they won, are the database's
+PASS: OZLOTTO: the six steps draw six different pictures; the last has 7 boxes outlined
+PASS: OZLOTTO: 258 choices of combination and draw drawn without a fault
+PASS: OZLOTTO: squares coloured by hits: 70, as the words say
+PASS: OZLOTTO: squares coloured by points: 37, as the words say
+PASS: OZLOTTO: pressing a square shows that combination: 3x16_SQUARES_X5_STOPS
+PASS: OZLOTTO: the first shown are the first 50 of TOP and both WORSTs together
+PASS: OZLOTTO: the choices: TOP COST DENSITY, TOP, COST, DENSITY, TOP COST, TOP DENSITY
+PASS: OZLOTTO: the rankings: 6 selections by both scores, all, the first 50, and with those level: 13,280 rows are SQL's, in its order and places; the cut of a tie is said 12 times and needed as often; 0 wrong
+PASS: OZLOTTO: pressing a TOP entry shows 10x5_SQUARES_X3_STOPS
+PASS: OZLOTTO: pressing a COST entry shows 6x8_SQUARES_X1_STOPS
+PASS: OZLOTTO: the two rankings stand side by side, 1280 wide
 PASS: OZLOTTO: each follower's rule stands beside its result, ties and all
 PASS: OZLOTTO: nothing undefined or NaN is shown
 PASS: at 800 wide nothing but the wide tables runs past the side: 884
@@ -52,7 +131,7 @@ PASS: it asks nothing of the network: 0
 PASS: no faults:
 ALL PASS
 
-The same check on a page with the fault the reviewer found put back (each way of a long arrow cut by itself):
+The same check on a page with the fault the reviewer found put back (each way of a long arrow cut by itself), 27 December:
 FAIL: POWERBALL: 15,680 average arrows as drawn: 3541 turned from the database's, 0 end outside the picture, 6,248 shortened (0 pictures without their marks), 0 others of the wrong length
 FAIL: OZLOTTO: 8,225 average arrows as drawn: 2012 turned from the database's, 0 end outside the picture, 3,393 shortened (0 pictures without their marks), 0 others of the wrong length
 3 FAILED

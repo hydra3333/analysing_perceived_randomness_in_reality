@@ -6,15 +6,16 @@
 -- What concerns WORST finds nothing to look at where WORST was not made.
 
 -- CHECK the_run_is_the_study
---   Must return no rows. A row says that the run is not the study as fixed: its first draw, first draw forecast, first
---   draw followed, last draw (of REAL draws: the tests run a shorter INVENTED game), or how many combinations it has.
+--   Must return no rows. A row says that the run is not the study: its first draw, first draw forecast, first draw
+--   followed, or how many combinations it has; or, of REAL draws, that its last draw is not one of the 105 that luck
+--   was worked out for (the tests run a shorter INVENTED game).
 SELECT run_game AS chk_game, run_first_draw AS chk_first, run_first_target AS chk_first_target,
     run_first_followed AS chk_first_followed, run_last_draw AS chk_last,
     (SELECT count(DISTINCT cmb_key) FROM combination) AS chk_settings
 FROM run LEFT JOIN (SELECT 'POWERBALL' AS game, 1144 AS first, 1597 AS last, 500 AS settings
                     UNION ALL SELECT 'OZLOTTO', 1474, 1714, 600) ON game = run_game
 WHERE run_first_draw IS NOT first OR run_first_target IS NOT first + 6 OR run_first_followed IS NOT first + 56
-    OR (run_kind = 'REAL' AND run_last_draw IS NOT last)
+    OR (run_kind = 'REAL' AND run_last_draw NOT BETWEEN last AND last + 104)
     OR (SELECT count(DISTINCT cmb_key) FROM combination) IS NOT settings;
 
 -- CHECK draws_run_unbroken
@@ -252,31 +253,11 @@ WHERE bes_value IS NOT value;
 --   those) / (1 + all); and the cutoff, the nearest value to the usual whose own chance is at most 1 in 20, none if
 --   there is none. Or one with another number of histories than 9999, 999 for WORST; or on the wrong side; or a second
 --   main question.
-WITH one AS (
-        SELECT 'best_hits' AS total, luk_best_hits AS value FROM luck
-        UNION ALL SELECT 'best_points', luk_best_points FROM luck
-        UNION ALL SELECT 'lowest_hits', luk_lowest_hits FROM luck
-        UNION ALL SELECT 'lowest_points', luk_lowest_points FROM luck
-        UNION ALL SELECT 'follow_hits_hits', luk_follow_hits_hits FROM luck
-        UNION ALL SELECT 'follow_hits_points', luk_follow_hits_points FROM luck
-        UNION ALL SELECT 'follow_points_hits', luk_follow_points_hits FROM luck
-        UNION ALL SELECT 'follow_points_points', luk_follow_points_points FROM luck
-        UNION ALL SELECT 'last_hits', luk_last_hits FROM luck
-        UNION ALL SELECT 'last_points', luk_last_points FROM luck
-        UNION ALL SELECT 'last_followed_hits', luk_last_followed_hits FROM luck
-        UNION ALL SELECT 'last_followed_points', luk_last_followed_points FROM luck
-        UNION ALL SELECT 'worst_cost_hits_low', luk_worst_cost_hits_low FROM luck
-        UNION ALL SELECT 'worst_cost_hits_high', luk_worst_cost_hits_high FROM luck
-        UNION ALL SELECT 'worst_cost_points_low', luk_worst_cost_points_low FROM luck
-        UNION ALL SELECT 'worst_cost_points_high', luk_worst_cost_points_high FROM luck
-        UNION ALL SELECT 'worst_density_hits_low', luk_worst_density_hits_low FROM luck
-        UNION ALL SELECT 'worst_density_hits_high', luk_worst_density_hits_high FROM luck
-        UNION ALL SELECT 'worst_density_points_low', luk_worst_density_points_low FROM luck
-        UNION ALL SELECT 'worst_density_points_high', luk_worst_density_points_high FROM luck),
-    each AS (
-        SELECT bes_total AS id, value, count(*) AS times,
-            sum(count(*)) OVER (PARTITION BY bes_total ORDER BY iif(bes_side = 'HIGH', -value, value)) AS reached
-        FROM beside_luck JOIN one ON total = bes_total AND value IS NOT NULL GROUP BY bes_total, value),
+WITH each AS (
+        SELECT bes_total AS id, luk_value AS value, luk_times AS times,
+            sum(luk_times) OVER (PARTITION BY bes_total ORDER BY iif(bes_side = 'HIGH', -luk_value, luk_value))
+                AS reached
+        FROM beside_luck JOIN luck ON luk_total = bes_total),
     due AS (
         SELECT bes_total AS id, sum(times) AS histories,
             coalesce(max(reached) FILTER (WHERE iif(bes_side = 'HIGH', value >= bes_value, value <= bes_value)), 0)

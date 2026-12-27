@@ -1,3 +1,11 @@
 python3 -B make_chance.py JOIN <av_fair> <batches>   (45 batches a game; the histories took 3,938 s on two cloud processors)
 chance_POWERBALL.csv: 9,999 histories, 62,780 places, 2,679,226 bytes, SHA-256 994e0a7118404a65eb08339b52f9a2ef16608cad05a270de0a54b68accfad984
 chance_OZLOTTO.csv: 9,999 histories, 97,224 places, 3,516,888 bytes, SHA-256 b572992b4a9be206f310e20db837fed427c4f1526d6ed2c63168e31adaf3f3be
+
+python3 -B make_chance.py JOIN_LATER <av_fair> <batches>   (45 batches a game; the longer histories took 6,997 s on two cloud processors)
+chance_POWERBALL_by_length.csv: 2,310 lines, 1,945,875 bytes, SHA-256 4fceec6969cd69021bd2f07eba3a84f55aea95799aada747d6742cb8b967c3f7
+  through 1597: 22 of 22 totals are, history for history, those of chance_POWERBALL.csv
+  where forecasts fell through 1701, told from the draws through 1597: 61,108 places; the average is out by 0.003 spreads in the middle, 0.019 at most; the spread told is 1.000 times that found in the middle, 95 in 100 from 0.992 to 1.009
+chance_OZLOTTO_by_length.csv: 2,310 lines, 868,644 bytes, SHA-256 ddbe4f7e0a8dbf132b89ce1be238cd760c42a0b59f76f918886c9d8f39594b86
+  through 1714: 22 of 22 totals are, history for history, those of chance_OZLOTTO.csv
+  where forecasts fell through 1818, told from the draws through 1714: 95,898 places; the average is out by 0.005 spreads in the middle, 0.029 at most; the spread told is 1.000 times that found in the middle, 95 in 100 from 0.989 to 1.011

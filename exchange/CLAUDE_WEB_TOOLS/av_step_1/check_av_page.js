@@ -1,17 +1,18 @@
 // AV, step 1: the report's page in a real browser, against the databases it was made from. INVENTED draws only.
-// Run: node check_av_page.js <AV_REPORT_INVENTED.html> <facts.json, from av_page_facts.py>
+// Run: node check_av_page.js <AV_REPORT_INVENTED.html> <facts.json, from av_page_facts.py> [<a page of a run with --worst off>]
 const root = require('child_process').execSync('npm root -g').toString().trim();
 const { chromium } = require(root + '/playwright');
 const fs = require('fs');
 (async () => {
-  const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome' }), p = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+  const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome' }), p = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const faults = [], net = [];
   p.on('pageerror', e => faults.push(e.message)); p.on('request', r => { if (!/^(file|blob|data):/.test(r.url())) net.push(r.url()); });
   let bad = 0;
+  const same_words = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const ok = (words, good) => { if (!good) bad++; console.log((good ? 'PASS' : 'FAIL') + ': ' + words); };
   const facts = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')), text = id => p.locator('#' + id).innerText();
   await p.goto('file://' + process.argv[2]);
-  ok('it says what it is: ' + await text('banner'), /^INVENTED DRAWS: PURE CHANCE$/.test(await text('banner')));
+  ok('it says what it is: ' + await text('banner'), await text('banner') === (facts[0].kind === 'REAL' ? 'REAL DRAWS' : 'INVENTED DRAWS: PURE CHANCE'));
   const decided = await p.locator('#decision tr').allInnerTexts();
   ok('the decision is there for both games, the smaller chance first: ' + decided.slice(1).join(' | ').replace(/\t/g, ' '), decided.length === 3
      && /at most 0\.0250/.test(decided[1]) && +decided[1].split('\t')[4] <= +decided[2].split('\t')[4]);
@@ -107,9 +108,52 @@ const fs = require('fs');
     }
     await p.locator('#apart .pick').nth(9).click();
     ok(`${fact.game}: pressing a square shows that combination: ${await text('where7')}`, (await text('result')).startsWith(await text('where7')));
+    // part 11: every selection by both scores, whole, against SQL's own ranking; then the first 50, and with those level
+    const lines = id => p.evaluate(id => [...document.querySelectorAll(`#${id} tr`)].slice(1).map(tr => [...tr.cells].map((td, i) =>
+      i === 1 || i === 2 ? td.innerText : +td.innerText)), id);
+    ok(`${fact.game}: the first shown are the first 50 of TOP and both WORSTs together`, await p.inputValue('#ranked') === 'TOP COST DENSITY'
+       && await p.inputValue('#howmany') === 'FIRST' && (await lines('bypointstable')).length === 50);
+    const options = await p.locator('#ranked option').evaluateAll(list => list.map(one => one.value));
+    ok(`${fact.game}: the choices: ${options.join(', ')}`, same(options, Object.keys(fact.rankings)));
+    let wrong = 0, compared = 0, cut = 0, whole = 0;
+    for (const [kinds, by] of Object.entries(fact.rankings)) {
+      await p.selectOption('#ranked', kinds);
+      for (const [score, column] of [['points', 3], ['hits', 4]]) {
+        const id = score === 'points' ? 'bypointstable' : 'byhitstable', rows = by[score], last = rows[49][column];
+        const level = rows.filter(one => one[column] >= last).length;
+        for (const [how, many] of [['ALL', rows.length], ['TIES', level], ['FIRST', 50]]) {
+          await p.selectOption('#howmany', how);
+          const shown = await lines(id), said = await p.locator(`#${id} p`).innerText();
+          compared += shown.length;
+          if (!same(shown, rows.slice(0, many))) wrong++;
+          const told = how === 'FIRST' && level > 50;
+          if (told !== /stops in the middle of a tie/.test(said) || (told && !said.includes(`: ${level - 50} more with ${last} ${score}`))) wrong++;
+          if (!said.startsWith(`${many.toLocaleString('en-AU')} of ${rows.length.toLocaleString('en-AU')} entries`)) wrong++;
+          told ? cut++ : whole++;
+        }
+      }
+    }
+    ok(`${fact.game}: the rankings: ${options.length} selections by both scores, all, the first 50, and with those level: ${compared.toLocaleString()} rows are `
+       + `SQL's, in its order and places; the cut of a tie is said ${cut} times and needed as often; ${wrong} wrong`, !wrong && cut > 0 && whole > 0);
+    await p.selectOption('#ranked', 'TOP COST DENSITY'); await p.selectOption('#howmany', 'ALL');
+    for (const kind of ['TOP', 'COST']) {
+      const entry = p.locator(`#byhitstable .entry[data-kind="${kind}"]`).nth(3), key = await entry.innerText();
+      await entry.click();
+      ok(`${fact.game}: pressing a ${kind} entry shows ${key}`, await text('where7') === key && (await text('worst')).includes(key));
+    }
+    await p.selectOption('#howmany', 'FIRST');
+    const tops = await p.evaluate(() => ['bypointstable', 'byhitstable'].map(id => $(id).getBoundingClientRect().top));
+    ok(`${fact.game}: the two rankings stand side by side, 1280 wide`, tops[0] === tops[1]);
     const words = (await p.locator('body').innerText()).replace(/\s+/g, ' ');
     ok(`${fact.game}: each follower's rule stands beside its result, ties and all`, (words.match(/the first in the published order \(this study's fixed list of combinations, not the order the balls came out\)\. It earned only what that one got on this ONE draw/g) || []).length === 2);
     ok(`${fact.game}: nothing undefined or NaN is shown`, !/undefined|NaN|null/.test(words.replace(/NULL/g, '')));
+  }
+  if (process.argv[4]) {
+    const off = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+    off.on('pageerror', e => faults.push('worst off: ' + e.message));
+    await off.goto('file://' + process.argv[4]);
+    const left = await off.locator('#ranked option').allInnerTexts(), kinds = new Set(await off.locator('#byhitstable td:nth-child(2)').allInnerTexts());
+    ok(`with --worst off only TOP can be ranked: ${left}; ${await off.locator('#byhitstable p').innerText()}`, same_words(left, ['TOP only']) && same_words([...kinds], ['TOP']));
   }
   await p.setViewportSize({ width: 800, height: 900 });
   ok('at 800 wide nothing but the wide tables runs past the side: ' + await p.evaluate(() => document.documentElement.scrollWidth), await p.evaluate(() => document.documentElement.scrollWidth) <= 1000);

@@ -12,12 +12,13 @@ PRAGMA user_version = 1;
 --   run_kind: REAL, the drawn history; or INVENTED, a fair history made by its number, which is pure chance
 --   run_source: the results database the draws were read from, or the invented history's number
 --   run_first_draw: the first draw used
---   run_last_draw: the last draw used. It is fixed: no later draw is read, forecast or shown
+--   run_last_draw: the last draw used: of REAL draws, the last there was in the results database on the day
 --   run_first_target: the first draw forecast, the same for every setting
 --   run_first_followed: the first draw for which the two followers chose
 --   run_draws_sha256: the fingerprint of the draws used, in order, as av_run.py writes them out
 --   run_rules: the version of the rules of forecasting
---   run_chance_sha256: the fingerprint of the chance file these results were laid beside
+--   run_chance_sha256: the fingerprint of the file chance_<GAME>.csv: where luck puts forecasts
+--   run_by_length_sha256: that of chance_<GAME>_by_length.csv: the totals luck gives over this many draws
 --   run_worst: the rule of WORST shown first, COST or DENSITY; or OFF if WORST was not made
 --   run_powerball_assumed: 1 if divisions and points are counted as though the Powerball had been matched every time
 --   run_stamp: when this was made, by this PC's clock
@@ -33,6 +34,7 @@ CREATE TABLE run (
     run_draws_sha256 TEXT NOT NULL,
     run_rules TEXT NOT NULL,
     run_chance_sha256 TEXT NOT NULL,
+    run_by_length_sha256 TEXT NOT NULL,
     run_worst TEXT NOT NULL CHECK (run_worst IN ('COST', 'DENSITY', 'OFF')),
     run_powerball_assumed INTEGER NOT NULL CHECK (run_powerball_assumed IN (0, 1)),
     run_stamp TEXT NOT NULL,
@@ -277,55 +279,23 @@ CREATE TABLE place (
     PRIMARY KEY (plc_lay_id, plc_cmb_id, plc_stage, plc_place)
 ) STRICT, WITHOUT ROWID;
 
--- luck: the totals of one invented fair history, on which the whole experiment was run
---   luk_history: its number
---   luk_best_hits: the most hits any setting ended with
---   luk_best_points: the most points any setting ended with
---   luk_lowest_hits: the fewest hits any setting ended with (LOWEST)
---   luk_lowest_points: the fewest points any setting ended with (LOWEST)
---   luk_follow_hits_hits: the hits earned by the follower of the most hits
---   luk_follow_hits_points: the points earned by the follower of the most hits
---   luk_follow_points_hits: the hits earned by the follower of the most points
---   luk_follow_points_points: the points earned by the follower of the most points
---   luk_last_hits: the hits of the draw before, simply repeated, over every draw forecast
---   luk_last_points: the points of the same
---   luk_last_followed_hits: the hits of the draw before, repeated, over the followers' draws alone
---   luk_last_followed_points: the points of the same
---   luk_followers_same_combination: on how many draws the two followers took the same setting
---   luk_followers_same_seven: on how many draws they held the same seven numbers
---   luk_worst_cost_hits_low: the fewest hits of any setting's WORST by cost; none after history 999
---   luk_worst_cost_hits_high: the most hits of any setting's WORST by cost; none after history 999
---   luk_worst_cost_points_low: the fewest points of any setting's WORST by cost; none after history 999
---   luk_worst_cost_points_high: the most points of any setting's WORST by cost; none after history 999
---   luk_worst_density_hits_low: the fewest hits of any setting's WORST by density; none after history 999
---   luk_worst_density_hits_high: the most hits of any setting's WORST by density; none after history 999
---   luk_worst_density_points_low: the fewest points of any setting's WORST by density; none after history 999
---   luk_worst_density_points_high: the most points of any setting's WORST by density; none after history 999
+-- luck: what the invented fair histories gave, over as many draws as this run has: for each total, in how many of them
+--     it had each value. All 9999 histories, or the first 999 for WORST. (What each history gave by itself, over the
+--     draws there were when the study was approved, is in the file chance_<GAME>.csv beside the programs.)
+--   luk_total: the total. best_ and lowest_: the most and the fewest any setting ended with, hits or points (BEST and
+--     LOWEST). follow_hits_ and follow_points_: what the follower of the most hits, or of the most points, earned.
+--     last_: the draw before, simply repeated, over every draw forecast; last_followed_: over the followers' draws
+--     alone. followers_same_combination and followers_same_seven: on how many draws the two followers took the same
+--     setting, or held the same seven. worst_<rule>_<score>_low and _high: the fewest and the most of any setting's
+--     WORST by a rule
+--   luk_value: a value of it
+--   luk_times: how many of the invented histories had that value
 CREATE TABLE luck (
-    luk_history INTEGER NOT NULL PRIMARY KEY,
-    luk_best_hits INTEGER NOT NULL,
-    luk_best_points INTEGER NOT NULL,
-    luk_lowest_hits INTEGER NOT NULL,
-    luk_lowest_points INTEGER NOT NULL,
-    luk_follow_hits_hits INTEGER NOT NULL,
-    luk_follow_hits_points INTEGER NOT NULL,
-    luk_follow_points_hits INTEGER NOT NULL,
-    luk_follow_points_points INTEGER NOT NULL,
-    luk_last_hits INTEGER NOT NULL,
-    luk_last_points INTEGER NOT NULL,
-    luk_last_followed_hits INTEGER NOT NULL,
-    luk_last_followed_points INTEGER NOT NULL,
-    luk_followers_same_combination INTEGER NOT NULL,
-    luk_followers_same_seven INTEGER NOT NULL,
-    luk_worst_cost_hits_low INTEGER,
-    luk_worst_cost_hits_high INTEGER,
-    luk_worst_cost_points_low INTEGER,
-    luk_worst_cost_points_high INTEGER,
-    luk_worst_density_hits_low INTEGER,
-    luk_worst_density_hits_high INTEGER,
-    luk_worst_density_points_low INTEGER,
-    luk_worst_density_points_high INTEGER
-) STRICT;
+    luk_total TEXT NOT NULL,
+    luk_value INTEGER NOT NULL,
+    luk_times INTEGER NOT NULL CHECK (luk_times > 0),
+    PRIMARY KEY (luk_total, luk_value)
+) STRICT, WITHOUT ROWID;
 
 -- beside_luck: one of this history's totals laid beside the invented ones
 --   bes_total: the total, named as in the table luck

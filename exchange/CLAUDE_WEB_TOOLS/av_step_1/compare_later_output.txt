@@ -1,0 +1,4 @@
+python3 -B compare_later.py <av_fair, built>
+POWERBALL: histories 1, 500, 999, 1000, 9999, each at 105 lengths: 9,870 totals and 310,000 counts of places compared; 121 s
+OZLOTTO: histories 1, 500, 999, 1000, 9999, each at 105 lengths: 9,870 totals and 480,000 counts of places compared; 91 s
+ALL THE SAME

@@ -44,12 +44,12 @@ def places_wanted(game: av_games.Game) -> list:
 
 
 def stand_in_chance(game: av_games.Game) -> av_chance.Chance:
-    """A Chance of the right form for a game, its counts invented."""
+    """A Chance of the right form for a game, to whatever last draw, its counts invented."""
     dice = np.random.default_rng(1)
     totals = {name: dice.integers(40, 90, av_chance.HISTORIES) for name in av_walk.TOTALS}
     totals.update({name: dice.integers(40, 90, av_chance.WITH_WORST) for name in av_walk.WORST_TOTALS})
     places = {key: (av_chance.HISTORIES * 10, av_chance.HISTORIES * 104) for key in places_wanted(game)}
-    return av_chance.Chance(game, {'rules': 'invented', 'sha256': 'c' * 64}, totals, places)
+    return av_chance.Chance(game, {'rules': 'invented', 'sha256': 'c' * 64, 'sha256_by_length': 'e' * 64}, totals, totals, places)
 
 
 def invented_draws(game: av_games.Game, seed: int = 1) -> tuple:

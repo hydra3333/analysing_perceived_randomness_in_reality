@@ -9,14 +9,20 @@
               A line for each history: its number, 14 totals, and 8 more of WORST or 8 empty places. Then, for the
               histories together, PLACE lines: setting (or M and a matrix), stage, place, the sum, the sum of squares.
           ./av_fair POWERBALL|OZLOTTO <history> <history> <WORST up to> ROWS <a name for the files>
-              Everything of one history, as whole numbers of 64 bits, in four files: .links, .lands, .sets, .follow. */
+              Everything of one history, as whole numbers of 64 bits, in four files: .links, .lands, .sets, .follow.
+          ./av_fair POWERBALL|OZLOTTO <first history> <last history> <WORST up to history> LATER <draws further> > a_file
+              The same histories gone on with for that many draws past 1597 or 1714, and every total as it stood after
+              each last draw from there on: COUNT lines: the total's place in the summary's line (0 to 21), how many
+              draws further, the value, in how many of the histories. Then the PLACE lines of the full length. */
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #define D 7
-#define MAXT 512
+#define MAXT 640
+#define MAXF 128                                        /* the most draws further, and one */
+#define MAXV 2048                                       /* more than any total can be */
 #define MAXN 48
 #define MAXL 16
 #define MAXM (MAXL * 50)
@@ -26,6 +32,7 @@ typedef uint64_t u64;
 typedef int64_t i64;
 
 static int N, T, OZ, NL, M, RR[MAXL], CC[MAXL];
+static int B;                                           /* the draws to 1597 or 1714: a history's first part */
 static int order[MAXT][D], mains[MAXT][D];              /* a draw's numbers from 0, as they came and from the lowest */
 static u64 drawn[MAXT], extra[MAXT];
 
@@ -37,14 +44,20 @@ static int below(int many) {
     z = (z ^ (z >> 27)) * 0x94D049BB133111EBull;
     return (int)(((z ^ (z >> 31)) >> 11) * (u64)many >> 53);
 }
+static void make_mains(int t) {
+    drawn[t] = extra[t] = 0;
+    for (int k = 0; k < D;) { int n = below(N); if (!(drawn[t] >> n & 1)) { drawn[t] |= 1ull << n; order[t][k++] = n; } }
+    for (int n = 0, k = 0; n < N; n++) if (drawn[t] >> n & 1) mains[t][k++] = n;
+}
+static void make_others(int t) {
+    while (OZ && __builtin_popcountll(extra[t]) < 3) { u64 bit = 1ull << below(N); if (!(drawn[t] & bit)) extra[t] |= bit; }
+}
 static void make_history(i64 number) {
     state = (2 * (u64)number + OZ) * 0xD1342543DE82EF95ull;
-    EACH(t, T) {
-        drawn[t] = extra[t] = 0;
-        for (int k = 0; k < D;) { int n = below(N); if (!(drawn[t] >> n & 1)) { drawn[t] |= 1ull << n; order[t][k++] = n; } }
-        for (int n = 0, k = 0; n < N; n++) if (drawn[t] >> n & 1) mains[t][k++] = n;
-    }
-    if (OZ) EACH(t, T) while (__builtin_popcountll(extra[t]) < 3) { u64 bit = 1ull << below(N); if (!(drawn[t] & bit)) extra[t] |= bit; }
+    /* the first part: every draw's mains, then every draw's supplementaries; past it, one whole draw after another */
+    EACH(t, B) make_mains(t);
+    EACH(t, B) make_others(t);
+    for (int t = B; t < T; t++) { make_mains(t); make_others(t); }
 }
 
 /* ---- pairings. from[k of b] = i of a. way: 0 least distance, 1 least squares, 2 order drawn, 3 greatest distance ---- */
@@ -258,8 +271,10 @@ static void whole_walk(int with_worst) {
     }
 }
 
-/* The scoreboard, the followers, and the history's totals; one line of the summary. */
-static void totals(i64 number, int with_worst, int say) {
+/* The scoreboard, the followers, and the history's totals; one line of the summary, or the totals as they stood after each
+   last draw from the end of the first part on, counted. */
+static int stood[22][MAXF][MAXV];
+static void totals(i64 number, int with_worst, int say, int later) {
     static int sum[6][MAXM];
     int got[4] = {0}, last[4] = {0}, one = 0, same = 0;
     memset(sum, 0, sizeof sum);
@@ -279,6 +294,13 @@ static void totals(i64 number, int with_worst, int say) {
         EACH(m, M) EACH(q, 3) { sum[2 * q][m] += hit[q][m][t]; sum[2 * q + 1][m] += pts[q][m][t]; }
         int m = __builtin_popcountll(drawn[t - 1] & drawn[t]), p = points(m, __builtin_popcountll(drawn[t - 1] & extra[t]));
         last[0] += m; last[1] += p; last[2] += t >= 56 ? m : 0; last[3] += t >= 56 ? p : 0;
+        if (later && t >= B - 1) {
+            int v[22] = {-1, -1, 1 << 30, 1 << 30, got[0], got[1], got[2], got[3], last[0], last[1], last[2], last[3], one, same};
+            EACH(m, M) EACH(z, 2) { if (sum[z][m] > v[z]) v[z] = sum[z][m]; if (sum[z][m] < v[2 + z]) v[2 + z] = sum[z][m]; }
+            EACH(q, 4) { v[14 + 2 * q] = 1 << 30; v[15 + 2 * q] = -1; EACH(m, M) { int s = sum[2 + q][m];
+                if (s < v[14 + 2 * q]) v[14 + 2 * q] = s; if (s > v[15 + 2 * q]) v[15 + 2 * q] = s; } }
+            EACH(q, with_worst ? 22 : 14) { if (v[q] < 0 || v[q] >= MAXV) { fprintf(stderr, "a total past MAXV\n"); exit(1); } stood[q][t - B + 1][v[q]]++; }
+        }
     }
     if (!say) return;
     int low[6], high[6];
@@ -329,9 +351,11 @@ static FILE *file_named(const char *name, const char *ending) {
 
 int main(int argc, char **argv) {
     if (argc < 6) { fprintf(stderr, "see the top of av_fair.c\n"); return 2; }
-    OZ = argv[1][0] == 'O'; N = OZ ? 47 : 35; T = OZ ? 241 : 454;
+    OZ = argv[1][0] == 'O'; N = OZ ? 47 : 35; B = OZ ? 241 : 454;
     i64 first = atoll(argv[2]), last = atoll(argv[3]), worst_to = atoll(argv[4]);
-    int say = argv[5][0] == 'S';
+    int say = argv[5][0] == 'S', later = argv[5][0] == 'L', further = later ? atoi(argv[6]) : 0;
+    if (further < 0 || further >= MAXF || B + further > MAXT) { fprintf(stderr, "too many draws further\n"); return 2; }
+    T = B + further;
     for (int r = 1; r < N; r++) { int c = (N + r - 1) / r; if ((N + c - 1) / c == r) { RR[NL] = r; CC[NL++] = c; } }
     M = NL * 50;
     EACH(L, NL) EACH(j, N) {
@@ -339,7 +363,7 @@ int main(int argc, char **argv) {
         kind[L][ends][j] = 1;
         for (int e = N; e < R * C; e++) if (abs(e / C - r) <= 1 && abs(e % C - c) <= 1) kind[L][3][j] = 1;
     }
-    if (!say) {
+    if (!say && !later) {
         f_links = file_named(argv[6], ".links"); f_lands = file_named(argv[6], ".lands");
         f_sets = file_named(argv[6], ".sets"); f_follow = file_named(argv[6], ".follow");
     }
@@ -349,10 +373,11 @@ int main(int argc, char **argv) {
         memset(now_at, 0, sizeof now_at); memset(now_off, 0, sizeof now_off);
         make_history(h);
         whole_walk(with_worst);
-        totals(h, with_worst, say);
+        totals(h, with_worst, say, later);
         add_places();
     }
-    if (say) { say_places(); printf("END\n"); }
+    if (later) EACH(q, 22) EACH(f, further + 1) EACH(v, MAXV) if (stood[q][f][v]) printf("COUNT,%d,%d,%d,%d\n", q, f, v, stood[q][f][v]);
+    if (say || later) { say_places(); printf("END\n"); }
     else { fclose(f_links); fclose(f_lands); fclose(f_sets); fclose(f_follow); }
     return 0;
 }

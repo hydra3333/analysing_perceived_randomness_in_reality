@@ -27,17 +27,16 @@ import db_lists
 import db_query
 import db_save
 import db_session
-import db_status
 import db_writer
 import file_form
-from db_fixtures import DatabaseCase, printed
+from db_fixtures import DatabaseCase, printed, small_database
 
 AV = af.REPOSITORY_ROOT / 'DB' / 'AV'
 NEW_FILES = tuple(f'DB/AV/{name}' for name in (
     'AV_README.md', 'AV_RUN.bat', 'av_chance.py', 'av_checks.sql', 'av_database.py', 'av_definition.sql', 'av_games.py',
     'av_invented.py', 'av_page.txt', 'av_report.py', 'av_rules.py', 'av_run.py', 'av_walk.py', 'chance_OZLOTTO.csv',
-    'chance_POWERBALL.csv')) + tuple(f'tests/{name}' for name in ('av_fixtures.py', 'test_av_rules.py', 'test_av_walk.py',
-                                                                  'test_av_database.py'))
+    'chance_OZLOTTO_by_length.csv', 'chance_POWERBALL.csv', 'chance_POWERBALL_by_length.csv')) + tuple(
+        f'tests/{name}' for name in ('av_fixtures.py', 'test_av_rules.py', 'test_av_walk.py', 'test_av_database.py'))
 # A fault for each check: what it must find once this SQL has been run on a sound database.
 FAULTS = {
     'the_run_is_the_study': "UPDATE run SET run_kind = 'REAL'",             # the tests' game ends before the study's
@@ -102,6 +101,9 @@ LET_BY = (
     ('a_goal_is_in_the_box_it_wants', "UPDATE landing SET lnd_wanted = NULL WHERE lnd_wanted = 1 AND lnd_cmb_id = (SELECT min(cmb_id) FROM "
                                       "combination JOIN layout ON lay_id = cmb_lay_id WHERE lay_empty > 0)"),
     ('a_goal_is_in_the_box_it_wants', 'UPDATE landing SET lnd_given = 99 WHERE lnd_cmb_id = 0 AND lnd_given = 1'),
+    ('chances_are_counted_from_the_invented_histories', "UPDATE luck SET luk_times = luk_times - 1 WHERE luk_total = 'best_points' AND "
+                                                        "luk_value = 60"),
+    ('chances_are_counted_from_the_invented_histories', "DELETE FROM luck WHERE luk_total = 'last_hits'"),
     ('the_run_is_the_study', 'DELETE FROM combination WHERE cmb_id = 499'))
 
 
@@ -276,24 +278,60 @@ class TheCommand(DatabaseCase):
                                      [(draw, order, number) for order, number in enumerate(seven, 1)])
             database.commit()
 
-    def test_real_draws_are_read_through_the_fixed_last_draw_and_no_further_and_the_database_is_not_changed(self):
+    def test_every_draw_there_is_is_read_and_the_database_is_not_changed(self):
         game = av_games.GAMES['POWERBALL']
+        for further in (0, 5, 104):
+            self.fill(game.last + further)
+            before = self.path.read_bytes()
+            source, said = printed(av_run.real_source, game, self.made)
+            self.assertEqual((source.game.last, len(source.mains), source.kind, source.name, source.words),
+                             (game.last + further, 61 + further, 'REAL', f'd{game.last + further}', self.path.name))
+            self.assertIn(f'whether this tree has later draws than {self.path.name}: not checked', said, 'the tests\' tree has no results')
+            self.assertEqual(self.path.read_bytes(), before)
         self.fill(game.last + 5)
-        before = self.path.read_bytes()
-        first = av_run.real_source(game, self.made)
-        self.assertEqual((len(first.mains), first.kind, first.name, first.words), (61, 'REAL', f'd{game.last}', self.path.name))
-        self.assertEqual(self.path.read_bytes(), before)
-        self.fill(game.last + 5, {game.last + 1: [1, 2, 3, 4, 5, 6, 7]})
-        self.assertEqual(av_run.real_source(game, self.made).sha256, first.sha256, 'a later draw changes nothing')
-        self.fill(game.last + 5, {game.last: [1, 2, 3, 4, 5, 6, 7]})
-        self.assertNotEqual(av_run.real_source(game, self.made).sha256, first.sha256)
-        # nor is the tree's own results file looked at, which goes on past the study's last draw
-        with mock.patch.object(db_status, 'status_lines', side_effect=AssertionError), mock.patch.object(
-                db_status, 'reports_notice', side_effect=AssertionError):
-            av_run.real_source(game, self.made)
-        self.fill(game.last - 1)
-        with self.assertRaisesRegex(av_run.NotRun, f'draw {game.last} has 0 numbers of the role MAIN'):
-            av_run.real_source(game, self.made)
+        first = printed(av_run.real_source, game, self.made)[0]
+        self.fill(game.last + 5, {game.last + 5: [1, 2, 3, 4, 5, 6, 7]})
+        self.assertNotEqual(printed(av_run.real_source, game, self.made)[0].sha256, first.sha256, 'the newest draw is among them')
+        for last in (game.last - 1, game.last + 105):
+            self.fill(last)
+            with self.assertRaisesRegex(av_run.NotRun, f'its last draw is {last}. What luck gives has been worked out for runs that '
+                                                       f'end at any draw from {game.last} to {game.last + 104}'):
+                printed(av_run.real_source, game, self.made)
+        self.fill(game.last + 5)
+        with contextlib.closing(sqlite3.connect(self.path)) as database:
+            database.execute('DELETE FROM drawn_number WHERE dnm_drw_number = ? AND dnm_drawn_order = 3', (game.last + 2,))
+            database.commit()
+        with self.assertRaisesRegex(av_run.NotRun, f'draw {game.last + 2} has 6 numbers of the role MAIN'):
+            printed(av_run.real_source, game, self.made)
+
+    def test_no_draw_is_left_out_unsaid(self):
+        """The database that goes furthest is taken, whatever its stamp; and one that the tree's results go past is not used."""
+        game = av_games.GAMES['POWERBALL']
+        self.fill(game.last + 2)
+        further = self.db / f'DB_POWERBALL_d{game.last + 2}_20250101_000000000.sqlite'
+        self.path.rename(further)
+        self.path = small_database(self.db, 'POWERBALL', game.last, '20991231_000000000')
+        self.fill(game.last)
+        self.assertEqual(printed(av_run.real_source, game, self.made)[0].words, further.name, 'not the later stamp, of an older build')
+        with mock.patch.object(av_run, 'results_on_file', return_value=mock.Mock(last_draw=game.last + 2)):
+            self.assertEqual(printed(av_run.real_source, game, self.made)[0].game.last, game.last + 2)
+        with mock.patch.object(av_run, 'results_on_file', return_value=mock.Mock(last_draw=game.last + 3)):
+            code, said = printed(av_run.main, ['REAL', '--game', 'POWERBALL'], self.made)
+        self.assertEqual((code, 'Run DB_BUILD.bat POWERBALL first, then this again' in ' '.join(said.split())), (2, True), said)
+        self.assertEqual(list(self.db.glob('AV_*')), [], 'nothing is made of a run that would leave draws out')
+
+    def test_a_run_past_the_first_last_draws_is_whole_and_says_what_it_is(self):
+        """A database and report of a longer game: every check passes, and the report says first run or update."""
+        game = av_games.GAMES['OZLOTTO'].through(av_games.GAMES['OZLOTTO'].last + 9)
+        path = av_database.make(af.source(game), self.db, 'COST', say=lambda line: None)
+        facts = av_report.facts_of(path)
+        self.assertEqual((facts['targets'], facts['followed'], facts['run']['run_last_draw']), (64, 14, game.last))
+        law = av_chance.fair_law(game, 'hits', 64)
+        self.assertEqual(facts['one']['hits']['cutoff'], av_chance.law_cutoff(law, .05)[0], 'luck over just as many draws')
+        words = ' '.join(av_report.text_of_report([facts]).split())
+        self.assertIn('The question is answered once, by the FIRST run of both games on real draws. A run made later, with more draws, '
+                      'is an update of it and not a new test', words)
+        self.assertIn(f'forecasts for draws 1480 to {game.last}.', words)
 
     def test_it_makes_a_new_database_and_the_report_each_time_and_says_what_can_go(self):
         code, said = printed(av_run.main, ['invented', '3', '--game', 'powerball', '--worst', 'density'], self.made)

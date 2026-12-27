@@ -55,9 +55,16 @@ class Stream:
 
 
 def history(game, number: int) -> tuple:
-    """One invented history: (mains, supplementaries), a list each, a draw's an inner list; the supplementaries' are
-    empty for Powerball. Every draw's mains are made first, then every draw's supplementaries. For example
-    ([[20, 3, 31, 7, 12, 1, 28], ...], [[], ...])."""
-    stream = Stream(game, number)
-    mains = [stream.different(av_games.SEVEN, game.numbers) for _ in range(game.draws)]
-    return mains, [stream.different(game.supplementaries, game.numbers, seven) for seven in mains]
+    """One invented history, over a game's draws: (mains, supplementaries), a list each, a draw's an inner list; the
+    supplementaries' are empty for Powerball. For example ([[20, 3, 31, 7, 12, 1, 28], ...], [[], ...]).
+
+    To the last draw of av_games.GAMES every draw's mains are made first, then every draw's supplementaries; past it
+    each draw is made whole, one after another. So a longer history begins with the shorter one, draw for draw.
+    """
+    stream, first_part = Stream(game, number), min(game.draws, av_games.GAMES[game.id].draws)
+    mains = [stream.different(av_games.SEVEN, game.numbers) for _ in range(first_part)]
+    others = [stream.different(game.supplementaries, game.numbers, seven) for seven in mains]
+    for _ in range(game.draws - first_part):
+        mains.append(stream.different(av_games.SEVEN, game.numbers))
+        others.append(stream.different(game.supplementaries, game.numbers, mains[-1]))
+    return mains, others

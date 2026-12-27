@@ -24,7 +24,13 @@ AV_RUN.bat REAL
 | `--game POWERBALL` or `OZLOTTO` | one game alone. The answer then says PENDING, because its rule is for the two together |
 | `--worst assignment`, `density` or `off` | which rule of WORST is shown first (`assignment`, that is by cost, if you say nothing), or none |
 
-- **It is run by hand only.** The last draws are fixed at 1597 and 1714, so running it again gives the same answer.
+- **It is run by hand only, whenever you like, and `REAL` takes every draw there is:** from 1144 (Powerball) and 1474
+  (Oz Lotto) to the last one in the results database of each game that goes furthest. If your tree's results go further
+  still, it makes nothing and says so: run `DB_BUILD.bat` first, which takes them in.
+- **The first real run answers the main question. Later runs are updates,** laid beside luck in the same way, and no new
+  test: nearly all their draws are the same.
+- **What luck gives is worked out for every last draw from 1597 to 1701 and from 1714 to 1818,** about two years. Past
+  that it says so and stops, until the files by length are made longer.
 - **It takes one to two minutes** (measured in the cloud, both games: 53 to 103 seconds, as busy as it was). Each run
   shows its own times, part by part: pairing, settling, WORST by each rule and the rest. Work that two parts share is
   counted once.
@@ -32,7 +38,8 @@ AV_RUN.bat REAL
   `AV_POWERBALL_INVENTED_1_<date>_<time>.sqlite`: about 150 MB for both games. They go into every backup of the tree
   while they are there. Delete the ones you no longer want.
 - **The report is made afresh each time** in the `DB` folder: `AV_REPORT_REAL.html` or `AV_REPORT_INVENTED.html`, to
-  open in a browser, and the same in short as `.txt`. Neither goes into Git. The page holds the draws.
+  open in a browser, and the same in short as `.txt`. Its part 11 ranks every combination's TOP and WORSTs together, by
+  points and by hits; that describes, and raises no claim. Neither goes into Git. The page holds the draws.
 - **Nothing is written into `DB\AV` itself.** This folder is installed with the database software and is part of its
   approval, so anything left here would look like changed software.
 
@@ -65,6 +72,7 @@ DB_OPEN.bat AV_POWERBALL_d1597_<date>_<time>.sqlite
 | `av_walk.py`, `av_games.py` | every combination at every draw, the scores, the two followers; the games' ranges and points |
 | `av_invented.py` | invented fair histories, each made again exactly from its number |
 | `chance_POWERBALL.csv`, `chance_OZLOTTO.csv` | what 9,999 invented fair histories gave (WORST: the first 999): what every result is laid beside. No real draw is in them |
+| `chance_POWERBALL_by_length.csv`, `chance_OZLOTTO_by_length.csv` | the same histories gone on with for 104 more draws: how many had each total after each last draw, so that a run is laid beside luck over just as many draws as it has |
 | `av_chance.py` | reads those files, and no others: each is held to its agreed SHA-256; works out the chances |
 | `av_definition.sql`, `av_checks.sql`, `av_database.py` | the database, the checks every one must pass, and the program that makes it |
 | `av_report.py`, `av_page.txt` | the report |
