@@ -12,7 +12,9 @@ body{font-family:"Segoe UI",Arial,sans-serif;margin:18px;background:#FFFFFF;colo
    can move the movie. */
 #all{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}#controls{flex:none;width:480px}#screen{flex:none}
 #posv{height:26px;line-height:26px;font-size:18px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
-canvas{display:block}#boards{display:flex;align-items:center}.name{text-align:center;color:#555555}
+canvas{display:block}.line{display:flex;align-items:center;justify-content:center;gap:10px}
+/* Eight in two rows: both rows are drawn in towards the line between them, to keep them in the middle of the eye. */
+.two #line1{align-items:flex-end}.two #line2{align-items:flex-start}.name{text-align:center;color:#555555}
 /* Five in a row: the notes go beside the settings, and the movies underneath, across the window. */
 #all.row5{display:block}.row5 #controls{display:flex;gap:24px;width:944px}.row5 #settings{flex:none;width:480px}.row5 .small{max-width:none}
 #play{width:70px}
@@ -37,6 +39,7 @@ input[type=number]{width:78px}button{padding:4px 10px}textarea{width:420px;heigh
 <label for="mid">In-between frames</label><input type="range" id="mid" min="0" max="30" value="10"><span id="midv"></span>
 <label for="hold">Extra hold on each draw</label><input type="range" id="hold" min="0" max="20" value="3"><span id="holdv"></span>
 <label for="pct">PERCENT_FILL</label><input type="range" id="pct" min="0" max="100" step="5" value="50"><span id="pctv"></span>
+<label for="big">Size of the picture</label><input type="range" id="big" min="30" max="100" step="5" value="100"><span id="bigv"></span>
 <span>Time for one draw</span><span id="pace"></span><span></span>
 <label for="pos">Draw</label><input type="range" id="pos" step="1"><span></span>
 </div>
@@ -51,14 +54,14 @@ input[type=number]{width:78px}button{padding:4px 10px}textarea{width:420px;heigh
 </div>
 <div id="screen">
 <div id="posv"></div>
-<div id="boards"></div>
+<div class="line" id="line1"></div><div class="line" id="line2"></div>
 <p class="small">When one draw's number stands alone above, the picture is that draw. The movement from one draw to the next is drawn in, to help the eye.</p>
 </div>
 </div>
 <script>
 const GIVEN=/*THE DRAWS*/null;
-const $=i=>document.getElementById(i),R=Math.SQRT1_2,K=.07,MARGIN=.16,M=1,P=10,MESH=16,TOP=GIVEN.numbers,EACH=GIVEN.drawn;
-let ROWS,COLS,U,F=[],D=[],pair=[],boards=[],at=0,sub=0,held=0,on=false,last=0,lo=0,hi=0;
+const $=i=>document.getElementById(i),R=Math.SQRT1_2,K=.07,MARGIN=.16,P=10,MESH=16,TOP=GIVEN.numbers,EACH=GIVEN.drawn;
+let M=1,ROWS,COLS,U,F=[],D=[],pair=[],boards=[],at=0,sub=0,held=0,on=false,last=0,lo=0,hi=0;
 const tiny=document.createElement('canvas'),real=()=>$('show').value==='real';
 
 function chance(seed){let a=(seed*2654435761+TOP)>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
@@ -84,13 +87,17 @@ $('from').value=p;$('to').value=q;lo=p-a;hi=q-a;$('pos').min=lo;$('pos').max=hi;
 // A board is one layout with its own places and pairing; every board shows the same draw at the same moment. use() makes
 // one of them the board that the functions below work on.
 function use(b){({ROWS,COLS,F,pair}=b)}
-function layout(){const five=$('lay').value==='row';boards=(five?MIDDLE:[$('lay').value]).map((shape,i)=>{const [ROWS,COLS]=shape.split('x').map(Number);
+// lines: the boards of the first line, and of the second if there are eight. M is the room round a layout, in boxes.
+function lines(){return boards.length>5?[boards.slice(0,4),boards.slice(4)]:[boards]}
+function layout(){const five=$('lay').value==='row';M=$('lay').value==='two'?.5:1;boards=(five?MIDDLE:$('lay').value==='two'?EIGHT:[$('lay').value]).map((shape,i)=>{const [ROWS,COLS]=shape.split('x').map(Number);
 return {shape,ROWS,COLS,pair:[],F:D.map(d=>d.slice(1).map(n=>[(n-1)%COLS+.5,Math.floor((n-1)/COLS)+.5])),cv:$('mv'+(i||''))}});
-$('all').className=five?'row5':'';for(let i=0;i<5;i++)$('mv'+(i||'')).parentNode.style.display=boards[i]?'':'none';
-boards.forEach(b=>b.cv.previousSibling.textContent=b.shape);at=Math.min(hi,Math.max(lo,at));sub=0;held=0;size();draw()}
-function size(){const wide=boards.reduce((s,b)=>s+b.COLS+2*M,0),high=Math.max(...boards.map(b=>b.ROWS+2*M)),five=boards.length>1;
-const W=five?window.innerWidth-60:640,H=five?window.innerHeight-$('controls').offsetHeight-150:640;
-U=Math.max(five?20:14,Math.min(56,Math.floor(W/wide),Math.floor(H/high)));$('screen').style.width=Math.max(430,wide*U)+'px'}
+$('all').className=five?'row5':boards.length>5?'two':'';for(let i=0;i<8;i++)$('mv'+(i||'')).parentNode.style.display=boards[i]?'':'none';
+lines().forEach((l,i)=>l.forEach(b=>$('line'+(i+1)).append(b.cv.parentNode)));boards.forEach(b=>b.cv.previousSibling.textContent=b.shape);at=Math.min(hi,Math.max(lo,at));sub=0;held=0;size();draw()}
+// The box, in screen pixels: the largest that fits the room there is, then the owner's own choice of size.
+function size(){const wide=Math.max(...lines().map(l=>l.reduce((s,b)=>s+b.COLS+2*M,0))),high=lines().reduce((s,l)=>s+Math.max(...l.map(b=>b.ROWS+2*M)),0);
+const n=boards.length,beside=window.innerWidth-640,W=n===1?640:n===5?window.innerWidth-100:beside>500?beside:window.innerWidth-100;
+const H=n===1?640:n===5?window.innerHeight-$('controls').offsetHeight-150:window.innerHeight-190;
+const fits=Math.max(14,Math.min(56,Math.floor(W/wide),Math.floor(H/high)));U=Math.max(7,Math.round(fits*$('big').value/100));$('screen').style.width=Math.max(430,wide*U+40)+'px'}
 function unpair(){boards.forEach(b=>b.pair=[]);use(boards[0]);draw()}
 function spots(){if(!sub||at>=hi)return F[at];if(!pair[at])pair[at]=match(F[at],F[at+1]);const t=sub/(+$('mid').value+1);
 return F[at].map((c,i)=>{const e=F[at+1][pair[at][i]];return[c[0]+(e[0]-c[0])*t,c[1]+(e[1]-c[1])*t]})}
@@ -123,7 +130,7 @@ if($('cir').checked){shade(c);x.imageSmoothingEnabled=false;x.drawImage(tiny,0,0
 if(line){x.setTransform(s,0,0,s,M*s,M*s);x.lineWidth=Math.max(.045,1.2/U);x.lineJoin='round';x.strokeStyle='#D85A30';x.stroke(line)}}
 function draw(){for(const b of [...boards].reverse()){use(b);paint(b.cv)}
 $('pos').value=at;$('posv').textContent='Draw '+D[at][0]+(sub?', moving to '+D[at+1][0]+' ('+sub+' of '+$('mid').value+')':'');$('play').textContent=on?'Pause':'Play';
-$('fpsv').textContent=$('fps').value;$('midv').textContent=$('mid').value;$('holdv').textContent=$('hold').value+' frames';$('pctv').textContent=$('pct').value+'%';
+$('fpsv').textContent=$('fps').value;$('midv').textContent=$('mid').value;$('holdv').textContent=$('hold').value+' frames';$('pctv').textContent=$('pct').value+'%';$('bigv').textContent=$('big').value+'%';
 $('pace').textContent=((+$('mid').value+1+ +$('hold').value)/$('fps').value).toFixed(2)+' seconds'}
 function where(){return sub?'between '+D[at][0]+' and '+D[at+1][0]+' ('+sub+' of '+$('mid').value+')':'draw '+D[at][0]}
 function step(){if(!sub&&held<+$('hold').value&&at<hi){held++;return}held=0;if(at>=hi){on=false;return}sub++;if(sub>+$('mid').value){sub=0;at++}}
@@ -140,13 +147,14 @@ $('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObje
 for(const [v,t] of [['invented','Invented draws (pure chance)'],['real','Real draws']])$('show').add(new Option(t,v));
 for(const [v,t] of [['distance','least distance'],['squares','least squares'],['drawn','drawn order'],['greatest','greatest distance']])$('way').add(new Option(t,v));
 for(let r=1;r<=TOP;r++){const c=Math.ceil(TOP/r);if(Math.ceil(TOP/c)===r)$('lay').add(new Option(r+'x'+c+' (rows x columns)',r+'x'+c))}
-// The middle layout and two either side (or the middle four, were there no middle one), in a row.
+// The middle layout and two either side (or the middle four, were there no middle one), in a row; and eight in two rows of
+// four: the middle one, three before it and four after.
 const SHAPES=[...$('lay').options].map(o=>o.value),COUNT=SHAPES.length%2?5:4,MIDDLE=SHAPES.slice((SHAPES.length-COUNT)/2,(SHAPES.length+COUNT)/2);
-$('lay').add(new Option('Middle '+COUNT+' in a row','row'));$('lay').value=GIVEN.layout.join('x');
-for(let i=0;i<5;i++){const box=document.createElement('div'),name=document.createElement('div'),cv=document.createElement('canvas');name.className='name';cv.id='mv'+(i||'');
-cv.setAttribute('role','img');cv.setAttribute('aria-label','The movie');box.append(name,cv);$('boards').append(box)}
+const FROM=(SHAPES.length-1)/2-3,EIGHT=SHAPES.slice(FROM,FROM+8);$('lay').add(new Option('Middle '+COUNT+' in a row','row'));$('lay').add(new Option('Eight, in 2 rows of 4','two'));$('lay').value=GIVEN.layout.join('x');
+for(let i=0;i<8;i++){const box=document.createElement('div'),name=document.createElement('div'),cv=document.createElement('canvas');name.className='name';cv.id='mv'+(i||'');
+cv.setAttribute('role','img');cv.setAttribute('aria-label','The movie');box.append(name,cv);$('line1').append(box)}
 $('show').onchange=$('seed').onchange=()=>{on=false;at=0;load()};
-$('lay').onchange=layout;$('way').onchange=$('still').onchange=unpair;window.onresize=()=>{size();draw()};$('from').onchange=$('to').onchange=()=>{on=false;range()};$('full').onclick=()=>{on=false;all()};
+$('lay').onchange=layout;$('way').onchange=$('still').onchange=unpair;window.onresize=$('big').oninput=()=>{size();draw()};$('from').onchange=$('to').onchange=()=>{on=false;range()};$('full').onclick=()=>{on=false;all()};
 $('play').onclick=()=>{on=!on;if(on&&at>=hi){at=lo;sub=0;held=0}draw()};
 $('back').onclick=()=>go(sub?at:at-1);$('next').onclick=()=>go(at+1);$('start').onclick=()=>go(lo);$('pos').oninput=()=>go(+$('pos').value);
 $('mid').oninput=()=>{sub=0;held=0;draw()};$('fps').oninput=$('hold').oninput=$('pct').oninput=$('cir').onchange=$('blo').onchange=draw;

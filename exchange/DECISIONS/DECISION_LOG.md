@@ -33095,3 +33095,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   opened.
 - No installer, engine or database software changed; no release is needed.
 - Next numbers: EX_334 (Claude's); entry 1508; RAT-200; task T056.
+
+## 1508. STUDY MV'S VIEWER: EIGHT MATRICES IN TWO ROWS OF FOUR, AND A SIZE SLIDER (27 December 2026)
+
+- **The owner, 12:48, of the five in a row:** "That is good. my eyes have to scan tooi far left and right and unable
+  get them all into central vision at same time. I wonder if would pick 8 and have 2 rows of 4 ? yes it's uneven due
+  to having a middle one. Willing to accept a slightly smaller box if need be."
+- **Built** in `exchange/CLAUDE_WEB_TOOLS/mv_viewer/viewer_page.html`: "Eight, in 2 rows of 4" in the Layout list.
+  Powerball: 3x12, 4x9, 5x7, 6x6 over 7x5, 9x4, 12x3, 18x2. Oz Lotto: 4x12, 5x10, 6x8, 7x7 over 8x6, 10x5, 12x4, 16x3.
+  The two rows are drawn in towards the line between them. They stand beside the controls, not beneath, so that they
+  have the window's whole height.
+- **Claude's choices, his to change:** which eight (the middle one, three before it, four after; the other way round
+  would be wider), and a slider, "Size of the picture", 30 to 100 in 100, for every layout, so that he can bring them
+  all into view. On a 1920 by 950 window at full size: a box is 29 pixels for Powerball and 30 for Oz Lotto (39 and 36
+  in the row of five), and the picture about 1,140 and 1,270 wide (about 1,600 and 1,650).
+- "Middle 5 in a row" and the single matrices stay.
+- **Checks, invented draws only:** 18 of the script, 28 of the page for each game, ALL PASS. `draws_as_movies.py` is
+  not changed. The five have been seen on his Windows PC; the eight not yet.
+- **NEXT, the owner's:** as in entry 1507, with the eight.
+- No installer, engine or database software changed; no release is needed.
+- Next numbers: EX_334 (Claude's); entry 1509; RAT-200; task T056.

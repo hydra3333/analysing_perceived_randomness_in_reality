@@ -41,17 +41,21 @@ ok('ticked, every number drawn twice running stands still: '+pairs.filter(r=>r.s
 console.log('      not ticked, first layout: '+pairs.filter(r=>!r.still).slice(0,4).map(r=>r.way+' '+r.stood+' of '+r.twice).join(', '));
 const looks=await p.evaluate(()=>{const still=[],moving=[];for(const w of ['distance','squares','drawn','greatest']){$('way').value=w;$('way').onchange();go(lo+5);still.push($('mv').toDataURL());sub=5;draw();moving.push($('mv').toDataURL())}$('way').value='distance';$('way').onchange();return [new Set(still).size,new Set(moving).size]});
 ok('the picture of a real draw is the same whatever the pairing; only the movement differs',looks[0]===1&&looks[1]>1);
-// Five in a row: the right five; every circle of every board where ITS layout puts it, at real draws and between them.
-await p.setViewportSize({width:1920,height:950});await p.selectOption('#lay','row');
+// Five in a row, and eight in two rows: the right ones; every circle of every board where ITS layout puts it, at real draws
+// and between them.
+for(const [kind,names1,names2] of [['row','4x9 5x7 6x6 7x5 9x4','5x10 6x8 7x7 8x6 10x5'],['two','3x12 4x9 5x7 6x6 7x5 9x4 12x3 18x2','4x12 5x10 6x8 7x7 8x6 10x5 12x4 16x3']]){
+await p.setViewportSize({width:1920,height:950});await p.selectOption('#lay',kind);
 const five=await p.evaluate(()=>({names:boards.map(b=>b.shape).join(' '),game:GIVEN.game,low:Math.max(...boards.map(b=>b.cv.getBoundingClientRect().bottom)),right:Math.max(...boards.map(b=>b.cv.getBoundingClientRect().right))}));
-ok('the middle five, in a row and all on a 1920 by 950 window: '+five.names,five.names===(five.game==='POWERBALL'?'4x9 5x7 6x6 7x5 9x4':'5x10 6x8 7x7 8x6 10x5')&&five.low<=950&&five.right<=1920);
+ok('the right ones, all on a 1920 by 950 window: '+five.names,five.names===(five.game==='POWERBALL'?names1:names2)&&five.low<=950&&five.right<=1920);
 const right=await p.evaluate(()=>{let bad=0,seen=0,alike=0;const own=(n,c)=>[(n-1)%c+.5,Math.floor((n-1)/c)+.5],key=v=>v.map(q=>q.map(z=>z.toFixed(6)).join()).sort().join(' ');
 for(const way of ['distance','squares','drawn','greatest']){$('way').value=way;$('way').onchange();for(let k=0;k<12;k++){const moves=[];for(const s of [0,5]){at=lo+k;sub=s;draw();const t=s/(+$('mid').value+1);
 for(const b of boards){use(b);const A=D[at].slice(1).map(n=>own(n,b.COLS)),B=D[at+1].slice(1).map(n=>own(n,b.COLS)),m=match(A,B);const want=A.map((p,i)=>s?[p[0]+(B[m[i]][0]-p[0])*t,p[1]+(B[m[i]][1]-p[1])*t]:p);seen++;if(key(spots())!==key(want))bad++;
 if(s)moves.push(m.join())}}alike+=new Set(moves).size===1}}$('way').value='distance';$('way').onchange();go(lo);return [bad,seen,alike]});
 ok('each board shows the same draw in its own layout with its own movement: '+right[1]+' pictures, '+right[0]+' wrong',right[0]===0);
-await p.click('#next');await p.click('#note');const fiveNote=await p.inputValue('#notes');ok('a note names the five',fiveNote.includes('layout '+five.names+';'));
-const quick=await p.evaluate(async()=>{$('fps').value=20;on=false;$('play').click();const a=at*14+(sub?3+sub:held),t=performance.now();while(performance.now()-t<3000)await new Promise(requestAnimationFrame);const n=at*14+(sub?3+sub:held)-a;on=false;draw();return n});ok('five together still play at about 20 a second: '+quick+' steps in 3 s',quick>48&&quick<64);
+await p.click('#next');await p.click('#note');const fiveNote=await p.inputValue('#notes');ok('a note names them',fiveNote.includes('layout '+five.names+';'));
+const quick=await p.evaluate(async()=>{$('fps').value=20;on=false;$('play').click();const a=at*14+(sub?3+sub:held),t=performance.now();while(performance.now()-t<3000)await new Promise(requestAnimationFrame);const n=at*14+(sub?3+sub:held)-a;on=false;draw();return n});ok('together they still play at about 20 a second: '+quick+' steps in 3 s',quick>48&&quick<64)}
+const big=await p.evaluate(()=>{const w=()=>$('screen').getBoundingClientRect().width,out=[w()];for(const v of [70,30,100]){$('big').value=v;$('big').oninput();out.push(w())}return out});
+ok('the size of the picture can be made smaller and comes back: widths '+big.map(Math.round).join(', '),big[1]<big[0]*.8&&big[2]<big[1]&&big[3]===big[0]);
 await p.selectOption('#lay',await p.evaluate(()=>GIVEN.layout.join('x')));await p.setViewportSize({width:1280,height:820});
 const lays=await p.evaluate(()=>[...$('lay').options].map(o=>o.value));let drawn=0;for(const l of lays){await p.selectOption('#lay',l);drawn+=await p.evaluate(()=>{sub=5;draw();return boards.every(({cv:c})=>c.width>0&&c.offsetParent&&c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0))})}ok('every layout draws: '+lays.join(' '),drawn===lays.length);
 await p.selectOption('#lay',await p.evaluate(()=>GIVEN.layout.join('x')));await p.selectOption('#show','real');await p.evaluate(()=>go(lo+3));await p.screenshot({path:process.argv[3]});

@@ -11,17 +11,22 @@ PASS: a last draw beyond the page is brought back to 1446
 PASS: a note: [REAL Powerball, draw 1247; watching 1144 to 1446; layout 7x5; 60 a second, 10 in-between, hold 3, fill 50%; circles blobs; pairing least distance, repeats stand still] a face in the clouds
 PASS: the notes save as MV_notes_POWERBALL_1144_to_1446.txt
 PASS: the notes are still there after a reload
-PASS: the movie stays in one place while it plays: 3360 steps looked at, 0 other places seen
+PASS: the movie stays in one place while it plays: 3640 steps looked at, 0 other places seen
 PASS: with circles and blobs both off, the drawn boxes are coloured
 PASS: every rule of pairing gives the best there is: 24 settings, 25 pairs of draws each
 PASS: ticked, every number drawn twice running stands still: 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46
       not ticked, first layout: distance 45 of 46, squares 26 of 46, greatest 0 of 46, drawn 6 of 46
 PASS: the picture of a real draw is the same whatever the pairing; only the movement differs
-PASS: the middle five, in a row and all on a 1920 by 950 window: 4x9 5x7 6x6 7x5 9x4
+PASS: the right ones, all on a 1920 by 950 window: 4x9 5x7 6x6 7x5 9x4
 PASS: each board shows the same draw in its own layout with its own movement: 480 pictures, 0 wrong
-PASS: a note names the five
-PASS: five together still play at about 20 a second: 61 steps in 3 s
-PASS: every layout draws: 1x35 2x18 3x12 4x9 5x7 6x6 7x5 9x4 12x3 18x2 35x1 row
+PASS: a note names them
+PASS: together they still play at about 20 a second: 61 steps in 3 s
+PASS: the right ones, all on a 1920 by 950 window: 3x12 4x9 5x7 6x6 7x5 9x4 12x3 18x2
+PASS: each board shows the same draw in its own layout with its own movement: 768 pictures, 0 wrong
+PASS: a note names them
+PASS: together they still play at about 20 a second: 57 steps in 3 s
+PASS: the size of the picture can be made smaller and comes back: widths 1142, 800, 430, 1142
+PASS: every layout draws: 1x35 2x18 3x12 4x9 5x7 6x6 7x5 9x4 12x3 18x2 35x1 row two
 PASS: no fault, and nothing asked of the network
 ALL PASS
 == OZLOTTO
@@ -37,16 +42,21 @@ PASS: a last draw beyond the page is brought back to 1634
 PASS: a note: [REAL Oz Lotto, draw 1577; watching 1474 to 1634; layout 7x7; 60 a second, 10 in-between, hold 3, fill 50%; circles blobs; pairing least distance, repeats stand still] a face in the clouds
 PASS: the notes save as MV_notes_OZLOTTO_1474_to_1634.txt
 PASS: the notes are still there after a reload
-PASS: the movie stays in one place while it plays: 3920 steps looked at, 0 other places seen
+PASS: the movie stays in one place while it plays: 4200 steps looked at, 0 other places seen
 PASS: with circles and blobs both off, the drawn boxes are coloured
 PASS: every rule of pairing gives the best there is: 24 settings, 25 pairs of draws each
 PASS: ticked, every number drawn twice running stands still: 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19
       not ticked, first layout: distance 17 of 19, squares 10 of 19, greatest 0 of 19, drawn 5 of 19
 PASS: the picture of a real draw is the same whatever the pairing; only the movement differs
-PASS: the middle five, in a row and all on a 1920 by 950 window: 5x10 6x8 7x7 8x6 10x5
+PASS: the right ones, all on a 1920 by 950 window: 5x10 6x8 7x7 8x6 10x5
 PASS: each board shows the same draw in its own layout with its own movement: 480 pictures, 0 wrong
-PASS: a note names the five
-PASS: five together still play at about 20 a second: 61 steps in 3 s
-PASS: every layout draws: 1x47 2x24 3x16 4x12 5x10 6x8 7x7 8x6 10x5 12x4 16x3 24x2 47x1 row
+PASS: a note names them
+PASS: together they still play at about 20 a second: 61 steps in 3 s
+PASS: the right ones, all on a 1920 by 950 window: 4x12 5x10 6x8 7x7 8x6 10x5 12x4 16x3
+PASS: each board shows the same draw in its own layout with its own movement: 768 pictures, 0 wrong
+PASS: a note names them
+PASS: together they still play at about 20 a second: 59 steps in 3 s
+PASS: the size of the picture can be made smaller and comes back: widths 1270, 901, 430, 1270
+PASS: every layout draws: 1x47 2x24 3x16 4x12 5x10 6x8 7x7 8x6 10x5 12x4 16x3 24x2 47x1 row two
 PASS: no fault, and nothing asked of the network
 ALL PASS
