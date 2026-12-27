@@ -1,0 +1,25 @@
+POWERBALL forecasts 448 LEADER 398
+points match evaluator, mean 36335/61132 = 0.594369561 total 266.278 wins 193.423
+hits 448 smallest total with upper tail <= .05 662 tail at cut/one lower 0.046303 0.051224
+hits 398 smallest total with upper tail <= .05 590 tail at cut/one lower 0.046482 0.051728
+points 448 smallest total with upper tail <= .05 296 tail at cut/one lower 0.049795 0.05568
+points 398 smallest total with upper tail <= .05 265 tail at cut/one lower 0.047604 0.053628
+OZLOTTO forecasts 235 LEADER 185
+points match evaluator, mean 1631644/62891499 = 0.025943792 total 6.097 wins 4.669
+four mains reciprocal 181.8725
+hits 235 smallest total with upper tail <= .05 268 tail at cut/one lower 0.048439 0.056214
+hits 185 smallest total with upper tail <= .05 214 tail at cut/one lower 0.043335 0.051401
+points 235 smallest total with upper tail <= .05 12 tail at cut/one lower 0.048565 0.081443
+points 185 smallest total with upper tail <= .05 11 tail at cut/one lower 0.028707 0.052623
+2D vs 3D reversal (five more repeats 31..35 held) (1, 5) (7, 21) direct/swapped [7.071068 7.162278 7.476613 7.43973 ]
+strict loss 0 0 wrap 1 stop, x 3 [20, 18, 22, 1, 25, 19, 23] [21, 9, 8, 29, 5, 31, 2]
+C set [3, 4, 5, 10, 25, 32, 35] true cost 3.414213562 optimal example [3, 4, 5, 9, 25, 32, 35] cost 3.408924254
+C first two destinations: [2, 6]
+movie first two destinations: 2 6
+movie first two destinations: 6 2
+Synthetic edited DB, declared 1144..1145, actual page IDs: [1144, 1145, 1147]
+Oz, forecast 51. All 600 component masks unchanged. Zero-based winning indices within edge.
+hits wrap 184 184 leader forecast changed False
+hits stop 200 200 leader forecast changed False
+points wrap 165 121 leader forecast changed True
+points stop 229 150 leader forecast changed True
