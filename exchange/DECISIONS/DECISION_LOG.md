@@ -33361,3 +33361,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - NO REAL DRAW HAS BEEN USED. Nothing is built or authorised.
 - **NEXT, the owner's:** decisions A, B, E, F, G, H, J and K. Then H-1 v144, at his GO for step 1.
 - Next numbers: EX_334 (Claude's); entry 1519; RAT-200; task T056.
+
+## 1519. AVERAGE VECTORS: THE OWNER APPROVES v0.5, WITH GO FOR STEP 1 (27 December 2026)
+
+- **20:53:** "good. before we agree on "Include WORST in the comparison with chance ..." I wonder what the cost is (eg
+  tokens, will I run out of a week's worth on a PRO plan now ?) ?" Claude: running a program costs no tokens, waiting
+  on it a little, building step 1 far more; WORST is a side question and does not need all 9,999.
+- **20:56:** "nearly. estimated how long would the 1,999 calcs and the 9,999 calcs take on my 3900X or on my i4670 ?
+  the i4670 can run overnight.  I'm tempted to ask is 1,000 useful too." Claude's estimates, both games, plain and
+  with WORST on 999: the 3900X 6 and 9 minutes, the i5-4670 25 and 40, the cloud 40 and 60; they need Claude's C
+  program, which has not been shown to run on Windows. 1,000 is useful; the cloud is recommended.
+- **21:06:** "ok yes to your recommendation (999  in your cloud) assuming you can checkpoint reasonably regularly and
+  can resume from a checkpoint  if need be ? if you still need a 9,999 for "The two main tests keep all 9,999" then is
+  it moot and we need the 9,999 or is that different somehow ?"
+- **READ BY CLAUDE, and told to him at once, as YES to A, B, E, F, G, H, J and K** of proposal v0.5, K having been the
+  one he held back; B is **GO FOR STEP 1: build and test on invented draws only.** He was asked to say if he meant K
+  alone.
+- **K: WORST is worked out for the first 999 histories.** All 9,999 are run for the main tests, the cheap part (0.4
+  seconds each); WORST is an extra 2.2 seconds a history. The run is saved batch by batch and goes on from the last
+  whole batch: each history depends on its own number alone.
+- **THE LISTS v0.7:** `exchange/Future_Methods_Plan_And_Lists_v0_7_20261227.md`: AV and AV-EDGE are on "studies to
+  perform" (twelve now); no method family from AV is on any list.
+- **NOT AUTHORISED:** the run on real draws; any install, approval or release; any method family.
+- **NEXT, Claude's:** the build, committed part by part; H-1 v144; then the reviewer reads the whole; then the owner's
+  preview.
+- Next numbers: EX_334 (Claude's); entry 1520; RAT-200; task T056.

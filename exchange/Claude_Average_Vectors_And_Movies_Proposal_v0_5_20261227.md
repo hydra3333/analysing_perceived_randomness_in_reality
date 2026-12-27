@@ -5,8 +5,10 @@ the reviewer passed on conditions; every condition is met here (section 11), and
 round on the design. New since v0.4: LOWEST is kept, WORST is added at the owner's wish (2.6), section 5 is corrected,
 and the evidence rules of 4.5 and 6.1 are tightened.
 
-**Status: a proposal. NO REAL DRAW HAS BEEN USED for it,** and nothing is authorised by it. Written under Opus 5.6;
-Fable is still out.
+**Status: APPROVED by the owner on 27 December 2026, 21:06 (entry 1519): A, B, E, F, G, H, J and K, with GO for step 1,
+invented draws only. K was changed first: WORST is worked out for the first 999 histories, not all.** The run on real
+draws (step 2) waits for a GO of its own. NO REAL DRAW HAS BEEN USED for this paper. Written under Opus 5.6; Fable is
+still out.
 
 | Read | For |
 |---|---|
@@ -367,7 +369,7 @@ The 100 would only have let him browse the paths of invented draws.
 
 | What | Where it is made | Size | Kept |
 |---|---|---|---|
-| **The chance file,** from 9,999 fair histories of each game | Claude's cloud: about 40 minutes without WORST, under 4 hours with it (both estimated from 200; decision K) | **about 6 MB as plain text, both games** (measured on stand-in figures; 2.4 MB zipped) | In Git and installed, with the code |
+| **The chance file,** from 9,999 fair histories of each game | Claude's cloud: about an hour, WORST for the first 999 among it (estimated from 200; decision K), saved batch by batch | **about 6 MB as plain text, both games** (measured on stand-in figures; 2.4 MB zipped) | In Git and installed, with the code |
 | The preview: one invented history of each game, whole | His PC, 3 to 5 minutes (estimated) | about 155 MB with WORST | Until he has read it, then deleted: he is told which two files |
 | Any other single history | His PC, the same, from its number | about 155 MB | As he likes |
 
@@ -704,7 +706,7 @@ installed like his other work, with the chance file; LOWEST kept; WORST in two w
 | **G** | The last draws fixed at 1597 and 1714 | Yes (recommended). It keeps every later draw fresh, to test whatever is found | Yes |
 | **H** | Run by hand only, not after every research job as E_68 is | Yes (recommended). With the last draws fixed, another run gives the same answer | Yes |
 | **J** (new) | WORST is measured from the seven goals **one draw ahead**, not from the numbers where they stand now | One draw ahead (recommended). Otherwise every pairing, length and edge rule of a matrix has the same WORST | One draw ahead |
-| **K** (new) | WORST's poorest and best totals go into the chance file too | Yes (recommended). It is Claude's cloud time, under 4 hours instead of 40 minutes, and none of his. Without it his WORST totals have nothing to be compared with | "Price it first": this is the price |
+| **K** (new) | WORST's poorest and best totals go into the chance file too, **from the first 999 histories** (settled 21:06; first put as all 9,999, under 4 hours) | Yes (recommended). About an hour of Claude's cloud time in all, instead of 40 minutes, and none of his. A "1 in 20" is then good to about 0.7 in 100, enough for a side question. Without it his WORST totals have nothing to be compared with | "Price it first": this is the price |
 
 **Not asked now:** the GO to run on real draws (step 2), and anything about a method family. (There is no decision I,
 so that it is not taken for a 1.)
@@ -753,7 +755,7 @@ so that it is not taken for a 1.)
 | Keep LOWEST; two WORST rules; never copy TOP | Accepted: 2.6, 3.1 |
 | Goals one draw ahead for both rules | Agreed, and put to the owner as decision J |
 | `--worst-only-selected` | **Not taken:** it saves seconds and adds a case to test |
-| WORST left out of the 9,999 until priced | Priced: under 4 hours of cloud time instead of 40 minutes. Put to the owner as decision K |
+| WORST left out of the 9,999 until priced | Priced: under 4 hours of cloud time for all, about an hour in all for the first 999. The owner chose 999 (decision K) |
 
 **Three things to look at in the whole-build review:** equal costs settled by density (2.6); the near sameness of the
 two WORST rules, and whether the report says so plainly enough; and the refusal of saves for AV databases (4.6).
