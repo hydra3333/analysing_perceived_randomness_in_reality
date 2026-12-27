@@ -33069,3 +33069,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   1506.
 - No installer, engine or database software changed; no release is needed.
 - Next numbers: EX_334 (Claude's); entry 1507; RAT-200; task T056.
+
+## 1507. STUDY MV: NOTHING STANDS OUT SO FAR; THE VIEWER SHOWS THE MIDDLE FIVE MATRICES TOGETHER (27 December 2026)
+
+- **The owner, 11:51, in his words:** "excellent. tried all the parings. nothing stands out on how they move, the
+  final blobs I choose pause for 10 frames just to see the patterns, nothing stands out. One final thought: we see
+  only one matrix, is it possible to see the middle matrix and 2 either side all in a row underneath the selection
+  criteria and all moving at once ? Where there is no middle matrix then perhaps the middle 4 ? The patterns and
+  movements will be different in each matrix."
+- **The result so far, as he gives it:** nothing spotted in the movement, under any of the four pairings, nor in the
+  blobs with a pause of 10 frames. As the joint paper says (7.1), that is "nothing spotted", not "nothing there". His
+  one sighting, clumping, is entry 1505.
+- **Built** in `exchange/CLAUDE_WEB_TOOLS/mv_viewer/viewer_page.html`: a choice in the Layout list, "Middle 5 in a
+  row". Powerball: 4x9, 5x7, 6x6, 7x5, 9x4 (6x6 is the middle of 11). Oz Lotto: 5x10, 6x8, 7x7, 8x6, 10x5 (7x7 is the
+  middle of 13). Both have a middle, so his "middle 4" is written in but not needed. All five show the same draw at
+  the same moment, each with its own blobs and pairing; the settings, the notes and the pairing choice work on all.
+  The single matrix is still what the page opens with.
+- **How to read it:** five views of the SAME draws, so a thing seen in all five is not five confirmations. Neighbours
+  along a row (n and n+1) are nearly the same in all five; neighbours up and down differ.
+- **Checks, invented draws only:** 18 of the script, 23 of the page for each game, ALL PASS. Among them: 480 pictures
+  of single boards, each circle where that layout puts it; nothing moves out of place while playing; all five fit a
+  1920 by 950 window, and play at the speed set. `draws_as_movies.py` is not changed. Not yet seen on Windows.
+- **NEXT, the owner's:** pull, make the two pages again, watch the five together. Then, on his word: the blurb for the
+  reviewer (entries 1504 to 1507), H-1 v143, and the reserve: whether anything is to be checked in it before it is
+  opened.
+- No installer, engine or database software changed; no release is needed.
+- Next numbers: EX_334 (Claude's); entry 1508; RAT-200; task T056.
