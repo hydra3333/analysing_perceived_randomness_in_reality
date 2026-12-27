@@ -33563,3 +33563,69 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   before the real run.
 - Nothing is changed yet. `AV_RUN.bat REAL` is still not authorised.
 - Next numbers: EX_334 (Claude's); entry 1526; RAT-200; task T056.
+
+## 1526. AVERAGE VECTORS: EVERY DRAW THERE IS IS USED, WHENEVER THE OWNER RUNS IT: BUILT (28 December 2026)
+
+- **THE OWNER, 00:08:** "fable is unavailable. is it something I can reasonably do on my PC in claude code in vscode ?
+  Depending on that and/or how long it will take you to do it, my initial view is make the change now, before the real
+  run." Claude: possible, not worth it (the runner's rulebook lets nothing but a report leave the scratch folder, and
+  the fast program is not shown to work on Windows); two to four hours in the cloud. So it was begun at once, under
+  Opus. INVENTED DRAWS ONLY.
+- **`AV_RUN.bat REAL` NOW TAKES EVERY DRAW** (`e074ab9a`): from 1144 and 1474 to the last one in the results database
+  of the game that goes furthest. `INVENTED` stays at 1597 and 1714, so that its totals can be held to the cloud's.
+- **LUCK OVER JUST AS MANY DRAWS:** the same 9,999 fair histories of each game (WORST in the first 999) were gone on
+  with for 104 draws, and every total counted after each last draw, 1597 to 1701 and 1714 to 1818: 6,997 seconds.
+  `chance_POWERBALL_by_length.csv`, 1,945,875 bytes, SHA-256
+  `4fceec6969cd69021bd2f07eba3a84f55aea95799aada747d6742cb8b967c3f7`; `chance_OZLOTTO_by_length.csv`, 868,644 bytes,
+  SHA-256 `ddbe4f7e0a8dbf132b89ce1be238cd760c42a0b59f76f918886c9d8f39594b86`. The two files of entry 1521 are
+  unchanged. Past 1701 and 1818 a run says that these must be made longer.
+- **SHOWN:** at its first length the new file is, for all 22 totals, the old one's; the two programs agree on five
+  histories of each game at all 105 lengths (19,740 totals); where forecasts fall 104 draws on is what is told from
+  the first part (the averages within 0.03 of a spread, the spreads within about 1 in 100); and with ANOTHER random
+  number generator, 3,000 histories of each game at three lengths, 1 of 84 comparisons lies further apart than luck
+  gives 1 time in 20.
+- **A STOP CLAUDE HAS ADDED, told to the owner:** if the tree's own results go to a later draw than the database,
+  `REAL` makes nothing and says to run `DB_BUILD.bat` first. He asked for every draw; without it a run would leave
+  some out, and the first real run is the one that counts. It is a line or two to take out if he would rather have it
+  go on.
+- **THE FIRST REAL RUN OF BOTH GAMES IS THE TEST, LATER RUNS ARE UPDATES:** the report says so. It is Claude's
+  recommendation (entry 1525), which the reviewer supports in principle; the owner has not yet said yes or no.
+- **A SMALL NARROWING:** a study's table `luck` holds how many histories had each value, and no longer a row for each
+  history; that is in the file `chance_<GAME>.csv`, to 1597 and 1714.
+- **NO RESULT MOVED** for invented history 1: every table of draws, forecasts, scores, followers, places and totals is
+  the same row by row as before the change.
+- **AV1-6 IS OVERTAKEN:** there is no fixed end to keep to.
+- Next numbers: EX_334 (Claude's); entry 1527; RAT-200; task T056.
+
+## 1527. THE PREVIEW ON THE OWNER'S PC; TOP AND WORST RANKED IN THE REPORT; TWO REMINDERS; H-1 v146 (28 December 2026)
+
+- **THE PREVIEW,** told by the reviewer in a paper the owner relayed at 01:33: he ran `AV_RUN.bat INVENTED` in DEV on
+  his 3900X, in the version before entry 1526. Both games completed, every check passed, all 20 totals of each game
+  agreed with the cloud, 114.772 seconds. This is the study's first evidence on Windows, and his. What came after it
+  has run in the cloud alone.
+- **HE HAD EXPECTED A FINAL RANKING** of perhaps the first 50 combinations, TOP and WORST together, by points and by
+  hits. The reviewer made him one from his report; his words: "Yes, I do also want that page in the standard
+  experiment reporting."
+- **IT IS PART 11 OF THE REPORT** (`e074ab9a`), for INVENTED and REAL alike, as the reviewer set it out: two rankings
+  side by side; TOP and both WORSTs together, or some of them; the first 50, those level with the last too, or all;
+  the same total shares a place, and a tie that is cut is said. Pressing one shows it. It describes and raises no
+  claim, and says that the comparison with luck is for the best TOP alone. No table, simulation or test was added for
+  it.
+- **THE CHECKS, in the cloud, invented draws only:** the study's 59 tests and all 342 of the DB part (2 skipped) pass;
+  the page's 64 checks pass, with every one of the 24,577 ranked rows compared the same as SQL's own ranking; and 63
+  on a page of the REAL form, on invented draws 40 further.
+- **TWO REMINDERS FROM HIS WORDS TO THE REVIEWER** (H-2 v156 and v157), both for when the first real run is in:
+  **R-058,** how few combinations would do, in turns with both AIs; **R-059,** why the WORSTs fill the first places,
+  even in invented draws, to be understood before any method is made from this study. Neither is begun.
+- **THE REVIEWER'S H-2 v157 IS IN FORCE,** ratified as committed under RAT-153 (`823851b9`; blurb `3931a3b2`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v157_20261228.md` (SHA-256
+  `f8df54fb3726309b002c58e3dccd33636b0855047fc6484308dc20c2c9e623c7`) and its blurb beside it (SHA-256
+  `1e535ea43a0149e438bd1bd39aabc682c33da53e4512eb25684888487c7c9c09`). v154 to v156 are history.
+- **FINGERPRINTS:** database software `a0fabdacb429` (72 files; was `ae18d69916fc`, 70); all others as in entry 1521.
+  A release that carries this needs INFRA and DB approved again.
+- **H-1 v146:** `doc/HANDOVER/Claude_Primary_Handover_H1_v146.md` and its blurb, ratified as committed under RAT-153.
+  v145 is history.
+- **NOT AUTHORISED:** `AV_RUN.bat REAL`; any install, approval, release or method family.
+- **NEXT:** the reviewer reads `e074ab9a`, that change alone; its findings are met. **The owner's:** pull; say whether
+  only the first real run is the test; then his GO, or not, for the run on real draws.
+- Next numbers: EX_334 (Claude's); entry 1528; RAT-200; task T056.

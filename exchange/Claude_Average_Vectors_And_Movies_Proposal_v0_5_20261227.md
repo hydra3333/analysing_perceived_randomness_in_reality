@@ -11,7 +11,10 @@ draws (step 2) waits for a GO of its own. NO REAL DRAW HAS BEEN USED for this pa
 still out. **Corrected the same evening at the reviewer's focused review (a pass with corrections, entry 1520): the
 wording of 2.5, 2.6, 4.1, 4.3 and 6.1, and the marks for low totals; and Claude's own estimates of time, which were far
 too high. And at the reviewer's reading of the whole build (a pass with corrections, entry 1522): the limits in 6.1, the
-final marks in 6.2, and 4.5 and 7 on the agreed files, the fixed ends and the times.** The design is as approved.
+final marks in 6.2, and 4.5 and 7 on the agreed files, the fixed ends and the times.** The design is as approved, but
+for one thing. **CHANGED AT THE OWNER'S WORD, 28 December, 00:03 (entries 1525 and 1526): "I am happy for the study to
+use all available draws in each game whenever I run it." So decision G, the last draws fixed at 1597 and 1714, no longer
+stands: 2.5, 4.5, 6.1, 7 and the row G of section 9 say how it is now.**
 
 | Read | For |
 |---|---|
@@ -178,9 +181,14 @@ to be tested on purpose in step 1.
 | Forecasts of seven | 224,000 | 141,000 |
 | Single positions, each kept | 1,568,000 | 987,000 |
 
-**The last draws are fixed now, at 1597 and 1714,** whatever the database holds on the day it is run. The draws after
-them stay outside the study. That by itself does not make them fresh evidence for a later rule: the rule must also be
-fixed before their results are known.
+**Every draw there is on the day of a run is used** (the owner, 28 December 2026; before that the last draws were fixed
+at 1597 and 1714, the newest there were when he approved this). The first draws, 1144 and 1474, stay. The table is for
+runs that end at 1597 and 1714; each draw more adds one forecast for every combination.
+
+**The first run on real draws answers the main question; a later run is an update, and no new test** (Claude's
+recommendation, put to the owner on 28 December). Nearly all its draws are the same ones, and every further look is
+another chance of a false alarm, which "at most 1 time in 20" does not cover. The report says so each time. New draws
+are fresh evidence only for a rule that was fixed before their results were known.
 
 ### 2.6 WORST: the seven it would choose last
 
@@ -380,13 +388,21 @@ The 100 would only have let him browse the paths of invented draws.
 | **The chance file,** from 9,999 fair histories of each game | Claude's cloud: about an hour, WORST for the first 999 among it (estimated from 200; decision K), saved batch by batch | **about 6 MB as plain text, both games** (measured on stand-in figures; 2.4 MB zipped) | In Git and installed, with the code |
 | The preview: one invented history of each game, whole | His PC, one to two minutes (measured in the cloud: 53 to 103 seconds) | about 150 MB with WORST | Until he has read it, then deleted: he is told which two files |
 | Any other single history | His PC, the same, from its number | about 155 MB | As he likes |
+| **The chance file by length** (28 December) | Claude's cloud: the same 9,999 histories gone on with for 104 draws more, two to three hours | 2.8 MB as plain text, both games | In Git and installed, with the code |
+
+**So that luck is always over as many draws as the run:** after each last draw from 1597 to 1701, and from 1714 to 1818,
+the file by length holds how many of the histories had each value of each total. A longer history begins with the
+shorter one, draw for draw, so its first length is the first file's totals exactly, and that is checked. Where forecasts
+fall is told from the first file: every fair draw is like every other, so the average grows with the draws forecast and
+its spread with their square root; the longer histories bear that out. Past 1701 and 1818, in about two years, a run
+says that the file must first be made longer.
 
 **What the chance file holds:** for each history, every figure of section 6, LOWEST's two among them; for each
 combination, stage and box, and for each KIND of box added up within each history first (R6), how often a forecast
 fell there, with its spread; and at its head, the rules' version, the ranges, the numbers of the histories, the
-program's version and how its draws are made. A run whose rules or last draws differ from the head says so and stops:
+program's version and how its draws are made. A run whose rules differ from the head says so and stops:
 it would be comparing unlike things. A missing, doubled or extra history is refused too. It holds no real draw. It is
-loaded into `luck` and `luck_place`, so that every AV database carries its own comparison.
+loaded into the tables `luck` and `place`, so that every AV database carries its own comparison.
 
 **Every history has a stream of its own, from its game and number** (R3), so any one can be made again by itself, in
 any order. The prototype did not do that: it ran on from one history to the next. The trial of 2.6 already does, and
@@ -434,8 +450,8 @@ their own outside the tree. That was for the 12 GB, which has gone.
   name and check their copies as results databases. To keep a copy, copy the file. This is a small narrowing, told
   here; it can be lifted later if he misses it.
 - **It is the tree's own Python** (`.venv`), with nothing new installed.
-- **Run by hand only** (decision H). E_68 runs after every research job. This would give the same answer every time,
-  since the last draws are fixed.
+- **Run by hand only** (decision H), whenever he likes. E_68 runs after every research job; this would each time be an
+  update on nearly the same draws, and no new test (2.5).
 
 ## 5. The edges: do averaged arrows steer away from them?
 
@@ -500,7 +516,8 @@ combination, changes no calculation, and chooses nothing.
 many?** The whole search is run on 9,999 invented fair histories of the same length, every combination on the same
 invented draws, and the real best is laid beside those bests. Everything else is second.
 
-**Fixed before any real draw is used:** the last draws (2.5), 9,999 histories, numbered 1 to 9,999, and what counts:
+**Fixed before any real draw is used:** that the first real run is the one that counts (2.5), 9,999 histories, numbered
+1 to 9,999, and what counts:
 
 - **Two main tests, one for each game.** The smaller chance must be at most 1 in 40; if it is, the other must be at
   most 1 in 20 (Holm's rule). So a false alarm in either of these two tests comes at most 1 time in 20. If the first
@@ -595,6 +612,10 @@ The game is chosen at the top, as in the movie. In this order:
    sevens for any combination and draw, and the totals beside luck.
 9. **How to look further:** one short query for each figure or view, linked.
 10. **What was run:** the settings, what was left out and so is "not made" (never nought), and the time each part took.
+11. **The final rankings** (asked for by the owner on 28 December): every combination's TOP and both its WORSTs, each an
+    entry of its own, by points and by hits side by side; the first 50, with those level, or all; all together, or some
+    of them. It describes and raises no claim: the comparison with luck is for the best TOP alone. It stands last on
+    the page.
 
 LATER and ALL are dropped, as the reviewer advises.
 
@@ -651,10 +672,11 @@ He prefers larger steps, so there are two, each with its own GO.
   the look at the centre, writing and checking the database, the report. What two parts share is counted once: the
   density, which also settles equal costs, is timed with density. Turning a part off never changes another part's
   figures.
-- **The end of the range is a wall (R2).** Only draws up to 1597 and 1714 are read, each checked whole, and the tree's
-  own results file, which goes on past them, is not looked at. All draws from 1144 and from 1474 are in it, the former
-  reserve of the movies included (G). The draws' fingerprint is kept in the run's record. No forecast for 1598 or 1715
-  is made or shown. A test adds and alters later draws and sees that nothing changes.
+- **Every draw there is, and each checked whole.** `REAL` reads from 1144 and from 1474 to the last draw in the latest
+  results database of each game. As it opens that database it says how it stands against the tree, so a newer results
+  file is seen and `DB_BUILD.bat` can take it in first. The former reserve of the movies is in it (G). The draws'
+  fingerprint is kept in the run's record. No draw is used to forecast itself or an earlier one, and none is made up
+  for after the last. (R2's wall at a fixed end, and AV1-6, went with the fixed end.)
 - **The one function of its settings** is what a method family could use later. Building it that way costs nothing and
   decides nothing.
 
@@ -732,8 +754,8 @@ code in Git); installed like his other work, with the chance file; LOWEST kept; 
 | **B** | **GO for step 1:** build it all and test it, on invented draws only; the reviewer reads the whole build; then the preview | Yes (recommended). Nothing real is touched | Yes |
 | **E** | The lists: AV on "studies to perform", with AV-EDGE after it. No method family is listed until the findings are in | Yes (recommended). The findings should say whether methods are worth building | Yes |
 | **F** | The database software changes, in step 1: the commands accept an AV database (without `--memory`, `--save` and `DB_SAVE`), and the movie's corrections | Yes (recommended). Without it his usual commands refuse the new databases | Yes |
-| **G** | The last draws fixed at 1597 and 1714 | Yes (recommended). It leaves every later draw outside the study | Yes |
-| **H** | Run by hand only, not after every research job as E_68 is | Yes (recommended). With the last draws fixed, another run gives the same answer | Yes |
+| **G** | The last draws fixed at 1597 and 1714 | Yes (recommended). It leaves every later draw outside the study. **Replaced by the owner on 28 December (entry 1525): every draw there is, whenever he runs it** | Yes |
+| **H** | Run by hand only, not after every research job as E_68 is | Yes (recommended). With the same draws, another run gives the same answer | Yes |
 | **J** (new) | WORST is measured from the seven goals **one draw ahead**, not from the numbers where they stand now | One draw ahead (recommended). Otherwise every pairing, length and edge rule of a matrix has the same WORST | One draw ahead |
 | **K** (new) | WORST's poorest and best totals go into the chance file too, **from the first 999 histories** (settled 21:06; first put as all 9,999, under 4 hours) | Yes (recommended). About an hour of Claude's cloud time in all, instead of 40 minutes, and none of his. A "1 in 20" is then good to about 0.7 in 100, enough for a side question. Without it his WORST totals have nothing to be compared with | "Price it first": this is the price |
 
@@ -753,7 +775,7 @@ so that it is not taken for a 1.)
 6. **His guess about the edges was wrongly said to have come out the other way round.** It is partly right, and open
    (section 5).
 7. **The sizes he was told have grown with WORST:** about 155 MB for both games, not 125; about 46 MB in a backup, not
-   36. The chance file stays about 6 MB; he was told "a few".
+   36. The chance files are about 6 MB, and about 9 since every length was added (28 December); he was told "a few".
 8. **He said he would not mind every trajectory being kept** (18:44), then that comparing with chance must not be so
    dear (19:02). None is kept beyond the preview; any can be made again from its number.
 9. **The 100 histories that were to check the fast program are now 20 of each game** in the cloud and one of each on

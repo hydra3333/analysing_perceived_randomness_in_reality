@@ -1389,8 +1389,32 @@ levels (decision log, entry 1520):
 1. ordinary SQL, freely; 2. SQLite's own mathematics (`sqrt`, `ln`, `atan2`, ...) in supplied views too, once seen to
 work where it is used; 3. a few chosen functions written in Python (a standard deviation, a median, the hypergeometric
 chances) that `DB_QUERY` and `DB_PYTHON` give every connection from one shared file, perhaps `DB/system/db_math.py`.
-**To hold to:** level 3 lives in the connection and not in the file, so no supplied view may need it (`DB_OPEN` and other
-programs would fail on it); each function says what it is, what it assumes and how it treats a missing value; no
+**To hold to:** level 3 lives in the connection and not in the file, so no supplied view may need it (`DB_OPEN` and
+other programs would fail on it); each function says what it is, what it assumes and how it treats a missing value; no
 ready-made chance where our draws are not independent (seven are drawn without being put back); only what a real
 question has needed. **When, definitely:** when AV-EDGE's findings have been discussed with him, as the next item, with
 the questions he has by then asked in SQL as the list to choose from. Status: OPEN.
+
+## R-058  Average vectors: how few combinations would do? A discussion with both AIs, after the first real run
+
+**The owner to the reviewer, 28 December 2026** (H-2 v156, section 6EA, gives the reminder in these words): "Now that
+the first real run is in, you wanted a joint discussion with Claude and me, in turns, about what to look for in the AV
+databases to whittle the combinations down to a manageable number of possible methods for the reports and workbook."
+His questions, as questions: do some matrix sizes give the same results or nearly; does the pairing make much
+difference; are there other likenesses that would let the 500 and 600 be cut on good grounds. **To hold to:** no list,
+query, criterion or method before then; the first 50 of the final rankings (part 11 of the report) choose nothing.
+**When, definitely:** when he says that the first run on real draws is complete, or sends its results. Status: OPEN.
+
+## R-059  Average vectors: why do the WORSTs fill the first 50 places? To be understood before any AV method is built
+
+**The owner to the reviewer, 28 December 2026** (H-2 v157, section 6EB), after the rankings of the invented run: "keep
+the "particularly interesting future question" parked for looking into before we develop any real methods, we need to
+understand it before doing follow-on development work, but I'd like to see how real life draws pan out too.  46 to 48
+out of 50 is a really huge differential." Invented Powerball history 1, TOP against ONE rule of WORST at a time: 46 of
+the first 50 by hits and 48 by points are WORST, by either rule. And, of recent reports of the existing methods, where
+WORST, WORST and TOP came first: "how funny, anti-predictions prevail." **The question:** how often does pure chance do
+this? **To hold to:** the draws were invented, so nothing real can be behind it; the entries are not independent, so 50
+places are not 50 trials; the two rules apart; and it is another question whether a setting beats its own TOP again and
+again. Claude's expectation, NOT worked out: the TOPs forecast so much alike that they are lucky or unlucky nearly as
+one, and so are the WORSTs, so one side filling the first places may be common, and either side as often. **When,
+definitely:** with R-058, when the first real run is in, and before any method is made from this study. Status: OPEN.
