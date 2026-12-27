@@ -39,7 +39,7 @@ class CannotMake(Exception):
 
 def read_draws(database, whole: bool) -> dict:
     """What the page is given: the game, its count of numbers, and its draws as [draw, number, number, ...], in draw order
-    and each in number order. whole: True for every draw, False for the first viewing."""
+    and each in the order drawn (the viewer's "drawn order" pairing needs it). whole: True for every draw, False for the first viewing."""
     game, first = database.execute('SELECT gam_id, gam_first_drw_number FROM game').fetchone()
     last = database.execute('SELECT bld_last_drw_number FROM build').fetchone()[0]
     low, high, count = database.execute(
@@ -49,7 +49,7 @@ def read_draws(database, whole: bool) -> dict:
     draws = {}
     for draw, number in database.execute(
             "SELECT dnm_drw_number, dnm_number FROM drawn_number WHERE dnm_role = 'MAIN' "
-            'AND dnm_drw_number BETWEEN ? AND ? ORDER BY dnm_drw_number, dnm_number', (first, last)):
+            'AND dnm_drw_number BETWEEN ? AND ? ORDER BY dnm_drw_number, dnm_drawn_order', (first, last)):
         draws.setdefault(draw, []).append(number)
     for draw in range(first, last + 1):
         numbers = draws.get(draw, [])

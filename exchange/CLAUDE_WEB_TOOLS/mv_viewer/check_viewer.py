@@ -50,8 +50,12 @@ for game, (first, last, high) in SIZE.items():
           [d[0] for d in given['draws']] == list(range(first, cut + 1)))
     check(f'{game}: no draw number of the reserve is anywhere in the page\'s text',
           not any(re.search(rf'\b{n}\b', pages[0]) for n in range(cut + 1, last + 2)))
-    check(f'{game}: 7 different numbers a draw, sorted, 1 to {high}',
-          all(len(d) == 8 and d[1:] == sorted(set(d[1:])) and 1 <= d[1] and d[7] <= high for d in given['draws']))
+    check(f'{game}: 7 different numbers a draw, 1 to {high}',
+          all(len(d) == 8 and len(set(d[1:])) == 7 and 1 <= min(d[1:]) and max(d[1:]) <= high for d in given['draws']))
+    drawn = invented(game, 2).execute("SELECT dnm_drw_number, dnm_drawn_order, dnm_number FROM drawn_number WHERE dnm_role "
+                                      "= 'MAIN' AND dnm_drw_number <= ?", (cut,)).fetchall()
+    check(f'{game}: each draw\'s numbers are in the order drawn',
+          len(drawn) == 7 * len(given['draws']) and all(given['draws'][d - first][k] == n for d, k, n in drawn))
     whole = tool['read_draws'](invented(game, 2), True)
     check(f'{game}: WHOLE_HISTORY gives {first} to {last}', [d[0] for d in whole['draws']] == list(range(first, last + 1)))
     for spoil, words in ((cut - 5, 'a fault in the first viewing is refused'), (cut + 5, 'a fault in the reserve is not even seen')):

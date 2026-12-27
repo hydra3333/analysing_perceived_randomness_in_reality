@@ -8,11 +8,15 @@ PASS: and at 1 a second
 PASS: a range starts at its first draw: Draw 1244
 PASS: and stops at its last: Draw 1246
 PASS: a last draw beyond the page is brought back to 1446
-PASS: a note: [REAL Powerball, draw 1247; watching 1144 to 1446; layout 7x5; 60 a second, 10 in-between, hold 3, fill 50%; circles blobs] a face in the clouds
+PASS: a note: [REAL Powerball, draw 1247; watching 1144 to 1446; layout 7x5; 60 a second, 10 in-between, hold 3, fill 50%; circles blobs; pairing least distance, repeats stand still] a face in the clouds
 PASS: the notes save as MV_notes_POWERBALL_1144_to_1446.txt
 PASS: the notes are still there after a reload
 PASS: the movie stays in one place while it plays: 3080 steps looked at, 0 other places seen
 PASS: with circles and blobs both off, the drawn boxes are coloured
+PASS: every rule of pairing gives the best there is: 24 settings, 25 pairs of draws each
+PASS: ticked, every number drawn twice running stands still: 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46, 46 of 46
+      not ticked, first layout: distance 45 of 46, squares 26 of 46, greatest 0 of 46, drawn 6 of 46
+PASS: the picture of a real draw is the same whatever the pairing; only the movement differs
 PASS: every layout draws: 1x35 2x18 3x12 4x9 5x7 6x6 7x5 9x4 12x3 18x2 35x1
 PASS: no fault, and nothing asked of the network
 ALL PASS
@@ -26,14 +30,15 @@ PASS: and at 1 a second
 PASS: a range starts at its first draw: Draw 1574
 PASS: and stops at its last: Draw 1576
 PASS: a last draw beyond the page is brought back to 1634
-PASS: a note: [REAL Oz Lotto, draw 1577; watching 1474 to 1634; layout 7x7; 60 a second, 10 in-between, hold 3, fill 50%; circles blobs] a face in the clouds
+PASS: a note: [REAL Oz Lotto, draw 1577; watching 1474 to 1634; layout 7x7; 60 a second, 10 in-between, hold 3, fill 50%; circles blobs; pairing least distance, repeats stand still] a face in the clouds
 PASS: the notes save as MV_notes_OZLOTTO_1474_to_1634.txt
 PASS: the notes are still there after a reload
 PASS: the movie stays in one place while it plays: 3640 steps looked at, 0 other places seen
 PASS: with circles and blobs both off, the drawn boxes are coloured
+PASS: every rule of pairing gives the best there is: 24 settings, 25 pairs of draws each
+PASS: ticked, every number drawn twice running stands still: 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19, 19 of 19
+      not ticked, first layout: distance 17 of 19, squares 10 of 19, greatest 0 of 19, drawn 5 of 19
+PASS: the picture of a real draw is the same whatever the pairing; only the movement differs
 PASS: every layout draws: 1x47 2x24 3x16 4x12 5x10 6x8 7x7 8x6 10x5 12x4 16x3 24x2 47x1
 PASS: no fault, and nothing asked of the network
 ALL PASS
-== The page as it was at a9a5c82d, for comparison: this one line of the same check
-FAIL: the movie stays in one place while it plays: 3080 steps looked at, 1316 other places seen
-FAIL: the movie stays in one place while it plays: 3640 steps looked at, 1506 other places seen

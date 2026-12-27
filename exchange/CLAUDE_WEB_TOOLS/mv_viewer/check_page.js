@@ -19,7 +19,7 @@ ok('a range starts at its first draw: '+await t('#posv'),await t('#posv')==='Dra
 await p.click('#play');await p.waitForTimeout(1500);ok('and stops at its last: '+await t('#posv'),await t('#posv')==='Draw '+(a[0]+102)&&await t('#play')==='Play');
 await p.fill('#to','99999');await p.dispatchEvent('#to','change');ok('a last draw beyond the page is brought back to '+a[1],await p.inputValue('#to')===String(a[1]));
 await p.click('#full');await p.click('#next');await p.click('#next');await p.click('#back');await p.click('#note');await p.keyboard.type('a face in the clouds');
-const note=await p.inputValue('#notes');ok('a note: '+note,note.includes('REAL')&&note.endsWith('a face in the clouds'));
+const note=await p.inputValue('#notes');ok('a note: '+note,note.includes('REAL')&&note.includes('pairing least distance, repeats stand still')&&note.endsWith('a face in the clouds'));
 const [d]=await Promise.all([p.waitForEvent('download'),p.click('#save')]);ok('the notes save as '+d.suggestedFilename(),require('fs').readFileSync(await d.path(),'utf8')===note);
 await p.reload();ok('the notes are still there after a reload',await p.inputValue('#notes')===note);
 // The movie must stay where it is while it plays (the owner's finding, 27 December): its place is read at every step of
@@ -29,6 +29,18 @@ for(const l of all){await p.selectOption('#lay',l);const r=await p.evaluate(()=>
 await p.setViewportSize({width:1280,height:820});return [moved,seen]})();ok('the movie stays in one place while it plays: '+still[1]+' steps looked at, '+still[0]+' other places seen',still[0]===0);
 await p.evaluate(()=>{$('lay').value=GIVEN.layout.join('x');$('lay').onchange();go(lo+3)});const px=()=>p.evaluate(()=>{const n=D[at][1]-1,c=$('mv'),s=c.width/(COLS+2);return [...c.getContext('2d').getImageData((n%COLS+1.12)*s,(Math.floor(n/COLS)+1.12)*s,1,1).data].join()});
 await p.uncheck('#cir');await p.uncheck('#blo');ok('with circles and blobs both off, the drawn boxes are coloured',await px()==='181,212,244,255');await p.check('#cir');await p.check('#blo');
+// Pairing: every rule, repeats held or not, against all 5,040 pairings of 25 pairs of draws in three layouts.
+const pairs=await p.evaluate(()=>{const ways=[];const go2=(done,left)=>{if(!left.length){ways.push(done);return}left.forEach((v,i)=>go2([...done,v],left.filter((_,k)=>k!==i)))};go2([],[0,1,2,3,4,5,6]);
+const value={distance:d=>d,squares:d=>d*d,greatest:d=>-d},out=[];for(const lay of [GIVEN.layout.join('x'),'1x'+TOP,TOP+'x1'])for(const still of [true,false])for(const way of ['distance','squares','greatest','drawn']){$('lay').value=lay;layout();$('still').checked=still;$('way').value=way;pair=[];
+let good=0,stood=0,twice=0;for(let k=0;k<25;k++){const a=F[k],b=F[k+1],m=match(a,b),d=(i,j)=>Math.hypot(a[i][0]-b[j][0],a[i][1]-b[j][1]);const rep=a.filter(p=>b.some(q=>q[0]===p[0]&&q[1]===p[1])).length,zero=w=>w.filter((j,i)=>d(i,j)===0).length;twice+=rep;stood+=zero(m);
+const whole=new Set(m).size===7;if(way==='drawn'){const rest=m.filter((j,i)=>!(still&&d(i,j)===0));good+=whole&&rest.every((j,i)=>!i||j>rest[i-1])&&(still||m.every((j,i)=>j===i));continue}
+const sum=w=>w.reduce((s,j,i)=>s+value[way](d(i,j)),0);let best=1e9;for(const w of ways)if(!still||zero(w)===rep)best=Math.min(best,sum(w));good+=whole&&Math.abs(sum(m)-best)<1e-6}
+out.push({lay,still,way,good,stood,twice})}$('lay').value=GIVEN.layout.join('x');$('still').checked=true;$('way').value='distance';layout();return out});
+ok('every rule of pairing gives the best there is: '+pairs.length+' settings, 25 pairs of draws each',pairs.every(r=>r.good===25));
+ok('ticked, every number drawn twice running stands still: '+pairs.filter(r=>r.still).map(r=>r.stood+' of '+r.twice).join(', '),pairs.every(r=>!r.still||r.stood===r.twice)&&pairs[0].twice>0);
+console.log('      not ticked, first layout: '+pairs.filter(r=>!r.still).slice(0,4).map(r=>r.way+' '+r.stood+' of '+r.twice).join(', '));
+const looks=await p.evaluate(()=>{const still=[],moving=[];for(const w of ['distance','squares','drawn','greatest']){$('way').value=w;$('way').onchange();go(lo+5);still.push($('mv').toDataURL());sub=5;draw();moving.push($('mv').toDataURL())}$('way').value='distance';$('way').onchange();return [new Set(still).size,new Set(moving).size]});
+ok('the picture of a real draw is the same whatever the pairing; only the movement differs',looks[0]===1&&looks[1]>1);
 const lays=await p.evaluate(()=>[...$('lay').options].map(o=>o.value));let drawn=0;for(const l of lays){await p.selectOption('#lay',l);drawn+=await p.evaluate(()=>{sub=5;draw();const c=$('mv');return c.width>0&&c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v>0)})}ok('every layout draws: '+lays.join(' '),drawn===lays.length);
 await p.selectOption('#lay',await p.evaluate(()=>GIVEN.layout.join('x')));await p.selectOption('#show','real');await p.evaluate(()=>go(lo+3));await p.screenshot({path:process.argv[3]});
 ok('no fault, and nothing asked of the network',!err.length&&!net.length);if(err.length)console.log(err);console.log(bad?bad+' FAILED':'ALL PASS');await b.close();process.exitCode=bad?1:0})()

@@ -33043,3 +33043,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   opens.
 - Written under Opus 5.6. The reviewer has not read it. Nothing installed; no engine or database software changed.
 - Next numbers: EX_334 (Claude's); entry 1506; RAT-200; task T056.
+
+## 1506. STUDY MV'S VIEWER: A CHOICE OF PAIRING, AND REPEATED NUMBERS STAND STILL (27 December 2026)
+
+- The owner, 10:38: "Yes, although discuss first. I am surprised that least squares results only 56% of repeats stand
+  still, perhaps I am misunderstanding what it means. If the same number appears in 2 draws it does not stay still ?"
+  After Claude's answer, 10:41: "yes to the 2 recomendations".
+- **What was found in answering** (`mv_sighting_1/repeats_stand_still.py`, invented draws only): the number is in both
+  draws, but a rule may slide its circle away and another in. Least squares does so for nearly half the repeats. Least
+  distance scores the two ways as a tie, so in the viewer about 7 repeats in 100 moved. Holding every repeat still
+  never makes the least total distance longer.
+- **Decided and built** in `exchange/CLAUDE_WEB_TOOLS/mv_viewer/`: (1) a tick box, "Repeated numbers stand still", on
+  to start with; (2) "Pairing" for the other numbers: least distance (to start with), least squares, drawn order,
+  greatest distance. A note now says which was in use.
+- `draws_as_movies.py` now gives each draw's numbers in the order drawn, for that pairing. The database takes the
+  published order as the operator's drawn order; it is not verified as physical order. The joint paper's 7.2 describes
+  least distance only; this entry is later.
+- Not included, and why: shortest longest slide, and lowest number to lowest: they add little to see beside the four.
+- **Checks, invented draws only:** 18 of the script, 19 of the page for each game, ALL PASS; every rule was compared
+  with all 5,040 pairings, for 25 pairs of draws in three layouts, ticked and not. The picture of a real draw is the
+  same whatever the pairing. Run through `DB_PYTHON`'s own runner for both games. Not yet seen on Windows.
+- The clumping count of entry 1505 does not depend on pairing; its movement figure uses the least total distance,
+  which is the same with repeats held.
+- **NEXT, the owner's:** pull, make the two pages again, go on watching. The reviewer has not read entries 1504 to
+  1506.
+- No installer, engine or database software changed; no release is needed.
+- Next numbers: EX_334 (Claude's); entry 1507; RAT-200; task T056.
