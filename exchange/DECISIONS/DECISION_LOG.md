@@ -33523,3 +33523,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   was fixed, 1144 to 1597 and 1474 to 1714. Draws after those are left out, because the chance files are made for
   exactly that many draws; taking in new ones means making the files again, about an hour in the cloud.
 - Next numbers: EX_334 (Claude's); entry 1524; RAT-200; task T056.
+
+## 1524. H-1 v145, AND THE ANSWER TO THE REVIEWER RELAYED (28 December 2026)
+
+- **THE OWNER, 00:00:** "great work. blurb now please and update handover stuff."
+- **H-1 v145 IS IN FORCE,** ratified as committed under RAT-153: `doc/HANDOVER/Claude_Primary_Handover_H1_v145.md` and
+  its blurb: section 6ZR brought up to this entry (AV reviewed and corrected; his preview next; how to check a change
+  to AV in the cloud), the reviewer's handover, the fingerprints and the numbers. It also puts right a line in which
+  v144 gave H-2 v152 the SHA-256 of an older blurb. v144 is history. It comes before his preview, not after it as
+  entry 1522 had said, at his word.
+- **CLAUDE'S SMALL RECORD-KEEPING PROGRAMS,** until now only in its cloud, are kept in
+  `exchange/CLAUDE_WEB_TOOLS/record_keeping/`.
+- **A BLURB FOR THE REVIEWER,** given to the owner to relay: how each of AV1-1 to AV1-7 was met, and where to look if
+  it wishes. No second reading of the whole is asked for.
+- **STILL OPEN WITH HIM:** whether he is happy that the study stops at draws 1597 and 1714 (asked at the end of 27
+  December). His "great work" is not taken as an answer. It is wanted before any GO for the real run, and does not
+  hold up the preview.
+- **NEXT, the owner's:** pull; the preview, `AV_RUN.bat INVENTED` in DEV.
+- Next numbers: EX_334 (Claude's); entry 1525; RAT-200; task T056.

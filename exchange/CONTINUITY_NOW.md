@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 27 December 2026, 23:56 (entries 1116 to 1523: seven families released on 14 December; E_73 and
+**Last updated:** 28 December 2026, 00:02 (entries 1116 to 1524: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -73,7 +73,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   on; the one check made first found nothing unusual. THE MOVIES ARE NOW A DATABASE COMMAND: `DB\DB_MOVIE.bat` makes
   `DB\DB_MOVIE.html` for both games, and `DB_BUILD.bat` calls it. NEXT, YOURS: pull and run it once in DEV; then a
   release when you want it in QA and PROD (INFRA and DB approved). NEWEST: your idea of AVERAGE VECTORS as a forecast
-  (entries 1511 to 1523): THE PROPOSAL, with the final movie, is
+  (entries 1511 to 1524): THE PROPOSAL, with the final movie, is
   `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md`; small again, inside DEV's `DB` and installed
   like the rest, at your word; the reviewer passed v0.4 on conditions and v0.5 meets them, with LOWEST kept and WORST
   added; YOU APPROVED IT ALL and gave GO for step 1, on invented draws only (entry 1519): STEP 1 IS BUILT (entry 1521;
@@ -215,8 +215,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   answered by Claude's turn 3 (1351 to 1355); its position v0.2 concurred with (1356); R-051 and R-052 kept
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
-  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v144 is in
-  force (entry 1521).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
+  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v145 is in
+  force (entry 1524).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
   **R-052 is RESUMED (entries 1362 to 1370), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
   (entry 1367): active, unretired variants only;** reported ranks kept as reported, gaps and all; a separate database
@@ -383,12 +383,12 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v144** (H-1 v143 with a new section 6ZR, the study AV; ratified under RAT-153 as committed, entry
-  1521):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v144.md`
-  (SHA-256 `9678ca62d531f44222fd67e6ef533c01a7c64bb9d1b0ed3fcf0410da337cf9c4`) and its blurb beside it
-  (SHA-256 `8682436d6ebdd55cb3b37c7bfe1afbc9a5f7c3b1ce376ee330b990c0d414bc4d`).
-  H-1 v143 (entry 1510) and earlier are history.
+- **For Claude: H-1 v145** (H-1 v144 with section 6ZR brought up to date; ratified under RAT-153 as committed, entry
+  1524):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v145.md`
+  (SHA-256 `b67cf9818b292eec7b984120a17cfac71b8cbe2c646fc61058b40232f1ddaf76`) and its blurb beside it
+  (SHA-256 `3aabfe61231cf6403dbc11cf08c3eacac3eb4b26b319ac9bb20affd54b4bad6a`).
+  H-1 v144 (entry 1521) and earlier are history.
 - **For the reviewer: H-2 v154, or its later one when published** (ratified as committed under RAT-153; recorded
   by Claude in entry 1523; commits `b9f70bd6`, `108a49a3`):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v154_20261227.md`
@@ -427,4 +427,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1524; RAT-200; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1525; RAT-200; task T056. The decision log's last entry is the authority.
