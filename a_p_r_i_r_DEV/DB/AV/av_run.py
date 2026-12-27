@@ -21,7 +21,7 @@ Which of the project's own modules it uses
     db_build                 DB_FOLDER, TREE_ROOT, IMPORT_FOLDERS
     db_find, db_session      built_databases, find, build_facts: the results databases of a game; open_file: read-only;
                              DatabaseRefused
-    research.reader          results_on_file: how far the tree's own accepted results go
+    research.reader          results_on_file: the tree's own accepted results, their last draw and their SHA-256
     db_times                 the start, the end and the elapsed time
     research.settings        read_settings: the tree
     research.windows_text    set_up_standard_streams, TextRefused
@@ -86,38 +86,62 @@ def invented_source(game: av_games.Game, number: int) -> av_database.Source:
                               fingerprint(game, mains, supplementaries), f'INVENTED_{number}')
 
 
+def held_to_the_tree(game_id: str, name: str, ends: tuple, digest: str, accepted) -> None:
+    """Hold a results database to the results its tree accepts now: it must have been built from exactly those, so that
+    no draw is left out and none is used that the tree does not accept. Refuses (NotRun) if not, and says what to do.
+
+    name: the file's.  ends: its last draw by its name, by its build record, and by its drawn numbers.  digest: the
+    SHA-256 of the results it was built from.  accepted: results_on_file's answer for the game.
+    """
+    build, again, (named, recorded, newest) = f'DB_BUILD.bat {game_id}', 'then this again', ends
+    if not named == recorded == newest:
+        raise NotRun(f'{name} does not agree with itself: its name says that it ends at draw {named}, its build record '
+                     f'{recorded}, and its drawn numbers {newest}. Move it out of the DB folder and run {build}, '
+                     f'{again}')
+    if newest < accepted.last_draw:
+        raise NotRun(f'{game_id}: this tree\'s results go to draw {accepted.last_draw}, but its results database that '
+                     f'goes furthest, {name}, only to {newest}. Run {build} first, {again}, so that every draw is used')
+    if newest > accepted.last_draw:
+        raise NotRun(f'{name} goes to draw {newest}, but this tree\'s accepted results only to {accepted.last_draw}. '
+                     f'One of the two is not what it should be: see why before going on (were older results put back, '
+                     f'or is the database another tree\'s?). If the results are right, move that database out of the '
+                     f'DB folder and run {build}, {again}')
+    if digest != accepted.sha256:
+        raise NotRun(f'{name} was built from other results than this tree accepts now, though both end at draw '
+                     f'{newest}: something in them has been put right since. Run {build} first, {again}')
+
+
 def real_source(game: av_games.Game, tree_folder: Path) -> av_database.Source:
     """The drawn history from the study's first draw to the last there is, from the game's results database that goes
     furthest; of those that go as far, the latest by the stamp in its name.
 
-    game: of av_games.GAMES; the Source's own goes to that last draw. Refuses (NotRun) a database that ends before the
-    tree's own accepted results do, so that no draw is left out; one that ends before the draws of av_games.GAMES or
-    past those that luck was worked out for; and one in which a draw is missing or not whole. And whatever db_find
-    refuses.
+    game: of av_games.GAMES; the Source's own goes to that last draw. Refuses (NotRun) where the tree's own accepted
+    results cannot be read as such; a database that held_to_the_tree refuses; one that ends before the draws of
+    av_games.GAMES or past those that luck was worked out for; and one in which a draw is missing or not whole. And
+    whatever db_find refuses.
     """
     tree_root = read_settings(Path(tree_folder)).tree_root
+    try:
+        accepted = results_on_file(tree_root, game.id)
+    except (ResultsRefused, OSError) as fault:
+        raise NotRun(f'{game.id}: this tree\'s accepted results cannot be read, so nothing says which draws there '
+                     f'are. Put that right first: {fault}') from None
     built = db_find.built_databases(tree_root / db_build.DB_FOLDER, game.id)
-    word = str(max(built, key=lambda one: (one[1], one[0]))[2]) if built else game.id
-    found = db_find.find(word, tree_root / db_build.DB_FOLDER)          # it refuses a game without a database
+    _, named, path = max(built, key=lambda one: (one[1], one[0])) if built else (None, None, game.id)
+    found = db_find.find(str(path), tree_root / db_build.DB_FOLDER)     # it refuses a game without a database
     database, name = db_session.open_file(found.path, readonly=True, isolation_level=None), found.path.name
     try:
-        if db_find.build_facts(database, found)['bld_gam_id'] != game.id:
+        facts = db_find.build_facts(database, found)
+        if facts['bld_gam_id'] != game.id:
             raise NotRun(f'{name} says inside that it is of another game than {game.id}')
         newest = database.execute('SELECT max(dnm_drw_number) FROM drawn_number WHERE dnm_role = ?',
                                   (MAIN,)).fetchone()[0]
-        if newest is None or not game.last <= newest <= game.last + av_games.FURTHER:
+        held_to_the_tree(game.id, name, (named, facts['bld_last_drw_number'], newest), facts['bld_results_sha256'],
+                         accepted)
+        if not game.last <= newest <= game.last + av_games.FURTHER:
             raise NotRun(f'{name}: its last draw is {newest}. What luck gives has been worked out for runs that end at '
                          f'any draw from {game.last} to {game.last + av_games.FURTHER}; past that, Claude must first '
                          f'make the file {av_chance.file_name(game.id, True)} longer')
-        try:
-            on_file = results_on_file(tree_root, game.id).last_draw
-        except (ResultsRefused, OSError) as fault:
-            print(f'  whether this tree has later draws than {name}: not checked ({fault})')
-            on_file = newest
-        if on_file > newest:
-            raise NotRun(f'{game.id}: this tree\'s results go to draw {on_file}, but its results database that goes '
-                         f'furthest, {name}, only to {newest}. Run DB_BUILD.bat {game.id} first, then this again, so '
-                         f'that every draw is used')
         game = game.through(newest)
         drawn = {draw: {MAIN: [], SUPPLEMENTARY: []} for draw in range(game.first, game.last + 1)}
         for draw, role, number in database.execute(
@@ -136,8 +160,8 @@ def real_source(game: av_games.Game, tree_folder: Path) -> av_database.Source:
         if len(set(both)) != len(both) or min(both) < 1 or max(both) > game.numbers:
             raise NotRun(f'{name}: draw {draw} does not hold different numbers from 1 to {game.numbers}')
     mains, supplementaries = ([numbers[role] for numbers in drawn.values()] for role in (MAIN, SUPPLEMENTARY))
-    return av_database.Source(game, av_database.REAL, name, mains, supplementaries,
-                              fingerprint(game, mains, supplementaries), f'd{game.last}')
+    return av_database.Source(game, av_database.REAL, f'{name} (accepted results, version {accepted.version})', mains,
+                              supplementaries, fingerprint(game, mains, supplementaries), f'd{game.last}')
 
 
 def held_to_the_chance_file(path: Path, game: av_games.Game, number: int) -> str:
@@ -199,6 +223,8 @@ def run(asked: argparse.Namespace, tree_folder: Path) -> None:
     if asked.kind == av_database.INVENTED:
         print('When you have read it, these can go: ' + ', '.join(path.name for path in (*made, page, text))
               + f'\n  (in {db_folder}). Each backup of this tree carries them until then.')
+    else:
+        print('Keep these: this run\'s databases and report have names of their own, and no later run replaces them.')
 
 
 def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:

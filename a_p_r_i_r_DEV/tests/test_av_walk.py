@@ -182,6 +182,8 @@ class BesideLuck(unittest.TestCase):
         self.assertIn('NOT BEYOND LUCK, in either game', words)
         words, rows = av_report.verdict({'A': .0001})
         self.assertEqual((rows, words[:8]), ([('A', None, av_report.PENDING)], 'PENDING.'))
+        for first, second in ((249, 499), (500, 249), (250, 250)):
+            self.assertTrue(shown(first, second)[0].startswith("Against the first run's limits: "), 'whichever way it comes out')
 
     def test_a_chance_is_said_in_one_unit_and_never_as_certain(self):
         def said(extreme, main=0):

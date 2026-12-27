@@ -102,8 +102,10 @@ def join_later(game):
     print(f'{path.name}: {len(order):,} lines, {path.stat().st_size:,} bytes, SHA-256 {made}')
     av_chance.AGREED[path.name] = made
     first, longest = av_chance.read(base), av_chance.read(base.through(base.last + FURTHER))
+    # In order of size, over all the histories together: not history by history, which compare_later.py shows for five of each game.
+    # (The output kept beside this file was printed when the line below still said "history for history"; the figures are right.)
     same = [total for total in names if np.array_equal(np.sort(first.histories[total]), first.totals[total])]
-    print(f'  through {base.last}: {len(same)} of {len(names)} totals are, history for history, those of {av_chance.file_name(game)}')
+    print(f'  through {base.last}: {len(same)} of {len(names)} totals have, over all the histories together, exactly the values of {av_chance.file_name(game)}')
     assert len(same) == len(names)
     usual, spread = [], []
     for key in sums:

@@ -20,15 +20,19 @@ AV_RUN.bat REAL
 | Words | What they do |
 |---|---|
 | `INVENTED`, with a number from 1 to 9999 if you like | runs it on one invented fair history of each game: pure chance, to see how it looks |
-| `REAL` | runs it on the drawn history, read from the latest results database of each game, which it does not change |
+| `REAL` | runs it on the drawn history, read from the results database of each game that goes furthest, which it does not change |
 | `--game POWERBALL` or `OZLOTTO` | one game alone. The answer then says PENDING, because its rule is for the two together |
 | `--worst assignment`, `density` or `off` | which rule of WORST is shown first (`assignment`, that is by cost, if you say nothing), or none |
 
 - **It is run by hand only, whenever you like, and `REAL` takes every draw there is:** from 1144 (Powerball) and 1474
-  (Oz Lotto) to the last one in the results database of each game that goes furthest. If your tree's results go further
-  still, it makes nothing and says so: run `DB_BUILD.bat` first, which takes them in.
-- **The first real run answers the main question. Later runs are updates,** laid beside luck in the same way, and no new
-  test: nearly all their draws are the same.
+  (Oz Lotto) to the last one in the results database of each game that goes furthest.
+- **Before `REAL`, run `DB_BUILD.bat BOTH`.** Each game's database must be built from exactly the results your tree
+  accepts now: the same last draw and the same fingerprint. If it is behind them, ahead of them, or was built before
+  something in them was put right, or if they cannot be read, `REAL` makes nothing for either game and says what to do.
+  Use it as it was built: a drawn number changed in it by hand would not be noticed.
+- **Only the first real run of both games answers the main question.** Later runs are laid beside luck in the same way,
+  but they describe and are no new test: nearly all their draws are the same. The report says this under its answer
+  every time; it cannot know which run it is. Running the same draws again gives the same figures, and is no second look.
 - **What luck gives is worked out for every last draw from 1597 to 1701 and from 1714 to 1818,** about two years. Past
   that it says so and stops, until the files by length are made longer.
 - **It takes one to two minutes** (measured in the cloud, both games: 53 to 103 seconds, as busy as it was). Each run
@@ -37,9 +41,12 @@ AV_RUN.bat REAL
 - **Each run makes a NEW database for each game** in the `DB` folder, `AV_POWERBALL_d1597_<date>_<time>.sqlite` or
   `AV_POWERBALL_INVENTED_1_<date>_<time>.sqlite`: about 150 MB for both games. They go into every backup of the tree
   while they are there. Delete the ones you no longer want.
-- **The report is made afresh each time** in the `DB` folder: `AV_REPORT_REAL.html` or `AV_REPORT_INVENTED.html`, to
-  open in a browser, and the same in short as `.txt`. Its part 11 ranks every combination's TOP and WORSTs together, by
-  points and by hits; that describes, and raises no claim. Neither goes into Git. The page holds the draws.
+- **The report** is made in the `DB` folder, to open in a browser, and the same in short as `.txt`.
+  `AV_REPORT_INVENTED.html` is made afresh each time. **A `REAL` report has a name of its own**, with its last draws and
+  its stamp: `AV_REPORT_REAL_POWERBALL_d1597_OZLOTTO_d1714_<date>_<time>.html`. No run replaces another's, so the first
+  one stays as it was. Neither kind goes into Git. The page holds the draws; the text does not.
+- **Its part 11 ranks every combination's TOP and WORSTs together,** by points and by hits. That describes, and raises
+  no claim.
 - **Nothing is written into `DB\AV` itself.** This folder is installed with the database software and is part of its
   approval, so anything left here would look like changed software.
 

@@ -1418,3 +1418,10 @@ places are not 50 trials; the two rules apart; and it is another question whethe
 again. Claude's expectation, NOT worked out: the TOPs forecast so much alike that they are lucky or unlucky nearly as
 one, and so are the WORSTs, so one side filling the first places may be common, and either side as often. **When,
 definitely:** with R-058, when the first real run is in, and before any method is made from this study. Status: OPEN.
+
+**For that talk, from the reviewer** (28 December, `4d071e30`), hypotheses only: the GEOMETRY may be a good part of the
+answer, and the owner is particularly interested in it. How the shape of a matrix, the leaning of forecasts towards some
+boxes, edges and corners, forecasts that share draws, and combinations that forecast much alike work together, and what
+that does to who fills the first places. **What it would need:** the chance files hold each total by itself, so they
+cannot say how a whole ranking comes out in pure chance; some fair histories would have to be run again with their
+rankings kept. Any one can be made again from its number.

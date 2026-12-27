@@ -13,6 +13,14 @@ const fs = require('fs');
   const facts = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')), text = id => p.locator('#' + id).innerText();
   await p.goto('file://' + process.argv[2]);
   ok('it says what it is: ' + await text('banner'), await text('banner') === (facts[0].kind === 'REAL' ? 'REAL DRAWS' : 'INVENTED DRAWS: PURE CHANCE'));
+  // the limits are the first run's: said in the answer itself and under it; and luck's places past the counted draws, only where so
+  ok('the answer is held to the first run\'s limits, and under it stands that no later run is a test: ' + (await text('verdict')).slice(0, 60),
+    /^Against the first run's limits: /.test(await text('verdict')) && /^Only the FIRST run of both games on real draws answers the question\. In a later run these limits are no test/.test(await text('first')));
+  for (const [g, fact] of facts.entries()) {
+    await p.selectOption('#game', String(g));
+    const counted = { POWERBALL: 1597, OZLOTTO: 1714 }[fact.game], note = (await text('where')).includes(`counted to draw ${counted} and carried on to draw ${fact.last}: the average`);
+    ok(`${fact.game}: that luck's places are carried on past draw ${counted} is said only in a run past it (this one ends at ${fact.last}): ${note}`, note === fact.last > counted);
+  }
   const decided = await p.locator('#decision tr').allInnerTexts();
   ok('the decision is there for both games, the smaller chance first: ' + decided.slice(1).join(' | ').replace(/\t/g, ' '), decided.length === 3
      && /at most 0\.0250/.test(decided[1]) && +decided[1].split('\t')[4] <= +decided[2].split('\t')[4]);

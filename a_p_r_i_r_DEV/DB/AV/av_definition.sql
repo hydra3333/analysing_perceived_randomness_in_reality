@@ -10,7 +10,8 @@ PRAGMA user_version = 1;
 -- run: the one row: what this database was made from, by which rules, and how
 --   run_game: the game
 --   run_kind: REAL, the drawn history; or INVENTED, a fair history made by its number, which is pure chance
---   run_source: the results database the draws were read from, or the invented history's number
+--   run_source: the results database the draws were read from, with the version of the accepted results it was built
+--     from; or the invented history's number
 --   run_first_draw: the first draw used
 --   run_last_draw: the last draw used: of REAL draws, the last there was in the results database on the day
 --   run_first_target: the first draw forecast, the same for every setting
@@ -265,8 +266,10 @@ CREATE TABLE follower_choice (
 --     corner passes two) or SEAM (exactly on the outer edge)
 --   plc_boxes: how many boxes of the matrix that place has; none for EMPTY and for the sides
 --   plc_times: how often
---   plc_usual: the average over the invented fair histories
---   plc_spread: their standard deviation, a measure of how far they lie from the usual; not a chance
+--   plc_usual: the average over the invented fair histories. They were counted to draw 1597 (Powerball) or 1714 (Oz
+--     Lotto); in a run past that it is carried on by the number of draws forecast
+--   plc_spread: their standard deviation, a measure of how far they lie from the usual; not a chance. In a run past
+--     those draws it is carried on by the square root of the number of draws forecast, which is close and not exact
 CREATE TABLE place (
     plc_lay_id TEXT NOT NULL REFERENCES layout,
     plc_cmb_id INTEGER NOT NULL,

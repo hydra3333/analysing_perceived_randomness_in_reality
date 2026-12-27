@@ -1,10 +1,12 @@
 """The report of the study AV: one page to open in a browser, and the same in short as text.
 
 What this file is for
-    make() reads the finished databases of a run, READ-ONLY, and writes two files in the DB folder, afresh each time:
-    AV_REPORT_<KIND>.html, which holds everything of every forecast, so that any combination and draw can be looked at
-    step by step; and AV_REPORT_<KIND>.txt, the findings, rules, settings and times in words, with no drawn number in
-    it, which can be kept as the evidence of a run. KIND is REAL or INVENTED, and both say everywhere which they are.
+    make() reads the finished databases of a run, READ-ONLY, and writes two files in the DB folder: a page, which holds
+    everything of every forecast, so that any combination and draw can be looked at step by step; and a text, the
+    findings, rules, settings and times in words, with no drawn number in it, which can be kept as the evidence of a
+    run. Both say everywhere whether the draws are REAL or INVENTED. AV_REPORT_INVENTED.html and .txt are made afresh
+    each time. A real run's have its last draws and its last database's stamp in their names, for example
+    AV_REPORT_REAL_POWERBALL_d1597_OZLOTTO_d1714_20261228_090000000.html, so that no run replaces another's.
     What is said of the one main question follows from the numbers by the rule fixed before any real draw was used:
     verdict(), with both games' counts, chances, limits and outcomes beside it. Every other result stands beside its own
     luck and raises no claim, and every one that is counted is listed.
@@ -40,12 +42,14 @@ from research.windows_text import line_feeds_only, text_bytes, text_of
 # The page as it is before a run's facts are in it, and the one place in it that they take.
 TEMPLATE = Path(__file__).resolve().parent / 'av_page.txt'
 PLACE = '/*THE GAMES*/null'
-PAGE_NAME, TEXT_NAME = 'AV_REPORT_{kind}.html', 'AV_REPORT_{kind}.txt'
+PAGE_NAME, TEXT_NAME = 'AV_REPORT_{name}.html', 'AV_REPORT_{name}.txt'
 # The two tests of the main question, one for each game: the smaller chance must be at most the first limit, and only
 # then is the other tried against the second (Holm's rule), so that a false alarm in either of these two tests comes at
 # most 1 time in 20.
 FIRST_LIMIT, SECOND_LIMIT = .025, .05
 STANDS_OUT, MISSES = 'STANDS OUT', 'MISSES'
+# How the answer begins: the limits are the first real run's, and hold for no other.
+AGAINST = 'Against the first run\'s limits:'
 NOT_TESTED, PENDING = 'NOT TESTED under this rule', 'PENDING: both games are needed'
 # How sure a bound is, where none or all of the invented histories did as well: 95 in 100.
 SURE = .95
@@ -219,13 +223,13 @@ def verdict(chances: dict) -> tuple:
                 [(game, None, PENDING)])
     (first, small), (second, large) = sorted(chances.items(), key=lambda item: item[1])
     if small > FIRST_LIMIT:
-        return ('NOT BEYOND LUCK, in either game. This search did not stand out in this many draws, and no more than '
-                'that is said: weak movement of the kinds tried on invented draws was often missed.',
+        return (f'{AGAINST} NOT BEYOND LUCK, in either game. This search did not stand out in this many draws, and no '
+                'more than that is said: weak movement of the kinds tried on invented draws was often missed.',
                 [(first, FIRST_LIMIT, MISSES), (second, None, NOT_TESTED)])
     if large > SECOND_LIMIT:
-        return (f'{first.upper()} STANDS OUT; {second} does not. A result as good as {first}\'s comes by luck in at '
-                f'most 1 history in 40.', [(first, FIRST_LIMIT, STANDS_OUT), (second, SECOND_LIMIT, MISSES)])
-    return ('BOTH GAMES STAND OUT, beyond what the rule allows for luck.',
+        return (f'{AGAINST} {first.upper()} STANDS OUT; {second} does not. A result as good as {first}\'s comes by '
+                f'luck in at most 1 history in 40.', [(first, FIRST_LIMIT, STANDS_OUT), (second, SECOND_LIMIT, MISSES)])
+    return (f'{AGAINST} BOTH GAMES STAND OUT, beyond what the rule allows for luck.',
             [(first, FIRST_LIMIT, STANDS_OUT), (second, SECOND_LIMIT, STANDS_OUT)])
 
 
@@ -240,26 +244,27 @@ def decision(games: list) -> tuple:
     return words, rows
 
 
-DECISION_HEAD = ['game', 'most hits', 'as many or more', 'of invented', 'chance', 'limit', 'outcome']
+DECISION_HEAD = ['game', 'most hits', 'as many or more', 'of invented', 'chance', 'first run\'s limit', 'outcome']
 HOW_DECIDED = (
     'The chance is (1 + as many or more) / (1 + all the invented histories). The smaller of the two is tried first, '
     'against 0.0250. Only if it is at most that is the other tried, against 0.0500. A value that comes "1 time in 20" '
     'for one game by itself, as below, is not yet a pass.')
 # What the two tests protect, said beside the verdict every time.
 WHAT_IT_MEANS = (
-    'What this protects: these two tests were fixed beforehand, and if the draws are fair a false alarm in either '
-    'comes at most 1 time in 20. It does not cover the movies watched before, other studies, the choice of this idea, '
-    'or anything looked at afterwards. These draws had been seen already, so this compares known draws with a model of '
-    'chance and is not a fresh trial. "Fair" means: every draw independent; seven different numbers in a random order; '
-    'Oz Lotto\'s supplementaries from the rest. A miss leaves weak effects open. If a result stands out, that does not '
-    'show movement, a use in forecasting, or a profit: an oddity in the order published or in how often some numbers '
-    'came could be the reason. The next step would then be the same search on the real draws in shuffled orders, with '
-    'a go-ahead of its own: it tests whether the draws are compatible with any order being as good as another, and '
-    'cannot say what the cause is.')
+    'What this protects, in the first run of both games and in no other: these two tests were fixed beforehand, and '
+    'if the draws are fair a false alarm in either comes at most 1 time in 20. It does not cover the movies watched '
+    'before, other studies, the choice of this idea, or anything looked at afterwards. These draws had been seen '
+    'already, so this compares known draws with a model of chance and is not a fresh trial. "Fair" means: every draw '
+    'independent; seven different numbers in a random order; Oz Lotto\'s supplementaries from the rest. A miss leaves '
+    'weak effects open. If a result stands out, that does not show movement, a use in forecasting, or a profit: an '
+    'oddity in the order published or in how often some numbers came could be the reason. The next step would then be '
+    'the same search on the real draws in shuffled orders, with a go-ahead of its own: it tests whether the draws are '
+    'compatible with any order being as good as another, and cannot say what the cause is.')
 FIRST_AND_LATER = (
-    'The question is answered once, by the FIRST run of both games on real draws. A run made later, with more draws, '
-    'is an update of it and not a new test: nearly all its draws are the same ones, and each further look is another '
-    'chance to be fooled by luck, which "at most 1 time in 20" does not cover.')
+    'Only the FIRST run of both games on real draws answers the question. In a later run these limits are no test, '
+    'and what is said here only describes: nearly all its draws are the same ones, and each further look is another '
+    'chance to be fooled by luck. This report cannot know which run it is; the draws it used are given under "What '
+    'was run".')
 GIVE_OR_TAKE = (
     '"Give or take" is the simulation\'s standard error: the invented histories are a sample, and as many others would '
     'move the figure by about that much.')
@@ -320,6 +325,17 @@ OF_INVENTED = ('This shows how the report looks. It says nothing about any lotte
 def points_note(run: dict) -> str:
     """What is said beside points and divisions wherever they are read by themselves."""
     return ' (Powerball assumed matched)' if run['run_powerball_assumed'] else ''
+
+
+def where_note(run: dict) -> str:
+    """What must be said of luck's figures for where forecasts fell in a run past the draws of av_games.GAMES; nothing
+    otherwise. They are told from those draws, and the spread only nearly."""
+    counted = av_games.GAMES[run['run_game']].last
+    if run['run_last_draw'] <= counted:
+        return ''
+    return (f'Luck\'s figures here were counted to draw {counted} and carried on to draw {run["run_last_draw"]}: the '
+            f'average by the number of draws forecast, as it must be for fair draws; the spread by its square root, '
+            f'which is close and not exact, because neighbouring forecasts share some of the same earlier draws.')
 
 
 def game_note(run: dict) -> str:
@@ -403,6 +419,7 @@ def text_of_report(games: list) -> str:
     say('Did the best of all combinations get more hits than luck gives the best of as many?')
     words, rows = decision(games)
     say(words)
+    say(FIRST_AND_LATER)
     out += ['', *_lined_up(DECISION_HEAD, rows), '']
     say(HOW_DECIDED)
     for game in games:
@@ -410,7 +427,6 @@ def text_of_report(games: list) -> str:
                                                 f'combinations, over {game["targets"]} draws, got this many '
                                                 f'hits'), '- ', '  ')
         say(f'Best: {", ".join(game["best"])}.', '  ')
-    say(FIRST_AND_LATER)
     say(GIVE_OR_TAKE)
     say(WHAT_IT_MEANS)
     head('2. EVERYTHING ELSE IS SECOND, AND RAISES NO CLAIM')
@@ -478,6 +494,8 @@ def text_of_report(games: list) -> str:
         for row, words in zip(game['where_most'], ('drawn most to corners', 'drawn least to corners')):
             say(f'{game["shown"]}, the combination {words}: {row["cmb_key"]}: corners {row["share_of_fair"]:.2f}; '
                 f'{row["luck_share_of_fair"]:.2f}.', '- ', '  ')
+        if where_note(game['run']):
+            say(where_note(game['run']), '  ')
     head('5. WORST: the seven numbers each combination would choose last')
     if games[0]['worst_alike'] is None:
         say('Not made in this run (--worst off).')
@@ -592,12 +610,13 @@ def page_facts(path: Path, facts: dict) -> dict:
                       'examples': [[example_title(name, example), example_words(example, facts['shown'])]
                                    for name, example in facts['examples'].items() if example],
                       'note': game_note(facts['run']), 'points': points_note(facts['run']),
+                      'where': where_note(facts['run']),
                       'second': second_words(facts), 'second_rows': second_rows(facts)}}
 
 
 def make(paths: list, folder: Path, kind: str) -> tuple:
     """Make the page and the text from a run's databases. Returns their two paths. Refuses (NotReported) a database that
-    cannot be read, or a template without its place; what lay under those names before is replaced only by whole files.
+    cannot be read, or a template without its place. INVENTED's take the place of the last ones, whole; REAL's are new.
 
     paths: the databases of the run, one or both games.  folder: the DB folder.  kind: REAL or INVENTED.
     """
@@ -608,13 +627,15 @@ def make(paths: list, folder: Path, kind: str) -> tuple:
                           f'again (in DEV: take it from Git)')
     words, rows = decision(games)
     held = {'kind': kind, 'invented': OF_INVENTED, 'verdict': words, 'decision': [DECISION_HEAD, rows],
-            'decided': f'{HOW_DECIDED} {FIRST_AND_LATER}', 'means': f'{GIVE_OR_TAKE} {WHAT_IT_MEANS}',
+            'first': FIRST_AND_LATER, 'decided': HOW_DECIDED, 'means': f'{GIVE_OR_TAKE} {WHAT_IT_MEANS}',
             'second': SECOND_HEAD,
             'games': [page_facts(path, facts) for path, facts in zip(paths, games)]}
     page = template.replace(PLACE, json.dumps(held, separators=(',', ':')).replace('</', '<\\/'))
-    made = []
+    made, name_of_run = [], kind if kind == av_database.INVENTED else '_'.join(
+        [kind, *(f'{game["run"]["run_game"]}_d{game["run"]["run_last_draw"]}' for game in games),
+         games[-1]['run']['run_stamp']])
     for name, text in ((PAGE_NAME, page), (TEXT_NAME, text_of_report(games))):
-        path = Path(folder) / name.format(kind=kind)
+        path = Path(folder) / name.format(name=name_of_run)
         working = path.with_name(path.name + '.writing')
         working.write_bytes(text_bytes(text))
         working.replace(path)

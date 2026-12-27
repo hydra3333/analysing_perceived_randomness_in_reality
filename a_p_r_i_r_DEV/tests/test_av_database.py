@@ -5,6 +5,7 @@ it. What the report's page does in a browser is checked apart, by the cloud's
 exchange/CLAUDE_WEB_TOOLS/av_step_1/check_av_page.js.
 """
 import contextlib
+import random
 import re
 import shutil
 import sqlite3
@@ -29,7 +30,9 @@ import db_save
 import db_session
 import db_writer
 import file_form
+import research_fixtures as fx
 from db_fixtures import DatabaseCase, printed, small_database
+from test_research_db_build import build as db_build_in, copy_db
 
 AV = af.REPOSITORY_ROOT / 'DB' / 'AV'
 NEW_FILES = tuple(f'DB/AV/{name}' for name in (
@@ -266,7 +269,6 @@ class TheCommand(DatabaseCase):
 
     def fill(self, last: int, change: dict | None = None) -> None:
         """Give the tree's small results database its main numbers, invented, through a draw. change: {draw: its seven}."""
-        import random
         dice = random.Random(5)
         with contextlib.closing(sqlite3.connect(self.path)) as database:
             database.execute('DELETE FROM drawn_number')
@@ -278,47 +280,124 @@ class TheCommand(DatabaseCase):
                                      [(draw, order, number) for order, number in enumerate(seven, 1)])
             database.commit()
 
+    def read(self, last: int, digest: str = 'a' * 64, **patch) -> tuple:
+        """What real_source gives and prints when the tree's accepted results (invented) end at a draw with a SHA-256.
+        patch: side_effect, a fault their reader gives instead."""
+        accepted = mock.Mock(last_draw=last, sha256=digest, version=2)
+        with mock.patch.object(av_run, 'results_on_file', return_value=accepted, **patch):
+            return printed(av_run.real_source, av_games.GAMES['POWERBALL'], self.made)
+
+    def ends_at(self, last: int) -> None:
+        """Make the tree's only results database one that ends at a draw, in its name, its build row and its numbers."""
+        self.path.unlink()
+        self.path = small_database(self.db, 'POWERBALL', last)
+        self.fill(last)
+
+    def refused(self, words: str, last: int, digest: str = 'a' * 64, **patch) -> None:
+        """Hold that these accepted results are refused with these words, and that nothing is made."""
+        with self.assertRaisesRegex(av_run.NotRun, words):
+            self.read(last, digest, **patch)
+        self.assertEqual(list(self.db.glob('AV_*')), [])
+
     def test_every_draw_there_is_is_read_and_the_database_is_not_changed(self):
         game = av_games.GAMES['POWERBALL']
         for further in (0, 5, 104):
-            self.fill(game.last + further)
+            self.ends_at(game.last + further)
             before = self.path.read_bytes()
-            source, said = printed(av_run.real_source, game, self.made)
+            source, said = self.read(game.last + further)
             self.assertEqual((source.game.last, len(source.mains), source.kind, source.name, source.words),
-                             (game.last + further, 61 + further, 'REAL', f'd{game.last + further}', self.path.name))
-            self.assertIn(f'whether this tree has later draws than {self.path.name}: not checked', said, 'the tests\' tree has no results')
-            self.assertEqual(self.path.read_bytes(), before)
-        self.fill(game.last + 5)
-        first = printed(av_run.real_source, game, self.made)[0]
+                             (game.last + further, 61 + further, 'REAL', f'd{game.last + further}',
+                              f'{self.path.name} (accepted results, version 2)'))
+            self.assertEqual((said, self.path.read_bytes()), ('', before))
+        self.ends_at(game.last + 5)
+        first = self.read(game.last + 5)[0]
         self.fill(game.last + 5, {game.last + 5: [1, 2, 3, 4, 5, 6, 7]})
-        self.assertNotEqual(printed(av_run.real_source, game, self.made)[0].sha256, first.sha256, 'the newest draw is among them')
+        self.assertNotEqual(self.read(game.last + 5)[0].sha256, first.sha256, 'the newest draw is among them')
         for last in (game.last - 1, game.last + 105):
-            self.fill(last)
-            with self.assertRaisesRegex(av_run.NotRun, f'its last draw is {last}. What luck gives has been worked out for runs that '
-                                                       f'end at any draw from {game.last} to {game.last + 104}'):
-                printed(av_run.real_source, game, self.made)
-        self.fill(game.last + 5)
+            self.ends_at(last)
+            self.refused(f'its last draw is {last}. What luck gives has been worked out for runs that end at any draw from '
+                         f'{game.last} to {game.last + 104}', last)
+        self.ends_at(game.last + 5)
         with contextlib.closing(sqlite3.connect(self.path)) as database:
             database.execute('DELETE FROM drawn_number WHERE dnm_drw_number = ? AND dnm_drawn_order = 3', (game.last + 2,))
             database.commit()
-        with self.assertRaisesRegex(av_run.NotRun, f'draw {game.last + 2} has 6 numbers of the role MAIN'):
-            printed(av_run.real_source, game, self.made)
+        self.refused(f'draw {game.last + 2} has 6 numbers of the role MAIN', game.last + 5)
 
-    def test_no_draw_is_left_out_unsaid(self):
-        """The database that goes furthest is taken, whatever its stamp; and one that the tree's results go past is not used."""
-        game = av_games.GAMES['POWERBALL']
-        self.fill(game.last + 2)
-        further = self.db / f'DB_POWERBALL_d{game.last + 2}_20250101_000000000.sqlite'
+    def test_only_a_database_built_from_the_results_the_tree_accepts_now_is_used(self):
+        """Whatever its stamp, the database that goes furthest is taken; and it must be of exactly the accepted results."""
+        last = av_games.GAMES['POWERBALL'].last + 2
+        self.ends_at(last)
+        further = self.db / f'DB_POWERBALL_d{last}_20250101_000000000.sqlite'
         self.path.rename(further)
-        self.path = small_database(self.db, 'POWERBALL', game.last, '20991231_000000000')
-        self.fill(game.last)
-        self.assertEqual(printed(av_run.real_source, game, self.made)[0].words, further.name, 'not the later stamp, of an older build')
-        with mock.patch.object(av_run, 'results_on_file', return_value=mock.Mock(last_draw=game.last + 2)):
-            self.assertEqual(printed(av_run.real_source, game, self.made)[0].game.last, game.last + 2)
-        with mock.patch.object(av_run, 'results_on_file', return_value=mock.Mock(last_draw=game.last + 3)):
-            code, said = printed(av_run.main, ['REAL', '--game', 'POWERBALL'], self.made)
-        self.assertEqual((code, 'Run DB_BUILD.bat POWERBALL first, then this again' in ' '.join(said.split())), (2, True), said)
-        self.assertEqual(list(self.db.glob('AV_*')), [], 'nothing is made of a run that would leave draws out')
+        self.path = small_database(self.db, 'POWERBALL', last - 2, '20991231_000000000')
+        self.fill(last - 2)
+        self.assertIn(further.name, self.read(last)[0].words, 'not the later stamp, of an older build')
+        self.path.unlink()
+        self.path = further
+        self.refused(f"this tree's results go to draw {last + 1}, but its results database that goes furthest, {further.name}, only "
+                     f'to {last}. Run DB_BUILD.bat POWERBALL first', last + 1)
+        self.refused(f"{further.name} goes to draw {last}, but this tree's accepted results only to {last - 1}. One of the two is not "
+                     f'what it should be', last - 1)
+        self.refused(f'was built from other results than this tree accepts now, though both end at draw {last}', last, 'b' * 64)
+        self.fill(last - 1)
+        self.refused(f'its name says that it ends at draw {last}, its build record {last}, and its drawn numbers {last - 1}', last)
+        self.path = further.rename(self.db / f'DB_POWERBALL_d{last + 1}_20250101_000000000.sqlite')
+        self.fill(last + 1)
+        self.refused(f'ends at draw {last + 1}, its build record {last}, and its drawn numbers {last + 1}', last + 1)
+
+    def test_results_that_cannot_be_read_stop_it(self):
+        """No answer about the accepted results is never taken for a good one: the reader's refusal, and the tree's own."""
+        last = av_games.GAMES['POWERBALL'].last
+        self.ends_at(last)
+        for fault in (av_run.ResultsRefused('the ledger does not name this file'), PermissionError('in use')):
+            self.refused(f'accepted results cannot be read, so nothing says which draws there are. Put that right first: {fault}',
+                         last, side_effect=fault)
+        code, said = printed(av_run.main, ['REAL', '--game', 'POWERBALL'], self.made)     # this tree has no results at all
+        self.assertEqual((code, 'accepted results cannot be read' in ' '.join(said.split())), (2, True), said)
+
+    def test_the_databases_db_build_makes_are_the_ones_it_takes_until_the_results_change(self):
+        """A whole invented tree: its own results, job and DB_BUILD, with nothing stood in for but the length of the games. And
+        a second game refused leaves nothing of the first."""
+        ends = {name: game.last for name, game in av_games.GAMES.items()}
+        tree = fx.make_tree(self.root / 'whole')
+        for name, last in ends.items():
+            fx.write_results(tree, name, last, version=2)
+        fx.add_toy_variant(tree, 'E_901', 'TOY_A_V1', minimum=ends['POWERBALL'] - 1146, behaviour={})
+        self.assertEqual(fx.run_job(tree, games=tuple(ends))[0], 0)
+        copy_db(tree)
+        code, said = db_build_in(tree, 'BOTH')
+        self.assertEqual(code, 0, said)
+
+        def hold_whole(name: str, version: int) -> None:
+            """The draws read are those of the tree's results file, to the last of them, in the order they were drawn."""
+            source = printed(av_run.real_source, av_games.GAMES[name], tree)[0]
+            rows = (tree / 'source_data' / f'{name}_results_master.csv').read_text(encoding='ascii').split()[1:]
+            mains = [[int(number) for number in row.split(',')[2:9]] for row in rows]
+            self.assertEqual((source.mains, source.game.last), (mains, ends[name]))
+            self.assertTrue(source.words.endswith(f' (accepted results, version {version})'), source.words)
+        hold_whole('POWERBALL', 2)
+        hold_whole('OZLOTTO', 2)
+        fx.write_results(tree, 'OZLOTTO', ends['OZLOTTO'], version=3, reseed_from=ends['OZLOTTO'])
+        code, said = printed(av_run.main, ['REAL'], tree)
+        said = ' '.join(said.split())
+        self.assertEqual((code, 'DB_OZLOTTO_d' in said and 'was built from other results than this tree accepts now' in said),
+                         (2, True), said)
+        self.assertEqual(list((tree / 'DB').glob('AV_*')), [], 'nor a database of the first game')
+        hold_whole('POWERBALL', 2)
+        self.assertEqual(fx.run_job(tree, games=('OZLOTTO',))[0], 0)
+        code, said = db_build_in(tree, 'OZLOTTO')
+        self.assertEqual(code, 0, said)
+        hold_whole('OZLOTTO', 3)
+
+    def test_no_real_report_takes_the_place_of_another(self):
+        game, kept = av_games.GAMES['POWERBALL'], {}
+        for time in (1, 2):
+            path = av_database.make(af.source(game), self.db, 'OFF', say=lambda line: None)
+            page, text = av_report.make([path], self.db, 'REAL')
+            stem = f'AV_REPORT_REAL_POWERBALL_d{game.last}_{path.stem[-18:]}'
+            self.assertEqual((page.name, text.name), (f'{stem}.html', f'{stem}.txt'), 'the same draws, and its own database\'s stamp')
+            kept[page], kept[text] = page.read_bytes(), text.read_bytes()
+            self.assertEqual((len(kept), {path: path.read_bytes() for path in kept}), (2 * time, kept))
 
     def test_a_run_past_the_first_last_draws_is_whole_and_says_what_it_is(self):
         """A database and report of a longer game: every check passes, and the report says first run or update."""
@@ -329,8 +408,9 @@ class TheCommand(DatabaseCase):
         law = av_chance.fair_law(game, 'hits', 64)
         self.assertEqual(facts['one']['hits']['cutoff'], av_chance.law_cutoff(law, .05)[0], 'luck over just as many draws')
         words = ' '.join(av_report.text_of_report([facts]).split())
-        self.assertIn('The question is answered once, by the FIRST run of both games on real draws. A run made later, with more draws, '
-                      'is an update of it and not a new test', words)
+        self.assertIn('Only the FIRST run of both games on real draws answers the question. In a later run these limits are no test', words)
+        self.assertIn(f'counted to draw {av_games.GAMES["OZLOTTO"].last} and carried on to draw {game.last}: the average by the '
+                      f'number of draws forecast, as it must be for fair draws; the spread by its square root, which is close', words)
         self.assertIn(f'forecasts for draws 1480 to {game.last}.', words)
 
     def test_it_makes_a_new_database_and_the_report_each_time_and_says_what_can_go(self):

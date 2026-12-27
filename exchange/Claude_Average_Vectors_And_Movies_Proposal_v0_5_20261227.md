@@ -14,7 +14,9 @@ too high. And at the reviewer's reading of the whole build (a pass with correcti
 final marks in 6.2, and 4.5 and 7 on the agreed files, the fixed ends and the times.** The design is as approved, but
 for one thing. **CHANGED AT THE OWNER'S WORD, 28 December, 00:03 (entries 1525 and 1526): "I am happy for the study to
 use all available draws in each game whenever I run it." So decision G, the last draws fixed at 1597 and 1714, no longer
-stands: 2.5, 4.5, 6.1, 7 and the row G of section 9 say how it is now.**
+stands: 2.5, 4.5, 6.1, 7 and the row G of section 9 say how it is now.** And at the reviewer's reading of that change (a
+pass with corrections, entry 1528): 2.5, 4.5, 4.6, 6.1, 7 and 10, on what a run on real draws is held to before it makes
+anything, on its report's name, and on how nearly luck's places are known in a longer run.
 
 | Read | For |
 |---|---|
@@ -185,10 +187,13 @@ to be tested on purpose in step 1.
 at 1597 and 1714, the newest there were when he approved this). The first draws, 1144 and 1474, stay. The table is for
 runs that end at 1597 and 1714; each draw more adds one forecast for every combination.
 
-**The first run on real draws answers the main question; a later run is an update, and no new test** (Claude's
-recommendation, put to the owner on 28 December). Nearly all its draws are the same ones, and every further look is
-another chance of a false alarm, which "at most 1 time in 20" does not cover. The report says so each time. New draws
-are fresh evidence only for a rule that was fixed before their results were known.
+**Only the first run of both games on real draws answers the main question; a later run describes, and is no new
+test** (Claude's recommendation, which the reviewer shares; put to the owner on 28 December). It is ONE comparison,
+both games together, over every accepted draw there is that day, and neither game is looked at by itself first. Nearly
+all of a later run's draws are the same ones, and every further look is another chance of a false alarm, which "at
+most 1 time in 20" does not cover. The report cannot know which run it is, so it says this under its answer every
+time, and gives its answer "against the first run's limits". Running the same draws again gives the same figures, and
+is no second look. New draws are fresh evidence only for a rule that was fixed before their results were known.
 
 ### 2.6 WORST: the seven it would choose last
 
@@ -390,12 +395,19 @@ The 100 would only have let him browse the paths of invented draws.
 | Any other single history | His PC, the same, from its number | about 155 MB | As he likes |
 | **The chance file by length** (28 December) | Claude's cloud: the same 9,999 histories gone on with for 104 draws more, two to three hours | 2.8 MB as plain text, both games | In Git and installed, with the code |
 
-**So that luck is always over as many draws as the run:** after each last draw from 1597 to 1701, and from 1714 to 1818,
-the file by length holds how many of the histories had each value of each total. A longer history begins with the
-shorter one, draw for draw, so its first length is the first file's totals exactly, and that is checked. Where forecasts
-fall is told from the first file: every fair draw is like every other, so the average grows with the draws forecast and
-its spread with their square root; the longer histories bear that out. Past 1701 and 1818, in about two years, a run
-says that the file must first be made longer.
+**So that luck is always over as many draws as the run:** after each last draw from 1597 to 1701, and from 1714 to
+1818, the file by length holds how many of the histories had each value of each total. A longer history begins with
+the shorter one, draw for draw, so at its first length the values of each total, over all the histories together, are
+exactly the first file's; that is checked for all 22. That the two programs agree history by history, and at every
+length, is shown apart, on five histories of each game. Past 1701 and 1818, in about two years, a run says that the
+file must first be made longer.
+
+**Where forecasts fall in a longer run is told from the first file.** In fair draws every draw forecast is like every
+other, so the average grows exactly as the number of them does. The spread is carried on as its square root, which is
+close and not exact, because neighbouring forecasts share some of the same earlier draws. Laid beside the histories
+104 draws longer, places hardly anything falls in left out: the averages are out by 0.03 of a spread at most, and 95
+in 100 of the spreads by about 1 in 100. That is no bound on each one, nor a count at the lengths between. These
+figures describe and feed no test, and the report says this where they stand in a run past 1597 or 1714.
 
 **What the chance file holds:** for each history, every figure of section 6, LOWEST's two among them; for each
 combination, stage and box, and for each KIND of box added up within each history first (R6), how often a forecast
@@ -449,6 +461,14 @@ their own outside the tree. That was for the 12 GB, which has gone.
   `--memory`, `--save` and `DB_SAVE` are refused for an AV database, in plain words and before any work begins: they
   name and check their copies as results databases. To keep a copy, copy the file. This is a small narrowing, told
   here; it can be lifted later if he misses it.
+- **What a run on real draws is held to** (the reviewer, 28 December). Before anything is made for either game, each
+  game's results database must be built from exactly the results that tree accepts now: its last draw, by its name, its
+  build record and its drawn numbers, is theirs, and so is the SHA-256 it was built from. If the accepted results cannot
+  be read, or the database is behind them, ahead of them, or older than a correction in them, the run stops and says
+  which it is and what to do: nearly always `DB_BUILD.bat BOTH`. There is no going on unchecked.
+- **A run on real draws has a report of its own name,** with its last draws and its stamp, as the databases have. No
+  run replaces another's, so the first pair's draws, fingerprints and report stay as they were. The preview's report
+  is still made afresh under one name.
 - **It is the tree's own Python** (`.venv`), with nothing new installed.
 - **Run by hand only** (decision H), whenever he likes. E_68 runs after every research job; this would each time be an
   update on nearly the same draws, and no new test (2.5).
@@ -516,8 +536,8 @@ combination, changes no calculation, and chooses nothing.
 many?** The whole search is run on 9,999 invented fair histories of the same length, every combination on the same
 invented draws, and the real best is laid beside those bests. Everything else is second.
 
-**Fixed before any real draw is used:** that the first real run is the one that counts (2.5), 9,999 histories, numbered
-1 to 9,999, and what counts:
+**Fixed before any real draw is used:** that only the first real run of both games counts (2.5), 9,999 histories,
+numbered 1 to 9,999, and what counts:
 
 - **Two main tests, one for each game.** The smaller chance must be at most 1 in 40; if it is, the other must be at
   most 1 in 20 (Holm's rule). So a false alarm in either of these two tests comes at most 1 time in 20. If the first
@@ -672,9 +692,9 @@ He prefers larger steps, so there are two, each with its own GO.
   the look at the centre, writing and checking the database, the report. What two parts share is counted once: the
   density, which also settles equal costs, is timed with density. Turning a part off never changes another part's
   figures.
-- **Every draw there is, and each checked whole.** `REAL` reads from 1144 and from 1474 to the last draw in the latest
-  results database of each game. As it opens that database it says how it stands against the tree, so a newer results
-  file is seen and `DB_BUILD.bat` can take it in first. The former reserve of the movies is in it (G). The draws'
+- **Every draw there is, and each checked whole.** `REAL` reads from 1144 and from 1474 to the last draw in the results
+  database of each game that goes furthest, and only if that was built from exactly the results the tree accepts now
+  (4.6). The former reserve of the movies is in it (G). The draws'
   fingerprint is kept in the run's record. No draw is used to forecast itself or an earlier one, and none is made up
   for after the last. (R2's wall at a fixed end, and AV1-6, went with the fixed end.)
 - **The one function of its settings** is what a method family could use later. Building it that way costs nothing and
@@ -787,6 +807,11 @@ so that it is not taken for a 1.)
 12. **Each run makes a new, dated database,** as `DB_BUILD.bat` does.
 13. **The method family is on no list yet.** v0.2 proposed "to be developed"; he has since put the experiment first.
 14. **The times are the cloud's** until the preview measures them on his PC. The earlier estimates were far too high.
+    (Measured since: 115 seconds for the whole preview on his 3900X, entry 1527.)
+15. **`REAL` stops unless each game's database is of exactly the results the tree accepts now** (4.6). He asked for
+    every draw to be used, and not for this stop. He was told of one part of it, for a database that ends too early
+    (entry 1526); the reviewer advised the rest and Claude agrees, because the first real run cannot be had again.
+16. **A `REAL` report has a name of its own each time** (4.6). He was shown one fixed name, made afresh.
 
 ## 11. Answers to the reviewer
 

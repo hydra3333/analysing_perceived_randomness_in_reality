@@ -82,8 +82,10 @@ class Chance:
     def usual_place(self, setting: str, stage: str, at: str) -> tuple:
         """How often luck puts forecasts in a place, over the run's draws: (the average, the standard deviation).
 
-        In fair draws every draw forecast is like every other, so the average grows as the number of them does, and
-        the spread as its square root, all but exactly (make_chance.py shows both, 104 draws on).
+        They were counted over the draws of av_games.GAMES. In fair draws every draw forecast is like every other, so
+        the average grows as the number of them does. The spread is carried on as its square root, which is close and
+        not exact, because neighbouring forecasts share some of the same earlier draws (make_chance.py lays both
+        beside the longest histories). They describe; no test uses them.
         """
         total, squares = self.places[setting, stage, at]
         usual, longer = total / HISTORIES, self.game.targets / av_games.GAMES[self.game.id].targets

@@ -65,6 +65,7 @@ summary { cursor: pointer; color: #0F4C81 }
 <h2 id="s1">1. The answer to the one main question</h2>
 <p><b>Did the best of all combinations get more hits than luck gives the best of as many?</b></p>
 <p class="answer" id="verdict"></p>
+<p id="first"></p>
 <div id="decision"></div>
 <p class="small" id="decided"></p>
 <p class="small" id="invented"></p>
@@ -170,7 +171,8 @@ order (the study's fixed list of combinations), then TOP, WORST by cost, WORST b
 it: a TOP in part 2, a WORST beside its TOP in part 8.</p>
 <script>
 'use strict';
-// What av_report.py puts in: {kind, invented, verdict, decision: [head, rows], decided, means, second, games: [...]}.
+// What av_report.py puts in: {kind, invented, verdict, first, decision: [head, rows], decided, means,
+// second, games: [...]}.
 const HELD = /*THE GAMES*/null;
 const SEVEN = 7, WAIT = 50, SCOREBOARD = 10, RANKED = 50;
 // The selections ranked together in part 11, in the order that settles their last ties.
@@ -259,6 +261,7 @@ function answer() {
   const asWords = cells => cells.map(cell => [cell, 'words']);
   $('verdict').textContent = HELD.verdict;
   $('decision').innerHTML = table(asWords(head), rows.map(cells => row(asWords(cells))));
+  $('first').textContent = HELD.first;
   $('decided').textContent = HELD.decided;
   $('invented').textContent = HELD.kind === 'REAL' ? '' : HELD.invented;
   $('main').innerHTML = `<b>${game.shown}</b>, ${game.settings.length} combinations over ${game.targets} draws. The `
@@ -606,7 +609,8 @@ function where() {
         given[6] > 0 ? ((given[4] - given[5]) / given[6]).toFixed(1) : '-', comma(given[4]), comma(found('HIT',
           kind)[4])]);
     })) + '<p class="small">"Beside an empty box" overlaps the other kinds. Spreads from luck: how far the count lies '
-    + 'from luck\'s usual, in standard deviations of the invented histories. It is a size, not a chance.</p>';
+    + 'from luck\'s usual, in standard deviations of the invented histories. It is a size, not a chance.</p>'
+    + (game.words.where ? `<p class="small">${game.words.where}</p>` : '');
   const raw = side => found('RAW', side)[4], empty = found('WANTED', 'EMPTY');
   $('sides').textContent = `Of its ${comma(positions)} positions, ${comma(raw('ANY'))} passed a side before the edge `
     + `rule (left ${raw('LEFT')}, right ${raw('RIGHT')}, top ${raw('TOP')}, bottom ${raw('BOTTOM')}; a corner passes `
