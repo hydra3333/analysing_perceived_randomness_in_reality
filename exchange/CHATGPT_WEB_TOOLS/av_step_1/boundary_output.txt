@@ -1,0 +1,6 @@
+POWERBALL outside edit ignored, last draw order edit detected. Status callback saw [1598, 1598, 1598]
+POWERBALL hits exact-law 5% mark 590
+POWERBALL points exact-law 5% mark 265
+OZLOTTO outside edit ignored, last draw order edit detected. Status callback saw [1715, 1715, 1715]
+OZLOTTO hits exact-law 5% mark 214
+OZLOTTO points exact-law 5% mark 11
