@@ -1,0 +1,8 @@
+3000 pairs of invented draws, 7x5; distances in boxes
+way of pairing                    mean slide   longest  crossings  repeats that stand still
+least total distance (now)              1.56      3.33       0.00                    93%
+least total of squares                  1.61      2.86       0.05                    56%
+shortest longest slide                  1.64      2.74       0.13                    65%
+lowest to lowest number                 2.07      3.65       0.62                    38%
+by drawn order (= any pairing)          3.09      5.25       3.63                    14%
+greatest total distance                 4.26      6.04      13.60                     0%

@@ -1,0 +1,13 @@
+1. CLUMPING
+INVENTED draws, pure chance: 303 draws
+  CLUMPED: 206 of 303 = 68.0 in 100. Pure chance: 69.5 in 100, so about 211; 19 histories in 20 give 195 to 226
+  chance of 206 or more: 0.740
+  mean blobs: 3.83; pure chance 3.77, give or take 0.07
+  mean largest: 3.41; pure chance 3.47, give or take 0.07
+2. MOVEMENT: mean slide of a number, in boxes, least total distance
+  INVENTED draws, pure chance, one draw apart: 1.564. Shuffled order: 1.558; 19 in 20 give 1.520 to 1.595
+  shuffles as short or shorter: 0.615
+  draws apart:                      1      2      3      5     10     20
+  these draws                    1.56   1.54   1.56   1.56   1.55   1.52
+  invented drift, step 0.5       0.62   0.80   0.89   1.04   1.22   1.33
+  invented drift, step 1.0       0.93   1.07   1.15   1.26   1.44   1.52
