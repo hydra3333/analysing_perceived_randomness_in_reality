@@ -1,0 +1,5 @@
+POWERBALL: 88,000 lines, 2.7 MB as text, 1.0 MB zipped
+OZLOTTO: 132,400 lines, 3.7 MB as text, 1.4 MB zipped
+both: 6.4 MB as text, 2.4 MB zipped
+AV_OZLOTTO_INVENTED.sqlite: 48 MB, 14 MB in a backup ZIP
+AV_POWERBALL_INVENTED.sqlite: 75 MB, 22 MB in a backup ZIP

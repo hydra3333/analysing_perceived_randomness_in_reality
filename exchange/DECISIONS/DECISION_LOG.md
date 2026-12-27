@@ -33300,3 +33300,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - NO REAL DRAW HAS BEEN USED. Nothing is authorised.
 - **NEXT, the owner's:** decisions A to G. Then H-1 v144, at his GO for step 1.
 - Next numbers: EX_334 (Claude's); entry 1517; RAT-200; task T056.
+
+## 1517. AVERAGE VECTORS, PROPOSAL v0.4: SMALL AGAIN, INSIDE DEV, INSTALLED LIKE THE REST (27 December 2026)
+
+- **The owner, 19:02,** on Claude's 100 whole invented histories (12 GB, outside the tree): uncomfortable with them
+  unless they stay out of DEV's backups and out of what is installed, and asking how long his PC would take: "I value
+  comparisons with chance but not that expensively." Claude changed its recommendation to none beyond the preview.
+- **19:10:** a folder outside the tree "defeats the purpose of having a project with all code etc in git (and may
+  complicate .venv usage and DB usage) - unacceptable unless it is only a large "chance" db placed outside git"; "if
+  it is now back to small-ish then it becomes like any other study/experiment again".
+- **19:16:** "I like what you suggest with "This one, as I now propose" as long as the now-small
+  comparison-with-chance required underpinning data "a few MB" travels with it. yes to the experiment installed like
+  the others. yes to the simpler proposal, easy to add files to the installable lists."
+- **19:17:** "can we create a blurb/doc for chatgpt outlining all this including your proposals and clarified
+  recommendations and seek review ?"
+- **SETTLED BY HIM:** no whole invented history kept beyond the preview (C); it lives inside DEV's `DB` folder, code
+  and chance file in `DB\AV\`, in Git (D); installed like the others, by one line in the project's list, the chance
+  file with it. Databases are never installed: each tree makes its own.
+- **THE PAPER:** `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_4_20261227.md` (v0.3 is history; the reviewer
+  had not read it). The calculation, scoring and statistics are v0.3's, unchanged. Still open: A, B, E, F, G, and H
+  (new: run by hand only, not after every research job as E_68 is).
+- **MEASURED:** the chance file about 6 MB as text, 2.4 MB zipped, on stand-in figures
+  (`average_vectors/chance_file_size.py`); the two trial databases zip to 22 and 14 MB, about 36 MB more in a backup
+  of a tree where it has been run.
+- **A DIFFERENCE TOLD TO HIM IN THE PAPER:** v0.3's 100 histories were also the check of the fast program. 20 of each
+  game in the cloud take their place, with the preview's own line matched on his PC.
+- NO REAL DRAW HAS BEEN USED. Nothing is built or authorised.
+- **NEXT:** the reviewer's review of v0.4; then the owner's decisions A, B, E, F, G and H. Then H-1 v144, at his GO
+  for step 1.
+- Next numbers: EX_334 (Claude's); entry 1518; RAT-200; task T056.
