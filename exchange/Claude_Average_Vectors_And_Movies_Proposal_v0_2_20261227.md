@@ -148,9 +148,11 @@ movie this same rule when the study's program is built,** so that the arrows he 
 | 6 and a supplementary | 2 | 6 | 2,994,833 |
 | 7 | 1 | 14 | 62,891,499 |
 
-- **Two things follow from his scheme.** With the Powerball taken as won, Divisions 2, 4 and 7 cannot occur: they are
-  the prizes for missing it. And Oz Lotto needs the drawn supplementaries, which are used to score and never to
-  forecast.
+- **Two things follow from his scheme.** A forecast is given the points of its HIGHEST division only, as a real ticket
+  is paid (the owner, 18:07). With the Powerball taken as won, the main numbers that meet Divisions 2, 4 or 7 always
+  meet 1, 3 or 5 as well, so those three are met but are never the one that counts. Adding up every division met would
+  differ only at 5 or more main numbers, about 1 draw in 830. And Oz Lotto needs the drawn supplementaries, which are
+  used to score and never to forecast.
 - **How much there is to count.** Pure chance gives Powerball 0.594 points a draw, about 266 over the 448 forecasts,
   from about 193 wins. It gives Oz Lotto 0.026, about 6 points over its 235 forecasts, from about 5 wins.
 - **What each is good for (2.8).** For Powerball, points see almost as well as hits. For Oz Lotto they rest on a

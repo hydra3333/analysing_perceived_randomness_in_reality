@@ -33257,3 +33257,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   draw has been used.
 - **NEXT:** the blurb goes to the reviewer; then the owner's decisions A to F.
 - Next numbers: EX_334 (Claude's); entry 1515; RAT-200; task T056.
+
+## 1515. AVERAGE VECTORS: A FORECAST GETS THE POINTS OF ITS HIGHEST DIVISION ONLY (27 December 2026)
+
+- **The owner, 18:04:** ""Three Powerball divisions can't happen" yes they can. we assume that we separately hit on a
+  powerball for the purpose of this experiment so div 2,4,7 all ignore the powerball anyway and thus can happen ?"
+  Claude's answer: their conditions can be met, and "cannot occur" (entry 1514) was badly put; but with the Powerball
+  taken as won the same numbers always meet a higher division, and a ticket is paid its highest only. Put to him: the
+  highest only (recommended), or every division met added up. **18:07: "ok that makes sense now."** Claude reads this
+  as the highest only.
+- The two ways differ only at 5 or more main numbers, about 1 draw in 830. No figure changes; the wording of 2.6 in
+  proposal v0.2 is corrected.
+- **NEXT:** the blurb goes to the reviewer; then the owner's decisions A to F.
+- Next numbers: EX_334 (Claude's); entry 1516; RAT-200; task T056.
