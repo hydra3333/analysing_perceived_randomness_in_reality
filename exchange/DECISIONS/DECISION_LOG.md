@@ -33329,3 +33329,35 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** the reviewer's review of v0.4; then the owner's decisions A, B, E, F, G and H. Then H-1 v144, at his GO
   for step 1.
 - Next numbers: EX_334 (Claude's); entry 1518; RAT-200; task T056.
+
+## 1518. AVERAGE VECTORS, PROPOSAL v0.5: THE REVIEW MET, LOWEST KEPT, WORST ADDED; H-2 v152 RECORDED (27 December 2026)
+
+- **THE REVIEW of v0.4** (`7fa6fc3a`, findings R1 to R9; addendum `e21a97e7`; consolidated `1604bc89`): a conditional
+  pass; yes to A, B, E, F, G and H with its corrections; C and D stand; no further design round asked for. Relayed by
+  the owner at 20:34. No GO is implied.
+- **THE OWNER'S WISHES, as the reviewer relays them** (Claude has not seen his own words): keep LOWEST if feasible;
+  time the parts and be able to leave out dear work; two ways of making WORST, by assignment cost (the default) and by
+  spatial density, by a flag; the seven mains stay as TOP; copy TOP to WORST only if nothing else would do.
+- **THE PAPER:** `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md` (v0.4 is history). Every
+  finding is accepted; one optional switch, to make only one WORST rule, is not taken, since each takes seconds.
+- **CLAUDE WAS WRONG ABOUT THE EDGES (R5).** Entry 1516 and v0.3 and v0.4 said that averaged arrows steer towards the
+  edges, and that the owner's guess came out the other way round. With the greatest distance, one arrow and coming
+  back on the other side, corners get 0.63 of their share: away from the edges, as he suspected. It depends on the
+  combination. Claude's own table showed it. His question is open, and AV-EDGE stands.
+- **ALSO CORRECTED:** "box by box" (entry 1516) was set by set; the final comparison will follow each number. The
+  prototype's histories ran on from one to the next; each will have a stream of its own.
+- **MEASURED, invented draws only** (`average_vectors/worst_trial.c` and its output, 200 fair histories of each game):
+  the two WORST rules share 6.3 and 6.4 of their 7 numbers; WORST by cost was settled by a mere tie 43 and 38 times in
+  100, and 1 in 100 when equal costs go by density; the reviewer's short calculation agrees with the long way 142,000
+  times; LOWEST by points is nought in 98 of 100 Oz Lotto histories; WORST in all 9,999 histories makes the cloud's
+  run under 4 hours instead of 40 minutes; WORST adds about 18 and 11 MB.
+- **THE DECISIONS PUT TO HIM:** A, B, E, F, G, H; J (new), WORST is measured from the seven goals one draw ahead; K
+  (new), WORST's poorest and best totals go in the chance file.
+- **THE REVIEWER'S H-2 v151 AND v152 RECORDED,** ratified as committed under RAT-153. v152 (`615a07a8`; blurb
+  `caa21648`): `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v152_20261227.md` (SHA-256
+  `9ea3fae496a0d6222d39d095f45b23f8a0c8c05f199b5500264ff3dd9cb85f86`) and its blurb beside it (SHA-256
+  `dd12f7c3af3dbe5e840502cb471cdd95934f927dea8fc7b94bad3a210bd97982`). v151 (`cc8a3897`, `9c7383b1`) and v150 are
+  history.
+- NO REAL DRAW HAS BEEN USED. Nothing is built or authorised.
+- **NEXT, the owner's:** decisions A, B, E, F, G, H, J and K. Then H-1 v144, at his GO for step 1.
+- Next numbers: EX_334 (Claude's); entry 1519; RAT-200; task T056.

@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 27 December 2026, 19:19 (entries 1116 to 1517: seven families released on 14 December; E_73 and
+**Last updated:** 27 December 2026, 20:47 (entries 1116 to 1518: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -73,13 +73,14 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   on; the one check made first found nothing unusual. THE MOVIES ARE NOW A DATABASE COMMAND: `DB\DB_MOVIE.bat` makes
   `DB\DB_MOVIE.html` for both games, and `DB_BUILD.bat` calls it. NEXT, YOURS: pull and run it once in DEV; then a
   release when you want it in QA and PROD (INFRA and DB approved). NEWEST: your idea of AVERAGE VECTORS as a forecast
-  (entries 1511 to 1517): THE PROPOSAL, with the final movie, is
-  `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_4_20261227.md`; small again, inside DEV's `DB` and installed
-  like the rest, at your word; NEXT, THE REVIEWER'S: review v0.4; then your decisions A, B, E, F, G and H. No real
-  draw has been used for it. The incoming leads are settled (entries 1486 to 1489 and 1503; the lists v0.6 hold the
-  result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485 and 1487): a task may copy DEV's
-  databases into scratch by reading instead of building them again; pull to put it in force. Then QA's screen of the
-  release; your answer on plainer descriptions; and "blurb now" when you want the reviewer to
+  (entries 1511 to 1518): THE PROPOSAL, with the final movie, is
+  `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md`; small again, inside DEV's `DB` and installed
+  like the rest, at your word; the reviewer passed v0.4 on conditions and v0.5 meets them, with LOWEST kept and WORST
+  added; NEXT, YOURS: its decisions A, B, E, F, G, H, J and K. No real draw has been used for it. The incoming leads
+  are settled (entries 1486 to 1489 and 1503; the lists v0.6 hold the result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198
+  and RAT-199, entries 1485 and 1487): a task may copy DEV's databases into scratch by reading instead of building
+  them again; pull to put it in force. Then QA's screen of the release; your answer on plainer descriptions; and
+  "blurb now" when you want the reviewer to
   read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
@@ -385,18 +386,18 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   (SHA-256 `74de9afd0e2ba27a07286006d056b74e65f331038b73ae3b88679f2c0606a5c3`) and its blurb beside it
   (SHA-256 `6619ebf384aeb6be59754f1c3529e36e02aa589cc8d1d09339bdddc12f0f79e1`).
   H-1 v142 (entry 1502) and earlier are history.
-- **For the reviewer: H-2 v150, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1502; commits `4cd80d86`, `d6f82a0c`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v150_20261227.md`
-  (SHA-256 `9b29e63eaa2c22301b1b866c67f0930bce4a8de2a346453da1cd666b8b55ddfa`) and its blurb beside it
-  (SHA-256 `5eb0f55d8b593eaf5f2c150c106a6e275b4f3cf080ad22d77055effa0d176da3`). H-2 v149 and earlier
+- **For the reviewer: H-2 v152, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1518; commits `615a07a8`, `caa21648`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v152_20261227.md`
+  (SHA-256 `9ea3fae496a0d6222d39d095f45b23f8a0c8c05f199b5500264ff3dd9cb85f86`) and its blurb beside it
+  (SHA-256 `dd12f7c3af3dbe5e840502cb471cdd95934f927dea8fc7b94bad3a210bd97982`). H-2 v151 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
 
 ## Reviewer status
 
-- A ChatGPT chat working from its own H-2 (v150 at this writing; the present chat took over on 21 December).
+- A ChatGPT chat working from its own H-2 (v152 at this writing; the present chat took over on 21 December).
   It reads each commit from GitHub and runs nothing of the owner's; its reviews are static, checked by its own
   scratch calculations. It commits its own papers to `exchange/` and its H-2 files to `doc/HANDOVER/`; never edit
   its files. On 14 to 16 December it reviewed every specification, build and record put to it (RAT-172 to RAT-181,
@@ -423,4 +424,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1518; RAT-200; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1519; RAT-200; task T056. The decision log's last entry is the authority.

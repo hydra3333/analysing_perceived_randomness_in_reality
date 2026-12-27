@@ -1,0 +1,38 @@
+worst_trial 35 454 200 1 0 0 WORST 3 > pb.txt, and 47 241 the same > oz.txt: 268 and 219 seconds, side by side on two cores (about 47 and
+34 without WORST).
+
+POWERBALL
+70000 costs tried the long way, largest difference 3e-15
+numbers in both WORST sevens: 6.30 of 7; WORST decided by a tie at its edge: cost 43.2, density 0.7, cost with equal costs settled by density 0.7 (in 100)
+square-ish matrix, share of WORST by cost against an even share: inside 0.63, edge 1.17, corner 1.70
+square-ish matrix, share of WORST by density against an even share: inside 0.52, edge 1.24, corner 1.85
+
+OZLOTTO
+72000 costs tried the long way, largest difference 5e-15
+numbers in both WORST sevens: 6.36 of 7; WORST decided by a tie at its edge: cost 38.4, density 1.2, cost with equal costs settled by density 1.2 (in 100)
+square-ish matrix, share of WORST by cost against an even share: inside 0.59, edge 1.35, corner 2.20
+square-ish matrix, share of WORST by density against an even share: inside 0.53, edge 1.41, corner 2.28
+
+worst_summary.py pb.txt oz.txt
+Powerball: 200 invented fair histories. One seven by itself: 627 hits
+  LOWEST, hits                      usual   572; 1 in 20 is at or below about 555
+  LOWEST, points                    usual   220; 1 in 20 is at or below about 207; nought in 0 of 100 histories
+  WORST by cost: lowest total       usual   572; 1 in 20 is at or below about 557
+  WORST by cost: highest total      usual   684; 1 in 20 is at or above about 701
+  WORST by density: lowest total    usual   573; 1 in 20 is at or below about 557
+  WORST by density: highest total   usual   684; 1 in 20 is at or above about 699
+Oz Lotto: 200 invented fair histories. One seven by itself: 245 hits
+  LOWEST, hits                      usual   206; 1 in 20 is at or below about 195
+  LOWEST, points                    usual     0; 1 in 20 is at or below about 0; nought in 98 of 100 histories
+  WORST by cost: lowest total       usual   206; 1 in 20 is at or below about 196
+  WORST by cost: highest total      usual   284; 1 in 20 is at or above about 294
+  WORST by density: lowest total    usual   207; 1 in 20 is at or below about 197
+  WORST by density: highest total   usual   283; 1 in 20 is at or above about 294
+
+History 7 of Oz Lotto made alone, and as line 7 of the 200:
+206 0 209 292 215 293
+206 0 209 292 215 293
+
+worst_size.py
+POWERBALL: both rules 18 MB, 6 MB in a backup ZIP
+OZLOTTO: both rules 11 MB, 4 MB in a backup ZIP
