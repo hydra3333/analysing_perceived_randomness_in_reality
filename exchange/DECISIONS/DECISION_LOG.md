@@ -33541,3 +33541,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   hold up the preview.
 - **NEXT, the owner's:** pull; the preview, `AV_RUN.bat INVENTED` in DEV.
 - Next numbers: EX_334 (Claude's); entry 1525; RAT-200; task T056.
+
+## 1525. AVERAGE VECTORS: THE OWNER WANTS EVERY DRAW THERE IS, WHENEVER HE RUNS IT (28 December 2026)
+
+- **THE OWNER, 00:03,** asked whether he is happy that the study stops at draws 1597 and 1714: "I am happy for the
+  study to use all available draws in each game whenever I run it."
+- **SO DECISION G (entry 1519) NO LONGER STANDS AS WRITTEN.** The last draws are not to be fixed: each run takes every
+  draw of the game in the latest results database on that day. The first draws, 1144 and 1474, are not touched.
+- **THE BUILD DOES NOT DO THAT YET.** It stops at 1597 and 1714 whatever the database holds. Those are the newest
+  draws any tree is known to hold, so today the two come to the same; they part at his next results update.
+- **WHAT A CHANGE NEEDS:** the comparison with luck must be over as many draws as the run. Checked on one invented
+  history of each game: a longer history gives the totals of every shorter one on the way, so ONE longer run in the
+  cloud (104 draws a game further, about two years; about an hour and a half) can serve every length. Oz Lotto's
+  supplementaries are now made after all the mains, so draws past 1714 would have to be made apart to leave the
+  present history as it is.
+- **WHAT MUST BE DECIDED WITH IT:** what a second run means. Each further run on nearly the same draws is another
+  chance of a false alarm, which "at most 1 time in 20" does not cover. Claude recommends: the FIRST real run answers
+  the main question; later runs are updates, shown beside luck in the same way and marked as no new test.
+- **PUT TO HIM:** that rule; and the change made now, before the real run, while he does the preview, which does not
+  depend on it. Statistical, so for Fable if it is back; else under Opus, with the reviewer asked to look at this part
+  before the real run.
+- Nothing is changed yet. `AV_RUN.bat REAL` is still not authorised.
+- Next numbers: EX_334 (Claude's); entry 1526; RAT-200; task T056.

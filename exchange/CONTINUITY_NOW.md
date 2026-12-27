@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 28 December 2026, 00:02 (entries 1116 to 1524: seven families released on 14 December; E_73 and
+**Last updated:** 28 December 2026, 00:05 (entries 1116 to 1525: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -73,17 +73,19 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   on; the one check made first found nothing unusual. THE MOVIES ARE NOW A DATABASE COMMAND: `DB\DB_MOVIE.bat` makes
   `DB\DB_MOVIE.html` for both games, and `DB_BUILD.bat` calls it. NEXT, YOURS: pull and run it once in DEV; then a
   release when you want it in QA and PROD (INFRA and DB approved). NEWEST: your idea of AVERAGE VECTORS as a forecast
-  (entries 1511 to 1524): THE PROPOSAL, with the final movie, is
+  (entries 1511 to 1525): THE PROPOSAL, with the final movie, is
   `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md`; small again, inside DEV's `DB` and installed
   like the rest, at your word; the reviewer passed v0.4 on conditions and v0.5 meets them, with LOWEST kept and WORST
   added; YOU APPROVED IT ALL and gave GO for step 1, on invented draws only (entry 1519): STEP 1 IS BUILT (entry 1521;
   `a_p_r_i_r_DEV/DB/AV/`). The reviewer has read the whole build, a pass with corrections, and all of them are met
   (entry 1522). NEXT, YOURS: pull, then YOUR PREVIEW, `AV_RUN.bat INVENTED` in DEV, one to two minutes, and what you
-  make of the report; then your GO, or not, for the run on real draws. A release that carries it needs INFRA and DB
-  approved again. No real draw has been used for it. The incoming leads are settled (entries 1486 to 1489 and 1503;
-  the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485 and 1487): a task
-  may copy DEV's databases into scratch by reading instead of building them again; pull to put it in force. Then QA's
-  screen of the release; your answer on plainer descriptions; and "blurb now" when you want the reviewer to
+  make of the report. YOU WANT EVERY DRAW THERE IS USED, WHENEVER YOU RUN IT (entry 1525), and not the fixed ends 1597
+  and 1714: Claude has put to you how, and what a second run would mean. Then your GO, or not, for the run on real
+  draws. A release that carries it needs INFRA and DB approved again. No real draw has been used for it. The incoming
+  leads are settled (entries 1486 to 1489 and 1503; the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.13
+  (RAT-198 and RAT-199, entries 1485 and 1487): a task may copy DEV's databases into scratch by reading instead of
+  building them again; pull to put it in force. Then QA's screen of the release; your answer on plainer descriptions;
+  and "blurb now" when you want the reviewer to
   read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
@@ -427,4 +429,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1525; RAT-200; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1526; RAT-200; task T056. The decision log's last entry is the authority.
