@@ -1,0 +1,128 @@
+== POWERBALL: built in 8 s; 75 MB
+   run                        1 rows      0.0 MB
+   layout                    10 rows      0.0 MB
+   box                      350 rows      0.0 MB
+   combination              500 rows      0.0 MB
+   draw                     454 rows      0.0 MB
+   drawn                  3,178 rows      0.0 MB
+   scoring_only               0 rows      0.0 MB
+   link                 126,840 rows      3.2 MB
+   landing            1,568,000 rows     53.5 MB
+   forecast             224,000 rows     10.7 MB
+   follower_choice          796 rows      0.0 MB
+-- 1a. where did each of the seven of one forecast come from, stage by stage?  [0.00 s]
+     1 | 18 | -0.667 | -1.0 | -0.667 | -1.0 | 4.333 | 6.0 | 35 | 35 | 0.333 | 0
+     5 | 4 | 0.333 | 0.0 | 4.333 | 0.0 | 4.333 | 0.0 | 5 | 5 | 0.333 | 0
+     12 | 9 | -0.667 | 0.333 | 0.333 | 2.333 | 0.333 | 2.333 | 11 | 11 | 0.471 | 0
+     17 | 28 | -0.333 | -0.667 | 0.667 | 2.333 | 0.667 | 2.333 | 12 | 12 | 0.471 | 0
+     21 | 1 | 0.0 | 1.333 | 0.0 | 5.333 | 0.0 | 5.333 | 26 | 26 | 0.333 | 0
+     23 | 15 | -0.667 | 0.667 | 1.333 | 4.667 | 1.333 | 4.667 | 27 | 27 | 0.471 | 1
+     25 | 23 | 0.667 | 0.0 | 4.667 | 4.0 | -0.333 | 4.0 | 21 | 21 | 0.333 | 0
+-- 1b. its trails, step by step  [0.00 s]
+     1 | 1 | 6 | 1 | 0
+     1 | 2 | 18 | 6 | 0
+     1 | 3 | 18 | 18 | 0
+     5 | 1 | 3 | 5 | 0
+     5 | 2 | 5 | 3 | 0
+     5 | 3 | 4 | 5 | 0
+     12 | 1 | 8 | 12 | 0
+-- 2. on which draws did the two edge rules differ, and which did better?  [0.00 s]
+     389 | 527 | 544
+-- 3. where the followers differed: who led before, how settled, what each earned  [0.00 s]
+     1200 | 5x7_DRAWN_X2_STOPS | 91 | led outright | 2 | 1 | 1x35_DRAWN_X5_COMES_BACK | 46 | level, settled by the other score | 1 | 0
+     1201 | 5x7_DRAWN_X2_STOPS | 93 | led outright | 3 | 2 | 1x35_DIST_X5_COMES_BACK | 47 | level on both, first in the published order | 1 | 0
+     1202 | 5x7_DRAWN_X2_STOPS | 96 | led outright | 1 | 0 | 1x35_DIST_X5_COMES_BACK | 47 | level on both, first in the published order | 3 | 2
+-- 4a. which combinations gave the same seven on one draw?  [0.00 s]
+     01 05 12 17 21 23 25 | 48 | 1x35_TOGETHER_X3_COMES_BACK, 1x35_TOGETHER_X3_STOPS, 2x18_TOGETHER_X4_COMES_BACK, 2x18_TOG
+-- 4b. how often did each merely repeat the last draw?  [0.44 s]
+     1 | 3.6
+     2 | 8.9
+     3 | 14.3
+     4 | 15.9
+     5 | 21.3
+-- 5. the scoreboard after one draw  [0.00 s]
+     1244 | 18x2_DIST_X1_COMES_BACK | 158 | 77 | 1 | 3
+     1244 | 1x35_DIST_X5_COMES_BACK | 156 | 77 | 2 | 3
+-- 6. final table, best first  [0.02 s]
+     18x2_SQUARES_X5_STOPS | 677 | 290 | 202
+     18x2_SQUARES_X5_COMES_BACK | 673 | 283 | 200
+-- 7. edges: where did one combination's forecasts fall, against the boxes of that kind?  [0.00 s]
+     0 | 1005 | 198 | 15
+     1 | 1624 | 329 | 16
+     2 | 507 | 79 | 4
+-- 8. edges: every combination at once (the largest question)  [1.02 s]
+     0 | 316736 | 61666
+     1 | 889135 | 177227
+     2 | 205329 | 38712
+-- 9. sides passed: how often and how far, one combination  [0.00 s]
+     775 | 0.83 | 0.83 | 1.5 | 1.5
+PASS: forecasts: one a combination and target  [0.0 s]
+PASS: landings: seven a forecast  [0.0 s]
+PASS: seven different boxes, and the forecast is those boxes  [0.6 s]
+PASS: every trail begins where its links say  [7.8 s]
+PASS: hits counted again from the draws  [0.4 s]
+PASS: a follower earns only what its choice earned  [0.0 s]
+== OZLOTTO: built in 5 s; 48 MB
+   run                        1 rows      0.0 MB
+   layout                    12 rows      0.0 MB
+   box                      564 rows      0.0 MB
+   combination              600 rows      0.0 MB
+   draw                     241 rows      0.0 MB
+   drawn                  1,687 rows      0.0 MB
+   scoring_only             723 rows      0.0 MB
+   link                  80,640 rows      2.1 MB
+   landing              987,000 rows     34.4 MB
+   forecast             141,000 rows      6.5 MB
+   follower_choice          370 rows      0.0 MB
+-- 1a. where did each of the seven of one forecast come from, stage by stage?  [0.00 s]
+     3 | 30 | 0.333 | -1.333 | 2.333 | -1.333 | 2.333 | 5.667 | 45 | 45 | 0.471 | 0
+     6 | 14 | -0.333 | -0.333 | 4.667 | -0.333 | 4.667 | -0.333 | 6 | 6 | 0.471 | 1
+     8 | 9 | -0.333 | 0.0 | -0.333 | 1.0 | -0.333 | 1.0 | 8 | 1 | 1.054 | 1
+     14 | 12 | 0.667 | 0.0 | 6.667 | 1.0 | -0.333 | 1.0 | 8 | 8 | 0.333 | 0
+     23 | 36 | 0.333 | -0.667 | 1.333 | 2.333 | 1.333 | 2.333 | 16 | 16 | 0.471 | 0
+     30 | 10 | -0.333 | 1.0 | 0.667 | 5.0 | 0.667 | 5.0 | 37 | 37 | 0.333 | 1
+     40 | 40 | 0.0 | 0.0 | 4.0 | 5.0 | 4.0 | 5.0 | 40 | 40 | 0.0 | 0
+-- 1b. its trails, step by step  [0.00 s]
+     3 | 1 | 38 | 3 | 0
+     3 | 2 | 18 | 38 | 0
+     3 | 3 | 30 | 18 | 0
+     6 | 1 | 5 | 6 | 0
+     6 | 2 | 5 | 5 | 0
+     6 | 3 | 14 | 5 | 0
+     8 | 1 | 15 | 8 | 0
+-- 2. on which draws did the two edge rules differ, and which did better?  [0.00 s]
+     199 | 224 | 209
+-- 3. where the followers differed: who led before, how settled, what each earned  [0.00 s]
+     1530 | 5x10_DRAWN_X2_STOPS | 75 | led outright | 1 | 0 | 4x12_DIST_X1_COMES_BACK | 7 | level, settled by the other score | 3 | 0
+     1531 | 5x10_DRAWN_X2_STOPS | 76 | led outright | 1 | 0 | 4x12_DIST_X1_STOPS | 8 | led outright | 1 | 0
+     1532 | 5x10_DRAWN_X2_STOPS | 77 | led outright | 0 | 0 | 4x12_DIST_X1_STOPS | 8 | led outright | 1 | 0
+-- 4a. which combinations gave the same seven on one draw?  [0.00 s]
+     03 06 08 14 23 30 40 | 60 | 2x24_TOGETHER_X3_COMES_BACK, 2x24_TOGETHER_X3_STOPS, 2x24_TOGETHER_X5_COMES_BACK, 2x24_TOG
+-- 4b. how often did each merely repeat the last draw?  [0.28 s]
+     1 | 2.4
+     2 | 6.9
+     3 | 11.6
+     4 | 13.8
+     5 | 17.2
+-- 5. the scoreboard after one draw  [0.00 s]
+     1574 | 2x24_DIST_X2_STOPS | 126 | 7 | 1 | 10
+     1574 | 5x10_DRAWN_X5_STOPS | 123 | 5 | 2 | 49
+-- 6. final table, best first  [0.01 s]
+     8x6_SQUARES_X1_COMES_BACK | 277 | 9 | 9
+     2x24_DIST_X2_STOPS | 274 | 9 | 7
+-- 7. edges: where did one combination's forecasts fall, against the boxes of that kind?  [0.00 s]
+     0 | 735 | 114 | 25
+     1 | 773 | 130 | 19
+     2 | 137 | 19 | 3
+-- 8. edges: every combination at once (the largest question)  [0.68 s]
+     0 | 326632 | 48919
+     1 | 557371 | 83508
+     2 | 102997 | 14633
+-- 9. sides passed: how often and how far, one combination  [0.00 s]
+     411 | 1.5 | 1.5 | 1.5 | 1.5
+PASS: forecasts: one a combination and target  [0.0 s]
+PASS: landings: seven a forecast  [0.0 s]
+PASS: seven different boxes, and the forecast is those boxes  [0.4 s]
+PASS: every trail begins where its links say  [4.7 s]
+PASS: hits counted again from the draws  [0.3 s]
+PASS: a follower earns only what its choice earned  [0.0 s]

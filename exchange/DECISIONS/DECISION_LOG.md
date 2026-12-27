@@ -33270,3 +33270,33 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   proposal v0.2 is corrected.
 - **NEXT:** the blurb goes to the reviewer; then the owner's decisions A to F.
 - Next numbers: EX_334 (Claude's); entry 1516; RAT-200; task T056.
+
+## 1516. AVERAGE VECTORS, PROPOSAL v0.3: AFTER THE REVIEW, WITH THE DATABASE AND THE EDGES (27 December 2026)
+
+- **THE REVIEW:** a conditional pass (`18c36587`; `81f963bc`, after discussion with the owner). Every finding is
+  accepted. Two were faults of Claude's prototype: a hair of 1.001 changed better forecasts into worse ones (AV-2),
+  and the leader was chosen for each edge rule by itself (AV-3).
+- **SETTLED BY THE OWNER, as the reviewer relays it:** pairing flat, arrows in three dimensions, one draw forward;
+  success never touches a forecast; two make-believe followers, scored apart, extremely clearly explained; a companion
+  SQLite database; the experiment before any method family.
+- **The owner, 18:37:** "Feel free to question any of the decisions etc that I may have made and make alternative
+  proposals if you think that is necessary/better. fyi in this instance larger design/development steps rather than
+  smaller ones is preferred."
+- **The owner, relayed 18:41:** "I anticipate that averaging vectors may have steered away from edges under some edge
+  addressing methods, lets see how that goes maybe wraparound et al may address that."
+- **The owner, 18:44, 18:45 and 18:48:** "I do not care if we store every trajectory. In fact it may be a good think
+  if you think so too." "Unless it is meant to conserve your memory etc in simulating in which case be conservative !"
+  "(my disk space is not an issue, so if it can be readily easily stored and easily queried feel free to add it)"
+- **THE PAPER:** `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_3_20261227.md` (v0.2 is history). Decisions A
+  to G; two large steps, each with its own GO.
+- **MEASURED, invented draws only** (`exchange/CLAUDE_WEB_TOOLS/average_vectors/`): the corrected rules agree box by
+  box in two programs, 73,500 forecasts and both followers; the best of all by hits must reach 703 (Powerball) and 296
+  (Oz Lotto) to be beyond 1 in 20; a trial database is 75 and 48 MB, its checks pass, and its questions take a second
+  or less.
+- **THE EDGES:** averaged arrows steer TOWARDS the sides and corners. Coming back on the other side softens it;
+  stopping piles forecasts in the corners. In fair draws it changes no one's hits. **AV-EDGE, "Spatial and boundary
+  bias in vector forecasting", is named as the investigation to follow AV,** after its findings and before any method
+  family (decision E).
+- NO REAL DRAW HAS BEEN USED. Nothing is authorised.
+- **NEXT, the owner's:** decisions A to G. Then H-1 v144, at his GO for step 1.
+- Next numbers: EX_334 (Claude's); entry 1517; RAT-200; task T056.

@@ -1,0 +1,15 @@
+PASS: the reviewer's case (AV-2) gives the strictly better set: [3, 4, 5, 9, 25, 32, 35]
+PASS: 1, 8, 13 (7x5, two arrows) lands on 19
+PASS: a half going right takes the further box, a half going left the further box, a whole stays
+PASS: at the seam: going left from the first box lands on the last; going right from the last lands on the first
+PASS: stopping at the edge
+PASS: a line one box wide stays at nought
+PASS: sources 1 and 7, targets 2 and 6 (the reviewer's tie): 1 to 2, 7 to 6, in whichever order drawn
+PASS: the nearest two unequal totals seen are 6.6e-09 apart; those counted as equal are within 1e-10
+PASS: POWERBALL: 34500 forecasts, box by box: 0 differ
+PASS: POWERBALL: totals of hits and points of all 500 combinations
+PASS: POWERBALL: both followers' choices on 18 of 18 draws
+PASS: OZLOTTO: 39000 forecasts, box by box: 0 differ
+PASS: OZLOTTO: totals of hits and points of all 600 combinations
+PASS: OZLOTTO: both followers' choices on 14 of 14 draws
+ALL PASS

@@ -1,0 +1,40 @@
+== Powerball: 454 draws, 448 forecasts for each of 500 combinations, 398 for a follower; 1000 fair histories
+LANDINGS (every way and both edge rules): off the chart 29.6, exactly between boxes 17.1, on an empty box 2.4, on another's box 6.8; sets of seven needing the joint rule 47.8 (in 100)
+PAIRS OF DRAWS with more than one best pairing: least distance 29, least squares 35, greatest 22 (in 100)
+FORECASTS that are the last draw again, by arrows averaged, 1 to 5: 3.6 8.4 13.7 15.7 21.1 (in 100)
+  BEST by hits               middle    683, average  683.56; cut 1 in 20:  703; 1 in 40:  707
+  BEST by points             middle    316, average  316.85; cut 1 in 20:  334; 1 in 40:  338
+  FOLLOW HITS, its hits      middle    557, average  556.86; cut 1 in 20:  589; 1 in 40:  594
+  FOLLOW HITS, its points    middle    236, average  236.49; cut 1 in 20:  265; 1 in 40:  269
+  FOLLOW POINTS, its hits    middle    558, average  557.46; cut 1 in 20:  589; 1 in 40:  596
+  FOLLOW POINTS, its points  middle    236, average  236.73; cut 1 in 20:  265; 1 in 40:  270
+  LAST, hits                 middle    628, average  626.95; cut 1 in 20:  661; 1 in 40:  666
+  LAST, points               middle    266, average  266.32; cut 1 in 20:  295; 1 in 40:  300
+  the two followers chose different combinations on 51 in 100 draws
+  Caught at 1 in 20, of 100 planted worlds:   BEST hits | BEST points | FOLLOW HITS, hits | FOLLOW POINTS, points
+    carries on with chance 0.1, comes back on the other side             4            8            5            6
+    carries on with chance 0.2, comes back on the other side            22           22           18           18
+    carries on with chance 0.3, comes back on the other side            56           45           45           30
+    carries on with chance 0.1, stops at the edge                       99           98           95           89
+    carries on with chance 0.2, stops at the edge                      100          100          100          100
+    carries on with chance 0.3, stops at the edge                      100          100          100          100
+== Oz Lotto: 241 draws, 235 forecasts for each of 600 combinations, 185 for a follower; 1000 fair histories
+LANDINGS (every way and both edge rules): off the chart 30.7, exactly between boxes 17.7, on an empty box 3.3, on another's box 5.6; sets of seven needing the joint rule 46.1 (in 100)
+PAIRS OF DRAWS with more than one best pairing: least distance 26, least squares 34, greatest 20 (in 100)
+FORECASTS that are the last draw again, by arrows averaged, 1 to 5: 2.7 6.7 11.4 13.7 17.1 (in 100)
+  BEST by hits               middle    283, average  283.73; cut 1 in 20:  296; 1 in 40:  299
+  BEST by points             middle     17, average   17.15; cut 1 in 20:   22; 1 in 40:   22
+  FOLLOW HITS, its hits      middle    193, average  192.69; cut 1 in 20:  213; 1 in 40:  218
+  FOLLOW HITS, its points    middle      5, average    4.86; cut 1 in 20:   10; 1 in 40:   12
+  FOLLOW POINTS, its hits    middle    192, average  192.76; cut 1 in 20:  215; 1 in 40:  218
+  FOLLOW POINTS, its points  middle      5, average    4.84; cut 1 in 20:   11; 1 in 40:   12
+  LAST, hits                 middle    244, average  244.71; cut 1 in 20:  267; 1 in 40:  274
+  LAST, points               middle      6, average    6.11; cut 1 in 20:   12; 1 in 40:   14
+  the two followers chose different combinations on 93 in 100 draws
+  Caught at 1 in 20, of 100 planted worlds:   BEST hits | BEST points | FOLLOW HITS, hits | FOLLOW POINTS, points
+    carries on with chance 0.1, comes back on the other side             9            6            8            4
+    carries on with chance 0.2, comes back on the other side            12            1           11            0
+    carries on with chance 0.3, comes back on the other side            51            7           39            7
+    carries on with chance 0.1, stops at the edge                       88            9           55           10
+    carries on with chance 0.2, stops at the edge                      100           91          100           47
+    carries on with chance 0.3, stops at the edge                      100          100          100           98
