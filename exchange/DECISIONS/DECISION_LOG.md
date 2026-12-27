@@ -33505,3 +33505,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT, the owner's:** pull; then the preview, `AV_RUN.bat INVENTED` in DEV, and what he makes of it. Then his GO,
   or not, for the run on real draws.
 - Next numbers: EX_334 (Claude's); entry 1523; RAT-200; task T056.
+
+## 1523. TWO CORRECTIONS TO ENTRY 1522, H-2 v154 RECORDED, AND THE OWNER'S WORDS ON LIMITS (27 December 2026)
+
+- **THE COMMIT:** the corrections of entry 1522 are in `971e09e2`. Entry 1522 names it `3bf77720`, the number it had
+  before it was laid on top of the reviewer's newest commits.
+- **THE REVIEWER'S H-2 v154 IS IN FORCE,** ratified as committed under RAT-153 (`b9f70bd6`; blurb `108a49a3`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v154_20261227.md` (SHA-256
+  `0a7120a2d5ba0d3019ada01088ef173f256cb491e7da4984dad465101e60dbfe`) and its blurb beside it (SHA-256
+  `01219071cacdf3b855e92fa3bb477bc4a348fa5f436b5dbe2b35904e23f5e77c`). v153 is history. The reviewer's earlier chat
+  has resumed; its account of the change is `exchange/ChatGPT_Reviewer_Continuity_Reconciliation_20261227.md`
+  (`c39ca002`).
+- **THE OWNER'S WORDS TO THE REVIEWER** during the review, as that account gives them: "Having checked the movie
+  within limits I had then agreed to view the whole data, so I am not expecting limits like agreed draws in this
+  experiment". The reviewer explained that nothing is held back; the owner said to go on. Claude puts the point to him
+  before step 2, so that decision G is not taken further than he meant: the study uses EVERY draw there was when it
+  was fixed, 1144 to 1597 and 1474 to 1714. Draws after those are left out, because the chance files are made for
+  exactly that many draws; taking in new ones means making the files again, about an hour in the cloud.
+- Next numbers: EX_334 (Claude's); entry 1524; RAT-200; task T056.
