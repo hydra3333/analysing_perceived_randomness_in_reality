@@ -1,4 +1,4 @@
-35 numbers, 70 draws: 500 sums compared, 0 differ 
+35 numbers, 70 draws: 500 pairs of sums (hits, points) compared, 0 differ 
   by rule (0 least distance, 1 least squares, 2 drawn order, 3 greatest, 4 together): [0, 0, 0, 0, 0]
-47 numbers, 60 draws: 600 sums compared, 0 differ 
+47 numbers, 60 draws: 600 pairs of sums (hits, points) compared, 0 differ 
   by rule (0 least distance, 1 least squares, 2 drawn order, 3 greatest, 4 together): [0, 0, 0, 0, 0]

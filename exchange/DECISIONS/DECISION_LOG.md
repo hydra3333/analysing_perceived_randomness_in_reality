@@ -33230,3 +33230,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   read entries 1504 to 1513.
 - **NEXT:** the reviewer's review; then the owner's decisions A to E.
 - Next numbers: EX_334 (Claude's); entry 1514; RAT-200; task T056.
+
+## 1514. AVERAGE VECTORS, PROPOSAL v0.2: THE OWNER'S POINTS, AND A METHOD FAMILY FOR LATER (27 December 2026)
+
+- **The owner, 17:53:** "There are multiple ways of scoring/ranking in thsi experiment. Once of them is cumulative
+  points for "wins", eg ozlotto there 7 divisions so maybe div 7 = 1 point, div 6 = 2 points, etc with div 1 double
+  points 7*2=14 points; powerball there are 9 divisions, but a powerball and we are not predicting for a powerball so
+  let us assume a powerball ball is "won", hence diov 9 = 1 point, div 8 2 points, etc with div 1 double points 9*2=18
+  points. Later after the experimentation, separately in terms of making a method family with a lot of variants: maybe
+  each variant is just calls a shared code function with its unique parameters ? Or something like that; maybe one
+  variant for each chosen parameter combination, well named so we know which paramater combination yields what method
+  ranking; maybe we use the experiment results to limit the combinations we choose to make into method variants
+  although using shared code function leaves it open to extensions whenever we choose ? I wonder, if you agree perhaps
+  is that able to be added to the doc and blurb (blurb not sent yet) ?"
+- **DONE:** `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_2_20261227.md` (v0.1 was never sent; it is
+  history). New: his points beside hits (2.6 to 2.9), the method family for later (2.14), decisions A to F, two more
+  questions for the reviewer.
+- **FOUND, on invented draws** (`points_chances.py`, `sizing.py`): with the Powerball taken as won, Divisions 2, 4 and
+  7 cannot occur. By chance Powerball makes about 266 points over 448 forecasts, Oz Lotto about 6 over 235. For
+  Powerball points see almost as well as hits; for Oz Lotto luck swamps them. Claude suggests hits as the main score
+  and points beside them.
+- **THE FAMILY:** Claude agrees with all three thoughts; it is how the families here are built already. The warning:
+  combinations chosen for doing well on these draws look good on these draws. A LEADER variant avoids it. Nothing of
+  it is asked to be built.
+- The C program and the independent Python version agree on hits and points for all 1,100 combinations tried. No real
+  draw has been used.
+- **NEXT:** the blurb goes to the reviewer; then the owner's decisions A to F.
+- Next numbers: EX_334 (Claude's); entry 1515; RAT-200; task T056.

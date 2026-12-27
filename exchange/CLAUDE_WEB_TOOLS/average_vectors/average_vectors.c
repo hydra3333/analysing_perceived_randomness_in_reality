@@ -4,7 +4,9 @@
    Run:   ./av <numbers> <draws> <histories> <seed> <world> <q> [DUMP]
    world: 0 fair. 1 or 2: each number, with chance q, carries on by its own last arrow in the layout 7x5 or 7x7 (1: a
    number that leaves the chart comes back on the other side; 2: it stops at the edge), and is else drawn afresh.
-   Prints one line a history and edge rule: best mean hits; its combination; lowest mean; the leader's mean; the mean in
+   Every forecast is scored twice: 0 hits; 1 the owner's points by prize division (27 December 2026, 17:53): the lowest
+   division 1 point, the next 2, and so on, Division 1 double; for Powerball the Powerball is taken as won.
+   Prints one line a history, score and edge rule: the score; best mean; its combination; lowest mean; the leader's mean; the mean in
    the second half of the best of the first half. The first history's line begins with the counts of awkward landings. */
 #include <math.h>
 #include <stdint.h>
@@ -102,6 +104,14 @@ static uint64_t land(const int *now, const double *sx, const double *sy, int R, 
     if (count) { sets++; awkward += bad; }
     return bad ? settle(px, py, C) : m;
 }
+/* points for m main numbers and, in Oz Lotto, s supplementaries */
+static int points(int m, int s) {
+    static const int pb[8] = {0, 0, 1, 2, 4, 5, 7, 18};
+    if (N == 35) return pb[m];
+    if (m == 3) return s > 0;
+    if (m == 5 || m == 6) return (m == 5 ? 3 : 5) + (s > 0);
+    return m == 7 ? 14 : m == 4 ? 2 : 0;
+}
 static void fresh(int *a, int n, const int *keep, int kept) {
     for (int i = 0; i < kept; i++) a[i] = keep[i];
     for (int i = kept; i < n; i++) { int v, ok; do { v = (int)(rnd() * N); ok = 1; for (int j = 0; j < i; j++) ok &= a[j] != v; } while (!ok); a[i] = v; }
@@ -137,11 +147,18 @@ int main(int argc, char **argv) {
     int H = atoi(argv[3]), kind = atoi(argv[5]), dump = argc > 7; double q = atof(argv[6]);
     rs = strtoull(argv[4], NULL, 10) * 1000003ull;
     for (int r = 1; r < N; r++) { int c = (N + r - 1) / r; if ((N + c - 1) / c == r) { RR[NL] = r; CC[NL++] = c; } }  /* N x 1 is 1 x N */
-    static int hits[2][MAXL][5][5][MAXT];
+    static int score[2][2][MAXL][5][5][MAXT];
     for (int h = 0; h < H; h++) {
         world(kind, q);
         uint64_t drawn[MAXT];
         for (int t = 0; t < T; t++) { drawn[t] = 0; for (int k = 0; k < D; k++) drawn[t] |= 1ull << d[t][k]; }
+        uint64_t extra[MAXT], kept = rs;       /* three supplementaries a draw, from a stream of their own */
+        rs = kept ^ 0x5851F42D4C957F2Dull;
+        for (int t = 0; t < T; t++) for (extra[t] = 0; N == 47 && __builtin_popcountll(extra[t]) < 3;) {
+            uint64_t bit = 1ull << (int)(rnd() * N);
+            if (!(drawn[t] & bit)) extra[t] |= bit;
+        }
+        rs = kept;
         static int up[MAXT][D];
         for (int t = 0; t < T; t++) { int k = 0; for (int n = 0; n < N; n++) if (drawn[t] >> n & 1) up[t][k++] = n; }
         for (int L = 0; L < NL; L++) for (int P = 0; P < 5; P++) {
@@ -162,27 +179,35 @@ int main(int argc, char **argv) {
                         for (int k = 0; k < D; k++) { ox += g[t - x][k] % C; oy += g[t - x][k] / C; }
                         for (int k = 0; k < D; k++) { sx[k] = (cx - ox) / D / x; sy[k] = (cy - oy) / D / x; }
                     }
-                    for (int e = 0; e < 2; e++) hits[e][L][P][x - 1][t + 1] =
-                        __builtin_popcountll(land(g[t], sx, sy, R, C, e, e == 0 && P < 4) & drawn[t + 1]);
+                    for (int e = 0; e < 2; e++) {
+                        uint64_t f = land(g[t], sx, sy, R, C, e, e == 0 && P < 4);
+                        int m = __builtin_popcountll(f & drawn[t + 1]);
+                        score[0][e][L][P][x - 1][t + 1] = m;
+                        score[1][e][L][P][x - 1][t + 1] = points(m, __builtin_popcountll(f & extra[t + 1]));
+                    }
                 }
             }
         }
         if (dump) {
             for (int t = 0; t < T; t++) { for (int k = 0; k < D; k++) printf("%d ", d[t][k]); printf("\n"); }
+            for (int t = 0; t < T; t++) { printf("EXTRA"); for (int n = 0; n < N; n++) if (extra[t] >> n & 1) printf(" %d", n); printf("\n"); }
             for (int e = 0; e < 2; e++) for (int L = 0; L < NL; L++) for (int P = 0; P < 5; P++) for (int x = 0; x < 5; x++) {
-                int s = 0; for (int t = 6; t < T; t++) s += hits[e][L][P][x][t]; printf("SUM %d %d %d %d %d\n", e, L, P, x, s); }
+                int s[2] = {0};
+                for (int t = 6; t < T; t++) for (int k = 0; k < 2; k++) s[k] += score[k][e][L][P][x][t];
+                printf("SUM %d %d %d %d %d %d\n", e, L, P, x, s[0], s[1]);
+            }
             return 0;
         }
         int n = T - 6, mid = 6 + n / 2;
-        for (int e = 0; e < 2; e++) {
-            int M = NL * 25, *all = &hits[e][0][0][0][0], sum[MAXL * 25] = {0}, first[MAXL * 25] = {0}, lead = 0, led = 0;
+        for (int k = 0; k < 2; k++) for (int e = 0; e < 2; e++) {
+            int M = NL * 25, *all = &score[k][e][0][0][0][0], sum[MAXL * 25] = {0}, first[MAXL * 25] = {0}, lead = 0, led = 0;
             for (int t = 6; t < T; t++) {
                 if (t >= 56) { int b = 0; for (int m = 1; m < M; m++) if (sum[m] > sum[b]) b = m; lead += all[b * MAXT + t]; led++; }
                 for (int m = 0; m < M; m++) { int z = all[m * MAXT + t]; sum[m] += z; if (t < mid) first[m] += z; }
             }
             int b = 0, w = 0, f = 0; double mean = 0;
             for (int m = 0; m < M; m++) { if (sum[m] > sum[b]) b = m; if (sum[m] < sum[w]) w = m; if (first[m] > first[f]) f = m; mean += sum[m]; }
-            printf("%d %.4f %d %.4f %.4f %.4f %.4f\n", e, (double)sum[b] / n, b, (double)sum[w] / n, (double)lead / led,
+            printf("%d %d %.4f %d %.4f %.4f %.4f %.4f\n", k, e, (double)sum[b] / n, b, (double)sum[w] / n, (double)lead / led,
                    (double)(sum[f] - first[f]) / (T - mid), mean / M / n);
         }
     }
