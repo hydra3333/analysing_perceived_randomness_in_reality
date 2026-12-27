@@ -1,0 +1,21 @@
+35 398 hits inclusive 5% cut 590 tails below/at cut 0.051728 0.046482
+35 398 points inclusive 5% cut 265 tails below/at cut 0.053628 0.047604
+35 sets verified/rescored 224000 extra masks beyond cutoff 500 two choices matched on 398 targets. Matched full C summary [691, 315, 584, 244, 566, 236, 665, 282, 155]
+Batch row 2 equals standalone seed+1? False
+47 185 hits inclusive 5% cut 214 tails below/at cut 0.051401 0.043335
+47 185 points inclusive 5% cut 11 tails below/at cut 0.052623 0.028707
+47 sets verified/rescored 141000 extra masks beyond cutoff 600 two choices matched on 185 targets. Matched full C summary [280, 22, 194, 11, 191, 11, 263, 12, 179]
+C regression AV-2 [3, 4, 5, 9, 25, 32, 35] and geometric tie 1->2, 7->6 passed
+7x5 shared step at box 1: dx 3.428571 wanted column (zero-based) 3
+Individual sums / sums of squares [2, 2, 2, 2] [4, 4, 4, 4] first two together, sum of squares 16
+Individual sums / sums of squares [2, 2, 2, 2] [4, 4, 4, 4] first two together, sum of squares 8
+7x5 given least, x=2 wrap inside/edge/corner ratios 0.718 1.118 1.588
+7x5 given least, x=2 stop inside/edge/corner ratios 0.606 1.138 1.925
+7x5 given greatest, x=1 wrap inside/edge/corner ratios 1.211 0.897 0.619
+7x5 given greatest, x=1 stop inside/edge/corner ratios 0.248 1.093 3.448
+7x5 given together, x=5 wrap inside/edge/corner ratios 1.002 1.0 0.994
+7x5 given together, x=5 stop inside/edge/corner ratios 1.003 1.0 0.991
+x=1 trail rows, wrong starts before and after removing unused 5th link (7, 0) (6, 0)
+Real list reader, synthetic tree ('AV/chance.csv', 'AV/check.py', 'DB_INSTALL_PROJECT.ini') chance edit changes digests
+Owner list overlap refused
+Done. Diagnostic discrepancies above are intentional observations.
