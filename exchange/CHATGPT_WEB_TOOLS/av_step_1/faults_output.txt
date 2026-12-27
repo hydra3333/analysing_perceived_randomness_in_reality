@@ -1,0 +1,26 @@
+counts 249 499 {'A': 'STANDS OUT', 'B': 'STANDS OUT'} BOTH GAMES STAND OUT, beyond what the rule allows for luck.
+counts 249 500 {'A': 'STANDS OUT', 'B': 'NOT BEYOND LUCK'} A STANDS OUT; B does not. A result this good comes by luck in fewer than 1 history in 40.
+counts 250 250 {'A': 'NOT BEYOND LUCK', 'B': 'NOT BEYOND LUCK'} NOT BEYOND LUCK, in either game. This search did not stand out in this many draws, and no more than that is said: weak movement of the kinds tried on invented draws was often missed.
+counts 500 0 {'B': 'STANDS OUT', 'A': 'NOT BEYOND LUCK'} B STANDS OUT; A does not. A result this good comes by luck in fewer than 1 history in 40.
+k 0 0.1 in 1,000 give or take 0.0
+k 5 0.6 in 1,000 give or take 0.0
+k 249 2.5 in 100 give or take 0.2
+k 250 2.5 in 100 give or take 0.2
+k 500 5.0 in 100 give or take 0.2
+k 9999 100.0 in 100 give or take 0.0
+checks 26
+POWERBALL short invented database
+study opens, memory/save/save_as refused
+UPDATE worst SET wst_points = 99 WHERE wst_cmb_id=0 AND wst_rule='COST' rows 55 findings 0
+UPDATE beside_luck SET bes_value = 99999 WHERE bes_total='worst_density_hits_high' rows 1 findings 0
+UPDATE beside_luck SET bes_cutoff=1 WHERE bes_total='best_hits' rows 1 findings 0
+UPDATE landing SET lnd_wanted=NULL WHERE lnd_cmb_id=0 AND lnd_wanted IS NOT NULL rows 385 findings 0
+UPDATE forecast SET fct_hits=99 WHERE fct_cmb_id=0 rows 55 findings 4
+OZLOTTO short invented database
+study opens, memory/save/save_as refused
+UPDATE worst SET wst_points = 99 WHERE wst_cmb_id=0 AND wst_rule='COST' rows 55 findings 0
+UPDATE beside_luck SET bes_value = 99999 WHERE bes_total='worst_density_hits_high' rows 1 findings 0
+UPDATE beside_luck SET bes_cutoff=1 WHERE bes_total='best_hits' rows 1 findings 0
+UPDATE landing SET lnd_wanted=NULL WHERE lnd_cmb_id=0 AND lnd_wanted IS NOT NULL rows 385 findings 0
+UPDATE forecast SET fct_hits=99 WHERE fct_cmb_id=0 rows 55 findings 4
+rules and walk tests 30 skips 0 errors 0 failures 0
