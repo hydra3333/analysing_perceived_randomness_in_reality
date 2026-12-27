@@ -33166,3 +33166,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - SHA-256: `74de9afd0e2ba27a07286006d056b74e65f331038b73ae3b88679f2c0606a5c3`; its blurb
   `6619ebf384aeb6be59754f1c3529e36e02aa589cc8d1d09339bdddc12f0f79e1`.
 - Next numbers: EX_334 (Claude's); entry 1511; RAT-200; task T056.
+
+## 1511. A NEW IDEA OF THE OWNER: AVERAGE VECTORS AS A FORECAST; BEING DEFINED, NOTHING RUN (27 December 2026)
+
+- **The owner, 14:24:** "brilliant. I'll install it now. then can we enquire about average vectors in the movie ?"
+- **The owner, 14:44:** "For "average vectors", maybe (a) keep your assumed meaning for one experiment (b) for another
+  set of experiments: for each game separately: iterating draws i from 1..N for each draw and it's predecessor draws
+  (draw 0 has no predecessor); iterating each s of all matrix sizes; iterating each p of all pairing types; using the
+  "current" parameter for each of the sub-iterating variables, for each occupied position in draw i, locate it's
+  pre-moved paired companion in draw i-1 and calciulate its 3d vector forward (assume a draw has unit length 1);
+  average the vectors for the set of this latest vecroe for this pair and all previously calculated paired companion
+  vectos back in time; try to use the averaged vectors to project a predicted number for the next draw (i+1) for the
+  occupied positions in draw i; measure "successful hits" of the predicted occupied positions (calculated in draw i-1
+  for draw i positions) against the actual occupiied positions in draw i. Analysed findings perhaps broken down by the
+  parameters (eg pairing types within matrix sizes within draws witghin games) and somehow display the findings also
+  some form of "success rate" o something. In effect we are going along all movies timelines (re)calculating as we go
+  ... Does that make sense ? Are you able to re-word it more clearly and/or display it somehow ona diagram".
+- **The owner, 14:46:** "given the parings are different within each matrix there should be a lot of different
+  vectors".
+- **(a), Claude's assumed meaning:** the average of the seven arrows between two draws; it is the same whatever the
+  pairing.
+- **What Claude found, on invented draws only** (`exchange/CLAUDE_WEB_TOOLS/average_vectors/`): the average of ALL a
+  trail's steps is (where it is now less where it began) divided by the number of steps. It shrinks to nothing, so by
+  about draw 20 the forecast is the last draw again, in every matrix and pairing. Averaging only the last few steps
+  keeps the arrows alive. Put to him: how many steps to average is a third parameter.
+- **What was already tried:** MATRIX_A (18 December, Oz Lotto only): CURVE LINE2 is this idea with the last step
+  alone, LINE4 is near it with the last three; CENTRE is (a) as a forecast; all within chance. New here: Powerball,
+  the pairings, repeats standing still, and other lengths.
+- **NEXT:** his answers on Claude's re-wording. Its statistical design is Fable's; ask him whether it is back.
+- Next numbers: EX_334 (Claude's); entry 1512; RAT-200; task T056.
