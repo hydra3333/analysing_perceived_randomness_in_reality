@@ -33386,3 +33386,73 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT, Claude's:** the build, committed part by part; H-1 v144; then the reviewer reads the whole; then the owner's
   preview.
 - Next numbers: EX_334 (Claude's); entry 1520; RAT-200; task T056.
+
+## 1520. AVERAGE VECTORS v0.5: THE REVIEWER'S FOCUSED REVIEW MET; SQLITE'S MATHEMATICS MAY BE USED (27 December 2026)
+
+- **THE REVIEW of v0.5,** relayed by the owner at 21:10 in the chat (no paper of its own): PASS WITH CORRECTIONS, no
+  further design round. All are accepted. They change words and marks, not the design he approved.
+- **WHAT CHANGED:** a mark for a low total counts equals, and where luck nearly always gives the lowest value there is
+  NO ATTAINABLE CUTOFF (Claude had written "1 in 20 = 0" for LOWEST by points in Oz Lotto, where 97 of 100 fair
+  histories reach it); WORST by cost settles its ties by density, and the database keeps the tie, the settling and the
+  forced number apart; later draws are not fresh evidence unless the rule is fixed first; what the two tests and the
+  order shuffle can and cannot say; the count of steps where numbers move apart.
+- **THE PAPER v0.5 CARRIES THEM** in place, with the final marks from the 9,999 fair histories (section 6.1) and times
+  as measured.
+- **THE OWNER, 21:44:** "does it help knowing available sqlite maths functions ?", with his own test: in DEV's Python
+  3.15.3 (SQLite 3.53.4) and in `system\tools\sqlite3.exe` (3.55.0) the mathematical functions work. That is native
+  Windows evidence, his. The i5-4670 has not been tried. Claude had avoided them without need; `v_average_arrow` and
+  `goal_to_given` now use `sqrt`.
+- **21:49:** he found an example of adding SciPy's functions to SQL. Claude: a sound idea for his own queries, not for
+  supplied views, which would then fail in other programs; a ready-made chi-square is wrong for draws made without
+  putting back.
+- **THE REVIEWER'S REFERENCE,** `exchange/ChatGPT_SQLite_Mathematical_Functions_Reference_20261227.md` (`de5bad0a`),
+  relayed at 21:59: three levels: ordinary SQL; SQLite's own mathematics, in supplied views too; Python functions
+  given to a connection. Claude accepts it. No rule of the project was found against the second. The third is reminder
+  **R-057**: when AV-EDGE's findings have been discussed. The build was not interrupted.
+- Next numbers: EX_334 (Claude's); entry 1521; RAT-200; task T056.
+
+## 1521. AVERAGE VECTORS, STEP 1 IS BUILT, ON INVENTED DRAWS ONLY; H-1 v144 (27 December 2026)
+
+- **NO REAL DRAW HAS BEEN USED.** The commits: `50e71f89` (the calculation, twice over), `60b919e2` (databases,
+  command, report, the DB commands, the movie), `7c0cc812` (the chance files, two views more, the whole run). Each:
+  coding practices met; the one-off check scripts have lines over 120.
+- **WHAT THERE IS:** `a_p_r_i_r_DEV/DB/AV/`, 15 files, 6.2 MB, all but 0.2 MB of it the chance files. `AV_RUN.bat
+  INVENTED` is the preview; `AV_RUN.bat REAL` is step 2. Each makes one database a game (91 and 60 MB) and one report
+  page, in `DB\`, with the same in short as text. Guide: `AV_README.md`.
+- **TWO PROGRAMS AGREE:** the study's Python and the fast program in C, on 40 whole invented histories: 7.3 million
+  forecasts, 51 million positions, no difference; five faults planted on purpose were all found
+  (`exchange/CLAUDE_WEB_TOOLS/av_step_1/compare_with_python_output.txt`).
+- **THE CHANCE FILES:** 9,999 fair histories a game, WORST on the first 999, made in the cloud in 3,938 seconds, in 45
+  batches a game, each saved as it finished. `chance_POWERBALL.csv`, 2,679,226 bytes, SHA-256
+  `994e0a7118404a65eb08339b52f9a2ef16608cad05a270de0a54b68accfad984`; `chance_OZLOTTO.csv`, 3,516,888 bytes, SHA-256
+  `b572992b4a9be206f310e20db837fed427c4f1526d6ed2c63168e31adaf3f3be`. The most hits of any combination: Powerball
+  usually 683, 702 or more 1 time in 20; Oz Lotto 284 and 297. The reviewer's exact figures for a follower agree to
+  within one.
+- **THE WHOLE COMMAND** was run both ways at full length in a scratch tree, REAL on databases made of invented draws
+  with four draws more than the study uses: 53 seconds for both games, 31 of them its own checks
+  (`whole_command_output.txt`). INVENTED's totals are those of history 1 in the chance file, so his PC will show
+  whether it agrees with the cloud.
+- **THE CHECKS, all in the cloud (Linux):** 50 tests of the study and 138 of the changed DB commands pass on the final
+  files; every one of the DB part's 342 passed before the last views were added; every check a database makes of
+  itself was shown to find a planted fault; the report's page in a real browser, every figure tried equal to the
+  database's (32 PASS); the movie's 67,760 movements the same as the study's, and the movie's own checks (28 PASS in
+  all). NOTHING HAS BEEN RUN ON WINDOWS.
+- **THE MOVIE:** MV-4, MV-5 and MV-6 are met, and it settles equal pairings as the study does. `DB_BUILD.bat` says at
+  its end if the movie page failed. The DB commands open a study's database by its file's name, and refuse to save it.
+- **FINGERPRINTS:** engine `821891e4459b`, reporting `570792214c17`, updater `643fb965d5b3`, installer `f091bc185ed6`:
+  UNCHANGED, so no ranking is calculated again and no SAME proof is due. Database software `f6c117b2d5bf` (70 files;
+  was `d4062bb29f7c`, 55); root files `b154292f24c1` (the operations manual). A release that carries this needs both
+  approvals, INFRA and DB.
+- **DIFFERENCES FROM WHAT THE OWNER APPROVED:** none in the design. Told to him: the outputs go into `DB\` and not
+  `DB\AV\`, which an install replaces; Claude's times were far too high (the preview takes about a minute, not 3 to 5;
+  Python would make all the fair histories on his 3900X in one to three hours, not two days); two views more, of
+  single and averaged arrows.
+- **H-1 v144:** `doc/HANDOVER/Claude_Primary_Handover_H1_v144.md` (section 6ZR) and its blurb, ratified as committed
+  under RAT-153. v143 is history.
+- **HOW THE PROCESS WENT (Claude's note):** larger steps suited this: one design, one build, one reading. The
+  calculation written twice and compared position by position is the evidence Claude would lean on first. The slip was
+  estimating time instead of measuring it.
+- **NOT AUTHORISED:** `AV_RUN.bat REAL`; any install, approval, release or method family.
+- **NEXT:** the reviewer reads the whole build; its findings are met; the owner's preview, `AV_RUN.bat INVENTED`; then
+  his GO, or not, for the run on real draws.
+- Next numbers: EX_334 (Claude's); entry 1522; RAT-200; task T056.

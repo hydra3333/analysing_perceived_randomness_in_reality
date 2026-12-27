@@ -1379,3 +1379,18 @@ next release). **Left:** the other launchers and his helpers; the design is to b
 **DONE, 26 December 2026 (entry 1477, `bf7d52d3`),** on his word: the ten launchers, `DB_OPEN`, `Install_Release` and
 `Copy_From_Backup`. The four environment scripts and his helpers are left as they are, with the reasons there.
 Status: CLOSED; in DEV; it goes out with the next release.
+
+## R-057  Mathematics in SQL: a small set of statistical functions for `DB_QUERY` and `DB_PYTHON` (after AV-EDGE)
+
+**The owner, 27 December 2026, 21:44 to 21:59,** asked whether SQLite's own mathematical functions could be used, tried
+them himself, and found an example of adding NumPy and SciPy functions to SQL. The reviewer's reference:
+`exchange/ChatGPT_SQLite_Mathematical_Functions_Reference_20261227.md` (`de5bad0a`). Claude agrees with its three
+levels (decision log, entry 1520):
+1. ordinary SQL, freely; 2. SQLite's own mathematics (`sqrt`, `ln`, `atan2`, ...) in supplied views too, once seen to
+work where it is used; 3. a few chosen functions written in Python (a standard deviation, a median, the hypergeometric
+chances) that `DB_QUERY` and `DB_PYTHON` give every connection from one shared file, perhaps `DB/system/db_math.py`.
+**To hold to:** level 3 lives in the connection and not in the file, so no supplied view may need it (`DB_OPEN` and other
+programs would fail on it); each function says what it is, what it assumes and how it treats a missing value; no
+ready-made chance where our draws are not independent (seven are drawn without being put back); only what a real
+question has needed. **When, definitely:** when AV-EDGE's findings have been discussed with him, as the next item, with
+the questions he has by then asked in SQL as the list to choose from. Status: OPEN.

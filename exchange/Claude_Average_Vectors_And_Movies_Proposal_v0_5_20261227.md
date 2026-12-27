@@ -8,7 +8,9 @@ and the evidence rules of 4.5 and 6.1 are tightened.
 **Status: APPROVED by the owner on 27 December 2026, 21:06 (entry 1519): A, B, E, F, G, H, J and K, with GO for step 1,
 invented draws only. K was changed first: WORST is worked out for the first 999 histories, not all.** The run on real
 draws (step 2) waits for a GO of its own. NO REAL DRAW HAS BEEN USED for this paper. Written under Opus 5.6; Fable is
-still out.
+still out. **Corrected the same evening at the reviewer's focused review (a pass with corrections, entry 1520): the
+wording of 2.5, 2.6, 4.1, 4.3 and 6.1, and the marks for low totals; and Claude's own estimates of time, which were far
+too high.** The design is as approved.
 
 | Read | For |
 |---|---|
@@ -17,7 +19,7 @@ still out.
 | Section 5 | Do averaged arrows steer away from the edges? What was found, and the study it becomes |
 | Section 6 | The report, and what luck allows |
 | Sections 7 and 8 | How it would be built and run; the movie and its corrections |
-| Section 9 | **What is settled, and the decisions still open: A, B, E, F, G, H, J, K** |
+| Section 9 | **What the owner decided: A to K** |
 | Sections 10 to 12 | Where this differs from your words; answers to the reviewer; what is left out |
 
 **What the reviewer said, latest first:** `exchange/ChatGPT_AV_v0_4_Consolidated_Response_To_Claude_20261227.md`
@@ -176,7 +178,8 @@ to be tested on purpose in step 1.
 | Single positions, each kept | 1,568,000 | 987,000 |
 
 **The last draws are fixed now, at 1597 and 1714,** whatever the database holds on the day it is run. The draws after
-them are the only fresh evidence there will be, and are kept for that.
+them stay outside the study. That by itself does not make them fresh evidence for a later rule: the rule must also be
+fixed before their results are known.
 
 ### 2.6 WORST: the seven it would choose last
 
@@ -190,7 +193,7 @@ is never copied to WORST.
 
 | Rule | What is asked of each other number | Goes last |
 |---|---|---|
-| **By cost (the default)** | How much longer would the least total distance be if one of the seven had to go to this box? | The dearest |
+| **By cost, density breaking its ties (the default)** | How much longer would the least total distance be if one of the seven had to go to this box? | The dearest |
 | **By density** | How crowded is this box by the seven goals? Each goal is a soft hill one box wide (a bell curve), added up | The emptiest |
 
 **What the hills stand on (decision J).** Proposed: the seven goals **one draw ahead**, after the edge rule and before
@@ -206,10 +209,13 @@ give every pairing, length and edge rule of a matrix the same WORST, and so say 
 | The same, if equal costs are settled by density first (proposed) | 1 in 100 | 1 in 100 |
 | Corners in WORST on the squarest matrix, 1.00 being their fair share: by cost; by density | 1.70; 1.85 | 2.20; 2.28 |
 
-- **The two rules are nearly one.** Both pick what is furthest from the seven goals. Both are kept, as he asked; he
-  should not expect them to tell different stories, nor take their agreement as proof of anything.
+- **The two rules are nearly one.** Both pick what is furthest from the seven goals, and the first settles its ties by
+  the second, so part of the 6.3 and 6.4 is built in. Both are kept, as he asked; he should not expect them to tell
+  different stories, nor take their agreement as proof of anything.
 - **WORST leans to the corners,** because they are far from most goals. In fair draws it matters to no expected score.
 - **Equal costs go by density, then by number.** By number alone, the tie rule would choose the numbers 4 times in 10.
+  The ties of cost are still there, and the database keeps the three things apart: whether the costs were equal at the
+  edge, whether density settled it, and whether the number had to.
 - **The reviewer's short calculation of the cost was tried against the long way** 142,000 times more, on goals from
   whole invented histories: no difference above 0.00000000000001.
 
@@ -286,7 +292,8 @@ gives no leave to use supplementaries for a real forecast.
 
 **One SQLite file for each game,** as with your results databases, so that games are never pooled:
 `AV_POWERBALL_d1597_<date>_<time>.sqlite` and `AV_OZLOTTO_d1714_<date>_<time>.sqlite`. Everything from the draw to the
-score is in it. No question needs the program to be run again.
+score is in it, so that every recorded step can be looked at with SQL. Some later questions may still need new
+calculation.
 
 **A trial was built from invented draws, to measure it** (`trial_schema.sql`, `trial_database.py`). It has all the
 large tables and most of the views; what is still to add is small (`centre`, the dictionary, the luck of 4.5).
@@ -341,9 +348,9 @@ How they join: `layout` to `box` and `combination`; `combination` to `landing` a
 the seven positions or their steps; the dictionary says so at each view.
 
 **Its checker counts as well as compares,** and stops on a fault: seven links, one to one, for every draw, matrix and
-pairing; seven positions for every forecast; 7 times x steps for every path; a centre for every draw; every follower's
-choice worked out again from the scoreboard before the draw. The trial's checks could not see a missing link, as the
-reviewer showed by removing one.
+pairing; seven positions for every forecast; x steps for every path, 7 times x for every forecast that moves apart; a
+centre for every draw; every follower's choice worked out again from the scoreboard before the draw. The trial's
+checks could not see a missing link, as the reviewer showed by removing one.
 
 ### 4.4 Questions it answers, each tried on the trial
 
@@ -370,7 +377,7 @@ The 100 would only have let him browse the paths of invented draws.
 | What | Where it is made | Size | Kept |
 |---|---|---|---|
 | **The chance file,** from 9,999 fair histories of each game | Claude's cloud: about an hour, WORST for the first 999 among it (estimated from 200; decision K), saved batch by batch | **about 6 MB as plain text, both games** (measured on stand-in figures; 2.4 MB zipped) | In Git and installed, with the code |
-| The preview: one invented history of each game, whole | His PC, 3 to 5 minutes (estimated) | about 155 MB with WORST | Until he has read it, then deleted: he is told which two files |
+| The preview: one invented history of each game, whole | His PC, about a minute (measured in the cloud: 54 seconds) | about 150 MB with WORST | Until he has read it, then deleted: he is told which two files |
 | Any other single history | His PC, the same, from its number | about 155 MB | As he likes |
 
 **What the chance file holds:** for each history, every figure of section 6, LOWEST's two among them; for each
@@ -494,7 +501,8 @@ invented draws, and the real best is laid beside those bests. Everything else is
 **Fixed before any real draw is used:** the last draws (2.5), 9,999 histories, numbered 1 to 9,999, and what counts:
 
 - **Two main tests, one for each game.** The stronger must be beyond 1 in 40; if it is, the other must be beyond 1 in
-  20 (Holm's rule). So a false alarm anywhere comes at most 1 time in 20.
+  20 (Holm's rule). So a false alarm in either of these two tests comes at most 1 time in 20. If the first passes and
+  the second fails, the first still stands.
 - The chance is (1 + the invented histories that do as well or better) / 10,000, given with its uncertainty. In whole
   numbers: the smaller of the two chances needs at most 249 such histories; only then is the other tried, at 499.
 - **What that protects, and what it does not (R1).** The two tests, and nothing else: not the movies watched before,
@@ -508,8 +516,9 @@ invented draws, and the real best is laid beside those bests. Everything else is
   luck, and none of them raises a claim.
 - **If a main test stands out,** a separate step is proposed to him: the real draws shuffled, whole draws at a time, and
   the full search run on each shuffle. How many, their numbers, the time and the statistic would be fixed first, with
-  a GO of its own. It says whether the ORDER of the draws matters. It does not prove movement. The cheap shuffle of the
-  centre's movement (2.2) is in the first run.
+  a GO of its own. It tests whether the draws are compatible with any order being as good as another. It
+  cannot say that their order caused the result, nor that movement did. The cheap shuffle of the centre's movement (2.2)
+  is in the first run.
 
 **What it takes** (1,000 histories, to the corrected rules, `sizing_v2.py`):
 
@@ -524,20 +533,32 @@ invented draws, and the real best is laid beside those bests. Everything else is
 | Points follower: its points | 236; 265; 270 | 5; 11; 12 |
 | LAST, the last draw repeated: hits | 628; 661; 666 | 244; 267; 274 |
 
-These cuts are for sizing only; the report uses the 9,999. For the poor end (200 histories, `worst_trial.c`), where
-"1 in 20" is at or BELOW:
+These were for sizing only. **The marks the report uses, from the 9,999 fair histories made on 27 December** (WORST from
+the first 999; entry 1521). A mark is a value that luck reaches 1 time in 20 (or 40) or less, equals counted; for the
+poor end that means at or BELOW it:
 
-| Totals | Powerball: usual; 1 in 20 | Oz Lotto: usual; 1 in 20 |
+| Totals | Powerball: usual; 1 in 20; 1 in 40 | Oz Lotto: usual; 1 in 20; 1 in 40 |
 |---|---|---|
-| LOWEST, hits of TOP | 572; 555 | 206; 195 |
-| LOWEST, points of TOP | 220; 207 | **0; 0** |
-| The poorest WORST of all combinations, hits: by cost; by density | 572; 557 (both rules, to within one) | 206; 196 (both rules, to within one) |
+| **BEST by hits** | 683; 702; 707 | 284; 297; 299 |
+| BEST by points | 316; 333; 337 | 17; 22; 22 |
+| LOWEST, hits of TOP | 572; 554; 550 | 207; 196; 193 |
+| LOWEST, points of TOP | 220; 205; 202 | **0; no attainable cutoff** |
+| Hits follower: its hits | 557; 590; 596 | 193; 214; 218 |
+| Hits follower: its points | 237; 265; 271 | 5; 11; 12 |
+| Points follower: its hits | 557; 589; 595 | 193; 214; 218 |
+| Points follower: its points | 236; 264; 270 | 4; 11; 12 |
+| LAST, every draw scored: hits | 627; 662; 669 | 245; 268; 272 |
+| LAST, every draw scored: points | 266; 297; 302 | 6; 12; 14 |
+| WORST by cost, the poorest: hits | 572; 552; 548 | 208; 196; 194 |
+| WORST by density, the poorest: hits | 572; 554; 551 | 208; 196; 192 |
+| WORST by cost, the best: hits | 684; 703; 706 | 284; 296; 299 |
+| WORST by density, the best: hits | 684; 702; 706 | 284; 297; 299 |
 
-**LOWEST by points says nothing in Oz Lotto:** in 98 of 100 fair histories some combination ends with no points at
-all. It is shown, with that said beside it.
+**LOWEST by points says nothing in Oz Lotto:** in 97 of 100 fair histories some combination ends with no points at all,
+so no low total is rare. It is shown, with that said beside it.
 
-The reviewer's exact calculation for a follower, 590 and 214 hits, 265 and 11 points, agrees to within one or two. It
-will be used as the check on the simulation.
+The reviewer's exact calculation for a follower, 590 and 214 hits, 265 and 11 points, agrees with the 9,999 to within
+one. It is the check on the simulation.
 
 **What could be caught** (100 invented worlds of each kind, in which each number carries on by its own last arrow with
 the chance given; caught by BEST by hits at 1 in 20):
@@ -547,10 +568,10 @@ the chance given; caught by BEST by hits at 1 in 20):
 | Comes back on the other side: Powerball; Oz Lotto | 4; 9 | 22; 12 | 56; 51 |
 | Stops at the edge: Powerball; Oz Lotto | 99; 88 | 100; 100 | 100; 100 |
 
-**So weak movement would be missed,** and a null does not say that there is none. The second line flatters: numbers
-that stop at the edge pile up there and are caught as hot numbers. By points, Oz Lotto catches almost nothing until
-movement is strong (7 of 100 at 3 in 10, coming back). Its two followers differ on 93 draws in 100, and earn about 5
-points in the whole history: **for Oz Lotto, points are for interest and not for judging.**
+**So weak movement of the kinds tried was often missed,** and a null does not say that there is none. The second line
+flatters: numbers that stop at the edge pile up there and are caught as hot numbers. By points, Oz Lotto catches almost
+nothing until movement is strong (7 of 100 at 3 in 10, coming back). Its two followers differ on 93 draws in 100, and
+earn about 5 points in the whole history: **for Oz Lotto, points are for interest and not for judging.**
 
 ### 6.2 AV-REPORT: one page, and the same in text
 
@@ -610,13 +631,15 @@ He prefers larger steps, so there are two, each with its own GO.
 | Step | What | Real draws? |
 |---|---|---|
 | **1. Build it all** | The calculation, as one pure function of its settings; the databases; the report; the commands' acceptance of an AV database; the movie's corrections (8.5); WORST by both rules; tests; the chance file; the preview. The reviewer reads it once, whole. The owner looks at the preview | **None** |
-| **2. Run it** | One command in DEV, on the latest results databases, read-only. About 3 to 5 minutes for both games (estimated). Then the findings, discussed | **Yes: a GO of its own** |
+| **2. Run it** | One command in DEV, on the latest results databases, read-only. About a minute for both games (measured in the cloud: 54 seconds). Then the findings, discussed | **Yes: a GO of its own** |
 
-- **The calculation is in Python** and runs with what the trees have. The C program is Claude's, in the cloud,
-  and makes the 9,999 fair histories; Python would need about two days on his PC. How they are shown to agree is in
-  4.5. For the corrected rules, every one of 73,500 forecasts already agrees as a set of seven, with both followers'
-  choices (`check_av_walk.py`); the reviewer scored 365,000 more afresh and agrees. The C program and its output stay
-  under `exchange/CLAUDE_WEB_TOOLS/average_vectors/`.
+- **The calculation is in Python** and runs with what the trees have. The C program is Claude's, in the cloud, and makes
+  the 9,999 fair histories. Python alone, as built, takes about 5 seconds for one history of both games, 8 with WORST:
+  all of them would take the owner's 3900X somewhere between one and three hours, not the two days Claude had said. How
+  the two programs are shown to agree is in 4.5. For the corrected rules, every one of 73,500 forecasts already agreed
+  as a set of seven, with both followers' choices (`check_av_walk.py`); the reviewer scored 365,000 more afresh and
+  agreed; and the programs as built agree position by position on 40 whole histories, 7.3 million forecasts
+  (`exchange/CLAUDE_WEB_TOOLS/av_step_1/`).
 - **No engine file changes,** and no science is calculated again. The DB part changes, and so needs its own approval
   and travels with his next release.
 - **DEV first.** Being installed runs nothing. In QA or PROD he may run it later if he wishes; on the same draws it
@@ -694,16 +717,17 @@ opened the reserve for good.** This experiment therefore has no untouched past d
 
 ## 9. For the owner
 
-**Settled on 27 December:** C (no invented history kept beyond the preview); D (inside DEV's `DB`, its code in Git);
-installed like his other work, with the chance file; LOWEST kept; WORST in two ways, by cost first.
+**All decided on 27 December.** At 19:16: C (no invented history kept beyond the preview); D (inside DEV's `DB`, its
+code in Git); installed like his other work, with the chance file; LOWEST kept; WORST in two ways, by cost first. **At
+21:06: yes to every line below (entry 1519).**
 
-| | Still open | Claude's recommendation, and why | Reviewer |
+| | Decided: yes | Why Claude recommended it | Reviewer |
 |---|---|---|---|
 | **A** | The design in this paper, with the differences in section 10 | Yes (recommended). Both AIs now agree on it | Yes |
 | **B** | **GO for step 1:** build it all and test it, on invented draws only; the reviewer reads the whole build; then the preview | Yes (recommended). Nothing real is touched | Yes |
 | **E** | The lists: AV on "studies to perform", with AV-EDGE after it. No method family is listed until the findings are in | Yes (recommended). The findings should say whether methods are worth building | Yes |
 | **F** | The database software changes, in step 1: the commands accept an AV database (without `--memory`, `--save` and `DB_SAVE`), and the movie's corrections | Yes (recommended). Without it his usual commands refuse the new databases | Yes |
-| **G** | The last draws fixed at 1597 and 1714 | Yes (recommended). It keeps every later draw fresh, to test whatever is found | Yes |
+| **G** | The last draws fixed at 1597 and 1714 | Yes (recommended). It leaves every later draw outside the study | Yes |
 | **H** | Run by hand only, not after every research job as E_68 is | Yes (recommended). With the last draws fixed, another run gives the same answer | Yes |
 | **J** (new) | WORST is measured from the seven goals **one draw ahead**, not from the numbers where they stand now | One draw ahead (recommended). Otherwise every pairing, length and edge rule of a matrix has the same WORST | One draw ahead |
 | **K** (new) | WORST's poorest and best totals go into the chance file too, **from the first 999 histories** (settled 21:06; first put as all 9,999, under 4 hours) | Yes (recommended). About an hour of Claude's cloud time in all, instead of 40 minutes, and none of his. A "1 in 20" is then good to about 0.7 in 100, enough for a side question. Without it his WORST totals have nothing to be compared with | "Price it first": this is the price |
@@ -735,7 +759,7 @@ so that it is not taken for a 1.)
     GO, not part of the first run (6.1).
 12. **Each run makes a new, dated database,** as `DB_BUILD.bat` does.
 13. **The method family is on no list yet.** v0.2 proposed "to be developed"; he has since put the experiment first.
-14. **The times are estimates** until the preview measures them on his PC.
+14. **The times are the cloud's** until the preview measures them on his PC. The earlier estimates were far too high.
 
 ## 11. Answers to the reviewer
 

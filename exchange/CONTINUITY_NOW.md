@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 27 December 2026, 21:07 (entries 1116 to 1519: seven families released on 14 December; E_73 and
+**Last updated:** 27 December 2026, 22:35 (entries 1116 to 1521: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -73,15 +73,16 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   on; the one check made first found nothing unusual. THE MOVIES ARE NOW A DATABASE COMMAND: `DB\DB_MOVIE.bat` makes
   `DB\DB_MOVIE.html` for both games, and `DB_BUILD.bat` calls it. NEXT, YOURS: pull and run it once in DEV; then a
   release when you want it in QA and PROD (INFRA and DB approved). NEWEST: your idea of AVERAGE VECTORS as a forecast
-  (entries 1511 to 1519): THE PROPOSAL, with the final movie, is
+  (entries 1511 to 1521): THE PROPOSAL, with the final movie, is
   `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md`; small again, inside DEV's `DB` and installed
   like the rest, at your word; the reviewer passed v0.4 on conditions and v0.5 meets them, with LOWEST kept and WORST
-  added; YOU APPROVED IT ALL and gave GO for step 1, on invented draws only (entry 1519): CLAUDE IS BUILDING IT, part
-  by part; then the reviewer reads the whole build; then your preview. The run on real draws needs a GO of its own. No
-  real draw has been used for it. The incoming leads are settled (entries 1486 to 1489 and 1503; the lists v0.7 hold
-  the result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485 and 1487): a task may copy DEV's
-  databases into scratch by reading instead of building them again; pull to put it in force. Then QA's screen of the
-  release; your answer on plainer descriptions; and "blurb now" when you want the reviewer to
+  added; YOU APPROVED IT ALL and gave GO for step 1, on invented draws only (entry 1519): STEP 1 IS BUILT (entry 1521;
+  `a_p_r_i_r_DEV/DB/AV/`). NEXT: the reviewer reads the whole build; then YOUR PREVIEW, `AV_RUN.bat INVENTED` in DEV,
+  about a minute; then your GO, or not, for the run on real draws. A release that carries it needs INFRA and DB
+  approved again. No real draw has been used for it. The incoming leads are settled (entries 1486 to 1489 and 1503;
+  the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485 and 1487): a task
+  may copy DEV's databases into scratch by reading instead of building them again; pull to put it in force. Then QA's
+  screen of the release; your answer on plainer descriptions; and "blurb now" when you want the reviewer to
   read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;**
   where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
@@ -213,8 +214,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   answered by Claude's turn 3 (1351 to 1355); its position v0.2 concurred with (1356); R-051 and R-052 kept
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
-  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v143 is in
-  force (entry 1510).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
+  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v144 is in
+  force (entry 1521).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
   **R-052 is RESUMED (entries 1362 to 1370), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
   (entry 1367): active, unretired variants only;** reported ranks kept as reported, gaps and all; a separate database
@@ -367,7 +368,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 | **R-035, the consolidation and gap review, MANDATORY, POSTPONED by the owner (entry 1114)** | `exchange/OWNER_REMINDERS.md` R-035 |
 | R-038 (the manual's Appendix B to 81 variants, README, example settings) DONE (entry 1154); R-039 (the owner's helper BATs) DONE (1171); R-040 cross-disciplinary hypothesis discovery DONE (entry 1210); R-041 small manual edits DONE (released 15 December); R-043 (Appendix B to 90) DONE (1216); E_075's manual lines released (1229); **R-044 the R-040 programme, CLOSED (entry 1274: five ideas built, five parked)**; R-042 repulsive clocks, a lead | `exchange/OWNER_REMINDERS.md` |
 | **Contingency arrangements for the AIs' roles** (entry 875): normal; A, Claude near its limit, roles swap; B, Claude exhausted, two ChatGPT conversations; no transition authorised | `exchange/OWNER_REMINDERS.md` R-037; every handover |
-| The owner's other reminders: R-001 (Methods A and B: E_17, E_45, both installed), R-002 (NL-means last), R-006 (performance, at the end), R-014 (a KISS review, when he asks), R-031 (do the WORST tracks lean ahead?), R-032 (workbooks named with their time; parked) | `exchange/OWNER_REMINDERS.md` |
+| The owner's other reminders: R-001 (Methods A and B: E_17, E_45, both installed), R-002 (NL-means last), R-006 (performance, at the end), R-014 (a KISS review, when he asks), R-057 (statistics in SQL, after AV-EDGE's findings), R-031 (do the WORST tracks lean ahead?), R-032 (workbooks named with their time; parked) | `exchange/OWNER_REMINDERS.md` |
 | Small items for the next edit of each place (none changes behaviour): the manual's header status and its note on QA and PROD; (the manual's items are done); the install plan's repeated list; the runner's rulebook placing QA on `T:`; two old `environment_*.txt` records in `transitory_data`; entry 1108 written twice | H-1 v98 section 6 |
 | The ZIP side project and the i5-4670's own PROD: the integrated design covers the ZIP mechanism (a release ZIP, `Install_Release`, `Copy_From_Backup`); the i5's PROD made by a `both` copy from the 3900X PROD (entry 1156) | the design index; H-1 v98 section 6 |
 | Known and accepted: `GameRecords.cutoff` is always None (do not revive it); the proof tool needs no further work | H-1 v98 Appendix H, section H8 |
@@ -381,12 +382,12 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v143** (H-1 v142 with section 6ZQ written afresh; ratified under RAT-153 as committed, entry
-  1510):
-  `doc/HANDOVER/Claude_Primary_Handover_H1_v143.md`
-  (SHA-256 `74de9afd0e2ba27a07286006d056b74e65f331038b73ae3b88679f2c0606a5c3`) and its blurb beside it
-  (SHA-256 `6619ebf384aeb6be59754f1c3529e36e02aa589cc8d1d09339bdddc12f0f79e1`).
-  H-1 v142 (entry 1502) and earlier are history.
+- **For Claude: H-1 v144** (H-1 v143 with a new section 6ZR, the study AV; ratified under RAT-153 as committed, entry
+  1521):
+  `doc/HANDOVER/Claude_Primary_Handover_H1_v144.md`
+  (SHA-256 `9678ca62d531f44222fd67e6ef533c01a7c64bb9d1b0ed3fcf0410da337cf9c4`) and its blurb beside it
+  (SHA-256 `8682436d6ebdd55cb3b37c7bfe1afbc9a5f7c3b1ce376ee330b990c0d414bc4d`).
+  H-1 v143 (entry 1510) and earlier are history.
 - **For the reviewer: H-2 v152, or its later one when published** (ratified as committed under RAT-153; recorded
   by Claude in entry 1518; commits `615a07a8`, `caa21648`):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v152_20261227.md`
@@ -425,4 +426,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1520; RAT-200; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1522; RAT-200; task T056. The decision log's last entry is the authority.
