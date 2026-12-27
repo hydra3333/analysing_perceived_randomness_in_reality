@@ -384,6 +384,10 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
     try:
         word, kind, name, path = asked_for(words)
         database = db_session.connect(word, readonly=True, isolation_level=None, tree_folder=tree_folder)
+        if database.study:
+            raise DatabaseRefused(f'{database.found.path.name} is a database of the study AV, and DB_SAVE saves '
+                                  f'results databases. To keep it, copy the file; to keep an answer, use DB_QUERY.bat '
+                                  f'with --csv. Nothing was written.')
         table = table_named(database, name) if kind == TABLE else None
         path = path or file_to_write(database, kind, table, Path(tree_folder) / db_build.DB_FOLDER)
         print(f'DB_SAVE - START - {kind}{f" {table}" if table else ""}, to {path}')

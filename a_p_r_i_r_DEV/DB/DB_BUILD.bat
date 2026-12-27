@@ -8,7 +8,7 @@ rem earlier one stays where it is. A build that fails makes no database and leav
 rem It starts system\db_build.py by this tree's own Python, in isolated mode and writing no cache, and passes its
 rem exit code back: 0 built; 2 refused before any work; 3 a game was not built. The tree is the folder above this one.
 rem When every game asked for was built it then runs DB_MOVIE.bat, which makes DB_MOVIE.html again from the latest
-rem databases; whatever becomes of that page, the build's exit code stays 0.
+rem databases; whatever becomes of that page, the build's exit code stays 0, and the last lines say if it failed.
 set "HERE=%~dp0"
 for %%T in ("%HERE%..") do set "ROOT=%%~fT\"
 set "PY=%ROOT%.venv\Scripts\python.exe"
@@ -19,6 +19,10 @@ if not exist "%TOOL%" goto :missing_tool
 "%PY%" -I -B -u "%TOOL%" %*
 if not "%ERRORLEVEL%"=="0" exit /b %ERRORLEVEL%
 call "%HERE%DB_MOVIE.bat"
+if "%ERRORLEVEL%"=="0" exit /b 0
+echo.
+echo THE DATABASES ARE BUILT, BUT THE PAGE DB_MOVIE.html WAS NOT MADE AGAIN: see NOT MADE above. The page there, if
+echo any, is the one made before and does not show this build. When it is put right, run DB_MOVIE.bat.
 exit /b 0
 :missing_settings
 echo REFUSED: ENVIRONMENT.ini is missing in the folder above this launcher, so that folder is not a tree. 1>&2

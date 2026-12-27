@@ -1,0 +1,69 @@
+# AV: average vectors in the movies
+
+A study, not a ranking method. **The question: do the positions and movements seen in the movie say anything about the
+next draw?** Each number's last 1 to 5 arrows are averaged and carried one draw on, in every matrix, by every pairing,
+with two rules for the edges: 500 combinations for Powerball, 600 for Oz Lotto. Everything it does and why:
+`exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md` (approved 27 December 2026, decision log entry
+1519).
+
+**The run on real draws needs the owner's own go-ahead.** Until then use INVENTED.
+
+## To run it
+
+From the tree's `DB\AV` folder:
+
+```
+AV_RUN.bat INVENTED
+AV_RUN.bat REAL
+```
+
+| Words | What they do |
+|---|---|
+| `INVENTED`, with a number from 1 to 9999 if you like | runs it on one invented fair history of each game: pure chance, to see how it looks |
+| `REAL` | runs it on the drawn history, read from the latest results database of each game, which it does not change |
+| `--game POWERBALL` or `OZLOTTO` | one game alone. The answer then says PENDING, because its rule is for the two together |
+| `--worst assignment`, `density` or `off` | which rule of WORST is shown first (`assignment`, that is by cost, if you say nothing), or none |
+
+- **It is run by hand only.** The last draws are fixed at 1597 and 1714, so running it again gives the same answer.
+- **It takes about a minute** (measured in the cloud, both games; each run shows its own times).
+- **Each run makes a NEW database for each game** in the `DB` folder, `AV_POWERBALL_d1597_<date>_<time>.sqlite` or
+  `AV_POWERBALL_INVENTED_1_<date>_<time>.sqlite`: about 150 MB for both games. They go into every backup of the tree
+  while they are there. Delete the ones you no longer want.
+- **The report is made afresh each time** in the `DB` folder: `AV_REPORT_REAL.html` or `AV_REPORT_INVENTED.html`, to
+  open in a browser, and the same in short as `.txt`. Neither goes into Git. The page holds the draws.
+- **Nothing is written into `DB\AV` itself.** This folder is installed with the database software and is part of its
+  approval, so anything left here would look like changed software.
+
+## To ask it questions
+
+Open one with the commands you know, by its file's name:
+
+```
+DB_QUERY.bat AV_POWERBALL_d1597_<date>_<time>.sqlite my_query.sql
+DB_OPEN.bat AV_POWERBALL_d1597_<date>_<time>.sqlite
+```
+
+- Every table, view and column is explained inside: `SELECT * FROM dictionary WHERE dic_object = 'v_landing';`
+- The views to open first: `v_final` (every combination at the end), `v_landing` and `v_trail` (one forecast, position by
+  position, and its paths), `v_scoreboard`, `v_follower`, `v_top_and_worst`, `v_where`.
+- Total scores from `forecast` or `v_final`, never from `landing`, which has seven rows for each forecast.
+- Your own tables and views in it are kept. `--memory`, `--save` and `DB_SAVE.bat` are refused for these databases: to
+  keep a copy, copy the file.
+
+## What is here
+
+| File | What it is |
+|---|---|
+| `av_rules.py` | the calculation: from the draws to the seven forecast, and WORST |
+| `av_walk.py`, `av_games.py` | every combination at every draw, the scores, the two followers; the games' ranges and points |
+| `av_invented.py` | invented fair histories, each made again exactly from its number |
+| `chance_POWERBALL.csv`, `chance_OZLOTTO.csv` | what 9,999 invented fair histories gave (WORST: the first 999): what every result is laid beside. No real draw is in them |
+| `av_chance.py` | reads those files, or refuses them; works out the chances |
+| `av_definition.sql`, `av_checks.sql`, `av_database.py` | the database, the checks every one must pass, and the program that makes it |
+| `av_report.py`, `av_page.txt` | the report |
+| `av_run.py`, `AV_RUN.bat` | the command |
+
+The chance files were made in the cloud by a second program, written apart from this one. The two were compared number by
+number on 40 whole invented histories, 7.3 million forecasts, with no difference
+(`exchange/CLAUDE_WEB_TOOLS/av_step_1`). An INVENTED run checks on your own PC that its history's totals are the ones in
+the chance file, and says so.

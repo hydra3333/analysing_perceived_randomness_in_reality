@@ -1208,6 +1208,9 @@ tables join are in the two documents of each game there. In short, from the tree
   `DB_BUILD.bat`.
 - **`DB_MOVIE.html` plays the draws as movies.** `DB_BUILD.bat` makes it again after each build, and `DB_MOVIE.bat`
   whenever you like, always under that name. Open it in a browser and choose the game. It is for looking only.
+- **`DB\AV` holds the study AV, average vectors:** `AV_RUN.bat`, run by hand only, never by a job. It makes databases
+  and a report of its own in `DB`, about 150 MB, which every backup of that tree carries until you delete them.
+  `DB\AV\AV_README.md` says how to run it and how to ask its databases questions.
 - **Two lists in DEV's `DB` folder say what travels** (11.1 to 11.3): `DB_INSTALL_PROJECT.ini`, the database software,
   approved by `Make_Installable.bat DB`; and your own `DB_INSTALL_OWNER.ini`, which needs no approval and which no
   approval touches. A fault in either stops `Make_Release.bat`, naming the line.
@@ -1486,7 +1489,8 @@ Copy_From_Backup.bat --check backup.zip [tree_folder]
 
 ### DB\DB_BUILD.bat, DB_QUERY.bat, DB_SAVE.bat, DB_OPEN.bat, DB_PYTHON.bat, DB_MOVIE.bat (every tree)
 
-Section 13; their syntax, options and exit codes are in `DB\DB_README.md`, part 2.
+Section 13; their syntax, options and exit codes are in `DB\DB_README.md`, part 2. `DB\AV\AV_RUN.bat`, the study AV, is
+in `DB\AV\AV_README.md`.
 
 ### Who_Uses.bat (DEV only)
 

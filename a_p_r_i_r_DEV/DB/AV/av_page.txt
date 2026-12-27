@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- The page of the study AV, average vectors (av_report.py beside this file puts a run's facts in it and writes it as
+     DB/AV_REPORT_<KIND>.html). It holds everything it needs and asks nothing of the network. It adds up scores and
+     draws pictures of what the databases hold; it forecasts nothing. What everything means:
+     exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Average vectors</title>
+<style>
+body { font-family: "Segoe UI", Arial, sans-serif; margin: 0 auto; padding: 18px 24px 80px; background: #FFFFFF;
+       color: #222222; font-size: 15px; line-height: 1.45; max-width: 1180px }
+h1 { font-size: 24px; margin: 0 0 8px }
+h2 { scroll-margin-top: 78px; font-size: 19px; margin: 36px 0 8px; border-top: 1px solid #CCCCCC; padding-top: 16px }
+h3 { font-size: 16px; margin: 18px 0 6px }
+p { margin: 6px 0; max-width: 900px }
+table { border-collapse: collapse; margin: 8px 0; font-variant-numeric: tabular-nums }
+th, td { border: 1px solid #D5D5D5; padding: 3px 8px; text-align: right }
+th { background: #F3F3F3; font-weight: 600 }
+td.words, th.words { text-align: left }
+select, input, button { font: inherit; padding: 3px 6px }
+input[type=number] { width: 80px }
+button { cursor: pointer }
+code, textarea { font: 13px Consolas, monospace }
+textarea { width: 860px; max-width: 95%; height: 250px }
+#top { position: sticky; top: 0; background: #FFFFFF; padding: 8px 0; border-bottom: 1px solid #CCCCCC; z-index: 2;
+       display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center }
+#top a { color: #0F4C81; text-decoration: none; white-space: nowrap }
+.banner { padding: 5px 12px; border-radius: 6px; font-weight: bold }
+.invented { background: #E6F1FB; color: #042C53 }
+.real { background: #FAEEDA; color: #412402 }
+.row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0 }
+.beside { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start }
+.box { border: 1px solid #B9C6D3; border-radius: 8px; padding: 10px 16px; margin: 12px 0; max-width: 940px }
+.answer { font-size: 18px; font-weight: 600 }
+/* Beside the picture as long as there is room for it, else under it. */
+.next { flex: 1 1 480px; min-width: 0 }
+.small { color: #555555; font-size: 13px }
+.over { background: #FFE2A8 }
+.pick { cursor: pointer }
+.pick:hover { outline: 2px solid #0F4C81 }
+.chosen { outline: 3px solid #0F4C81 }
+.step.on { background: #0F4C81; color: #FFFFFF }
+.scroll { max-height: 420px; overflow: auto; max-width: 100% }
+.scroll th { position: sticky; top: 0 }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px }
+</style>
+</head>
+<body>
+<div id="top"><span id="banner" class="banner"></span><label>Game <select id="game"></select></label>
+<a href="#s1">1 The answer</a><a href="#s2">2 How the seven are made</a><a href="#s3">3 All combinations</a>
+<a href="#s4">4 Who was in front</a><a href="#s5">5 The followers</a><a href="#s6">6 The last draw</a>
+<a href="#s7">7 Where they fell</a><a href="#s8">8 LOWEST, WORST</a><a href="#s9">9 Look further</a>
+<a href="#s10">10 What was run</a></div>
+<h1>Average vectors in the movies</h1>
+
+<h2 id="s1">1. The answer to the one main question</h2>
+<p><b>Did the best of all combinations get more hits than luck gives the best of as many?</b></p>
+<p class="answer" id="verdict"></p>
+<p id="main"></p>
+<div id="histogram"></div>
+<p class="small">The bars are the invented fair histories, by the hits of their best combination. The line is this
+history.</p>
+<p class="small" id="means"></p>
+<p><b>Everything below is second, and raises no claim.</b> <span id="many"></span></p>
+
+<h2 id="s2">2. How the seven are made: any combination, any draw</h2>
+<div class="row">
+<label>Matrix <select id="layout"></select></label>
+<label>Pairing <select id="way"></select></label>
+<label>Arrows averaged <select id="arrows"></select></label>
+<label>Past the edge <select id="edge"></select></label>
+</div>
+<div class="row">
+<button id="back">One draw back</button><label>Draw forecast <input type="number" id="target"></label>
+<button id="next">One draw on</button><input type="range" id="slider" style="width:360px" aria-label="Draw forecast">
+</div>
+<div class="row" id="steps"></div>
+<p id="stepwords"></p>
+<div class="beside"><div id="picture"></div><div class="next">
+<div id="positions"></div>
+<p id="result"></p>
+</div></div>
+
+<h2 id="s3">3. All the combinations: together, and apart</h2>
+<div class="row">
+<label>Arrows averaged <select id="arrows3"></select></label>
+<label>Past the edge <select id="edge3"></select></label>
+<label>Show <select id="score3"></select></label>
+</div>
+<div class="beside"><div><h3>Apart: seven separate paths</h3><div id="apart"></div></div>
+<div><h3>Together: all seven move as one</h3><div id="together"></div></div></div>
+<p id="coloured"></p>
+<p class="small">Press a square to see that combination in part 2.</p>
+
+<h2 id="s4">4. Who was in front, draw by draw</h2>
+<div class="row"><label>After draw <input type="number" id="after"></label>
+<input type="range" id="afterslider" style="width:360px" aria-label="After draw"></div>
+<p id="afterwords"></p>
+<div class="beside"><div><h3>By hits</h3><div id="boardhits"></div></div>
+<div><h3>By points</h3><div id="boardpoints"></div></div></div>
+
+<h2 id="s5">5. What if I had followed the leader?</h2>
+<p>Two make-believe followers, apart from the experiment. They change no forecast. Each is a replay, made afterwards, of
+what someone could have done at the time.</p>
+<div id="followers"></div>
+<div id="examples"></div>
+<h3>Draw by draw</h3>
+<div class="row"><label>Follower <select id="which"></select></label>
+<label><input type="checkbox" id="differ"> Only the draws on which the two took different combinations</label></div>
+<div class="scroll" id="bydraw"></div>
+
+<h2 id="s6">6. LAST: the draw before, simply repeated</h2>
+<div id="last"></div>
+
+<h2 id="s7">7. Where the forecasts fell</h2>
+<p>For the combination chosen in part 2: <b id="where7"></b>. 1.00 is a fair share. "Luck" is the average of the
+invented histories: what the calculation itself does, with nothing real in it. In fair draws no box is better than
+another.</p>
+<div id="where"></div>
+<p id="sides"></p>
+<h3>Does one movement of the centre agree with the next?</h3>
+<p class="small">A description, not a test. Under chance the figure is near -0.50, because a centre that went far one
+way comes back. Beside it, what 95 of 100 shuffled orders of the same draws give.</p>
+<div id="centre"></div>
+
+<h2 id="s8">8. LOWEST and WORST: two different things</h2>
+<p><b>LOWEST</b> is the combination whose ordinary forecasts ended with the fewest. <b>WORST</b> is the seven numbers a
+combination would itself choose LAST for a draw, scored by themselves.</p>
+<div id="lowest"></div>
+<div id="worst"></div>
+
+<h2 id="s9">9. How to look further, in SQL</h2>
+<p>These go with what is chosen in part 2. Put one in a file, my_query.sql, and give it to DB_QUERY.bat with the
+database's name: <code id="command"></code></p>
+<textarea id="sql" readonly spellcheck="false" aria-label="Queries"></textarea>
+
+<h2 id="s10">10. What was run</h2>
+<div id="ran"></div>
+<script>
+'use strict';
+// What av_report.py puts in: {kind, verdict, each, means, games: [...]}.
+const HELD = /*THE GAMES*/null;
+const SEVEN = 7, WAIT = 50, SCOREBOARD = 10;
+const WAYS = { DIST: 'least distance', SQUARES: 'least squares', DRAWN: 'order drawn', FAR: 'greatest distance',
+               TOGETHER: 'together' };
+const EDGES = { COMES_BACK: 'comes back on the other side', STOPS: 'stops at the edge' };
+const FOLLOWERS = { FOLLOW_HITS: 'FOLLOW THE MOST HITS', FOLLOW_POINTS: 'FOLLOW THE MOST POINTS' };
+const KINDS = { INSIDE: 'inside', EDGE: 'at one edge', CORNER: 'in a corner', END: 'at an end of the line',
+                BESIDE_EMPTY: 'beside an empty box' };
+const COLOURS = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#7A5C00', '#56B4E9', '#6A3D9A'];
+const STEPS = [
+  ['The draw before', 'The seven numbers drawn, each in its own colour. Each will be carried one draw on.'],
+  ['The paths', 'Each number traced back, arrow by arrow, along its companions in the draws before. A number drawn '
+    + 'twice running stands still.'],
+  ['The average arrow', 'The average of those arrows, from the number itself (dashed). It may leave the matrix.'],
+  ['The edge rule', 'A goal off the matrix is brought back onto it. The crosses are the goals now.'],
+  ['The boxes', 'Each goal takes the box it is in. Where two want one box, or one wants an empty box, the seven are '
+    + 'settled together at the least total distance. Outlined boxes: the forecast.'],
+  ['What was drawn', 'The filled boxes are the numbers then drawn. Filled and outlined: a hit.']];
+const $ = id => document.getElementById(id);
+let game, at = 0, target = 0, step = STEPS.length - 1;      // at: the combination; target: the draw's place in targets
+
+// ---- what the databases hold, unpacked ------------------------------------------------------------------------------
+
+const unpack = text => Uint8Array.from(atob(text), letter => letter.charCodeAt(0));
+
+function prepare(held) {
+  if (held.ready) return held;
+  held.ready = true;
+  for (const name of ['wanted', 'given', 'companion', 'had_equal']) held[name] = unpack(held[name]);
+  for (const rule in held.worst) held.worst[rule] = unpack(held.worst[rule]);
+  held.settings = [];
+  held.layouts.forEach(([shape, rows, cols], l) => held.ways.forEach((way, w) => {
+    for (let arrows = 1; arrows <= 5; arrows++) {
+      for (const edge of held.edges) {
+        held.settings.push({ shape, rows, cols, l, way, w, arrows, edge, key: `${shape}_${way}_X${arrows}_${edge}`,
+                             divisor: arrows * (way === 'TOGETHER' ? SEVEN : 1) });
+      }
+    }
+  }));
+  const main = held.draws.slice(6).map(draw => new Set(draw.slice(1)));
+  const more = held.supplementaries.slice(6).map(numbers => new Set(numbers));
+  const scored = sevens => {                            // {hits, points, division}: each combination at each draw
+    const many = held.settings.length * held.targets;
+    const found = { hits: new Uint8Array(many), points: new Uint8Array(many), division: new Uint8Array(many) };
+    for (let i = 0; i < many; i++) {
+      let hits = 0, extra = 0;
+      for (let k = 0; k < SEVEN; k++) {
+        const number = sevens[i * SEVEN + k];
+        if (main[i % held.targets].has(number)) hits++;
+        else if (more[i % held.targets].has(number)) extra++;
+      }
+      found.hits[i] = hits;
+      found.division[i] = held.division_table[hits][extra];
+      found.points[i] = held.points_table[found.division[i]];
+    }
+    return found;
+  };
+  held.top = scored(held.given);
+  held.last_seven = Object.fromEntries(Object.entries(held.worst).map(([rule, sevens]) => [rule, scored(sevens)]));
+  held.total = {};
+  for (const score of ['hits', 'points']) held.total[score] = held.settings.map((s, m) => sum(held.top[score], m,
+    held.targets));
+  return held;
+}
+
+const sum = (scores, m, upto) => {
+  let total = 0;
+  for (let i = m * game.targets; i < m * game.targets + upto; i++) total += scores[i];
+  return total;
+};
+const comma = value => value.toLocaleString('en-AU');
+const plural = (count, word) => `${comma(count)} ${word}${count === 1 ? '' : 's'}`;
+const row = (cells, tag = 'td') => '<tr>' + cells.map(cell => Array.isArray(cell)
+  ? `<${tag} class="${cell[1]}">${cell[0]}</${tag}>` : `<${tag}>${cell}</${tag}>`).join('') + '</tr>';
+const table = (head, rows) => `<table>${row(head, 'th')}${rows.join('')}</table>`;
+const draw = place => game.draws[place + 6];            // the draw forecast at a place among the targets
+const numberOf = place => draw(place)[0];
+
+// ---- 1. the answer --------------------------------------------------------------------------------------------------
+
+function answer() {
+  const main = game.beside.best_hits, others = Object.values(game.beside).filter(one => !one.bes_is_main);
+  const odd = others.filter(one => one.bes_chance <= .05).length;
+  $('verdict').textContent = HELD.verdict;
+  $('main').innerHTML = `<b>${game.shown}</b>, ${game.settings.length} combinations over ${game.targets} draws. The `
+    + `best got this many hits: ${game.words.beside.best_hits} Best: ${game.best.join(', ')}.`;
+  $('means').textContent = HELD.means;
+  $('many').textContent = `For ${game.shown}, ${others.length} such results are laid beside luck. By luck alone about `
+    + `1 in 20 of them would be "out of the ordinary, by itself", though they are not independent of one another; here `
+    + `${odd} ${odd === 1 ? 'is' : 'are'}.`;
+  const [values, times] = game.luck.best_hits, low = Math.min(values[0], main.bes_value) - 2;
+  const high = Math.max(values[values.length - 1], main.bes_value) + 2, wide = 860, tall = 170,
+    most = Math.max(...times);
+  const x = value => 20 + (value - low) / (high - low) * (wide - 40), one = (wide - 40) / (high - low);
+  const bars = values.map((value, i) => `<rect x="${(x(value) - one * .45).toFixed(1)}" `
+    + `width="${(one * .9).toFixed(1)}" `
+    + `y="${(tall - 30 - times[i] / most * 120).toFixed(1)}" height="${(times[i] / most * 120).toFixed(1)}" fill="`
+    + `${main.bes_cutoff !== null && value >= main.bes_cutoff ? '#E8A33D' : '#9FB6CC'}"><title>${value} hits: `
+    + `${comma(times[i])} histories</title></rect>`).join('');
+  const marks = [];
+  for (let value = Math.ceil(low / 10) * 10; value <= high; value += 10) {
+    marks.push(`<text x="${x(value)}" y="${tall - 12}" text-anchor="middle" font-size="12" `
+      + `fill="#555">${value}</text>`);
+  }
+  $('histogram').innerHTML = `<svg width="${wide}" height="${tall}" role="img" aria-label="The best combination's hits `
+    + `in the invented histories, and here">${bars}${marks.join('')}<line x1="${x(main.bes_value)}" `
+    + `x2="${x(main.bes_value)}" `
+    + `y1="8" y2="${tall - 28}" stroke="#B00020" stroke-width="3"/><text x="${x(main.bes_value) + 6}" y="18" `
+    + `font-size="13" fill="#B00020">here: ${main.bes_value}</text></svg><div class="small"><span class="key" `
+    + `style="background:#E8A33D"></span> reached by luck no more than 1 time in 20</div>`;
+}
+
+// ---- 2. one forecast, step by step ----------------------------------------------------------------------------------
+
+// Everything of one combination's forecast for one draw: for each of the seven positions, its path back, its raw goal
+// and its goal in boxes from the middle of the first, the box wanted (0: empty) and the box given.
+function forecast(m, place) {
+  const s = game.settings[m], from = place + 5, now = game.draws[from].slice(1).sort((a, b) => a - b);
+  const col = n => (n - 1) % s.cols, down = n => Math.floor((n - 1) / s.cols),
+    first = (m * game.targets + place) * SEVEN;
+  const companion = (step_back, number) => {            // one arrow back from a number of the draw step_back before
+    const drawn = game.draws[from - step_back].slice(1).sort((a, b) => a - b);
+    const i = ((s.l * 4 + s.w) * (game.draws.length - 1) + from - step_back - 1) * SEVEN + drawn.indexOf(number);
+    return [game.companion[i], game.had_equal[i]];
+  };
+  const middle = (numbers, axis) => numbers.reduce((total, n) => total + axis(n), 0) / SEVEN;
+  const land = (place_now, average, length) => {        // the edge rule, as the study states it; only to draw the goal
+    const raw = place_now + average;
+    if (s.edge === 'STOPS') return [raw, Math.min(Math.max(raw, 0), length - 1)];
+    let along = ((raw + .5) % length + length) % length;
+    if (along < 1e-9 && average < 0) along = length;
+    return [raw, along - .5];
+  };
+  return now.map((number, k) => {
+    const path = [number];
+    let equal = false, across, downward;
+    if (s.way === 'TOGETHER') {
+      const old = game.draws[from - s.arrows].slice(1);
+      across = (middle(now, col) - middle(old, col)) / s.arrows;
+      downward = (middle(now, down) - middle(old, down)) / s.arrows;
+    } else {
+      for (let back = 0; back < s.arrows; back++) {
+        const [old, tie] = companion(back, path[back]);
+        path.push(old);
+        equal = equal || tie === 1;
+      }
+      across = (col(number) - col(path[s.arrows])) / s.arrows;
+      downward = (down(number) - down(path[s.arrows])) / s.arrows;
+    }
+    const [rawX, goalX] = land(col(number), across, s.cols), [rawY, goalY] = land(down(number), downward, s.rows);
+    return { number, path, equal, across, down: downward, rawX, rawY, goalX, goalY, wanted: game.wanted[first + k],
+             given: game.given[first + k] };
+  });
+}
+
+function picture() {
+  const s = game.settings[at], seven = forecast(at, target), drawn = new Set(draw(target).slice(1));
+  const room = 1.5, unit = Math.max(12, Math.min(56, Math.floor(620 / (s.cols + 2 * room)), Math.floor(620 / s.rows)));
+  const x = c => (c + room + .5) * unit, y = r => (r + room + .5) * unit, given = new Set(seven.map(one => one.given));
+  const wide = (s.cols + 2 * room) * unit, tall = (s.rows + 2 * room) * unit;
+  const parts = [], names = [];                       // names: the numbers, written last so that nothing hides them
+  for (let i = 0; i < s.rows * s.cols; i++) {
+    const c = i % s.cols, r = Math.floor(i / s.cols), number = i + 1, empty = number > game.numbers;
+    const fill = empty ? '#E4E4E4' : step >= 5 && drawn.has(number) ? '#F5C4B3' : '#FFFFFF';
+    parts.push(`<rect x="${x(c) - unit / 2}" y="${y(r) - unit / 2}" width="${unit}" height="${unit}" fill="${fill}" `
+      + 'stroke="#BBBBBB"/>');
+    if (!empty) {
+      names.push(`<text x="${x(c)}" y="${y(r) + unit * .13}" text-anchor="middle" fill="#444444" stroke="#FFFFFF" `
+        + `stroke-width="3" paint-order="stroke" font-size="${Math.min(15, unit * .42)}">${number}</text>`);
+    }
+  }
+  if (step >= 4) {
+    for (const number of given) {
+      const c = (number - 1) % s.cols, r = Math.floor((number - 1) / s.cols), gap = 2;
+      parts.push(`<rect class="given" x="${x(c) - unit / 2 + gap}" y="${y(r) - unit / 2 + gap}" `
+        + `width="${unit - 2 * gap}" `
+        + `height="${unit - 2 * gap}" fill="none" stroke="#111111" stroke-width="3"/>`);
+    }
+  }
+  const near = (value, length) => Math.min(Math.max(value, -room - .3), length + room - .7);     // kept in the picture
+  seven.forEach((one, k) => {
+    const colour = COLOURS[k], place = n => [x((n - 1) % s.cols), y(Math.floor((n - 1) / s.cols))];
+    const [px, py] = place(one.number), slip = (k - 3) * unit * .05;
+    if (step >= 1 && s.way !== 'TOGETHER') {
+      const points = one.path.map(place).map(([a, b]) => `${a + slip},${b + slip}`);
+      parts.push(`<polyline points="${points.join(' ')}" fill="none" stroke="${colour}" stroke-width="1.6" `
+        + `opacity=".75"/>`);
+      one.path.slice(1).forEach((n, back) => {
+        const [a, b] = place(n);
+        parts.push(`<circle cx="${a + slip}" cy="${b + slip}" r="${unit * (.13 - .016 * back)}" fill="${colour}" `
+          + 'opacity=".55"/>');
+      });
+    }
+    if (step >= 2) {
+      parts.push(`<line x1="${px}" y1="${py}" x2="${x(near(one.rawX, s.cols))}" y2="${y(near(one.rawY, s.rows))}" `
+        + `stroke="${colour}" stroke-width="3" stroke-dasharray="5 4"/>`);
+    }
+    if (step >= 3) {
+      const a = x(one.goalX), b = y(one.goalY), arm = unit * .17;
+      parts.push(`<path d="M${a - arm},${b - arm}L${a + arm},${b + arm}M${a - arm},${b + arm}L${a + arm},${b - arm}" `
+        + `stroke="${colour}" stroke-width="3" fill="none"/>`);
+    }
+    parts.push(`<circle cx="${px}" cy="${py}" r="${unit * .3}" fill="${colour}" fill-opacity=".25" stroke="${colour}" `
+      + 'stroke-width="2"/>');
+  });
+  $('picture').innerHTML = `<svg width="${wide}" height="${tall}" role="img" aria-label="The forecast drawn in the `
+    + `matrix">`
+    + parts.join('') + names.join('') + '</svg>';
+  const two = value => value.toFixed(2), boxes = (a, b) => `${two(a)}, ${two(b)}`;
+  $('positions').innerHTML = table(['from', ['path back', 'words'], 'average arrow<br>across, down', 'goal<br>column, '
+    + 'row',
+    'wants', 'given', 'drawn?'], seven.map((one, k) => row([
+      `<b style="color:${COLOURS[k]}">${one.number}</b>`,
+      [(s.way === 'TOGETHER' ? 'moves with the seven' : one.path.slice(1).join(' &larr; '
+        + '')) + (one.equal ? ' *' : ''), 'words'],
+      boxes(one.across, one.down), boxes(one.goalX + 1, one.goalY + 1), one.wanted || 'an empty box',
+      one.given === one.wanted ? one.given : `<b>${one.given}</b>`, drawn.has(one.given) ? 'yes' : '-']))
+  ) + '<p class="small">Columns and rows are counted from 1. A box given in bold is not the one wanted: the seven were '
+    + 'settled together.' + (seven.some(one => one.equal) ? ' * Another pairing on this path was as good; the rule of '
+    + 'lowest first chose.' : '') + '</p>';
+  const i = at * game.targets + target, prize = game.top.division[i];
+  $('result').innerHTML = `<b>${s.key}</b> for draw ${numberOf(target)}, from the draws up to ${numberOf(target) - 1} `
+    + `alone: <b>${[...given].sort((a, b) => a - b).join(' ')}</b>. Drawn: ${draw(target).slice(1).join(' ')}`
+    + (game.supplementaries[target + 6].length ? ` (and ${game.supplementaries[target + 6].join(' ')})` : '')
+    + `. ${plural(game.top.hits[i], 'hit')}, ${plural(game.top.points[i], 'point')}`
+    + ` (${prize ? 'Division ' + prize : 'no prize'}). In all it ended with ${plural(game.total.hits[at], 'hit')} and `
+    + `${plural(game.total.points[at], 'point')}.`;
+  $('stepwords').textContent = `Step ${step + 1}. ${STEPS[step][1]}`
+    + (s.way === 'TOGETHER' && step === 1 ? ' Here the seven move together, so there are no separate paths: the arrow '
+      + 'is the movement of their middle.' : '');
+  document.querySelectorAll('.step').forEach((button, n) => button.classList.toggle('on', n === step));
+}
+
+function choose(m, place) {
+  at = m;
+  target = Math.min(Math.max(place, 0), game.targets - 1);
+  const s = game.settings[at];
+  $('layout').value = s.l;
+  $('way').value = s.w;
+  $('arrows').value = s.arrows;
+  $('edge').value = s.edge;
+  $('target').value = numberOf(target);
+  $('slider').value = target;
+  picture();
+  where();
+  worst();
+  queries();
+  document.querySelectorAll('.pick').forEach(cell => cell.classList.toggle('chosen', +cell.dataset.m === at));
+}
+
+const place_of = (l, w, arrows, edge) => ((l * 5 + w) * 5 + arrows - 1) * 2 + game.edges.indexOf(edge);
+
+// ---- 3. all combinations --------------------------------------------------------------------------------------------
+
+function all() {
+  const score = $('score3').value, arrows = +$('arrows3').value, edge = $('edge3').value, one = game.one[score];
+  const cell = (l, w) => {
+    const m = place_of(l, w, arrows, edge), value = game.total[score][m];
+    return `<td class="pick${value >= one.cutoff ? ' over' : ''}${m === at ? ' chosen' : ''}" `
+      + `data-m="${m}">${value}</td>`;
+  };
+  const lines = ways => game.layouts.map(([shape], l) =>
+    `<tr><th>${shape}</th>${ways.map(w => cell(l, w)).join('')}</tr>`);
+  $('apart').innerHTML = table(['matrix', ...game.ways.slice(0, 4).map(way => WAYS[way])], lines([0, 1, 2, 3]));
+  $('together').innerHTML = table(['matrix', 'together'], lines([4]));
+  const here = game.total[score].filter(value => value >= one.cutoff).length, many = game.settings.length;
+  $('coloured').innerHTML = `A square is coloured if its combination, by itself, got ${one.cutoff} ${score} or more, `
+    + `which luck gives one combination ${(100 * one.chance).toFixed(1)} times in 100 (usually it gets `
+    + `${one.usual.toFixed(0)}). `
+    + `So <b>luck alone would colour about ${(many * one.chance).toFixed(0)} of the ${many}</b> squares over all the `
+    + `arrows and both edge rules. Here ${here} are. They are not independent: many combinations forecast alike.`;
+  document.querySelectorAll('.pick').forEach(square => { square.onclick = () => {
+    choose(+square.dataset.m, target);
+    $('s2').scrollIntoView();
+  }; });
+}
+
+// ---- 4. the scoreboard ----------------------------------------------------------------------------------------------
+
+function board() {
+  const upto = Math.min(Math.max(Math.round(+$('after').value) - numberOf(0) + 1 || 1, 1), game.targets);
+  $('after').value = numberOf(upto - 1);
+  $('afterslider').value = upto;
+  const last = upto === game.targets;
+  $('afterwords').innerHTML = last ? '<b>Chosen at the end, with hindsight.</b> No one could have known beforehand who '
+    + 'would finish in front.' : `<b>Chosen as it went:</b> known after draw ${numberOf(upto - 1)}, before draw `
+    + `${numberOf(upto)}.`;
+  const hits = game.settings.map((s, m) => sum(game.top.hits, m, upto));
+  const points = game.settings.map((s, m) => sum(game.top.points, m, upto));
+  for (const [id, first, second, name] of [['boardhits', hits, points, 'hits'], ['boardpoints', points, hits,
+    'points']]) {
+    const order = game.settings.map((s, m) => m).sort((a, b) => first[b] - first[a] || second[b] - second[a] || a - b);
+    const level = first.filter(value => value === first[order[0]]).length;
+    $(id).innerHTML = table(['place', ['combination', 'words'], 'hits', 'points'], order.slice(0,
+      SCOREBOARD).map(m => row([
+      1 + first.filter(value => value > first[m]).length, [game.settings[m].key, 'words'], hits[m], points[m]])))
+      + `<p class="small">${level === 1 ? 'One combination leads alone' : level + ' combinations are level in front'} `
+      + `by ${name}. Those level share a place; they are listed by the other score, then in the published order.</p>`;
+  }
+}
+
+// ---- 5. the followers -----------------------------------------------------------------------------------------------
+
+function followers() {
+  const assumed = game.run.run_powerball_assumed ? ' (Powerball assumed won)' : '';
+  $('followers').innerHTML = Object.entries(FOLLOWERS).map(([rule, name]) => {
+    const one = game.followers[rule], beside = game.words.beside, low = rule.toLowerCase();
+    return `<div class="box"><h3>${name}</h3><p>${game.words.rules[rule]}</p>`
+      + `<p>The first ${WAIT} forecasts were only scored, so that there was a record to go by. It followed from draw `
+      + `${one.first} to ${one.last}: ${one.draws} draws.</p>`
+      + `<p><b>Hits earned: ${beside[low + '_hits']}</b></p><p>The last draw repeated instead, on the same draws: `
+      + `${plural(game.beside.last_followed_hits.bes_value, 'hit')}, `
+      + `${plural(game.beside.last_followed_points.bes_value, 'point')}.</p>`
+      + `<p><b>Points earned${assumed}: ${beside[low + '_points']}</b> Points are not money.</p>`
+      + `<p>What it won: ${one.divisions.map(d => (d.division ? 'Division ' + d.division : 'no prize') + ', '
+        + plural(d.times, 'time')).join('; ')}.</p>`
+      + `<p class="small">Worked out exactly, with no simulation, luck gives ${one.law.hits.cutoff} hits or more `
+      + `${(100 * one.law.hits.chance).toFixed(1)} times in 100, and ${one.law.points.cutoff} points or more `
+      + `${(100 * one.law.points.chance).toFixed(1)}. Its choice: `
+      + `${one.settled.map(s => s.settled_by.toLowerCase() + ', '
+        + plural(s.times, 'time')).join('; ')}. It changed whom it followed ${plural(one.changes, 'time')}.</p></div>`;
+  }).join('') + `<p>The two took the same <b>combination</b> on ${game.same_combination} of ${game.followed} draws, `
+    + `and held the same <b>seven numbers</b> on ${game.same_seven}.</p>`;
+  const titles = { differ: 'A draw on which they chose differently',
+                   nothing: 'A draw on which a tie went to the published order, and nothing was won' };
+  $('examples').innerHTML = Object.entries(game.words.examples).map(([name, lines]) =>
+    `<h3>${titles[name]}</h3>${lines.map(line => `<p>${line}</p>`).join('')}`).join('')
+    + (game.supplementaries[0].length ? '<p>In Oz Lotto past supplementaries count in the points, so they can change '
+      + 'whom a follower follows. They never change what any combination forecasts.</p>' : '');
+  bydraw();
+}
+
+function bydraw() {
+  const rule = $('which').value, own = rule === 'FOLLOW_HITS' ? 'hits' : 'points', lines = [];
+  let hits = 0, points = 0;
+  game.choices[rule].forEach(([m, first, second], i) => {
+    const place = WAIT + i, score = m * game.targets + place;
+    hits += game.top.hits[score];
+    points += game.top.points[score];
+    if ($('differ').checked && Object.values(game.choices).every(list => list[i][0] === m)) return;
+    lines.push(row([numberOf(place) - 1, [game.settings[m].key, 'words'], sum(game.top.hits, m, place),
+      sum(game.top.points, m, place), [first === 1 ? 'led alone' : second === 1 ? `${first} level on ${own}; the other `
+        + `score`
+        : `${first} level on ${own}, ${second} on both; the published order`, 'words'], numberOf(place),
+      [[...game.given.subarray(score * SEVEN, score * SEVEN + SEVEN)].sort((a, b) => a - b).join(' '), 'words'],
+      [draw(place).slice(1).sort((a, b) => a - b).join(' '), 'words'], game.top.hits[score],
+      game.top.division[score] || 'none', game.top.points[score], hits, points]));
+  });
+  $('bydraw').innerHTML = table(['known up to', ['it followed', 'words'], 'that one\'s hits then', 'points then',
+    ['why that one', 'words'], 'for draw', ['its seven', 'words'], ['drawn', 'words'], 'hits earned', 'division',
+    'points earned', 'hits so far', 'points so far'], lines);
+}
+
+// ---- 6 to 10 --------------------------------------------------------------------------------------------------------
+
+function last() {
+  const beside = game.words.beside;
+  $('last').innerHTML = `<p>Hits: ${beside.last_hits}</p><p>Points: ${beside.last_points}</p>`
+    + '<p>With more arrows averaged, a forecast moves less, and more often just repeats the last draw:</p>'
+    + table(['arrows averaged', ...game.repeats_last.map(one => one.cmb_arrows)],
+            [row(['of 100 forecasts, how many repeat it', ...game.repeats_last.map(one => one.in_100.toFixed(1))])]);
+}
+
+function where() {
+  const s = game.settings[at], rows = game.where.filter(one => one[0] === at), positions = SEVEN * game.targets;
+  const found = (stage, place) => rows.find(one => one[1] === stage && one[2] === place);
+  const share = (times, boxes) => (times * game.numbers / (positions * boxes)).toFixed(2);
+  $('where7').textContent = s.key;
+  $('where').innerHTML = table([['kind of box', 'words'], 'boxes', 'wanted: share', 'luck', 'given: share', 'luck',
+    'spreads from luck', 'given', 'of those, drawn'], Object.keys(KINDS).filter(kind => found('GIVEN',
+      kind)).map(kind => {
+      const wanted = found('WANTED', kind), given = found('GIVEN', kind);
+      return row([[KINDS[kind], 'words'], given[3], share(wanted[4], given[3]), share(wanted[5], given[3]),
+        `<b>${share(given[4], given[3])}</b>`, share(given[5], given[3]),
+        given[6] > 0 ? ((given[4] - given[5]) / given[6]).toFixed(1) : '-', comma(given[4]), comma(found('HIT',
+          kind)[4])]);
+    })) + '<p class="small">"Beside an empty box" overlaps the other kinds. Spreads from luck: beyond about 2 either '
+    + 'way is uncommon for one figure looked at by itself.</p>';
+  const raw = side => found('RAW', side)[4], empty = found('WANTED', 'EMPTY');
+  $('sides').textContent = `Of its ${comma(positions)} positions, ${comma(raw('ANY'))} passed a side before the edge `
+    + `rule (left ${raw('LEFT')}, right ${raw('RIGHT')}, top ${raw('TOP')}, bottom ${raw('BOTTOM')}; a corner passes `
+    + `two), ${raw('SEAM')} lay exactly on the outer edge, and ${empty ? empty[4] : 0} wanted an empty box.`;
+}
+
+function centre() {
+  const two = value => value === null ? '-' : value.toFixed(2);
+  $('centre').innerHTML = '<div class="scroll">' + table(['matrix', ['direction', 'words'], 'figure', 'shuffled: '
+    + 'usually',
+    '95 of 100 lie from', 'to'], game.centre.map(one => row([one.clk_lay_id, [one.clk_direction.toLowerCase(), 'words'],
+    [two(one.clk_figure), one.clk_figure <= one.clk_shuffled_low || one.clk_figure >= one.clk_shuffled_high
+      ? 'over' : ''],
+    two(one.clk_shuffled_usual), two(one.clk_shuffled_low), two(one.clk_shuffled_high)]))) + '</div>'
+    + `<p class="small">Coloured: outside. By luck about 1 in 20 of these ${game.centre.length} figures would be.</p>`;
+}
+
+function lowest() {
+  const beside = game.words.beside, some = keys => keys.slice(0, 3).join(', ')
+    + (keys.length > 3 ? ` and ${keys.length - 3} more level with them` : '');
+  $('lowest').innerHTML = `<h3>LOWEST</h3><p>Hits: ${beside.lowest_hits} ${some(game.lowest)}.</p><p>Points: `
+    + `${beside.lowest_points} ${some(game.lowest_points)}. In ${(100 * game.no_points_in_luck).toFixed(0)} of 100 `
+    + `invented `
+    + 'histories some combination ends with no points at all'
+    + (game.no_points_in_luck > .05 ? ', so a low total of points says nothing in this game.</p>' : '.</p>');
+}
+
+function worst() {
+  const rules = Object.keys(game.last_seven);
+  if (!rules.length) { $('worst').innerHTML = '<h3>WORST</h3><p>Not made in this run (--worst off).</p>'; return; }
+  if (game.run.run_worst === 'DENSITY') rules.reverse();
+  const names = { COST: 'by cost (equal costs settled by density)', DENSITY: 'by density' }, beside = game.words.beside;
+  const i = at * game.targets + target, sorted = (from, k) => [...from.subarray(k * SEVEN, k * SEVEN + SEVEN)]
+    .sort((a, b) => a - b).join(' ');
+  $('worst').innerHTML = '<h3>WORST</h3><p>TOP is the forecast. After those seven, every other number is ranked, and '
+    + 'the last seven are WORST. <b>By cost:</b> how much longer the least total distance would be if one of the seven '
+    + 'had to go to that box. <b>By density:</b> how little that box is crowded by the seven goals. Both stand on the '
+    + 'goals one draw '
+    + `ahead. The two rules share ${game.worst_alike.toFixed(1)} of their 7 numbers, partly because the first settles `
+    + `its `
+    + 'ties by the second, so their agreement proves nothing.</p>'
+    + `<p>For <b>${game.settings[at].key}</b> and draw ${numberOf(target)}, chosen in part 2:</p>`
+    + table([['', 'words'], ['seven numbers', 'words'], 'hits', 'points', 'hits in all', 'points in all'], [
+      row([['TOP', 'words'], [sorted(game.given, i), 'words'], game.top.hits[i], game.top.points[i],
+        game.total.hits[at],
+        game.total.points[at]]),
+      ...rules.map(rule => row([['WORST ' + names[rule], 'words'], [sorted(game.worst[rule], i), 'words'],
+        game.last_seven[rule].hits[i], game.last_seven[rule].points[i], sum(game.last_seven[rule].hits, at,
+          game.targets),
+        sum(game.last_seven[rule].points, at, game.targets)]))])
+    + '<p>Of all the combinations, beside luck (the first 999 invented histories only):</p>'
+    + rules.map(rule => `<p>${rule === 'COST' ? 'By cost' : 'By density'}, the fewest hits: `
+      + `${beside[`worst_${rule.toLowerCase()}_hits_low`]}<br>The most hits: `
+      + `${beside[`worst_${rule.toLowerCase()}_hits_high`]}`
+      + '</p>').join('')
+    + `<p class="small">${game.worst_ties.map(tie => `By ${tie.wst_rule.toLowerCase()}, the last place was equal with `
+      + `the next in ${tie.equal_in_100.toFixed(0)} of 100, and the higher number had to decide in `
+      + `${tie.by_number_in_100.toFixed(0)}.`).join(' ')}</p>`;
+}
+
+function queries() {
+  const s = game.settings[at], number = numberOf(target);
+  $('command').textContent = `DB_QUERY.bat ${game.database} my_query.sql`;
+  $('sql').value = [
+    '-- What every table and view is; then ask the same table for its columns.',
+    "SELECT dic_object, dic_means FROM dictionary WHERE dic_column = '';", '',
+    '-- Part 2: this forecast, position by position, and its paths.',
+    `SELECT * FROM v_landing WHERE cmb_key = '${s.key}' AND lnd_target = ${number};`,
+    `SELECT * FROM v_trail WHERE cmb_key = '${s.key}' AND lnd_target = ${number} ORDER BY lnd_number, step_back;`, '',
+    '-- Parts 3 and 4: every combination at the end; the scoreboard after a draw.',
+    'SELECT * FROM v_final ORDER BY place_by_hits, place_by_points LIMIT 20;',
+    `SELECT * FROM v_scoreboard WHERE fct_target = ${number} ORDER BY place_by_hits LIMIT 20;`, '',
+    '-- Part 5: what each follower knew, chose and earned.',
+    `SELECT * FROM v_follower WHERE fol_target BETWEEN ${game.followers.FOLLOW_HITS.first} AND `
+      + `${game.followers.FOLLOW_HITS.first + 9};`, '',
+    '-- Part 7: where this combination\'s forecasts fell; draws on which the two edge rules differ.',
+    `SELECT * FROM v_where WHERE cmb_key = '${s.key}';`,
+    `SELECT * FROM v_two_edges WHERE cmb_lay_id = '${s.shape}' AND cmb_pairing = '${s.way}' AND cmb_arrows = `
+      + `${s.arrows};`, '',
+    '-- Part 8: TOP and both WORST sevens side by side.',
+    `SELECT * FROM v_top_and_worst WHERE cmb_key = '${s.key}' ORDER BY fct_target DESC LIMIT 20;`].join('\n');
+}
+
+function ran() {
+  const run = game.run, lines = [['draws', `${run.run_first_draw} to ${run.run_last_draw}, from ${run.run_source}`],
+    ['forecasts', `from draw ${run.run_first_target}; no later draw is read, forecast or shown`],
+    ['database', game.database], ['rules', run.run_rules], ['WORST shown first', run.run_worst],
+    ['fingerprint of the draws', run.run_draws_sha256], ['fingerprint of the chance file', run.run_chance_sha256],
+    ['made with', run.run_python], ['made at', run.run_stamp]];
+  $('ran').innerHTML = '<table>' + lines.map(([name, value]) => row([[name, 'words'], [value, 'words']])).join('')
+    + '</table>'
+    + '<h3>How long it took on this PC</h3>' + table([['part', 'words'], 'seconds'],
+      game.parts.map(part => row([[part.prt_name, 'words'], part.prt_seconds.toFixed(1)])));
+}
+
+// ---- the start ------------------------------------------------------------------------------------------------------
+
+const fill = (id, list) => $(id).replaceChildren(...list.map(([value, words]) => new Option(words, value)));
+
+function chooseGame() {
+  game = HELD.games[+$('game').value];
+  prepare(game);
+  fill('layout', game.layouts.map(([shape], l) => [l, shape]));
+  $('slider').max = game.targets - 1;
+  $('target').min = $('after').min = numberOf(0);
+  $('target').max = $('after').max = numberOf(game.targets - 1);
+  $('afterslider').min = 1;
+  $('afterslider').max = game.targets;
+  $('after').value = numberOf(game.targets - 1);
+  const middle = game.layouts.findIndex(([shape]) => shape === (game.numbers === 35 ? '7x5' : '7x7'));
+  answer();
+  followers();
+  last();
+  centre();
+  lowest();
+  board();
+  ran();
+  choose(place_of(middle, 0, 2, 'COMES_BACK'), 100);
+  all();
+}
+
+$('banner').textContent = HELD.kind === 'REAL' ? 'REAL DRAWS' : 'INVENTED DRAWS: PURE CHANCE';
+$('banner').classList.add(HELD.kind === 'REAL' ? 'real' : 'invented');
+fill('game', HELD.games.map((one, i) => [i, one.shown]));
+fill('way', Object.values(WAYS).map((words, w) => [w, words]));
+for (const id of ['arrows', 'arrows3']) fill(id, [1, 2, 3, 4, 5].map(n => [n, n]));
+for (const id of ['edge', 'edge3']) fill(id, Object.entries(EDGES));
+$('arrows3').value = 2;
+fill('which', Object.entries(FOLLOWERS));
+fill('score3', [['hits', 'hits'], ['points', 'points']]);
+STEPS.forEach(([name], n) => {
+  const button = document.createElement('button');
+  button.className = 'step';
+  button.textContent = `${n + 1} ${name}`;
+  button.onclick = () => { step = n; picture(); };
+  $('steps').append(button);
+});
+$('game').onchange = chooseGame;
+for (const id of ['layout', 'way', 'arrows', 'edge']) {
+  $(id).onchange = () => choose(place_of(+$('layout').value, +$('way').value, +$('arrows').value, $('edge').value),
+    target);
+}
+$('target').onchange = () => choose(at, Math.round(+$('target').value) - numberOf(0) || 0);
+$('slider').oninput = () => choose(at, +$('slider').value);
+$('back').onclick = () => choose(at, target - 1);
+$('next').onclick = () => choose(at, target + 1);
+for (const id of ['arrows3', 'edge3', 'score3']) $(id).onchange = all;
+$('after').onchange = board;
+$('afterslider').oninput = () => { $('after').value = numberOf(+$('afterslider').value - 1); board(); };
+$('which').onchange = $('differ').onchange = bydraw;
+chooseGame();
+</script>
+</body>
+</html>

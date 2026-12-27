@@ -12,8 +12,8 @@ What this file is for
     among the invented ones: (1 + those as extreme) / (1 + all of them). cutoff() gives the first value that luck
     reaches no more than so often, or None where no value does: a total that cannot go below nought, and is nearly
     always nought, has no rare low value.
-    follower_law() is what one seven chosen by the past alone must earn in fair draws, worked out exactly from the
-    chances of a single draw. A follower earns just that, however it chooses; so it checks the simulation.
+    fair_law() is what one seven chosen by the past alone must earn in fair draws, worked out exactly from the chances of
+    a single draw. A follower earns just that, however it chooses; so it checks the simulation.
 
 Which part of the specification it carries out
     exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md, sections 4.5 and 6.1; the reviewer's
@@ -29,6 +29,7 @@ What uses it
 """
 from __future__ import annotations
 
+import hashlib
 import math
 from dataclasses import dataclass
 from pathlib import Path
@@ -118,6 +119,7 @@ def read(game: av_games.Game, folder: Path = Path(__file__).resolve().parent) ->
     places = {tuple(line.split(',')[1:4]): tuple(map(int, line.split(',')[4:])) for line in lines[heads[1] + 1:-2]}
     if len(places) != len(lines) - heads[1] - 3 or set(places) != set(places_wanted(game)):
         refuse('its counts of where forecasts fell are not whole')
+    facts['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
     return Chance(game, facts, totals, places)
 
 
@@ -154,22 +156,32 @@ def cutoff(invented: np.ndarray, share: float, low: bool = False) -> int | None:
     return (max(rare) if low else min(rare)) if rare else None
 
 
-def follower_law(game: av_games.Game, score: str) -> np.ndarray:
-    """The exact chances of what a follower earns over its draws in fair history: [total] -> chance. score: 'hits' or
-    'points'. Each draw's chances are the same whatever seven it holds, so they are combined draw by draw."""
-    ways = math.comb(game.numbers, av_games.SEVEN)
+def fair_law(game: av_games.Game, score: str, draws: int) -> np.ndarray:
+    """The exact chances of what one seven, chosen by the past alone, earns over so many fair draws: [total] -> chance.
+
+    score: 'hits' or 'points'. Each draw's chances are the same whatever seven it holds, so they are combined draw by
+    draw. It holds for one setting over every draw forecast, and for a follower over the draws it followed.
+    """
+    ways, rest = math.comb(game.numbers, av_games.SEVEN), game.numbers - av_games.SEVEN
     divisions, points, one = game.division_table(), game.points_table(), {}
     for hits in range(av_games.SEVEN + 1):
         for more in range(min(game.supplementaries, av_games.SEVEN - hits) + 1):
-            rest = game.numbers - av_games.SEVEN
-            chance = (math.comb(7, hits) * math.comb(rest, 7 - hits) / ways
-                      * math.comb(7 - hits, more) * math.comb(rest - (7 - hits), game.supplementaries - more)
+            missed = av_games.SEVEN - hits
+            chance = (math.comb(av_games.SEVEN, hits) * math.comb(rest, missed) / ways * math.comb(missed, more)
+                      * math.comb(rest - missed, game.supplementaries - more)
                       / math.comb(rest, game.supplementaries))
             earned = hits if score == 'hits' else int(points[divisions[hits, more]])
             one[earned] = one.get(earned, 0) + chance
     single = np.zeros(max(one) + 1)
     single[list(one)] = list(one.values())
     law = np.ones(1)
-    for _ in range(game.last - game.first_followed + 1):
+    for _ in range(draws):
         law = np.convolve(law, single)
     return law
+
+
+def law_cutoff(law: np.ndarray, share: float) -> tuple:
+    """(value, chance): the least total that chance reaches no more often than a share, and how often it does."""
+    at_least = law[::-1].cumsum()[::-1]
+    value = int(np.argmax(at_least <= share))
+    return value, float(at_least[value])

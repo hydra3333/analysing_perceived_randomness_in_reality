@@ -35,7 +35,10 @@ NEW_FILES = ('DB/DB_OPEN.bat', 'DB/DB_PYTHON.bat', 'DB/system/db_open.py', 'DB/s
              'DB/system/shell_start.sql', 'tests/test_research_db_open.py')
 ON_WINDOWS = sys.platform == 'win32'
 # How DB_BUILD.bat ends, where every other launcher ends with its program's exit code.
-THEN_THE_PAGE = 'if not "%ERRORLEVEL%"=="0" exit /b %ERRORLEVEL%\ncall "%HERE%DB_MOVIE.bat"\nexit /b 0\n'
+THEN_THE_PAGE = ('if not "%ERRORLEVEL%"=="0" exit /b %ERRORLEVEL%\ncall "%HERE%DB_MOVIE.bat"\n'
+                 'if "%ERRORLEVEL%"=="0" exit /b 0\necho.\n'
+                 'echo THE DATABASES ARE BUILT, BUT THE PAGE DB_MOVIE.html WAS NOT MADE AGAIN: see NOT MADE above. The page there, if\n'
+                 'echo any, is the one made before and does not show this build. When it is put right, run DB_MOVIE.bat.\nexit /b 0\n')
 # A stand-in for the shell: it says a version, or writes down the words it was started with and ends with code 7.
 STAND_IN = ('@echo off\r\nif "%~1"=="-version" (echo 9.9.9 stand-in& exit /b 0)\r\necho %*>"%~dp0given.txt"\r\nexit /b 7\r\n'
             if ON_WINDOWS else

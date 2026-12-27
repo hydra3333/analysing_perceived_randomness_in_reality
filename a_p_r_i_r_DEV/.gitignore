@@ -19,6 +19,9 @@
 /DB/*.build_report.txt
 # The page DB_MOVIE.bat makes from the databases: it holds every draw, and is made again after each build.
 /DB/DB_MOVIE.html
+# The reports the study AV makes from its databases (DB\AV\AV_RUN.bat): the page holds every draw.
+/DB/AV_REPORT_*.html
+/DB/AV_REPORT_*.txt
 __pycache__/
 # What a job leaves if it is stopped while writing a small file or a report.
 *.writing

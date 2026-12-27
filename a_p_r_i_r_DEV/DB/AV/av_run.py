@@ -1,0 +1,196 @@
+"""AV_RUN: the whole experiment of the study AV on each game's history, its databases and its report.
+
+What this file is for
+    AV_RUN.bat starts this file with the tree's own Python. INVENTED runs the experiment on one invented fair history
+    of each game, to see how everything looks before any real draw is used: it is pure chance, and is called so
+    everywhere. REAL runs it on the drawn history. Each game's draws become a new database in the DB folder
+    (av_database), and the report is made afresh from the databases of this run (av_report).
+    REAL reads the draws of the study's fixed range and no later one, from the latest results database of each game,
+    READ-ONLY, and holds them to be whole. It changes no results database, takes no lock, and is run by hand only: with
+    the range fixed, the same draws and rules give the same figures every time.
+    An invented history from 1 to 9999 is one of those behind the chance file, so its totals must be that history's
+    line there. That is checked and said: it shows that this PC and the cloud make the same of the same draws.
+
+Which part of the specification it carries out
+    exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md, sections 4.5, 4.6, 6.3 and 7.
+
+Which of the project's own modules it uses
+    av_games, av_rules, av_chance, av_invented, av_database, av_report    the study
+    db_build                 DB_FOLDER, TREE_ROOT, IMPORT_FOLDERS
+    db_find, db_session      DatabaseRefused; connect: the latest results database of a game, read-only
+    db_times                 the start, the end and the elapsed time
+    research.settings        read_settings: the tree
+    research.windows_text    set_up_standard_streams, TextRefused
+
+What uses it
+    DB/AV/AV_RUN.bat and the tests.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import sqlite3
+import sys
+from pathlib import Path
+
+for _folder in (Path(__file__).resolve().parent, Path(__file__).resolve().parents[1] / 'system'):
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
+
+import db_build                                                         # noqa: E402  (it sets the import path)
+import db_checks                                                        # noqa: E402
+import db_find                                                          # noqa: E402
+import db_session                                                       # noqa: E402
+import db_times                                                         # noqa: E402
+from research.settings import SettingsRefused, read_settings            # noqa: E402
+from research.windows_text import TextRefused, set_up_standard_streams  # noqa: E402
+
+import av_chance                                                        # noqa: E402
+import av_database                                                      # noqa: E402
+import av_games                                                         # noqa: E402
+import av_invented                                                      # noqa: E402
+import av_report                                                        # noqa: E402
+import av_rules                                                         # noqa: E402
+
+USAGE = ('AV_RUN.bat INVENTED [a number from 1 to 9999] | REAL   [--game POWERBALL | OZLOTTO] [--worst assignment | '
+         'density | off]')
+# The words for WORST on the command line, and what each is in the database.
+WORST_WORDS = {'assignment': av_rules.BY_COST, 'density': av_rules.BY_DENSITY, 'off': av_database.OFF}
+# The invented history shown when no number is given.
+FIRST_LOOK = 1
+# The roles of the numbers read from a results database (drawn_number.dnm_role).
+MAIN, SUPPLEMENTARY = 'MAIN', 'SUPPLEMENTARY'
+EXIT_DONE, EXIT_NOT_DONE = 0, 2
+
+
+class NotRun(Exception):
+    """The experiment is not run. The words say what was found."""
+
+
+def fingerprint(game: av_games.Game, mains: list, supplementaries: list) -> str:
+    """The SHA-256 of some draws: a line for each, 'draw: main main ... + supplementary ...', in the order published."""
+    lines = [f'{draw}: {" ".join(map(str, seven))} + {" ".join(map(str, more))}\n'
+             for draw, seven, more in zip(range(game.first, game.last + 1), mains, supplementaries, strict=True)]
+    return hashlib.sha256(''.join(lines).encode('ascii')).hexdigest()
+
+
+def invented_source(game: av_games.Game, number: int) -> av_database.Source:
+    """The draws of one invented fair history."""
+    mains, supplementaries = av_invented.history(game, number)
+    return av_database.Source(game, av_database.INVENTED, f'invented fair history {number}', mains, supplementaries,
+                              fingerprint(game, mains, supplementaries), f'INVENTED_{number}')
+
+
+def real_source(game: av_games.Game, tree_folder: Path) -> av_database.Source:
+    """The drawn history of the study's range, from the game's latest results database.
+
+    Refuses (NotRun) one that does not reach the study's last draw, or in whose range a draw is missing or not whole;
+    and whatever db_session refuses.
+    """
+    database = db_session.connect(game.id, readonly=True, say=lambda line: None, tree_folder=tree_folder)
+    try:
+        name = database.found.path.name
+        drawn = {draw: {MAIN: [], SUPPLEMENTARY: []} for draw in range(game.first, game.last + 1)}
+        for draw, role, number in database.execute(
+                'SELECT dnm_drw_number, dnm_role, dnm_number FROM drawn_number WHERE dnm_drw_number BETWEEN ? AND ? '
+                'AND dnm_role IN (?, ?) ORDER BY dnm_drw_number, dnm_role, dnm_drawn_order',
+                (game.first, game.last, MAIN, SUPPLEMENTARY)):
+            drawn[draw][role].append(number)
+    finally:
+        database.close()
+    for draw, numbers in drawn.items():
+        for role, count in ((MAIN, av_games.SEVEN), (SUPPLEMENTARY, game.supplementaries)):
+            if len(numbers[role]) != count:
+                raise NotRun(f'{name}: draw {draw} has {len(numbers[role])} numbers of the role {role}, not {count}. '
+                             f'The study needs every draw from {game.first} to {game.last}')
+        both = numbers[MAIN] + numbers[SUPPLEMENTARY]
+        if len(set(both)) != len(both) or min(both) < 1 or max(both) > game.numbers:
+            raise NotRun(f'{name}: draw {draw} does not hold different numbers from 1 to {game.numbers}')
+    mains, supplementaries = ([numbers[role] for numbers in drawn.values()] for role in (MAIN, SUPPLEMENTARY))
+    return av_database.Source(game, av_database.REAL, name, mains, supplementaries,
+                              fingerprint(game, mains, supplementaries), f'd{game.last}')
+
+
+def held_to_the_chance_file(path: Path, game: av_games.Game, number: int) -> str:
+    """Hold an invented history's totals to its own line of the chance file. Returns what to say. Refuses (NotRun) if "
+    "any
+    differs: this PC and the cloud then do not make the same of the same draws."""
+    chance = av_chance.read(game)
+    database = sqlite3.connect(f'{path.resolve().as_uri()}?mode=ro', uri=True)
+    try:
+        ours = dict(database.execute('SELECT bes_total, bes_value FROM beside_luck'))
+    finally:
+        database.close()
+    theirs = {name: int(chance.totals[name][number - 1]) for name in ours if number <= len(chance.totals[name])}
+    differ = [f'{name}: {ours[name]} here, {value} there' for name, value in theirs.items() if ours[name] != value]
+    if differ:
+        raise NotRun(f'{game.id}: invented history {number} does not give here what it gave in the cloud: '
+                     f'{"; ".join(differ)}. Nothing this PC works out can be laid beside the chance file until that is '
+                     f'understood')
+    return f'its {len(theirs)} totals are those of history {number} in the chance file: this PC and the cloud agree'
+
+
+def arguments_of(words: list) -> argparse.Namespace:
+    """The command line read: kind, number, games, worst. Refuses (NotRun) words it does not know."""
+    def refuse(message):
+        """argparse's own ending, made this program's refusal."""
+        raise NotRun(f'{message}. Usage: {USAGE}')
+    reader = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    reader.error = refuse
+    reader.add_argument('kind', type=str.upper, choices=(av_database.INVENTED, av_database.REAL))
+    reader.add_argument('number', nargs='?', type=int)
+    reader.add_argument('--game', type=str.upper, choices=tuple(av_games.GAMES))
+    reader.add_argument('--worst', type=str.lower, choices=tuple(WORST_WORDS), default='assignment')
+    asked = reader.parse_args(words)
+    if asked.number is not None and asked.kind == av_database.REAL:
+        refuse('a number goes with INVENTED: it says which invented history')
+    if asked.number is not None and not 1 <= asked.number <= av_chance.HISTORIES:
+        refuse(f'there is no invented history {asked.number}: they are numbered 1 to {av_chance.HISTORIES}')
+    asked.number = asked.number or FIRST_LOOK
+    asked.games = [av_games.GAMES[asked.game]] if asked.game else list(av_games.GAMES.values())
+    return asked
+
+
+def run(asked: argparse.Namespace, tree_folder: Path) -> None:
+    """Make each game's database, then the report of them, saying each as it is made. asked: arguments_of's."""
+    db_folder = read_settings(Path(tree_folder)).tree_root / db_build.DB_FOLDER
+    made = []
+    for game in asked.games:
+        invented = asked.kind == av_database.INVENTED
+        source = invented_source(game, asked.number) if invented else real_source(game, tree_folder)
+        print(f'{game.id}: draws {game.first} to {game.last}, from {source.words}'
+              + ('. INVENTED: pure chance.' if invented else ''), flush=True)
+        path = av_database.make(source, db_folder, WORST_WORDS[asked.worst])
+        print(f'  made: {path.name} ({path.stat().st_size / 1e6:.0f} MB); every check passed', flush=True)
+        if invented:
+            print(f'  {held_to_the_chance_file(path, game, asked.number)}', flush=True)
+        made.append(path)
+    clock = db_times.Clock()
+    page, text = av_report.make(made, db_folder, asked.kind)
+    print(f'  made: {page.name}, and in short {text.name} ({clock.so_far()}). Open {page} in your browser.')
+    if asked.kind == av_database.INVENTED:
+        print('When you have read it, these can go: ' + ', '.join(path.name for path in (*made, page, text))
+              + f'\n  (in {db_folder}). Each backup of this tree carries them until then.')
+
+
+def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
+    """Run the command. words: what follows AV_RUN.bat.  tree_folder: the tree (the tests give an invented one).
+    Returns 0 when all was made, 2 when it was not; what was made before a refusal stays, and is named."""
+    clock = db_times.Clock()
+    try:
+        asked = arguments_of(words)
+        print(f'AV_RUN - START - average vectors, {asked.kind} draws. Started {clock.started}.', flush=True)
+        run(asked, tree_folder)
+        code = EXIT_DONE
+    except (NotRun, av_database.NotMade, av_chance.ChanceRefused, av_report.NotReported, db_find.DatabaseRefused,
+            db_checks.ChecksRefused, SettingsRefused, TextRefused, sqlite3.Error, OSError) as fault:
+        for line in db_build.wrapped([f'NOT DONE: {str(fault).rstrip(".")}.']):
+            print(line)
+        code = EXIT_NOT_DONE
+    print(f'{clock.words()}\nAV_RUN - END' + ('' if code == EXIT_DONE else ' - NOT DONE: see above.'))
+    return code
+
+
+if __name__ == '__main__':
+    set_up_standard_streams()
+    sys.exit(main(sys.argv[1:]))

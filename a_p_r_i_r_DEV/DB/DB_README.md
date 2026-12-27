@@ -99,7 +99,7 @@ says which file it is using before it does anything; a game's name is for lookin
   three loaded. What does stop a build is software that does not fit the tree's reporting part, or a fault the checks
   did not foresee.
 - **When every database asked for was built, it then runs `DB_MOVIE.bat`,** so that the page of movies goes through the
-  same draws. If that page cannot be made, the screen says why, and the build is no less sound for it.
+  same draws. If that page cannot be made, the last lines on the screen say so, and the build is no less sound for it.
 - It ends with 0 (all built), 2 (refused before any work) or 3 (a game was not built).
 
 ### DB_QUERY.bat
@@ -159,10 +159,24 @@ numbers of every draw play as a movie of blobs, in eight layouts at once, five, 
 - It takes no words. It reads the latest database of each game (by the time in its name) and changes none; a game that
   has no database here is left out, and the screen says so.
 - **The page always has the same name and is made afresh each time,** after a build or whenever you run this. Your notes
-  are not in the page: the browser keeps them, for each game, and a button saves them to a file.
+  are not in the page: the browser keeps them, for each game, and a button saves them to a file. A new page takes the
+  old one's place only when it is whole.
+- Where several pairings are equally good, the lowest number takes the lowest partner, as in the study AV, so that the
+  movements you see are the ones it counts.
 - It is for this PC. Git does not keep it and no release carries it: each tree makes its own.
 - It can also play invented draws, pure chance, to compare. What you see is for looking, and is suggestive only.
 - It ends with 0 (made) or 2 (not made; the page made before is as it was).
+
+### The study AV (average vectors): the folder `AV`
+
+`AV\AV_RUN.bat` runs a study of the movie's movements and makes databases of its own, `AV_POWERBALL_...sqlite` and
+`AV_OZLOTTO_...sqlite`, beside the results databases. `AV\AV_README.md` says how. They are another kind of database:
+
+- Open one by its FILE'S name with `DB_QUERY.bat`, `DB_OPEN.bat` or `db_session.connect`. A game's name never means one.
+  The opening says that it is the study's, and whether its draws are real or invented.
+- Your SQL, tables and views work in them as in any other. `--memory`, `--save`, `--save-as` and `DB_SAVE.bat` are
+  refused before anything is run, because those copies are named and checked as results databases. To keep a copy, copy
+  the file.
 
 ## 3. What an opening tells you
 

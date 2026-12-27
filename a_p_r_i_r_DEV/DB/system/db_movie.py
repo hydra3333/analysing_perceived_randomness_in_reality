@@ -10,9 +10,10 @@ What this file is for
     It writes nothing else, changes no database, takes no lock, and calculates nothing about the draws. A page is for
     looking: whatever is seen in it is suggestive only.
 
-    What it checks before it writes: every draw from the game's first to its database's last is there, with the right
-    count of different main numbers, all of them in the barrel. If anything is wrong, or a database cannot be read,
-    it says what and writes nothing, and the page made before stays as it was.
+    What it checks before it writes: the draws are exactly those from the game's first to its database's last, each
+    with the right count of different main numbers, all of them in the barrel, in the places drawn from 1 up. If
+    anything is wrong, or a database cannot be read, it says what and writes nothing. The new page is written beside
+    the old one and takes its place only when it is whole, so the page made before stays as it was until then.
 
 Which of the project's own modules it uses
     db_build                 DB_FOLDER, GAMES, TREE_ROOT, IMPORT_FOLDERS
@@ -49,6 +50,8 @@ TEMPLATE = SYSTEM_FOLDER / 'movie_page.txt'
 PLACE = '/*THE GAMES*/null'
 # The page made, in the tree's DB folder: always this name, made afresh each time.
 PAGE_NAME = 'DB_MOVIE.html'
+# What its name ends with until it is whole; Git ignores such a file.
+WRITING = '.writing'
 # How a game is written on the page, and the layout (rows x columns) it shows when a single one is wanted first.
 SHOWN_NAMES = {'POWERBALL': 'Powerball', 'OZLOTTO': 'Oz Lotto'}
 FIRST_LAYOUTS = {'POWERBALL': '7x5', 'OZLOTTO': '7x7'}
@@ -75,9 +78,13 @@ def game_facts(database) -> dict:
     low, high, count = database.execute('SELECT bar_low, bar_high, bar_drawn_count FROM barrel WHERE bar_id = ?',
                                         (MAIN,)).fetchone()
     drawn = {draw: [] for draw in range(first, last + 1)}
-    for draw, number in database.execute('SELECT dnm_drw_number, dnm_number FROM drawn_number WHERE dnm_role = ? '
-                                         'ORDER BY dnm_drw_number, dnm_drawn_order', (MAIN,)):
-        drawn.setdefault(draw, []).append(number)
+    for draw, place, number in database.execute('SELECT dnm_drw_number, dnm_drawn_order, dnm_number FROM drawn_number '
+                                                'WHERE dnm_role = ? ORDER BY dnm_drw_number, dnm_drawn_order', (MAIN,)):
+        if draw not in drawn:
+            raise NotMade(f'{name}: it holds main numbers of draw {draw}, outside its draws {first} to {last}')
+        drawn[draw].append(number)
+        if place != len(drawn[draw]):
+            raise NotMade(f'{name}: draw {draw} does not have its main numbers in the places 1 to {count}')
     for draw, numbers in drawn.items():
         if len(numbers) != count or len(set(numbers)) != count or min(numbers) < low or max(numbers) > high:
             raise NotMade(f'{name}: draw {draw} does not hold {count} different main numbers from {low} to {high}')
@@ -116,7 +123,12 @@ def make_page(tree_folder: Path) -> Path:
     if not games:
         raise NotMade('there is no database to make it from. DB_BUILD.bat builds one')
     page = db_folder / PAGE_NAME
-    page.write_bytes(text_bytes(page_text(games)))
+    working = page.with_name(PAGE_NAME + WRITING)
+    try:
+        working.write_bytes(text_bytes(page_text(games)))
+        working.replace(page)
+    finally:
+        working.unlink(missing_ok=True)
     return page
 
 

@@ -155,7 +155,8 @@ def installed(tree_root: Path) -> Software:
     if found:
         raise SoftwareRefused(f'THE DATABASE SOFTWARE DIFFERS FROM ITS RECORD ({record}): {"; ".join(found)}. '
                               f'{REMEDY}')
-    return Software(project['fingerprint'], project['release']['name'], tuple(sorted(counted)))
+    in_the_lists_order = sorted(counted, key=lambda path: (path.lower(), path))
+    return Software(project['fingerprint'], project['release']['name'], tuple(in_the_lists_order))
 
 
 def fingerprint_as_it_stands(tree_root: Path, role: str, tools_root: Path) -> str:

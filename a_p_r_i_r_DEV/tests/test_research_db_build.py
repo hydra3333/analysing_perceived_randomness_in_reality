@@ -1130,7 +1130,8 @@ class TheForm(unittest.TestCase):
         bat = (REPO_DB / 'DB_BUILD.bat').read_bytes()
         self.assertTrue(bat.isascii())
         self.assertIn(b'"%PY%" -I -B -u "%TOOL%" %*\r\nif not "%ERRORLEVEL%"=="0" exit /b %ERRORLEVEL%\r\n'
-                      b'call "%HERE%DB_MOVIE.bat"\r\nexit /b 0\r\n', bat)
+                      b'call "%HERE%DB_MOVIE.bat"\r\nif "%ERRORLEVEL%"=="0" exit /b 0\r\necho.\r\necho THE DATABASES ARE BUILT, BUT '
+                      b'THE PAGE DB_MOVIE.html WAS NOT MADE AGAIN', bat)
         self.assertEqual(GAMES, db_build.GAMES)
 
     def test_the_projects_list_is_sound_and_names_the_launcher_itself_and_the_reserved_folder(self):
@@ -1138,7 +1139,7 @@ class TheForm(unittest.TestCase):
         reading = db_lists.read_list(REPO_DB, db_lists.PROJECT_LIST)
         self.assertEqual(reading.faults, ())
         self.assertEqual([(entry.kind, entry.path) for entry in reading.entries],
-                         [('folder', 'examples'), ('folder', 'system')]
+                         [('folder', 'AV'), ('folder', 'examples'), ('folder', 'system')]
                          + [('file', name) for name in (
                              'DB_BUILD.bat', 'DB_DIAGRAMS_OZLOTTO.md', 'DB_DIAGRAMS_POWERBALL.md',
                              'DB_FIELD_REPORT_OZLOTTO.md', 'DB_FIELD_REPORT_POWERBALL.md', 'DB_INSTALL_PROJECT.ini',

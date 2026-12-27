@@ -11,6 +11,9 @@ What this file is for
     wins, because the file saved last is where the owner's work is; and one line then says that a database through
     a later draw exists.
 
+    One other kind of database is known here: that of the study AV (DB/AV), by its own mark. It is reached by its
+    file's name or path alone; a game's name never means one (decision log, entry 1519).
+
 Which part of the specification it carries out
     doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md (RAT-193), section 4, "Naming the database".
 
@@ -35,6 +38,8 @@ import db_writer
 
 # The one form of a database's own name: the game, the last draw it holds, the stamp.
 BUILT_FORM = re.compile(r'DB_(' + '|'.join(db_build.GAMES) + r')_d(\d+)_(\d{8}_\d{9})\.sqlite')
+# The mark of a database of the study AV (the letters AV01), which DB/AV/av_definition.sql sets.
+STUDY_ID = 0x41563031
 # How long to wait before trying the next stamp when a name is taken: over a millisecond, the stamp's step.
 NEXT_STAMP = 0.002
 
@@ -128,6 +133,27 @@ def build_facts(database, found: Found) -> dict:
                               f'{facts["bld_gam_id"]}. No other file was taken in its place. Give a file\'s name, or '
                               f'rename that file.')
     return facts
+
+
+def study_facts(database, found: Found) -> dict | None:
+    """What a database of the study AV says of itself: its run table's one row, {field: value}; None for any other
+    file, which build_facts then looks at.
+
+    database: a connection to it.  found: the file. A file reached by a game's name is never taken for the study's,
+    whatever it holds. Refuses (DatabaseRefused) one with the study's mark whose run row is not there.
+    """
+    try:
+        if found.game_id is not None or database.execute('PRAGMA application_id').fetchone()[0] != STUDY_ID:
+            return None
+        answer = database.execute('SELECT * FROM run')
+        rows = answer.fetchall()
+    except sqlite3.Error as fault:
+        raise DatabaseRefused(f'{found.path} cannot be read: SQLite says "{fault}". If another program is working in '
+                              f'it, close that first. Nothing was changed.') from None
+    if len(rows) != 1:
+        raise DatabaseRefused(f'{found.path} has the mark of the study AV, but its run table holds {len(rows)} rows, '
+                              f'not the one its making left. Make a new one with AV_RUN.bat.')
+    return dict(zip((column[0] for column in answer.description), rows[0]))
 
 
 def new_database_path(folder: Path, facts: dict) -> Path:

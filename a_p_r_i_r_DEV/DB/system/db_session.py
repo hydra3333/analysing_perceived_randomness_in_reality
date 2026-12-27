@@ -29,6 +29,10 @@ What this file is for
     With readonly=True nothing in the database can be changed. It is for running SQL one did not write, after
     reading it, and it is not a sandbox: a Python script can do whatever Python can.
 
+    A database of the study AV (DB/AV) can be opened too, by its file's name. It is worked in on the file itself: a
+    copy in memory, and any save, are refused before anything is done, because a copy is named and checked as a
+    results database here (decision log, entry 1519).
+
 Which part of the specification it carries out
     doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md (RAT-193), section 4: the route in memory, the
     size check, saving back (P4), and DB_PYTHON.bat's helper; section 11 (the RAM a PC has).
@@ -36,8 +40,9 @@ Which part of the specification it carries out
 
 Which of the project's own modules it uses
     db_build        TREE_ROOT, DB_FOLDER, stamp_now, wrapped
-    db_find         find, build_facts, new_database_path; DatabaseRefused, which every refusal here is
-    db_status       status_lines: what is said at every opening; reports_notice: the box where reports are missing
+    db_find         find, build_facts, study_facts, new_database_path; DatabaseRefused, which every refusal here is
+    db_status       status_lines, study_lines: what is said at an opening; reports_notice: the box where reports are
+                    missing
     db_writer       claim, is_free: a new file of this program's own; name_it: a rename that never replaces a file
     research.settings    read_settings: the tree this file lies in
 
@@ -72,12 +77,17 @@ COMPANIONS = db_writer.COMPANIONS
 # of Git and of a release keeps this out too if a save is cut off; and it is never taken for the latest database.
 SAVING_NAME = 'DB_{game}_SAVING_{stamp}.sqlite'
 GIGABYTE = 1024 ** 3
+# What is said when a database of the study AV is asked to be copied: into memory, or into another file.
+STUDY_NOT_COPIED = ('{name} is a database of the study AV. It is worked in on the file itself, and what you make in '
+                    'it is kept there: memory, and saving a copy, are for results databases. To keep a copy, copy the '
+                    'file. Nothing was done.')
 
 
 class Session(sqlite3.Connection):
-    """A connection to a results database, with what this file knows of it.
+    """A connection to a results database, or to one of the study AV, with what this file knows of it.
 
-    found: db_find.Found.  facts: the build row, {field: value}.  signs: for a database worked in in memory, the
+    study: whether it is the study's.  found: db_find.Found.  facts: the build row, or the study's run row, {field:
+    value}.  signs: for a database worked in in memory, the
     signs of the file as it was at loading (signs_of); None for work on the file itself.  readonly: True if it was
     opened so.  saved: the file that holds the last save, set the moment it is in its place; None if the last one asked
     for has not got that far.
@@ -87,6 +97,7 @@ class Session(sqlite3.Connection):
     signs = None
     readonly = False
     saved = None
+    study = False
 
 
 def installed_ram() -> int | None:
@@ -187,7 +198,8 @@ def connect(database: str, memory: bool = False, readonly: bool = False, say=pri
     that nothing in it can be changed.  say: what each line is said with.  isolation_level: as Python's
     sqlite3.connect takes it.  tree_folder: the tree (the tests give an invented one).
     Returns the Session, an ordinary sqlite3 connection. Refuses (DatabaseRefused), having changed nothing: a tree
-    whose settings cannot be read; whatever db_find refuses; a database too large for memory.
+    whose settings cannot be read; whatever db_find refuses; a database too large for memory; and memory for a
+    database of the study AV.
     """
     try:
         settings = read_settings(Path(tree_folder))
@@ -197,6 +209,14 @@ def connect(database: str, memory: bool = False, readonly: bool = False, say=pri
     signs = signs_of(found.path) if memory else None
     opened = open_file(found.path, readonly or memory, isolation_level)
     try:
+        facts = db_find.study_facts(opened, found)
+        if facts is not None:
+            if memory:
+                raise DatabaseRefused(STUDY_NOT_COPIED.format(name=found.path.name))
+            for line in db_status.study_lines(found, facts):
+                say(line)
+            opened.found, opened.facts, opened.readonly, opened.study = found, facts, readonly, True
+            return opened
         facts = db_find.build_facts(opened, found)
         lines = db_status.status_lines(settings, found, facts)
         if memory:
@@ -285,8 +305,10 @@ def sound_copy(database: Session, beside: Path):
 
 
 def check_can_be_saved(database: Session) -> None:
-    """Refuse (DatabaseRefused) a save that must not be made: of a database opened read-only, or with work in it
-    that has not been committed."""
+    """Refuse (DatabaseRefused) a save that must not be made: of a database of the study AV, of one opened read-only,
+    or with work in it that has not been committed."""
+    if database.study:
+        raise DatabaseRefused(STUDY_NOT_COPIED.format(name=database.found.path.name))
     if database.readonly:
         raise DatabaseRefused('this database was opened read-only, so there is nothing to save.')
     if database.in_transaction:

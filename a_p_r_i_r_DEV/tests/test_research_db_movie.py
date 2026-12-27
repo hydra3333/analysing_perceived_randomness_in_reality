@@ -10,6 +10,7 @@ import sqlite3
 import subprocess
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -96,12 +97,37 @@ class ThePage(DatabaseCase):
         with sqlite3.connect(self.path) as database:
             database.execute("DELETE FROM drawn_number WHERE dnm_drw_number = 1150 AND dnm_drawn_order = 3")
         database.close()
+        self.assertIn('draw 1150 does not have its main numbers in the places 1 to 7', self.run_it()[1])
+        with sqlite3.connect(self.path) as database:
+            database.execute('DELETE FROM drawn_number WHERE dnm_drw_number = 1150 AND dnm_drawn_order = 7')
+            database.execute("UPDATE drawn_number SET dnm_drawn_order = dnm_drawn_order - 1 WHERE dnm_drw_number = 1150 "
+                             "AND dnm_role = 'MAIN' AND dnm_drawn_order > 3")
+        database.close()
         self.assertIn('draw 1150 does not hold 7', self.run_it()[1])
+        with sqlite3.connect(self.path) as database:                    # edited by hand: a draw beyond its stated last
+            database.execute("INSERT INTO drawn_number (dnm_drw_number, dnm_role, dnm_drawn_order, dnm_is_supplementary, "
+                             "dnm_is_powerball, dnm_bar_id, dnm_number) VALUES (1161, 'MAIN', 1, 0, 0, 'MAIN', 5)")
+            database.execute('DELETE FROM drawn_number WHERE dnm_drw_number = 1150')
+        database.close()
+        self.assertIn('main numbers of draw 1161, outside its draws 1144 to 1160', self.run_it()[1])
         self.path.write_bytes(b'not a database' * 100)
         code, said = self.run_it()
         self.assertEqual((code, 'NOT MADE: ' in said), (NOT_MADE, True))
         self.path.unlink()
         self.assertIn('there is no database to make it from. DB_BUILD.bat builds one.', self.run_it()[1])
+        self.assertEqual(page.read_bytes(), b'an earlier page')
+
+    def test_a_page_that_cannot_be_put_in_its_place_leaves_the_one_before_and_nothing_else(self):
+        page = self.db / 'DB_MOVIE.html'
+        page.write_bytes(b'an earlier page')
+        self.fill(self.path, 'POWERBALL', 1160)
+        with unittest.mock.patch.object(Path, 'replace', side_effect=PermissionError('held by another program')):
+            code, said = self.run_it()
+        self.assertEqual((code, 'held by another program. No page was written' in said), (NOT_MADE, True), said)
+        self.assertEqual(page.read_bytes(), b'an earlier page')
+        self.assertEqual([path.name for path in self.db.glob('*.writing')], [])
+        with unittest.mock.patch.object(Path, 'write_bytes', side_effect=OSError('the disk is full')):
+            self.assertEqual(self.run_it()[0], NOT_MADE)
         self.assertEqual(page.read_bytes(), b'an earlier page')
 
     def test_it_starts_as_its_launcher_starts_it(self):

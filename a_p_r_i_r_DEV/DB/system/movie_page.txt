@@ -79,7 +79,7 @@ input[type=number] { width: 78px }
 <input type="range" id="fill" min="0" max="100" step="5" value="50"><span id="fillsaid"></span>
 <label for="big">Size of the picture</label>
 <input type="range" id="big" min="30" max="100" step="5" value="100"><span id="bigsaid"></span>
-<span>Time for one draw</span><span id="pace"></span><span></span>
+<span>Time for one draw, nominal</span><span id="pace"></span><span></span>
 <label for="slider">Draw</label><input type="range" id="slider" step="1"><span></span>
 </div>
 <div class="row">
@@ -112,8 +112,9 @@ const GAMES = /*THE GAMES*/null;
 
 // Lengths are in boxes, a box being 1 wide. RADIUS: a number's circle, through its box's corners. BLEND and MARGIN: how
 // softly a blob's line bends in between circles, and how far outside them it runs. SUBPIXELS: across a box, for the
-// shading. MESH: points across a box, for finding the blob's line. HELD: outweighs any distance in the pairing.
-const RADIUS = Math.SQRT1_2, BLEND = .07, MARGIN = .16, SUBPIXELS = 10, MESH = 16, HELD = 1e5;
+// shading. MESH: points across a box, for finding the blob's line. HELD: outweighs any distance in the pairing. EQUAL:
+// two sums of distances nearer than this are equal.
+const RADIUS = Math.SQRT1_2, BLEND = .07, MARGIN = .16, SUBPIXELS = 10, MESH = 16, HELD = 1e5, EQUAL = 1e-10;
 const DRAWN = 7, MOST_BOARDS = 8;
 // The first page's names for its notes (27 December 2026), so that notes made there are offered here once.
 const EARLIER_NOTES = { POWERBALL: ['MV notes POWERBALL 1144 to 1446', 'MV notes POWERBALL'],
@@ -267,8 +268,9 @@ function resize() {
 }
 
 // Which number slides to which, from the places a to the places b: for each of a, its place in b. A number drawn twice
-// running stands still if that is ticked; the others are paired by the rule chosen, exactly (every set of partners is
-// weighed, by how many of a have one: best[set] is the least cost, came[set] the last partner taken).
+// running stands still if that is ticked; the others are paired by the rule chosen, exactly. Of equally good pairings
+// the lowest number of a takes the lowest partner that is still part of a best one, then the next, as in the study AV
+// (DB/AV/av_rules.py). best[taken] is the least cost of the rest of a once the partners in the set are taken.
 function match(a, b) {
   const still = $('still').checked, far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
   const rule = COST[$('pairing').value];
@@ -277,24 +279,24 @@ function match(a, b) {
     const free = b.map((q, j) => j).filter(j => !partner.includes(j));
     return partner.map(j => j < 0 ? free.shift() : j);
   }
-  const cost = a.map(p => b.map(q => still && far(p, q) === 0 ? -HELD : rule(far(p, q))));
-  const full = (1 << DRAWN) - 1, best = new Array(full + 1).fill(1e9), came = new Array(full + 1).fill(0);
-  best[0] = 0;
-  for (let set = 0; set < full; set++) {
-    let i = 0;
-    for (let rest = set; rest; rest &= rest - 1) i++;
+  const lowestFirst = places => places.map((p, i) => i).sort((i, j) => places[i][1] - places[j][1]
+    || places[i][0] - places[j][0]);
+  const rows = lowestFirst(a), partners = lowestFirst(b);
+  const cost = rows.map(i => partners.map(j => still && far(a[i], b[j]) === 0 ? -HELD : rule(far(a[i], b[j]))));
+  const full = (1 << DRAWN) - 1, best = new Array(full + 1).fill(Infinity), partner = [];
+  best[full] = 0;
+  for (let taken = full - 1; taken >= 0; taken--) {
+    let row = 0;
+    for (let rest = taken; rest; rest &= rest - 1) row++;
     for (let j = 0; j < DRAWN; j++) {
-      const larger = set | 1 << j;
-      if (larger !== set && best[set] + cost[i][j] < best[larger] - 1e-9) {
-        best[larger] = best[set] + cost[i][j];
-        came[larger] = j;
-      }
+      if (!(taken >> j & 1)) best[taken] = Math.min(best[taken], cost[row][j] + best[taken | 1 << j]);
     }
   }
-  const partner = [];
-  for (let set = full, i = DRAWN - 1; i >= 0; i--) {
-    partner[i] = came[set];
-    set ^= 1 << came[set];
+  for (let row = 0, taken = 0; row < DRAWN; row++) {
+    let j = 0;
+    while (taken >> j & 1 || cost[row][j] + best[taken | 1 << j] >= best[taken] + EQUAL) j++;
+    partner[rows[row]] = partners[j];
+    taken |= 1 << j;
   }
   return partner;
 }
@@ -310,6 +312,9 @@ function circlesOf(board) {
     return [x + (toX - x) * share, y + (toY - y) * share];
   });
 }
+
+// Whether anything on the screen moves in between: the bare drawn boxes stand still until the next draw.
+const moves = () => $('circles').checked || $('blobs').checked;
 
 // ---- the drawing ----------------------------------------------------------------------------------------------------
 
@@ -447,7 +452,7 @@ function draw() {
   boards.forEach(paint);
   $('slider').value = at;
   $('place').textContent = `Draw ${draws[at][0]}`
-    + (sub ? `, moving to ${draws[at + 1][0]} (${sub} of ${number('between')})` : '');
+    + (sub ? `, ${moves() ? 'moving to' : 'holding until'} ${draws[at + 1][0]} (${sub} of ${number('between')})` : '');
   $('play').textContent = playing ? 'Pause' : 'Play';
   $('speedsaid').textContent = number('speed');
   $('betweensaid').textContent = number('between');
@@ -515,7 +520,8 @@ function noteThis() {
   notes.value += (notes.value && !notes.value.endsWith('\n') ? '\n' : '')
     + `[${what} ${game.name}, ${where}; watching ${draws[first][0]} to ${draws[last][0]}; layout `
     + `${boards.map(board => board.shape).join(' ')}; ${number('speed')} a second, ${number('between')} in-between, `
-    + `hold ${number('hold')}, fill ${number('fill')}%; ${drawn}; pairing ${$('pairing').selectedOptions[0].text}, `
+    + `hold ${number('hold')}, fill ${number('fill')}%, size ${number('big')}%; ${drawn}; `
+    + `pairing ${$('pairing').selectedOptions[0].text}, `
     + `repeats ${$('still').checked ? 'stand still' : 'as it falls'}] `;
   notes.focus();
   notes.setSelectionRange(notes.value.length, notes.value.length);

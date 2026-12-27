@@ -150,6 +150,18 @@ def status_lines(settings, found, facts: dict) -> list:
     return db_build.wrapped(lines + ([found.later] if found.later else []))
 
 
+def study_lines(found, facts: dict) -> list:
+    """The lines said at the opening of a database of the study AV: the file, that it is no results database, whether
+    its draws are real, and what it was made from. found: db_find.Found.  facts: db_find.study_facts's."""
+    kind = 'REAL draws' if facts['run_kind'] == 'REAL' else 'INVENTED DRAWS, PURE CHANCE'
+    return db_build.wrapped([
+        f'{found.path.name}   ({found.how}; in {found.path.parent})',
+        f'  a database of the study AV, average vectors; not a results database. {kind}: {facts["run_game"]}, draws '
+        f'{facts["run_first_draw"]} to {facts["run_last_draw"]}, from {facts["run_source"]}',
+        f'  made {facts["run_stamp"]} by the rules {facts["run_rules"]}. What each table, view and column means is in '
+        f'its table dictionary'])
+
+
 def reports_notice(database, settings, facts: dict) -> list:
     """The boxed notice that a database lacks ranking reports of draws that can have them; [] where it lacks none.
 

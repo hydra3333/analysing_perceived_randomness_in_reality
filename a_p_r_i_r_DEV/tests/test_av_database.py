@@ -1,0 +1,336 @@
+"""Tests of the study AV's databases, of its command and report, and of the DB commands that open one of its databases.
+
+On invented draws of a short game, in a scratch tree. Every check of av_checks.sql is shown to find a fault planted for
+it. What the report's page does in a browser is checked apart, by the cloud's
+exchange/CLAUDE_WEB_TOOLS/av_step_1/check_av_page.js.
+"""
+import contextlib
+import re
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import av_fixtures as af
+import av_chance
+import av_database
+import av_games
+import av_report
+import av_run
+import db_checks
+import db_find
+import db_lists
+import db_query
+import db_save
+import db_session
+import db_writer
+import file_form
+from db_fixtures import DatabaseCase, printed
+
+AV = af.REPOSITORY_ROOT / 'DB' / 'AV'
+NEW_FILES = tuple(f'DB/AV/{name}' for name in (
+    'AV_README.md', 'AV_RUN.bat', 'av_chance.py', 'av_checks.sql', 'av_database.py', 'av_definition.sql', 'av_games.py',
+    'av_invented.py', 'av_page.txt', 'av_report.py', 'av_rules.py', 'av_run.py', 'av_walk.py', 'chance_OZLOTTO.csv',
+    'chance_POWERBALL.csv')) + tuple(f'tests/{name}' for name in ('av_fixtures.py', 'test_av_rules.py', 'test_av_walk.py',
+                                                                  'test_av_database.py'))
+# A fault for each check: what it must find once this SQL has been run on a sound database.
+FAULTS = {
+    'draws_run_unbroken': 'DELETE FROM draw WHERE drw_number = 1160',
+    'targets_begin_where_the_run_says': 'UPDATE draw SET drw_is_target = 0 WHERE drw_number = 1150',
+    'every_draw_has_seven_mains_in_places_1_to_7': 'UPDATE drawn SET dwn_order = 6 WHERE dwn_drw_number = 1160 AND dwn_order = 7',
+    'supplementaries_are_whole_and_apart': 'INSERT INTO scoring_only VALUES (1160, 1)',
+    'every_box_is_in_its_place': "UPDATE box SET box_col = box_col + 1 WHERE box_lay_id = '7x5' AND box_number = 8",
+    'every_draw_has_seven_arrows_for_each_matrix_and_pairing':
+        "DELETE FROM link WHERE lnk_lay_id = '7x5' AND lnk_pairing = 'FAR' AND lnk_drw_number = 1145 AND lnk_number = "
+        "(SELECT min(dwn_number) FROM drawn WHERE dwn_drw_number = 1145)",
+    'every_arrow_joins_two_draws_and_repeats_stand_still':
+        "UPDATE link SET lnk_companion = (SELECT min(b.box_number) FROM box b WHERE b.box_lay_id = '7x5' AND b.box_number NOT IN "
+        "(SELECT dwn_number FROM drawn WHERE dwn_drw_number = 1149)) WHERE lnk_lay_id = '7x5' AND lnk_pairing = 'DIST' AND "
+        "lnk_drw_number = 1150 AND lnk_number = (SELECT min(dwn_number) FROM drawn WHERE dwn_drw_number = 1150)",
+    'every_draw_has_its_centre_in_every_matrix': "DELETE FROM centre WHERE cen_lay_id = '1x35' AND cen_drw_number = 1144",
+    'every_forecast_is_there_and_is_its_seven_boxes': 'DELETE FROM forecast WHERE fct_cmb_id = 7 AND fct_target = 1170',
+    'nothing_is_forecast_outside_the_range': 'UPDATE forecast SET fct_target = 1149 WHERE fct_cmb_id = 7 AND fct_target = 1150',
+    'positions_start_from_the_draw_before':
+        'UPDATE landing SET lnd_number = (SELECT min(box_number) FROM box WHERE box_number NOT IN (SELECT dwn_number FROM drawn '
+        'WHERE dwn_drw_number = 1159)) WHERE lnd_cmb_id = 3 AND lnd_target = 1160 AND lnd_number = (SELECT min(dwn_number) FROM '
+        'drawn WHERE dwn_drw_number = 1159)',
+    'every_path_is_whole': 'UPDATE landing SET lnd_trail_start = lnd_trail_start % 35 + 1 WHERE lnd_cmb_id = 4 AND lnd_target = 1155',
+    'every_position_that_moves_apart_has_a_path': 'DELETE FROM landing WHERE lnd_cmb_id = 4 AND lnd_target = 1155',
+    'arrows_add_up': 'UPDATE landing SET lnd_across_sum = lnd_across_sum + 1 WHERE lnd_cmb_id = 41 AND lnd_target = 1155',
+    'a_goal_is_in_the_box_it_wants': 'UPDATE landing SET lnd_wanted = lnd_wanted % 35 + 1 WHERE lnd_cmb_id = 0 AND lnd_target = 1155',
+    'scores_are_those_of_the_draw': 'UPDATE forecast SET fct_hits = fct_hits + 1 WHERE fct_cmb_id = 9 AND fct_target = 1160',
+    'divisions_and_points_follow_from_the_scores':
+        'UPDATE forecast SET fct_points = fct_points + 1 WHERE fct_cmb_id = 9 AND fct_target = 1160',
+    'totals_so_far_add_up': 'UPDATE forecast SET fct_hits_so_far = fct_hits_so_far + 1 WHERE fct_cmb_id = 9 AND fct_target = 1160',
+    'followers_chose_by_the_scores_before_the_draw':
+        "UPDATE follower_choice SET fol_cmb_id = (fol_cmb_id + 1) % 500 WHERE fol_rule = 'FOLLOW_POINTS' AND fol_target = 1202",
+    'followers_followed_every_draw_they_should': "DELETE FROM follower_choice WHERE fol_rule = 'FOLLOW_HITS' AND fol_target = 1200",
+    'places_count_the_boxes_given': "UPDATE place SET plc_times = plc_times + 1 WHERE plc_cmb_id = 9 AND plc_stage = 'GIVEN' AND "
+                                    "plc_place = '5'",
+    'totals_beside_luck_are_this_history_s': "UPDATE beside_luck SET bes_value = bes_value + 1 WHERE bes_total = 'follow_points_hits'",
+    'chances_are_counted_from_the_invented_histories': "UPDATE beside_luck SET bes_as_extreme = bes_as_extreme + 1 WHERE bes_total = "
+                                                       "'best_hits'",
+    'every_column_is_in_the_dictionary': "DELETE FROM dictionary WHERE dic_object = 'v_trail' AND dic_column = 'step_back'",
+    'every_setting_has_two_worst_sevens_for_every_draw': "DELETE FROM worst WHERE wst_cmb_id = 1 AND wst_target = 1160 AND wst_rule = "
+                                                         "'COST'",
+    'worst_shares_nothing_with_the_forecast_and_is_scored_like_it':
+        'UPDATE worst SET wst_seven = (SELECT fct_seven FROM forecast WHERE fct_cmb_id = wst_cmb_id AND fct_target = wst_target) '
+        'WHERE wst_cmb_id = 1 AND wst_target = 1160'}
+
+
+def made(folder: Path, game_id: str = 'POWERBALL', worst: str = 'COST') -> Path:
+    """One small database of a game's short history, in a folder."""
+    game = af.SHORT[game_id]
+    with mock.patch.object(av_chance, 'read', af.stand_in_chance):
+        return av_database.make(af.source(game), folder, worst, say=lambda line: None)
+
+
+class OneDatabase(unittest.TestCase):
+    """A sound database of each kind, made once for the tests that only read, or that change a copy."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = Path(tempfile.mkdtemp())
+        cls.addClassCleanup(shutil.rmtree, cls.folder)
+        cls.powerball, cls.ozlotto = made(cls.folder), made(cls.folder, 'OZLOTTO')
+
+    def copy(self, path: Path):
+        """The whole of a database in memory, to be spoilt."""
+        spoilt = sqlite3.connect(':memory:')
+        self.addCleanup(spoilt.close)
+        with contextlib.closing(sqlite3.connect(path)) as database:
+            database.backup(spoilt)
+        return spoilt
+
+
+class TheChecks(OneDatabase):
+
+    def checks(self) -> list:
+        """Every check of the file."""
+        return db_checks.read_checks((AV / 'av_checks.sql').read_bytes().decode('ascii'))
+
+    def test_every_check_passes_a_sound_database_of_each_game_and_every_view_answers(self):
+        for path in (self.powerball, self.ozlotto):
+            database = self.copy(path)
+            self.assertEqual(db_writer.check_findings(database, self.checks()), [], path.name)
+            for name, in database.execute("SELECT name FROM sqlite_schema WHERE type = 'view'").fetchall():
+                self.assertIsNotNone(database.execute(f'SELECT * FROM {name} LIMIT 1').fetchone(), name)
+
+    def test_every_check_finds_the_fault_planted_for_it(self):
+        checks = {check.name: check for check in self.checks()}
+        self.assertEqual(set(checks), set(FAULTS))
+        for name, sql in FAULTS.items():
+            with self.subTest(name):
+                database = self.copy(self.powerball)
+                database.execute(sql)
+                self.assertGreater(database.execute('SELECT total_changes()').fetchone()[0], 0)
+                self.assertTrue(db_checks.run_check(database, checks[name]).rows, name)
+
+    def test_a_missing_link_shows_as_a_gap_and_never_as_a_missing_row(self):
+        database = self.copy(self.powerball)
+        steps = database.execute('SELECT count(*) FROM v_trail').fetchone()[0]
+        database.execute("DELETE FROM link WHERE lnk_lay_id = '7x5' AND lnk_pairing = 'DIST' AND lnk_drw_number = 1155")
+        self.assertEqual(database.execute('SELECT count(*) FROM v_trail').fetchone()[0], steps)
+        self.assertGreater(database.execute('SELECT count(*) FROM v_trail WHERE from_number IS NULL').fetchone()[0], 0)
+
+    def test_a_database_that_fails_a_check_is_not_left_behind(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(db_writer, 'check_findings', return_value=['a planted fault']):
+            with self.assertRaisesRegex(av_database.NotMade, 'a planted fault'):
+                made(Path(folder))
+            self.assertEqual(list(Path(folder).iterdir()), [])
+
+    def test_leaving_worst_out_leaves_everything_else_the_same(self):
+        with tempfile.TemporaryDirectory() as folder:
+            without = self.copy(made(Path(folder), worst=av_database.OFF))
+            whole = self.copy(self.powerball)
+            for table in ('link', 'centre', 'landing', 'forecast', 'follower_choice', 'place', 'centre_look'):
+                query = f'SELECT * FROM {table}'
+                self.assertEqual(without.execute(query).fetchall(), whole.execute(query).fetchall(), table)
+            self.assertEqual(without.execute('SELECT count(*) FROM worst').fetchone()[0], 0)
+            self.assertIn('Not made in this run', av_report.text_of_report([av_report.facts_of(next(Path(folder).glob('*.sqlite')))]))
+
+
+class TheReport(OneDatabase):
+
+    def test_the_page_and_the_text_are_whole_say_what_they_are_of_and_the_text_holds_no_drawn_seven(self):
+        page, text = av_report.make([self.powerball, self.ozlotto], self.folder, 'INVENTED')
+        self.assertEqual([page.name, text.name], ['AV_REPORT_INVENTED.html', 'AV_REPORT_INVENTED.txt'])
+        words, held = text.read_bytes().decode('ascii'), page.read_bytes().decode('ascii')
+        self.assertIn('INVENTED DRAWS: PURE CHANCE', words)
+        self.assertNotIn(av_report.PLACE, held)
+        self.assertEqual(held.count('</script>'), 1)
+        self.assertEqual([len(line) for line in words.split('\r\n') if len(line) > av_report.WIDTH and 'DB_QUERY' not in line], [])
+        with contextlib.closing(sqlite3.connect(self.powerball)) as database:
+            sevens = {row[0] for row in database.execute('SELECT fct_seven FROM forecast UNION SELECT wst_seven FROM worst')}
+        self.assertFalse(sevens & set(re.findall(r'(?=((?:\d\d ){6}\d\d))', words)))
+        for rule in av_report.FOLLOWER_NAMES:
+            self.assertEqual(' '.join(words.split()).count(av_report.follower_rule(rule)), 2, 'beside each result')
+        self.assertEqual([path.name for path in self.folder.glob('*.writing')], [])
+
+    def test_one_game_alone_leaves_the_answer_pending(self):
+        self.assertIn('PENDING. The rule was fixed for the two games together',
+                      av_report.text_of_report([av_report.facts_of(self.ozlotto)]))
+
+
+class TheCommand(DatabaseCase):
+
+    def setUp(self):
+        super().setUp()
+        for patch in (mock.patch.object(av_chance, 'read', af.stand_in_chance), mock.patch.dict(av_games.GAMES, af.SHORT),
+                      mock.patch.object(av_run, 'held_to_the_chance_file', return_value='held')):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def fill(self, last: int, change: dict | None = None) -> None:
+        """Give the tree's small results database its main numbers, invented, through a draw. change: {draw: its seven}."""
+        import random
+        dice = random.Random(5)
+        with contextlib.closing(sqlite3.connect(self.path)) as database:
+            database.execute('DELETE FROM drawn_number')
+            for draw in range(1144, last + 1):
+                database.execute('INSERT OR IGNORE INTO draw (drw_number, drw_has_drawn_results) VALUES (?, 1)', (draw,))
+                seven = (change or {}).get(draw) or dice.sample(range(1, 36), 7)
+                database.executemany("INSERT INTO drawn_number (dnm_drw_number, dnm_role, dnm_drawn_order, dnm_is_supplementary, "
+                                     "dnm_is_powerball, dnm_bar_id, dnm_number) VALUES (?, 'MAIN', ?, 0, 0, 'MAIN', ?)",
+                                     [(draw, order, number) for order, number in enumerate(seven, 1)])
+            database.commit()
+
+    def test_real_draws_are_read_through_the_fixed_last_draw_and_no_further_and_the_database_is_not_changed(self):
+        game = av_games.GAMES['POWERBALL']
+        self.fill(game.last + 5)
+        before = self.path.read_bytes()
+        first = av_run.real_source(game, self.made)
+        self.assertEqual((len(first.mains), first.kind, first.name, first.words), (61, 'REAL', f'd{game.last}', self.path.name))
+        self.assertEqual(self.path.read_bytes(), before)
+        self.fill(game.last + 5, {game.last + 1: [1, 2, 3, 4, 5, 6, 7]})
+        self.assertEqual(av_run.real_source(game, self.made).sha256, first.sha256, 'a later draw changes nothing')
+        self.fill(game.last + 5, {game.last: [1, 2, 3, 4, 5, 6, 7]})
+        self.assertNotEqual(av_run.real_source(game, self.made).sha256, first.sha256)
+        self.fill(game.last - 1)
+        with self.assertRaisesRegex(av_run.NotRun, f'draw {game.last} has 0 numbers of the role MAIN'):
+            av_run.real_source(game, self.made)
+
+    def test_it_makes_a_new_database_and_the_report_each_time_and_says_what_can_go(self):
+        code, said = printed(av_run.main, ['invented', '3', '--game', 'powerball', '--worst', 'density'], self.made)
+        self.assertEqual(code, 0, said)
+        self.assertRegex(said, r'made: AV_POWERBALL_INVENTED_3_\d{8}_\d{9}\.sqlite .*every check passed')
+        self.assertIn('INVENTED: pure chance', said)
+        self.assertIn('When you have read it, these can go: AV_POWERBALL_INVENTED_3_', said)
+        printed(av_run.main, ['INVENTED', '3', '--game', 'POWERBALL', '--worst', 'off'], self.made)
+        self.assertEqual(len(list(self.db.glob('AV_*.sqlite'))), 2, 'no database is ever written over')
+        self.assertEqual(sorted(path.name for path in self.db.glob('AV_REPORT*')), ['AV_REPORT_INVENTED.html', 'AV_REPORT_INVENTED.txt'])
+        self.assertEqual(sorted(path.name for path in (self.made / 'DB/AV').iterdir() if path.name != '__pycache__'),
+                         sorted(Path(name).name for name in NEW_FILES if name.startswith('DB/AV')), 'nothing is written there')
+
+    def test_words_it_does_not_know_make_nothing(self):
+        for words in ([], ['BOTH'], ['REAL', '5'], ['INVENTED', '0'], ['INVENTED', '10000'], ['INVENTED', '--worst', 'top'], ['REAL', '--game', 'KENO']):
+            code, said = printed(av_run.main, words, self.made)
+            self.assertEqual((code, 'NOT DONE: ' in said), (2, True), words)
+        self.assertEqual(list(self.db.glob('AV_*')), [])
+
+    def test_an_invented_history_that_differs_from_its_line_is_said_and_stops(self):
+        mock.patch.stopall()
+        with mock.patch.dict(av_games.GAMES, af.SHORT), mock.patch.object(av_chance, 'read', af.stand_in_chance):
+            code, said = printed(av_run.main, ['INVENTED', '--game', 'POWERBALL'], self.made)
+        self.assertEqual((code, 'does not give here what it gave in the cloud' in ' '.join(said.split())), (2, True), said)
+
+    def test_it_starts_as_its_launcher_starts_it(self):
+        done = subprocess.run([sys.executable, '-I', '-B', '-u', str(AV / 'av_run.py'), 'NEITHER'], capture_output=True,
+                              encoding='utf-8', timeout=120)
+        self.assertEqual((done.returncode, done.stderr), (2, ''))
+        self.assertIn('Usage: AV_RUN.bat INVENTED', ' '.join(done.stdout.split()))
+
+
+class TheDbCommands(DatabaseCase):
+    """The usual commands on a database of the study: opened by its file's name, never as a results database, never copied."""
+
+    def setUp(self):
+        super().setUp()
+        self.study = made(self.db)
+        self.sql = self.root / 'ask.sql'
+
+    def query(self, text: str, *words) -> tuple:
+        """Run DB_QUERY on the study's database. Returns (exit code, what it printed)."""
+        self.sql.write_text(text, encoding='utf-8')
+        return printed(db_query.main, [self.study.name, str(self.sql), *words], self.made)
+
+    def test_a_query_answers_and_says_what_it_is_of_and_his_own_tables_are_kept(self):
+        code, said = self.query('SELECT count(*) AS settings FROM combination;')
+        self.assertEqual((code, '500' in said), (0, True), said)
+        self.assertIn('a database of the study AV, average vectors; not a results database. INVENTED DRAWS, PURE CHANCE', ' '.join(said.split()))
+        self.assertNotIn('against this tree now', said)
+        answer = self.root / 'answer.csv'
+        self.assertEqual(self.query('SELECT cmb_key FROM combination ORDER BY cmb_id;', '--csv', str(answer))[0], 0)
+        self.assertEqual(answer.read_text().split('\n')[1], '"1x35_DIST_X1_COMES_BACK"')
+        self.assertEqual(self.query("CREATE TABLE my_notes (note TEXT); INSERT INTO my_notes VALUES ('kept');")[0], 0)
+        self.assertIn('kept', self.query('SELECT * FROM my_notes;', '--readonly')[1])
+
+    def test_memory_and_every_save_are_refused_before_anything_is_run(self):
+        before = self.files()
+        for words in (['--memory'], ['--memory', '--save'], ['--memory', '--save-as', str(self.root / 'new.sqlite')]):
+            code, said = self.query('CREATE TABLE my_notes (note TEXT);', *words)
+            self.assertEqual((code, 'To keep a copy, copy the file' in ' '.join(said.split())), (2, True), said)
+        for kind in (['SCHEMA'], ['TABLE', 'run'], ['ALL'], ['MINE']):
+            code, said = printed(db_save.main, [self.study.name, *kind], self.made)
+            self.assertEqual((code, 'DB_SAVE saves results databases' in ' '.join(said.split())), (2, True), said)
+        with contextlib.closing(db_session.connect(str(self.study), say=lambda line: None, tree_folder=self.made)) as database:
+            with self.assertRaisesRegex(db_find.DatabaseRefused, 'copy the file'):
+                db_session.save_as(database, self.root / 'new.sqlite')
+            with self.assertRaises(db_find.DatabaseRefused):
+                db_session.save(database)
+        self.assertEqual(self.files(), before)
+        self.assertFalse((self.root / 'new.sqlite').exists())
+
+    def test_a_games_name_never_means_one_even_if_it_is_renamed_like_a_results_database(self):
+        with contextlib.closing(db_session.connect('POWERBALL', say=lambda line: None, tree_folder=self.made)) as database:
+            self.assertEqual((database.found.path, database.study), (self.path, False))
+        self.study.rename(self.db / 'DB_POWERBALL_d1204_20991231_000000000.sqlite')
+        with self.assertRaisesRegex(db_find.DatabaseRefused, 'is not a results database'):
+            db_session.connect('POWERBALL', say=lambda line: None, tree_folder=self.made)
+
+    def test_a_marked_file_without_its_run_row_is_refused(self):
+        with contextlib.closing(sqlite3.connect(self.study)) as database:
+            database.execute('DELETE FROM run')
+            database.commit()
+        with self.assertRaisesRegex(db_find.DatabaseRefused, 'its run table holds 0 rows'):
+            db_session.connect(str(self.study), say=lambda line: None, tree_folder=self.made)
+
+
+class TheForm(unittest.TestCase):
+
+    def test_the_files_are_in_their_form_and_within_their_widths_and_the_page_asks_nothing_of_the_network(self):
+        faults = file_form.faults_of_files(af.REPOSITORY_ROOT, list(NEW_FILES))
+        self.assertEqual(faults, [], '\n' + file_form.describe(faults))
+        for path in NEW_FILES:
+            data = (af.REPOSITORY_ROOT / path).read_bytes()
+            self.assertTrue(data.isascii(), path)
+            limit = 140 if path.startswith('tests/') else 120
+            if not path.endswith(('.md', '.csv')):
+                self.assertEqual([number for number, line in enumerate(data.decode('ascii').split('\r\n'), 1) if len(line) > limit], [], path)
+        self.assertNotRegex((AV / 'av_page.txt').read_text(encoding='ascii'), r'https?://|src=|fetch\(|import ')
+
+    def test_the_projects_list_carries_the_whole_folder_and_git_keeps_no_report(self):
+        listed = db_lists.read_list(af.REPOSITORY_ROOT / 'DB', db_lists.PROJECT_LIST)
+        self.assertTrue(listed.sound)
+        self.assertEqual({name for name in listed.files if name.startswith('AV/')}, {name[3:] for name in NEW_FILES if name.startswith('DB/AV/')})
+        ignored = (af.REPOSITORY_ROOT / '.gitignore').read_text(encoding='utf-8')
+        self.assertIn('/DB/AV_REPORT_*.html\n/DB/AV_REPORT_*.txt\n', ignored)
+        self.assertIn('*.sqlite\n', ignored)
+
+    def test_the_launcher_is_the_other_launchers_but_for_its_place(self):
+        body = '\n'.join(line for line in (AV / 'AV_RUN.bat').read_text(encoding='ascii').split('\n') if not line.startswith('rem '))
+        other = '\n'.join(line for line in (af.REPOSITORY_ROOT / 'DB/DB_MOVIE.bat').read_text(encoding='ascii').split('\n')
+                          if not line.startswith('rem '))
+        for a, b in (('system\\db_movie.py', 'av_run.py'), ('in the folder above this launcher', 'two folders above this launcher'),
+                     ('"%HERE%.."', '"%HERE%..\\.."'), ('DB_MOVIE.bat lies in the DB folder', 'AV_RUN.bat lies in DB\\AV'),
+                     ('.exe two folders', '.exe two folders')):
+            other = other.replace(a, b)
+        self.assertEqual(body, other)
+
+
+if __name__ == '__main__':
+    unittest.main()
