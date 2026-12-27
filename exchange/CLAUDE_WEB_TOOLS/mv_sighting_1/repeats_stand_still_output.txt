@@ -1,0 +1,11 @@
+1. Numbers 12 and 13, then 13 and 14 (side by side in one row)
+   13 stands still, 12 slides to 14: total distance 2, total of squares 4
+   12 slides to 13, 13 slides to 14: total distance 2, total of squares 2
+2 and 3. 3000 pairs of invented draws: 1.40 repeats a pair; 83 in 100 pairs have one or more
+   least total distance    as it chooses   mean slide 1.58, longest 3.34, repeats that stand still 93 in 100
+   least total distance    repeats held    mean slide 1.58, longest 3.38, repeats that stand still 100 in 100
+   least total of squares  as it chooses   mean slide 1.62, longest 2.88, repeats that stand still 54 in 100
+   least total of squares  repeats held    mean slide 1.59, longest 3.13, repeats that stand still 100 in 100
+   greatest total distance as it chooses   mean slide 4.28, longest 6.07, repeats that stand still 0 in 100
+   greatest total distance repeats held    mean slide 3.39, longest 5.89, repeats that stand still 100 in 100
+   Holding every repeat still never makes the least total distance longer: True
