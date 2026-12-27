@@ -1,0 +1,12 @@
+POWERBALL 7x5_FAR_X1_COMES_BACK
+direction changed 1725 of 3136 example target 1150 from 4 actual xy -1 -4 drawn xy -1.0 -1.8
+secondary BEST points 310
+example tie and no prize 1205 points by follower [0, 0]
+after 1 forecasts, leaders by hits 22 no choice yet
+after 49 forecasts, leaders by hits 4 no choice yet
+OZLOTTO 7x7_FAR_X1_COMES_BACK
+direction changed 953 of 1645 example target 1480 from 3 actual xy -3 -4 drawn xy -3.0 -1.8
+secondary BEST points 18
+example tie and no prize 1532 points by follower [0, 0]
+after 1 forecasts, leaders by hits 4 no choice yet
+after 49 forecasts, leaders by hits 1 no choice yet
