@@ -1,0 +1,100 @@
+exit codes: this call makes every failing code a 1, so only failed or not is checked
+
+=== 1. all well: AS IT SHOULD BE   (exit code 0; calls: JOB research; STUDIES; DB_BUILD BOTH --if-needed; MOVIE; AV_RUN REAL --if-needed)
+When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
+  >> JOB research
+  >> STUDIES
+Next, the results databases, where anything they are made from has changed: some minutes. Then the study AV, if it is needed.
+  >> DB_BUILD BOTH --if-needed
+  >> MOVIE
+  >> AV_RUN REAL --if-needed
+
+=== 2. a study did not end well, all else did: AS IT SHOULD BE   (exit code 0; calls: JOB research; STUDIES; DB_BUILD BOTH --if-needed; MOVIE; AV_RUN REAL --if-needed)
+When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
+  >> JOB research
+  >> STUDIES
+Next, the results databases, where anything they are made from has changed: some minutes. Then the study AV, if it is needed.
+  >> DB_BUILD BOTH --if-needed
+  >> MOVIE
+  >> AV_RUN REAL --if-needed
+
+=== 3. the job was given words: AS IT SHOULD BE   (exit code 0; calls: JOB research --game OZLOTTO --no-update; STUDIES; DB_BUILD BOTH --if-needed; MOVIE; AV_RUN REAL --if-needed)
+When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
+  >> JOB research --game OZLOTTO --no-update
+  >> STUDIES
+Next, the results databases, where anything they are made from has changed: some minutes. Then the study AV, if it is needed.
+  >> DB_BUILD BOTH --if-needed
+  >> MOVIE
+  >> AV_RUN REAL --if-needed
+
+=== 4. the job did not end cleanly: AS IT SHOULD BE   (exit code 1; calls: JOB research)
+When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
+  >> JOB research
+The studies and the databases were skipped: the research job did not end cleanly (exit code 3). They run after the next clean job, or with Run_Studies.bat and DB\DB_BUILD_AND_RUN_AV.bat.
+
+=== 5. help: AS IT SHOULD BE   (exit code 0; calls: JOB research --help)
+When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
+  >> JOB research --help
+The studies and the databases were skipped: help was asked for, so no research job ran.
+
+=== 6. a database is not built: AS IT SHOULD BE   (exit code 0; calls: JOB research; STUDIES; DB_BUILD BOTH --if-needed)
+When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
+  >> JOB research
+  >> STUDIES
+Next, the results databases, where anything they are made from has changed: some minutes. Then the study AV, if it is needed.
+  >> DB_BUILD BOTH --if-needed
+WARNING: a results database was not built, so the study AV was not run: the lines above say why. When it is put
+right, run DB_BUILD_AND_RUN_AV.bat in the DB folder.
+
+=== 7. the study AV is not done: AS IT SHOULD BE   (exit code 0; calls: JOB research; STUDIES; DB_BUILD BOTH --if-needed; MOVIE; AV_RUN REAL --if-needed)
+When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
+  >> JOB research
+  >> STUDIES
+Next, the results databases, where anything they are made from has changed: some minutes. Then the study AV, if it is needed.
+  >> DB_BUILD BOTH --if-needed
+  >> MOVIE
+  >> AV_RUN REAL --if-needed
+WARNING: the databases are whole, but the study AV was not done: the lines above say why. When it is put right, run
+AV_RUN.bat REAL in the DB\AV folder.
+
+=== 8. no Run_Studies.bat: AS IT SHOULD BE   (exit code 0; calls: JOB research; DB_BUILD BOTH --if-needed; MOVIE; AV_RUN REAL --if-needed)
+When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
+  >> JOB research
+WARNING: Run_Studies.bat is missing beside this launcher, so the studies did not run. Install the release again.
+Next, the results databases, where anything they are made from has changed: some minutes. Then the study AV, if it is needed.
+  >> DB_BUILD BOTH --if-needed
+  >> MOVIE
+  >> AV_RUN REAL --if-needed
+
+=== 9. a tree without DB: AS IT SHOULD BE   (exit code 0; calls: JOB research; STUDIES)
+When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
+  >> JOB research
+  >> STUDIES
+DB\DB_BUILD_AND_RUN_AV.bat is not in this tree, so no results database was built and the study AV was not run.
+
+=== 10. by hand: AS IT SHOULD BE   (exit code 0; calls: DB_BUILD BOTH; MOVIE; AV_RUN REAL)
+  >> DB_BUILD BOTH
+  >> MOVIE
+  >> AV_RUN REAL
+
+=== 11. by hand, only if needed: AS IT SHOULD BE   (exit code 0; calls: DB_BUILD BOTH --IF-NEEDED; MOVIE; AV_RUN REAL --IF-NEEDED)
+  >> DB_BUILD BOTH --IF-NEEDED
+  >> MOVIE
+  >> AV_RUN REAL --IF-NEEDED
+
+=== 12. by hand, a database is not built: AS IT SHOULD BE   (exit code 1; calls: DB_BUILD BOTH)
+  >> DB_BUILD BOTH
+WARNING: a results database was not built, so the study AV was not run: the lines above say why. When it is put
+right, run DB_BUILD_AND_RUN_AV.bat in the DB folder.
+
+=== 13. by hand, the study is not done: AS IT SHOULD BE   (exit code 1; calls: DB_BUILD BOTH; MOVIE; AV_RUN REAL)
+  >> DB_BUILD BOTH
+  >> MOVIE
+  >> AV_RUN REAL
+WARNING: the databases are whole, but the study AV was not done: the lines above say why. When it is put right, run
+AV_RUN.bat REAL in the DB\AV folder.
+
+=== 14. by hand, a word it does not know: AS IT SHOULD BE   (exit code 1; calls: none)
+REFUSED: DB_BUILD_AND_RUN_AV.bat takes no word but --if-needed. Nothing was done.
+
+14 cases, 0 wrong

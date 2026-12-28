@@ -1,0 +1,15 @@
+== test_av_*.py
+----------------------------------------------------------------------
+Ran 68 tests in 263.119s
+
+OK
+== test_research_db_*.py
+----------------------------------------------------------------------
+Ran 344 tests in 167.790s
+
+OK (skipped=2)
+== test_research_tree_commands test_research_study_E_068 test_research_installed_record test_research_release
+----------------------------------------------------------------------
+Ran 174 tests in 116.070s
+
+OK

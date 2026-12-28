@@ -206,23 +206,6 @@ def arguments_of(words: list) -> argparse.Namespace:
     return asked
 
 
-def already_run(source: av_database.Source, db_folder: Path) -> str | None:
-    """The newest of this folder's study databases made from exactly these real draws by these rules; None if there is
-    none that can be read."""
-    for path in sorted(db_folder.glob(f'AV_{source.game.id}_{source.name}_*.sqlite'), reverse=True):
-        try:
-            database = db_session.open_file(path, readonly=True, isolation_level=None)
-            try:
-                held = database.execute('SELECT run_kind, run_draws_sha256, run_rules FROM run').fetchone()
-            finally:
-                database.close()
-        except (db_find.DatabaseRefused, sqlite3.Error):
-            continue
-        if held == (av_database.REAL, source.sha256, av_rules.RULES):
-            return path.name
-    return None
-
-
 def run(asked: argparse.Namespace, tree_folder: Path) -> None:
     """Make each game's database, then the report of them, saying each as it is made. asked: arguments_of's."""
     db_folder = read_settings(Path(tree_folder)).tree_root / db_build.DB_FOLDER
@@ -230,9 +213,11 @@ def run(asked: argparse.Namespace, tree_folder: Path) -> None:
     sources = [invented_source(game, asked.number) if invented else real_source(game, tree_folder)
                for game in asked.games]
     if asked.if_needed:
-        held = [already_run(source, db_folder) for source in sources]
-        if all(held):
-            print(f'There is no new draw since {" and ".join(held)}, so nothing was run.')
+        mark = av_report.mark_of(asked.kind, WORST_WORDS[asked.worst],
+                                 [(source.game.id, source.game.last, source.sha256) for source in sources])
+        finished = av_report.finished_report(mark, db_folder)
+        if finished:
+            print(f'Nothing was run: {finished} is of the same draws, and holds all that a new one would.')
             return
     for game, source in zip(asked.games, sources, strict=True):         # both are at hand before anything is made
         print(f'{game.id}: draws {game.first} to {source.game.last}, from {source.words}'

@@ -114,7 +114,10 @@ LET_BY = (
     ('every_setting_has_its_sevens_for_the_next_draw', "UPDATE next_forecast SET nxt_seven = '01 02 03 04 05 06 60' WHERE nxt_cmb_id = 1"),
     ('every_setting_has_its_sevens_for_the_next_draw',
      "UPDATE next_forecast SET nxt_seven = (SELECT nxt_seven FROM next_forecast WHERE nxt_cmb_id = 1 AND nxt_selection = 'TOP') WHERE "
-     "nxt_cmb_id = 1 AND nxt_selection = 'DENSITY'"))
+     "nxt_cmb_id = 1 AND nxt_selection = 'DENSITY'"),
+    *(('every_setting_has_its_sevens_for_the_next_draw', f"UPDATE next_forecast SET nxt_seven = '{seven}' WHERE nxt_cmb_id = 1 AND "
+       "nxt_selection = 'TOP'") for seven in ('01,02,03,04,05,06,07', '02 01 03 04 05 06 07', '01 02 03 04 05  06 07',
+                                              '1 02 03 04 05 06 07', '01 02 03 04 05 06 07 ')))
 
 
 def made(folder: Path, game_id: str = 'POWERBALL', worst: str = 'COST') -> Path:
@@ -266,6 +269,18 @@ class TheNextDraw(OneDatabase):
                 top = [row[3 if score == 'points' else 4] for row in rows if row[1] == 'TOP']
                 self.assertIn(f'TOP {sum(top) / len(top):.1f}', said)
         self.assertIn('This history is invented, so that draw will never come', ' '.join(words.split()))
+
+    def test_the_examples_of_sql_give_the_rankings_in_the_very_order_shown(self):
+        texts = [av_report.text_of_report([av_report.facts_of(self.powerball)]), (AV / 'av_page.txt').read_bytes().decode('ascii')]
+        rows = av_report.facts_of(self.powerball)['final']
+        with contextlib.closing(sqlite3.connect(self.powerball)) as database:
+            for text in texts:
+                examples = re.findall(r'SELECT \* FROM v_ranking ORDER BY .*?;', text)
+                self.assertEqual(len(examples), 2)
+                for example, score in zip(examples, ('points', 'hits'), strict=True):
+                    found = [row[:5] for row in database.execute(example)]
+                    self.assertEqual(found, [(row['cmb_id'], row['cmb_key'], row['selection'], row['points'], row['hits'])
+                                             for row in rows[score]['rows']], score)
 
     def test_without_worst_the_tops_alone_are_ranked_and_forecast(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -446,40 +461,90 @@ class TheCommand(DatabaseCase):
         self.assertEqual(code, 0, said)
         hold_whole('OZLOTTO', 3)
 
-    def test_if_needed_it_runs_only_when_there_is_a_draw_no_real_run_here_has(self):
-        """As Run_Research.bat gives it. An invented run, another history or a database that cannot be read does not count."""
-        def real(game):
-            """A game's short invented history, called real."""
-            return dataclasses.replace(af.source(game), kind='REAL', name=f'd{game.last}')
-        games, asked = list(av_games.GAMES.values()), ['REAL', '--if-needed']
-        with mock.patch.object(av_run, 'real_source', side_effect=lambda game, tree: real(game)), \
-                mock.patch.object(av_database, 'make', side_effect=av_database.NotMade('it went to make one')):
-            def said() -> tuple:
-                """What the command does now: its exit code, and whether it went to make a database."""
-                code, words = printed(av_run.main, asked, self.made)
-                return code, 'it went to make one' in words
-            self.assertEqual(said(), (2, True), 'none yet')
-            for game in games:
-                name = f'AV_{game.id}_d{game.last}_20260101_000000000.sqlite'
-                with contextlib.closing(sqlite3.connect(self.db / name)) as database:
-                    database.execute('CREATE TABLE run (run_kind TEXT, run_draws_sha256 TEXT, run_rules TEXT)')
-                    database.execute('INSERT INTO run VALUES (?, ?, ?)', ('REAL', real(game).sha256, av_run.av_rules.RULES))
-                    database.commit()
-                self.assertEqual(said()[1], game is games[0], 'both games must have been run')
-            code, words = printed(av_run.main, asked, self.made)
-            self.assertEqual((code, 'There is no new draw since AV_POWERBALL_d' in words), (0, True), words)
-            self.assertIn('it went to make one', printed(av_run.main, ['REAL'], self.made)[1], 'by hand it runs again')
-            for column, value in (('run_kind', 'INVENTED'), ('run_draws_sha256', 'other'), ('run_rules', 'AV-0')):
-                with contextlib.closing(sqlite3.connect(self.db / name)) as database:
-                    before = database.execute(f'SELECT {column} FROM run').fetchone()
-                    database.execute(f'UPDATE run SET {column} = ?', (value,))
-                    database.commit()
-                    self.assertEqual(said(), (2, True), column)
-                    database.execute(f'UPDATE run SET {column} = ?', before)
-                    database.commit()
-            (self.db / name).write_bytes(b'not a database')
-            self.assertEqual(said(), (2, True))
-        self.assertIn('--if-needed goes with REAL', printed(av_run.main, ['INVENTED', '--if-needed'], self.made)[1])
+    def test_if_needed_only_a_finished_report_of_all_that_is_asked_lets_it_pass(self):
+        """As Run_Research.bat gives it. Whole runs, on short invented histories called real; the reviewer's cases of 28 December."""
+        histories = {name: 1 for name in av_games.GAMES}
+        ends = {name: game.last for name, game in av_games.GAMES.items()}
+
+        def real(game, tree=None):
+            """What real_source would give: this history of the game to where it now ends."""
+            game = game.through(ends[game.id])
+            of = af.source(game, histories[game.id])
+            return dataclasses.replace(of, kind='REAL', name=f'd{game.last}',
+                                       sha256=av_run.fingerprint(game, of.mains, of.supplementaries))
+        truly, held = av_database.make, {}
+
+        def make(source, folder, worst):
+            """A database as the program makes it; for the same draws again, the one it made then under a new name."""
+            key = source.game.id, source.sha256, worst
+            if key not in held:
+                held[key] = truly(source, folder, worst, say=lambda line: None).read_bytes()
+                next(folder.glob(f'AV_{source.game.id}_{source.name}_{av_database.db_build.stamp_now()[:8]}*.sqlite')).unlink()
+            stamp = f'2026{len(numbers) + 1:04d}_000000000'
+            numbers.append(stamp)
+            path = folder / f'AV_{source.game.id}_{source.name}_{stamp}.sqlite'
+            path.write_bytes(held[key])
+            with contextlib.closing(sqlite3.connect(path)) as database:
+                database.execute('UPDATE run SET run_stamp = ?', (stamp,))
+                database.commit()
+            return path
+        numbers = []
+
+        def databases() -> int:
+            """How many study databases there are."""
+            return len(list(self.db.glob('AV_*.sqlite')))
+
+        def runs(*words) -> int:
+            """How many databases the command makes, and that it ends well."""
+            before = databases()
+            code, said = printed(av_run.main, ['REAL', *words], self.made)
+            self.assertEqual((code, 'Nothing was run: AV_REPORT_REAL_' in said), (0, databases() == before), said)
+            return databases() - before
+        kept, needed = av_database.db_writer.check_findings, '--if-needed'
+        with mock.patch.object(av_run, 'real_source', side_effect=real), mock.patch.object(av_database, 'make', make), mock.patch.object(
+                av_database.db_writer, 'check_findings', side_effect=lambda database, checks: [
+                    line for line in kept(database, checks) if 'the_run_is_the_study' not in line]):    # these games are short
+            with mock.patch.object(av_report, 'make', side_effect=OSError('the disk is full')):
+                self.assertEqual(printed(av_run.main, ['REAL', needed], self.made)[0], 2)
+            self.assertEqual(databases(), 2, 'both databases were made, and no report')
+            self.assertEqual(runs(needed), 2, 'so the next job makes them again, with their report')
+            self.assertEqual(runs(needed), 0, 'and the one after it has nothing to do')
+            self.assertEqual(runs(), 2, 'by hand it runs again whenever asked')
+            for path in self.db.glob('AV_*.sqlite'):
+                path.unlink()
+            self.assertEqual(runs(needed), 0, 'a deleted database is not made again while its report stands')
+            for path in self.db.glob('AV_REPORT_*'):
+                path.unlink()
+            self.assertEqual((runs('--game', 'POWERBALL'), runs('--game', 'OZLOTTO'), runs('--worst', 'off')), (1, 1, 2))
+            self.assertEqual(runs(needed), 2, 'each game by itself, and both without WORST, are not both with it')
+            self.assertEqual(runs(needed), 0)
+            histories['OZLOTTO'] = 2
+            self.assertEqual((runs(needed), runs(needed)), (2, 0), 'a correction, and the same last draw')
+            ends['POWERBALL'] += 1
+            self.assertEqual((runs(needed), runs(needed)), (2, 0), 'a new draw of one game')
+            with mock.patch.object(av_report, 'REPORT_FORM', av_report.REPORT_FORM + 1):
+                self.assertEqual((runs(needed), runs(needed)), (2, 0), 'a report that now holds more')
+            newest = max(self.db.glob('AV_REPORT_*.html'), key=lambda path: path.name[-23:])
+            newest.write_bytes(b'')
+            with mock.patch.object(av_report, 'REPORT_FORM', av_report.REPORT_FORM + 1):
+                self.assertEqual(runs(needed), 2, 'a page that is empty')
+        self.assertIn('--if-needed goes with REAL', printed(av_run.main, ['INVENTED', needed], self.made)[1])
+
+    def test_the_first_real_report_which_has_no_mark_does_not_let_the_job_pass(self):
+        """The owner's own case: his report of 28 December, of the same draws, from before the sevens for the next draw."""
+        path = made(self.db)
+        with contextlib.closing(sqlite3.connect(path)) as database:
+            database.execute("UPDATE run SET run_kind = 'REAL'")
+            database.commit()
+        page, text = av_report.make([path], self.db, 'REAL')
+        run = av_report.facts_of(path)['run']
+        mark = av_report.mark_of('REAL', 'COST', [(run['run_game'], run['run_last_draw'], run['run_draws_sha256'])])
+        self.assertEqual(av_report.finished_report(mark, self.db), text.name)
+        words = text.read_bytes().decode('ascii')
+        self.assertEqual(words.count(mark), 1)
+        text.write_bytes(words.replace(mark + '\r\n', '').encode('ascii'))
+        self.assertIsNone(av_report.finished_report(mark, self.db))
+        self.assertGreater(page.stat().st_size, 0)
 
     def test_no_real_report_takes_the_place_of_another(self):
         game, kept = av_games.GAMES['POWERBALL'], {}

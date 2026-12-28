@@ -8,8 +8,8 @@ rem REAL runs it on the drawn history, read from the results database of each ga
 rem That database must be built from exactly the results this tree accepts now: run DB_BUILD.bat BOTH, in DB, first.
 rem Each makes a NEW database for each game in the DB folder, AV_..., and the report there:
 rem AV_REPORT_INVENTED.html, or AV_REPORT_REAL_... with a name of its own each time, and the same in short as .txt.
-rem Nothing is written in this folder. --if-needed goes with REAL: it runs only if there is a draw that no earlier real
-rem run of this tree has; DB_BUILD_AND_RUN_AV.bat uses it.
+rem Nothing is written in this folder. --if-needed goes with REAL: it runs only if the DB folder has no finished report
+rem of the same draws that holds as much; DB_BUILD_AND_RUN_AV.bat uses it.
 rem It starts av_run.py beside it by this tree's own Python, in isolated mode and writing no cache, and passes its exit
 rem code back: 0 done; 2 not done. The tree is the folder above the DB folder. More: AV_README.md beside this file.
 set "HERE=%~dp0"

@@ -27,6 +27,7 @@ What uses it
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import sqlite3
 import textwrap
@@ -69,6 +70,9 @@ TOTAL_NAMES = {
     **{f'worst_{rule}_{score}_{end}': f'WORST by {rule}: the {word} {score}' for rule in ('cost', 'density')
        for score in ('hits', 'points') for end, word in (('low', 'fewest'), ('high', 'most'))}}
 ONE_IN_TWENTY = av_database.ONE_IN_TWENTY
+# What a report holds. It goes up by one when a report gains something that an earlier one of the same draws lacks, so
+# that Run_Research.bat makes it again: 1, until 28 December 2026; 2, with every seven for the next draw.
+REPORT_FORM = 2
 # The final rankings: how many entries are shown; what each selection is called, in the order that settles last ties.
 RANKED = 100
 SELECTIONS = {av_database.TOP: 'TOP', av_rules.BY_COST: 'WORST by cost', av_rules.BY_DENSITY: 'WORST by density'}
@@ -358,6 +362,26 @@ def where_note(run: dict) -> str:
             f'which is close and not exact, because neighbouring forecasts share some of the same earlier draws.')
 
 
+def mark_of(kind: str, worst: str, draws: list) -> str:
+    """One line that stands in the text of a finished report and in no other: what it is of. Two reports have the same
+    one only if they are of the same draws, by the same rules, with WORST made alike, and hold the same things.
+
+    kind: REAL or INVENTED.  worst: the database's word for WORST.  draws: [(game, last draw, their SHA-256), ...].
+    """
+    of = repr((REPORT_FORM, kind, av_rules.RULES, worst, [tuple(one) for one in draws]))
+    return f'Mark of this report: {hashlib.sha256(of.encode("ascii")).hexdigest()}'
+
+
+def finished_report(mark: str, folder: Path) -> str | None:
+    """The name of a finished real report in a folder that has this mark, its page beside it; None if there is none. The
+    text is written last, so where it stands whole the databases and the page were made."""
+    for text in sorted(Path(folder).glob(TEXT_NAME.format(name=f'{av_database.REAL}_*')), reverse=True):
+        page = text.with_suffix('.html')
+        if page.is_file() and page.stat().st_size and mark in text.read_text(encoding='ascii').split('\n'):
+            return text.name
+    return None
+
+
 def next_note(facts: dict) -> str:
     """What must be said beside the sevens for the next draw."""
     last = facts['run']['run_last_draw']
@@ -584,7 +608,10 @@ def text_of_report(games: list) -> str:
             if games[0]['numbers'] == 35 else
             '    SELECT * FROM v_landing WHERE cmb_key = \'7x7_DIST_X3_COMES_BACK\' AND lnd_target = 1600;',
             f'    SELECT * FROM v_follower WHERE fol_target = {games[0]["followers"]["FOLLOW_HITS"]["first"]};',
-            '    SELECT * FROM v_ranking ORDER BY place_by_points, place_by_hits LIMIT 100;']
+            '    SELECT * FROM v_ranking ORDER BY points DESC, hits DESC, cmb_id, instr(\'TOP COST DENSITY\', '
+            'selection) LIMIT 100;',
+            '    SELECT * FROM v_ranking ORDER BY hits DESC, points DESC, cmb_id, instr(\'TOP COST DENSITY\', '
+            'selection) LIMIT 100;']
     head('8. WHAT WAS RUN')
     for game in games:
         run = game['run']
@@ -599,6 +626,8 @@ def text_of_report(games: list) -> str:
         say('Times on this PC: ' + '; '.join(f'{part["prt_name"]} {part["prt_seconds"]:.1f} '
             f's' for part in game['parts'])
             + '.', '  ')
+    out += ['', mark_of(kind, games[0]['run']['run_worst'], [
+        (game['run']['run_game'], game['run']['run_last_draw'], game['run']['run_draws_sha256']) for game in games])]
 
     def ranked(game: dict, head: list, last) -> None:
         """Both of a game's rankings as tables. head: what stands over the columns.  last: gives a row's last cells."""

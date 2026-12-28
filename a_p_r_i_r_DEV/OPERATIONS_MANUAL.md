@@ -1199,9 +1199,11 @@ tables join are in the two documents of each game there. In short, from the tree
   What you find in a database is suggestive; results count from the reviewed programs.
 - **After a clean job `Run_Research.bat` calls `DB\DB_BUILD_AND_RUN_AV.bat --if-needed`** (the owner, 28 December 2026):
   a new database of each game whose newest one no longer matches the tree, and nothing where all five comparisons say
-  `matches`; then the study AV on the real draws, if there is a new one. By hand, without the word, it makes both anew.
-  The job's backup is made BEFORE these, so they are in the next one. In DEV one new draw of both games leaves about
-  1.5 GB: delete what you have finished with.
+  `matches`; then the study AV on the real draws, unless `DB` has a finished report of the same draws that holds as
+  much. By hand, without the word, it makes both anew. The job's backup is made BEFORE these, so they are in the next
+  one. In DEV one new draw of both games leaves about 1.5 GB: delete what you have finished with. A tree whose report
+  inventory is missing or cannot be read never matches, so EVERY job there builds both again; opening a database
+  then says `report inventory  not loaded`.
 - **Each build makes a new file and leaves earlier databases alone,** your research in them included. Your own SQL can
   change one, and `DB_QUERY.bat` with `--memory --save` can replace the original; to keep both, use `--save-as` with a
   fresh name. **Keep every database's name ending in `.sqlite`:** Git, a release and an install know a database by it.
@@ -1213,7 +1215,7 @@ tables join are in the two documents of each game there. In short, from the tree
   `DB_BUILD.bat`.
 - **`DB_MOVIE.html` plays the draws as movies.** `DB_BUILD.bat` makes it again after each build, and `DB_MOVIE.bat`
   whenever you like, always under that name. Open it in a browser and choose the game. It is for looking only.
-- **`DB\AV` holds the study AV, average vectors:** `AV_RUN.bat`, run by `Run_Research.bat` after a new draw, and by
+- **`DB\AV` holds the study AV, average vectors:** `AV_RUN.bat`, run by `Run_Research.bat` where it is needed, and by
   you at any time. It makes databases and a report of its own in `DB`, about 150 MB, which every backup of that tree
   carries until you delete them. `DB\AV\AV_README.md` says how to run it and how to ask its databases questions.
 - **Two lists in DEV's `DB` folder say what travels** (11.1 to 11.3): `DB_INSTALL_PROJECT.ini`, the database software,
@@ -1269,7 +1271,8 @@ Run_Research.bat [--game {POWERBALL | OZLOTTO | BOTH}] [--no-update]
   the research job's own, whatever the studies did.
   Then, after the studies: DB\DB_BUILD_AND_RUN_AV.bat --if-needed, which builds a game's database only
   if its newest one no longer matches the tree, and then, if that ended well, runs the study AV, only
-  if there is a new draw. A WARNING line says so if either did not end well.
+  if there is no finished report of the same draws that holds as much. A WARNING line says so if either
+  did not end well.
 
   Exit: 0 finished, 1 not cleanly or a game stopped, 2 refused, 3 workers failed, 4 Ctrl+C, 5 lock kept.
 

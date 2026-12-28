@@ -23,12 +23,14 @@ AV_RUN.bat REAL
 | `INVENTED`, with a number from 1 to 9999 if you like | runs it on one invented fair history of each game: pure chance, to see how it looks |
 | `REAL` | runs it on the drawn history, read from the results database of each game that goes furthest, which it does not change |
 | `--game POWERBALL` or `OZLOTTO` | one game alone. The answer then says PENDING, because its rule is for the two together |
-| `--if-needed` | with `REAL`: runs only if there is a new draw. By hand, leave it out to run again on the same draws |
+| `--if-needed` | with `REAL`: runs only if the `DB` folder has no finished report of the same draws, both games, that holds as much. By hand, leave it out to run again |
 | `--worst assignment`, `density` or `off` | which rule of WORST is shown first (`assignment`, that is by cost, if you say nothing), or none |
 
-- **You can run it whenever you like, and `Run_Research.bat` runs `REAL` by itself after a clean job, if there is a
-  draw that no earlier real run of this tree has** (your word of 28 December 2026). `REAL` takes every draw there is:
-  from 1144 (Powerball) and 1474 (Oz Lotto) to the last one in the results database of each game that goes furthest.
+- **You can run it whenever you like, and `Run_Research.bat` has `REAL` run after a clean job, if it is needed** (your
+  word of 28 December 2026): when there is a new draw, when the last run did not get as far as its report, or when a
+  report now holds more than the last one did. It goes by the finished reports in `DB`, so an old study database you
+  have deleted stays deleted; a report you delete is made again. `REAL` takes every draw there is: from 1144
+  (Powerball) and 1474 (Oz Lotto) to the last one in the results database of each game that goes furthest.
 - **Before `REAL`, run `DB_BUILD.bat BOTH`, in the `DB` folder;** `AV_RUN.bat` is in `DB\AV`. Each game's database
   must be built from exactly the results your tree accepts now: the same last draw and the same fingerprint. If it is
   behind them, ahead of them, or was built before something in them was put right, or if they cannot be read, `REAL`
@@ -75,6 +77,9 @@ DB_OPEN.bat AV_POWERBALL_d1597_<date>_<time>.sqlite
 - SQLite's own mathematics (`sqrt`, `degrees`, `atan2`, `ln`, `exp`, `power` and the rest) can be used in your queries
   and views: seen on the 3900X in the tree's Python and in the shell. In SQLite `log(x)` is base 10; `ln(x)` is the
   natural one.
+- The final rankings in the very order of the report, ties and all:
+  `SELECT * FROM v_ranking ORDER BY points DESC, hits DESC, cmb_id, instr('TOP COST DENSITY', selection) LIMIT 100;`
+  By hits: put `hits DESC` first.
 - Total scores from `forecast` or `v_final`, never from `landing`, which has seven rows for each forecast.
 - Your own tables and views in it are kept. `--memory`, `--save` and `DB_SAVE.bat` are refused for these databases: to
   keep a copy, copy the file.

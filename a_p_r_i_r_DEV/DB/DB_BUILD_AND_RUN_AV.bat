@@ -4,7 +4,8 @@ set "ERRORLEVEL="
 rem DB_BUILD_AND_RUN_AV.bat: new results databases of both games, then the study AV (average vectors) on the real draws.
 rem Usage: DB_BUILD_AND_RUN_AV.bat [--if-needed]
 rem It runs DB_BUILD.bat BOTH and then, only if that ended well, AV\AV_RUN.bat REAL. --if-needed goes to both: a game
-rem whose newest database still matches the tree is not built again, and the study is not run without a new draw.
+rem whose newest database still matches the tree is not built again, and the study is not run where a finished report of
+rem the same draws holds all that a new one would.
 rem Run_Research.bat calls it so after every clean job. By hand, without the word, both are made anew.
 rem Exit code: 0 both ended well; else that of the one that did not (2 also for a word it does not know).
 set "HERE=%~dp0"

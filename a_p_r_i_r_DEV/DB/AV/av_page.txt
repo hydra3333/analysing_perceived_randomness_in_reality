@@ -701,8 +701,10 @@ function queries() {
       + `${s.arrows};`, '',
     '-- Part 8: TOP and both WORST sevens side by side.',
     `SELECT * FROM v_top_and_worst WHERE cmb_key = '${s.key}' ORDER BY fct_target DESC LIMIT 20;`, '',
-    '-- Part 11: every TOP and WORST with its totals and its seven for the next draw, the most points first.',
-    'SELECT * FROM v_ranking ORDER BY place_by_points, place_by_hits LIMIT 100;'
+    '-- Part 11: every TOP and WORST with its totals and its seven for the next draw, in the very order of the tables:',
+    '-- by points, then by hits.',
+    "SELECT * FROM v_ranking ORDER BY points DESC, hits DESC, cmb_id, instr('TOP COST DENSITY', selection) LIMIT 100;",
+    "SELECT * FROM v_ranking ORDER BY hits DESC, points DESC, cmb_id, instr('TOP COST DENSITY', selection) LIMIT 100;"
     ].join('\n');
 }
 

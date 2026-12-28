@@ -1,0 +1,18 @@
+The rehearsal again, on a copy of the same BATs in which Run_Research.bat calls AV_RUN.bat once more after
+DB_BUILD_AND_RUN_AV.bat: the double call that was once made by mistake. It must be found, and it is.
+
+=== 1. all well: WRONG: the calls   (exit code 0; calls: JOB research; STUDIES; DB_BUILD BOTH --if-needed; MOVIE; AV_RUN REAL --if-needed; AV_RUN REAL --if-needed)
+=== 2. a study did not end well, all else did: WRONG: the calls   (exit code 0; calls: JOB research; STUDIES; DB_BUILD BOTH --if-needed; MOVIE; AV_RUN REAL --if-needed; AV_RUN REAL --if-needed)
+=== 3. the job was given words: WRONG: the calls   (exit code 0; calls: JOB research --game OZLOTTO --no-update; STUDIES; DB_BUILD BOTH --if-needed; MOVIE; AV_RUN REAL --if-needed; AV_RUN REAL --if-needed)
+=== 4. the job did not end cleanly: AS IT SHOULD BE   (exit code 1; calls: JOB research)
+=== 5. help: AS IT SHOULD BE   (exit code 0; calls: JOB research --help)
+=== 6. a database is not built: WRONG: the calls   (exit code 0; calls: JOB research; STUDIES; DB_BUILD BOTH --if-needed; AV_RUN REAL --if-needed)
+=== 7. the study AV is not done: WRONG: the calls   (exit code 0; calls: JOB research; STUDIES; DB_BUILD BOTH --if-needed; MOVIE; AV_RUN REAL --if-needed; AV_RUN REAL --if-needed)
+=== 8. no Run_Studies.bat: WRONG: the calls   (exit code 0; calls: JOB research; DB_BUILD BOTH --if-needed; MOVIE; AV_RUN REAL --if-needed; AV_RUN REAL --if-needed)
+=== 9. a tree without DB: AS IT SHOULD BE   (exit code 0; calls: JOB research; STUDIES)
+=== 10. by hand: AS IT SHOULD BE   (exit code 0; calls: DB_BUILD BOTH; MOVIE; AV_RUN REAL)
+=== 11. by hand, only if needed: AS IT SHOULD BE   (exit code 0; calls: DB_BUILD BOTH --IF-NEEDED; MOVIE; AV_RUN REAL --IF-NEEDED)
+=== 12. by hand, a database is not built: AS IT SHOULD BE   (exit code 1; calls: DB_BUILD BOTH)
+=== 13. by hand, the study is not done: AS IT SHOULD BE   (exit code 1; calls: DB_BUILD BOTH; MOVIE; AV_RUN REAL)
+=== 14. by hand, a word it does not know: AS IT SHOULD BE   (exit code 1; calls: none)
+14 cases, 6 wrong

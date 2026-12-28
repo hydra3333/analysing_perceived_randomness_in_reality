@@ -10,8 +10,9 @@ rem -h, or --h, --he, --hel or --help: help ends with 0 and runs no job), it cal
 rem says why the studies were skipped. It always ends with the research job's own exit code, whatever the studies
 rem did. An empty word typed as "" is passed over, not taken as the end of the words.
 rem After the studies (the owner, 28 December 2026) it calls DB\DB_BUILD_AND_RUN_AV.bat --if-needed: new results databases
-rem where anything they are made from has changed, then the study AV if there is a new draw. Whatever becomes of these,
-rem the exit code stays the job's own; that BAT gives its own warnings.
+rem where anything they are made from has changed, then the study AV, unless a finished report of the same draws holds as
+rem much.
+rem Whatever becomes of these, the exit code stays the job's own; that BAT gives its own warnings.
 set "ROOT=%~dp0"
 set "PY=%ROOT%.venv\Scripts\python.exe"
 set "TOOL=%ROOT%src\research_command.py"
@@ -54,7 +55,7 @@ goto :done
 echo WARNING: Run_Studies.bat is missing beside this launcher, so the studies did not run. Install the release again.
 :databases
 if not exist "%ROOT%DB\DB_BUILD_AND_RUN_AV.bat" goto :no_databases
-echo Next, the results databases, where anything they are made from has changed: some minutes. Then the study AV, if there is a new draw.
+echo Next, the results databases, where anything they are made from has changed: some minutes. Then the study AV, if it is needed.
 call "%ROOT%DB\DB_BUILD_AND_RUN_AV.bat" --if-needed
 goto :done
 :no_databases
