@@ -1456,5 +1456,4 @@ useful to add it as the next upcoming change (not yet)", the top 50 "(or even 10
    combination, points, hits, the seven. In the .txt too.
 5. Claude's proposal, not decided: beside each ranking the count of TOP and WORST, and each group's average.
 
-**When:** brought forward by the owner on 28 December, 13:57 (entry 1535), before the first real run's findings are
-taken further; it waits for his GO. Status: OPEN.
+**DONE,** all five, 28 December (entry 1536; `d2012c4e`): the first 100 places, everything in one list, separate tables.

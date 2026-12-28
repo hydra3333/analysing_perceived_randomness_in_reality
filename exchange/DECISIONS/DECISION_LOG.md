@@ -33815,3 +33815,47 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   The first run's four files stay as they are.
 - Nothing is built.
 - Next numbers: EX_334 (Claude's); entry 1536; RAT-200; task T056.
+
+## 1536. AVERAGE VECTORS: THE REPORT CHANGES ARE BUILT; Run_Research.bat BUILDS DATABASES AND RUNS AV (28 December 2026)
+
+- **HIS GO, 14:05:** "yes to Everything on the list 1 2 3 4"; "100's places for those 4 tables old and new instead of
+  50's (for html and txt)"; "both in one list as we already see now"; not one big table, "similar to the html please";
+  "go."
+- **THE REPORT (R-060), BUILT: `d2012c4e`,** on invented draws only:
+  - the final rankings, first 100, in the text too (its part 9), by points and by hits;
+  - under them, on the page and in the text (part 10), tables of the same entries with the seven each gives for the next
+    draw, not yet drawn. On the page the two stand side by side; in the text one under the other;
+  - under each ranking: how many places TOP and each WORST hold, and the average of ALL the entries of each;
+  - the reviewer's two wording notes (entry 1530).
+  - In the database: the table `next_forecast`, the view `v_ranking`, a 28th check. No figure of the scoring moved.
+  - **Shown:** what is given for the next draw is, for all 1,500 and 1,800 entries, what a run with that draw in it
+    forecasts. 65 tests of the study pass; both games at full length; the page 69 checks of 69 and 68 of 68.
+- **HIS QUESTION, 14:15,** whether `Run_Research` or `Run_Reports` runs `DB_BUILD.bat BOTH` by itself: it did not.
+  What did: `Run_Studies.bat` after a job, and `DB_MOVIE.bat` after a build. Claude recommended building only where a
+  new draw has come in. **HIS WORD, 14:19:** "yes I think add to run_research DB_BUILD.bat BOTH and then AV_RUN.bat
+  REAL which I find valuable (until we make methods from it, if we later decide to) assuming they detect and use the
+  latest data and the latest databases."
+- **BUILT: `367cef94`.** After a clean job and the studies, `Run_Research.bat` runs `DB_BUILD.bat BOTH --if-needed`,
+  then, if that ended well, `AV_RUN.bat REAL --if-needed`. Its exit code stays the job's own; a WARNING says what did
+  not end well.
+  - **A database is built** where a game's newest one no longer matches the tree in all five comparisons that every
+    opening makes: so for a new draw, and also for new methods, new reports or new database software. A doubt counts
+    as a change. A quiet job builds nothing (tested).
+  - **The study runs** if there is a draw that no earlier real run in that tree has. By hand it runs whenever asked.
+  - **Shown:** 344 tests of the database part and 240 of the study, launchers, release and studies pass; the
+    launcher's eight ways rehearsed by the real BATs under Wine (`exchange/CLAUDE_WEB_TOOLS/run_research_databases/`).
+    Not on Windows.
+- **DIFFERENCES FROM WHAT WAS DECIDED BEFORE:** the manual said "no job builds or changes a database" and that the
+  study is "run by hand only, never by a job". His word changes both; the manual's lines are put right (sections 3,
+  13, Appendix A). The job's backup is made BEFORE the new databases, so they are in the next one. No program deletes
+  an old one: a new draw of both games leaves about 1.5 GB in DEV.
+- **THE FIRST REAL RUN IS STILL THE TEST** (entry 1529). A run by the job describes, as every later one.
+- **THE INSTALL LISTS** (his question of 14:05): the project's names the whole folder `AV`, so everything in it
+  travels, the chance files included; no file was added. His own list, `DB_INSTALL_OWNER.ini`, is on his PC only.
+- **FINGERPRINTS:** database software `e54193f0308d` (72 files; was `ea5995533135`); root files `72352e3ab211` (was
+  `b154292f24c1`; the launcher and the manual); engine, reporting, updater and installer unchanged, so nothing is
+  calculated again. A release needs INFRA and DB approved.
+- **HIS WISH, 14:05:** to roll it out to QA and then PROD and run it there. Not authorised yet: the reviewer's reading
+  first, then his own try in DEV, then the approvals, the release and the installs, each on his GO.
+- H-2 v160 is in force (`f261fa5e`, `a14b6e49`).
+- Next numbers: EX_334 (Claude's); entry 1537; RAT-200; task T056.

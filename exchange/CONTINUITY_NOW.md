@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 28 December 2026, 13:58 (entries 1116 to 1535: seven families released on 14 December; E_73 and
+**Last updated:** 28 December 2026, 14:32 (entries 1116 to 1536: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -73,7 +73,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   on; the one check made first found nothing unusual. THE MOVIES ARE NOW A DATABASE COMMAND: `DB\DB_MOVIE.bat` makes
   `DB\DB_MOVIE.html` for both games, and `DB_BUILD.bat` calls it. NEXT, YOURS: pull and run it once in DEV; then a
   release when you want it in QA and PROD (INFRA and DB approved). NEWEST: your idea of AVERAGE VECTORS as a forecast
-  (entries 1511 to 1535): THE PROPOSAL, with the final movie, is
+  (entries 1511 to 1536): THE PROPOSAL, with the final movie, is
   `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md`; small again, inside DEV's `DB` and installed
   like the rest, at your word; the reviewer passed v0.4 on conditions and v0.5 meets them, with LOWEST kept and WORST
   added; YOU APPROVED IT ALL and gave GO for step 1, on invented draws only (entry 1519): STEP 1 IS BUILT (entry 1521;
@@ -86,10 +86,13 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   every later run describes (entry 1529). THE REVIEWER HAS PASSED IT, with no reason left to wait (entry 1530,
   `773ac665`). YOU GAVE YOUR GO for the first real run at 12:18 (entry 1531), by
   `exchange/Claude_AV_First_Real_Run_Step_Sheet_20261228.txt`. THE FIRST REAL RUN IS DONE, AND IT IS THE TEST: NOT
-  BEYOND LUCK, IN EITHER GAME (entry 1534): Powerball 697 hits, a chance of 0.1032; Oz Lotto 280, 0.7459. YOURS: the
-  .txt report and the screens; then the findings, R-058 and R-059, talked over with both AIs, and R-060. A release
-  that carries it needs INFRA and DB approved again. The incoming leads are settled (entries 1486 to 1489 and 1503;
-  the lists v0.7 hold the
+  BEYOND LUCK, IN EITHER GAME (entry 1534): Powerball 697 hits, a chance of 0.1032; Oz Lotto 280, 0.7459. R-060 IS
+  BUILT (entry 1536): the first 100 places in the page and the text, and each entry's seven for the next draw; and
+  `Run_Research.bat` now builds the databases that need it after a clean job, then runs AV if there is a new draw.
+  NEXT: the reviewer reads `d2012c4e` and `367cef94`; YOURS: the first run's .txt; then a try in DEV, and on your GO
+  the release to QA and the PRODs. Then the findings, R-059 and R-058, talked over with both AIs. A release that
+  carries it needs INFRA and DB approved again. The incoming leads are settled (entries 1486 to 1489 and 1503; the
+  lists v0.7 hold the
   result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485 and 1487): a task may copy DEV's
   databases into scratch by reading instead of building them again; pull to put it in force. Then QA's screen of the
   release; your answer on plainer descriptions; and "blurb now" when you want the reviewer to
@@ -392,17 +395,17 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v146, with entries 1528 to 1535 for what has changed since** (H-1 v145 with section 6ZR brought
+- **For Claude: H-1 v146, with entries 1528 to 1536 for what has changed since** (H-1 v145 with section 6ZR brought
   up to date; ratified under RAT-153 as committed, entry 1527):
   `doc/HANDOVER/Claude_Primary_Handover_H1_v146.md`
   (SHA-256 `d9c689202d9ce54444d1b58e383fedba7b249c08afac52ff7c6fcbe44d915d3a`) and its blurb beside it
   (SHA-256 `51a1ace7b1750b5d19214dff89e3fc38abd50754ea287523545ed926fd61e2ec`).
   H-1 v145 (entry 1524) and earlier are history.
-- **For the reviewer: H-2 v159, or its later one when published** (ratified as committed under RAT-153; recorded
-  by Claude in entry 1534; commits `428787ac`, `cc511b33`):
-  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v159_20261228.md`
-  (SHA-256 `0f9ae8075a80b2476b5d5edbef011b6a06d428129938522961cbea20af7f02a4`) and its blurb beside it
-  (SHA-256 `509a6a0b79713c3fd13da7c08fd581943614df671152ced9ba00be7473f0c4b1`). H-2 v158 and earlier
+- **For the reviewer: H-2 v160, or its later one when published** (ratified as committed under RAT-153; recorded
+  by Claude in entry 1536; commits `f261fa5e`, `a14b6e49`):
+  `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v160_20261228.md`
+  (SHA-256 `64eff3f3003154c7dd5d7753691011336450a8b197b07b3551e2e80af6c6d1cd`) and its blurb beside it
+  (SHA-256 `076ffa87be01520c7f3a3cab2cb89fd0d61b1790c2628820c364011ee49d4ec9`). H-2 v159 and earlier
   are history. **Standing rule (the owner, entry 1257): a check either AI calls executed comes with its script and
   printed output committed to `exchange/`; a figure without them is read as unverified.** The reviewer's are under
   `exchange/CHATGPT_WEB_TOOLS/` (its first, for E_76, rerun by Claude with identical output: entry 1258).
@@ -436,4 +439,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1536; RAT-200; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1537; RAT-200; task T056. The decision log's last entry is the authority.
