@@ -1,0 +1,41 @@
+python3 -B check_real_report.py AV_REPORT_INVENTED.html   (the owner's page of invented history 5: the check tried on known draws)
+INVENTED | Against the first run's limits: NOT BEYOND LUCK, in either game. This search did
+
+POWERBALL: 454 draws, 1144 to 1597, from invented fair history 5
+  the draws give the fingerprint the run recorded: True
+  this invented history made again: fingerprint as recorded True ; its draws are the page's True
+  20 totals in the page, worked out again here: 20 the same
+  chances worked out again from the chance file: all compared
+  marked UNUSUAL, by itself: {}
+
+OZLOTTO: 241 draws, 1474 to 1714, from invented fair history 5
+  the draws give the fingerprint the run recorded: False; it cannot be told from the page, where the supplementaries stand in order of size: True
+  this invented history made again: fingerprint as recorded True ; its draws are the page's True
+  20 totals in the page, worked out again here: 20 the same
+  chances worked out again from the chance file: all compared
+  marked UNUSUAL, by itself: {'worst_cost_points_high': 0.03, 'worst_density_points_high': 0.016}
+
+AFTER THE FACT, SUGGESTIVE ONLY: the side results together, beside the first 999 fair histories
+  POWERBALL: 19 side results; the rarest here 0.1357; fair histories with one as rare: 0.726; marked here 0; fair histories with as many at 0.05 or below: 1.000
+  OZLOTTO: 19 side results; the rarest here 0.0160; fair histories with one as rare: 0.154; marked here 2; fair histories with as many at 0.05 or below: 0.146
+  both games: the rarest here 0.0160; pairs of fair histories with one as rare in either game: 0.287
+
+python3 -B check_real_report.py AV_REPORT_REAL_POWERBALL_d1597_OZLOTTO_d1714_20261228_132947793.html   (THE FIRST REAL RUN)
+REAL | Against the first run's limits: NOT BEYOND LUCK, in either game. This search did
+
+POWERBALL: 454 draws, 1144 to 1597, from DB_POWERBALL_d1597_20261228_125224864.sqlite (accepted results, version 8)
+  the draws give the fingerprint the run recorded: True
+  20 totals in the page, worked out again here: 20 the same
+  chances worked out again from the chance file: all compared
+  marked UNUSUAL, by itself: {'best_points': 0.0327, 'follow_points_hits': 0.0089, 'follow_points_points': 0.0186}
+
+OZLOTTO: 241 draws, 1474 to 1714, from DB_OZLOTTO_d1714_20261228_125657491.sqlite (accepted results, version 7)
+  the draws give the fingerprint the run recorded: False; it cannot be told from the page, where the supplementaries stand in order of size: True
+  20 totals in the page, worked out again here: 20 the same
+  chances worked out again from the chance file: all compared
+  marked UNUSUAL, by itself: {'last_followed_points': 0.0321, 'last_points': 0.0286, 'worst_cost_hits_high': 0.043}
+
+AFTER THE FACT, SUGGESTIVE ONLY: the side results together, beside the first 999 fair histories
+  POWERBALL: 19 side results; the rarest here 0.0089; fair histories with one as rare: 0.080; marked here 3; fair histories with as many at 0.05 or below: 0.126
+  OZLOTTO: 19 side results; the rarest here 0.0286; fair histories with one as rare: 0.244; marked here 3; fair histories with as many at 0.05 or below: 0.042
+  both games: the rarest here 0.0089; pairs of fair histories with one as rare in either game: 0.155

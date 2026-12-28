@@ -33765,3 +33765,36 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **H-2 v158 IS IN FORCE** (`0831ae88`, `51a995e8`; ratified as committed under RAT-153). H-1 v146 stays, with entries
   1528 to 1533.
 - Next numbers: EX_334 (Claude's); entry 1534; RAT-200; task T056.
+
+## 1534. AVERAGE VECTORS: THE FIRST REAL RUN: NOT BEYOND LUCK, IN EITHER GAME (28 December 2026)
+
+- **THE RUN,** by the owner in DEV on the 3900X under his GO of 12:18 (entry 1531); its page sent at 13:38:
+  `AV_REPORT_REAL_POWERBALL_d1597_OZLOTTO_d1714_20261228_132947793.html`. Not in Git, since it holds the draws. Fresh
+  results databases of 12:52 and 12:56: Powerball 1144 to 1597 (accepted results, version 8), Oz Lotto 1474 to 1714
+  (version 7). **This is the first run of both games, so it is the test (entry 1529).**
+- **THE ANSWER: both games miss.** Powerball: the best of 500 combinations got 697 main hits; luck usually gives 683,
+  and 1,031 of 9,999 fair histories did as well: a chance of 0.1032, where at most 0.0250 was needed. Oz Lotto: 280,
+  where luck usually gives 284: 0.7459, not tested under the rule. "This search did not stand out in this many draws,
+  and no more than that is said: weak movement of the kinds tried on invented draws was often missed."
+- **THE SIDE RESULTS, which raise no claim:** 38 of them; 6 are "UNUSUAL, by itself". Powerball: the most points 335
+  (0.0327); FOLLOW THE MOST POINTS 602 hits (0.0089) and 272 points (0.0186). Oz Lotto: LAST 13 points (0.0286), and 11
+  on the followers' draws (0.0321); the most hits of WORST by cost 296 (0.0430).
+- **READ TOGETHER, AFTER THE FACT, SUGGESTIVE ONLY:** a side result as rare as the rarest here comes in 8% of fair
+  Powerball histories, and in 15% of pairs of the two games. The Powerball three are largely ONE thing seen three
+  ways: a single combination, `9x4_FAR_X2_COMES_BACK`, is the best by hits and by points, and the points follower was
+  on it for 250 of its 398 draws. The Oz Lotto two of LAST are one thing on overlapping draws, in very small numbers
+  of points.
+- **TOP AND WORST:** here TOP holds more of the first 50 in both games: by hits beside WORST by cost, 38 of 50 in
+  Powerball and 37 of the 59 shown in Oz Lotto. The averages, TOP and WORST: Powerball 631.0 and 620.0 (627.2 is due);
+  Oz Lotto 247.5 and 240.4 (245.0). Both gaps are within the usual swing of entry 1532. By itself no finding.
+- **CHECKED BY CLAUDE IN THE CLOUD** (`check_real_report.py`): the experiment walked again on the page's draws gives all
+  40 totals, and the chance files all 40 chances. Powerball's draws give the fingerprint the run recorded. Oz Lotto's
+  cannot be told from the page, which keeps the three supplementaries in order of size while the fingerprint takes them
+  as published; an invented history whose order is known behaves the same. No draw is printed.
+- **STILL TO COME FROM THE OWNER:** the `.txt` report, for Git; the screens of steps 2 to 5; the backup. The four
+  files stay as they are.
+- **NEXT:** the findings discussed; then R-058 and R-059, joint with both AIs; and R-060. H-1 is made afresh with the
+  .txt. H-2 v159 is in force (`428787ac`, `cc511b33`), and the reviewer's note on geometry as its own question under
+  R-059 (`6535514a`).
+- **NOT AUTHORISED:** any follow-on study, method family, install, approval or release.
+- Next numbers: EX_334 (Claude's); entry 1535; RAT-200; task T056.
