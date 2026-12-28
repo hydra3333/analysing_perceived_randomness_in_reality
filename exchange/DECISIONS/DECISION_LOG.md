@@ -34163,3 +34163,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   R-059.
 - **NEXT AFTER IT:** the findings talked over by all three; then R-061 as an investigation of its own.
 - Next numbers: EX_334 (Claude's); entry 1553; RAT-200; task T056.
+
+## 1553. R-059 CLOSED; HIS GO FOR THE ONE LOOK, ONCE THE REVIEWER HAS ANSWERED; A SURFACE THAT BENDS (29 December 2026)
+
+- **THE OWNER, 05:46:** "Your idea of testing shuffling places on a board looks good." And: "GO to real draws "They
+  haven't been scored yet: that needs your GO" but first await return blurb from chatgpt." **05:47:** "1 yes. 2 yes.",
+  to the two questions of turn 5.
+- **SO: R-059 IS CLOSED** on the practical question. And the look of entry 1552 (`yardstick.py REAL`, in the cloud,
+  suggestive, the shuffled boards with it) has his GO, **ON THE CONDITION that the reviewer's answer to turn 5 has
+  come back by him with no objection.** Not run yet. A change to the rule asked for by the reviewer would be put to
+  him first.
+- **HIS NEW IDEA,** kept in his words in R-061: different surfaces or 3D shapes, "a non-flat and adjusting surface
+  affecting vectors of positions (not numbers) or perhaps an intervening adjusting lens". Not begun; its kin are R-049
+  (morph spacetime, both parts within chance) and R-050 (learned relational geometry).
+- Next numbers: EX_334 (Claude's); entry 1554; RAT-200; task T056.

@@ -1448,6 +1448,10 @@ numbers and those beside them, WORST's avoid them, so each side rises and falls 
 seen. The reviewer's turn 2 agrees in the main. Claude's turn 3
 (`exchange/Claude_AV_R059_R058_R061_Joint_Turn_3_20261228.md`, entry 1550) recommends closing R-059: his word.
 
+**CLOSED on the practical question by the owner, 29 December 2026 ("1 yes", entry 1553):** ordinary luck can fill the first
+places from one side, because each side's forecasts lean one way on the last draw; no forecasting follows. The exact size
+of any lasting edge in the ranking is left unsettled. Status: DONE.
+
 ## R-060  Average vectors: the next change to the report, after the first real run
 
 **The owner, 28 December 2026, 13:13:** the .txt report does not show the rankings that the page does; "it would be
@@ -1485,12 +1489,29 @@ clouds)." Kept for the talk; nothing is agreed or begun.
   between
   two fair Powerball draws on the 7x5, some slide always carries 2 numbers onto the next draw's, 3 or more in 71% of
   pairs, 4 or more in 9%; Oz Lotto on the 7x7: 51% and 4%. So any test must search fair draws just as widely.
-**Looked at further, on fair draws only** (turn 3, section 4): a blob of 3 or more TOUCHING numbers moves whole in 16% of
+**Looked at further, on fair draws only** (turn 3, section 4): a blob of 3 or more TOUCHING numbers moves whole in 16%
+of
 Powerball steps and 7% of Oz Lotto's; carried on by the same step it forecasts nothing. TOGETHER with several arrows
 hardly moves at all, so the study has not yet asked his question.
-**The reviewer's geometric idea, in writing** (its turn 4, section 5): does a pattern follow the NUMBERS or their PLACES on the
+**The reviewer's geometric idea, in writing** (its turn 4, section 5): does a pattern follow the NUMBERS or their
+PLACES on the
 board? The same draws on boards with the numbers shuffled. Also kept: shapes that turn or mirror; a shape carried on by
 its own step; three frames side by side; arrows weighted by age, a fitted line (4 places or more), a median arrow.
 It is to be an investigation of its own, and not of moving blobs alone. First count proposed: Claude's turn 5
 (`exchange/Claude_AV_Yardstick_And_Moving_Blobs_Joint_Turn_5_20261229.md`, entry 1552).
+**A surface that bends, or a lens (the owner, 29 December 2026, 05:46):** "I wondered about a sort of related thing
+but either on different surface types or 3d shapes (likely not enough numbers for a decent shape unless some other
+factors come into play) eg a non-flat and adjusting surface affecting vectors of positions (not numbers) or perhaps an
+intervening adjusting lens (same thing, I think)." Kept for the talk, not begun. Claude's first thoughts:
+- He is right that they are one thing: a bent surface is a flat board on which near and far have been changed.
+- Two families. FIXED surfaces, nothing to fit: a tube, a ring, a ball. The study is half way to a ring already: by
+  the edge rule COMES BACK a goal off one edge comes in at the other, though arrows and nearness are still measured
+  flat. ADJUSTING ones, bent by past draws alone: for example, places drawn of late dent the surface and the dents
+  fade; one or two settings, no more.
+- Enough numbers? Not in one draw's seven; but the bend could be learnt from all the draws before (about 3,170 places
+  in Powerball's 453). The danger is the other way: with freedom enough, any past can be bent to look neat. So fair
+  histories must be given the same freedom, and only the next draw counts.
+- The shuffled boards come first: if the places on the board mean nothing, there is little on a FLAT board for a lens
+  to bring out. A board whose places are themselves learnt is another question, and stays (R-050). Read beside it:
+  R-049, the morph spacetime work of 18 December (both within chance).
 **When:** with R-059's next question (what an average vector adds to LAST), before any method. Status: OPEN.
