@@ -23,10 +23,12 @@ AV_RUN.bat REAL
 | `INVENTED`, with a number from 1 to 9999 if you like | runs it on one invented fair history of each game: pure chance, to see how it looks |
 | `REAL` | runs it on the drawn history, read from the results database of each game that goes furthest, which it does not change |
 | `--game POWERBALL` or `OZLOTTO` | one game alone. The answer then says PENDING, because its rule is for the two together |
+| `--if-needed` | with `REAL`: runs only if there is a new draw. By hand, leave it out to run again on the same draws |
 | `--worst assignment`, `density` or `off` | which rule of WORST is shown first (`assignment`, that is by cost, if you say nothing), or none |
 
-- **It is run by hand only, whenever you like, and `REAL` takes every draw there is:** from 1144 (Powerball) and 1474
-  (Oz Lotto) to the last one in the results database of each game that goes furthest.
+- **You can run it whenever you like, and `Run_Research.bat` runs `REAL` by itself after a clean job, if there is a
+  draw that no earlier real run of this tree has** (your word of 28 December 2026). `REAL` takes every draw there is:
+  from 1144 (Powerball) and 1474 (Oz Lotto) to the last one in the results database of each game that goes furthest.
 - **Before `REAL`, run `DB_BUILD.bat BOTH`, in the `DB` folder;** `AV_RUN.bat` is in `DB\AV`. Each game's database
   must be built from exactly the results your tree accepts now: the same last draw and the same fingerprint. If it is
   behind them, ahead of them, or was built before something in them was put right, or if they cannot be read, `REAL`

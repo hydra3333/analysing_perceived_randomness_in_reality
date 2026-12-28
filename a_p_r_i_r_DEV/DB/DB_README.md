@@ -58,7 +58,7 @@ Then copy an example into `DB` under a name of your own, change it, and run your
 
 | Command | What it does |
 |---|---|
-| `DB_BUILD.bat POWERBALL \| OZLOTTO \| BOTH` | builds a new database from this tree's stored science |
+| `DB_BUILD.bat POWERBALL \| OZLOTTO \| BOTH` | builds a new database from this tree's stored science. `--if-needed` after it passes over a game whose newest database still matches the tree in all five comparisons; `Run_Research.bat` runs it so after a clean job |
 | `DB_QUERY.bat <database> my_query.sql [options]` | runs a file of your SQL, and prints or saves the answer |
 | `DB_SAVE.bat <database> <what> [<file to write>]` | backs up the schema, a table, everything, or your work alone |
 | `DB_OPEN.bat <database>` | starts the SQLite shell on it |

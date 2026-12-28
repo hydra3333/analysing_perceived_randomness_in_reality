@@ -5,6 +5,7 @@ it. What the report's page does in a browser is checked apart, by the cloud's
 exchange/CLAUDE_WEB_TOOLS/av_step_1/check_av_page.js.
 """
 import contextlib
+import dataclasses
 import random
 import re
 import shutil
@@ -444,6 +445,41 @@ class TheCommand(DatabaseCase):
         code, said = db_build_in(tree, 'OZLOTTO')
         self.assertEqual(code, 0, said)
         hold_whole('OZLOTTO', 3)
+
+    def test_if_needed_it_runs_only_when_there_is_a_draw_no_real_run_here_has(self):
+        """As Run_Research.bat gives it. An invented run, another history or a database that cannot be read does not count."""
+        def real(game):
+            """A game's short invented history, called real."""
+            return dataclasses.replace(af.source(game), kind='REAL', name=f'd{game.last}')
+        games, asked = list(av_games.GAMES.values()), ['REAL', '--if-needed']
+        with mock.patch.object(av_run, 'real_source', side_effect=lambda game, tree: real(game)), \
+                mock.patch.object(av_database, 'make', side_effect=av_database.NotMade('it went to make one')):
+            def said() -> tuple:
+                """What the command does now: its exit code, and whether it went to make a database."""
+                code, words = printed(av_run.main, asked, self.made)
+                return code, 'it went to make one' in words
+            self.assertEqual(said(), (2, True), 'none yet')
+            for game in games:
+                name = f'AV_{game.id}_d{game.last}_20260101_000000000.sqlite'
+                with contextlib.closing(sqlite3.connect(self.db / name)) as database:
+                    database.execute('CREATE TABLE run (run_kind TEXT, run_draws_sha256 TEXT, run_rules TEXT)')
+                    database.execute('INSERT INTO run VALUES (?, ?, ?)', ('REAL', real(game).sha256, av_run.av_rules.RULES))
+                    database.commit()
+                self.assertEqual(said()[1], game is games[0], 'both games must have been run')
+            code, words = printed(av_run.main, asked, self.made)
+            self.assertEqual((code, 'There is no new draw since AV_POWERBALL_d' in words), (0, True), words)
+            self.assertIn('it went to make one', printed(av_run.main, ['REAL'], self.made)[1], 'by hand it runs again')
+            for column, value in (('run_kind', 'INVENTED'), ('run_draws_sha256', 'other'), ('run_rules', 'AV-0')):
+                with contextlib.closing(sqlite3.connect(self.db / name)) as database:
+                    before = database.execute(f'SELECT {column} FROM run').fetchone()
+                    database.execute(f'UPDATE run SET {column} = ?', (value,))
+                    database.commit()
+                    self.assertEqual(said(), (2, True), column)
+                    database.execute(f'UPDATE run SET {column} = ?', before)
+                    database.commit()
+            (self.db / name).write_bytes(b'not a database')
+            self.assertEqual(said(), (2, True))
+        self.assertIn('--if-needed goes with REAL', printed(av_run.main, ['INVENTED', '--if-needed'], self.made)[1])
 
     def test_no_real_report_takes_the_place_of_another(self):
         game, kept = av_games.GAMES['POWERBALL'], {}

@@ -58,7 +58,7 @@ import av_report                                                        # noqa: 
 import av_rules                                                         # noqa: E402
 
 USAGE = ('AV_RUN.bat INVENTED [a number from 1 to 9999] | REAL   [--game POWERBALL | OZLOTTO] [--worst assignment | '
-         'density | off]')
+         'density | off] [--if-needed, with REAL]')
 # The words for WORST on the command line, and what each is in the database.
 WORST_WORDS = {'assignment': av_rules.BY_COST, 'density': av_rules.BY_DENSITY, 'off': av_database.OFF}
 # The invented history shown when no number is given.
@@ -183,7 +183,7 @@ def held_to_the_chance_file(path: Path, game: av_games.Game, number: int) -> str
 
 
 def arguments_of(words: list) -> argparse.Namespace:
-    """The command line read: kind, number, games, worst. Refuses (NotRun) words it does not know."""
+    """The command line read: kind, number, games, worst, if_needed. Refuses (NotRun) words it does not know."""
     def refuse(message):
         """argparse's own ending, made this program's refusal."""
         raise NotRun(f'{message}. Usage: {USAGE}')
@@ -193,14 +193,34 @@ def arguments_of(words: list) -> argparse.Namespace:
     reader.add_argument('number', nargs='?', type=int)
     reader.add_argument('--game', type=str.upper, choices=tuple(av_games.GAMES))
     reader.add_argument('--worst', type=str.lower, choices=tuple(WORST_WORDS), default='assignment')
+    reader.add_argument('--if-needed', action='store_true')
     asked = reader.parse_args(words)
     if asked.number is not None and asked.kind == av_database.REAL:
         refuse('a number goes with INVENTED: it says which invented history')
+    if asked.if_needed and asked.kind != av_database.REAL:
+        refuse('--if-needed goes with REAL')
     if asked.number is not None and not 1 <= asked.number <= av_chance.HISTORIES:
         refuse(f'there is no invented history {asked.number}: they are numbered 1 to {av_chance.HISTORIES}')
     asked.number = asked.number or FIRST_LOOK
     asked.games = [av_games.GAMES[asked.game]] if asked.game else list(av_games.GAMES.values())
     return asked
+
+
+def already_run(source: av_database.Source, db_folder: Path) -> str | None:
+    """The newest of this folder's study databases made from exactly these real draws by these rules; None if there is
+    none that can be read."""
+    for path in sorted(db_folder.glob(f'AV_{source.game.id}_{source.name}_*.sqlite'), reverse=True):
+        try:
+            database = db_session.open_file(path, readonly=True, isolation_level=None)
+            try:
+                held = database.execute('SELECT run_kind, run_draws_sha256, run_rules FROM run').fetchone()
+            finally:
+                database.close()
+        except (db_find.DatabaseRefused, sqlite3.Error):
+            continue
+        if held == (av_database.REAL, source.sha256, av_rules.RULES):
+            return path.name
+    return None
 
 
 def run(asked: argparse.Namespace, tree_folder: Path) -> None:
@@ -209,6 +229,11 @@ def run(asked: argparse.Namespace, tree_folder: Path) -> None:
     invented, made = asked.kind == av_database.INVENTED, []
     sources = [invented_source(game, asked.number) if invented else real_source(game, tree_folder)
                for game in asked.games]
+    if asked.if_needed:
+        held = [already_run(source, db_folder) for source in sources]
+        if all(held):
+            print(f'There is no new draw since {" and ".join(held)}, so nothing was run.')
+            return
     for game, source in zip(asked.games, sources, strict=True):         # both are at hand before anything is made
         print(f'{game.id}: draws {game.first} to {source.game.last}, from {source.words}'
               + ('. INVENTED: pure chance.' if invented else ''), flush=True)

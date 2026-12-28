@@ -15,6 +15,10 @@ What this file is for
     installed set against DB's own record; in DEV the working files the project's list names, as they stand). The
     owner's own files and his list are never looked at.
 
+    With --if-needed after the game, as Run_Research.bat gives it, a game whose newest database matches the tree in
+    all five comparisons that every opening makes (db_status) is passed over: nothing it is made from has changed.
+    Whatever cannot be compared counts as changed, so that a doubt means a new database and never a missing one.
+
     It writes only inside the DB folder (and the tree's lock while it runs). It runs no report, no research job and
     no updater, fills no gap, repairs nothing, and writes no line to the job log.
 
@@ -43,6 +47,7 @@ Which of the project's own modules it uses
     db_report_state the state of the ranking reports by the tree's records, and the report's head
     db_report_files each ranking CSV read whole, its seven checks, and its rows
     db_dictionary, db_checks                the readers of the dictionary's source and of the check queries
+    db_find, db_session, db_status      with --if-needed: a game's newest database, and how it stands against the tree
     db_times        the start, the end and the elapsed time of the build and its stages, and how far it has come
     db_writer       the new file, the rows, what the build made, the checks, the finish
 
@@ -77,6 +82,8 @@ import db_times                                                     # noqa: E402
 # The games, in the order BOTH builds them, and the word for both.
 GAMES = ('POWERBALL', 'OZLOTTO')
 BOTH = 'BOTH'
+# After the game: build only what no longer matches the tree.
+IF_NEEDED = '--if-needed'
 # The folder of a tree the databases are built in, and the purpose the tree's lock is taken for.
 DB_FOLDER = 'DB'
 LOCK_PURPOSE = 'database build'
@@ -158,6 +165,25 @@ def games_asked(arguments: list) -> tuple:
         return GAMES if words[0] == BOTH else (words[0],)
     raise ValueError(f'say which game to build: DB_BUILD.bat POWERBALL, DB_BUILD.bat OZLOTTO or DB_BUILD.bat BOTH '
                      f'(it was given: {" ".join(arguments) or "nothing"}).')
+
+
+def newest_that_matches(settings, game_id: str) -> str | None:
+    """The name of a game's newest database if it matches the tree now in all five comparisons; None if any differs or
+    cannot be made, or there is no database that can be read."""
+    import db_find
+    import db_session
+    import db_status
+    try:
+        found = db_find.find(game_id, settings.tree_root / DB_FOLDER)
+        database = db_session.open_file(found.path, readonly=True, isolation_level=None)
+        try:
+            facts = db_find.build_facts(database, found)
+        finally:
+            database.close()
+        compared = db_status.compare(settings, facts)
+    except (db_find.DatabaseRefused, sqlite3.Error, OSError, KeyError):
+        return None
+    return found.path.name if all(word == db_status.MATCHES for _, word, _ in compared) else None
 
 
 def stamp_now() -> str:
@@ -562,16 +588,16 @@ def start_refusal(settings) -> str | None:
 
 
 def main(arguments: list, tree_folder: Path = TREE_ROOT) -> int:
-    """Build the databases asked for. arguments: the word after the launcher, for example ['POWERBALL'] or
-    ['BOTH'].  tree_folder: the tree (the tests give an invented one).
-    Returns the exit code: 0 every game asked for was built; 2 refused before any game's work (the word, the
-    settings, the Python running, the lock, the installed software or the database software: said on the screen
-    only, and nothing written but the lock while it was held); 3 a game was not built (its own report says why;
-    with BOTH, a game that was built keeps its new database).
+    """Build the databases asked for. arguments: the words after the launcher, for example ['POWERBALL'], ['BOTH'] or
+    ['BOTH', '--if-needed'].  tree_folder: the tree (the tests give an invented one).
+    Returns the exit code: 0 every game asked for was built, or needed no new one; 2 refused before any game's work
+    (the word, the settings, the Python running, the lock, the installed software or the database software: said on
+    the screen only, and nothing written but the lock while it was held); 3 a game was not built (its own report says
+    why; with BOTH, a game that was built keeps its new database).
     """
     clock = db_times.Clock()
     try:
-        games = games_asked(arguments)
+        games = games_asked([word for word in arguments if word.lower() != IF_NEEDED])
         settings = enter_tree(Path(tree_folder))
     except (ValueError, SettingsRefused, LaunchRefused) as refusal:
         print(f'REFUSED: {refusal}')
@@ -583,6 +609,15 @@ def main(arguments: list, tree_folder: Path = TREE_ROOT) -> int:
     if settings.other_pc():
         print(f'WARNING: {settings.other_pc()}')
     db_folder = settings.tree_root / DB_FOLDER
+    if IF_NEEDED in map(str.lower, arguments):
+        matching = {game: newest_that_matches(settings, game) for game in games}
+        for game, name in matching.items():
+            if name:
+                print(f'{game}: no new database is needed: {name} matches this tree in all five comparisons.')
+        games = tuple(game for game in games if not matching[game])
+        if not games:
+            print('DB_BUILD - END - nothing has changed since the last build, so nothing was built.')
+            return EXIT_BUILT
     print(f'DB_BUILD - START - in the {settings.role} tree {settings.tree_root}: a new database of '
           f'{" and of ".join(games)}, each a new file in {db_folder}. No earlier database is touched. '
           f'{HOW_LONG}')

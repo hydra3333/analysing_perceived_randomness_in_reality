@@ -1,13 +1,14 @@
 @echo off
 setlocal DisableDelayedExpansion
 rem DB_BUILD.bat (R-052): builds a new results database of a game from this tree's stored science.
-rem Usage: DB_BUILD.bat POWERBALL ^| OZLOTTO ^| BOTH
+rem Usage: DB_BUILD.bat POWERBALL ^| OZLOTTO ^| BOTH   [--if-needed]
+rem --if-needed passes over a game whose newest database still matches the tree; Run_Research.bat uses it.
 rem Each build makes a NEW file in this folder, DB_^<GAME^>_d^<last draw^>_^<date^>_^<time^>.sqlite, with its
 rem validation report beside it. No build ever overwrites, replaces or removes a database: your research in an
 rem earlier one stays where it is. A build that fails makes no database and leaves a report saying why.
 rem It starts system\db_build.py by this tree's own Python, in isolated mode and writing no cache, and passes its
-rem exit code back: 0 built; 2 refused before any work; 3 a game was not built. The tree is the folder above this one.
-rem When every game asked for was built it then runs DB_MOVIE.bat, which makes DB_MOVIE.html again from the latest
+rem exit code back: 0 built, or none needed; 2 refused before any work; 3 a game was not built. The tree is the folder
+rem above this one. After a 0 it then runs DB_MOVIE.bat, which makes DB_MOVIE.html again from the latest
 rem databases; whatever becomes of that page, the build's exit code stays 0, and the last lines say if it failed.
 set "HERE=%~dp0"
 for %%T in ("%HERE%..") do set "ROOT=%%~fT\"

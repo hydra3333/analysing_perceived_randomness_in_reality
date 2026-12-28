@@ -422,7 +422,13 @@ class MakeInstallableAndWhoUses(fx.JobCase):
                 self.assertIn(f'"%PY%" -I -B -u "%TOOL%" {word} %*\r\n', text)
                 if name == 'Run_Research':         # RAT-188: the studies after a clean job; the job's code kept
                     self.assertIn(f'"%PY%" -I -B -u "%TOOL%" {word} %*\r\nset "CODE=%ERRORLEVEL%"\r\n', text)
-                    self.assertIn('call "%ROOT%Run_Studies.bat"\r\n', text)
+                    self.assertIn('call "%ROOT%Run_Studies.bat"\r\ngoto :databases\r\n', text)
+                    # then (28 December 2026) the databases if needed, and only after them the study AV, if needed
+                    steps = [text.index(step) for step in (
+                        ':databases\r\nif not exist "%ROOT%DB\\DB_BUILD.bat" goto :no_databases\r\n',
+                        'call "%ROOT%DB\\DB_BUILD.bat" BOTH --if-needed\r\nif not "%ERRORLEVEL%"=="0" goto :databases_failed\r\n',
+                        'call "%ROOT%DB\\AV\\AV_RUN.bat" REAL --if-needed\r\nif not "%ERRORLEVEL%"=="0" goto :av_failed\r\ngoto :done')]
+                    self.assertEqual(steps, sorted(steps))
                     self.assertIn(f':done\r\n{TIMES_END}exit /b %CODE%\r\n', text)
                 else:                              # R-056: its times are shown, and its own exit code is kept
                     self.assertIn(f'{word} %*\r\nset "CODE=%ERRORLEVEL%"\r\n{TIMES_END}exit /b %CODE%\r\n', text)

@@ -148,6 +148,44 @@ def write_db_record(tree: Path, software, change=None) -> None:
     path.write_bytes(text_bytes(json.dumps(record, indent=1) + '\n'))
 
 
+class OnlyWhatIsNeeded(fx.JobCase):
+    """--if-needed, as Run_Research.bat gives it: a game is built only if its newest database no longer matches the tree."""
+
+    def test_a_quiet_job_builds_nothing_and_a_new_draw_builds_its_game_alone(self):
+        tree = worked_tree(self)
+        self.assertEqual(build(tree, 'BOTH', db_build.IF_NEEDED)[0], 0, 'there was none, so both are built')
+        first = made(tree)['databases']
+        self.assertEqual(len(first), 2)
+        self.assertEqual(fx.run_job(tree, games=GAMES)[0], 0)       # nothing new: no draw, no method, no report
+        code, said = build(tree, 'both', '--IF-NEEDED')
+        self.assertEqual((code, made(tree)['databases']), (0, first), said)
+        for name in first:
+            self.assertIn(f'no new database is needed: {name} matches this tree in all five comparisons', said)
+        self.assertNotIn('START', said)
+        fx.write_results(tree, OTHER, LAST[OTHER] + 1, version=3)
+        self.assertEqual(fx.run_job(tree, games=GAMES)[0], 0)
+        code, said = build(tree, 'BOTH', db_build.IF_NEEDED)
+        new = [name for name in made(tree)['databases'] if name not in first]
+        self.assertEqual((code, len(new), new[0].startswith(f'DB_{OTHER}_d{LAST[OTHER] + 1}_')), (0, 1, True), said)
+        self.assertIn(f'{GAME}: no new database is needed', said)
+        self.assertEqual(build(tree, GAME)[0], 0)
+        self.assertEqual(len(made(tree)['databases']), 4, 'without the word it builds, as ever')
+
+    def test_a_doubt_means_a_new_database(self):
+        """A newest database that cannot be read, or a comparison that cannot be made, is never taken for a match."""
+        tree = worked_tree(self, games=(GAME,))
+        self.assertEqual(build(tree, GAME)[0], 0)
+        settings = db_build.enter_tree(tree)
+        self.assertIsNotNone(db_build.newest_that_matches(settings, GAME))
+        self.assertIsNone(db_build.newest_that_matches(settings, OTHER))
+        import db_status
+        for word in (db_status.DIFFERS, db_status.NOT_CHECKED, db_status.NOT_LOADED):
+            with mock.patch.object(db_status, 'compare', return_value=[('a', db_status.MATCHES, None), ('b', word, None)]):
+                self.assertIsNone(db_build.newest_that_matches(settings, GAME), word)
+        (tree / 'DB' / f'DB_{GAME}_d{LAST[GAME]}_20991231_000000000.sqlite').write_bytes(b'not a database')
+        self.assertIsNone(db_build.newest_that_matches(settings, GAME))
+
+
 class TheDatabaseSoftwareOfATree(fx.JobCase):
     """Which files are the project's, their fingerprint, and a QA's or a PROD's set against its record."""
 

@@ -215,7 +215,7 @@ Powerball is drawn on Thursdays, Oz Lotto on Tuesdays. After either, in PROD:
     cd /d G:\a_p_r_i_r_PROD
     Run_Research.bat
 
-About four minutes when a draw or two is new.
+About four minutes when a draw or two is new; then, by itself, the databases (section 13), some minutes more.
 
 **Check three things:**
 
@@ -1195,8 +1195,12 @@ tables join are in the two documents of each game there. In short, from the tree
     DB_OPEN.bat POWERBALL
 
 - **It stands apart from the research.** A build reads the stored science and writes only in `DB`; it makes no
-  forecast, score or report again, and no job builds or changes a database. Only `DB_BUILD.bat` takes the tree's lock.
+  forecast, score or report again. Only `DB_BUILD.bat` takes the tree's lock.
   What you find in a database is suggestive; results count from the reviewed programs.
+- **After a clean job `Run_Research.bat` builds by itself** (the owner, 28 December 2026): a new database of each game
+  whose newest one no longer matches the tree, and nothing where all five comparisons say `matches`; then the study AV
+  on the real draws, if there is a new one. The job's backup is made BEFORE these, so they are in the next one. In DEV
+  one new draw of both games leaves about 1.5 GB: delete what you have finished with.
 - **Each build makes a new file and leaves earlier databases alone,** your research in them included. Your own SQL can
   change one, and `DB_QUERY.bat` with `--memory --save` can replace the original; to keep both, use `--save-as` with a
   fresh name. **Keep every database's name ending in `.sqlite`:** Git, a release and an install know a database by it.
@@ -1208,9 +1212,9 @@ tables join are in the two documents of each game there. In short, from the tree
   `DB_BUILD.bat`.
 - **`DB_MOVIE.html` plays the draws as movies.** `DB_BUILD.bat` makes it again after each build, and `DB_MOVIE.bat`
   whenever you like, always under that name. Open it in a browser and choose the game. It is for looking only.
-- **`DB\AV` holds the study AV, average vectors:** `AV_RUN.bat`, run by hand only, never by a job. It makes databases
-  and a report of its own in `DB`, about 150 MB, which every backup of that tree carries until you delete them.
-  `DB\AV\AV_README.md` says how to run it and how to ask its databases questions.
+- **`DB\AV` holds the study AV, average vectors:** `AV_RUN.bat`, run by `Run_Research.bat` after a new draw, and by
+  you at any time. It makes databases and a report of its own in `DB`, about 150 MB, which every backup of that tree
+  carries until you delete them. `DB\AV\AV_README.md` says how to run it and how to ask its databases questions.
 - **Two lists in DEV's `DB` folder say what travels** (11.1 to 11.3): `DB_INSTALL_PROJECT.ini`, the database software,
   approved by `Make_Installable.bat DB`; and your own `DB_INSTALL_OWNER.ini`, which needs no approval and which no
   approval touches. A fault in either stops `Make_Release.bat`, naming the line.
@@ -1238,9 +1242,9 @@ Started 2026-12-26 14:02:07.412; ended 2026-12-26 14:06:19.873; elapsed 000 00:0
 Run_Reports - END
 ```
 
-An elapsed time is days, hours, minutes, seconds. `Run_Research.bat` runs the studies, so theirs lie inside its own. If
-you press Ctrl+C and answer Y to "Terminate batch job", the end is not shown. The times come from
-`DB\system\db_times.py`; a tree without it runs its commands without them.
+An elapsed time is days, hours, minutes, seconds. `Run_Research.bat` runs the studies and builds the databases, so
+theirs lie inside its own. If you press Ctrl+C and answer Y to "Terminate batch job", the end is not shown. The times
+come from `DB\system\db_times.py`; a tree without it runs its commands without them.
 
 ### Run_Research.bat (every tree)
 
@@ -1262,6 +1266,9 @@ Run_Research.bat [--game {POWERBALL | OZLOTTO | BOTH}] [--no-update]
   Then (RAT-188): after a job that ended with 0, unless help was asked for, it runs Run_Studies.bat
   (the studies, below); otherwise one line says why the studies were skipped. Its exit code is always
   the research job's own, whatever the studies did.
+  Then, after the studies: DB\DB_BUILD.bat BOTH --if-needed, which builds a game's database only if its
+  newest one no longer matches the tree; and, if that ended well, DB\AV\AV_RUN.bat REAL --if-needed, the
+  study AV, only if there is a new draw. A WARNING line says so if either did not end well.
 
   Exit: 0 finished, 1 not cleanly or a game stopped, 2 refused, 3 workers failed, 4 Ctrl+C, 5 lock kept.
 
