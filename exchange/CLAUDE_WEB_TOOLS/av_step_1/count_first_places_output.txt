@@ -17,3 +17,23 @@ node count_first_places.js AV_REPORT_INVENTED.html   (the owner's page of 28 Dec
   "1 | TOP+COST+DENSITY | points | shown 54 | {\"COST\":24,\"DENSITY\":28,\"TOP\":2} | first TOP at place 2 with 18 | leader COST 19 | averages TOP 4.8, COST 7.5, DENSITY 7.7"
  ]
 }
+
+node count_first_places.js AV_REPORT_INVENTED.html   (the owner's page of 28 December 2026, 13:19, invented fair history 5)
+{
+ "verdict": "Against the first run's limits: NOT BEYOND LUCK, in either game. This search did not stand out in this many draws, and no more than that is said: weak movement of the kinds tried on invented draws was often missed.",
+ "kind": "INVENTED",
+ "games": [
+  "0 | TOP+COST | hits | shown 50 | {\"TOP\":39,\"COST\":11} | first TOP at place 1 with 691 | leader TOP 691 | averages TOP 630.1, COST 618.0",
+  "0 | TOP+COST | points | shown 54 | {\"TOP\":37,\"COST\":17} | first TOP at place 1 with 327 | leader TOP 327 | averages TOP 267.4, COST 258.8",
+  "0 | TOP+DENSITY | hits | shown 50 | {\"TOP\":39,\"DENSITY\":11} | first TOP at place 1 with 691 | leader TOP 691 | averages TOP 630.1, DENSITY 618.0",
+  "0 | TOP+DENSITY | points | shown 56 | {\"TOP\":37,\"DENSITY\":19} | first TOP at place 1 with 327 | leader TOP 327 | averages TOP 267.4, DENSITY 258.8",
+  "0 | TOP+COST+DENSITY | hits | shown 54 | {\"TOP\":35,\"DENSITY\":9,\"COST\":10} | first TOP at place 1 with 691 | leader TOP 691 | averages TOP 630.1, COST 618.0, DENSITY 618.0",
+  "0 | TOP+COST+DENSITY | points | shown 57 | {\"TOP\":33,\"COST\":16,\"DENSITY\":8} | first TOP at place 1 with 327 | leader TOP 327 | averages TOP 267.4, COST 258.8, DENSITY 258.8",
+  "1 | TOP+COST | hits | shown 56 | {\"COST\":56} | first TOP at place 70 with 268 | leader COST 291 | averages TOP 234.2, COST 251.9",
+  "1 | TOP+COST | points | shown 62 | {\"COST\":52,\"TOP\":10} | first TOP at place 4 with 17 | leader COST 22 | averages TOP 5.8, COST 7.8",
+  "1 | TOP+DENSITY | hits | shown 51 | {\"DENSITY\":51} | first TOP at place 66 with 268 | leader DENSITY 292 | averages TOP 234.2, DENSITY 252.1",
+  "1 | TOP+DENSITY | points | shown 66 | {\"DENSITY\":56,\"TOP\":10} | first TOP at place 6 with 17 | leader DENSITY 23 | averages TOP 5.8, DENSITY 8.0",
+  "1 | TOP+COST+DENSITY | hits | shown 50 | {\"DENSITY\":30,\"COST\":20} | first TOP at place 135 with 268 | leader DENSITY 292 | averages TOP 234.2, COST 251.9, DENSITY 252.1",
+  "1 | TOP+COST+DENSITY | points | shown 72 | {\"DENSITY\":39,\"COST\":29,\"TOP\":4} | first TOP at place 9 with 17 | leader DENSITY 23 | averages TOP 5.8, COST 7.8, DENSITY 8.0"
+ ]
+}

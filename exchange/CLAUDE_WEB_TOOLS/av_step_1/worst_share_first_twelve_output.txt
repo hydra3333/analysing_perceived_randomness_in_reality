@@ -1,0 +1,25 @@
+python3 -B worst_share_first_twelve.py   (WORST by cost beside TOP; averages: hits of all the combinations)
+POWERBALL 1 WORST of 50 by hits 46, points 48; averages TOP 619.5 WORST 636.4 gap +16.9
+POWERBALL 2 WORST of 50 by hits 10, points 9; averages TOP 633.9 WORST 623.3 gap -10.6
+POWERBALL 3 WORST of 50 by hits 20, points 21; averages TOP 632.6 WORST 624.0 gap -8.6
+POWERBALL 4 WORST of 50 by hits 1, points 6; averages TOP 645.2 WORST 617.2 gap -28.0
+POWERBALL 5 WORST of 50 by hits 11, points 16; averages TOP 630.1 WORST 618.0 gap -12.1
+POWERBALL 6 WORST of 50 by hits 47, points 48; averages TOP 620.3 WORST 636.6 gap +16.3
+POWERBALL 7 WORST of 50 by hits 23, points 20; averages TOP 630.3 WORST 629.9 gap -0.4
+POWERBALL 8 WORST of 50 by hits 18, points 19; averages TOP 634.1 WORST 627.6 gap -6.5
+POWERBALL 9 WORST of 50 by hits 25, points 27; averages TOP 616.4 WORST 618.7 gap +2.3
+POWERBALL 10 WORST of 50 by hits 44, points 46; averages TOP 618.4 WORST 640.2 gap +21.7
+POWERBALL 11 WORST of 50 by hits 21, points 27; averages TOP 613.7 WORST 620.9 gap +7.2
+POWERBALL 12 WORST of 50 by hits 2, points 2; averages TOP 641.3 WORST 614.1 gap -27.2
+OZLOTTO 1 WORST of 50 by hits 33, points 43; averages TOP 243.2 WORST 244.2 gap +1.1
+OZLOTTO 2 WORST of 50 by hits 46, points 40; averages TOP 238.9 WORST 247.6 gap +8.7
+OZLOTTO 3 WORST of 50 by hits 26, points 20; averages TOP 247.1 WORST 247.8 gap +0.7
+OZLOTTO 4 WORST of 50 by hits 17, points 13; averages TOP 253.3 WORST 245.2 gap -8.1
+OZLOTTO 5 WORST of 50 by hits 50, points 42; averages TOP 234.2 WORST 251.9 gap +17.7
+OZLOTTO 6 WORST of 50 by hits 28, points 13; averages TOP 244.3 WORST 246.0 gap +1.7
+OZLOTTO 7 WORST of 50 by hits 42, points 25; averages TOP 235.1 WORST 249.8 gap +14.7
+OZLOTTO 8 WORST of 50 by hits 49, points 41; averages TOP 235.9 WORST 257.0 gap +21.1
+OZLOTTO 9 WORST of 50 by hits 39, points 28; averages TOP 243.2 WORST 248.1 gap +5.0
+OZLOTTO 10 WORST of 50 by hits 31, points 36; averages TOP 240.5 WORST 246.7 gap +6.2
+OZLOTTO 11 WORST of 50 by hits 36, points 30; averages TOP 237.2 WORST 242.9 gap +5.7
+OZLOTTO 12 WORST of 50 by hits 0, points 1; averages TOP 254.3 WORST 234.9 gap -19.4
