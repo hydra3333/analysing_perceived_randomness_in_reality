@@ -34196,3 +34196,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - One printing line of `yardstick.py` is 144 characters long (the limit is 140); left as it was, so that the file in
   Git is the one that was run. Coding practices met otherwise.
 - Next numbers: EX_334 (Claude's); entry 1555; RAT-200; task T056.
+
+## 1555. THE OWNER'S IDEA: THE SHADED CIRCLES AS A DENSITY, FOR THE BENDING SURFACE (29 December 2026, 05:52)
+
+- **THE OWNER:** "perhaps the prior shading in circles concept has a probability density (unrelated to the shading
+  percentage or even maybe self-adjusting size(s) of the circles) concept or something which may or may not be useful
+  or adapted to the adjusting surface concept."
+- **KEPT IN R-061,** in his words, with Claude's first thoughts, for the one design paper suggested in entry 1554:
+  circles of past draws added together are a surface; their size may be set by how well a path's arrows agree, or
+  learnt from earlier draws; HEAT of MATRIX_A (fixed spreading and fading, Oz Lotto, within chance) is its nearest
+  kin. Not begun, nothing scored, nothing authorised.
+- Next numbers: EX_334 (Claude's); entry 1556; RAT-200; task T056.

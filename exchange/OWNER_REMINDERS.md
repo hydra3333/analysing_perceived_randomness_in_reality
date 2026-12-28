@@ -1514,6 +1514,23 @@ intervening adjusting lens (same thing, I think)." Kept for the talk, not begun.
 - The shuffled boards come first: if the places on the board mean nothing, there is little on a FLAT board for a lens
   to bring out. A board whose places are themselves learnt is another question, and stays (R-050). Read beside it:
   R-049, the morph spacetime work of 18 December (both within chance).
+**Circles as a density, with the bending surface (the owner, 29 December 2026, 05:52):** "perhaps the prior shading in
+circles concept has a probability density (unrelated to the shading percentage or even maybe self-adjusting size(s) of
+the circles) concept or something which may or may not be useful or adapted to the adjusting surface concept." The
+circles are his of 26 December (entry 1494; the concept paper v0.3, section 4: a density of PLACE, a cone that adds up
+to 1; not a chance for each number). Kept for the R-061 paper, not begun. Claude's first thoughts:
+- The two ideas meet: circles of past draws, added together and fading with age, ARE a surface with hills; and a wide
+  circle on a flat board is the same as an ordinary one on a stretched board. So the circles give the bending surface
+  a definite form.
+- Size set by the arrows: narrow where a number's last arrows agree, wide where they do not. That uses the places in
+  the middle of a path, which the average throws away.
+- Size learnt from earlier draws alone, one setting: in fair draws the best size is, on average, so wide that the map
+  is flat. So the size it settles on is itself a finding, to lay beside fair histories.
+- Judged on the level given to every number and not on seven hits alone. The part of a circle beyond the board's edge
+  must be dealt with, or edge boxes look unlucky for no reason. The picture's shade (PERCENT_FILL) stays apart from
+  the density, as he says.
+- Tried already: MATRIX_A's HEAT, 12 arms, Oz Lotto only, within chance. Not tried: sizes that adjust, circles where
+  the arrows land, Powerball.
 **The one look at the real draws, done 29 December 2026** (entry 1554,
 `exchange/Claude_AV_The_One_Look_Joint_Turn_6_20261229.md`; suggestive): the average chooses no better than LAST
 beyond luck in either game; blobs move whole as often as luck and as on shuffled boards (Powerball 73 of 453 steps, Oz
