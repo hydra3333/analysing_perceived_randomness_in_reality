@@ -33749,3 +33749,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **WHAT IT MEANS FOR THE REAL RUN:** nothing for the main question, which does not use WORST. If one side fills most
   of the first 50 on the real draws, that by itself is no finding.
 - Next numbers: EX_334 (Claude's); entry 1533; RAT-200; task T056.
+
+## 1533. AVERAGE VECTORS: THE RANKINGS INTO THE TEXT REPORT, AT THE NEXT CHANGE; H-2 v158 (28 December 2026)
+
+- **THE OWNER, 13:13,** with his preview page: "See the rankings at the end of the html, huge difference WORST vs TOP.
+  I see the .txt report does not show the top 50 (or even 100) rankings similar to the html, it would be useful to add
+  it as the next upcoming change (not yet)." Kept as **R-060**, with the reviewer's note of it (`904fb624`) and the
+  two wording notes of entry 1530. Nothing is changed now.
+- **HIS PAGE, read in a browser:** invented history 1, the version the reviewer passed. In Powerball, of the 51
+  entries in the first 50 places by hits, those level at the end included, 47 are WORST by cost and 4 TOP. It is the
+  history of entry 1532, not a second case. **What is behind it:** any seven must average 627.2 hits; in this history
+  all 500 TOPs average 619.5 and all 500 WORSTs 636.4. The gap, 17 hits in 448 draws, is about the usual swing between
+  the two sides from one fair history to another, about 16 (from the spreads and correlation of entry 1532).
+- **THE REVIEWER'S PARKED QUESTIONS FOR R-058 AND R-059** (`8727be15`) are named in both reminders.
+- **H-2 v158 IS IN FORCE** (`0831ae88`, `51a995e8`; ratified as committed under RAT-153). H-1 v146 stays, with entries
+  1528 to 1533.
+- Next numbers: EX_334 (Claude's); entry 1534; RAT-200; task T056.

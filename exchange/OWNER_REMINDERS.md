@@ -1405,6 +1405,10 @@ difference; are there other likenesses that would let the 500 and 600 be cut on 
 query, criterion or method before then; the first 50 of the final rankings (part 11 of the report) choose nothing.
 **When, definitely:** when he says that the first run on real draws is complete, or sends its results. Status: OPEN.
 
+**From the reviewer** (`8727be15`, the file named in R-059): use the same evidence of how alike the forecasts are;
+keep apart settings that are the same by mathematics, the same on past draws, and only alike in their totals. The
+first 50 is a way of reporting, not a shortlist.
+
 ## R-059  Average vectors: why do the WORSTs fill the first 50 places? To be understood before any AV method is built
 
 **The owner to the reviewer, 28 December 2026** (H-2 v157, section 6EB), after the rankings of the invented run: "keep
@@ -1419,6 +1423,10 @@ again. Claude's expectation, NOT worked out: the TOPs forecast so much alike tha
 one, and so are the WORSTs, so one side filling the first places may be common, and either side as often. **When,
 definitely:** with R-058, when the first real run is in, and before any method is made from this study. Status: OPEN.
 
+**The reviewer's list for that talk** (`exchange/ChatGPT_AV_R059_WORST_And_R058_Forecast_Diversity_20261228.md`,
+`8727be15`): the owner's lead, that settling on averaged goals may leave TOP less free to vary than WORST; six
+measurements of how alike the forecasts are, to be made without looking at success first; and other explanations.
+
 **A first look, at the owner's question of 28 December, 12:57, "is it a fault?"** (entry 1532; `worst_share.py`): no
 sign of one. In 100 fair Powerball histories one side or the other held 45 or more of the first 50 by hits in 25
 (WORST 18, TOP 7), in Oz Lotto in 13 (7 and 6). The combinations of a side rise and fall together, and the two sides
@@ -1430,3 +1438,19 @@ boxes, edges and corners, forecasts that share draws, and combinations that fore
 that does to who fills the first places. **What it would need:** the chance files hold each total by itself, so they
 cannot say how a whole ranking comes out in pure chance; some fair histories would have to be run again with their
 rankings kept. Any one can be made again from its number.
+
+## R-060  Average vectors: the next change to the report, after the first real run
+
+**The owner, 28 December 2026, 13:13:** the .txt report does not show the rankings that the page does; "it would be
+useful to add it as the next upcoming change (not yet)", the top 50 "(or even 100)".
+
+1. The rankings in the .txt, in the page's order and with its ties, by points and by hits, for each game: place, TOP
+   or which WORST, the combination, points and hits; and a count of TOP and WORST beside each. No drawn number. Open
+   for him: 50 or 100, and which groups (`exchange/ChatGPT_AV_Text_Rankings_Reminder_20261228.md`, `904fb624`).
+2. The reviewer's two wording notes (entry 1530): which folder each command is run in; and that a NEW real run gets
+   its own stamped name, promising no more.
+3. The first real run's report must stay as it was made. If its rankings are wanted in text too, they are made from
+   its databases under another name.
+
+**When, definitely:** when the first real run is recorded and its findings have been discussed, before any second real
+run. Status: OPEN.

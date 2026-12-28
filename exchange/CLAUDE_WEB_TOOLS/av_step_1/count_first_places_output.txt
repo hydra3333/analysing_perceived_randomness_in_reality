@@ -1,0 +1,19 @@
+node count_first_places.js AV_REPORT_INVENTED.html   (the owner's page of 28 December 2026, invented fair history 1; game 0 Powerball, 1 Oz Lotto)
+{
+ "verdict": "Against the first run's limits: NOT BEYOND LUCK, in either game. This search did not stand out in this many draws, and no more than that is said: weak movement of the kinds tried on invented draws was often missed.",
+ "kind": "INVENTED",
+ "games": [
+  "0 | TOP+COST | hits | shown 51 | {\"COST\":47,\"TOP\":4} | first TOP at place 20 with 678 | leader COST 699 | averages TOP 619.5, COST 636.4",
+  "0 | TOP+COST | points | shown 53 | {\"COST\":51,\"TOP\":2} | first TOP at place 23 with 310 | leader COST 328 | averages TOP 258.6, COST 274.3",
+  "0 | TOP+DENSITY | hits | shown 53 | {\"DENSITY\":49,\"TOP\":4} | first TOP at place 16 with 678 | leader DENSITY 703 | averages TOP 619.5, DENSITY 636.1",
+  "0 | TOP+DENSITY | points | shown 52 | {\"DENSITY\":49,\"TOP\":3} | first TOP at place 18 with 310 | leader DENSITY 323 | averages TOP 258.6, DENSITY 274.3",
+  "0 | TOP+COST+DENSITY | hits | shown 53 | {\"DENSITY\":23,\"COST\":29,\"TOP\":1} | first TOP at place 35 with 678 | leader DENSITY 703 | averages TOP 619.5, COST 636.4, DENSITY 636.1",
+  "0 | TOP+COST+DENSITY | points | shown 52 | {\"COST\":27,\"DENSITY\":23,\"TOP\":2} | first TOP at place 40 with 310 | leader COST 328 | averages TOP 258.6, COST 274.3, DENSITY 274.3",
+  "1 | TOP+COST | hits | shown 52 | {\"COST\":34,\"TOP\":18} | first TOP at place 3 with 286 | leader COST 289 | averages TOP 243.2, COST 244.2",
+  "1 | TOP+COST | points | shown 93 | {\"COST\":81,\"TOP\":12} | first TOP at place 2 with 18 | leader COST 19 | averages TOP 4.8, COST 7.5",
+  "1 | TOP+DENSITY | hits | shown 52 | {\"TOP\":16,\"DENSITY\":36} | first TOP at place 1 with 286 | leader TOP 286 | averages TOP 243.2, DENSITY 244.9",
+  "1 | TOP+DENSITY | points | shown 55 | {\"DENSITY\":48,\"TOP\":7} | first TOP at place 1 with 18 | leader DENSITY 18 | averages TOP 4.8, DENSITY 7.7",
+  "1 | TOP+COST+DENSITY | hits | shown 57 | {\"COST\":22,\"TOP\":11,\"DENSITY\":24} | first TOP at place 3 with 286 | leader COST 289 | averages TOP 243.2, COST 244.2, DENSITY 244.9",
+  "1 | TOP+COST+DENSITY | points | shown 54 | {\"COST\":24,\"DENSITY\":28,\"TOP\":2} | first TOP at place 2 with 18 | leader COST 19 | averages TOP 4.8, COST 7.5, DENSITY 7.7"
+ ]
+}
