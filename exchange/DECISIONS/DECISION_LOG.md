@@ -34112,3 +34112,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   anything but the average a better predictor, and do blobs move as a bunch? Kept as **R-061**, with what was found.
 - **Open to the owner:** the scope of the next step. H-1 v147 is still due.
 - Next numbers: EX_334 (Claude's); entry 1550; RAT-200; task T056.
+
+## 1550. CLAUDE'S TURN 3: R-059 CAN BE CLOSED; THE YARDSTICK "BETTER THAN LAST?"; HIS MOVING BLOBS (28 December 2026)
+
+- **HIS GO, 23:29:** "ok i concur. go.", to the yardstick first, on the plain average, then the other predictors by the
+  same yardstick; the handover; and turn 3. **23:32:** "also pls include you brief analysis of blobs moving together."
+- **WRITTEN:** `exchange/Claude_AV_R059_R058_R061_Joint_Turn_3_20261228.md`. All on FAIR INVENTED draws; the real draws
+  have not been looked at by the yardstick.
+  - **R-059:** the small lead of WORST that the reviewer kept open follows from arithmetic (its own section 3): 25.9 of
+    the first 50 places in the long run. A slight edge in the ranking, none in forecasting. Closing is recommended.
+  - **The yardstick:** the reviewer's choice score, with three changes: the average of all the TOPs first, then the best
+    one; ordinary fair histories; 999 of them. The crowd reaches the mark with 1.5% more hits than usual (Oz 2.6%),
+    the best single one needs 11% (19%).
+  - **Found on the way:** 12.5% of all TOP forecasts in Powerball (10.3% in Oz Lotto) ARE the last draw; TOGETHER with 5
+    arrows is so at 84% of draws. It is the first candidate when R-058 is decided.
+  - **His blobs:** in fair draws a blob of 3 or more touching numbers moves whole in 16% of steps in Powerball (7x5) and
+    7% in Oz Lotto (7x7); carried on by the same step it holds no more right numbers than any others.
+- **NEXT:** the reviewer's turn 4, on the rule above all; then his word on it; then one look at the real draws, in the
+  cloud, suggestive. H-1 v147 follows at once.
+- Next numbers: EX_334 (Claude's); entry 1551; RAT-200; task T056.

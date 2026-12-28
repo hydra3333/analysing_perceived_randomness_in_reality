@@ -1445,7 +1445,8 @@ rankings kept. Any one can be made again from its number.
 **Turn 1, Claude's, is written** (28 December 2026, entry 1548):
 `exchange/Claude_AV_R059_First_Look_Joint_Turn_1_20261228.md`. In short: TOP's sevens lean strongly on the last draw's
 numbers and those beside them, WORST's avoid them, so each side rises and falls as one; that alone gives the swings
-seen. Next: the reviewer's turn, then yours.
+seen. The reviewer's turn 2 agrees in the main. Claude's turn 3
+(`exchange/Claude_AV_R059_R058_R061_Joint_Turn_3_20261228.md`, entry 1550) recommends closing R-059: his word.
 
 ## R-060  Average vectors: the next change to the report, after the first real run
 
@@ -1484,4 +1485,7 @@ clouds)." Kept for the talk; nothing is agreed or begun.
   between
   two fair Powerball draws on the 7x5, some slide always carries 2 numbers onto the next draw's, 3 or more in 71% of
   pairs, 4 or more in 9%; Oz Lotto on the 7x7: 51% and 4%. So any test must search fair draws just as widely.
+**Looked at further, on fair draws only** (turn 3, section 4): a blob of 3 or more TOUCHING numbers moves whole in 16% of
+Powerball steps and 7% of Oz Lotto's; carried on by the same step it forecasts nothing. TOGETHER with several arrows
+hardly moves at all, so the study has not yet asked his question.
 **When:** with R-059's next question (what an average vector adds to LAST), before any method. Status: OPEN.

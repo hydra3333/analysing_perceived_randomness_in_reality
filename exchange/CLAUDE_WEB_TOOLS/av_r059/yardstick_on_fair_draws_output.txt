@@ -1,0 +1,19 @@
+FAIR INVENTED histories 1 to 200; no real draw
+
+POWERBALL: 627 hits are usual
+  the crowd: mean -0.07, spread 1.00 (0 and 1 are due); one unit is 4.2 hits
+     a mark of 1.96 needs 8 hits beyond luck in the average of all: 1.3% more than usual
+  the best: usually 2.88; 1 history in 40 reaches 3.89; one unit is 17.2 hits on average, 16.7 for the combination that was best
+     that mark needs about 67 hits beyond luck in one combination: 11% more than usual
+  for comparison, the first real run's question: 1 history in 40 has a best of 708 hits, 13% above usual
+  correlation with LAST's hits: the crowd +0.09, the best +0.20, best hits +0.62 (give or take 0.07)
+  combinations that are LAST itself: at every draw 0.5, at more than half of them 57.6; of all TOP forecasts 12.5%
+
+OZLOTTO: 245 hits are usual
+  the crowd: mean -0.01, spread 1.03 (0 and 1 are due); one unit is 2.8 hits
+     a mark of 1.96 needs 5 hits beyond luck in the average of all: 2.2% more than usual
+  the best: usually 3.00; 1 history in 40 reaches 3.88; one unit is 11.9 hits on average, 11.5 for the combination that was best
+     that mark needs about 46 hits beyond luck in one combination: 19% more than usual
+  for comparison, the first real run's question: 1 history in 40 has a best of 298 hits, 22% above usual
+  correlation with LAST's hits: the crowd -0.13, the best -0.08, best hits +0.42 (give or take 0.07)
+  combinations that are LAST itself: at every draw 0.0, at more than half of them 55.2; of all TOP forecasts 10.3%

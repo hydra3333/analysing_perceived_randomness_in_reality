@@ -1,0 +1,4 @@
+POWERBALL, matrix 7x5, 40,000 fair pairs: a touching blob moves as one block onto the next draw: 2 or more numbers in 90.3%, 3 or more numbers in 16.3%, 4 or more numbers in 1.0%, 5 or more numbers in 0.1%
+  every such block of 3 or more moved on by the same step: 19.4% of its numbers are in the draw after; any number has 20.0%
+OZLOTTO, matrix 7x7, 40,000 fair pairs: a touching blob moves as one block onto the next draw: 2 or more numbers in 77.4%, 3 or more numbers in 6.7%, 4 or more numbers in 0.2%, 5 or more numbers in 0.0%
+  every such block of 3 or more moved on by the same step: 15.3% of its numbers are in the draw after; any number has 14.9%

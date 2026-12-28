@@ -1,0 +1,20 @@
+
+POWERBALL: of all TOP forecasts 12.5% are the last draw itself; combinations that are it on more than half the draws: 58 of 500; on 9 in 10: 16
+                  1 arrow      2 arrows      3 arrows      4 arrows      5 arrows
+  DIST               0.0%         0.0%         1.3%         1.1%         7.5%
+  SQUARES            0.0%         0.0%         1.3%         1.1%         8.5%
+  DRAWN              0.0%         0.0%         0.2%         0.2%         2.8%
+  FAR                0.0%         0.0%         0.2%         0.3%         2.5%
+  TOGETHER          17.9%        42.2%        64.8%        76.0%        84.1%
+  by edge rule: COMES_BACK 12%, STOPS 13%
+  by matrix: 1x35 5%, 2x18 9%, 3x12 12%, 4x9 15%, 5x7 16%, 6x6 17%, 7x5 16%, 9x4 15%, 12x3 12%, 18x2 9%
+
+OZLOTTO: of all TOP forecasts 10.3% are the last draw itself; combinations that are it on more than half the draws: 56 of 600; on 9 in 10: 10
+                  1 arrow      2 arrows      3 arrows      4 arrows      5 arrows
+  DIST               0.0%         0.0%         0.4%         0.3%         2.9%
+  SQUARES            0.0%         0.0%         0.4%         0.3%         3.7%
+  DRAWN              0.0%         0.0%         0.1%         0.1%         0.7%
+  FAR                0.0%         0.0%         0.0%         0.1%         0.7%
+  TOGETHER          12.1%        34.4%        56.4%        68.0%        78.4%
+  by edge rule: COMES_BACK 10%, STOPS 11%
+  by matrix: 1x47 3%, 2x24 7%, 3x16 10%, 4x12 12%, 5x10 12%, 6x8 13%, 7x7 14%, 8x6 13%, 10x5 13%, 12x4 11%, 16x3 9%, 24x2 7%
