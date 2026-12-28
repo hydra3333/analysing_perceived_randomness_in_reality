@@ -33919,7 +33919,7 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   DEV TRIAL". A1 to A5 closed or accepted; he agrees that the mark leaves out the database names and that a study
   database the owner deletes stays deleted. He traced the BATs for the folder they are called from and found nothing
   missing. No further review is asked for before the try. He authorises no approval, release or install.
-- **HIS TWO OBSERVATIONS, both right, met before the try: `640afd8a`.** (1) A report in `DB` that cannot be read, or
+- **HIS TWO OBSERVATIONS, both right, met before the try: `95c923e9`.** (1) A report in `DB` that cannot be read, or
   whose page goes away meanwhile, now counts as none and the search goes on; before, it stopped the study with a
   fault. Tested: the new test fails on the code before. (2) The report inventory is each game's own: a missing one has
   that game's database built after every job, not both. The manual and the guide say so.
@@ -33927,4 +33927,5 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **FINGERPRINTS:** database software `11b0ffff376f`; root files `79dec36b6921`; engine and reporting as before.
 - **NEXT:** the try in DEV on the owner's GO: the launchers' rehearsal, `DB_BUILD_AND_RUN_AV.bat`, then
   `Run_Research.bat --no-update`, which should build nothing and pass over the study.
+- H-2 v161 is in force (`ffe72935`, `8bad266f`), up to entry 1538; its section 6EF is this review.
 - Next numbers: EX_334 (Claude's); entry 1540; RAT-200; task T056.
