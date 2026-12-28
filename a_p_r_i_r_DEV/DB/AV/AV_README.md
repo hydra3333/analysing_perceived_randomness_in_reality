@@ -29,8 +29,9 @@ AV_RUN.bat REAL
 - **You can run it whenever you like, and `Run_Research.bat` has `REAL` run after a clean job, if it is needed** (your
   word of 28 December 2026): when there is a new draw, when the last run did not get as far as its report, or when a
   report now holds more than the last one did. It goes by the finished reports in `DB`, so an old study database you
-  have deleted stays deleted; a report you delete is made again. `REAL` takes every draw there is: from 1144
-  (Powerball) and 1474 (Oz Lotto) to the last one in the results database of each game that goes furthest.
+  have deleted stays deleted; a report you delete or move away is made again. You can put words before a report's
+  name, `20261228-` for example, if you do the same to its `.html` and its `.txt`. `REAL` takes every draw there is:
+  from 1144 (Powerball) and 1474 (Oz Lotto) to the last one in the results database of each game that goes furthest.
 - **Before `REAL`, run `DB_BUILD.bat BOTH`, in the `DB` folder;** `AV_RUN.bat` is in `DB\AV`. Each game's database
   must be built from exactly the results your tree accepts now: the same last draw and the same fingerprint. If it is
   behind them, ahead of them, or was built before something in them was put right, or if they cannot be read, `REAL`

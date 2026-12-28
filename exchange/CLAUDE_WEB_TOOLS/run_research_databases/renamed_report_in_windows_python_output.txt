@@ -1,0 +1,6 @@
+Before the correction (2e77e7ae): as made: found; both files renamed 20261228-...: None
+After it, on the same two files, their names now with that word before them:
+win32 3.15.0b4
+as made: 20261228-20261228-AV_REPORT_REAL_POWERBALL_d1637_OZLOTTO_d1754_20261228_164531399.txt
+both renamed 20261228-...: 20261228-20261228-20261228-AV_REPORT_REAL_POWERBALL_d1637_OZLOTTO_d1754_20261228_164531399.txt
+EXIT 0

@@ -219,6 +219,7 @@ def run(asked: argparse.Namespace, tree_folder: Path) -> None:
         if finished:
             print(f'Nothing was run: {finished} is of the same draws, and holds all that a new one would.')
             return
+        print(f'The study runs: {db_folder} has no finished report of these draws, with its page, that holds as much.')
     for game, source in zip(asked.games, sources, strict=True):         # both are at hand before anything is made
         print(f'{game.id}: draws {game.first} to {source.game.last}, from {source.words}'
               + ('. INVENTED: pure chance.' if invented else ''), flush=True)

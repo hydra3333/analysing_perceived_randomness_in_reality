@@ -375,8 +375,9 @@ def mark_of(kind: str, worst: str, draws: list) -> str:
 
 def finished_report(mark: str, folder: Path) -> str | None:
     """The name of a finished real report in a folder that has this mark, its page beside it; None if there is none. The
-    text is written last, so where it stands whole the databases and the page were made."""
-    for text in sorted(Path(folder).glob(TEXT_NAME.format(name=f'{av_database.REAL}_*')), reverse=True):
+    text is written last, so where it stands whole the databases and the page were made. Words put before the names of
+    both, 20261228- for example, change nothing."""
+    for text in sorted(Path(folder).glob('*' + TEXT_NAME.format(name=f'{av_database.REAL}_*')), reverse=True):
         try:
             whole = text.with_suffix('.html').stat().st_size and mark in text.read_text(encoding='ascii').split('\n')
         except (OSError, UnicodeError):     # a pair that cannot be read counts as none

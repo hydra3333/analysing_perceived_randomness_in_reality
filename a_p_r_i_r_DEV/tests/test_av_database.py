@@ -514,13 +514,16 @@ class TheCommand(DatabaseCase):
             """How many study databases there are."""
             return len(list(self.db.glob('AV_*.sqlite')))
 
+        needed = '--if-needed'
+
         def runs(*words) -> int:
             """How many databases the command makes, and that it ends well."""
             before = databases()
             code, said = printed(av_run.main, ['REAL', *words], self.made)
             self.assertEqual((code, 'Nothing was run: AV_REPORT_REAL_' in said), (0, databases() == before), said)
+            self.assertEqual('The study runs: ' in said, needed in words and databases() > before, said)
             return databases() - before
-        kept, needed = av_database.db_writer.check_findings, '--if-needed'
+        kept = av_database.db_writer.check_findings
         with mock.patch.object(av_run, 'real_source', side_effect=real), mock.patch.object(av_database, 'make', make), mock.patch.object(
                 av_database.db_writer, 'check_findings', side_effect=lambda database, checks: [
                     line for line in kept(database, checks) if 'the_run_is_the_study' not in line]):    # these games are short
@@ -560,6 +563,12 @@ class TheCommand(DatabaseCase):
         run = av_report.facts_of(path)['run']
         mark = av_report.mark_of('REAL', 'COST', [(run['run_game'], run['run_last_draw'], run['run_draws_sha256'])])
         self.assertEqual(av_report.finished_report(mark, self.db), text.name)
+        for path in (page, text):       # as the owner names those he keeps
+            path.rename(path.with_name(f'20261228-{path.name}'))
+        self.assertEqual(av_report.finished_report(mark, self.db), f'20261228-{text.name}')
+        page.with_name(f'20261228-{page.name}').rename(page)
+        self.assertIsNone(av_report.finished_report(mark, self.db), 'the page does not stand beside it')
+        text.with_name(f'20261228-{text.name}').rename(text)
         words = text.read_bytes().decode('ascii')
         self.assertEqual(words.count(mark), 1)
         for later, content in (('30000101', b'\xff\xfe not a report'), ('30000102', None)):     # newer, and not to be read
