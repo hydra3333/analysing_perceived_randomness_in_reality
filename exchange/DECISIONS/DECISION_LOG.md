@@ -33912,3 +33912,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   release needs INFRA and DB approved.
 - **NEXT:** the reviewer's short confirmation; then, on his GO, the try in DEV; then the release, on his GO.
 - Next numbers: EX_334 (Claude's); entry 1539; RAT-200; task T056.
+
+## 1539. THE REVIEWER PASSES IT FOR THE OWNER'S TRY IN DEV; HIS TWO OBSERVATIONS ARE MET (28 December 2026)
+
+- **THE REVIEWER'S RECHECK** (relayed by the owner, 15:54) of `28caf336` and entry 1538: "PASS - READY FOR THE OWNER'S
+  DEV TRIAL". A1 to A5 closed or accepted; he agrees that the mark leaves out the database names and that a study
+  database the owner deletes stays deleted. He traced the BATs for the folder they are called from and found nothing
+  missing. No further review is asked for before the try. He authorises no approval, release or install.
+- **HIS TWO OBSERVATIONS, both right, met before the try: `640afd8a`.** (1) A report in `DB` that cannot be read, or
+  whose page goes away meanwhile, now counts as none and the search goes on; before, it stopped the study with a
+  fault. Tested: the new test fails on the code before. (2) The report inventory is each game's own: a missing one has
+  that game's database built after every job, not both. The manual and the guide say so.
+- **Shown in the cloud:** 39 tests of the command, the files' form and the launchers pass. Not on Windows.
+- **FINGERPRINTS:** database software `11b0ffff376f`; root files `79dec36b6921`; engine and reporting as before.
+- **NEXT:** the try in DEV on the owner's GO: the launchers' rehearsal, `DB_BUILD_AND_RUN_AV.bat`, then
+  `Run_Research.bat --no-update`, which should build nothing and pass over the study.
+- Next numbers: EX_334 (Claude's); entry 1540; RAT-200; task T056.
