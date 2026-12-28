@@ -33692,3 +33692,23 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NOT GIVEN BY THIS:** the GO for `AV_RUN.bat REAL`. That is a separate decision, once the reviewer has read
   `82ebbe10`.
 - Next numbers: EX_334 (Claude's); entry 1530; RAT-200; task T056.
+
+## 1530. AVERAGE VECTORS: THE REVIEWER'S FINAL CONFIRMATION, A PASS; THE STEPS OF THE FIRST REAL RUN (28 December 2026)
+
+- **THE REVIEW:** `exchange/ChatGPT_AV_Step_1_Focused_Confirmation_20261228.md` (`773ac665`), relayed by the owner at
+  11:40: PASS on `82ebbe10`, all six findings closed or standing passed. "I see no outstanding technical or statistical
+  reason to delay the first REAL run. The owner may now be asked for his separate GO." A static reading: nothing run.
+- **TWO WORDING NOTES, NOT BLOCKING, both taken:** (1) say plainly that `DB_BUILD.bat BOTH` is run in `DB` and
+  `AV_RUN.bat` in `DB\AV`; (2) say that a NEW real run gets its own stamped name, and do not promise more, because a
+  report made again from the same database files would have the same name. **When, definitely:** straight after the
+  first real run, in `AV_README.md`, `AV_RUN.bat`, the messages of `av_run.py` and the paper's 4.6. Not before it: the
+  program that makes the first run stays byte for byte the one the reviewer passed, database software `ea5995533135`.
+- **THE STEPS FOR THE OWNER,** as the reviewer asked, with each folder and command:
+  `exchange/Claude_AV_First_Real_Run_Step_Sheet_20261228.txt`. Pull; the preview once more, the first run of this
+  version on Windows; fresh results databases; `AV_RUN.bat REAL`, both games together; a backup of DEV, so that the
+  first pair of databases and both report files are on `T:` too. About 20 minutes.
+- **WITH THE OWNER:** one GO for those steps, or not. Until he gives it, none of them is authorised.
+- **AFTER THE FIRST REAL RUN:** its text report into Git; the findings discussed; then he is reminded of R-058 and
+  R-059. Neither has begun.
+- **HANDOVERS:** H-1 v146 stays in force with entries 1528 to 1530; it is made afresh when the first real run is in.
+- Next numbers: EX_334 (Claude's); entry 1531; RAT-200; task T056.

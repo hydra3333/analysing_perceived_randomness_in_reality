@@ -1,0 +1,68 @@
+AVERAGE VECTORS: THE FIRST REAL RUN. THE STEP SHEET.
+28 December 2026. In DEV, on the 3900X. NOT AUTHORISED until the owner says GO. One GO covers steps 1 to 5.
+About 20 minutes in all, and about 1.7 GB of new files in DEV's DB folder.
+
+Each command stands at the left edge. Type them one at a time, in one CMD window.
+
+IF ANYTHING SAYS REFUSED, NOT BUILT, NOT DONE OR FAILED: do no more, and send me the screen. A run that stops shows no
+result, so it does not use up the first look.
+
+THE DRAWS: every draw your DEV tree has accepted. I expect Powerball to 1597 and Oz Lotto to 1714. If you want later
+ones in, do your usual results update and research job first, and then start here.
+
+
+=== STEP 1. Take the reviewed version from Git ===
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality
+git pull
+
+
+=== STEP 2. The preview once more, on INVENTED draws. About 2 minutes ===
+
+This is the first run of this version on Windows. It should end with "every check passed" for each game and
+"AV_RUN - END". Then look at part 11, the ranking you asked for. If anything on the page is unclear, stop here and tell
+me: it should be put right before real results are on it.
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB\AV
+AV_RUN.bat INVENTED
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB
+start AV_REPORT_INVENTED.html
+
+
+=== STEP 3. Fresh results databases. About 7 minutes. This one is run in DB ===
+
+Your older databases stay as they are. Leave the new ones untouched until step 4 is done. It should end with
+"every database asked for was built", and then makes the movie page again.
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB
+DB_BUILD.bat BOTH
+
+
+=== STEP 4. THE FIRST REAL RUN. About 2 minutes. This one is run in DB\AV ===
+
+Both games together: do not add --game. Each game's first line names the database it reads: it should be the one step 3
+has just made. It should end with "Keep these" and "AV_RUN - END".
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB\AV
+AV_RUN.bat REAL
+
+It leaves four files in DB. KEEP ALL FOUR: do not rename, change or delete them.
+  AV_POWERBALL_d1597_<date>_<time>.sqlite
+  AV_OZLOTTO_d1714_<date>_<time>.sqlite
+  AV_REPORT_REAL_POWERBALL_d1597_OZLOTTO_d1714_<date>_<time>.html
+  AV_REPORT_REAL_POWERBALL_d1597_OZLOTTO_d1714_<date>_<time>.txt
+
+
+=== STEP 5. A backup, so that the four files are on T: too. A few minutes ===
+
+Close anything that has a database open first.
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+Backup.bat
+
+
+=== THEN ===
+
+Send me the screens of steps 2 to 5, and attach the .txt report. It holds the findings and no drawn number. I put it
+into Git as the record of the first run, and give you a block for ChatGPT. The .html is for you to read: it holds the
+draws and does not go into Git.
