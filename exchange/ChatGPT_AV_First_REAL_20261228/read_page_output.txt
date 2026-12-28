@@ -1,0 +1,82 @@
+REAL [['Powerball', '697', '1,031', '9,999', '0.1032', 'at most 0.0250', 'MISSES'], ['Oz Lotto', '280', '7,458', '9,999', '0.7459', '-', 'NOT TESTED under this rule']]
+Descriptive only. Counts in order TOP, WORST cost, WORST density.
+Powerball 1150 1597 448 scored
+Follower targets 398 best TOP hits ['9x4_FAR_X2_COMES_BACK']
+best_hits 697 usual 683.0 chance 0.1032
+best_points 335 usual 316.0 chance 0.0327
+follow_hits_hits 582 usual 557.0 chance 0.0994
+follow_hits_points 257 usual 237.0 chance 0.1131
+follow_points_hits 602 usual 557.0 chance 0.0089
+follow_points_points 272 usual 236.0 chance 0.0186
+last_followed_hits 564 usual 557.0 chance 0.3761
+last_followed_points 246 usual 237.0 chance 0.2967
+last_hits 640 usual 627.0 chance 0.2768
+last_points 284 usual 266.0 chance 0.1678
+lowest_hits 575 usual 572.0 chance 0.6355
+lowest_points 215 usual 220.0 chance 0.2953
+worst_cost_hits_high 668 usual 684.0 chance 0.977
+worst_cost_hits_low 569 usual 572.0 chance 0.405
+worst_cost_points_high 305 usual 316.0 chance 0.937
+worst_cost_points_low 215 usual 219.0 chance 0.333
+worst_density_hits_high 667 usual 684.0 chance 0.976
+worst_density_hits_low 569 usual 572.0 chance 0.417
+worst_density_points_high 303 usual 317.0 chance 0.966
+worst_density_points_low 220 usual 219.0 chance 0.572
+hits (0, 1, 2) first 9x4_FAR_X2_COMES_BACK cut 659
+50 [35, 9, 6]
+ties [36, 9, 6]
+hits (0, 1) first 9x4_FAR_X2_COMES_BACK cut 658
+50 [38, 12]
+ties [38, 12]
+hits (0, 2) first 9x4_FAR_X2_COMES_BACK cut 656
+50 [44, 6]
+ties [50, 6]
+points (0, 1, 2) first 9x4_FAR_X2_COMES_BACK cut 295
+50 [27, 11, 12]
+ties [28, 14, 12]
+points (0, 1) first 9x4_FAR_X2_COMES_BACK cut 293
+50 [35, 15]
+ties [38, 18]
+points (0, 2) first 9x4_FAR_X2_COMES_BACK cut 293
+50 [36, 14]
+ties [38, 16]
+Oz Lotto 1480 1714 235 scored
+Follower targets 185 best TOP hits ['24x2_SQUARES_X1_STOPS']
+best_hits 280 usual 284.0 chance 0.7459
+best_points 21 usual 17.0 chance 0.0513
+follow_hits_hits 186 usual 193.0 chance 0.7305
+follow_hits_points 5 usual 5.0 chance 0.5135
+follow_points_hits 187 usual 193.0 chance 0.6979
+follow_points_points 8 usual 4.0 chance 0.1539
+last_followed_hits 199 usual 193.0 chance 0.3162
+last_followed_points 11 usual 4.0 chance 0.0321
+last_hits 252 usual 245.0 chance 0.3121
+last_points 13 usual 6.0 chance 0.0286
+lowest_hits 209 usual 207.0 chance 0.6373
+lowest_points 0 usual 0.0 chance 0.9735
+worst_cost_hits_high 296 usual 284.0 chance 0.043
+worst_cost_hits_low 206 usual 208.0 chance 0.414
+worst_cost_points_high 17 usual 17.0 chance 0.591
+worst_cost_points_low 0 usual 0.0 chance 0.965
+worst_density_hits_high 296 usual 284.0 chance 0.051
+worst_density_hits_low 200 usual 208.0 chance 0.132
+worst_density_points_high 17 usual 17.0 chance 0.587
+worst_density_points_low 0 usual 0.0 chance 0.966
+hits (0, 1, 2) first 1x47_FAR_X1_COMES_BACK cut 267
+50 [24, 15, 11]
+ties [26, 16, 12]
+hits (0, 1) first 1x47_FAR_X1_COMES_BACK cut 265
+50 [31, 19]
+ties [37, 22]
+hits (0, 2) first 1x47_FAR_X1_COMES_BACK cut 265
+50 [33, 17]
+ties [37, 20]
+points (0, 1, 2) first 6x8_DIST_X1_COMES_BACK cut 13
+50 [24, 10, 16]
+ties [48, 17, 19]
+points (0, 1) first 6x8_DIST_X1_COMES_BACK cut 13
+50 [37, 13]
+ties [48, 17]
+points (0, 2) first 6x8_DIST_X1_COMES_BACK cut 13
+50 [34, 16]
+ties [48, 19]
