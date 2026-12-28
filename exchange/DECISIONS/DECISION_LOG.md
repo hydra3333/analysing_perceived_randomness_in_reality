@@ -33929,3 +33929,30 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `Run_Research.bat --no-update`, which should build nothing and pass over the study.
 - H-2 v161 is in force (`ffe72935`, `8bad266f`), up to entry 1538; its section 6EF is this review.
 - Next numbers: EX_334 (Claude's); entry 1540; RAT-200; task T056.
+
+## 1540. THE DIVISIONS IN THE FINAL RANKINGS; AND THE LAUNCHERS SHOWN ON WINDOWS (28 December 2026)
+
+- **THE OWNER, 16:13:** "points is a summary indicator of what divisions were achieved. how hard would it be to add a
+  column (perhaps a bit like in the workbook?) also showing how many of each divisions were "won" (I suppose a legend
+  line or two underneath would not go astray too)." **HIS GO, 16:22:** "yes. my guess is brief abbreviated testing may
+  suffice since the data already exists. perhaps thinking the new column need not go into the new tables showing the
+  prediction numbers sinc they are already "full"". Claude recommended the same: those tables stay as they were.
+- **BUILT: `2e77e7ae`.** Both final rankings, in the page and the text, have a last column in the workbook's form: 8x54
+  9x155 is Division 8 at 54 draws and Division 9 at 155. A draw counts once, at the highest division it reached. Under
+  each stands a legend with what each division is worth; for Powerball also that Divisions 2, 4 and 7 cannot come,
+  because the Powerball is taken as matched, and that these are not prizes a real ticket would have won.
+  - Only a count of what the databases held already. The rules are still AV-1; no result changes.
+  - The view `v_ranking` has the column `by_division`; that of `v_final` now has the same form (it was 9:155 8:54).
+  - `REPORT_FORM` is 3, so the next job makes the report again.
+- **Shown in the cloud:** the study's 35 tests of its database and report pass; for every one of the 1,500 and 1,800
+  entries the divisions make up the points; the page's rows agree with a separate count by SQL, and every page check
+  passes (71 and 70). The two rankings needed smaller type to stand side by side at 1280 wide. Not on Windows.
+- **THE LAUNCHERS ON WINDOWS** (his try in DEV, begun about 16:00 at `4f569f37`): the rehearsal gave "exit codes:
+  each is checked exactly" and "14 cases, 0 wrong". So the exact codes 2 and 3 that Wine could not show are right. The
+  rest of the try was still running at 16:13.
+- **A CORRECTION:** the first real run's text report was not owed: it has been in Git since `1038648a`, with its page,
+  under names the owner begins with 20261228-. Its four numbers of the main question are those of entry 1534. A renamed
+  report is not known to the job, which then makes one again.
+- **FINGERPRINTS:** database software `93d0cf04e148`; root files `79dec36b6921`, engine and reporting as before.
+- **NEXT:** the rest of the try; the reviewer's look at `2e77e7ae`; then QA and the PRODs, on the owner's GO.
+- Next numbers: EX_334 (Claude's); entry 1541; RAT-200; task T056.
