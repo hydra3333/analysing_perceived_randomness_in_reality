@@ -34024,3 +34024,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   same way gives the mark of a report that has one. The sheet searches for it in QA and in DEV's report.
 - **The plan's counts** (21, 13, 40) come from Git, not from a plan: the plan itself decides.
 - Next numbers: EX_334 (Claude's); entry 1545; RAT-200; task T056.
+
+## 1545. THE RELEASE IS MADE AND QA IS RIGHT: PARTS A AND B DONE (28 December 2026)
+
+- **THE OWNER'S CONSOLE,** 18:19 to 18:43, whole: `exchange/Owner_R060_Release_And_QA_Console_20261228.txt`.
+- **A:** the two flags, with the fingerprints expected (root files `79dec36b6921`, installer `f091bc185ed6`; database
+  software `a2b1832987e7`, 73 files); committed alone (`db9820c4`); `RELEASE_3900X_20261228_182022`: 106 methods, DB 74
+  files, none of the owner's own.
+- **B:** installed into QA after a backup (328 s), its job clean, nothing calculated again. Then QA's own job (11:15):
+  both databases built from the release, 1,359 and 720 reports loaded and none left out, the five conditions passed;
+  the movie; the study AV (1:59), every check passed.
+- **THE MARK IS DEV'S:** the search for `d327d464...` names QA's new report (184221748) and DEV's (170848897). So the
+  same draws, rules and form in both trees; and the mark worked out beforehand was the right one.
+- **A WRONG EXPECTATION OF CLAUDE'S:** the plan said DB 21 new, 10 replaced, 43 in place; the sheet had said 21, 13, 40,
+  and to answer N to anything else. He answered Y; no harm. QA had last applied `RELEASE_3900X_20261226_142208`, not the
+  one of 00:26 that Claude had taken; from that later one Git gives exactly 21, 10 and 43, and the 2 infrastructure
+  files the plan named. Its name had not been seen before. Part C now gives both possible plans.
+- **SEEN IN PASSING, FOR HIM:** at 18:19 Git showed six reports as deleted from DEV's `DB` folder, the first real run's
+  pair (132947793) among them. They are whole in Git, his commit left them alone, and `git restore` brings them back.
+  Asked of him: moved or deleted.
+- **NEXT:** part C, the 3900X's PROD, on his GO; then D, the i5's.
+- Next numbers: EX_334 (Claude's); entry 1546; RAT-200; task T056.

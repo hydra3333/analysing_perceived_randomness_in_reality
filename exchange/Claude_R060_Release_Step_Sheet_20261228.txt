@@ -1,6 +1,6 @@
 THE STUDY AV, THE MOVIE AND THE JOB'S NEW STEPS INTO QA AND BOTH PRODs. THE STEP SHEET.
-28 December 2026. PARTS A AND B ARE AUTHORISED (the owner's "go" of 18:17, decision log entry 1544). PARTS C AND D ARE
-NOT: each needs its own GO.
+28 December 2026. PARTS A AND B ARE DONE (the owner's "go" of 18:17; decision log entries 1544 and 1545): the release is
+RELEASE_3900X_20261228_182022.zip, and QA is right. PARTS C AND D ARE NOT AUTHORISED: each needs its own GO.
 
 Each command stands at the left edge. Type them one at a time.
 
@@ -64,10 +64,16 @@ draws or its study are not DEV's: stop there and tell me.
 STOP. Open QA's report and look at it, and send me the screen of parts A and B. PROD waits for that.
 
 
-=== PART C. PROD ON THE 3900X. ITS OWN GO. About 30 minutes ===
+=== PART C. PROD ON THE 3900X. ITS OWN GO. About 25 minutes ===
 
-At the helper's first question, see that it names the release of part A and the target G:\a_p_r_i_r_PROD. Read the plan
-as in B-1.
+At the helper's first question, see that it names RELEASE_3900X_20261228_182022.zip and the target G:\a_p_r_i_r_PROD.
+READ THE PLAN before the second Y. "The engine is the same", "Calculated again: nothing", and one of these two, by the
+release that PROD last applied, which the plan names:
+
+  it last applied RELEASE_3900X_20261226_142208 (as QA had): DB 74 files: 21 new, 10 replaced, 43 already in place
+  it last applied RELEASE_3900X_20261226_002644:             DB 74 files: 21 new, 13 replaced, 40 already in place
+
+Anything else: answer N and send it to me.
 
 D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat
 cd /d G:\a_p_r_i_r_PROD
@@ -81,7 +87,8 @@ From then on your ordinary Run_Research.bat does all of it after each draw.
 
 === PART D. PROD ON THE i5. ITS OWN GO. ===
 
-Copy the release ZIP of part A, the ZIP alone, into the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer. Then, on the i5:
+Copy RELEASE_3900X_20261228_182022.zip, the ZIP alone, into the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer. Read the plan as in
+part C. Then, on the i5:
 
 E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat
 cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD
