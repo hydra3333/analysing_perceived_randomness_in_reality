@@ -1536,5 +1536,14 @@ to 1; not a chance for each number). Kept for the R-061 paper, not begun. Claude
 beyond luck in either game; blobs move whole as often as luck and as on shuffled boards (Powerball 73 of 453 steps, Oz
 Lotto 10 of 240). Not yet asked: a shape that carries on, turns or mirrors; predictors that use the whole path; the
 bending surface.
-**When:** next, as one design paper by joint turns, a short list fixed before anything is scored; before any method
-and before R-058. Status: OPEN.
+**Rolling spheres (the owner, to the reviewer, 29 December 2026; kept whole in
+`exchange/ChatGPT_R061_Rolling_Spheres_And_Proving_Experiments_20261229.md`):** a sphere rolling over a sheet with
+many fading dents; when to read it if it never stops; whether its path covers numbers drawn later; different speeds
+(perhaps ten), starts and depths. And "a bit like a 2d representation of a gravity well with multiple large masses
+"fading over time"" (the reviewer's turn 7, section B). **Consolidated** (Claude's turn 8,
+`exchange/Claude_AV_R061_One_Landscape_Joint_Turn_8_20261229.md`, entry 1556): his circles, bending surface, density
+and wells are ONE landscape, used in different ways: its height, one push, a rolling ball, a stretched board. On ten
+fair invented histories the ball does something of its own; one push mostly puts the last draw back; a line through
+four places leaves the newest arrow out.
+**When:** next: a page of balls on the sheet for his PC, invented draws only, IF HE GIVES GO; then one design paper by
+joint turns, a short list fixed before anything is scored; before any method and before R-058. Status: OPEN.

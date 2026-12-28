@@ -1,0 +1,68 @@
+FAIR INVENTED DRAWS ONLY. A trial of how these ideas behave; it says nothing of the real draws.
+D. A LINE FITTED TO THE LAST PLACES, READ ONE DRAW ON (oldest first). It is a sum of the places by these weights:
+  3 places: [-0.667  0.333  1.333]; from where it is now, the arrows by [0.667 0.333]
+  4 places: [-0.5  0.   0.5  1. ]; from where it is now, the arrows by [0.5 0.5 0. ]
+  5 places: [-0.4 -0.1  0.2  0.5  0.8]; from where it is now, the arrows by [ 0.4  0.5  0.3 -0.2]
+  6 places: [-0.333 -0.133  0.067  0.267  0.467  0.667]; from where it is now, the arrows by [ 0.333  0.467  0.4    0.133 -0.333]
+
+=== POWERBALL 7x5: 10 fair invented histories, 4480 forecasts
+A. THE SAME STEP ONCE MORE, for blobs of 3 or more that moved whole
+  a history has 69.4 chances and 89.7 numbers forecast in all; hits 17.9, by luck 17.9, one unit 3.7
+  to be likely (4 in 5) to pass a mark of .0125, blobs must carry on well enough to hit about 29
+B. AND C. THE SURFACE. In the seven: like LAST, like the flat; how often it changes the flat; of the numbers put in, how many
+   were in the last draw, and in the draw before it
+  LAST itself                                  7.00   4.59     96%     100%      18%
+  the flat arrow itself                        4.59   7.00      0%       0%       0%
+  (a push at the goal is 0.16 of a box on average)
+  one push at the goal (turn 7)                4.77   6.58     35%      66%      32%
+     the same, the last draw's dents left out  4.54   6.60     35%      36%      40%
+  (checked: with no push, and with balls on a flat sheet, every seven is the flat forecast's)
+  balls from the last draw, strength 0         4.59   7.00      0%       0%       0%
+  balls from the last draw, strength 1         4.61   6.86     13%      55%      25%
+      boxes passed over 9.4; the seven changed by halving the tick 0%, by a twentieth of a box of speed 13%
+  balls from the last draw, strength 4         4.68   5.77     76%      47%      30%
+      boxes passed over 9.3; the seven changed by halving the tick 0%, by a twentieth of a box of speed 26%
+  balls from the last draw, strength 16        3.65   3.75    100%      25%      34%
+      boxes passed over 10.6; the seven changed by halving the tick 0%, by a twentieth of a box of speed 18%
+  balls from the last draw, strength 64        3.21   3.17    100%      19%      35%
+      boxes passed over 12.7; the seven changed by halving the tick 1%, by a twentieth of a box of speed 10%
+  balls from the last draw, strength -4        3.19   4.66     95%      15%      10%
+      boxes passed over 11.2; the seven changed by halving the tick 1%, by a twentieth of a box of speed 38%
+  balls from the last draw, at rest, strength 4 6.66   4.49     97%      90%      22%
+  balls from the last draw, at rest, strength 16 3.74   3.46    100%      27%      33%
+  the seven deepest boxes (a heat map)         3.16   2.96    100%      20%      43%
+  a ball at rest in every box, strength 4      3.49   2.86    100%      26%      46%
+      of its seven, 4.48 are among the seven deepest
+  a ball at rest in every box, strength 16     3.00   2.75    100%      19%      40%
+      of its seven, 4.50 are among the seven deepest
+
+=== OZLOTTO 7x7: 10 fair invented histories, 2350 forecasts
+A. THE SAME STEP ONCE MORE, for blobs of 3 or more that moved whole
+  a history has 16.8 chances and 19.0 numbers forecast in all; hits 3.6, by luck 2.8, one unit 1.5
+  to be likely (4 in 5) to pass a mark of .0125, blobs must carry on well enough to hit about 8
+B. AND C. THE SURFACE. In the seven: like LAST, like the flat; how often it changes the flat; of the numbers put in, how many
+   were in the last draw, and in the draw before it
+  LAST itself                                  7.00   3.90     99%     100%      13%
+  the flat arrow itself                        3.90   7.00      0%       0%       0%
+  (a push at the goal is 0.15 of a box on average)
+  one push at the goal (turn 7)                4.11   6.62     33%      69%      27%
+     the same, the last draw's dents left out  3.90   6.65     30%      38%      36%
+  (checked: with no push, and with balls on a flat sheet, every seven is the flat forecast's)
+  balls from the last draw, strength 0         3.90   7.00      0%       0%       0%
+  balls from the last draw, strength 1         3.92   6.88     11%      49%      22%
+      boxes passed over 10.5; the seven changed by halving the tick 0%, by a twentieth of a box of speed 11%
+  balls from the last draw, strength 4         4.13   5.85     72%      49%      25%
+      boxes passed over 10.3; the seven changed by halving the tick 0%, by a twentieth of a box of speed 29%
+  balls from the last draw, strength 16        3.46   3.67     99%      30%      28%
+      boxes passed over 11.3; the seven changed by halving the tick 0%, by a twentieth of a box of speed 23%
+  balls from the last draw, strength 64        2.99   2.83    100%      22%      29%
+      boxes passed over 13.8; the seven changed by halving the tick 0%, by a twentieth of a box of speed 12%
+  balls from the last draw, strength -4        2.80   4.94     92%      14%       7%
+      boxes passed over 12.0; the seven changed by halving the tick 1%, by a twentieth of a box of speed 41%
+  balls from the last draw, at rest, strength 4 6.81   3.85     99%      96%      15%
+  balls from the last draw, at rest, strength 16 3.74   3.15    100%      34%      27%
+  the seven deepest boxes (a heat map)         2.90   2.59    100%      21%      38%
+  a ball at rest in every box, strength 4      3.28   2.39    100%      29%      41%
+      of its seven, 4.20 are among the seven deepest
+  a ball at rest in every box, strength 16     2.76   2.30    100%      22%      36%
+      of its seven, 4.14 are among the seven deepest

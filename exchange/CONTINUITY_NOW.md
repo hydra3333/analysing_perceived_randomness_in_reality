@@ -73,7 +73,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   on; the one check made first found nothing unusual. THE MOVIES ARE NOW A DATABASE COMMAND: `DB\DB_MOVIE.bat` makes
   `DB\DB_MOVIE.html` for both games, and `DB_BUILD.bat` calls it. NEXT, YOURS: pull and run it once in DEV; then a
   release when you want it in QA and PROD (INFRA and DB approved). NEWEST: your idea of AVERAGE VECTORS as a forecast
-  (entries 1511 to 1555): THE PROPOSAL, with the final movie, is
+  (entries 1511 to 1556): THE PROPOSAL, with the final movie, is
   `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md`; small again, inside DEV's `DB` and installed
   like the rest, at your word; the reviewer passed v0.4 on conditions and v0.5 meets them, with LOWEST kept and WORST
   added; YOU APPROVED IT ALL and gave GO for step 1, on invented draws only (entry 1519): STEP 1 IS BUILT (entry 1521;
@@ -96,9 +96,10 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   the yardstick "better than LAST?" is agreed by both AIs, built and rehearsed (entry 1552; turn 5,
   `exchange/Claude_AV_Yardstick_And_Moving_Blobs_Joint_Turn_5_20261229.md`). THE ONE LOOK AT THE REAL
   DRAWS IS DONE (entry 1554, `exchange/Claude_AV_The_One_Look_Joint_Turn_6_20261229.md`; suggestive): no better than
-  LAST beyond luck in either game, and blobs move as often as luck. R-059 IS CLOSED. NEXT: the three of us talk it
-  over; then one design paper for R-061 (shapes, other predictors, the bending surface
-  with your circles as its density, entry 1555); then R-058.
+  LAST beyond luck in either game, and blobs move as often as luck. R-059 IS CLOSED. YOU AGREED: no
+  forecasting method on the average vector (entry 1556). NEXT, YOUR WORD: GO, or not, for a page in your browser where
+  balls roll over the fading sheet, invented draws only (turn 8,
+  `exchange/Claude_AV_R061_One_Landscape_Joint_Turn_8_20261229.md`); then one design paper for R-061; then R-058.
   The incoming leads are settled (entries 1486 to 1489 and 1503; the
   lists v0.7 hold the
   result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485 and 1487): a task may copy DEV's
@@ -442,7 +443,10 @@ milestone or approval point either AI gives the owner a very brief update (compl
 or GO required), without duplication; never past an approval point without his authority. **From entry 558:** the
 two AIs may negotiate in shared discussion documents on GitHub, one turn at a time. **From entry 1036:** every paper
 put to the owner for approval carries its list of differences. **From entry 959:** simplicity first, complexity only
-where warranted, is a design criterion.
+where warranted, is a design criterion. **From entry 1556 (the owner, 29 December 2026; for all work, and for the next
+H-1):** where possible and meaningful, a small proving experiment on his PC before a large simulation; small cloud ones
+are fine; a large one only where necessary, saying why, its cost and what it would decide. It gives no leave to run
+anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 

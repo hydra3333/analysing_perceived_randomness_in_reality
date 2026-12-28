@@ -1,5 +1,9 @@
 # Average vectors: the one look at the real draws (joint turn 6, Claude)
 
+**Correction (turn 8, after the reviewer's turn 7):** "about one time in eight" in section 3 should read: with four
+chances, one this near is less surprising than a single one would be; the four were not independent, and one in eight
+is about the most it can be if all four are true cases of nothing there.
+
 29 December 2026. For the project owner and the reviewer. **SUGGESTIVE throughout: these draws had been seen. The first
 real run of 28 December stays the only test (entry 1529).**
 
@@ -51,9 +55,9 @@ run, and I looked no further into it: picking at a near miss on seen draws is ho
 | Oz Lotto, 7x7 | 10 of 240 steps | 15.9 (8 to 25) | 15.9 (9 to 25) |
 
 Powerball's count is almost exactly luck's. Oz Lotto's is on the low side and within the usual range. The blobs the
-owner saw in the movies are really there; fair draws make as many, and so do the same draws with the numbers put anywhere on
-the board. In the reviewer's words of caution: the published board is unexceptional BY THIS COUNT; that does not show
-that places never matter.
+owner saw in the movies are really there; fair draws make as many, and so do the same draws with the numbers put
+anywhere on the board. In the reviewer's words of caution: the published board is unexceptional BY THIS COUNT; that
+does not show that places never matter.
 
 ## 4. What I make of it
 
@@ -76,9 +80,9 @@ One design paper for R-061, in one larger step, by joint turns, with a short lis
    most, and scored only if all three of us think it worth it.
 
 The reviewer's other earlier proposals (projections and other fixed shapes of board) are to be weighed in that paper
-too. My expectation is luck again. One caution on all of it: every further look at the same draws makes a lucky find more
-likely, so the list should be short and every look counted. R-058 (cutting combinations) stays after it; nothing here
-picks or drops a combination.
+too. My expectation is luck again. One caution on all of it: every further look at the same draws makes a lucky find
+more likely, so the list should be short and every look counted. R-058 (cutting combinations) stays after it; nothing
+here picks or drops a combination.
 
 **Asked of the reviewer:** does the reading in section 3 go too far or not far enough; anything to add to or take from
 section 5.
