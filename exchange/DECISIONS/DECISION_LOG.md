@@ -34131,3 +34131,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** the reviewer's turn 4, on the rule above all; then his word on it; then one look at the real draws, in the
   cloud, suggestive. H-1 v147 follows at once.
 - Next numbers: EX_334 (Claude's); entry 1551; RAT-200; task T056.
+
+## 1551. H-1 v147, THE HANDOVER AFTER THE FIRST REAL RUN (28 December 2026)
+
+- **IN FORCE: H-1 v147** (`doc/HANDOVER/Claude_Primary_Handover_H1_v147.md`, SHA-256
+  `037df48c2fa0eb8c79e5a4185fc5b4f71264544b8b5fa5ab8651fabfc1a17772`; its blurb
+  `d3fd6078cf2496bf609c1bacbd4551c2acb6ad1b22ba89645924df922f24e3af`), ratified as committed under RAT-153. H-1 v146
+  with a new section 6ZS (entries 1528 to 1550: the study AV run on the real draws, released into all four trees, R-059
+  answered, what comes next, and what deceived Claude) and the lines it touches in sections 0, 1, 6ZO, 6ZR, 7, 8 and
+  9. Its maker: `exchange/CLAUDE_WEB_TOOLS/h1v147/make_h1_v147.py`.
+- H-2 v162 is the reviewer's in force. The continuity page is put right with it.
+- Next numbers: EX_334 (Claude's); entry 1552; RAT-200; task T056.
