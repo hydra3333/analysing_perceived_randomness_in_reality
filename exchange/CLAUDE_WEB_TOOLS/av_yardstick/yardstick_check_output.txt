@@ -5,6 +5,8 @@ PASS  a known swap: keeps 5, 1 of the 2 repeaters among them; 2 new, 1 right: ex
 PASS     and against LAST: 1 newcomer hit less 1 repeater left out is 0
 PASS  the variance with 3 repeating is that of all 35 ways to draw it, written out; the mean is 0
 PASS  the variance with 5 repeating is that of all 126 ways to draw it, written out; the mean is 0
+PASS  fair histories 301 to 1299 are taken; one missing, one twice, one in another's place, 302 to 1300, one without a figure, and none at all are refused
+PASS  all 7 repeating: a combination that is not LAST has no score either, so the two are counted apart
 PASS  a whole fair history, 500 combinations: gain on LAST = luck's part of swapping + (a) + (b)
 PASS     and = newcomers hit less repeaters left out
 PASS  the whole grid twice over leaves the crowd's score as it was

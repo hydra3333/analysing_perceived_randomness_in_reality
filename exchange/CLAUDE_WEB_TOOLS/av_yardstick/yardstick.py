@@ -31,6 +31,7 @@ import av_walk
 NOTHING = 1e-9                                   # a variance below this is none
 BOARDS = {'POWERBALL': (7, 5), 'OZLOTTO': (7, 7)}     # rows, columns
 BLOB, SHUFFLES = 3, 999
+HISTORIES = range(301, 1300)                     # the fair histories that a history is laid beside: these 999, each once
 TOUCH = np.zeros((3, 3, 3), dtype=int)
 TOUCH[1] = 1                                     # neighbours within a draw, diagonals too, never between draws
 
@@ -129,6 +130,11 @@ def references(folder: Path, name: str) -> np.ndarray:
     return np.array(sorted([float(part) for part in row] for row in rows)).reshape(-1, 4)
 
 
+def fit(kept: np.ndarray) -> bool:
+    """Whether these are the 999 fair histories, each once, and every figure a number."""
+    return sorted(kept[:, 0]) == list(HISTORIES) and bool(np.isfinite(kept).all())
+
+
 def make_references(first: int, last: int, folder: Path) -> None:
     """Make those that are not there yet."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -155,7 +161,7 @@ def lay_beside(name: str, mains: list, more: list, folder: Path) -> None:
     """Print a history's answers, and what stands behind them, beside the fair ones."""
     game, kept = av_games.GAMES[name], references(folder, name)
     many = len(kept)
-    assert np.isfinite(kept).all() and many, 'a fair history without a score: settle that before comparing'
+    assert fit(kept), 'the fair histories are not 301 to 1299, each once, with every figure: settle that before comparing'
     found = measure(game, mains, more)
     settings = av_rules.settings(game.numbers)
     print(f'\n=== {name}: {len(mains) - av_games.FIRST_TARGET_PLACE} targets, {len(settings)} combinations; {many} fair histories, '
@@ -164,7 +170,8 @@ def lay_beside(name: str, mains: list, more: list, folder: Path) -> None:
         print('1. THE CROWD has no score: no comparison')
     else:
         reached = int((np.abs(kept[:, 1]) >= abs(found['crowd']) - NOTHING).sum())
-        print(f'1. THE CROWD, all the TOPs\' average: choice score {found["crowd"]:+.2f}; chance {chance(reached, many)}, either way; mark .025')
+        print(f'1. THE CROWD, all the TOPs\' average: choice score {found["crowd"]:+.2f}; '
+              f'chance {chance(reached, many)}, either way; mark .025')
         tell(found['behind']['crowd'], 0)
     reached = int((kept[:, 2] >= found['best'] - NOTHING).sum())
     leaders = np.flatnonzero(found['single'] >= found['best'] - NOTHING)
@@ -172,9 +179,10 @@ def lay_beside(name: str, mains: list, more: list, folder: Path) -> None:
     for at in leaders:
         print(f'   {settings[at].key}')
         tell(found['behind']['one'], at)
-    print(f'   combinations with no score, being LAST at every draw: {int(np.isnan(found["single"]).sum())}')
-    print(f'3. BLOBS THAT MOVE (described, no test): seen in {found["blobs"]} of {len(mains) - 1} steps; fair histories {kept[:, 3].mean():.1f} on '
-          f'average, 95 in 100 between {np.quantile(kept[:, 3], .025):.0f} and {np.quantile(kept[:, 3], .975):.0f}; '
+    print(f'   combinations with no score (zero variance): {int(np.isnan(found["single"]).sum())}; the same as LAST at every draw: '
+          f'{int((found["behind"]["one"][1]["draws changed"] == 0).sum())}')
+    print(f'3. BLOBS THAT MOVE (described, no test): seen in {found["blobs"]} of {len(mains) - 1} steps; fair histories '
+          f'{kept[:, 3].mean():.1f} on average, 95 in 100 between {np.quantile(kept[:, 3], .025):.0f} and {np.quantile(kept[:, 3], .975):.0f}; '
           f'{int((kept[:, 3] >= found["blobs"]).sum())} of {many} have as many or more')
     rng = np.random.default_rng(20261229)
     boxes = np.array([sightings(name, mains, rng.permutation(game.numbers)) for _ in range(SHUFFLES)])
@@ -244,6 +252,16 @@ def check() -> None:
         said = parts(weights, marks([[*range(r), *range(7, 14 - r)]], 11), small)[2][0]
         passed(f'the variance with {r} repeating is that of all {len(every)} ways to draw it, written out; the mean is 0',
                np.isclose(np.var(every), said) and abs(np.mean(every)) < 1e-9)
+    whole = np.array([[number, 0., 1., 9.] for number in HISTORIES])
+    wrong = [whole[1:], np.concatenate([whole, whole[:1]]), np.concatenate([whole[1:], whole[1:2]]), whole + [1, 0, 0, 0], whole.copy(),
+             whole[:0]]
+    wrong[4][5, 2] = np.nan
+    passed('fair histories 301 to 1299 are taken; one missing, one twice, one in another\'s place, 302 to 1300, one without a figure, '
+           'and none at all are refused', fit(whole) and not any(fit(rows) for rows in wrong))
+    drawn = marks([range(7)], 35)
+    passed('all 7 repeating: a combination that is not LAST has no score either, so the two are counted apart',
+           parts(swap[:, None].astype(float), drawn, last)[2][0] < NOTHING
+           and raw(swap[:, None].astype(float), drawn, last)['draws changed'][0] == 1)
     game = av_games.GAMES['POWERBALL']
     chosen, drawn, last = forecasts(game, *av_invented.history(game, 1))
     (right, new, variance), plain = parts(chosen, drawn, last), raw(chosen, drawn, last)

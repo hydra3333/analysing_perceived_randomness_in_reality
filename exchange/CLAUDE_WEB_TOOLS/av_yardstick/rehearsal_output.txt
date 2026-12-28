@@ -8,7 +8,7 @@ A REHEARSAL on fair invented history 1300. No real draw.
    4x9_DRAWN_X3_STOPS
    (a) the right repeaters: +6.9 hits beyond luck; (b) the right newcomers: +50.5; together +57.3, one unit being 18.1
    (c) against LAST: +76.0 hits (679.0 in all), of which +18.7 is luck's part of swapping and +57.3 the choice; 1519 numbers swapped, on 445 draws
-   combinations with no score, being LAST at every draw: 2
+   combinations with no score (zero variance): 2; the same as LAST at every draw: 2
 3. BLOBS THAT MOVE (described, no test): seen in 67 of 453 steps; fair histories 73.6 on average, 95 in 100 between 56 and 92; 766 of 999 have as many or more
    the same draws on 999 boards with the numbers shuffled: 74.0 on average, 95 in 100 between 57 and 92; 801 have as many or more
 
@@ -20,6 +20,6 @@ A REHEARSAL on fair invented history 1300. No real draw.
    24x2_FAR_X1_COMES_BACK
    (a) the right repeaters: +0.3 hits beyond luck; (b) the right newcomers: +36.0; together +36.2, one unit being 13.2
    (c) against LAST: +43.0 hits (282.0 in all), of which +6.8 is luck's part of swapping and +36.2 the choice; 1229 numbers swapped, on 235 draws
-   combinations with no score, being LAST at every draw: 0
+   combinations with no score (zero variance): 0; the same as LAST at every draw: 0
 3. BLOBS THAT MOVE (described, no test): seen in 20 of 240 steps; fair histories 15.9 on average, 95 in 100 between 8 and 25; 187 of 999 have as many or more
    the same draws on 999 boards with the numbers shuffled: 16.0 on average, 95 in 100 between 8 and 25; 207 have as many or more
