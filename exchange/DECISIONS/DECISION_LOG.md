@@ -34045,3 +34045,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Asked of him: moved or deleted.
 - **NEXT:** part C, the 3900X's PROD, on his GO; then D, the i5's.
 - Next numbers: EX_334 (Claude's); entry 1546; RAT-200; task T056.
+
+## 1546. THE 3900X'S PROD HAS IT: PART C DONE; DEV'S FOLDER TIDIED (28 December 2026)
+
+- **HIS CONSOLE,** 19:21 to 19:46, whole: `exchange/Owner_R060_PROD_3900X_Console_20261228.txt`. His GO for part C
+  was his Y to the install, at the plan the sheet gives.
+- **The install:** the plan as in QA (it last applied `RELEASE_3900X_20261226_142208`; DB 21 new, 10 replaced, 43 in
+  place; 2 infrastructure files; the engine the same); a backup first (352 s); its job clean, nothing calculated again.
+- **PROD's own job (11:20):** both databases built from the release, 1,359 and 720 reports loaded and none left out, the
+  five conditions passed; the movie; the study AV (1:57), every check passed. **The mark `d327d464...` is in its new
+  report (194538084): the same draws, rules and form as DEV and QA.**
+- **DEV'S FOLDER:** he had deleted six kept reports in a clean-up. The first real run's pair (132947793) is back
+  from Git; the four of the invented histories are out of the tree (`0e91d850`) and stay in Git's history. In Claude's
+  clone the pair has the bytes it had before.
+- **NEXT:** part D, the i5's PROD, on his GO. Then the findings (R-059, then R-058), with both AIs.
+- Next numbers: EX_334 (Claude's); entry 1547; RAT-200; task T056.
