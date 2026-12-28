@@ -116,33 +116,40 @@ const fs = require('fs');
     }
     await p.locator('#apart .pick').nth(9).click();
     ok(`${fact.game}: pressing a square shows that combination: ${await text('where7')}`, (await text('result')).startsWith(await text('where7')));
-    // part 11: every selection by both scores, whole, against SQL's own ranking; then the first 50, and with those level
+    // part 11: every selection by both scores, whole, against SQL's own ranking; then the first 100, and with those level; and under each, the same entries with their sevens for the next draw
     const lines = id => p.evaluate(id => [...document.querySelectorAll(`#${id} tr`)].slice(1).map(tr => [...tr.cells].map((td, i) =>
-      i === 1 || i === 2 ? td.innerText : +td.innerText)), id);
-    ok(`${fact.game}: the first shown are the first 50 of TOP and both WORSTs together`, await p.inputValue('#ranked') === 'TOP COST DENSITY'
-       && await p.inputValue('#howmany') === 'FIRST' && (await lines('bypointstable')).length === 50);
+      i === 1 || i === 2 || i === 5 ? td.innerText : +td.innerText)), id);
+    ok(`${fact.game}: the first shown are the first 100 of TOP and both WORSTs together`, await p.inputValue('#ranked') === 'TOP COST DENSITY'
+       && await p.inputValue('#howmany') === 'FIRST' && (await lines('bypointstable')).length === 100);
     const options = await p.locator('#ranked option').evaluateAll(list => list.map(one => one.value));
     ok(`${fact.game}: the choices: ${options.join(', ')}`, same(options, Object.keys(fact.rankings)));
     let wrong = 0, compared = 0, cut = 0, whole = 0;
     for (const [kinds, by] of Object.entries(fact.rankings)) {
       await p.selectOption('#ranked', kinds);
       for (const [score, column] of [['points', 3], ['hits', 4]]) {
-        const id = score === 'points' ? 'bypointstable' : 'byhitstable', rows = by[score], last = rows[49][column];
+        const id = `by${score}table`, coming = `next${score}table`, rows = by[score], last = rows[99][column];
         const level = rows.filter(one => one[column] >= last).length;
-        for (const [how, many] of [['ALL', rows.length], ['TIES', level], ['FIRST', 50]]) {
+        for (const [how, many] of [['ALL', rows.length], ['TIES', level], ['FIRST', 100]]) {
           await p.selectOption('#howmany', how);
           const shown = await lines(id), said = await p.locator(`#${id} p`).innerText();
           compared += shown.length;
-          if (!same(shown, rows.slice(0, many))) wrong++;
-          const told = how === 'FIRST' && level > 50;
-          if (told !== /stops in the middle of a tie/.test(said) || (told && !said.includes(`: ${level - 50} more with ${last} ${score}`))) wrong++;
+          if (!same(shown, rows.slice(0, many).map(one => one.slice(0, 5)))) wrong++;
+          if (!same(await lines(coming), rows.slice(0, many))) wrong++;
+          const names = { 'TOP': 'TOP', 'WORST by cost': 'COST', 'WORST by density': 'DENSITY' }, at = score === 'points' ? 3 : 4;
+          for (const name of Object.keys(names).filter(name => kinds.split(' ').includes(names[name]))) {
+            const all = rows.filter(one => one[1] === name), held = rows.slice(0, many).filter(one => one[1] === name).length;
+            const average = (all.reduce((sum, one) => sum + one[at], 0) / all.length).toFixed(1);
+            if (!said.includes(`${held.toLocaleString('en-AU')} ${name}`) || !said.includes(`${name} ${average}`)) wrong++;
+          }
+          const told = how === 'FIRST' && level > 100;
+          if (told !== /stops in the middle of a tie/.test(said) || (told && !said.includes(`: ${level - 100} more with ${last} ${score}`))) wrong++;
           if (!said.startsWith(`${many.toLocaleString('en-AU')} of ${rows.length.toLocaleString('en-AU')} entries`)) wrong++;
           told ? cut++ : whole++;
         }
       }
     }
-    ok(`${fact.game}: the rankings: ${options.length} selections by both scores, all, the first 50, and with those level: ${compared.toLocaleString()} rows are `
-       + `SQL's, in its order and places; the cut of a tie is said ${cut} times and needed as often; ${wrong} wrong`, !wrong && cut > 0 && whole > 0);
+    ok(`${fact.game}: the rankings: ${options.length} selections by both scores, all, the first 100, and with those level: ${compared.toLocaleString()} rows are `
+       + `SQL's, in its order and places; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said ${cut} times and needed as often; ${wrong} wrong`, !wrong && cut > 0 && whole > 0);
     await p.selectOption('#ranked', 'TOP COST DENSITY'); await p.selectOption('#howmany', 'ALL');
     for (const kind of ['TOP', 'COST']) {
       const entry = p.locator(`#byhitstable .entry[data-kind="${kind}"]`).nth(3), key = await entry.innerText();
@@ -150,8 +157,10 @@ const fs = require('fs');
       ok(`${fact.game}: pressing a ${kind} entry shows ${key}`, await text('where7') === key && (await text('worst')).includes(key));
     }
     await p.selectOption('#howmany', 'FIRST');
-    const tops = await p.evaluate(() => ['bypointstable', 'byhitstable'].map(id => $(id).getBoundingClientRect().top));
-    ok(`${fact.game}: the two rankings stand side by side, 1280 wide`, tops[0] === tops[1]);
+    const tops = await p.evaluate(() => ['bypointstable', 'byhitstable', 'nextpointstable', 'nexthitstable'].map(id => $(id).getBoundingClientRect().top));
+    ok(`${fact.game}: the two rankings stand side by side, 1280 wide, and so do the sevens for the next draw`, tops[0] === tops[1] && tops[2] === tops[3]);
+    ok(`${fact.game}: under them: ${await text('nexthead')}`, await text('nexthead') === `What they give for draw ${fact.last + 1}, not yet drawn`
+       && (await text('nextnote')).includes(`from the draws up to ${fact.last} and nothing later`) && /invented, so that draw will never come/.test(await text('nextnote')) === (fact.kind === 'INVENTED'));
     const words = (await p.locator('body').innerText()).replace(/\s+/g, ' ');
     ok(`${fact.game}: each follower's rule stands beside its result, ties and all`, (words.match(/the first in the published order \(this study's fixed list of combinations, not the order the balls came out\)\. It earned only what that one got on this ONE draw/g) || []).length === 2);
     ok(`${fact.game}: nothing undefined or NaN is shown`, !/undefined|NaN|null/.test(words.replace(/NULL/g, '')));

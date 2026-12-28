@@ -5,7 +5,7 @@ rem Usage: AV_RUN.bat INVENTED [a number from 1 to 9999] ^| REAL   [--game POWER
 rem                   [--worst assignment ^| density ^| off]
 rem INVENTED runs it on one invented fair history of each game, which is pure chance: to see how it all looks.
 rem REAL runs it on the drawn history, read from the results database of each game that goes furthest; it changes none.
-rem That database must be built from exactly the results this tree accepts now: run DB_BUILD.bat BOTH first.
+rem That database must be built from exactly the results this tree accepts now: run DB_BUILD.bat BOTH, in DB, first.
 rem Each makes a NEW database for each game in the DB folder, AV_..., and the report there:
 rem AV_REPORT_INVENTED.html, or AV_REPORT_REAL_... with a name of its own each time, and the same in short as .txt.
 rem Nothing is written in this folder.

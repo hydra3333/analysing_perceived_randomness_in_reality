@@ -299,3 +299,19 @@ GROUP BY wst_cmb_id, wst_target, wst_rule
 HAVING count(dwn_number) <> wst_hits OR count(sco_number) <> wst_supplementaries
     OR count(DISTINCT substr(wst_seven, p.column1, 2)) <> 7
     OR sum(instr(fct_seven, substr(wst_seven, p.column1, 2)) > 0) > 0;
+
+-- CHECK every_setting_has_its_sevens_for_the_next_draw
+--   Must return no rows. A row is a setting without its TOP, or its WORSTs if WORST was made, for the next draw; one
+--   that should not be there; one that is not seven different numbers of the game; or a WORST with a number of its TOP.
+WITH made (selection) AS (
+        SELECT 'TOP' UNION ALL SELECT column1 FROM (VALUES ('COST'), ('DENSITY'))
+        WHERE (SELECT run_worst FROM run) <> 'OFF'),
+    held (id, kind, number) AS (
+        SELECT nxt_cmb_id, nxt_selection, box_number FROM next_forecast JOIN combination ON cmb_id = nxt_cmb_id
+            JOIN box ON box_lay_id = cmb_lay_id AND instr(nxt_seven, printf('%02d', box_number)) > 0)
+SELECT cmb_id AS chk_setting, selection AS chk_selection, nxt_cmb_id AS chk_found, nxt_seven AS chk_seven
+FROM (combination CROSS JOIN made) FULL JOIN next_forecast ON nxt_cmb_id = cmb_id AND nxt_selection = selection
+WHERE nxt_seven IS NULL OR cmb_id IS NULL OR length(nxt_seven) <> 20
+    OR (SELECT count(*) FROM held WHERE id = cmb_id AND kind = selection) <> 7
+    OR (selection <> 'TOP' AND EXISTS (SELECT 1 FROM held a JOIN held b ON b.id = a.id AND b.number = a.number
+                                       WHERE a.id = cmb_id AND a.kind = 'TOP' AND b.kind = selection));

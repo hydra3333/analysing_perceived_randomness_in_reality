@@ -83,7 +83,8 @@ FAULTS = {
                                                          "'COST'",
     'worst_shares_nothing_with_the_forecast_and_is_scored_like_it':
         'UPDATE worst SET wst_seven = (SELECT fct_seven FROM forecast WHERE fct_cmb_id = wst_cmb_id AND fct_target = wst_target) '
-        'WHERE wst_cmb_id = 1 AND wst_target = 1160'}
+        'WHERE wst_cmb_id = 1 AND wst_target = 1160',
+    'every_setting_has_its_sevens_for_the_next_draw': "DELETE FROM next_forecast WHERE nxt_cmb_id = 1 AND nxt_selection = 'COST'"}
 
 
 # Faults the reviewer planted that every check let by (27 December 2026), and more of their kind: (the check that must find
@@ -107,7 +108,12 @@ LET_BY = (
     ('chances_are_counted_from_the_invented_histories', "UPDATE luck SET luk_times = luk_times - 1 WHERE luk_total = 'best_points' AND "
                                                         "luk_value = 60"),
     ('chances_are_counted_from_the_invented_histories', "DELETE FROM luck WHERE luk_total = 'last_hits'"),
-    ('the_run_is_the_study', 'DELETE FROM combination WHERE cmb_id = 499'))
+    ('the_run_is_the_study', 'DELETE FROM combination WHERE cmb_id = 499'),
+    ('every_setting_has_its_sevens_for_the_next_draw', "UPDATE next_forecast SET nxt_seven = '01 02 03 04 05 06 06' WHERE nxt_cmb_id = 1"),
+    ('every_setting_has_its_sevens_for_the_next_draw', "UPDATE next_forecast SET nxt_seven = '01 02 03 04 05 06 60' WHERE nxt_cmb_id = 1"),
+    ('every_setting_has_its_sevens_for_the_next_draw',
+     "UPDATE next_forecast SET nxt_seven = (SELECT nxt_seven FROM next_forecast WHERE nxt_cmb_id = 1 AND nxt_selection = 'TOP') WHERE "
+     "nxt_cmb_id = 1 AND nxt_selection = 'DENSITY'"))
 
 
 def made(folder: Path, game_id: str = 'POWERBALL', worst: str = 'COST') -> Path:
@@ -220,6 +226,55 @@ class TheChecks(OneDatabase):
             self.assertIn('Not made in this run', av_report.text_of_report([av_report.facts_of(next(Path(folder).glob('*.sqlite')))]))
 
 
+class TheNextDraw(OneDatabase):
+
+    def test_what_is_given_for_the_next_draw_is_what_a_run_with_that_draw_in_it_forecasts(self):
+        """So it comes from the draws up to the last one and nothing later, by the same calculation, TOP and both WORSTs."""
+        for name, path in (('POWERBALL', self.powerball), ('OZLOTTO', self.ozlotto)):
+            game = af.SHORT[name]
+            longer = game.through(game.last + 1)
+            with tempfile.TemporaryDirectory() as folder, mock.patch.object(av_chance, 'read', af.stand_in_chance):
+                later = av_database.make(af.source(longer), Path(folder), 'COST', say=lambda line: None)
+                with contextlib.closing(sqlite3.connect(path)) as short, contextlib.closing(sqlite3.connect(later)) as whole:
+                    draws = 'SELECT * FROM drawn WHERE dwn_drw_number <= ? ORDER BY 1, 2'
+                    self.assertEqual(short.execute(draws, (game.last,)).fetchall(), whole.execute(draws, (game.last,)).fetchall())
+                    given = short.execute('SELECT * FROM next_forecast ORDER BY 1, 2').fetchall()
+                    came = whole.execute("SELECT fct_cmb_id, 'TOP', fct_seven FROM forecast WHERE fct_target = ?1 UNION ALL SELECT "
+                                         'wst_cmb_id, wst_rule, wst_seven FROM worst WHERE wst_target = ?1 ORDER BY 1, 2',
+                                         (longer.last,)).fetchall()
+            self.assertEqual((len(given), given), (3 * (500 if name == 'POWERBALL' else 600), came))
+
+    def test_the_text_ranks_the_first_100_as_the_view_does_and_gives_their_sevens(self):
+        facts = av_report.facts_of(self.powerball)
+        words = av_report.text_of_report([facts])
+        ninth, tenth = words.index('9. THE FINAL RANKINGS'), words.index('10. WHAT THEY GIVE')
+        with contextlib.closing(sqlite3.connect(self.powerball)) as database:
+            for score, other in (('points', 'hits'), ('hits', 'points')):
+                rows = database.execute(f'SELECT place_by_{score}, selection, cmb_key, points, hits, next_seven, next_draw FROM v_ranking '
+                                        f"ORDER BY {score} DESC, {other} DESC, cmb_id, instr('TOP COST DENSITY', selection)").fetchall()
+                self.assertEqual((len(rows), rows[0][0], rows[0][6]), (1500, 1, facts['run']['run_last_draw'] + 1))
+                title = f'POWERBALL, BY {score.upper()}'
+                for part, columns in ((words[ninth:tenth], 5), (words[tenth:], 6)):
+                    lines = part[part.index(title):].split('\n')[3:103]
+                    due = [[f'{row[0]:,}', *av_report.SELECTIONS[row[1]].split(), *map(str, row[2:5]), *row[5].split()][
+                        :None if columns == 6 else -7] for row in rows[:100]]
+                    self.assertEqual([line.split() for line in lines], due, title)
+                level = sum(row[3 if score == 'points' else 4] == rows[99][3 if score == 'points' else 4] for row in rows[100:])
+                said = av_report.ranking_words(facts, score)
+                self.assertEqual(f'{level:,} more with' in said, level > 0)
+                top = [row[3 if score == 'points' else 4] for row in rows if row[1] == 'TOP']
+                self.assertIn(f'TOP {sum(top) / len(top):.1f}', said)
+        self.assertIn('This history is invented, so that draw will never come', ' '.join(words.split()))
+
+    def test_without_worst_the_tops_alone_are_ranked_and_forecast(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = made(Path(folder), worst=av_database.OFF)
+            facts = av_report.facts_of(path)
+            page, _ = av_report.make([path], Path(folder), 'INVENTED')
+            self.assertGreater(page.stat().st_size, 0)
+        self.assertEqual((facts['final']['entries'], {row['selection'] for row in facts['final']['points']['rows']}), (500, {'TOP'}))
+
+
 class TheReport(OneDatabase):
 
     def test_the_page_and_the_text_are_whole_say_what_they_are_of_and_the_text_holds_no_drawn_seven(self):
@@ -232,7 +287,8 @@ class TheReport(OneDatabase):
         self.assertEqual([len(line) for line in words.split('\r\n') if len(line) > av_report.WIDTH and 'DB_QUERY' not in line], [])
         with contextlib.closing(sqlite3.connect(self.powerball)) as database:
             sevens = {row[0] for row in database.execute('SELECT fct_seven FROM forecast UNION SELECT wst_seven FROM worst')}
-        self.assertFalse(sevens & set(re.findall(r'(?=((?:\d\d ){6}\d\d))', words)))
+        before = words[:words.index('10. WHAT THEY GIVE FOR THE NEXT DRAW')]
+        self.assertFalse(sevens & set(re.findall(r'(?=((?:\d\d ){6}\d\d))', before)))
         for rule in av_report.FOLLOWER_NAMES:
             self.assertEqual(' '.join(words.split()).count(av_report.follower_rule(rule)), 2, 'beside each result')
         self.assertEqual([path.name for path in self.folder.glob('*.writing')], [])
@@ -335,7 +391,7 @@ class TheCommand(DatabaseCase):
         self.path.unlink()
         self.path = further
         self.refused(f"this tree's results go to draw {last + 1}, but its results database that goes furthest, {further.name}, only "
-                     f'to {last}. Run DB_BUILD.bat POWERBALL first', last + 1)
+                     f'to {last}. Run DB_BUILD.bat POWERBALL in the DB folder first', last + 1)
         self.refused(f"{further.name} goes to draw {last}, but this tree's accepted results only to {last - 1}. One of the two is not "
                      f'what it should be', last - 1)
         self.refused(f'was built from other results than this tree accepts now, though both end at draw {last}', last, 'b' * 64)

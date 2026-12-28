@@ -241,6 +241,18 @@ CREATE TABLE worst (
     PRIMARY KEY (wst_cmb_id, wst_target, wst_rule)
 ) STRICT, WITHOUT ROWID;
 
+-- next_forecast: the seven a setting gives for the draw after the last one used, which is not drawn yet, so it has no
+--     score. It is worked out from the draws used and nothing later
+--   nxt_cmb_id: the setting
+--   nxt_selection: TOP, its forecast; or COST or DENSITY, its WORST by that rule, if WORST was made
+--   nxt_seven: the seven numbers, the lowest first
+CREATE TABLE next_forecast (
+    nxt_cmb_id INTEGER NOT NULL REFERENCES combination,
+    nxt_selection TEXT NOT NULL CHECK (nxt_selection IN ('TOP', 'COST', 'DENSITY')),
+    nxt_seven TEXT NOT NULL,
+    PRIMARY KEY (nxt_cmb_id, nxt_selection)
+) STRICT, WITHOUT ROWID;
+
 -- follower_choice: which setting a make-believe follower took for a draw, by the scores BEFORE that draw alone
 --   fol_rule: FOLLOW_HITS, the most hits so far; or FOLLOW_POINTS, the most points so far
 --   fol_target: the draw it was taken for
@@ -681,3 +693,23 @@ SELECT cmb_key, cmb_motion, cmb_lay_id, cmb_pairing, cmb_arrows, cmb_edge, hits,
     rank() OVER (ORDER BY hits DESC) AS place_by_hits, rank() OVER (ORDER BY points DESC) AS place_by_points
 FROM combination JOIN (SELECT fct_cmb_id, sum(fct_hits) AS hits, sum(fct_points) AS points,
                            sum(fct_division > 0) AS prizes FROM forecast GROUP BY fct_cmb_id) ON fct_cmb_id = cmb_id;
+
+-- v_ranking: a setting's TOP or one of its WORSTs at the end, each an entry of its own, ranked with all the others; and
+--     what it gives for the next draw. Those with the same total share a place
+--   cmb_id: the setting's number, its place in the published order
+--   cmb_key: the setting
+--   selection: TOP; or COST or DENSITY, WORST by that rule
+--   points: its prize points over all the draws
+--   hits: its main numbers right over all the draws
+--   place_by_points: its place among all the entries by points
+--   place_by_hits: its place among all the entries by hits
+--   next_draw: the draw after the last one used, not drawn yet
+--   next_seven: the seven it gives for that draw, the lowest first
+CREATE VIEW v_ranking AS
+WITH entry (id, kind, hits, points) AS (
+        SELECT fct_cmb_id, 'TOP', sum(fct_hits), sum(fct_points) FROM forecast GROUP BY fct_cmb_id
+        UNION ALL SELECT wst_cmb_id, wst_rule, sum(wst_hits), sum(wst_points) FROM worst GROUP BY wst_cmb_id, wst_rule)
+SELECT cmb_id, cmb_key, kind AS selection, points, hits, rank() OVER (ORDER BY points DESC) AS place_by_points,
+    rank() OVER (ORDER BY hits DESC) AS place_by_hits, (SELECT run_last_draw + 1 FROM run) AS next_draw,
+    nxt_seven AS next_seven
+FROM entry JOIN combination ON cmb_id = id LEFT JOIN next_forecast ON nxt_cmb_id = id AND nxt_selection = kind;

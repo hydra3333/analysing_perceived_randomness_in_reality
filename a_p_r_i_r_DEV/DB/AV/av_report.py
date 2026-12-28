@@ -3,10 +3,11 @@
 What this file is for
     make() reads the finished databases of a run, READ-ONLY, and writes two files in the DB folder: a page, which holds
     everything of every forecast, so that any combination and draw can be looked at step by step; and a text, the
-    findings, rules, settings and times in words, with no drawn number in it, which can be kept as the evidence of a
-    run. Both say everywhere whether the draws are REAL or INVENTED. AV_REPORT_INVENTED.html and .txt are made afresh
-    each time. A real run's have its last draws and its last database's stamp in their names, for example
-    AV_REPORT_REAL_POWERBALL_d1597_OZLOTTO_d1714_20261228_090000000.html, so that no run replaces another's.
+    findings, rules, settings and times in words and the final rankings, which can be kept as the evidence of a run.
+    Both say everywhere whether the draws are REAL or INVENTED. AV_REPORT_INVENTED.html and .txt are made afresh each
+    time. A real run's have its last draws and its last database's stamp in their names, for example
+    AV_REPORT_REAL_POWERBALL_d1597_OZLOTTO_d1714_20261228_090000000.html, so a new run gets a name of its own. Only a
+    report made again from the very same databases would have the same one.
     What is said of the one main question follows from the numbers by the rule fixed before any real draw was used:
     verdict(), with both games' counts, chances, limits and outcomes beside it. Every other result stands beside its own
     luck and raises no claim, and every one that is counted is listed.
@@ -29,6 +30,7 @@ import base64
 import json
 import sqlite3
 import textwrap
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -67,6 +69,9 @@ TOTAL_NAMES = {
     **{f'worst_{rule}_{score}_{end}': f'WORST by {rule}: the {word} {score}' for rule in ('cost', 'density')
        for score in ('hits', 'points') for end, word in (('low', 'fewest'), ('high', 'most'))}}
 ONE_IN_TWENTY = av_database.ONE_IN_TWENTY
+# The final rankings: how many entries are shown; what each selection is called, in the order that settles last ties.
+RANKED = 100
+SELECTIONS = {av_database.TOP: 'TOP', av_rules.BY_COST: 'WORST by cost', av_rules.BY_DENSITY: 'WORST by density'}
 
 
 class NotReported(Exception):
@@ -130,7 +135,7 @@ def facts_of(path: Path) -> dict:
             'worst_alike': _worst_alike(database) if run['run_worst'] != av_database.OFF else None,
             'worst_ties': _dicts(database, 'SELECT wst_rule, 100.0 * avg(wst_was_equal) AS equal_in_100, 100.0 * '
                                            'avg(wst_by_number) AS by_number_in_100 FROM worst GROUP BY wst_rule'),
-            'where_most': _where_most(database),
+            'where_most': _where_most(database), 'final': _final_rankings(database),
             'centre': _dicts(database, 'SELECT centre_look.* FROM centre_look JOIN layout ON lay_id = clk_lay_id ORDER '
                                        'BY lay_place, clk_direction')}
     except (sqlite3.Error, IndexError, KeyError) as fault:
@@ -194,6 +199,21 @@ def _worst_alike(database) -> float:
         "SELECT avg((SELECT count(*) FROM (VALUES (1), (4), (7), (10), (13), (16), (19)) p WHERE instr(d.wst_seven, "
         "substr(c.wst_seven, p.column1, 2)) > 0)) FROM worst c JOIN worst d ON d.wst_cmb_id = c.wst_cmb_id AND "
         "d.wst_target = c.wst_target AND d.wst_rule = 'DENSITY' WHERE c.wst_rule = 'COST'").fetchone()[0]
+
+
+def _final_rankings(database) -> dict:
+    """Every TOP and WORST ranked together at the end: {score: {'rows': the first RANKED entries, 'left_out': how many
+    more are level with the last of them}, 'entries': how many there are, 'averages': [a row for each selection]}."""
+    order = ' '.join(SELECTIONS)
+    found = {'entries': 0, 'averages': _dicts(database, 'SELECT selection, avg(points) AS points, avg(hits) AS hits '
+                                              'FROM v_ranking GROUP BY selection ORDER BY instr(?, selection)', order)}
+    for score, other in (('points', 'hits'), ('hits', 'points')):
+        rows = _dicts(database, f'SELECT place_by_{score} AS place, * FROM v_ranking ORDER BY {score} DESC, {other} '
+                                f'DESC, cmb_id, instr(?, selection)', order)
+        shown = rows[:RANKED]
+        found |= {'entries': len(rows), score: {
+            'rows': shown, 'left_out': sum(row[score] == shown[-1][score] for row in rows[RANKED:])}}
+    return found
 
 
 def _where_most(database) -> list:
@@ -338,6 +358,32 @@ def where_note(run: dict) -> str:
             f'which is close and not exact, because neighbouring forecasts share some of the same earlier draws.')
 
 
+def next_note(facts: dict) -> str:
+    """What must be said beside the sevens for the next draw."""
+    last = facts['run']['run_last_draw']
+    return (f'What the same entries give for draw {last + 1}, the next after the last one used, by the same '
+            f'calculation: from the draws up to {last} and nothing later. This raises no claim. In fair draws any '
+            f'seven chosen beforehand gets {49 / facts["numbers"]:.2f} main numbers right on average, whoever stands '
+            f'in front here; and many of these sevens are much alike.'
+            + (' This history is invented, so that draw will never come.'
+               if facts['run']['run_kind'] == av_database.INVENTED else ''))
+
+
+def ranking_words(facts: dict, score: str) -> str:
+    """What stands under a final ranking by a score: who holds the places shown, what a tie leaves out, and how far
+    apart the whole selections are."""
+    final, rows = facts['final'], facts['final'][score]['rows']
+    held = Counter(row['selection'] for row in rows)
+    words = f'{len(rows)} of {final["entries"]:,} entries: ' + ', '.join(
+        f'{held[row["selection"]]} {SELECTIONS[row["selection"]]}' for row in final['averages']) + '.'
+    if final[score]['left_out']:
+        words += (f' The list stops in the middle of a tie: {final[score]["left_out"]:,} more with {rows[-1][score]:,} '
+                  f'{score}, the same as the last one shown, are left out.')
+    return words + f' The average {score} of ALL the entries of each: ' + ', '.join(
+        f'{SELECTIONS[row["selection"]]} {row[score]:.1f}' for row in final['averages']) + (
+        f'. Any one combination by itself usually gets {facts["one"][score]["usual"]:.1f}.')
+
+
 def game_note(run: dict) -> str:
     """What must be known of a game to read its points and divisions, in a line."""
     if run['run_powerball_assumed']:
@@ -393,16 +439,17 @@ def _wrap(line: str, first: str = '', after: str | None = None) -> list:
                          break_long_words=False, break_on_hyphens=False)
 
 
-def _lined_up(head: list, rows: list) -> list:
-    """A table for the text report: the first and the last column to the left, the others to the right."""
-    lines = [head, *rows]
+def _lined_up(head: list, rows: list, left: tuple = (0, -1)) -> list:
+    """A table for the text report. left: which columns stand to the left; the others stand to the right."""
+    lines, left = [head, *rows], {at % len(head) for at in left}
     widths = [max(len(line[at]) for line in lines) for at in range(len(head))]
-    return ['  ' + '  '.join(cell.ljust(wide) if at in (0, len(head) - 1) else cell.rjust(wide)
+    return ['  ' + '  '.join(cell.ljust(wide) if at in left else cell.rjust(wide)
                              for at, (cell, wide) in enumerate(zip(line, widths))).rstrip() for line in lines]
 
 
 def text_of_report(games: list) -> str:
-    """The report in short. games: facts_of each. It holds no drawn number, so that it can be kept as evidence."""
+    """The report in short. games: facts_of each. It holds no drawn number, so that it can be kept as evidence; but a
+    combination's seven for the next draw can be the last draw's own, repeated."""
     kind, out = games[0]['run']['run_kind'], []
 
     def say(line: str = '', first: str = '', after: str | None = None) -> None:
@@ -536,7 +583,8 @@ def text_of_report(games: list) -> str:
             '    SELECT * FROM v_landing WHERE cmb_key = \'7x5_DIST_X3_COMES_BACK\' AND lnd_target = 1500;'
             if games[0]['numbers'] == 35 else
             '    SELECT * FROM v_landing WHERE cmb_key = \'7x7_DIST_X3_COMES_BACK\' AND lnd_target = 1600;',
-            f'    SELECT * FROM v_follower WHERE fol_target = {games[0]["followers"]["FOLLOW_HITS"]["first"]};']
+            f'    SELECT * FROM v_follower WHERE fol_target = {games[0]["followers"]["FOLLOW_HITS"]["first"]};',
+            '    SELECT * FROM v_ranking ORDER BY place_by_points, place_by_hits LIMIT 100;']
     head('8. WHAT WAS RUN')
     for game in games:
         run = game['run']
@@ -551,6 +599,33 @@ def text_of_report(games: list) -> str:
         say('Times on this PC: ' + '; '.join(f'{part["prt_name"]} {part["prt_seconds"]:.1f} '
             f's' for part in game['parts'])
             + '.', '  ')
+
+    def ranked(game: dict, head: list, last) -> None:
+        """Both of a game's rankings as tables. head: what stands over the columns.  last: gives a row's last cells."""
+        for score in ('points', 'hits'):
+            assumed = points_note(game['run']) if score == 'points' else ''
+            out.extend(['', f'{game["shown"].upper()}, BY {score.upper()}{assumed}', ''])
+            out.extend(_lined_up(head, [[f'{row["place"]:,}', SELECTIONS[row['selection']], row['cmb_key'],
+                                         f'{row["points"]:,}', f'{row["hits"]:,}', *last(row)]
+                                        for row in game['final'][score]['rows']],
+                                 (1, 2, 5) if len(head) > 5 else (1, 2)))
+            if len(head) == 5:
+                out.append('')
+                say(ranking_words(game, score), '  ')
+    columns = ['place', 'selection', 'combination', 'points', 'hits']
+    head(f'9. THE FINAL RANKINGS, TOP AND WORST TOGETHER: the first {RANKED}')
+    say('Every combination\'s forecasts (TOP) and the sevens it would have chosen last (WORST), each an entry of its '
+        'own, ranked by its total. They describe what has happened, and raise no claim: the comparison with luck in '
+        'part 1 is for the best TOP alone. Many combinations forecast alike, so the places are not independent '
+        'of one another.')
+    for game in games:
+        ranked(game, columns, lambda row: [])
+    head('10. WHAT THEY GIVE FOR THE NEXT DRAW, NOT YET DRAWN')
+    for game in games:
+        out.append('')
+        say(f'{game["shown"]}: {next_note(game)}')
+        ranked(game, [*columns, f'prediction for draw {game["run"]["run_last_draw"] + 1}'],
+               lambda row: [row['next_seven']])
     return '\n'.join(out) + '\n'
 
 
@@ -594,23 +669,27 @@ def page_facts(path: Path, facts: dict) -> dict:
             'fol_target', (rule,))] for rule in FOLLOWER_NAMES}
         layouts = [list(row) for row in database.execute('SELECT lay_id, lay_rows, lay_cols FROM layout ORDER BY '
             'lay_place')]
+        coming = {selection: _packed([[int(number) for number in seven.split()] for seven, in database.execute(
+            'SELECT nxt_seven FROM next_forecast WHERE nxt_selection = ? ORDER BY nxt_cmb_id', (selection,))])
+            for selection in (av_database.TOP, *worst)}
         luck = {'best_hits': list(zip(*database.execute(
             "SELECT luk_value, luk_times FROM luck WHERE luk_total = 'best_hits' ORDER BY 1")))}
     finally:
         database.close()
-    return {**facts, 'draws': draws, 'supplementaries': [more.get(draw[0], []) for draw in draws],
+    kept = {name: value for name, value in facts.items() if name != 'final'}        # the page ranks for itself
+    return {**kept, 'draws': draws, 'supplementaries': [more.get(draw[0], []) for draw in draws],
             'layouts': layouts, 'ways': list(av_rules.WAYS), 'edges': list(av_rules.EDGES),
             'wanted': _packed(landing[:, 0]), 'given': _packed(landing[:, 1]), 'companion': _packed(links[:, 0]),
             'had_equal': _packed(links[:, 1]), 'worst': worst, 'where': where, 'choices': choices,
             'division_table': game.division_table().tolist(), 'points_table': game.points_table().tolist(),
-            'luck': luck,
+            'luck': luck, 'coming': coming,
             'words': {'beside': {name: beside_words(row, '').removeprefix(': ') for name, row in
                                  facts['beside'].items()},
                       'rules': {rule: follower_rule(rule) for rule in FOLLOWER_NAMES},
                       'examples': [[example_title(name, example), example_words(example, facts['shown'])]
                                    for name, example in facts['examples'].items() if example],
                       'note': game_note(facts['run']), 'points': points_note(facts['run']),
-                      'where': where_note(facts['run']),
+                      'where': where_note(facts['run']), 'next': next_note(facts),
                       'second': second_words(facts), 'second_rows': second_rows(facts)}}
 
 

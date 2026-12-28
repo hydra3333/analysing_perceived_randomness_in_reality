@@ -9,12 +9,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'a_p_r_i_r_DEV/DB/A
 import av_chance        # noqa: E402  (the exact law of a fair draw, which the reviewer worked out too)
 import av_games         # noqa: E402
 
-# Every entry of some selections, ranked by a score, by SQL alone: its place, selection, combination, points and hits.
+# Every entry of some selections, ranked by a score, by SQL alone: its place, selection, combination, points, hits and next seven.
 RANKING = '''WITH entry (fixed, kind, id, hits, points) AS (
         SELECT 0, 'TOP', fct_cmb_id, sum(fct_hits), sum(fct_points) FROM forecast GROUP BY fct_cmb_id
         UNION ALL SELECT iif(wst_rule = 'COST', 1, 2), 'WORST by ' || lower(wst_rule), wst_cmb_id, sum(wst_hits), sum(wst_points)
         FROM worst GROUP BY wst_rule, wst_cmb_id)
-    SELECT rank() OVER (ORDER BY {0} DESC), kind, cmb_key, points, hits FROM entry JOIN combination ON cmb_id = id
+    SELECT rank() OVER (ORDER BY {0} DESC), kind, cmb_key, points, hits,
+        (SELECT nxt_seven FROM next_forecast WHERE nxt_cmb_id = id AND
+         fixed = CASE nxt_selection WHEN 'TOP' THEN 0 WHEN 'COST' THEN 1 ELSE 2 END)
+    FROM entry JOIN combination ON cmb_id = id
     WHERE fixed IN ({2}) ORDER BY {0} DESC, {1} DESC, id, fixed'''
 SELECTIONS = {'TOP COST DENSITY': '0, 1, 2', 'TOP': '0', 'COST': '1', 'DENSITY': '2', 'TOP COST': '0, 1', 'TOP DENSITY': '0, 2'}
 

@@ -46,6 +46,9 @@ summary { cursor: pointer; color: #0F4C81 }
 .tight { gap: 18px }
 .tight > div { width: min-content }
 .tight th, .tight td { font-size: 13px; padding: 2px 5px; white-space: nowrap }
+/* With the seven beside them, a little smaller, so that they still stand side by side. */
+.snug { gap: 14px }
+.snug th, .snug td { font-size: 12px; padding: 2px 3px }
 .pick:hover { outline: 2px solid #0F4C81 }
 .chosen { outline: 3px solid #0F4C81 }
 .step.on { background: #0F4C81; color: #FFFFFF }
@@ -166,6 +169,10 @@ alike, so the places are not independent of one another.</p>
 </div>
 <div class="beside tight"><div><h3 id="rankpoints"></h3><div id="bypointstable"></div></div>
 <div><h3>By hits</h3><div id="byhitstable"></div></div></div>
+<h3 id="nexthead"></h3>
+<p id="nextnote"></p>
+<div class="beside tight snug"><div><h3 id="nextpoints"></h3><div id="nextpointstable"></div></div>
+<div><h3>By hits</h3><div id="nexthitstable"></div></div></div>
 <p class="small">Those with the same total share a place. They are listed by the other score, then in the published
 order (the study's fixed list of combinations), then TOP, WORST by cost, WORST by density. Press a combination to see
 it: a TOP in part 2, a WORST beside its TOP in part 8.</p>
@@ -174,7 +181,7 @@ it: a TOP in part 2, a WORST beside its TOP in part 8.</p>
 // What av_report.py puts in: {kind, invented, verdict, first, decision: [head, rows], decided, means,
 // second, games: [...]}.
 const HELD = /*THE GAMES*/null;
-const SEVEN = 7, WAIT = 50, SCOREBOARD = 10, RANKED = 50;
+const SEVEN = 7, WAIT = 50, SCOREBOARD = 10, RANKED = 100;
 // The selections ranked together in part 11, in the order that settles their last ties.
 const SELECTIONS = { TOP: 'TOP', COST: 'WORST by cost', DENSITY: 'WORST by density' };
 const WAYS = { DIST: 'least distance', SQUARES: 'least squares', DRAWN: 'order drawn', FAR: 'greatest distance',
@@ -206,6 +213,7 @@ function prepare(held) {
   held.ready = true;
   for (const name of ['wanted', 'given', 'companion', 'had_equal']) held[name] = unpack(held[name]);
   for (const rule in held.worst) held.worst[rule] = unpack(held.worst[rule]);
+  for (const kind in held.coming) held.coming[kind] = unpack(held.coming[kind]);
   held.settings = [];
   held.layouts.forEach(([shape, rows, cols], l) => held.ways.forEach((way, w) => {
     for (let arrows = 1; arrows <= 5; arrows++) {
@@ -693,10 +701,8 @@ function queries() {
       + `${s.arrows};`, '',
     '-- Part 8: TOP and both WORST sevens side by side.',
     `SELECT * FROM v_top_and_worst WHERE cmb_key = '${s.key}' ORDER BY fct_target DESC LIMIT 20;`, '',
-    '-- Part 11: every TOP and WORST with its totals, the most points first.',
-    "SELECT 'TOP' AS selection, cmb_key, points, hits FROM v_final",
-    "UNION ALL SELECT 'WORST by ' || lower(wst_rule), cmb_key, sum(wst_points), sum(wst_hits)",
-    '    FROM worst JOIN combination ON cmb_id = wst_cmb_id GROUP BY wst_rule, cmb_id ORDER BY points DESC, hits DESC;'
+    '-- Part 11: every TOP and WORST with its totals and its seven for the next draw, the most points first.',
+    'SELECT * FROM v_ranking ORDER BY place_by_points, place_by_hits LIMIT 100;'
     ].join('\n');
 }
 
@@ -734,20 +740,42 @@ function ranking(kinds, score) {
   return entries;
 }
 
+// What stands under a ranking: who holds the places shown, what a tie leaves out, how far apart the selections are.
+function rankingWords(kinds, score, entries, shown, reaching) {
+  const each = words => kinds.map(kind => words(entries.filter(one => one.kind === kind), kind)).join(', ');
+  const first = entries.slice(0, shown);
+  const held = each((all, kind) => `${comma(first.filter(one => one.kind === kind).length)} ${SELECTIONS[kind]}`);
+  const average = each((all, kind) => `${SELECTIONS[kind]} `
+    + (all.reduce((total, one) => total + one[score], 0) / all.length).toFixed(1));
+  return `${comma(shown)} of ${comma(entries.length)} entries: ${held}.` + (shown < reaching
+    ? ` The list stops in the middle of a tie: ${comma(reaching - shown)} more with `
+      + `${entries[shown - 1][score]} ${score}, ` + 'the same as the last one shown, are left out.' : '')
+    + ` The average ${score} of ALL the entries of each: ${average}. Any one combination by itself usually gets `
+    + `${game.one[score].usual.toFixed(1)}.`;
+}
+
+// The seven an entry gives for the draw after the last one used.
+const comingOf = one => [...game.coming[one.kind].slice(one.m * SEVEN, (one.m + 1) * SEVEN)]
+  .map(number => String(number).padStart(2, '0')).join(' ');
+
 function rankings() {
-  const kinds = $('ranked').value.split(' '), how = $('howmany').value;
-  $('rankpoints').textContent = `By points${game.words.points}`;
-  for (const [id, score] of [['bypointstable', 'points'], ['byhitstable', 'hits']]) {
+  const kinds = $('ranked').value.split(' '), how = $('howmany').value, next = game.run.run_last_draw + 1;
+  $('rankpoints').textContent = $('nextpoints').textContent = `By points${game.words.points}`;
+  $('nexthead').textContent = `What they give for draw ${next}, not yet drawn`;
+  $('nextnote').textContent = game.words.next;
+  for (const score of ['points', 'hits']) {
     const entries = ranking(kinds, score), last = entries[Math.min(RANKED, entries.length) - 1][score];
     const reaching = entries.filter(one => one[score] >= last).length;
     const shown = how === 'ALL' ? entries.length : how === 'TIES' ? reaching : Math.min(RANKED, entries.length);
-    $(id).innerHTML = table(['place', ['selection', 'words'], ['combination', 'words'], 'points', 'hits'],
-      entries.slice(0, shown).map(one => row([one.place, [SELECTIONS[one.kind], 'words'],
-        [`<span class="pick entry" data-kind="${one.kind}" data-m="${one.m}">${game.settings[one.m].key}</span>`,
-          'words'], one.points, one.hits])))
-      + `<p class="small">${comma(shown)} of ${comma(entries.length)} entries.${shown < reaching
-        ? ` The list stops in the middle of a tie: ${comma(reaching - shown)} more with ${last} ${score}, the same as `
-        + 'the last one shown, are left out.' : ''}</p>`;
+    const cells = one => [one.place, [SELECTIONS[one.kind], 'words'],
+      [`<span class="pick entry" data-kind="${one.kind}" data-m="${one.m}">${game.settings[one.m].key}</span>`,
+        'words'],
+      one.points, one.hits];
+    const head = ['place', ['selection', 'words'], ['combination', 'words'], 'points', 'hits'];
+    $(`by${score}table`).innerHTML = table(head, entries.slice(0, shown).map(one => row(cells(one))))
+      + `<p class="small">${rankingWords(kinds, score, entries, shown, reaching)}</p>`;
+    $(`next${score}table`).innerHTML = table([...head, [`prediction<br>for draw ${next}`, 'words']],
+      entries.slice(0, shown).map(one => row([...cells(one), [comingOf(one), 'words']])));
   }
   document.querySelectorAll('.entry').forEach(one => { one.onclick = () => {
     choose(+one.dataset.m, target);

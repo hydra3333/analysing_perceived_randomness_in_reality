@@ -70,8 +70,11 @@ ONE_IN_TWENTY = .05
 # The parts of the work here, as they are timed; and every part, in the order it is shown.
 READING, WRITING, WHERE = 'reading the chance files', 'writing the database', 'counting where forecasts fell'
 CENTRE, CHECKING = 'the look at the centre', 'checking the database'
+NEXT = 'forecasting the next draw'
 PARTS = (READING, av_walk.PAIRING, av_rules.PATHS, av_rules.SETTLING, av_rules.WORST_BY_COST, av_rules.WORST_BY_DENSITY,
-         av_walk.SCORING, av_walk.FOLLOWING, WHERE, CENTRE, WRITING, CHECKING)
+         av_walk.SCORING, av_walk.FOLLOWING, NEXT, WHERE, CENTRE, WRITING, CHECKING)
+# What a combination's own forecast is called where it stands among the rules of WORST.
+TOP = 'TOP'
 # The look at the centre: how many shuffled orders, which of them the low and high marks are (1 in 40 each way), and the
 # number of the stream they are shuffled by.
 ORDERS, MARK, SHUFFLED_BY = 999, 25, 0
@@ -157,6 +160,7 @@ class Writer:
         self.scorer = av_walk.Scorer(self.game, source.mains, source.supplementaries)
         self.targets = np.arange(self.game.first_target, self.game.last + 1)
         self.layouts, self.settings = av_rules.layouts(self.game.numbers), av_rules.settings(self.game.numbers)
+        self.back = None                                    # the links of the matrix and pairing in hand
 
     def frame(self) -> None:
         """The matrices, boxes, settings and draws: what every forecast stands on."""
@@ -201,6 +205,7 @@ class Writer:
     def links(self, layout: av_rules.Layout, way: str, answer: tuple) -> None:
         """Every arrow of one matrix and pairing."""
         back, had_equal = answer
+        self.back = back
         mains = self.history.mains + 1
         companion = np.take_along_axis(mains[:-1], back[1:], axis=1)
         _rows(self.database, 'link',
@@ -231,9 +236,19 @@ class Writer:
                   zip([place] * len(sevens), self.targets.tolist(), [rule] * len(sevens), seven_text(sevens), *scores,
                       found.worst_equal[rule].astype(int).tolist(), found.worst_by_number[rule].astype(int).tolist()))
         self.lap(WRITING)
+        self.next_draw(place, found)
+        self.lap(NEXT)
         fell = av_walk.setting_places(found, self.scorer.main)
         self.lap(WHERE)
         self.places(found.setting.layout, place, str(place), fell)
+
+    def next_draw(self, place: int, found: av_rules.Forecasts) -> None:
+        """What one setting gives for the draw after the last one, which nobody has seen: its TOP, and its WORST by the
+        rules that were made. The same calculation as for every other draw, from the last draw there is."""
+        coming = av_rules.forecasts(self.history, found.setting, [self.game.draws - 1],
+                                    None if found.setting.way == av_rules.TOGETHER else self.back, bool(found.worst))
+        _rows(self.database, 'next_forecast', [(place, selection, *seven_text(sevens))
+                                               for selection, sevens in {TOP: coming.given, **coming.worst}.items()])
 
     def places(self, layout: av_rules.Layout, setting: int, luck_name: str, stages: dict) -> None:
         """Where forecasts fell, beside luck. stages: av_walk's counts.  luck_name: the setting's in the chance file."""

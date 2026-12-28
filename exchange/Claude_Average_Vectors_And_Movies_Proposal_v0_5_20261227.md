@@ -462,13 +462,15 @@ their own outside the tree. That was for the 12 GB, which has gone.
   name and check their copies as results databases. To keep a copy, copy the file. This is a small narrowing, told
   here; it can be lifted later if he misses it.
 - **What a run on real draws is held to** (the reviewer, 28 December). Before anything is made for either game, each
-  game's results database must be built from exactly the results that tree accepts now: its last draw, by its name, its
-  build record and its drawn numbers, is theirs, and so is the SHA-256 it was built from. If the accepted results cannot
-  be read, or the database is behind them, ahead of them, or older than a correction in them, the run stops and says
-  which it is and what to do: nearly always `DB_BUILD.bat BOTH`. There is no going on unchecked.
-- **A run on real draws has a report of its own name,** with its last draws and its stamp, as the databases have. No
-  run replaces another's, so the first pair's draws, fingerprints and report stay as they were. The preview's report
-  is still made afresh under one name.
+  game's results database must be built from exactly the results that tree accepts now: its last draw, by its name,
+  its build record and its drawn numbers, is theirs, and so is the SHA-256 it was built from. If the accepted results
+  cannot be read, or the database is behind them, ahead of them, or older than a correction in them, the run stops and
+  says which it is and what to do: nearly always `DB_BUILD.bat BOTH`, run in `DB`, where `AV_RUN.bat` is run in
+  `DB\AV`. There is no going on unchecked.
+- **A run on real draws has a report of its own name,** with its last draws and its stamp, as the databases have. A
+  new run gets a name of its own, so the first pair's draws, fingerprints and report stay as they were. (Only a report
+  made again from the very same databases would have the same name.) The preview's report is still made afresh under
+  one name.
 - **It is the tree's own Python** (`.venv`), with nothing new installed.
 - **Run by hand only** (decision H), whenever he likes. E_68 runs after every research job; this would each time be an
   update on nearly the same draws, and no new test (2.5).
@@ -632,10 +634,13 @@ The game is chosen at the top, as in the movie. In this order:
    sevens for any combination and draw, and the totals beside luck.
 9. **How to look further:** one short query for each figure or view, linked.
 10. **What was run:** the settings, what was left out and so is "not made" (never nought), and the time each part took.
-11. **The final rankings** (asked for by the owner on 28 December): every combination's TOP and both its WORSTs, each an
-    entry of its own, by points and by hits side by side; the first 50, with those level, or all; all together, or some
-    of them. It describes and raises no claim: the comparison with luck is for the best TOP alone. It stands last on
-    the page.
+11. **The final rankings** (asked for by the owner on 28 December): every combination's TOP and both its WORSTs, each
+    an entry of its own, by points and by hits side by side; the first 100 (50 until 28 December, 14:05), with those
+    level, or all; all together, or some of them. Under each: how many of the places TOP and each WORST hold, and the
+    average of ALL the entries of each, which says how far apart they are. It describes and raises no claim: the
+    comparison with luck is for the best TOP alone. **Under them, the same entries with the seven each gives for the
+    next draw, not yet drawn** (his of 13:57 and 14:05): by the same calculation, from the draws there are and nothing
+    later. The text report has the first 100 of all four tables. It stands last on the page.
 
 LATER and ALL are dropped, as the reviewer advises.
 
@@ -812,7 +817,7 @@ so that it is not taken for a 1.)
     every draw to be used, and not for this stop. He was told of one part of it, for a database that ends too early
     (entry 1526); the reviewer advised the rest and Claude agrees, because only the first look is the test, and it
     should be at the right draws.
-16. **A `REAL` report has a name of its own each time** (4.6). He was shown one fixed name, made afresh.
+16. **A new `REAL` run gives its report a name of its own** (4.6). He was shown one fixed name, made afresh.
 
 ## 11. Answers to the reviewer
 

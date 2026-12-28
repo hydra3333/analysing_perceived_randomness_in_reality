@@ -25,12 +25,13 @@ PASS: POWERBALL: 216 choices of combination and draw drawn without a fault
 PASS: POWERBALL: squares coloured by hits: 6, as the words say
 PASS: POWERBALL: squares coloured by points: 8, as the words say
 PASS: POWERBALL: pressing a square shows that combination: 3x12_SQUARES_X5_STOPS
-PASS: POWERBALL: the first shown are the first 50 of TOP and both WORSTs together
+PASS: POWERBALL: the first shown are the first 100 of TOP and both WORSTs together
 PASS: POWERBALL: the choices: TOP COST DENSITY, TOP, COST, DENSITY, TOP COST, TOP DENSITY
-PASS: POWERBALL: the rankings: 6 selections by both scores, all, the first 50, and with those level: 11,234 rows are SQL's, in its order and places; the cut of a tie is said 11 times and needed as often; 0 wrong
+PASS: POWERBALL: the rankings: 6 selections by both scores, all, the first 100, and with those level: 12,462 rows are SQL's, in its order and places; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said 12 times and needed as often; 0 wrong
 PASS: POWERBALL: pressing a TOP entry shows 9x4_DRAWN_X1_COMES_BACK
 PASS: POWERBALL: pressing a COST entry shows 4x9_TOGETHER_X4_COMES_BACK
-PASS: POWERBALL: the two rankings stand side by side, 1280 wide
+PASS: POWERBALL: the two rankings stand side by side, 1280 wide, and so do the sevens for the next draw
+PASS: POWERBALL: under them: What they give for draw 1598, not yet drawn
 PASS: POWERBALL: each follower's rule stands beside its result, ties and all
 PASS: POWERBALL: nothing undefined or NaN is shown
 PASS: OZLOTTO: 8,225 average arrows as drawn: 0 turned from the database's, 0 end outside the picture, 3,393 shortened (0 pictures without their marks), 0 others of the wrong length
@@ -54,15 +55,16 @@ PASS: OZLOTTO: 258 choices of combination and draw drawn without a fault
 PASS: OZLOTTO: squares coloured by hits: 16, as the words say
 PASS: OZLOTTO: squares coloured by points: 12, as the words say
 PASS: OZLOTTO: pressing a square shows that combination: 3x16_SQUARES_X5_STOPS
-PASS: OZLOTTO: the first shown are the first 50 of TOP and both WORSTs together
+PASS: OZLOTTO: the first shown are the first 100 of TOP and both WORSTs together
 PASS: OZLOTTO: the choices: TOP COST DENSITY, TOP, COST, DENSITY, TOP COST, TOP DENSITY
-PASS: OZLOTTO: the rankings: 6 selections by both scores, all, the first 50, and with those level: 13,343 rows are SQL's, in its order and places; the cut of a tie is said 11 times and needed as often; 0 wrong
+PASS: OZLOTTO: the rankings: 6 selections by both scores, all, the first 100, and with those level: 14,625 rows are SQL's, in its order and places; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said 12 times and needed as often; 0 wrong
 PASS: OZLOTTO: pressing a TOP entry shows 5x10_DRAWN_X5_COMES_BACK
 PASS: OZLOTTO: pressing a COST entry shows 2x24_DRAWN_X2_STOPS
-PASS: OZLOTTO: the two rankings stand side by side, 1280 wide
+PASS: OZLOTTO: the two rankings stand side by side, 1280 wide, and so do the sevens for the next draw
+PASS: OZLOTTO: under them: What they give for draw 1715, not yet drawn
 PASS: OZLOTTO: each follower's rule stands beside its result, ties and all
 PASS: OZLOTTO: nothing undefined or NaN is shown
-PASS: with --worst off only TOP can be ranked: TOP only; 50 of 500 entries.
+PASS: with --worst off only TOP can be ranked: TOP only; 100 of 500 entries: 100 TOP. The list stops in the middle of a tie: 4 more with 633 hits, the same as the last one shown, are left out. The average hits of ALL the entries of each: TOP 619.5. Any one combination by itself usually gets 627.2.
 PASS: at 800 wide nothing but the wide tables runs past the side: 884
 PASS: it asks nothing of the network: 0
 PASS: no faults:
@@ -95,12 +97,13 @@ PASS: POWERBALL: 216 choices of combination and draw drawn without a fault
 PASS: POWERBALL: squares coloured by hits: 14, as the words say
 PASS: POWERBALL: squares coloured by points: 10, as the words say
 PASS: POWERBALL: pressing a square shows that combination: 3x12_SQUARES_X5_STOPS
-PASS: POWERBALL: the first shown are the first 50 of TOP and both WORSTs together
+PASS: POWERBALL: the first shown are the first 100 of TOP and both WORSTs together
 PASS: POWERBALL: the choices: TOP COST DENSITY, TOP, COST, DENSITY, TOP COST, TOP DENSITY
-PASS: POWERBALL: the rankings: 6 selections by both scores, all, the first 50, and with those level: 11,238 rows are SQL's, in its order and places; the cut of a tie is said 9 times and needed as often; 0 wrong
+PASS: POWERBALL: the rankings: 6 selections by both scores, all, the first 100, and with those level: 12,475 rows are SQL's, in its order and places; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said 11 times and needed as often; 0 wrong
 PASS: POWERBALL: pressing a TOP entry shows 6x6_DRAWN_X4_COMES_BACK
 PASS: POWERBALL: pressing a COST entry shows 4x9_DIST_X3_COMES_BACK
-PASS: POWERBALL: the two rankings stand side by side, 1280 wide
+PASS: POWERBALL: the two rankings stand side by side, 1280 wide, and so do the sevens for the next draw
+PASS: POWERBALL: under them: What they give for draw 1638, not yet drawn
 PASS: POWERBALL: each follower's rule stands beside its result, ties and all
 PASS: POWERBALL: nothing undefined or NaN is shown
 PASS: OZLOTTO: 9,625 average arrows as drawn: 0 turned from the database's, 0 end outside the picture, 4,192 shortened (0 pictures without their marks), 0 others of the wrong length
@@ -124,12 +127,13 @@ PASS: OZLOTTO: 258 choices of combination and draw drawn without a fault
 PASS: OZLOTTO: squares coloured by hits: 5, as the words say
 PASS: OZLOTTO: squares coloured by points: 12, as the words say
 PASS: OZLOTTO: pressing a square shows that combination: 3x16_SQUARES_X5_STOPS
-PASS: OZLOTTO: the first shown are the first 50 of TOP and both WORSTs together
+PASS: OZLOTTO: the first shown are the first 100 of TOP and both WORSTs together
 PASS: OZLOTTO: the choices: TOP COST DENSITY, TOP, COST, DENSITY, TOP COST, TOP DENSITY
-PASS: OZLOTTO: the rankings: 6 selections by both scores, all, the first 50, and with those level: 13,332 rows are SQL's, in its order and places; the cut of a tie is said 11 times and needed as often; 0 wrong
+PASS: OZLOTTO: the rankings: 6 selections by both scores, all, the first 100, and with those level: 14,502 rows are SQL's, in its order and places; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said 12 times and needed as often; 0 wrong
 PASS: OZLOTTO: pressing a TOP entry shows 4x12_FAR_X2_STOPS
 PASS: OZLOTTO: pressing a COST entry shows 6x8_FAR_X5_COMES_BACK
-PASS: OZLOTTO: the two rankings stand side by side, 1280 wide
+PASS: OZLOTTO: the two rankings stand side by side, 1280 wide, and so do the sevens for the next draw
+PASS: OZLOTTO: under them: What they give for draw 1755, not yet drawn
 PASS: OZLOTTO: each follower's rule stands beside its result, ties and all
 PASS: OZLOTTO: nothing undefined or NaN is shown
 PASS: at 800 wide nothing but the wide tables runs past the side: 884

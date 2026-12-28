@@ -1,95 +1,99 @@
 >>> DB_BUILD.bat BOTH
-Started 2026-12-28 04:52:31.318.
-POWERBALL: built: DB_POWERBALL_d1637_20261228_045231353.sqlite; its report: DB_POWERBALL_d1637_20261228_045231353.build_report.txt
-OZLOTTO: built: DB_OZLOTTO_d1754_20261228_045231737.sqlite; its report: DB_OZLOTTO_d1754_20261228_045231737.build_report.txt
-Started 2026-12-28 04:52:31.318; ended 2026-12-28 04:52:31.849; elapsed 000 00:00:00.531.
+Started 2026-12-28 14:13:01.817.
+POWERBALL: built: DB_POWERBALL_d1637_20261228_141301855.sqlite; its report: DB_POWERBALL_d1637_20261228_141301855.build_report.txt
+OZLOTTO: built: DB_OZLOTTO_d1754_20261228_141302346.sqlite; its report: DB_OZLOTTO_d1754_20261228_141302346.build_report.txt
+Started 2026-12-28 14:13:01.817; ended 2026-12-28 14:13:02.444; elapsed 000 00:00:00.627.
 DB_BUILD - END - every database asked for was built.
 
 >>> AV_RUN.bat INVENTED
-AV_RUN - START - average vectors, INVENTED draws. Started 2026-12-28 04:52:31.849.
+AV_RUN - START - average vectors, INVENTED draws. Started 2026-12-28 14:13:02.444.
 POWERBALL: draws 1144 to 1597, from invented fair history 1. INVENTED: pure chance.
     reading the chance files             0.1 s
     pairing                              0.1 s
     paths, average arrows and goals      0.4 s
-    settling the boxes                   3.4 s
+    settling the boxes                   3.6 s
     WORST by cost                        1.4 s
-    WORST by density                     0.6 s
+    WORST by density                     0.5 s
     scoring                              0.1 s
     the two followers                    0.0 s
+    forecasting the next draw            0.3 s
     counting where forecasts fell        0.1 s
-    the look at the centre               1.9 s
-    writing the database                 5.5 s
-    checking the database               23.8 s
-    all of it                           37.4 s
-  made: AV_POWERBALL_INVENTED_1_20261228_045231956.sqlite (91 MB); every check passed
+    the look at the centre               2.8 s
+    writing the database                 6.1 s
+    checking the database               28.6 s
+    all of it                           44.2 s
+  made: AV_POWERBALL_INVENTED_1_20261228_141302562.sqlite (91 MB); every check passed
   its 20 totals are those of history 1 in the chance file: this PC and the cloud agree
 OZLOTTO: draws 1474 to 1714, from invented fair history 1. INVENTED: pure chance.
     reading the chance files             0.2 s
     pairing                              0.1 s
     paths, average arrows and goals      0.3 s
-    settling the boxes                   2.1 s
+    settling the boxes                   2.3 s
     WORST by cost                        1.1 s
     WORST by density                     0.5 s
     scoring                              0.0 s
     the two followers                    0.0 s
-    counting where forecasts fell        0.2 s
-    the look at the centre               1.3 s
-    writing the database                 3.7 s
-    checking the database               13.6 s
-    all of it                           23.0 s
-  made: AV_OZLOTTO_INVENTED_1_20261228_045309542.sqlite (60 MB); every check passed
-  its 20 totals are those of history 1 in the chance file: this PC and the cloud agree
-  made: AV_REPORT_INVENTED.html, and in short AV_REPORT_INVENTED.txt (000 00:00:06.075). Open /tmp/w/final/tree_DEV/DB/AV_REPORT_INVENTED.html in your browser.
-When you have read it, these can go: AV_POWERBALL_INVENTED_1_20261228_045231956.sqlite, AV_OZLOTTO_INVENTED_1_20261228_045309542.sqlite, AV_REPORT_INVENTED.html, AV_REPORT_INVENTED.txt
-  (in /tmp/w/final/tree_DEV/DB). Each backup of this tree carries them until then.
-Started 2026-12-28 04:52:31.849; ended 2026-12-28 04:53:38.672; elapsed 000 00:01:06.823.
-AV_RUN - END
-
->>> AV_RUN.bat REAL
-AV_RUN - START - average vectors, REAL draws. Started 2026-12-28 04:53:38.672.
-POWERBALL: draws 1144 to 1637, from DB_POWERBALL_d1637_20261228_045231353.sqlite (accepted results, version 2)
-    reading the chance files             0.1 s
-    pairing                              0.1 s
-    paths, average arrows and goals      0.5 s
-    settling the boxes                   3.5 s
-    WORST by cost                        1.4 s
-    WORST by density                     0.6 s
-    scoring                              0.1 s
-    the two followers                    0.0 s
-    counting where forecasts fell        0.1 s
-    the look at the centre               2.3 s
-    writing the database                 5.5 s
-    checking the database               25.8 s
-    all of it                           40.1 s
-  made: AV_POWERBALL_d1637_20261228_045338783.sqlite (98 MB); every check passed
-OZLOTTO: draws 1474 to 1754, from DB_OZLOTTO_d1754_20261228_045231737.sqlite (accepted results, version 2)
-    reading the chance files             0.2 s
-    pairing                              0.1 s
-    paths, average arrows and goals      0.4 s
-    settling the boxes                   2.4 s
-    WORST by cost                        1.2 s
-    WORST by density                     0.5 s
-    scoring                              0.1 s
-    the two followers                    0.0 s
+    forecasting the next draw            0.3 s
     counting where forecasts fell        0.1 s
     the look at the centre               1.5 s
     writing the database                 4.0 s
-    checking the database               17.9 s
-    all of it                           28.4 s
-  made: AV_OZLOTTO_d1754_20261228_045418910.sqlite (69 MB); every check passed
-  made: AV_REPORT_REAL_POWERBALL_d1637_OZLOTTO_d1754_20261228_045418910.html, and in short AV_REPORT_REAL_POWERBALL_d1637_OZLOTTO_d1754_20261228_045418910.txt (000 00:00:06.885). Open /tmp/w/final/tree_DEV/DB/AV_REPORT_REAL_POWERBALL_d1637_OZLOTTO_d1754_20261228_045418910.html in your browser.
-Keep these: this run's databases and report have names of their own, and no later run replaces them.
-Started 2026-12-28 04:53:38.672; ended 2026-12-28 04:54:54.028; elapsed 000 00:01:15.356.
+    checking the database               18.1 s
+    all of it                           28.6 s
+  made: AV_OZLOTTO_INVENTED_1_20261228_141346967.sqlite (60 MB); every check passed
+  its 20 totals are those of history 1 in the chance file: this PC and the cloud agree
+  made: AV_REPORT_INVENTED.html, and in short AV_REPORT_INVENTED.txt (000 00:00:08.113). Open /tmp/w/final/tree_DEV/DB/AV_REPORT_INVENTED.html in your browser.
+When you have read it, these can go: AV_POWERBALL_INVENTED_1_20261228_141302562.sqlite, AV_OZLOTTO_INVENTED_1_20261228_141346967.sqlite, AV_REPORT_INVENTED.html, AV_REPORT_INVENTED.txt
+  (in /tmp/w/final/tree_DEV/DB). Each backup of this tree carries them until then.
+Started 2026-12-28 14:13:02.444; ended 2026-12-28 14:14:23.658; elapsed 000 00:01:21.214.
+AV_RUN - END
+
+>>> AV_RUN.bat REAL
+AV_RUN - START - average vectors, REAL draws. Started 2026-12-28 14:14:23.658.
+POWERBALL: draws 1144 to 1637, from DB_POWERBALL_d1637_20261228_141301855.sqlite (accepted results, version 2)
+    reading the chance files             0.1 s
+    pairing                              0.1 s
+    paths, average arrows and goals      0.5 s
+    settling the boxes                   4.1 s
+    WORST by cost                        1.6 s
+    WORST by density                     0.6 s
+    scoring                              0.1 s
+    the two followers                    0.0 s
+    forecasting the next draw            0.3 s
+    counting where forecasts fell        0.1 s
+    the look at the centre               3.0 s
+    writing the database                 6.7 s
+    checking the database               31.3 s
+    all of it                           48.5 s
+  made: AV_POWERBALL_d1637_20261228_141423784.sqlite (98 MB); every check passed
+OZLOTTO: draws 1474 to 1754, from DB_OZLOTTO_d1754_20261228_141302346.sqlite (accepted results, version 2)
+    reading the chance files             0.1 s
+    pairing                              0.1 s
+    paths, average arrows and goals      0.4 s
+    settling the boxes                   2.6 s
+    WORST by cost                        1.3 s
+    WORST by density                     0.5 s
+    scoring                              0.0 s
+    the two followers                    0.0 s
+    forecasting the next draw            0.3 s
+    counting where forecasts fell        0.1 s
+    the look at the centre               1.9 s
+    writing the database                 4.8 s
+    checking the database               21.5 s
+    all of it                           33.8 s
+  made: AV_OZLOTTO_d1754_20261228_141512372.sqlite (69 MB); every check passed
+  made: AV_REPORT_REAL_POWERBALL_d1637_OZLOTTO_d1754_20261228_141512372.html, and in short AV_REPORT_REAL_POWERBALL_d1637_OZLOTTO_d1754_20261228_141512372.txt (000 00:00:08.848). Open /tmp/w/final/tree_DEV/DB/AV_REPORT_REAL_POWERBALL_d1637_OZLOTTO_d1754_20261228_141512372.html in your browser.
+Keep these. A later run makes new ones, with names of their own.
+Started 2026-12-28 14:14:23.658; ended 2026-12-28 14:15:54.847; elapsed 000 00:01:31.188.
 AV_RUN - END
 
 >>> one draw more of Oz Lotto is accepted, and no database is built from it
 
 >>> AV_RUN.bat REAL
-AV_RUN - START - average vectors, REAL draws. Started 2026-12-28 04:54:54.036.
+AV_RUN - START - average vectors, REAL draws. Started 2026-12-28 14:15:54.854.
 NOT DONE: OZLOTTO: this tree's results go to draw 1755, but its results database that goes furthest,
-    DB_OZLOTTO_d1754_20261228_045231737.sqlite, only to 1754. Run DB_BUILD.bat OZLOTTO first, then this again, so that
-    every draw is used.
-Started 2026-12-28 04:54:54.036; ended 2026-12-28 04:54:54.051; elapsed 000 00:00:00.014.
+    DB_OZLOTTO_d1754_20261228_141302346.sqlite, only to 1754. Run DB_BUILD.bat OZLOTTO in the DB folder first, then
+    this again, so that every draw is used.
+Started 2026-12-28 14:15:54.854; ended 2026-12-28 14:15:54.865; elapsed 000 00:00:00.011.
 AV_RUN - END - NOT DONE: see above.
 
 >>> the first lines of AV_REPORT_INVENTED.txt
@@ -118,7 +122,7 @@ by itself, as below, is not yet a pass.
   comes at most 1 time in 20. 7,054 of 9,999 invented histories gave 678 or more: a chance of (1 + 7,054) / 10,000,
   70.55 in 100; give or take 0.46.
 
->>> the first lines of AV_REPORT_REAL_POWERBALL_d1637_OZLOTTO_d1754_20261228_045418910.txt
+>>> the first lines of AV_REPORT_REAL_POWERBALL_d1637_OZLOTTO_d1754_20261228_141512372.txt
 AVERAGE VECTORS IN THE MOVIES: THE REPORT IN SHORT
 ==================================================
 REAL DRAWS. Everything here is a comparison of known draws with chance.

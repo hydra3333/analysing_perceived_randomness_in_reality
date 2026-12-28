@@ -93,7 +93,7 @@ def held_to_the_tree(game_id: str, name: str, ends: tuple, digest: str, accepted
     name: the file's.  ends: its last draw by its name, by its build record, and by its drawn numbers.  digest: the
     SHA-256 of the results it was built from.  accepted: results_on_file's answer for the game.
     """
-    build, again, (named, recorded, newest) = f'DB_BUILD.bat {game_id}', 'then this again', ends
+    build, again, (named, recorded, newest) = f'DB_BUILD.bat {game_id} in the DB folder', 'then this again', ends
     if not named == recorded == newest:
         raise NotRun(f'{name} does not agree with itself: its name says that it ends at draw {named}, its build record '
                      f'{recorded}, and its drawn numbers {newest}. Move it out of the DB folder and run {build}, '
@@ -224,7 +224,7 @@ def run(asked: argparse.Namespace, tree_folder: Path) -> None:
         print('When you have read it, these can go: ' + ', '.join(path.name for path in (*made, page, text))
               + f'\n  (in {db_folder}). Each backup of this tree carries them until then.')
     else:
-        print('Keep these: this run\'s databases and report have names of their own, and no later run replaces them.')
+        print('Keep these. A later run makes new ones, with names of their own.')
 
 
 def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
