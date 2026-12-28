@@ -34207,3 +34207,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   learnt from earlier draws; HEAT of MATRIX_A (fixed spreading and fading, Oz Lotto, within chance) is its nearest
   kin. Not begun, nothing scored, nothing authorised.
 - Next numbers: EX_334 (Claude's); entry 1556; RAT-200; task T056.
+
+## 1556. NO METHOD ON THE AVERAGE VECTOR; SMALL PROVING EXPERIMENTS FIRST; R-061 AS ONE LANDSCAPE (29 December 2026)
+
+- **THE OWNER AGREES** (06:07): "ok to "there are no grounds for building a forecasting method on the average
+  vector"." So none is built. The study AV stays as it is, in all four trees, and goes on describing.
+- **HIS PREFERENCE FOR ALL WORK FROM HERE,** in his words to the reviewer (`d9d4ebd1`): "ok don't lose it - also from
+  here one if possible and meaningful I'd consider preferring maybe "proving" experiments somehow on my PC before
+  bigger experiments rather than you two waste lots of compute time on larger simulations (smaller ones would be OK)
+  unless you consider it necessary." Recorded in the continuity page's working approach; it goes into the next H-1. It
+  gives no leave to run anything on his PC.
+- **THE REVIEWER'S TURN 7** (`9c935b0a`) and its addendum on his rolling spheres (`d9d4ebd1`), relayed with
+  "consolidate or not, up to you". **CLAUDE'S TURN 8**
+  (`exchange/Claude_AV_R061_One_Landscape_Joint_Turn_8_20261229.md`): his circles, his bending surface and his wells
+  are one landscape used in different ways; the rolling ball is put before the one push; the line through four places
+  is advised against (it is the present place plus the average of the two oldest arrows); Oz Lotto's moving blobs are
+  too few to test; "about one time in eight" (turn 6) corrected.
+- **EVIDENCE, on fair invented draws only,** ten histories a game, three minutes in the cloud:
+  `exchange/CLAUDE_WEB_TOOLS/av_r061/` (`prove_small.py`, `where_the_low_points_are.py` and their outputs). No real
+  draw was looked at.
+- **ASKED OF HIM:** GO, or not, for a page of balls on the sheet to open in his browser, invented draws only. Nothing
+  of it is built. No scoring, method, cut or release is authorised.
+- Next numbers: EX_334 (Claude's); entry 1557; RAT-200; task T056.
