@@ -34060,3 +34060,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   clone the pair has the bytes it had before.
 - **NEXT:** part D, the i5's PROD, on his GO. Then the findings (R-059, then R-058), with both AIs.
 - Next numbers: EX_334 (Claude's); entry 1547; RAT-200; task T056.
+
+## 1547. THE ROLLOUT IS FINISHED: ALL FOUR TREES HAVE THE STUDY AV; R-059 OPENED (28 December 2026)
+
+- **THE OWNER, 19:55:** "di it to i5. all good." So part D is done: `RELEASE_3900X_20261228_182022` is in the i5's PROD.
+  His word alone: no screen was sent, and how long the study AV takes there is not known (asked of him; nothing rests
+  on it). DEV, QA and the 3900X's PROD are on his consoles (entries 1543, 1545 and 1546).
+- **HE THEN SAID, 19:56:** "feel free to use vscode on my pc to do real queries which is better than invented stuff".
+  Kept: the local runner may be given a task on his real databases where that serves. The rulebook v0.13 does not
+  yet name the study's databases (`AV_*.sqlite`); v0.14 will, before the first such task.
+- **R-059'S CONDITION IS MET** (the first real run is in and discussed). Its first look, and R-058's first evidence with
+  it, is written for the talk in turns with both AIs: the next entry.
+- **HOW THE PROCESS WENT (Claude's note).** From his "go" for the report's changes (14:05) to four trees took six hours,
+  with three readings by the reviewer. Two things were caught only by running for real: that he renames the reports
+  he keeps, and that QA had a later release than Claude's sheet assumed. Both were Claude's assumptions about his
+  habits and his trees, not faults of figures. Asking "what will be different on your side?" would have found both.
+- Next numbers: EX_334 (Claude's); entry 1548; RAT-200; task T056.

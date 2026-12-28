@@ -1,7 +1,7 @@
 THE STUDY AV, THE MOVIE AND THE JOB'S NEW STEPS INTO QA AND BOTH PRODs. THE STEP SHEET.
 28 December 2026. PARTS A AND B ARE DONE (the owner's "go" of 18:17; decision log entries 1544 and 1545): the release is
-RELEASE_3900X_20261228_182022.zip, and QA is right. PART C IS DONE (entry 1546). PART D IS NOT AUTHORISED: it needs
-its own GO.
+RELEASE_3900X_20261228_182022.zip, and QA is right. PARTS C AND D ARE DONE (entries 1546
+and 1547). NOTHING HERE IS LEFT TO RUN.
 
 Each command stands at the left edge. Type them one at a time.
 
