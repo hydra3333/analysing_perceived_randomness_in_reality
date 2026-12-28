@@ -33677,3 +33677,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **WITH THE OWNER:** (1) is only the first real run of both games to be the test, and every later one a description?
   Both AIs recommend yes. (2) His GO, or not, for that run, once the reviewer has read these corrections.
 - Next numbers: EX_334 (Claude's); entry 1529; RAT-200; task T056.
+
+## 1529. AVERAGE VECTORS, DECIDED: ONLY THE FIRST REAL RUN OF BOTH GAMES IS THE TEST (28 December 2026)
+
+- **THE OWNER, 11:32:** "yes to "should only the first real run of both games count as the test, with every later run
+  just describing? ChatGPT and I both recommend yes"". So the first run of both games on real draws answers the main
+  question, against the limits fixed beforehand; every later run describes. This settles the first of the two matters
+  entry 1528 left with him.
+- **NOTHING IS TO BE BUILT FOR IT:** the report has said this since `82ebbe10`. As the reviewer put it, a retry on
+  identical inputs is the same comparison, not a second one.
+- **BEFORE IT HE ASKED, 11:30,** whether "the first real run can't be repeated" is a real limitation, or means that once
+  read it is seen. Claude: the second. It can be run as often as he likes; only the first LOOK happens once. "Can't be
+  repeated" was too strong, and it is put right in the paper's section 10.
+- **NOT GIVEN BY THIS:** the GO for `AV_RUN.bat REAL`. That is a separate decision, once the reviewer has read
+  `82ebbe10`.
+- Next numbers: EX_334 (Claude's); entry 1530; RAT-200; task T056.

@@ -188,7 +188,7 @@ at 1597 and 1714, the newest there were when he approved this). The first draws,
 runs that end at 1597 and 1714; each draw more adds one forecast for every combination.
 
 **Only the first run of both games on real draws answers the main question; a later run describes, and is no new
-test** (Claude's recommendation, which the reviewer shares; put to the owner on 28 December). It is ONE comparison,
+test** (DECIDED by the owner, 28 December, entry 1529; both AIs had recommended it). It is ONE comparison,
 both games together, over every accepted draw there is that day, and neither game is looked at by itself first. Nearly
 all of a later run's draws are the same ones, and every further look is another chance of a false alarm, which "at
 most 1 time in 20" does not cover. The report cannot know which run it is, so it says this under its answer every
@@ -810,7 +810,8 @@ so that it is not taken for a 1.)
     (Measured since: 115 seconds for the whole preview on his 3900X, entry 1527.)
 15. **`REAL` stops unless each game's database is of exactly the results the tree accepts now** (4.6). He asked for
     every draw to be used, and not for this stop. He was told of one part of it, for a database that ends too early
-    (entry 1526); the reviewer advised the rest and Claude agrees, because the first real run cannot be had again.
+    (entry 1526); the reviewer advised the rest and Claude agrees, because only the first look is the test, and it
+    should be at the right draws.
 16. **A `REAL` report has a name of its own each time** (4.6). He was shown one fixed name, made afresh.
 
 ## 11. Answers to the reviewer
