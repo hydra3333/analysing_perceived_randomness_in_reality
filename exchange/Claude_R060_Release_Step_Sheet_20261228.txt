@@ -87,8 +87,8 @@ From then on your ordinary Run_Research.bat does all of it after each draw.
 
 === PART D. PROD ON THE i5. ITS OWN GO. ===
 
-Copy RELEASE_3900X_20261228_182022.zip, the ZIP alone, into the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer. Read the plan as in
-part C. Then, on the i5:
+Copy RELEASE_3900X_20261228_182022.zip, the ZIP alone, into the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer.
+Read the plan as in part C. Then, on the i5:
 
 E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat
 cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD
