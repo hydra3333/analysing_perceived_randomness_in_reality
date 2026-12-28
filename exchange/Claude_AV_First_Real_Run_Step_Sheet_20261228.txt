@@ -1,5 +1,5 @@
 AVERAGE VECTORS: THE FIRST REAL RUN. THE STEP SHEET.
-28 December 2026. In DEV, on the 3900X. NOT AUTHORISED until the owner says GO. One GO covers steps 1 to 5.
+28 December 2026. In DEV, on the 3900X. AUTHORISED by the owner, 12:18 (decision log entry 1531): steps 1 to 5.
 About 20 minutes in all, and about 1.7 GB of new files in DEV's DB folder.
 
 Each command stands at the left edge. Type them one at a time, in one CMD window.

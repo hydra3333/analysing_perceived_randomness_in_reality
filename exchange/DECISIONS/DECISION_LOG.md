@@ -33712,3 +33712,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   R-059. Neither has begun.
 - **HANDOVERS:** H-1 v146 stays in force with entries 1528 to 1530; it is made afresh when the first real run is in.
 - Next numbers: EX_334 (Claude's); entry 1531; RAT-200; task T056.
+
+## 1531. AVERAGE VECTORS: THE OWNER'S GO FOR THE FIRST REAL RUN (28 December 2026)
+
+- **ASKED:** "Do you give your GO for these five steps, including the first real run of both games (`AV_RUN.bat REAL`)
+  and the DEV backup?" **THE OWNER, 12:18:** "ok I start with those commands now." Taken as his GO for steps 1 to 5 of
+  `exchange/Claude_AV_First_Real_Run_Step_Sheet_20261228.txt`, and for nothing more.
+- **WRITTEN BEFORE ANY RESULT IS KNOWN TO EITHER AI.** What counts was fixed beforehand: both games together, the best
+  TOP's main hits against 9,999 invented histories a game, the smaller chance at most 0.0250 and then the other at most
+  0.0500 (the paper's 6.1; entries 1519, 1522 and 1529). The program is `82ebbe10`, database software `ea5995533135`.
+- **NOT GIVEN BY THIS:** any install, approval, release or method family.
+- Next numbers: EX_334 (Claude's); entry 1532; RAT-200; task T056.
