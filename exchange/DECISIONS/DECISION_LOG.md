@@ -33980,3 +33980,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** the owner's word on the names; on his GO the pull and two jobs; the second must say "Nothing was run". Then
   the reviewer; then QA and the PRODs, on his GO.
 - Next numbers: EX_334 (Claude's); entry 1542; RAT-200; task T056.
+
+## 1542. THE CAUSE IS SETTLED: THE REPORT HAD BEEN RENAMED (28 December 2026)
+
+- **THE OWNER, 16:54:** "yes I renamed them. Ah." So the second job of entry 1541 ran the study again because the first
+  job's report no longer had a name it looked for. The skip itself was right. Met already by `2190205f`: words before
+  a report's name change nothing now.
+- **NEXT:** on his GO, the pull and two jobs in DEV; the second must say "Nothing was run". QA and PROD wait for it.
+- Next numbers: EX_334 (Claude's); entry 1543; RAT-200; task T056.
