@@ -33877,3 +33877,38 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **FINGERPRINTS:** database software `34bb759cf552` (73 files); root files `7ac8b4dfb8fc`; engine `821891e4459b` and
   reporting `570792214c17` as before.
 - Next numbers: EX_334 (Claude's); entry 1538; RAT-200; task T056.
+
+## 1538. THE REVIEW OF R-060 AND THE JOB'S STEPS: PASS WITH CORRECTIONS, AND ALL ARE MET (28 December 2026)
+
+- **THE REVIEW** (`c97f1deb`, `exchange/ChatGPT_AV_R060_And_Automatic_Job_Review_20261228.md`) of `d2012c4e`,
+  `367cef94` and `ae8ce2c8`: PASS WITH CORRECTIONS, A1 to A5; A1 before any release. **THE OWNER, 15:22:** "I'd like
+  to see the minor improvements to the SQL examples, forecast validation and launcher regression tests implemented if
+  Claude concurs." Claude concurs with every finding. **MET: `28caf336`.**
+- **A1, a real fault, found by the reviewer.** The study was passed over where databases of the same draws lay in
+  `DB`, whether or not they had a report, and whatever it held. His own first real run would have kept the new tables
+  from ever being made at those draws. **Now it goes by the finished report:** its text holds one line, "Mark of this
+  report", made from the draws of both games (last draw and fingerprint), the rules, how WORST was made, and a number
+  for what a report holds (`REPORT_FORM`, now 2). Only a report with the very mark, its page beside it and not empty,
+  lets the job pass over the study. The text is written last, so it stands only where all before it was made.
+  - **So it runs** after an older report such as his first, one that was never written, games run one at a time,
+    `--worst off`, a new draw in one game, or a correction at the same last draw; then it is quiet. Each is a test.
+  - **What he deletes:** a study database stays deleted; a report is made again by the next job.
+  - The rules are still AV-1. The first real run's files are not touched, and it is still the test (entry 1529).
+- **A2:** the launchers' rehearsal (`exchange/CLAUDE_WEB_TOOLS/run_research_databases/rehearse_launchers.py`, renamed)
+  holds each case to its exact calls, in order, and no others. 14 cases, all right under Wine; with the old double
+  call planted, 6 are found wrong. It can now run on Windows as well, where exact exit codes can be checked: not done.
+- **A3:** the manual and the DB guide say that a tree whose report inventory is missing or cannot be read has both
+  databases built after every job.
+- **A4:** the examples of SQL, by points and by hits, give the rankings in the tables' very order (a test runs them
+  and compares); check 28 asks for the very form of a seven, two digits, lowest first, one space between, and five
+  planted faults of form are found.
+- **A5:** accepted; nothing to change.
+- **Shown in the cloud:** 68 tests of the study, 344 of the database part (2 skipped) and 174 of the launchers,
+  studies, installed record and release pass; both pages pass every check. Nothing of this has run on Windows.
+- **HIS OWN LIST** is in Git (`1038648a`): `DB_INSTALL_OWNER.ini`, with no entries. It reads without fault, and says
+  rightly that it needs no approval.
+- **FINGERPRINTS:** database software `8b1724fa4b7e` (73 files; was `34bb759cf552`); root files `8d507e6715f2` (was
+  `7ac8b4dfb8fc`); engine `821891e4459b` and reporting `570792214c17` as before, so nothing is calculated again. A
+  release needs INFRA and DB approved.
+- **NEXT:** the reviewer's short confirmation; then, on his GO, the try in DEV; then the release, on his GO.
+- Next numbers: EX_334 (Claude's); entry 1539; RAT-200; task T056.
