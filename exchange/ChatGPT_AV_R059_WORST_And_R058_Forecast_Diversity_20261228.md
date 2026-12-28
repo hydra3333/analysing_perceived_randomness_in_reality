@@ -1,9 +1,111 @@
 # AV | R-059 and R-058 | Parked questions for joint turns | 28 December 2026
 
-Addendum to exchange/OWNER_REMINDERS.md, requested by the owner before the first REAL results
-were received by this reviewer. Ideas for discussion only. No investigation started, no approved
-criteria, no change to the first test. Revisit with the owner and Claude after the first REAL
-results. Understand R-059 before any follow-on AV method development.
+Addendum to exchange/OWNER_REMINDERS.md. The first REAL run has been discussed. Keep these
+questions for joint turns with Claude and the owner. Understand R-059 before AV method
+development. The original exploratory proposals follow the new candidates in full.
+
+## First REAL report | Additional candidates for joint prioritisation
+
+The owner asked to keep the exploratory detail after seeing the first report. These are
+questions to weigh alongside the original ones below. No new run or method is proposed for
+immediate action. Entry 1535 puts R-060 reporting first, including next-draw sevens and text
+rankings. Keep that work separate from deciding which settings deserve study.
+
+### What is fixed and what is exploratory
+
+Entry 1529 fixes one two-game look. The best TOP hit count in Powerball was 697 over 448
+targets through 1597 (usual best 683, p = 0.1032). It missed 0.0250. Oz Lotto had 280 over
+235 through 1714 (usual best 284, p = 0.7459), so the second test was not reached.
+Neither demonstrated predictive usefulness. Preserve the original four files. No later
+selection, repeat on these draws or updated report changes that answer.
+
+Evidence: exchange/ChatGPT_AV_First_REAL_20261228/read_page.py and read_page_output.txt
+(dc2e434b and 1c5a8d22), from the owner's HTML using its scoring lookups. See also decision
+log 1534 for Claude's replay, first-look assessment and the limits of checking Oz supplementary
+order from the page. All new questions below are suggested by what we have already seen.
+
+### Candidate A. Did following points help, or did one early leader carry the follower?
+
+After 50 scored targets each follower chose using only earlier standings. Keep hits and points
+separate. Powerball points assume a matched Powerball. Compare like periods.
+
+| Powerball, 398 follower targets | Hits | Points |
+|---|---:|---:|
+| Follow points | 602 | 272 |
+| Usual under chance for that rule | 557 | 236 |
+| Follow hits | 582 | 257 |
+| Repeat previous draw (LAST) | 564 | 246 |
+
+The points follower's individual tail probabilities were 0.0089 for hits and 0.0186 for
+points. The same fixed setting, 9x4_FAR_X2_COMES_BACK, led TOP in both hits and points
+(335 points, usual best 316, individual p = 0.0327). Entry 1534 says the follower chose it
+on 250 of 398 targets. These results may reflect largely the same successes.
+
+- Plot by draw number the chosen setting, switches, winning margin before selection and
+  cumulative hits and points earned afterwards. Mark ties settled by the secondary score
+  or fixed order. Distinguish changes of name from changes in the seven actually forecast.
+- Split the follower's 398 targets into those on that leader and those elsewhere. Compare
+  both followers, LAST and the fixed setting on exactly the same targets. The fixed winner
+  was identified in hindsight. It is a diagnostic comparison, never advance credit.
+- A simple comparison that could have been made at the time: freeze the leader known after
+  the first 50 scores and hold it throughout. How much did switching add or lose compared
+  with keeping that initial choice? Compare paired gains on draws where the sevens differ.
+- Separate broad improvement from a few exceptional divisions. Show cumulative differences
+  and the contribution of the largest awards. Did a single early award hold the leader
+  in place for many draws? Keep the original scoring intact.
+- Compare how often a fair history gives such long attachment to one setting, and whether
+  the same pattern accompanies high follower totals. Reproduce the entire choice process.
+  Oz Lotto's points follower earned 187 hits and 8 points over 185 targets, versus usual
+  193 and 4. Examine it separately, with its own divisions and supplementaries.
+
+### Candidate B. Who moved, and did the winner represent the field? (R-059)
+
+Here are TOP counts in the first 50 displayed rows, without expanding cutoff ties.
+Each comparison with a single WORST rule has equal entry counts. Combined has two WORST
+entries per TOP. The last column counts TOP even where everyone tied at the cutoff is shown.
+
+| Game and order | vs cost | vs density | Combined | Combined with ties |
+|---|---:|---:|---:|---:|
+| Powerball hits | 38 | 44 | 35 | 36 of 51 |
+| Powerball points | 35 | 36 | 27 | 28 of 54 |
+| Oz Lotto hits | 31 | 33 | 24 | 26 of 54 |
+| Oz Lotto points | 37 | 34 | 24 | 48 of 84 |
+
+- Powerball TOP led all three groups' maxima (697 hits vs 668 and 667, 335 points vs
+  305 and 303). Was TOP strong, were both WORST maxima unusually low, or both? Count
+  the relevant lower tails directly, including ties. One minus an inclusive upper-tail
+  probability excludes equality.
+- Oz Lotto reverses the winner story. Both WORST hit maxima were 296 against TOP's 280,
+  yet TOP won more places in each equal-sized comparison. TOP's best points were 21
+  against 17 for each WORST. Inspect the distribution near the lead, the score gap to
+  50th, the middle and the lower tail. Do the cost and density leaders share forecasts?
+- Compare occupancy, group means, dispersion and extremes together across fair histories.
+  Preserve the distinction between a group moving as a whole and a few outliers. Show
+  the sensitivity to tied places, especially Oz points. Keep the HTML ordering, expanded
+  ties and Claude's fractional shares labelled separately. Link this to the geometry
+  and overlap measurements below. The eight comparisons share data and are dependent.
+
+### Candidate C. Oz Lotto's simple LAST comparison
+
+Repeating the previous seven scored 13 points overall (p = 0.0286), including 11 in the
+follower period (p = 0.0321). These periods overlap. Check which divisions and supplementary
+matches supplied the points and how often the same awards account for both figures.
+Compare the 199 hits and 11 points from LAST with both followers on those 185 targets.
+Keep LAST as a simple reference even if a small number of awards explains the result.
+
+### Candidate D. Do any apparent effects survive selection and later evidence?
+
+- Entry 1534 reports six unusual individual results out of 38 secondary comparisons.
+  Claude's exploratory estimate for a minimum tail probability as small as the observed
+  one was about 8% in fair Powerball histories and 15% across a pair of games. Check
+  which comparisons and history counts are covered before quoting those estimates as
+  calibration. They put 0.0089 in context. They do not amend the primary test.
+- If a lead merits a future test, agree its rule, comparison, score, stopping point and
+  treatment of multiple questions before looking at new outcomes. Separate later unseen
+  targets from the accumulated report. Preserve the rule even through poor runs.
+- For R-058, ask whether removing similar settings would change a follower's choices,
+  including tie resolution, or only its setting names. Keep rare disagreements visible.
+  A setting selected because it won this history needs fresh evidence. No shortlist yet.
 
 ## R-059. Why might WORST fill so many of the first 50 places?
 
