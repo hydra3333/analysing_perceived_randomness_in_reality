@@ -34177,3 +34177,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   affecting vectors of positions (not numbers) or perhaps an intervening adjusting lens". Not begun; its kin are R-049
   (morph spacetime, both parts within chance) and R-050 (learned relational geometry).
 - Next numbers: EX_334 (Claude's); entry 1554; RAT-200; task T056.
+
+## 1554. THE ONE LOOK AT THE REAL DRAWS: NO BETTER THAN LAST BEYOND LUCK; BLOBS MOVE AS OFTEN AS LUCK (29 December 2026)
+
+- **THE REVIEWER'S TURN 5 REVIEW,** relayed by the owner at 05:48: PASS with two small refinements, no further gate
+  asked for; the shuffled boards strongly agreed; R-059 recommended for closing. So the condition of the owner's GO
+  (entry 1553) was met. Y1 (exactly the fair histories 301 to 1299, each once) and Y2 ("zero variance", and "the same
+  as LAST" counted apart) were made, checked and rehearsed on invented draws, no figure moving, and committed
+  (`847d82af`) BEFORE the real draws were scored.
+- **THE LOOK, run once in the cloud, SUGGESTIVE** (`exchange/CLAUDE_WEB_TOOLS/av_yardstick/real_look_output.txt`; read
+  in `exchange/Claude_AV_The_One_Look_Joint_Turn_6_20261229.md`): the crowd's choice score -0.39 in Powerball (chance
+  0.705) and +0.48 in Oz Lotto (0.647); the best single one +3.85, `7x5_TOGETHER_X3_STOPS` (0.031, near the mark of
+  .025 and not past it) and +2.75, `24x2_SQUARES_X1_STOPS` (0.700). Blobs seen in 73 of 453 steps (fair 73.6, shuffled
+  boards 74.2) and 10 of 240 (15.9 and 15.9). None passes its mark; the replay kept for one that did was not run.
+- **SUGGESTED NEXT, for the talk, not begun:** one design paper for R-061: shapes that carry on, turn or mirror;
+  predictors that use the whole path; the bending surface. No method, no cut and no choice of a combination follows
+  from this look.
+- One printing line of `yardstick.py` is 144 characters long (the limit is 140); left as it was, so that the file in
+  Git is the one that was run. Coding practices met otherwise.
+- Next numbers: EX_334 (Claude's); entry 1555; RAT-200; task T056.

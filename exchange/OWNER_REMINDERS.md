@@ -1514,4 +1514,10 @@ intervening adjusting lens (same thing, I think)." Kept for the talk, not begun.
 - The shuffled boards come first: if the places on the board mean nothing, there is little on a FLAT board for a lens
   to bring out. A board whose places are themselves learnt is another question, and stays (R-050). Read beside it:
   R-049, the morph spacetime work of 18 December (both within chance).
-**When:** with R-059's next question (what an average vector adds to LAST), before any method. Status: OPEN.
+**The one look at the real draws, done 29 December 2026** (entry 1554,
+`exchange/Claude_AV_The_One_Look_Joint_Turn_6_20261229.md`; suggestive): the average chooses no better than LAST
+beyond luck in either game; blobs move whole as often as luck and as on shuffled boards (Powerball 73 of 453 steps, Oz
+Lotto 10 of 240). Not yet asked: a shape that carries on, turns or mirrors; predictors that use the whole path; the
+bending surface.
+**When:** next, as one design paper by joint turns, a short list fixed before anything is scored; before any method
+and before R-058. Status: OPEN.
