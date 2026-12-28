@@ -34098,3 +34098,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   that repeating the last draw does not? Its rule and its luck to be agreed before the real draws are looked at so.
 - **Evidence:** `exchange/CLAUDE_WEB_TOOLS/av_r059/` (four scripts, their outputs). H-1 v147 is due: next.
 - Next numbers: EX_334 (Claude's); entry 1549; RAT-200; task T056.
+
+## 1549. R-059, THE REVIEWER'S TURN 2; THE OWNER'S TWO FURTHER QUESTIONS, R-061 (28 December 2026)
+
+- **THE REVIEWER'S TURN 2** (`63b3eeda`, `exchange/ChatGPT_AV_R059_Joint_Turn_2_20261228.md`): the main explanation is
+  accepted and the swing's arithmetic confirmed; any small lasting edge of one side in the first places stays open. It
+  adds: about half to three fifths of the gap between the sides goes with LAST, not all; a fair way to put the next
+  question (hits split into how many numbers repeated, and which were chosen, right repeaters and right newcomers
+  alike); cut nothing yet. The i5's screen it has seen shows the release in place, both databases and AV passed.
+- **CLAUDE'S FIRST READING:** agrees; its test is better than that of Claude's turn 1, which looked at newcomers alone.
+  Claude's turn 3 is to weigh it.
+- **THE OWNER, 23:26,** likes the question whether an average vector adds anything to LAST, and asks two more: is
+  anything but the average a better predictor, and do blobs move as a bunch? Kept as **R-061**, with what was found.
+- **Open to the owner:** the scope of the next step. H-1 v147 is still due.
+- Next numbers: EX_334 (Claude's); entry 1550; RAT-200; task T056.

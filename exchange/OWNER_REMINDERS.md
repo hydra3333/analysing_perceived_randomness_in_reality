@@ -1478,8 +1478,10 @@ clouds)." Kept for the talk; nothing is agreed or begun.
   through the last places; a median arrow.
 - **The fitted curves in the roster are another thing:** E_3, E_4, E_35, E_37 and E_72 fit each number's own history of
   coming up. None found that fits a path of movement across a matrix.
-- **The bunch:** the pairing TOGETHER moves all seven by one arrow already. Not yet asked: whether PART of a draw moves as
-  a block, or turns or mirrors. **The eye's trap, counted** (`exchange/CLAUDE_WEB_TOOLS/av_r059/blobs_by_chance.py`): between
+- **The bunch:** the pairing TOGETHER moves all seven by one arrow already. Not yet asked: whether PART of a draw
+  moves as
+  a block, or turns or mirrors. **The eye's trap, counted** (`exchange/CLAUDE_WEB_TOOLS/av_r059/blobs_by_chance.py`):
+  between
   two fair Powerball draws on the 7x5, some slide always carries 2 numbers onto the next draw's, 3 or more in 71% of
   pairs, 4 or more in 9%; Oz Lotto on the 7x7: 51% and 4%. So any test must search fair draws just as widely.
 **When:** with R-059's next question (what an average vector adds to LAST), before any method. Status: OPEN.
