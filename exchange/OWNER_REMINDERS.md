@@ -1451,6 +1451,10 @@ useful to add it as the next upcoming change (not yet)", the top 50 "(or even 10
    its own stamped name, promising no more.
 3. The first real run's report must stay as it was made. If its rankings are wanted in text too, they are made from
    its databases under another name.
+4. **The owner, 28 December, 13:57:** under part 11's rankings, tables of their own with what each of the first 50
+   forecasts for the NEXT UNDRAWN draw of the game, by points and by hits side by side if possible: place, selection,
+   combination, points, hits, the seven. In the .txt too.
+5. Claude's proposal, not decided: beside each ranking the count of TOP and WORST, and each group's average.
 
-**When, definitely:** when the first real run is recorded and its findings have been discussed, before any second real
-run. Status: OPEN.
+**When:** brought forward by the owner on 28 December, 13:57 (entry 1535), before the first real run's findings are
+taken further; it waits for his GO. Status: OPEN.

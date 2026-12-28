@@ -33798,3 +33798,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   R-059 (`6535514a`).
 - **NOT AUTHORISED:** any follow-on study, method family, install, approval or release.
 - Next numbers: EX_334 (Claude's); entry 1535; RAT-200; task T056.
+
+## 1535. AVERAGE VECTORS: THE REPORT CHANGES BROUGHT FORWARD, WITH THE NEXT DRAW'S SEVENS; NO GO YET (28 December 2026)
+
+- **THE OWNER, 13:57:** the changes of R-060 are to come before the rest, and a new one: under the final rankings of
+  part 11, "the predicted numbers for the next undrawn draw for each game with the prevailing top 50 ranked
+  placegetters (by points and alongside by hits)", in tables of their own whose columns line up, "and if possible
+  alongside"; "This should also get added to the txt report file. Is it doable ? no go yet."
+- **ANSWERED: yes.** A forecast needs the draws up to one draw and nothing after it. Tried on invented history 7 with
+  the program as it stands: the last draw taken away altogether, all 1,500 sevens of Powerball (TOP and both WORSTs)
+  and all 1,800 of Oz Lotto come out as they do when it is there; under a second a game. No engine file changes and
+  nothing of the scoring; the database software's fingerprint does.
+- **R-060 brought up to date** with it, and with Claude's own proposal, not yet decided: the count of TOP and WORST
+  and the two groups' averages beside each ranking.
+- **A SECOND REAL RUN ON THE SAME DRAWS** is the same comparison (entries 1528 and 1529) and would show the new parts.
+  The first run's four files stay as they are.
+- Nothing is built.
+- Next numbers: EX_334 (Claude's); entry 1536; RAT-200; task T056.
