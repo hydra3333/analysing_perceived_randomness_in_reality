@@ -33976,7 +33976,7 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **MET ALL THE SAME: `2190205f`.** Words before a report's name change nothing now, if its page has them too; and when
   the study does run under --if-needed it says that no finished report was found, and where it looked. Tested, and in
   Windows Python under Wine on the same files. A report moved out of `DB` is still made again.
-- **FINGERPRINTS:** database software `c6628b072dda`; root files `79dec36b6921`, engine and reporting as before.
+- **FINGERPRINTS:** database software `a2b1832987e7`; root files `79dec36b6921`, engine and reporting as before.
 - **NEXT:** the owner's word on the names; on his GO the pull and two jobs; the second must say "Nothing was run". Then
   the reviewer; then QA and the PRODs, on his GO.
 - Next numbers: EX_334 (Claude's); entry 1542; RAT-200; task T056.
