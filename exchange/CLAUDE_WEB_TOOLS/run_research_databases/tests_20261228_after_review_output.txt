@@ -13,3 +13,8 @@ OK (skipped=2)
 Ran 174 tests in 116.070s
 
 OK
+
+After the recheck (entry 1539): test_av_database.TheCommand and TheForm, test_research_tree_commands
+Ran 39 tests in 100.040s
+OK
+The same new test on the code of 28caf336: IsADirectoryError, FAILED (errors=1)

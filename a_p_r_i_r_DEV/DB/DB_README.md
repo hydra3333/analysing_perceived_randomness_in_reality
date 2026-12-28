@@ -412,7 +412,7 @@ DB_QUERY.bat <file> my_changes.sql --memory --save-as my_copy.sqlite
 - **Every database here is in every backup of the tree,** and a backup is made after every job. Each one you keep adds
   its size and some time to every backup. Delete the ones you have finished with; a build report can go with its
   database. `Run_Research.bat` builds a new one after a clean job wherever the newest does not match the tree in all
-  five comparisons. While a tree's report inventory is missing or cannot be read, that is after every job.
+  five comparisons. While a game's report inventory is missing or cannot be read, that is after every job.
 - **A tree's backup copies files as they are.** A database that something is writing at that moment can be copied half
   changed. **Close the shell, scripts and graphical programs that have a database open before a job or a backup is
   due.**

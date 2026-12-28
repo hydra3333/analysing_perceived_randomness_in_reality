@@ -542,6 +542,13 @@ class TheCommand(DatabaseCase):
         self.assertEqual(av_report.finished_report(mark, self.db), text.name)
         words = text.read_bytes().decode('ascii')
         self.assertEqual(words.count(mark), 1)
+        for later, content in (('30000101', b'\xff\xfe not a report'), ('30000102', None)):     # newer, and not to be read
+            unread = self.db / f'AV_REPORT_REAL_Z_{later}.txt'
+            unread.mkdir() if content is None else unread.write_bytes(content)
+            unread.with_suffix('.html').write_bytes(b'a page')
+        (self.db / 'AV_REPORT_REAL_Z_30000103.txt').write_bytes(text.read_bytes())       # and one without its page
+        self.assertEqual(av_report.finished_report(mark, self.db), text.name)
+        (self.db / 'AV_REPORT_REAL_Z_30000103.txt').unlink()
         text.write_bytes(words.replace(mark + '\r\n', '').encode('ascii'))
         self.assertIsNone(av_report.finished_report(mark, self.db))
         self.assertGreater(page.stat().st_size, 0)

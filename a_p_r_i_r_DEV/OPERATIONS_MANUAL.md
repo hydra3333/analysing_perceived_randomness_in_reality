@@ -1201,9 +1201,9 @@ tables join are in the two documents of each game there. In short, from the tree
   a new database of each game whose newest one no longer matches the tree, and nothing where all five comparisons say
   `matches`; then the study AV on the real draws, unless `DB` has a finished report of the same draws that holds as
   much. By hand, without the word, it makes both anew. The job's backup is made BEFORE these, so they are in the next
-  one. In DEV one new draw of both games leaves about 1.5 GB: delete what you have finished with. A tree whose report
-  inventory is missing or cannot be read never matches, so EVERY job there builds both again; opening a database
-  then says `report inventory  not loaded`.
+  one. In DEV one new draw of both games leaves about 1.5 GB: delete what you have finished with. While a game's
+  report inventory is missing or cannot be read, its database never matches, so EVERY job builds that game's again;
+  opening it then says `report inventory  not loaded`.
 - **Each build makes a new file and leaves earlier databases alone,** your research in them included. Your own SQL can
   change one, and `DB_QUERY.bat` with `--memory --save` can replace the original; to keep both, use `--save-as` with a
   fresh name. **Keep every database's name ending in `.sqlite`:** Git, a release and an install know a database by it.
