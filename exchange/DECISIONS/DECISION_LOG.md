@@ -33859,3 +33859,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   first, then his own try in DEV, then the approvals, the release and the installs, each on his GO.
 - H-2 v160 is in force (`f261fa5e`, `a14b6e49`).
 - Next numbers: EX_334 (Claude's); entry 1537; RAT-200; task T056.
+
+## 1537. DB_BUILD_AND_RUN_AV.bat: ONE COMMAND FOR THE DATABASES AND THE STUDY AV (28 December 2026)
+
+- **THE OWNER, 14:32:** "chatgpt suggests for your consideration a new 'DB_BUILD_AND_RUN_AV.bat' and in Run_Research.bat
+  perhaps call DB\DB_BUILD_AND_RUN_AV.bat ?"
+- **TAKEN, it is better than what entry 1536 had, and BUILT: `ae8ce2c8`.** One command to run by hand too;
+  `Run_Research.bat` has one call; and a later change to these steps needs DB approved, not INFRA.
+  `DB\DB_BUILD_AND_RUN_AV.bat` runs `DB_BUILD.bat BOTH`, then, if that ended well, `AV\AV_RUN.bat REAL`, with its own
+  warnings. With `--if-needed`, as the job calls it, each only where something is new; by hand without it both are
+  made anew. The rest of entry 1536 stands.
+- **On the project's install list,** so it travels with the DB part.
+- **Shown:** ten ways rehearsed by the real BATs under Wine; 344 and 240 tests pass. Claude's first edit had left
+  lines of the older form in `Run_Research.bat`, by which the study ran twice; the rehearsal showed it, before any
+  commit. Wine's `call` makes any failing code a 1, so exact codes above 1 are not shown there. Nothing of this has
+  run on Windows.
+- **FINGERPRINTS:** database software `34bb759cf552` (73 files); root files `7ac8b4dfb8fc`; engine `821891e4459b` and
+  reporting `570792214c17` as before.
+- Next numbers: EX_334 (Claude's); entry 1538; RAT-200; task T056.
