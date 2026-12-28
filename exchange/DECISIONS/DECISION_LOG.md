@@ -33956,3 +33956,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **FINGERPRINTS:** database software `93d0cf04e148`; root files `79dec36b6921`, engine and reporting as before.
 - **NEXT:** the rest of the try; the reviewer's look at `2e77e7ae`; then QA and the PRODs, on the owner's GO.
 - Next numbers: EX_334 (Claude's); entry 1541; RAT-200; task T056.
+
+## 1541. THE OWNER'S TRY IN DEV: ALL RIGHT BUT ONE THING, THE STUDY RAN TWICE (28 December 2026)
+
+- **THE TRY** (16:04 to 16:28, code of `95c923e9` by its fingerprint `11b0ffff376f`; his console, whole, is
+  `exchange/CLAUDE_WEB_TOOLS/run_research_databases/owner_trial_20261228_two_jobs_console.txt`): he ran
+  `Run_Research.bat --no-update` twice. **First job:** both databases built (4:36 and 1:32), the movie, AV and its
+  report, every check passed; 15:08 in all. **Second:** no database built, each matching in all five comparisons, as
+  it should; **but AV ran again** (1:59) and made a second report. The reviewer raised it (relayed 16:44) and asks to
+  hold QA and the PRODs until a native repeat passes over the study. Claude agrees.
+- **WHAT WAS LOOKED INTO.** (1) By the real path in the cloud, on invented results: databases by DB_BUILD, then AV_RUN
+  REAL --if-needed twice: the second time "Nothing was run". The mark made before the choice and the mark in the
+  report are the same, part by part. (2) Windows Python finds the same report as made. (3) The words reach AV_RUN
+  through the BATs on Windows (entry 1540). **(4) Once both files are renamed 20261228-..., it finds none.** That is how
+  the owner names those he keeps, and Claude's note not to rename the new one came at 16:03, just before he began.
+- **THE LIKELY CAUSE, NOT YET PROVEN:** the first job's report was renamed or moved between 16:19 and 16:23. The backups
+  point the same way: 5:31 at most for the first, 1:47 for the second, though two databases had come. His word, or a
+  list of the folder, settles it.
+- **MET ALL THE SAME: `2190205f`.** Words before a report's name change nothing now, if its page has them too; and when
+  the study does run under --if-needed it says that no finished report was found, and where it looked. Tested, and in
+  Windows Python under Wine on the same files. A report moved out of `DB` is still made again.
+- **FINGERPRINTS:** database software `c6628b072dda`; root files `79dec36b6921`, engine and reporting as before.
+- **NEXT:** the owner's word on the names; on his GO the pull and two jobs; the second must say "Nothing was run". Then
+  the reviewer; then QA and the PRODs, on his GO.
+- Next numbers: EX_334 (Claude's); entry 1542; RAT-200; task T056.
