@@ -34009,3 +34009,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
     not covered by DEV's .gitignore, and two new pairs (30 MB) would go into Git unasked. Three pairs are in already.
 - **NEXT:** the reviewer's short look at `2e77e7ae` and `2190205f`; then the owner's GO for parts A and B.
 - Next numbers: EX_334 (Claude's); entry 1544; RAT-200; task T056.
+
+## 1544. GO FOR THE RELEASE AND QA (PARTS A AND B); THE REVIEWER'S HOLD IS LIFTED (28 December 2026)
+
+- **THE REVIEWER** passes `2e77e7ae` and `2190205f` and lifts its hold on QA (H-2 v162, `136e4e87`, `a4af65ce`, in
+  force; its section 6EG). Two improvements to the step sheet, relayed at 18:17, both right and taken: stage the two
+  approval flags by name and look at what is staged; and hold the mark of the very report just made against DEV's
+  report ending 170848897, never by the order of a list.
+- **THE OWNER, 18:17: "go".** For parts A and B of `exchange/Claude_R060_Release_Step_Sheet_20261228.txt`: the flags,
+  the release, its install into QA and one `Run_Research.bat --no-update` there. Parts C and D, the PRODs, wait for a
+  GO each.
+- **THE MARK TO LOOK FOR** was worked out by `av_report.mark_of` from the draws' fingerprints that the first real report
+  gives, at Powerball 1597 and Oz Lotto 1714: `d327d4642bb9dea83d303ca057e01f6405b195a228447570e0a550ff9e51c1c7`. The
+  same way gives the mark of a report that has one. The sheet searches for it in QA and in DEV's report.
+- **The plan's counts** (21, 13, 40) come from Git, not from a plan: the plan itself decides.
+- Next numbers: EX_334 (Claude's); entry 1545; RAT-200; task T056.
