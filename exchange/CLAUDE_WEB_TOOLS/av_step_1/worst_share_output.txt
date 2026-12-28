@@ -1,0 +1,18 @@
+python3 -B worst_share.py 100   (28 December 2026, about 13:00 to 13:10, before any real result was known to either AI)
+WORST rule: COST; fair histories 1 to 100 of each game; no real draw
+
+POWERBALL: any seven must average 627.2 hits
+  over all of them: TOP 626.2, WORST 628.2
+  history 1: 46 of the first 50 by hits are WORST, 48 by points
+  by hits: WORST holds 27.9 of 50 on average; 45 or more in 18% of histories, 40 or more in 32%, 11 to 39 in 51%, 10 or fewer in 17%, 5 or fewer in 7%
+  by points: WORST holds 28.0 of 50 on average; 45 or more in 14% of histories, 40 or more in 29%, 11 to 39 in 53%, 10 or fewer in 18%, 5 or fewer in 5%
+  a whole group's average moves from history to history by 9.2 (TOP) and 8.3 (WORST); if its 500 combinations were independent, it would be by about 0.8
+  the two groups' averages have a correlation of -0.64
+
+OZLOTTO: any seven must average 245.0 hits
+  over all of them: TOP 244.3, WORST 244.9
+  history 1: 33 of the first 50 by hits are WORST, 43 by points
+  by hits: WORST holds 25.6 of 50 on average; 45 or more in 7% of histories, 40 or more in 15%, 11 to 39 in 72%, 10 or fewer in 13%, 5 or fewer in 6%
+  by points: WORST holds 25.1 of 50 on average; 45 or more in 1% of histories, 40 or more in 9%, 11 to 39 in 86%, 10 or fewer in 5%, 5 or fewer in 1%
+  a whole group's average moves from history to history by 5.1 (TOP) and 3.9 (WORST); if its 600 combinations were independent, it would be by about 0.5
+  the two groups' averages have a correlation of -0.52

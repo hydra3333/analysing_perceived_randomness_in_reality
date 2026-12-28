@@ -33723,3 +33723,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   0.0500 (the paper's 6.1; entries 1519, 1522 and 1529). The program is `82ebbe10`, database software `ea5995533135`.
 - **NOT GIVEN BY THIS:** any install, approval, release or method family.
 - Next numbers: EX_334 (Claude's); entry 1532; RAT-200; task T056.
+
+## 1532. AVERAGE VECTORS: THE WORSTS IN THE FIRST PLACES: NO SIGN OF A FAULT; COMMON IN PURE CHANCE (28 December 2026)
+
+- **THE OWNER, 12:57,** having looked at the preview's ranking ("looks OK") and about to start the real run: the top 50
+  "is hugely dominated by "worst" so something is going on": perhaps a bias from the TOP way of choosing, yet no set can
+  be favoured in fair draws, so "perhaps more likely there is a fault in our recording/querying/reporting".
+- **ANSWERED BEFORE THE REAL RUN, on invented draws only, and before any real result was known to either AI:**
+  - **No fault seen in the scoring.** A seven chosen before a draw must get 1.4 main hits in Powerball. Over 9,999 fair
+    histories the hits follower gets 557.1 in 398 draws, where 557.2 is due; in Oz Lotto 193.0, where 192.9 is due.
+  - **No side is favoured on average.** Over 999 fair histories the best WORST by cost gets 684.2 and the best TOP
+    683.5; it is ahead in 50% of them and behind in 48%. Oz Lotto: 284.3 and 283.8; 50% and 47%.
+  - **It is common.** `worst_share.py`, the first 100 fair histories of each game, TOP ranked with WORST by cost as
+    part 11 does: in Powerball one side or the other holds 45 or more of the first 50 by hits in 25% of histories
+    (WORST 18%, TOP 7%); in Oz Lotto in 13% (7% and 6%). History 1, which he saw, is one of those: 46, as his report
+    says.
+- **WHY, as far as this shows:** the combinations rise and fall together. A whole group's average moves by about 9
+  hits from one Powerball history to the next; 500 independent ones would move it by 0.8. And the two sides move
+  against each other (correlation -0.64; Oz Lotto -0.52), as they should if WORST lies where TOP does not. So
+  whichever side a history suits fills most of the first places.
+- **LEFT OPEN FOR R-059, AND NOT ANSWERED HERE:** in Powerball WORST held 45 or more in 18 of the 100 and TOP in 7.
+  That may be luck, or WORST's totals may spread otherwise at the top. And why the groups move as one: the geometry.
+  R-059 stays parked until the first real run is in. Evidence: `exchange/CLAUDE_WEB_TOOLS/av_step_1/worst_share.py`
+  and its output.
+- **WHAT IT MEANS FOR THE REAL RUN:** nothing for the main question, which does not use WORST. If one side fills most
+  of the first 50 on the real draws, that by itself is no finding.
+- Next numbers: EX_334 (Claude's); entry 1533; RAT-200; task T056.

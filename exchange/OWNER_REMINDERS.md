@@ -1419,6 +1419,11 @@ again. Claude's expectation, NOT worked out: the TOPs forecast so much alike tha
 one, and so are the WORSTs, so one side filling the first places may be common, and either side as often. **When,
 definitely:** with R-058, when the first real run is in, and before any method is made from this study. Status: OPEN.
 
+**A first look, at the owner's question of 28 December, 12:57, "is it a fault?"** (entry 1532; `worst_share.py`): no
+sign of one. In 100 fair Powerball histories one side or the other held 45 or more of the first 50 by hits in 25
+(WORST 18, TOP 7), in Oz Lotto in 13 (7 and 6). The combinations of a side rise and fall together, and the two sides
+against each other. Open: whether 18 to 7 is luck, and why they move as one.
+
 **For that talk, from the reviewer** (28 December, `4d071e30`), hypotheses only: the GEOMETRY may be a good part of the
 answer, and the owner is particularly interested in it. How the shape of a matrix, the leaning of forecasts towards some
 boxes, edges and corners, forecasts that share draws, and combinations that forecast much alike work together, and what
