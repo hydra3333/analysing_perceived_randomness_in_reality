@@ -1465,3 +1465,21 @@ useful to add it as the next upcoming change (not yet)", the top 50 "(or even 10
 5. Claude's proposal, not decided: beside each ranking the count of TOP and WORST, and each group's average.
 
 **DONE,** all five, 28 December (entry 1536; `d2012c4e`): the first 100 places, everything in one list, separate tables.
+
+## R-061  Average vectors: other predictors than the average, and numbers that move as a bunch (his, 28 December 2026)
+
+**The owner, 28 December 2026, 23:26:** "Another questions is anything other than average a better predictor? I think we
+already have fitted curve type ones IIRC. chatgpt has some idea about exploring geometric moves, we'll see (I did
+notice some seemed from time to time blobs move as a bunch but that could be human pattern matching shape in the
+clouds)." Kept for the talk; nothing is agreed or begun.
+- **The average uses only two draws' places** (the reviewer's turn 2 on R-059; Claude has read it so in
+  `av_rules.forecasts`): arrows end to end add up to the place now less the place at the start, so the draws between
+  matter only through which number is linked to which. What would use them: arrows weighted by age; a line or curve
+  through the last places; a median arrow.
+- **The fitted curves in the roster are another thing:** E_3, E_4, E_35, E_37 and E_72 fit each number's own history of
+  coming up. None found that fits a path of movement across a matrix.
+- **The bunch:** the pairing TOGETHER moves all seven by one arrow already. Not yet asked: whether PART of a draw moves as
+  a block, or turns or mirrors. **The eye's trap, counted** (`exchange/CLAUDE_WEB_TOOLS/av_r059/blobs_by_chance.py`): between
+  two fair Powerball draws on the 7x5, some slide always carries 2 numbers onto the next draw's, 3 or more in 71% of
+  pairs, 4 or more in 9%; Oz Lotto on the 7x7: 51% and 4%. So any test must search fair draws just as widely.
+**When:** with R-059's next question (what an average vector adds to LAST), before any method. Status: OPEN.
