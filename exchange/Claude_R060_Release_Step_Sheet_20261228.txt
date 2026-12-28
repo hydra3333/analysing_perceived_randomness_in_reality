@@ -1,0 +1,92 @@
+THE STUDY AV, THE MOVIE AND THE JOB'S NEW STEPS INTO QA AND BOTH PRODs. THE STEP SHEET.
+28 December 2026. NOTHING HERE IS AUTHORISED YET. Parts A and B need one GO; part C its own; part D its own.
+
+Each command stands at the left edge. Type them one at a time.
+
+WHAT IT CARRIES, since the release of 26 December (RELEASE_3900X_20261226_002644): the times of every command, the
+draws as movies (DB_MOVIE), the study AV with its report, DB_BUILD_AND_RUN_AV.bat, and Run_Research.bat building the
+databases and running AV where needed after a clean job. No engine, updater or reporting change: nothing is
+calculated again and no ranking report is made again. The helpers are unchanged: nothing to copy.
+IF ANYTHING SAYS REFUSED, STOPPED, WARNING, NOT BUILT OR "NOT FLAGGED": do no more, and send me what it said.
+
+
+=== BEFORE ANYTHING ===
+
+No job running in the tree you are about to change, and no scheduled task about to start one.
+
+
+=== PART A. THE RELEASE, ON THE 3900X. A few minutes ===
+
+STEP A-1. Start the helper and answer Y. I expect "already flagged, unchanged" for every method, and two "flagged": the
+infrastructure (root files 79dec36b6921..., installer f091bc185ed6..., engine 821891e4459b..., updater 643fb965d5b3...,
+reporting 570792214c17...) and the database software (73 files, fingerprint a2b1832987e7...).
+
+D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat
+
+STEP A-2. At its PAUSE box, in a second window. Type git add -u here, not the box's git add -A: -u takes the two flags
+only, and leaves out the new reports you have renamed in DB (two pairs, 30 MB), which -A would send to GitHub.
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+git add -u .
+git status --short
+git commit -m "commit installable flags"
+git push
+
+git status should list two files with M at the left: DB/system/I_AM_INSTALLABLE and src/I_AM_INSTALLABLE. Lines with ??
+are files it leaves alone. Close that window and answer Y in the first. The release's words should name the same
+fingerprints, and 106 methods.
+
+
+=== PART B. QA. About 30 minutes ===
+
+STEP B-1. Read the plan before the second Y: the engine the same, nothing calculated again; DB 21 new, 13 replaced, 40
+already in place. If so, Y.
+
+D:\DELETE_ME\a_p_r_i_r_transfer\2a_Update_QA_3900X.bat
+
+STEP B-2. QA's own job. It should build both databases, make the movie, say "The study runs:" and make the report.
+
+cd /d G:\a_p_r_i_r_QA
+Run_Research.bat --no-update
+
+STEP B-3. The check that matters. If QA holds the same draws as DEV, the last line of each list has the same mark.
+
+findstr /C:"Mark of this report" DB\*AV_REPORT_REAL*.txt
+findstr /C:"Mark of this report" E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\DB\*AV_REPORT_REAL*.txt
+
+STOP. Open QA's report and look at it, and send me the screen of parts A and B. PROD waits for that.
+
+
+=== PART C. PROD ON THE 3900X. ITS OWN GO. About 30 minutes ===
+
+At the helper's first question, see that it names the release of part A and the target G:\a_p_r_i_r_PROD. Read the plan
+as in B-1.
+
+D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat
+cd /d G:\a_p_r_i_r_PROD
+Run_Research.bat --no-update
+findstr /C:"Mark of this report" DB\*AV_REPORT_REAL*.txt
+
+The mark is DEV's again if PROD holds the same draws; with a later draw it differs, and that is right. Send me the
+screen. From then on your ordinary Run_Research.bat does all of it after each draw.
+
+
+=== PART D. PROD ON THE i5. ITS OWN GO. ===
+
+Copy the release ZIP of part A, the ZIP alone, into the i5's E:\a_p_r_i_r\a_p_r_i_r_transfer. Then, on the i5:
+
+E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat
+cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD
+Run_Research.bat --no-update
+findstr /C:"Mark of this report" DB\*AV_REPORT_REAL*.txt
+
+The databases took it 8 minutes in December. The study AV has never run on the i5: it takes 2 minutes on the 3900X, and
+will take longer there. Tell me how long.
+
+
+=== AFTERWARDS, WHEN YOU WISH ===
+
+Each database kept in a tree is in every backup of it. Once the new ones are made, the older DB_*.sqlite, their build
+reports and the older AV_*.sqlite in that tree's DB can go, unless one holds tables of your own. Keep the first real
+run's report pair in DEV (20261228-AV_REPORT_REAL_..._132947793), unchanged.
+WHAT THESE RUNS ARE: they describe. The first real run of 28 December is the only test.

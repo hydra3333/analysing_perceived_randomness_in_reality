@@ -33988,3 +33988,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   a report's name change nothing now.
 - **NEXT:** on his GO, the pull and two jobs in DEV; the second must say "Nothing was run". QA and PROD wait for it.
 - Next numbers: EX_334 (Claude's); entry 1543; RAT-200; task T056.
+
+## 1543. THE NATIVE REPEAT PASSES OVER THE STUDY: THE TRY IN DEV IS DONE; THE RELEASE'S STEP SHEET (28 December 2026)
+
+- **THE OWNER RAN TWO JOBS IN DEV** (16:56 to 17:14, his GO 16:57; code `cc4e0352`; his console, whole:
+  `exchange/CLAUDE_WEB_TOOLS/run_research_databases/owner_trial_20261228_repeat_console.txt`).
+  - **The first** (13:28): both databases built with database software `a2b1832987e7`, 1,359 and 720 reports loaded,
+    none left out, the five conditions passed; the movie; "The study runs: ... has no finished report of these draws,
+    with its page, that holds as much" (his renamed pair was of the form before the divisions); every check passed; the
+    report made.
+  - He then renamed the new pair 20261228-...
+  - **The second** (3:43): neither database built, each matching in all five comparisons; "Nothing was run:
+    20261228-AV_REPORT_REAL_..._170848897.txt is of the same draws, and holds all that a new one would", in 0.03 s.
+- **So what the reviewer held QA and the PRODs for is shown on Windows,** and with a renamed report. The first real
+  run's pair is as it was: 15,129,867 and 27,041 bytes, 13:30.
+- **THE STEP SHEET:** `exchange/Claude_R060_Release_Step_Sheet_20261228.txt`: A the release, B QA, C the 3900X's PROD, D
+  the i5's. The plan should show DB 21 new, 13 replaced, 40 in place, the engine the same. Each tree then runs
+  `Run_Research.bat --no-update`, and its report's mark is laid beside DEV's: the same if the draws are the same.
+  - **At the helper's PAUSE the sheet says `git add -u .`,** not the box's `git add -A .`: his renamed reports are
+    not covered by DEV's .gitignore, and two new pairs (30 MB) would go into Git unasked. Three pairs are in already.
+- **NEXT:** the reviewer's short look at `2e77e7ae` and `2190205f`; then the owner's GO for parts A and B.
+- Next numbers: EX_334 (Claude's); entry 1544; RAT-200; task T056.
