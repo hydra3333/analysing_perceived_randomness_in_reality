@@ -34072,7 +34072,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **R-059'S CONDITION IS MET** (the first real run is in and discussed). Its first look, and R-058's first evidence with
   it, is written for the talk in turns with both AIs: the next entry.
 - **HOW THE PROCESS WENT (Claude's note).** From his "go" for the report's changes (14:05) to four trees took six hours,
-  with three readings by the reviewer. Two things were caught only by running for real: that he renames the reports
+  with several readings by the reviewer. Two things were caught only by running for real: that he renames the reports
   he keeps, and that QA had a later release than Claude's sheet assumed. Both were Claude's assumptions about his
   habits and his trees, not faults of figures. Asking "what will be different on your side?" would have found both.
 - Next numbers: EX_334 (Claude's); entry 1548; RAT-200; task T056.
+
+## 1548. R-059, TURN 1: WHY ONE SIDE FILLS THE FIRST PLACES: A SHARED LEANING ON THE LAST DRAW (28 December 2026)
+
+- **WRITTEN,** for the talk in turns: `exchange/Claude_AV_R059_First_Look_Joint_Turn_1_20261228.md`. The owner's parked
+  question ("46 to 48 out of 50 is a really huge differential"), begun as the reviewer asked: by counting who chooses
+  what, before any success was looked at. In the cloud; the drawn history was read from the first real report's page.
+- **THE ANSWER.** Of a Powerball TOP seven 3.38 numbers are of the draw it starts from (1.40 if unrelated), of a WORST
+  0.42; Oz Lotto 2.83 and 0.32 (1.04). So TOP's combinations rise and fall together, and WORST's against them. From the
+  counts alone a group's average must swing by 8.5 (TOP) and 7.2 (WORST) hits from history to history, correlation
+  -0.62; 200 fresh fair histories gave 8.5, 6.9 and -0.62. An ordinary gap between the two sides is 14.1 hits (Oz Lotto
+  8.0), and one of 11 is enough for about 42 of the first 50. On the real draws it is 11.0 and 7.1: ordinary.
+- **CHANCE AND WORST** (left open by entry 1532): in histories 101 to 300 WORST holds 45 or more in 20 and TOP in 13. A
+  small lead, and those histories happen to repeat numbers less than usual, which must favour WORST. All 9,999
+  together repeat as fair draws do.
+- **CLAUDE'S OWN FURTHER GUESS WAS WRONG:** the matrix's edges and corners are not the cause. They do lean the choices
+  towards 1 and 35, for TOP and WORST alike, but little of the leaning lasts from draw to draw.
+- **FOR R-058:** the nearest copies are the pairings DIST and SQUARES (5.7 of 7 numbers the same) and the two edge rules
+  (5.2). Nothing is chosen or dropped.
+- **THE QUESTION IT RAISES,** recommended to come before any cut or method: does an average vector forecast anything
+  that repeating the last draw does not? Its rule and its luck to be agreed before the real draws are looked at so.
+- **Evidence:** `exchange/CLAUDE_WEB_TOOLS/av_r059/` (four scripts, their outputs). H-1 v147 is due: next.
+- Next numbers: EX_334 (Claude's); entry 1549; RAT-200; task T056.

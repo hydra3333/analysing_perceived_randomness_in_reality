@@ -1409,6 +1409,9 @@ query, criterion or method before then; the first 50 of the final rankings (part
 keep apart settings that are the same by mathematics, the same on past draws, and only alike in their totals. The
 first 50 is a way of reporting, not a shortlist.
 
+**Evidence for the talk** (28 December 2026, entry 1548), in section 5 of Claude's turn 1 on R-059: the clearest
+near-copies are the pairings DIST and SQUARES, then the two edge rules. Nothing is chosen.
+
 ## R-059  Average vectors: why do the WORSTs fill the first 50 places? To be understood before any AV method is built
 
 **The owner to the reviewer, 28 December 2026** (H-2 v157, section 6EB), after the rankings of the invented run: "keep
@@ -1438,6 +1441,11 @@ boxes, edges and corners, forecasts that share draws, and combinations that fore
 that does to who fills the first places. **What it would need:** the chance files hold each total by itself, so they
 cannot say how a whole ranking comes out in pure chance; some fair histories would have to be run again with their
 rankings kept. Any one can be made again from its number.
+
+**Turn 1, Claude's, is written** (28 December 2026, entry 1548):
+`exchange/Claude_AV_R059_First_Look_Joint_Turn_1_20261228.md`. In short: TOP's sevens lean strongly on the last draw's
+numbers and those beside them, WORST's avoid them, so each side rises and falls as one; that alone gives the swings
+seen. Next: the reviewer's turn, then yours.
 
 ## R-060  Average vectors: the next change to the report, after the first real run
 

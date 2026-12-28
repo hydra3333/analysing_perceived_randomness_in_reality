@@ -1,0 +1,12 @@
+POWERBALL: any seven must average 627.20 hits, with a spread of 20.33
+  LAST, all                   9,999: 627.37, give or take 0.20; due 627.20; chance of being as far off 0.41; spread 20.36
+  LAST, histories 1 to 300      300: 624.37, give or take 1.19; due 627.20; chance of being as far off 0.02; spread 20.57
+  the hits follower, all      9,999: 557.10, give or take 0.19; due 557.20; chance of being as far off 0.59; spread 19.31
+  worst_cost_hits_high less best_hits, 999 histories: +0.76, give or take 0.50
+  worst_cost_hits_low less lowest_hits, 999 histories: -0.94, give or take 0.50
+OZLOTTO: any seven must average 245.00 hits, with a spread of 13.47
+  LAST, all                   9,999: 245.05, give or take 0.13; due 245.00; chance of being as far off 0.73; spread 13.40
+  LAST, histories 1 to 300      300: 243.91, give or take 0.81; due 245.00; chance of being as far off 0.18; spread 14.04
+  the hits follower, all      9,999: 192.97, give or take 0.12; due 192.87; chance of being as far off 0.42; spread 12.02
+  worst_cost_hits_high less best_hits, 999 histories: +0.42, give or take 0.31
+  worst_cost_hits_low less lowest_hits, 999 histories: +0.15, give or take 0.29

@@ -1,0 +1,10 @@
+POWERBALL: fair histories 101 to 300, TOP with WORST by cost, the first 50
+  by hits: 45 or more held by WORST in 20, by TOP in 13, of 200   (as uneven or more, if either were as likely: 0.30)
+  by hits: 40 or more held by WORST in 48, by TOP in 26, of 200   (as uneven or more, if either were as likely: 0.01)
+  by hits: 30 or more held by WORST in 93, by TOP in 61, of 200   (as uneven or more, if either were as likely: 0.01)
+  by hits: WORST holds 27.7 on average, give or take 1.0
+  by points: 45 or more held by WORST in 18, by TOP in 13, of 200   (as uneven or more, if either were as likely: 0.47)
+  by points: 40 or more held by WORST in 35, by TOP in 26, of 200   (as uneven or more, if either were as likely: 0.31)
+  by points: 30 or more held by WORST in 94, by TOP in 62, of 200   (as uneven or more, if either were as likely: 0.01)
+  by points: WORST holds 27.2 on average, give or take 0.9
+  averages of all entries: TOP 626.14, WORST 628.12; swings 8.46 and 6.88; correlation -0.62; spread within 18.52 and 19.15

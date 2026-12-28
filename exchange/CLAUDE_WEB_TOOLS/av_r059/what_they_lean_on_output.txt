@@ -1,0 +1,48 @@
+
+POWERBALL, fair histories 1 to 6: of a seven, how many are numbers of the draw it starts from; and of it or one beside
+  TOP     3.40   5.24
+  COST    0.42   1.56
+  DENSITY 0.43   1.57
+  unrelated 1.40   3.44
+  TOP, numbers of the last draw by arrows: 1 2.63, 2 2.56, 3 3.57, 4 3.69, 5 4.53
+  TOP, numbers of the last draw by pairing: DIST 3.34, SQUARES 3.38, DRAWN 2.77, FAR 2.80, TOGETHER 4.69
+  TOP, numbers of the last draw by edge rule: COMES_BACK 3.03, STOPS 3.76
+  TOP, numbers of the last draw by matrix: 1x35 2.32, 2x18 2.96, 3x12 3.42, 4x9 3.68, 5x7 3.81, 6x6 3.86, 7x5 3.80, 9x4 3.71, 12x3 3.43, 18x2 2.96
+  over fair draws the fortune of TOP's average goes with LAST's, correlation 0.86; WORST by cost's -0.49
+
+POWERBALL, THE DRAWN HISTORY (SUGGESTIVE): of a seven, how many are numbers of the draw it starts from; and of it or one beside
+  TOP     3.38   5.23
+  COST    0.42   1.56
+  DENSITY 0.43   1.58
+  unrelated 1.40   3.45
+  TOP, numbers of the last draw by arrows: 1 2.60, 2 2.57, 3 3.52, 4 3.66, 5 4.54
+  TOP, numbers of the last draw by pairing: DIST 3.33, SQUARES 3.36, DRAWN 2.76, FAR 2.79, TOGETHER 4.66
+  TOP, numbers of the last draw by edge rule: COMES_BACK 3.01, STOPS 3.75
+  TOP, numbers of the last draw by matrix: 1x35 2.32, 2x18 2.97, 3x12 3.39, 4x9 3.73, 5x7 3.79, 6x6 3.81, 7x5 3.77, 9x4 3.67, 12x3 3.40, 18x2 2.92
+  over fair draws the fortune of TOP's average goes with LAST's, correlation 0.86; WORST by cost's -0.49
+  drawn history: spread within TOP 19.2, within WORST by cost 17.3; TOP is 11.0 ahead
+  the side ahead by so many hits holds, of the first 50: 0: 29, 5: 36, 11: 42, 14: 45, 20: 48, 28: 49
+
+OZLOTTO, fair histories 1 to 6: of a seven, how many are numbers of the draw it starts from; and of it or one beside
+  TOP     2.83   4.65
+  COST    0.32   1.12
+  DENSITY 0.33   1.12
+  unrelated 1.04   2.71
+  TOP, numbers of the last draw by arrows: 1 2.04, 2 2.04, 3 2.96, 4 3.13, 5 3.96
+  TOP, numbers of the last draw by pairing: DIST 2.77, SQUARES 2.81, DRAWN 2.20, FAR 2.22, TOGETHER 4.13
+  TOP, numbers of the last draw by edge rule: COMES_BACK 2.49, STOPS 3.16
+  TOP, numbers of the last draw by matrix: 1x47 1.78, 2x24 2.29, 3x16 2.76, 4x12 2.99, 5x10 3.12, 6x8 3.22, 7x7 3.25, 8x6 3.23, 10x5 3.18, 12x4 3.01, 16x3 2.76, 24x2 2.31
+  over fair draws the fortune of TOP's average goes with LAST's, correlation 0.81; WORST by cost's -0.38
+
+OZLOTTO, THE DRAWN HISTORY (SUGGESTIVE): of a seven, how many are numbers of the draw it starts from; and of it or one beside
+  TOP     2.83   4.63
+  COST    0.32   1.11
+  DENSITY 0.32   1.11
+  unrelated 1.04   2.70
+  TOP, numbers of the last draw by arrows: 1 2.06, 2 1.99, 3 2.98, 4 3.13, 5 3.98
+  TOP, numbers of the last draw by pairing: DIST 2.75, SQUARES 2.82, DRAWN 2.21, FAR 2.24, TOGETHER 4.13
+  TOP, numbers of the last draw by edge rule: COMES_BACK 2.49, STOPS 3.17
+  TOP, numbers of the last draw by matrix: 1x47 1.82, 2x24 2.28, 3x16 2.73, 4x12 3.00, 5x10 3.08, 6x8 3.22, 7x7 3.25, 8x6 3.22, 10x5 3.22, 12x4 3.02, 16x3 2.75, 24x2 2.37
+  over fair draws the fortune of TOP's average goes with LAST's, correlation 0.82; WORST by cost's -0.39
+  drawn history: spread within TOP 11.2, within WORST by cost 13.4; TOP is 7.1 ahead
+  the side ahead by so many hits holds, of the first 50: 0: 17, 5: 28, 7: 32, 14: 43, 20: 48, 28: 50
