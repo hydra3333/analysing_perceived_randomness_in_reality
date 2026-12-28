@@ -2,7 +2,7 @@
 setlocal DisableDelayedExpansion
 rem DB_BUILD.bat (R-052): builds a new results database of a game from this tree's stored science.
 rem Usage: DB_BUILD.bat POWERBALL ^| OZLOTTO ^| BOTH   [--if-needed]
-rem --if-needed passes over a game whose newest database still matches the tree; Run_Research.bat uses it.
+rem --if-needed passes over a game whose newest database still matches the tree; DB_BUILD_AND_RUN_AV.bat uses it.
 rem Each build makes a NEW file in this folder, DB_^<GAME^>_d^<last draw^>_^<date^>_^<time^>.sqlite, with its
 rem validation report beside it. No build ever overwrites, replaces or removes a database: your research in an
 rem earlier one stays where it is. A build that fails makes no database and leaves a report saying why.

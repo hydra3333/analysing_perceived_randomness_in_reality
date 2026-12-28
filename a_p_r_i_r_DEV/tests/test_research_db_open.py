@@ -186,9 +186,10 @@ class TheForm(unittest.TestCase):
         import db_lists
         listed = db_lists.read_list(REPOSITORY_ROOT / 'DB', db_lists.PROJECT_LIST)
         launchers = sorted(path.name for path in (REPOSITORY_ROOT / 'DB').glob('*.bat'))
-        self.assertEqual(launchers, ['DB_BUILD.bat', 'DB_MOVIE.bat', 'DB_OPEN.bat', 'DB_PYTHON.bat', 'DB_QUERY.bat',
-                                     'DB_SAVE.bat'])
+        self.assertEqual(launchers, ['DB_BUILD.bat', 'DB_BUILD_AND_RUN_AV.bat', 'DB_MOVIE.bat', 'DB_OPEN.bat', 'DB_PYTHON.bat',
+                                     'DB_QUERY.bat', 'DB_SAVE.bat'])
         self.assertEqual([name for name in launchers if name not in listed.files], [])
+        launchers.remove('DB_BUILD_AND_RUN_AV.bat')         # it starts no program of its own, only two of these BATs
         bodies = set()
         for name in launchers:
             lines = (REPOSITORY_ROOT / 'DB' / name).read_text(encoding='ascii').split('\n')

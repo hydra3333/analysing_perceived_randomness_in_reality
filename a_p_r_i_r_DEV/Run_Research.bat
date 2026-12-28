@@ -9,9 +9,9 @@ rem Then (RAT-188): after a job that ended cleanly (exit code 0), and unless hel
 rem -h, or --h, --he, --hel or --help: help ends with 0 and runs no job), it calls Run_Studies.bat; otherwise it
 rem says why the studies were skipped. It always ends with the research job's own exit code, whatever the studies
 rem did. An empty word typed as "" is passed over, not taken as the end of the words.
-rem After the studies (the owner, 28 December 2026) it builds the results database of each game again, if anything it is
-rem made from has changed (DB\DB_BUILD.bat BOTH --if-needed), and then runs the study AV on the real draws, if there is a
-rem new one (DB\AV\AV_RUN.bat REAL --if-needed). Whatever becomes of these, the exit code stays the job's own.
+rem After the studies (the owner, 28 December 2026) it calls DB\DB_BUILD_AND_RUN_AV.bat --if-needed: new results databases
+rem where anything they are made from has changed, then the study AV if there is a new draw. Whatever becomes of these,
+rem the exit code stays the job's own; that BAT gives its own warnings.
 set "ROOT=%~dp0"
 set "PY=%ROOT%.venv\Scripts\python.exe"
 set "TOOL=%ROOT%src\research_command.py"
@@ -45,7 +45,7 @@ if not exist "%ROOT%Run_Studies.bat" goto :no_studies_command
 call "%ROOT%Run_Studies.bat"
 goto :databases
 :skipped_job
-echo The studies and the databases were skipped: the research job did not end cleanly (exit code %CODE%). They run after the next clean job, or with Run_Studies.bat, DB\DB_BUILD.bat and DB\AV\AV_RUN.bat.
+echo The studies and the databases were skipped: the research job did not end cleanly (exit code %CODE%). They run after the next clean job, or with Run_Studies.bat and DB\DB_BUILD_AND_RUN_AV.bat.
 goto :done
 :skipped_help
 echo The studies and the databases were skipped: help was asked for, so no research job ran.
@@ -53,22 +53,12 @@ goto :done
 :no_studies_command
 echo WARNING: Run_Studies.bat is missing beside this launcher, so the studies did not run. Install the release again.
 :databases
-if not exist "%ROOT%DB\DB_BUILD.bat" goto :no_databases
+if not exist "%ROOT%DB\DB_BUILD_AND_RUN_AV.bat" goto :no_databases
 echo Next, the results databases, where anything they are made from has changed: some minutes. Then the study AV, if there is a new draw.
-call "%ROOT%DB\DB_BUILD.bat" BOTH --if-needed
-if not "%ERRORLEVEL%"=="0" goto :databases_failed
-if not exist "%ROOT%DB\AV\AV_RUN.bat" goto :done
-call "%ROOT%DB\AV\AV_RUN.bat" REAL --if-needed
-if not "%ERRORLEVEL%"=="0" goto :av_failed
+call "%ROOT%DB\DB_BUILD_AND_RUN_AV.bat" --if-needed
 goto :done
 :no_databases
-echo This tree has no database software (the folder DB), so no results database was built.
-goto :done
-:databases_failed
-echo WARNING: a results database was not built, so the study AV was not run: the lines above say why. The research job is done and whole. When it is put right: DB\DB_BUILD.bat BOTH, then DB\AV\AV_RUN.bat REAL.
-goto :done
-:av_failed
-echo WARNING: the study AV was not done: the lines above say why. The research job and the databases are done and whole. When it is put right: DB\AV\AV_RUN.bat REAL.
+echo DB\DB_BUILD_AND_RUN_AV.bat is not in this tree, so no results database was built and the study AV was not run.
 :done
 if defined BEGAN "%PY%" -I -B "%CLOCK%" END %~n0 "%BEGAN%"
 exit /b %CODE%

@@ -62,7 +62,7 @@ REPO_DB = REPOSITORY_ROOT / 'DB'
 RELEASE, DB_RELEASE = 'RELEASE_TEST_20261224_090000', 'RELEASE_TEST_20261224_100000'
 NO_SHA = '0' * 64
 # The files of this part of the build, for the test of their form.
-NEW_FILES = ('DB/DB_BUILD.bat', 'DB/DB_INSTALL_PROJECT.ini', 'DB/system/db_build.py', 'DB/system/db_fit.py',
+NEW_FILES = ('DB/DB_BUILD.bat', 'DB/DB_BUILD_AND_RUN_AV.bat', 'DB/DB_INSTALL_PROJECT.ini', 'DB/system/db_build.py', 'DB/system/db_fit.py',
              'DB/system/db_software.py', 'DB/system/db_writer.py', 'DB/system/db_rows.py',
              'DB/system/db_times.py', 'tests/test_research_db_build.py')
 
@@ -1179,7 +1179,7 @@ class TheForm(unittest.TestCase):
         self.assertEqual([(entry.kind, entry.path) for entry in reading.entries],
                          [('folder', 'AV'), ('folder', 'examples'), ('folder', 'system')]
                          + [('file', name) for name in (
-                             'DB_BUILD.bat', 'DB_DIAGRAMS_OZLOTTO.md', 'DB_DIAGRAMS_POWERBALL.md',
+                             'DB_BUILD.bat', 'DB_BUILD_AND_RUN_AV.bat', 'DB_DIAGRAMS_OZLOTTO.md', 'DB_DIAGRAMS_POWERBALL.md',
                              'DB_FIELD_REPORT_OZLOTTO.md', 'DB_FIELD_REPORT_POWERBALL.md', 'DB_INSTALL_PROJECT.ini',
                              'DB_MOVIE.bat', 'DB_OPEN.bat', 'DB_PYTHON.bat', 'DB_QUERY.bat', 'DB_README.md', 'DB_SAVE.bat')])
         self.assertEqual([path for path in reading.files if path.endswith(('.sqlite', db_build.REPORT_ENDING))], [])

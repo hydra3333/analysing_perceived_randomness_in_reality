@@ -1197,10 +1197,11 @@ tables join are in the two documents of each game there. In short, from the tree
 - **It stands apart from the research.** A build reads the stored science and writes only in `DB`; it makes no
   forecast, score or report again. Only `DB_BUILD.bat` takes the tree's lock.
   What you find in a database is suggestive; results count from the reviewed programs.
-- **After a clean job `Run_Research.bat` builds by itself** (the owner, 28 December 2026): a new database of each game
-  whose newest one no longer matches the tree, and nothing where all five comparisons say `matches`; then the study AV
-  on the real draws, if there is a new one. The job's backup is made BEFORE these, so they are in the next one. In DEV
-  one new draw of both games leaves about 1.5 GB: delete what you have finished with.
+- **After a clean job `Run_Research.bat` calls `DB\DB_BUILD_AND_RUN_AV.bat --if-needed`** (the owner, 28 December 2026):
+  a new database of each game whose newest one no longer matches the tree, and nothing where all five comparisons say
+  `matches`; then the study AV on the real draws, if there is a new one. By hand, without the word, it makes both anew.
+  The job's backup is made BEFORE these, so they are in the next one. In DEV one new draw of both games leaves about
+  1.5 GB: delete what you have finished with.
 - **Each build makes a new file and leaves earlier databases alone,** your research in them included. Your own SQL can
   change one, and `DB_QUERY.bat` with `--memory --save` can replace the original; to keep both, use `--save-as` with a
   fresh name. **Keep every database's name ending in `.sqlite`:** Git, a release and an install know a database by it.
@@ -1266,9 +1267,9 @@ Run_Research.bat [--game {POWERBALL | OZLOTTO | BOTH}] [--no-update]
   Then (RAT-188): after a job that ended with 0, unless help was asked for, it runs Run_Studies.bat
   (the studies, below); otherwise one line says why the studies were skipped. Its exit code is always
   the research job's own, whatever the studies did.
-  Then, after the studies: DB\DB_BUILD.bat BOTH --if-needed, which builds a game's database only if its
-  newest one no longer matches the tree; and, if that ended well, DB\AV\AV_RUN.bat REAL --if-needed, the
-  study AV, only if there is a new draw. A WARNING line says so if either did not end well.
+  Then, after the studies: DB\DB_BUILD_AND_RUN_AV.bat --if-needed, which builds a game's database only
+  if its newest one no longer matches the tree, and then, if that ended well, runs the study AV, only
+  if there is a new draw. A WARNING line says so if either did not end well.
 
   Exit: 0 finished, 1 not cleanly or a game stopped, 2 refused, 3 workers failed, 4 Ctrl+C, 5 lock kept.
 
@@ -1494,7 +1495,7 @@ Copy_From_Backup.bat --check backup.zip [tree_folder]
     Copy_From_Backup.bat T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_after_job.zip E:\...\a_p_r_i_r_DEV data
 ```
 
-### DB\DB_BUILD.bat, DB_QUERY.bat, DB_SAVE.bat, DB_OPEN.bat, DB_PYTHON.bat, DB_MOVIE.bat (every tree)
+### DB\DB_BUILD.bat, DB_BUILD_AND_RUN_AV.bat, DB_QUERY.bat, DB_SAVE.bat, DB_OPEN.bat, DB_PYTHON.bat, DB_MOVIE.bat (every tree)
 
 Section 13; their syntax, options and exit codes are in `DB\DB_README.md`, part 2. `DB\AV\AV_RUN.bat`, the study AV, is
 in `DB\AV\AV_README.md`.

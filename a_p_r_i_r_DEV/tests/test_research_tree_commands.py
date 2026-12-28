@@ -423,12 +423,14 @@ class MakeInstallableAndWhoUses(fx.JobCase):
                 if name == 'Run_Research':         # RAT-188: the studies after a clean job; the job's code kept
                     self.assertIn(f'"%PY%" -I -B -u "%TOOL%" {word} %*\r\nset "CODE=%ERRORLEVEL%"\r\n', text)
                     self.assertIn('call "%ROOT%Run_Studies.bat"\r\ngoto :databases\r\n', text)
-                    # then (28 December 2026) the databases if needed, and only after them the study AV, if needed
-                    steps = [text.index(step) for step in (
-                        ':databases\r\nif not exist "%ROOT%DB\\DB_BUILD.bat" goto :no_databases\r\n',
-                        'call "%ROOT%DB\\DB_BUILD.bat" BOTH --if-needed\r\nif not "%ERRORLEVEL%"=="0" goto :databases_failed\r\n',
-                        'call "%ROOT%DB\\AV\\AV_RUN.bat" REAL --if-needed\r\nif not "%ERRORLEVEL%"=="0" goto :av_failed\r\ngoto :done')]
-                    self.assertEqual(steps, sorted(steps))
+                    # then (28 December 2026) the databases and the study AV, each if needed, by the one BAT for both
+                    self.assertIn(':databases\r\nif not exist "%ROOT%DB\\DB_BUILD_AND_RUN_AV.bat" goto :no_databases\r\n', text)
+                    self.assertIn('call "%ROOT%DB\\DB_BUILD_AND_RUN_AV.bat" --if-needed\r\ngoto :done\r\n', text)
+                    both = (TREE_OF_THIS_FILE / 'DB' / 'DB_BUILD_AND_RUN_AV.bat').read_bytes().decode('ascii')
+                    steps = ('call "%HERE%DB_BUILD.bat" BOTH %~1\r\nset "CODE=%ERRORLEVEL%"\r\nif not "%CODE%"=="0" goto :not_built\r\n'
+                             'call "%HERE%AV\\AV_RUN.bat" REAL %~1\r\nset "CODE=%ERRORLEVEL%"\r\nif not "%CODE%"=="0" goto :not_run\r\n')
+                    self.assertIn(steps, both, 'the study only after the databases')
+                    self.assertEqual(both.count('\r\n'), both.count('\n'))
                     self.assertIn(f':done\r\n{TIMES_END}exit /b %CODE%\r\n', text)
                 else:                              # R-056: its times are shown, and its own exit code is kept
                     self.assertIn(f'{word} %*\r\nset "CODE=%ERRORLEVEL%"\r\n{TIMES_END}exit /b %CODE%\r\n', text)

@@ -20,7 +20,7 @@ EXIT 0
 === 3. the job did not end cleanly: AS IT SHOULD BE
 When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
   >> the job was given: research
-The studies and the databases were skipped: the research job did not end cleanly (exit code 1). They run after the next clean job, or with Run_Studies.bat, DB\DB_BUILD.bat and DB\AV\AV_RUN.bat.
+The studies and the databases were skipped: the research job did not end cleanly (exit code 1). They run after the next clean job, or with Run_Studies.bat and DB\DB_BUILD_AND_RUN_AV.bat.
 EXIT 1
 === 4. help: AS IT SHOULD BE
 When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
@@ -33,7 +33,8 @@ When the games are finished this job makes a backup of the whole tree. Nothing i
   >> the studies ran
 Next, the results databases, where anything they are made from has changed: some minutes. Then the study AV, if there is a new draw.
   >> DB_BUILD was given: BOTH --if-needed
-WARNING: a results database was not built, so the study AV was not run: the lines above say why. The research job is done and whole. When it is put right: DB\DB_BUILD.bat BOTH, then DB\AV\AV_RUN.bat REAL.
+WARNING: a results database was not built, so the study AV was not run: the lines above say why. When it is put
+right, run DB_BUILD_AND_RUN_AV.bat in the DB folder.
 EXIT 0
 === 6. the study is not done: AS IT SHOULD BE
 When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
@@ -43,21 +44,27 @@ Next, the results databases, where anything they are made from has changed: some
   >> DB_BUILD was given: BOTH --if-needed
   >> the movie page was made
   >> AV_RUN was given: REAL --if-needed
-WARNING: the study AV was not done: the lines above say why. The research job and the databases are done and whole. When it is put right: DB\AV\AV_RUN.bat REAL.
+WARNING: the databases are whole, but the study AV was not done: the lines above say why. When it is put right, run
+AV_RUN.bat REAL in the DB\AV folder.
 EXIT 0
 === 7. a tree without DB: AS IT SHOULD BE
 When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
   >> the job was given: research
   >> the studies ran
-This tree has no database software (the folder DB), so no results database was built.
+DB\DB_BUILD_AND_RUN_AV.bat is not in this tree, so no results database was built and the study AV was not run.
 EXIT 0
-=== 8. a tree with DB and without AV: AS IT SHOULD BE
-When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
-  >> the job was given: research
-  >> the studies ran
-Next, the results databases, where anything they are made from has changed: some minutes. Then the study AV, if there is a new draw.
-  >> DB_BUILD was given: BOTH --if-needed
+=== 8. by hand, the new BAT alone: AS IT SHOULD BE
+  >> DB_BUILD was given: BOTH
   >> the movie page was made
+  >> AV_RUN was given: REAL
 EXIT 0
+=== 9. by hand, a word it does not know: AS IT SHOULD BE
+REFUSED: DB_BUILD_AND_RUN_AV.bat takes no word but --if-needed. Nothing was done.
+EXIT 1
+=== 10. by hand, a database is not built: AS IT SHOULD BE
+  >> DB_BUILD was given: BOTH
+WARNING: a results database was not built, so the study AV was not run: the lines above say why. When it is put
+right, run DB_BUILD_AND_RUN_AV.bat in the DB folder.
+EXIT 1
 
-8 cases, 0 wrong
+10 cases, 0 wrong
