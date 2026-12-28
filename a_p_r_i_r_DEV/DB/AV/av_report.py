@@ -71,8 +71,9 @@ TOTAL_NAMES = {
        for score in ('hits', 'points') for end, word in (('low', 'fewest'), ('high', 'most'))}}
 ONE_IN_TWENTY = av_database.ONE_IN_TWENTY
 # What a report holds. It goes up by one when a report gains something that an earlier one of the same draws lacks, so
-# that Run_Research.bat makes it again: 1, until 28 December 2026; 2, with every seven for the next draw.
-REPORT_FORM = 2
+# that Run_Research.bat makes it again: 1, until 28 December 2026; 2, with every seven for the next draw; 3, with the
+# divisions in the final rankings.
+REPORT_FORM = 3
 # The final rankings: how many entries are shown; what each selection is called, in the order that settles last ties.
 RANKED = 100
 SELECTIONS = {av_database.TOP: 'TOP', av_rules.BY_COST: 'WORST by cost', av_rules.BY_DENSITY: 'WORST by density'}
@@ -411,6 +412,22 @@ def ranking_words(facts: dict, score: str) -> str:
         f'. Any one combination by itself usually gets {facts["one"][score]["usual"]:.1f}.')
 
 
+def divisions_note(run: dict) -> str:
+    """How the divisions of a final ranking are read, and what each is worth in points."""
+    game = av_games.GAMES[run['run_game']]
+    worth, lowest = game.points_table(), len(game.points_table()) - 1
+    reached = sorted({int(one) for one in game.division_table().flat} - {0}, reverse=True)
+    never = [str(one) for one in range(1, lowest + 1) if one not in reached]
+    words = (f'Divisions: {lowest}x12 is Division {lowest} at 12 draws. A draw counts once, at the highest division it '
+             f'reached; - is none. Points for each: Division {lowest} is worth {worth[lowest]}, ' + ', '.join(
+                 f'{one} is {worth[one]}' for one in reached[1:]) + '.')
+    if run['run_powerball_assumed']:
+        words += (' The Powerball is taken as matched every time, so Divisions '
+                  f'{", ".join(never[:-1])} and {never[-1]} cannot come, and these are not prizes that a real ticket '
+                  'would have won.')
+    return words
+
+
 def game_note(run: dict) -> str:
     """What must be known of a game to read its points and divisions, in a line."""
     if run['run_powerball_assumed']:
@@ -632,32 +649,30 @@ def text_of_report(games: list) -> str:
     out += ['', mark_of(kind, games[0]['run']['run_worst'], [
         (game['run']['run_game'], game['run']['run_last_draw'], game['run']['run_draws_sha256']) for game in games])]
 
-    def ranked(game: dict, head: list, last) -> None:
-        """Both of a game's rankings as tables. head: what stands over the columns.  last: gives a row's last cells."""
+    def ranked(game: dict, title: str, last: str) -> None:
+        """Both of a game's rankings as tables. title, last: what stands over the last column, and its name in a row."""
         for score in ('points', 'hits'):
             assumed = points_note(game['run']) if score == 'points' else ''
             out.extend(['', f'{game["shown"].upper()}, BY {score.upper()}{assumed}', ''])
-            out.extend(_lined_up(head, [[f'{row["place"]:,}', SELECTIONS[row['selection']], row['cmb_key'],
-                                         f'{row["points"]:,}', f'{row["hits"]:,}', *last(row)]
-                                        for row in game['final'][score]['rows']],
-                                 (1, 2, 5) if len(head) > 5 else (1, 2)))
-            if len(head) == 5:
+            out.extend(_lined_up(['place', 'selection', 'combination', 'points', 'hits', title], [
+                [f'{row["place"]:,}', SELECTIONS[row['selection']], row['cmb_key'], f'{row["points"]:,}',
+                 f'{row["hits"]:,}', row[last]] for row in game['final'][score]['rows']], (1, 2, 5)))
+            if last == 'by_division':
                 out.append('')
                 say(ranking_words(game, score), '  ')
-    columns = ['place', 'selection', 'combination', 'points', 'hits']
+                say(divisions_note(game['run']), '  ')
     head(f'9. THE FINAL RANKINGS, TOP AND WORST TOGETHER: the first {RANKED}')
     say('Every combination\'s forecasts (TOP) and the sevens it would have chosen last (WORST), each an entry of its '
         'own, ranked by its total. They describe what has happened, and raise no claim: the comparison with luck in '
         'part 1 is for the best TOP alone. Many combinations forecast alike, so the places are not independent '
         'of one another.')
     for game in games:
-        ranked(game, columns, lambda row: [])
+        ranked(game, 'divisions', 'by_division')
     head('10. WHAT THEY GIVE FOR THE NEXT DRAW, NOT YET DRAWN')
     for game in games:
         out.append('')
         say(f'{game["shown"]}: {next_note(game)}')
-        ranked(game, [*columns, f'prediction for draw {game["run"]["run_last_draw"] + 1}'],
-               lambda row: [row['next_seven']])
+        ranked(game, f'prediction for draw {game["run"]["run_last_draw"] + 1}', 'next_seven')
     return '\n'.join(out) + '\n'
 
 
@@ -722,6 +737,7 @@ def page_facts(path: Path, facts: dict) -> dict:
                                    for name, example in facts['examples'].items() if example],
                       'note': game_note(facts['run']), 'points': points_note(facts['run']),
                       'where': where_note(facts['run']), 'next': next_note(facts),
+                      'divisions': divisions_note(facts['run']),
                       'second': second_words(facts), 'second_rows': second_rows(facts)}}
 
 

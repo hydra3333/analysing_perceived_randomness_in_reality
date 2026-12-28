@@ -682,12 +682,12 @@ WHERE g.plc_stage = 'GIVEN' AND g.plc_place IN ('INSIDE', 'EDGE', 'CORNER', 'END
 --   hits: all its hits
 --   points: all its points
 --   prizes: how many draws reached a division
---   by_division: how many reached each, for example 9:101 8:42
+--   by_division: how many reached each, Division 1 first: 8x42 9x101 is Division 8 at 42 draws and Division 9 at 101
 --   place_by_hits: its place by hits; those level share one
 --   place_by_points: its place by points
 CREATE VIEW v_final AS
 SELECT cmb_key, cmb_motion, cmb_lay_id, cmb_pairing, cmb_arrows, cmb_edge, hits, points, prizes,
-    (SELECT group_concat(fct_division || ':' || times, ' ' ORDER BY fct_division DESC)
+    (SELECT group_concat(fct_division || 'x' || times, ' ' ORDER BY fct_division)
      FROM (SELECT fct_division, count(*) AS times FROM forecast WHERE fct_cmb_id = cmb_id AND fct_division > 0
            GROUP BY fct_division)) AS by_division,
     rank() OVER (ORDER BY hits DESC) AS place_by_hits, rank() OVER (ORDER BY points DESC) AS place_by_points
@@ -701,6 +701,7 @@ FROM combination JOIN (SELECT fct_cmb_id, sum(fct_hits) AS hits, sum(fct_points)
 --   selection: TOP; or COST or DENSITY, WORST by that rule
 --   points: its prize points over all the draws
 --   hits: its main numbers right over all the draws
+--   by_division: how many of its draws reached each division, as in v_final; - for none
 --   place_by_points: its place among all the entries by points
 --   place_by_hits: its place among all the entries by hits
 --   next_draw: the draw after the last one used, not drawn yet
@@ -708,8 +709,16 @@ FROM combination JOIN (SELECT fct_cmb_id, sum(fct_hits) AS hits, sum(fct_points)
 CREATE VIEW v_ranking AS
 WITH entry (id, kind, hits, points) AS (
         SELECT fct_cmb_id, 'TOP', sum(fct_hits), sum(fct_points) FROM forecast GROUP BY fct_cmb_id
-        UNION ALL SELECT wst_cmb_id, wst_rule, sum(wst_hits), sum(wst_points) FROM worst GROUP BY wst_cmb_id, wst_rule)
-SELECT cmb_id, cmb_key, kind AS selection, points, hits, rank() OVER (ORDER BY points DESC) AS place_by_points,
-    rank() OVER (ORDER BY hits DESC) AS place_by_hits, (SELECT run_last_draw + 1 FROM run) AS next_draw,
-    nxt_seven AS next_seven
-FROM entry JOIN combination ON cmb_id = id LEFT JOIN next_forecast ON nxt_cmb_id = id AND nxt_selection = kind;
+        UNION ALL SELECT wst_cmb_id, wst_rule, sum(wst_hits), sum(wst_points) FROM worst GROUP BY wst_cmb_id, wst_rule),
+    reached (rch_id, rch_kind, division, times) AS (
+        SELECT fct_cmb_id, 'TOP', fct_division, count(*) FROM forecast WHERE fct_division > 0 GROUP BY 1, 3
+        UNION ALL SELECT wst_cmb_id, wst_rule, wst_division, count(*) FROM worst WHERE wst_division > 0
+                  GROUP BY 1, 2, 3),
+    won (won_id, won_kind, won_words) AS (
+        SELECT rch_id, rch_kind, group_concat(division || 'x' || times, ' ' ORDER BY division) FROM reached
+        GROUP BY 1, 2)
+SELECT cmb_id, cmb_key, kind AS selection, points, hits, ifnull(won_words, '-') AS by_division,
+    rank() OVER (ORDER BY points DESC) AS place_by_points, rank() OVER (ORDER BY hits DESC) AS place_by_hits,
+    (SELECT run_last_draw + 1 FROM run) AS next_draw, nxt_seven AS next_seven
+FROM entry JOIN combination ON cmb_id = id LEFT JOIN won ON won_id = id AND won_kind = kind
+    LEFT JOIN next_forecast ON nxt_cmb_id = id AND nxt_selection = kind;

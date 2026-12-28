@@ -27,9 +27,10 @@ PASS: POWERBALL: squares coloured by points: 8, as the words say
 PASS: POWERBALL: pressing a square shows that combination: 3x12_SQUARES_X5_STOPS
 PASS: POWERBALL: the first shown are the first 100 of TOP and both WORSTs together
 PASS: POWERBALL: the choices: TOP COST DENSITY, TOP, COST, DENSITY, TOP COST, TOP DENSITY
-PASS: POWERBALL: the rankings: 6 selections by both scores, all, the first 100, and with those level: 12,462 rows are SQL's, in its order and places; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said 12 times and needed as often; 0 wrong
+PASS: POWERBALL: the rankings: 6 selections by both scores, all, the first 100, and with those level: 12,462 rows are SQL's, in its order and places, divisions and all; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said 12 times and needed as often; 0 wrong
 PASS: POWERBALL: pressing a TOP entry shows 9x4_DRAWN_X1_COMES_BACK
 PASS: POWERBALL: pressing a COST entry shows 4x9_TOGETHER_X4_COMES_BACK
+PASS: POWERBALL: under both rankings: Divisions: 9x12 is Division 9 at 12 draws. A draw counts once, at the highest division it reached; - is none. Points for each: Division 9 is worth 1, 8 is 2, 6 is 4, 5 is 5, 3 is 7, 1 is 18. The Powerball is taken as matched every time, so Divisions 2, 4 and 7 cannot come, and these are not prizes that a real ticket would have won.
 PASS: POWERBALL: the two rankings stand side by side, 1280 wide, and so do the sevens for the next draw
 PASS: POWERBALL: under them: What they give for draw 1598, not yet drawn
 PASS: POWERBALL: each follower's rule stands beside its result, ties and all
@@ -57,9 +58,10 @@ PASS: OZLOTTO: squares coloured by points: 12, as the words say
 PASS: OZLOTTO: pressing a square shows that combination: 3x16_SQUARES_X5_STOPS
 PASS: OZLOTTO: the first shown are the first 100 of TOP and both WORSTs together
 PASS: OZLOTTO: the choices: TOP COST DENSITY, TOP, COST, DENSITY, TOP COST, TOP DENSITY
-PASS: OZLOTTO: the rankings: 6 selections by both scores, all, the first 100, and with those level: 14,625 rows are SQL's, in its order and places; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said 12 times and needed as often; 0 wrong
+PASS: OZLOTTO: the rankings: 6 selections by both scores, all, the first 100, and with those level: 14,625 rows are SQL's, in its order and places, divisions and all; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said 12 times and needed as often; 0 wrong
 PASS: OZLOTTO: pressing a TOP entry shows 5x10_DRAWN_X5_COMES_BACK
 PASS: OZLOTTO: pressing a COST entry shows 2x24_DRAWN_X2_STOPS
+PASS: OZLOTTO: under both rankings: Divisions: 7x12 is Division 7 at 12 draws. A draw counts once, at the highest division it reached; - is none. Points for each: Division 7 is worth 1, 6 is 2, 5 is 3, 4 is 4, 3 is 5, 2 is 6, 1 is 14.
 PASS: OZLOTTO: the two rankings stand side by side, 1280 wide, and so do the sevens for the next draw
 PASS: OZLOTTO: under them: What they give for draw 1715, not yet drawn
 PASS: OZLOTTO: each follower's rule stands beside its result, ties and all
@@ -99,9 +101,10 @@ PASS: POWERBALL: squares coloured by points: 10, as the words say
 PASS: POWERBALL: pressing a square shows that combination: 3x12_SQUARES_X5_STOPS
 PASS: POWERBALL: the first shown are the first 100 of TOP and both WORSTs together
 PASS: POWERBALL: the choices: TOP COST DENSITY, TOP, COST, DENSITY, TOP COST, TOP DENSITY
-PASS: POWERBALL: the rankings: 6 selections by both scores, all, the first 100, and with those level: 12,475 rows are SQL's, in its order and places; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said 11 times and needed as often; 0 wrong
+PASS: POWERBALL: the rankings: 6 selections by both scores, all, the first 100, and with those level: 12,475 rows are SQL's, in its order and places, divisions and all; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said 11 times and needed as often; 0 wrong
 PASS: POWERBALL: pressing a TOP entry shows 6x6_DRAWN_X4_COMES_BACK
 PASS: POWERBALL: pressing a COST entry shows 4x9_DIST_X3_COMES_BACK
+PASS: POWERBALL: under both rankings: Divisions: 9x12 is Division 9 at 12 draws. A draw counts once, at the highest division it reached; - is none. Points for each: Division 9 is worth 1, 8 is 2, 6 is 4, 5 is 5, 3 is 7, 1 is 18. The Powerball is taken as matched every time, so Divisions 2, 4 and 7 cannot come, and these are not prizes that a real ticket would have won.
 PASS: POWERBALL: the two rankings stand side by side, 1280 wide, and so do the sevens for the next draw
 PASS: POWERBALL: under them: What they give for draw 1638, not yet drawn
 PASS: POWERBALL: each follower's rule stands beside its result, ties and all
@@ -129,9 +132,10 @@ PASS: OZLOTTO: squares coloured by points: 12, as the words say
 PASS: OZLOTTO: pressing a square shows that combination: 3x16_SQUARES_X5_STOPS
 PASS: OZLOTTO: the first shown are the first 100 of TOP and both WORSTs together
 PASS: OZLOTTO: the choices: TOP COST DENSITY, TOP, COST, DENSITY, TOP COST, TOP DENSITY
-PASS: OZLOTTO: the rankings: 6 selections by both scores, all, the first 100, and with those level: 14,502 rows are SQL's, in its order and places; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said 12 times and needed as often; 0 wrong
+PASS: OZLOTTO: the rankings: 6 selections by both scores, all, the first 100, and with those level: 14,502 rows are SQL's, in its order and places, divisions and all; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said 12 times and needed as often; 0 wrong
 PASS: OZLOTTO: pressing a TOP entry shows 4x12_FAR_X2_STOPS
 PASS: OZLOTTO: pressing a COST entry shows 6x8_FAR_X5_COMES_BACK
+PASS: OZLOTTO: under both rankings: Divisions: 7x12 is Division 7 at 12 draws. A draw counts once, at the highest division it reached; - is none. Points for each: Division 7 is worth 1, 6 is 2, 5 is 3, 4 is 4, 3 is 5, 2 is 6, 1 is 14.
 PASS: OZLOTTO: the two rankings stand side by side, 1280 wide, and so do the sevens for the next draw
 PASS: OZLOTTO: under them: What they give for draw 1755, not yet drawn
 PASS: OZLOTTO: each follower's rule stands beside its result, ties and all

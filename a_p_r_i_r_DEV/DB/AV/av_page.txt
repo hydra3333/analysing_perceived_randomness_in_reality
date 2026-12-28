@@ -49,6 +49,8 @@ summary { cursor: pointer; color: #0F4C81 }
 /* With the seven beside them, a little smaller, so that they still stand side by side. */
 .snug { gap: 14px }
 .snug th, .snug td { font-size: 12px; padding: 2px 3px }
+/* With the divisions, smaller again. */
+.slim th, .slim td { font-size: 11.5px; padding: 2px }
 .pick:hover { outline: 2px solid #0F4C81 }
 .chosen { outline: 3px solid #0F4C81 }
 .step.on { background: #0F4C81; color: #FFFFFF }
@@ -167,7 +169,7 @@ alike, so the places are not independent of one another.</p>
 <label>Rank <select id="ranked"></select></label>
 <label>Show <select id="howmany"></select></label>
 </div>
-<div class="beside tight"><div><h3 id="rankpoints"></h3><div id="bypointstable"></div></div>
+<div class="beside tight snug slim"><div><h3 id="rankpoints"></h3><div id="bypointstable"></div></div>
 <div><h3>By hits</h3><div id="byhitstable"></div></div></div>
 <h3 id="nexthead"></h3>
 <p id="nextnote"></p>
@@ -760,6 +762,15 @@ function rankingWords(kinds, score, entries, shown, reaching) {
 const comingOf = one => [...game.coming[one.kind].slice(one.m * SEVEN, (one.m + 1) * SEVEN)]
   .map(number => String(number).padStart(2, '0')).join(' ');
 
+// How many of an entry's draws reached each division, Division 1 first: 8x42 9x101; - for none.
+function divisionsOf(one) {
+  const all = (one.kind === 'TOP' ? game.top : game.last_seven[one.kind]).division, times = [];
+  for (const division of all.subarray(one.m * game.targets, (one.m + 1) * game.targets)) {
+    times[division] = (times[division] || 0) + 1;
+  }
+  return times.map((count, division) => division ? `${division}x${count}` : '').filter(Boolean).join(' ') || '-';
+}
+
 function rankings() {
   const kinds = $('ranked').value.split(' '), how = $('howmany').value, next = game.run.run_last_draw + 1;
   $('rankpoints').textContent = $('nextpoints').textContent = `By points${game.words.points}`;
@@ -774,8 +785,10 @@ function rankings() {
         'words'],
       one.points, one.hits];
     const head = ['place', ['selection', 'words'], ['combination', 'words'], 'points', 'hits'];
-    $(`by${score}table`).innerHTML = table(head, entries.slice(0, shown).map(one => row(cells(one))))
-      + `<p class="small">${rankingWords(kinds, score, entries, shown, reaching)}</p>`;
+    $(`by${score}table`).innerHTML = table([...head, ['divisions', 'words']],
+      entries.slice(0, shown).map(one => row([...cells(one), [divisionsOf(one), 'words']])))
+      + `<p class="small">${rankingWords(kinds, score, entries, shown, reaching)}</p>`
+      + `<p class="small">${game.words.divisions}</p>`;
     $(`next${score}table`).innerHTML = table([...head, [`prediction<br>for draw ${next}`, 'words']],
       entries.slice(0, shown).map(one => row([...cells(one), [comingOf(one), 'words']])));
   }

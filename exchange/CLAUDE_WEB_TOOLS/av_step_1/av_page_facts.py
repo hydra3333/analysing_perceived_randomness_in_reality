@@ -10,15 +10,19 @@ import av_chance        # noqa: E402  (the exact law of a fair draw, which the r
 import av_games         # noqa: E402
 
 # Every entry of some selections, ranked by a score, by SQL alone: its place, selection, combination, points, hits and next seven.
-RANKING = '''WITH entry (fixed, kind, id, hits, points) AS (
-        SELECT 0, 'TOP', fct_cmb_id, sum(fct_hits), sum(fct_points) FROM forecast GROUP BY fct_cmb_id
-        UNION ALL SELECT iif(wst_rule = 'COST', 1, 2), 'WORST by ' || lower(wst_rule), wst_cmb_id, sum(wst_hits), sum(wst_points)
-        FROM worst GROUP BY wst_rule, wst_cmb_id)
-    SELECT rank() OVER (ORDER BY {0} DESC), kind, cmb_key, points, hits,
+# Each division counted by itself, not as the study's own view does it.
+DIVISIONS = range(1, 10)
+RANKING = f'''WITH entry (fixed, kind, id, hits, points, {', '.join(f'd{one}' for one in DIVISIONS)}) AS (
+        SELECT 0, 'TOP', fct_cmb_id, sum(fct_hits), sum(fct_points), {', '.join(f'sum(fct_division = {one})' for one in DIVISIONS)}
+        FROM forecast GROUP BY fct_cmb_id
+        UNION ALL SELECT iif(wst_rule = 'COST', 1, 2), 'WORST by ' || lower(wst_rule), wst_cmb_id, sum(wst_hits), sum(wst_points),
+        {', '.join(f'sum(wst_division = {one})' for one in DIVISIONS)} FROM worst GROUP BY wst_rule, wst_cmb_id)
+    SELECT rank() OVER (ORDER BY {{0}} DESC), kind, cmb_key, points, hits,
         (SELECT nxt_seven FROM next_forecast WHERE nxt_cmb_id = id AND
-         fixed = CASE nxt_selection WHEN 'TOP' THEN 0 WHEN 'COST' THEN 1 ELSE 2 END)
+         fixed = CASE nxt_selection WHEN 'TOP' THEN 0 WHEN 'COST' THEN 1 ELSE 2 END),
+        ifnull(nullif(trim({' || '.join(f"iif(d{one}, '{one}x' || d{one} || ' ', '')" for one in DIVISIONS)}), ''), '-')
     FROM entry JOIN combination ON cmb_id = id
-    WHERE fixed IN ({2}) ORDER BY {0} DESC, {1} DESC, id, fixed'''
+    WHERE fixed IN ({{2}}) ORDER BY {{0}} DESC, {{1}} DESC, id, fixed'''
 SELECTIONS = {'TOP COST DENSITY': '0, 1, 2', 'TOP': '0', 'COST': '1', 'DENSITY': '2', 'TOP COST': '0, 1', 'TOP DENSITY': '0, 2'}
 
 found = []

@@ -254,14 +254,15 @@ class TheNextDraw(OneDatabase):
         ninth, tenth = words.index('9. THE FINAL RANKINGS'), words.index('10. WHAT THEY GIVE')
         with contextlib.closing(sqlite3.connect(self.powerball)) as database:
             for score, other in (('points', 'hits'), ('hits', 'points')):
-                rows = database.execute(f'SELECT place_by_{score}, selection, cmb_key, points, hits, next_seven, next_draw FROM v_ranking '
-                                        f"ORDER BY {score} DESC, {other} DESC, cmb_id, instr('TOP COST DENSITY', selection)").fetchall()
+                rows = database.execute(f'SELECT place_by_{score}, selection, cmb_key, points, hits, next_seven, next_draw, '
+                                        f"by_division FROM v_ranking ORDER BY {score} DESC, {other} DESC, cmb_id, "
+                                        "instr('TOP COST DENSITY', selection)").fetchall()
                 self.assertEqual((len(rows), rows[0][0], rows[0][6]), (1500, 1, facts['run']['run_last_draw'] + 1))
                 title = f'POWERBALL, BY {score.upper()}'
-                for part, columns in ((words[ninth:tenth], 5), (words[tenth:], 6)):
+                for part, last in ((words[ninth:tenth], 7), (words[tenth:], 5)):
                     lines = part[part.index(title):].split('\n')[3:103]
-                    due = [[f'{row[0]:,}', *av_report.SELECTIONS[row[1]].split(), *map(str, row[2:5]), *row[5].split()][
-                        :None if columns == 6 else -7] for row in rows[:100]]
+                    due = [[f'{row[0]:,}', *av_report.SELECTIONS[row[1]].split(), *map(str, row[2:5]), *row[last].split()]
+                           for row in rows[:100]]
                     self.assertEqual([line.split() for line in lines], due, title)
                 level = sum(row[3 if score == 'points' else 4] == rows[99][3 if score == 'points' else 4] for row in rows[100:])
                 said = av_report.ranking_words(facts, score)
@@ -269,6 +270,25 @@ class TheNextDraw(OneDatabase):
                 top = [row[3 if score == 'points' else 4] for row in rows if row[1] == 'TOP']
                 self.assertIn(f'TOP {sum(top) / len(top):.1f}', said)
         self.assertIn('This history is invented, so that draw will never come', ' '.join(words.split()))
+
+    def test_the_divisions_make_up_the_points_and_stand_for_every_entry(self):
+        for path in (self.powerball, self.ozlotto):
+            run = av_report.facts_of(path)['run']
+            worth = av_games.GAMES[run['run_game']].points_table()
+            with contextlib.closing(sqlite3.connect(path)) as database:
+                rows = database.execute('SELECT r.points, r.by_division, prizes, selection, f.by_division FROM v_ranking r JOIN (SELECT '
+                                        'cmb_key, prizes, by_division FROM v_final) f USING (cmb_key)').fetchall()
+            self.assertEqual(len(rows), 1500 if run['run_game'] == 'POWERBALL' else 1800)
+            for points, words, prizes, selection, top in rows:
+                won = [tuple(map(int, one.split('x'))) for one in words.split() if one != '-']
+                self.assertEqual((sum(worth[division] * times for division, times in won), sorted(won)), (points, won))
+                if selection == 'TOP':
+                    self.assertEqual((sum(times for _, times in won), words), (prizes, top or '-'))
+        note = av_report.divisions_note({'run_game': 'POWERBALL', 'run_powerball_assumed': 1})
+        self.assertIn('Division 9 is worth 1, 8 is 2, 6 is 4, 5 is 5, 3 is 7, 1 is 18.', note)
+        self.assertIn('Divisions 2, 4 and 7 cannot come', note)
+        self.assertIn('Division 7 is worth 1, 6 is 2, 5 is 3, 4 is 4, 3 is 5, 2 is 6, 1 is 14.',
+                      av_report.divisions_note({'run_game': 'OZLOTTO', 'run_powerball_assumed': 0}))
 
     def test_the_examples_of_sql_give_the_rankings_in_the_very_order_shown(self):
         texts = [av_report.text_of_report([av_report.facts_of(self.powerball)]), (AV / 'av_page.txt').read_bytes().decode('ascii')]

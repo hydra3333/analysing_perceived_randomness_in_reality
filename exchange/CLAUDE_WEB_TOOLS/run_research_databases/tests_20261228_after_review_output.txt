@@ -18,3 +18,9 @@ After the recheck (entry 1539): test_av_database.TheCommand and TheForm, test_re
 Ran 39 tests in 100.040s
 OK
 The same new test on the code of 28caf336: IsADirectoryError, FAILED (errors=1)
+
+The divisions in the final rankings (entry 1540): test_av_database, whole
+----------------------------------------------------------------------
+Ran 35 tests in 234.432s
+
+OK

@@ -72,7 +72,9 @@ DB_OPEN.bat AV_POWERBALL_d1597_<date>_<time>.sqlite
 - The views to open first: `v_final` (every combination at the end, with its divisions), `v_landing` and `v_trail` (one
   forecast, position by position, and its paths), `v_arrow` and `v_average_arrow` (how far, which way, and how it
   turned), `v_scoreboard`, `v_follower`, `v_top_and_worst`, `v_where`, `v_ranking` (TOP and WORST
-  ranked together, with the seven of each for the next draw).
+  ranked together, with the divisions of each and its seven for the next draw).
+- Divisions are written as in the workbook, Division 1 first: `8x42 9x101` is Division 8 at 42 draws and Division 9 at
+  101. A draw counts once, at the highest division it reached.
 - Columns and rows of the matrix are counted from 0 in the database, and from 1 on the report's page.
 - SQLite's own mathematics (`sqrt`, `degrees`, `atan2`, `ln`, `exp`, `power` and the rest) can be used in your queries
   and views: seen on the 3900X in the tree's Python and in the shell. In SQLite `log(x)` is base 10; `ln(x)` is the

@@ -102,7 +102,7 @@ const fs = require('fs');
     const chosen = await p.evaluate(() => { const rows = [], was = [at, target]; for (let m = 0; m < game.settings.length; m += 23) { choose(m, 5); rows.push([m,
       +$('last').innerText.match(/last draw in (\d+) of/)[1], $('divisions').innerText]); } choose(...was); return rows; });
     ok(`${fact.game}: how often ${chosen.length} combinations repeat the last draw, and what they won, are the database's`, chosen.every(([m, times, won]) =>
-      times === fact.repeats[m] && (fact.divisions[m] || '0:0').split(' ').every(one => { const [division, count] = one.split(':');
+      times === fact.repeats[m] && (fact.divisions[m] || '0x0').split(' ').every(one => { const [division, count] = one.split('x');
         return !+division || won.includes(`${+division ? 'Division ' + division : 'no prize'}, ${(+count).toLocaleString('en-AU')} time`); })));
     const pictures = new Set();
     for (const step of [0, 1, 2, 3, 4, 5]) { await p.locator('.step').nth(step).click(); pictures.add(await p.locator('#picture').innerHTML()); }
@@ -131,10 +131,10 @@ const fs = require('fs');
         const level = rows.filter(one => one[column] >= last).length;
         for (const [how, many] of [['ALL', rows.length], ['TIES', level], ['FIRST', 100]]) {
           await p.selectOption('#howmany', how);
-          const shown = await lines(id), said = await p.locator(`#${id} p`).innerText();
+          const shown = await lines(id), said = await p.locator(`#${id} p`).first().innerText();
           compared += shown.length;
-          if (!same(shown, rows.slice(0, many).map(one => one.slice(0, 5)))) wrong++;
-          if (!same(await lines(coming), rows.slice(0, many))) wrong++;
+          if (!same(shown, rows.slice(0, many).map(one => [...one.slice(0, 5), one[6]]))) wrong++;
+          if (!same(await lines(coming), rows.slice(0, many).map(one => one.slice(0, 6)))) wrong++;
           const names = { 'TOP': 'TOP', 'WORST by cost': 'COST', 'WORST by density': 'DENSITY' }, at = score === 'points' ? 3 : 4;
           for (const name of Object.keys(names).filter(name => kinds.split(' ').includes(names[name]))) {
             const all = rows.filter(one => one[1] === name), held = rows.slice(0, many).filter(one => one[1] === name).length;
@@ -149,7 +149,7 @@ const fs = require('fs');
       }
     }
     ok(`${fact.game}: the rankings: ${options.length} selections by both scores, all, the first 100, and with those level: ${compared.toLocaleString()} rows are `
-       + `SQL's, in its order and places; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said ${cut} times and needed as often; ${wrong} wrong`, !wrong && cut > 0 && whole > 0);
+       + `SQL's, in its order and places, divisions and all; as are the sevens under them; who holds the places, and the averages; the cut of a tie is said ${cut} times and needed as often; ${wrong} wrong`, !wrong && cut > 0 && whole > 0);
     await p.selectOption('#ranked', 'TOP COST DENSITY'); await p.selectOption('#howmany', 'ALL');
     for (const kind of ['TOP', 'COST']) {
       const entry = p.locator(`#byhitstable .entry[data-kind="${kind}"]`).nth(3), key = await entry.innerText();
@@ -157,6 +157,8 @@ const fs = require('fs');
       ok(`${fact.game}: pressing a ${kind} entry shows ${key}`, await text('where7') === key && (await text('worst')).includes(key));
     }
     await p.selectOption('#howmany', 'FIRST');
+    const legend = await p.locator('#bypointstable p').last().innerText();
+    ok(`${fact.game}: under both rankings: ${legend}`, legend.startsWith('Divisions: ') && legend === await p.locator('#byhitstable p').last().innerText());
     const tops = await p.evaluate(() => ['bypointstable', 'byhitstable', 'nextpointstable', 'nexthitstable'].map(id => $(id).getBoundingClientRect().top));
     ok(`${fact.game}: the two rankings stand side by side, 1280 wide, and so do the sevens for the next draw`, tops[0] === tops[1] && tops[2] === tops[3]);
     ok(`${fact.game}: under them: ${await text('nexthead')}`, await text('nexthead') === `What they give for draw ${fact.last + 1}, not yet drawn`
@@ -170,7 +172,7 @@ const fs = require('fs');
     off.on('pageerror', e => faults.push('worst off: ' + e.message));
     await off.goto('file://' + process.argv[4]);
     const left = await off.locator('#ranked option').allInnerTexts(), kinds = new Set(await off.locator('#byhitstable td:nth-child(2)').allInnerTexts());
-    ok(`with --worst off only TOP can be ranked: ${left}; ${await off.locator('#byhitstable p').innerText()}`, same_words(left, ['TOP only']) && same_words([...kinds], ['TOP']));
+    ok(`with --worst off only TOP can be ranked: ${left}; ${await off.locator('#byhitstable p').first().innerText()}`, same_words(left, ['TOP only']) && same_words([...kinds], ['TOP']));
   }
   await p.setViewportSize({ width: 800, height: 900 });
   ok('at 800 wide nothing but the wide tables runs past the side: ' + await p.evaluate(() => document.documentElement.scrollWidth), await p.evaluate(() => document.documentElement.scrollWidth) <= 1000);
