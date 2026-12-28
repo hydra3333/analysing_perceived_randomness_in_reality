@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 28 December 2026, 23:50 (entries 1116 to 1551: seven families released on 14 December; E_73 and
+**Last updated:** 29 December 2026, 01:40 (entries 1116 to 1552: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -73,7 +73,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   on; the one check made first found nothing unusual. THE MOVIES ARE NOW A DATABASE COMMAND: `DB\DB_MOVIE.bat` makes
   `DB\DB_MOVIE.html` for both games, and `DB_BUILD.bat` calls it. NEXT, YOURS: pull and run it once in DEV; then a
   release when you want it in QA and PROD (INFRA and DB approved). NEWEST: your idea of AVERAGE VECTORS as a forecast
-  (entries 1511 to 1551): THE PROPOSAL, with the final movie, is
+  (entries 1511 to 1552): THE PROPOSAL, with the final movie, is
   `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md`; small again, inside DEV's `DB` and installed
   like the rest, at your word; the reviewer passed v0.4 on conditions and v0.5 meets them, with LOWEST kept and WORST
   added; YOU APPROVED IT ALL and gave GO for step 1, on invented draws only (entry 1519): STEP 1 IS BUILT (entry 1521;
@@ -92,9 +92,10 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   needed. The reviewer has passed both (entries 1538, 1539). YOUR TRY IN DEV IS DONE AND RIGHT (entry 1543), and THE
   RELEASE IS IN ALL FOUR TREES (entries 1545 to 1547, `RELEASE_3900X_20261228_182022`), the divisions won in the
   rankings with it (entry 1540). R-059 IS ANSWERED, BY TURNS (Claude's turn 1, entry 1548; the reviewer's turn 2,
-  entry 1549; Claude's turn 3, entry 1550, `exchange/Claude_AV_R059_R058_R061_Joint_Turn_3_20261228.md`). NEXT the
-  reviewer's turn 4, on the rule of the yardstick "better than LAST?"; then your word; then one look at the real
-  draws by it; then other predictors and your moving blobs (R-061); then R-058.
+  entry 1549; Claude's turn 3, entry 1550, `exchange/Claude_AV_R059_R058_R061_Joint_Turn_3_20261228.md`). The rule of
+  the yardstick "better than LAST?" is agreed by both AIs, built and rehearsed (entry 1552; turn 5,
+  `exchange/Claude_AV_Yardstick_And_Moving_Blobs_Joint_Turn_5_20261229.md`). NEXT YOUR WORD: GO, or not, for one look at the
+  real draws by it, your moving blobs counted with it; then R-061; then other predictors; then R-058.
   The incoming leads are settled (entries 1486 to 1489 and 1503; the
   lists v0.7 hold the
   result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485 and 1487): a task may copy DEV's
@@ -442,4 +443,4 @@ where warranted, is a design criterion.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1552; RAT-200; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1553; RAT-200; task T056. The decision log's last entry is the authority.

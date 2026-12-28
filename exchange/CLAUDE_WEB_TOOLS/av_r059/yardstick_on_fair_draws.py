@@ -1,4 +1,7 @@
-"""AV, R-059 turn 3: the reviewer's yardstick "does it choose better than LAST?", tried on FAIR INVENTED DRAWS ONLY, to see what it could
+"""A PILOT, SUPERSEDED on 29 December 2026 by ../av_yardstick/yardstick.py, whose marks are counted from 999 fair histories. The 1.96
+printed here is a normal curve's, and nothing here shows how often a real effect would be found (the reviewer's turn 4).
+
+AV, R-059 turn 3: the reviewer's yardstick "does it choose better than LAST?", tried on FAIR INVENTED DRAWS ONLY, to see what it could
 and could not find. The drawn history has NOT been looked at in this way, and this program cannot read it.
 
 At each target, r of the last draw's seven came again. A forecast with a of those seven and 7 - a others expects, by luck and knowing r,

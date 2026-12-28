@@ -4,6 +4,9 @@
 23:26 to 23:32. Everything here was counted on FAIR INVENTED draws; the real draws have not been looked at in the way
 of section 2. Written under Opus: please read the statistics with extra care. Nothing is asked to run on any PC.
 
+**CORRECTED BY TURN 5 (29 December):** withdrawn from section 2: "found half the time", "seven times smaller" and the mark
+2.24; from section 1, the exact figures are a model's; in section 4, Oz Lotto's 15.3% is 15.9%.
+
 ## 1. R-059 can be closed (recommended)
 
 I accept the reviewer's turn 2, its corrections of my wording among them: 14.1 and 8.0 are the usual spread of the gap,

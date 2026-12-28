@@ -1,0 +1,18 @@
+PASS  LAST itself, 0 repeating: no excess, no variance, no score, nothing against LAST
+PASS  LAST itself, 1 repeating: no excess, no variance, no score, nothing against LAST
+PASS  LAST itself, 7 repeating: no excess, no variance, no score, nothing against LAST
+PASS  a known swap: keeps 5, 1 of the 2 repeaters among them; 2 new, 1 right: excess 1 - 10/7 and 1 - 10/28
+PASS     and against LAST: 1 newcomer hit less 1 repeater left out is 0
+PASS  the variance with 3 repeating is that of all 35 ways to draw it, written out; the mean is 0
+PASS  the variance with 5 repeating is that of all 126 ways to draw it, written out; the mean is 0
+PASS  a whole fair history, 500 combinations: gain on LAST = luck's part of swapping + (a) + (b)
+PASS     and = newcomers hit less repeaters left out
+PASS  the whole grid twice over leaves the crowd's score as it was
+PASS  the crowd's excess is the average of the combinations'
+PASS  POWERBALL: a touching three moved one box down and three across is one sighting
+PASS  POWERBALL: the same three where they were is none
+PASS  OZLOTTO: numbers that do not touch, moved alike, are none
+PASS  POWERBALL: fair history 1, 62 sightings, the same by a plain walk from box to box
+PASS     and a shuffled board that is the usual one changes nothing
+PASS  OZLOTTO: fair history 1, 24 sightings, the same by a plain walk from box to box
+PASS     and a shuffled board that is the usual one changes nothing

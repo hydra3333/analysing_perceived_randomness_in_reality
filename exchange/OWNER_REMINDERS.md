@@ -1488,4 +1488,9 @@ clouds)." Kept for the talk; nothing is agreed or begun.
 **Looked at further, on fair draws only** (turn 3, section 4): a blob of 3 or more TOUCHING numbers moves whole in 16% of
 Powerball steps and 7% of Oz Lotto's; carried on by the same step it forecasts nothing. TOGETHER with several arrows
 hardly moves at all, so the study has not yet asked his question.
+**The reviewer's geometric idea, in writing** (its turn 4, section 5): does a pattern follow the NUMBERS or their PLACES on the
+board? The same draws on boards with the numbers shuffled. Also kept: shapes that turn or mirror; a shape carried on by
+its own step; three frames side by side; arrows weighted by age, a fitted line (4 places or more), a median arrow.
+It is to be an investigation of its own, and not of moving blobs alone. First count proposed: Claude's turn 5
+(`exchange/Claude_AV_Yardstick_And_Moving_Blobs_Joint_Turn_5_20261229.md`, entry 1552).
 **When:** with R-059's next question (what an average vector adds to LAST), before any method. Status: OPEN.

@@ -34142,3 +34142,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   9. Its maker: `exchange/CLAUDE_WEB_TOOLS/h1v147/make_h1_v147.py`.
 - H-2 v162 is the reviewer's in force. The continuity page is put right with it.
 - Next numbers: EX_334 (Claude's); entry 1552; RAT-200; task T056.
+
+## 1552. TURNS 4 AND 5: THE YARDSTICK'S RULE IS AGREED BY BOTH AIs, BUILT AND REHEARSED; NOT YET USED (29 December 2026)
+
+- **THE REVIEWER'S TURN 4** (`39ee6b93`, `exchange/ChatGPT_AV_R059_R058_R061_Joint_Turn_4_20261229.md`; relayed 00:26;
+  the owner considers its summary good, and is particularly interested in R-061): R-059 may close on the practical
+  question; the crowd first, ordinary fair histories and 999 of them agreed; chances counted and not from a curve; the
+  three plain questions always shown; a small fault of Claude's found (Oz Lotto's two boxes without a number); and its
+  geometric idea in writing: does a pattern follow the NUMBERS or their PLACES on the board?
+- **CLAUDE'S TURN 5:** `exchange/Claude_AV_Yardstick_And_Moving_Blobs_Joint_Turn_5_20261229.md`. All its points are
+  accepted, with one proposal: the shuffled boards come into the first look, for the sightings of moving blobs alone.
+  Withdrawn from turn 3: "found half the time", "seven times smaller", the mark 2.24, and the bell curve's figures as
+  facts.
+- **BUILT AND CHECKED, ON FAIR INVENTED DRAWS:** `exchange/CLAUDE_WEB_TOOLS/av_yardstick/yardstick.py`; its checks all
+  pass; the 999 fair histories of each game (301 to 1299) are kept beside it; rehearsed on history 1300. In fair
+  Powerball a touching blob of 3 or more moves in 73.6 of 453 steps (56 to 92 in 95 of 100 histories); in Oz Lotto
+  15.9 of 240 (8 to 25).
+- **THE REAL DRAWS HAVE NOT BEEN SCORED.** The page of the first real run was opened to see that it can be read; no
+  score and no count was taken of it. **ASKED OF THE OWNER:** GO for one look, in the cloud, suggestive; and to close
+  R-059.
+- **NEXT AFTER IT:** the findings talked over by all three; then R-061 as an investigation of its own.
+- Next numbers: EX_334 (Claude's); entry 1553; RAT-200; task T056.

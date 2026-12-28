@@ -1,4 +1,6 @@
-POWERBALL, matrix 7x5, 40,000 fair pairs: a touching blob moves as one block onto the next draw: 2 or more numbers in 90.3%, 3 or more numbers in 16.3%, 4 or more numbers in 1.0%, 5 or more numbers in 0.1%
-  every such block of 3 or more moved on by the same step: 19.4% of its numbers are in the draw after; any number has 20.0%
-OZLOTTO, matrix 7x7, 40,000 fair pairs: a touching blob moves as one block onto the next draw: 2 or more numbers in 77.4%, 3 or more numbers in 6.7%, 4 or more numbers in 0.2%, 5 or more numbers in 0.0%
-  every such block of 3 or more moved on by the same step: 15.3% of its numbers are in the draw after; any number has 14.9%
+POWERBALL, matrix 7x5, 40,000 fair pairs: a touching part of one draw is laid whole on the next by some step: 2 or more numbers in 90.3%, 3 or more numbers in 16.3%, 4 or more numbers in 1.0%, 5 or more numbers in 0.1%
+  carried on by the same step, each number told once a draw: a forecast after 59% of the sightings, of 2.4 numbers on average; 19.4% of them come, give or take 0.4%; any number has 20.0%
+  counted once for every step, as at first: 19.4% (with the 0 that fell on boxes without a number among the misses: 19.4%); the whole blob again, where it could: 6 of 1853
+OZLOTTO, matrix 7x7, 40,000 fair pairs: a touching part of one draw is laid whole on the next by some step: 2 or more numbers in 77.4%, 3 or more numbers in 6.7%, 4 or more numbers in 0.2%, 5 or more numbers in 0.0%
+  carried on by the same step, each number told once a draw: a forecast after 49% of the sightings, of 2.4 numbers on average; 16.1% of them come, give or take 0.7%; any number has 14.9%
+  counted once for every step, as at first: 15.9% (with the 124 that fell on boxes without a number among the misses: 15.3%); the whole blob again, where it could: 3 of 710
