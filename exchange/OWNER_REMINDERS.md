@@ -1802,6 +1802,11 @@ agree on 6.8 of the TOP seven. **Claude's use of them:** the five are repeats, n
 comes from the five together (50,000 sevens), with the hits by each seed beside it; the best seed is never picked.
 They steady the simulation; they are not more evidence, since the 200 real draws stay the same. (In the trial the
 random directions came from one list for all five seeds; in the real program each seed makes its own.)
+**The luckiest are shown too (19:11):** "we are looking for the unexpected and lucky counts as unexpected !" So the
+report lists the luckiest settings and seeds, each with its whole recipe so that it can be replayed, marked as the
+luckiest of so many tried; the answer of a setting stays the five seeds together. What tells a lucky one from a real
+one is the draws still to come: Claude suggests following the few luckiest, written down beforehand, on new draws. For
+the proposal.
 **When:** NEXT, a short proposal for each of R-062 and R-063 and one fresh block for the reviewer (design work: his
 "Extra"). The block of turn 13 was never sent and is replaced. Turn 13's other choices (edges: his wrap first here;
 where it runs; what it leaves) go in with their recommendations. Status: OPEN.
