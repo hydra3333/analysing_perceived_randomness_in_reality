@@ -1912,6 +1912,9 @@ discard weighting and thus do away with 22GB - seems like worth doing ?" Claude:
 and the flights of the one not kept are deleted; its small tables of results stay, and its flights can be made again
 exactly from the recipe. By luck alone a setting's on and off differ by about 7 to 8 hits in 200 draws, so a higher
 score by itself is no reason: what counts is whether the weighting changes the forecasts enough to be worth keeping.
+He agrees (21:34) with the three questions to ask then (does it change the forecasts much; does it only pull them
+towards the most drawn; is the difference far beyond luck, across many settings and in both games) and: "If they turn
+out much the same, I'd keep on".
 **When:** the reviewer's answer to turn 16; with it, consensus; then PCF pauses for R-064. Status: OPEN.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
