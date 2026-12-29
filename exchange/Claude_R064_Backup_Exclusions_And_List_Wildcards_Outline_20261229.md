@@ -1,0 +1,86 @@
+# R-064: leaving files out of backups, and wildcards in the install lists. A short outline (Claude)
+
+29 December 2026. For the project owner's reaction, and for the reviewer's assessment of shared software under the
+owner's standing rule. It follows his words of 20:15 and 20:21 and the reviewer's message of 21:44. **Nothing is
+decided or coded.** The two parts stand apart: either can be taken without the other. Written on Opus, without Fable.
+
+## How it is today (read in the code)
+
+- A backup takes every file of a tree but `.venv`, the lock file and Python's caches. There is no list.
+- What `Copy_From_Backup` brings back is the software, the accepted results and the calculations. It never brings back
+  a database or a report. So leaving databases out of backups breaks no copy.
+- An install takes only what the two lists of `DB` name. No wildcards. A database is never installed, whatever lists
+  it.
+
+## Part A. A list of what a backup leaves out
+
+| | Proposal | Why; the alternative |
+| :-- | :-- | :-- |
+| A1 | **Each tree has a list of its own,** `BACKUP_EXCLUDE.ini`, beside its `ENVIRONMENT.ini`; the owner's own file: no approval, never installed, never copied. No list: everything is backed up, as now | It is "whatever tree it is in" by its nature, and an edit works at once. The alternative is the sketch shown to him: one list in DEV with a part for each tree, which reaches the others only by a release |
+| A2 | **The form of the DB lists:** `[Folders]` and `[Files]`, a path from the tree's folder, `;` for a remark | one form to learn |
+| A3 | **Wildcards in the file's name only:** `*` any characters, `?` exactly one, capitals the same as small letters | `DB\PCF\*.sqlite` catches dated databases. Wildcards in folder names could take far more than meant |
+| A4 | **When in doubt, it goes in.** A line that is wrong leaves nothing out and is named on the screen; the backup is still made | no new stop; a mistake costs space and not safety |
+| A5 | **Some things are never left out, whatever the list says:** what a copy can bring back (software, accepted results, calculations) and the tree's settings and records | a wide wildcard cannot spoil a backup |
+| A6 | **A database takes its companion files with it** (`-journal`, `-wal`, `-shm`) | half of a database is of no use |
+| A7 | **The backup says what it left out:** how many files, how large, by which line. The list itself is inside the backup | nobody is surprised when it is needed |
+
+For example, in DEV:
+
+```
+[Folders]
+
+[Files]
+DB\PCF\*.sqlite
+DB\DB_*.sqlite
+```
+
+**With it, R-054** (open since 25 December, and waiting for "the next engine change"): a backup three times as fast
+for the same size, and its own progress lines.
+
+**What it costs.** `src/research/backup.py` is part of the engine. So the ENGINE's fingerprint changes: every tree
+makes everything again once (15 to 30 minutes in DEV at 10 workers; the i5 longer), DEV needs its SAME proof, and each
+game's results database is built again at the next clean job. The manual changes with it (the ROOT files'
+fingerprint). It needs `Make_Installable.bat INFRA`, a release and an install in each tree. The owner does not mind
+the recalculation (21:44).
+
+## Part B. Wildcards in the install lists
+
+| | Proposal | Why |
+| :-- | :-- | :-- |
+| B1 | `*` and `?` in the file's name, under `[Files]`, by the same rules as A3. Both lists can; the project's stays as it is, every file by name | `MY_*.sql` sends each new query without an edit of the list |
+| B2 | A wildcard that finds nothing is said, and the release goes on. A file named outright and missing stops it, as now | a pattern may rightly be empty |
+| B3 | His wildcard passes over the project's own files. A plain entry that overlaps them stops, as now | else `*.bat` would clash with `DB_BUILD.bat` and stop the release |
+| B4 | Never a database, a cache or his list itself, as now. The release already names every file of his that it sends | unfinished work caught by a wide pattern is seen there |
+
+**What it costs.** Only `deploy/db_lists.py`, which lies in DEV alone, the guide `DB_README.md` and a remark in the
+project's list. So the DB SOFTWARE's fingerprint alone changes: `Make_Installable.bat DB` and a release. No
+recalculation.
+
+**Is it worth it?** Yes, as a small convenience, and it can go out in the same release. Two things in fairness: his
+list names no file today, and a folder entry already does much the same: everything put in that folder travels.
+
+**One rule, written twice.** The matching is a few lines. I would write it once in the backup and once in the lists,
+and test both against one table of examples. Shared code would tie DEV's lists to the engine, so that a change to them
+would make every tree calculate everything again; and the backup must work in trees that have no `deploy` folder.
+
+## Two things no list of ours can mend
+
+1. **Room on E:.** DEV lies on E:, which the owner has said is running out of space. PCF needs about 46 GB, 23 GB once
+   one weighting is dropped. Left out of backups, it still has to lie somewhere. So PCF's design should let him say
+   where its databases go, `DB\PCF` or another drive.
+2. **His own two backup scripts** (`backup_a_p_r_i_r.bat`, `0-Backup-DO_COPY.bat`) copy the whole repository folder
+   and know nothing of this list. If PCF's databases lie in DEV, those scripts take them too, unless he adds a line
+   there.
+
+## For the owner's word
+
+1. Part A: a list for each tree, in that tree (recommended), or one list with a part for each tree?
+2. Part A together with R-054 (recommended), or alone?
+3. Part B: yes, as small as this (recommended), or leave it?
+4. How much room is free on E:, and would he rather PCF's databases lay on another drive?
+
+**Differences from what he was shown before:** a list in each tree and not one with parts; R-054 with it; wildcards
+for the install lists, after he had said installs need no change (his later question, 21:44).
+
+**Next:** his reaction; the reviewer's assessment; then a short design with its tests. No code before his formal
+decision.

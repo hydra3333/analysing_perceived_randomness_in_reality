@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 29 December 2026, 21:23 (entries 1116 to 1582: seven families released on 14 December; E_73 and
+**Last updated:** 29 December 2026, 21:47 (entries 1116 to 1583: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -19,24 +19,23 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 - **Now (entry 1417, 24 December): a new Claude chat has taken over from H-1 v130, accepted by you at 07:57 with the
   reviewer's adjustments** (`exchange/Owner_Relayed_ChatGPT_H1_v130_Takeover_Assessment_20261224.md`). **R-052 stage 4
-  goes on under your GO of entry 1413, with no further GO between slices:** **all seven slices are coded, tested in the
-  cloud only** (entries 1414 to 1436): a database of a game can be built and worked in by your own commands; its software
-  and your own listed files can be approved, released, installed and copied; the guide `DB/DB_README.md`, the field
-  reports, the diagrams and the manual's lines are written. The reviewer has read all seven slices: **the delivery is
-  passed, and its last findings, on the words of slice 7, are corrected (entry 1440).** You said yes to the three short
-  matters (RAT-195, the runner's rulebook v0.11; RAT-196, the file-form standard's two additions; RAT-197, the narrower
-  rule for removing a file). **The native Windows tests are complete and passed (TASK_T053 and TASK_T054, entry 1443).**
-  **Stage 4 is closed: the reviewer's final PASS (`ca9071e5`), and you have approved INFRA (`dd7379bf`). Stage 5, the
-  trial in DEV on your real results, is run and CLOSED: the reviewer's final PASS (`56cdec8a`, entry 1458). What it
-  found is corrected, your decisions are in (you work on disk every day, memory when you want it), and your own
-  words stand beside the database's names. STAGE 6, THE RELEASE: PART A, QA, IS DONE AND AS EXPECTED (entry 1460):
-  DB approved (`2442cb44`), `RELEASE_3900X_20261225_200216` made, installed and built in QA. QA's databases are
-  smaller than DEV's because QA holds the ranking reports of 3 draws only; you found that hard to see on the screen
-  (S6-1). S6-1 IS DECIDED AND MADE (entry 1461, code `a97496cc`, manual `7ce19d99`): a box at the end of the build
-  and at every opening where reports are missing; your helper 1 approves DB too; every draw's reports in DEV, QA and
-  PROD by one
-  `Run_Reports.bat ALL` in each tree. PART A2, DEV AND QA AGAIN, IS DONE (entry 1462): release
-  `RELEASE_3900X_20261225_210930`, every report in QA, QA's databases now as whole as DEV's; the defaults of
+  goes on under your GO of entry 1413, with no further GO between slices:** **all seven slices are coded, tested in
+  the cloud only** (entries 1414 to 1436): a database of a game can be built and worked in by your own commands; its
+  software and your own listed files can be approved, released, installed and copied; the guide `DB/DB_README.md`, the
+  field reports, the diagrams and the manual's lines are written. The reviewer has read all seven slices: **the
+  delivery is passed, and its last findings, on the words of slice 7, are corrected (entry 1440).** You said yes to
+  the three short matters (RAT-195, the runner's rulebook v0.11; RAT-196, the file-form standard's two additions;
+  RAT-197, the narrower rule for removing a file). **The native Windows tests are complete and passed (TASK_T053 and
+  TASK_T054, entry 1443).** **Stage 4 is closed: the reviewer's final PASS (`ca9071e5`), and you have approved INFRA
+  (`dd7379bf`). Stage 5, the trial in DEV on your real results, is run and CLOSED: the reviewer's final PASS
+  (`56cdec8a`, entry 1458). What it found is corrected, your decisions are in (you work on disk every day, memory when
+  you want it), and your own words stand beside the database's names. STAGE 6, THE RELEASE: PART A, QA, IS DONE AND AS
+  EXPECTED (entry 1460): DB approved (`2442cb44`), `RELEASE_3900X_20261225_200216` made, installed and built in QA.
+  QA's databases are smaller than DEV's because QA holds the ranking reports of 3 draws only; you found that hard to
+  see on the screen (S6-1). S6-1 IS DECIDED AND MADE (entry 1461, code `a97496cc`, manual `7ce19d99`): a box at the
+  end of the build and at every opening where reports are missing; your helper 1 approves DB too; every draw's reports
+  in DEV, QA and PROD by one `Run_Reports.bat ALL` in each tree. PART A2, DEV AND QA AGAIN, IS DONE (entry 1462):
+  release `RELEASE_3900X_20261225_210930`, every report in QA, QA's databases now as whole as DEV's; the defaults of
   `Run_Research.bat` and `Run_Reports.bat` stay, as you decided. The reviewer's PASS is in (`1a97cdab`, entry 1464).
   You had all the waiting wording put in before PROD (entry 1465, `a4f57c09`), and the silent backup of an install
   given its words (S6-2, entry 1466, `263dd9e4`). PART A4 IS DONE (entry 1467): `RELEASE_3900X_20261225_224458` is
@@ -73,7 +72,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   on; the one check made first found nothing unusual. THE MOVIES ARE NOW A DATABASE COMMAND: `DB\DB_MOVIE.bat` makes
   `DB\DB_MOVIE.html` for both games, and `DB_BUILD.bat` calls it. NEXT, YOURS: pull and run it once in DEV; then a
   release when you want it in QA and PROD (INFRA and DB approved). NEWEST: your idea of AVERAGE VECTORS as a forecast
-  (entries 1511 to 1582): THE PROPOSAL, with the final movie, is
+  (entries 1511 to 1583): THE PROPOSAL, with the final movie, is
   `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md`; small again, inside DEV's `DB` and installed
   like the rest, at your word; the reviewer passed v0.4 on conditions and v0.5 meets them, with LOWEST kept and WORST
   added; YOU APPROVED IT ALL and gave GO for step 1, on invented draws only (entry 1519): STEP 1 IS BUILT (entry 1521;
@@ -88,45 +87,35 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   `exchange/Claude_AV_First_Real_Run_Step_Sheet_20261228.txt`. THE FIRST REAL RUN IS DONE, AND IT IS THE TEST: NOT
   BEYOND LUCK, IN EITHER GAME (entry 1534): Powerball 697 hits, a chance of 0.1032; Oz Lotto 280, 0.7459. R-060 IS
   BUILT (entry 1536): the first 100 places in the page and the text, and each entry's seven for the next draw; and
-  `Run_Research.bat` now builds the databases that need it after a clean job, then runs AV if it is
-  needed. The reviewer has passed both (entries 1538, 1539). YOUR TRY IN DEV IS DONE AND RIGHT (entry 1543), and THE
-  RELEASE IS IN ALL FOUR TREES (entries 1545 to 1547, `RELEASE_3900X_20261228_182022`), the divisions won in the
-  rankings with it (entry 1540). R-059 IS ANSWERED, BY TURNS (Claude's turn 1, entry 1548; the reviewer's turn 2,
-  entry 1549; Claude's turn 3, entry 1550, `exchange/Claude_AV_R059_R058_R061_Joint_Turn_3_20261228.md`). The rule of
-  the yardstick "better than LAST?" is agreed by both AIs, built and rehearsed (entry 1552; turn 5,
-  `exchange/Claude_AV_Yardstick_And_Moving_Blobs_Joint_Turn_5_20261229.md`). THE ONE LOOK AT THE REAL
-  DRAWS IS DONE (entry 1554, `exchange/Claude_AV_The_One_Look_Joint_Turn_6_20261229.md`; suggestive): no better than
-  LAST beyond luck in either game, and blobs move as often as luck. R-059 IS CLOSED. YOU AGREED: no
-  forecasting method on the average vector (entry 1556). R-061's SMALL BATCH IS
-  RUN AND NOTHING PASSED (entry 1565; suggestive), so surfaces, balls and blobs are PARKED, all kept. NEXT: YOUR NEW
-  EXPERIMENT, Probabilistic Capture Fields (R-062), over the LAST 200 draws: a
-  short proposal (turn 13, entry 1567) waits while you
-  explore: YOUR OWN PICTURE of a capture differs from the one the two AIs had written; BOTH ARE KEPT (entry 1568, R-062).
-  They are now
-  TWO SEPARATE EXPERIMENTS: yours R-062, the one lottery R-063 (entry 1569). How a particle is launched is
-  settled in talk (R-062, entries 1574 to 1576). JOINT TURN 14 is written, one paper for
-  both; Turn 15 is answered by turn 16, with your
-  decisions; NEXT, the reviewer's answer; once all three agree, PCF pauses for
-  exclusion lists (R-064); then R-058.
-  The incoming leads are settled (entries 1486 to 1489 and 1503; the
-  lists v0.7 hold the
-  result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485 and 1487): a task may copy DEV's
-  databases into scratch by reading instead of building them again; pull to put it in force. Then QA's screen of the
-  release; your answer on plainer descriptions; and "blurb now" when you want the reviewer to
-  read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;**
-  where each slice stands is in section 5 of
-  `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit:
-  once it is pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running
-  that approves the installer change for release. A design question that needs Fable stops
-  the work until your "go" (your words of 18:06, entry 1428). No install, release or other run in a tree of
-  yours is authorised. **The reading order of H-1 section 0 is adjusted, as you approved. Still owed, and not to be shown as
-  done:** before slice 3, S1, S2, S3, S5 and the relevant parts of S6 of the integrated design, beside their code;
-  before slice 4, S4 again beside the reporting code (the inventory, what is current, pending and failed); before
-  slice 5, the settings, command, lock, backup and operating provisions that apply; (what was owed before slice 6 is
-  read: entry 1433);
-  entries 956 to 1114 as their subjects arise (159 headings and six entries read so far); the research papers of H-1
-  section 0 item 8 when research resumes; any other source before work that rests on it. The long bullet below is the
-  history to entry 1416.
+  `Run_Research.bat` now builds the databases that need it after a clean job, then runs AV if it is needed. The
+  reviewer has passed both (entries 1538, 1539). YOUR TRY IN DEV IS DONE AND RIGHT (entry 1543), and THE RELEASE IS IN
+  ALL FOUR TREES (entries 1545 to 1547, `RELEASE_3900X_20261228_182022`), the divisions won in the rankings with it
+  (entry 1540). R-059 IS ANSWERED, BY TURNS (Claude's turn 1, entry 1548; the reviewer's turn 2, entry 1549; Claude's
+  turn 3, entry 1550, `exchange/Claude_AV_R059_R058_R061_Joint_Turn_3_20261228.md`). The rule of the yardstick "better
+  than LAST?" is agreed by both AIs, built and rehearsed (entry 1552; turn 5,
+  `exchange/Claude_AV_Yardstick_And_Moving_Blobs_Joint_Turn_5_20261229.md`). THE ONE LOOK AT THE REAL DRAWS IS DONE
+  (entry 1554, `exchange/Claude_AV_The_One_Look_Joint_Turn_6_20261229.md`; suggestive): no better than LAST beyond
+  luck in either game, and blobs move as often as luck. R-059 IS CLOSED. YOU AGREED: no forecasting method on the
+  average vector (entry 1556). R-061's SMALL BATCH IS RUN AND NOTHING PASSED (entry 1565; suggestive), so surfaces,
+  balls and blobs are PARKED, all kept. NEXT: YOUR NEW EXPERIMENT, Probabilistic Capture Fields (R-062), over the LAST
+  200 draws: YOUR OWN PICTURE of a capture (PCF, R-062) and the two AIs' (the one lottery, R-063) are TWO EXPERIMENTS,
+  talked through on 29 December (entries 1568 to 1583; joint turns 14 to 17). CONSENSUS OF ALL THREE; PCF IS PAUSED,
+  everything for its design kept in R-062. NEXT, your reaction to the outline of R-064 (what backups leave out;
+  wildcards in the install lists); then PCF's design note; then R-058. The incoming leads are settled (entries 1486 to
+  1489 and 1503; the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485
+  and 1487): a task may copy DEV's databases into scratch by reading instead of building them again; pull to put it in
+  force. Then QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the
+  reviewer to read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;** where each slice stands is in section 5 of
+  `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit: once it is
+  pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running that approves the
+  installer change for release. A design question that needs Fable stops the work until your "go" (your words of
+  18:06, entry 1428). No install, release or other run in a tree of yours is authorised. **The reading order of H-1
+  section 0 is adjusted, as you approved. Still owed, and not to be shown as done:** before slice 3, S1, S2, S3, S5
+  and the relevant parts of S6 of the integrated design, beside their code; before slice 4, S4 again beside the
+  reporting code (the inventory, what is current, pending and failed); before slice 5, the settings, command, lock,
+  backup and operating provisions that apply; (what was owed before slice 6 is read: entry 1433); entries 956 to 1114
+  as their subjects arise (159 headings and six entries read so far); the research papers of H-1 section 0 item 8 when
+  research resumes; any other source before work that rests on it. The long bullet below is the history to entry 1416.
 - **Before (entry 1211 on): the R-040 programme.** R-040 is done (turns 1 to 3, entries 1205 to 1210) and you
   adopted its joint ordered list of nine new hypotheses, to be worked through one at a time ahead of the earlier
   selections, each step on its own GO (`exchange/OWNER_REMINDERS.md`, R-044, holds the list and where it stands):
@@ -459,4 +448,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1583; RAT-200; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1584; RAT-200; task T056. The decision log's last entry is the authority.

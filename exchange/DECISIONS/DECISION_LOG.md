@@ -34580,3 +34580,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   reviewer for consensus. After it PCF pauses for R-064.
 - Nothing is built, and no real draw was read.
 - Next numbers: EX_334 (Claude's); entry 1583; RAT-200; task T056.
+
+## 1583. PCF: CONSENSUS OF ALL THREE, PAUSED; THE OUTLINE OF R-064 WRITTEN (29 December 2026, 21:44)
+
+- **CONSENSUS** on what R-062 and R-063 are: the reviewer's joint turn 17 (`136aa35e`), relayed by the owner ("great
+  work"). PCF is PAUSED. Five faults of the trial programs, all accepted, are written in R-062 for the design.
+- **THE OWNER, relayed by the reviewer:** does not mind a full recalculation for good functionality; asks whether
+  wildcards are worth it in the install lists too. The reviewer advises yes, apart from the backups.
+- **WRITTEN:** the outline of R-064, `exchange/Claude_R064_Backup_Exclusions_And_List_Wildcards_Outline_20261229.md`.
+  Part A: a list in each tree of what its backups leave out, with R-054 (the faster backup): an engine change, one
+  recalculation in every tree. Part B: wildcards in the install lists: DEV's own tool and the DB software's approval,
+  no recalculation.
+- **RAISED:** PCF's 46 GB would lie on E:, which is short of room; and his own two backup scripts copy the whole
+  folder whatever our list says.
+- Nothing is decided or coded. Next: his reaction to four questions; then the reviewer's assessment.
+- Next numbers: EX_334 (Claude's); entry 1584; RAT-200; task T056.

@@ -1344,13 +1344,13 @@ then. Status: OPEN.
 
 ## R-054  The backup: three times as fast for the same size, and its own progress (with the next engine change)
 
-**Found 25 December 2026 (entry 1466).** `src/research/backup.py` compresses at level 9. Tried in the cloud on one
-150 MB results database: level 9 took 3.3 s for 22.7 MB, level 6 took 1.0 s for 22.9 MB. The file is part of the
-engine, so changing it makes every tree calculate everything again once and needs DEV's SAME proof. With it: progress
-lines from the backup itself, so that a job's own backup at its end is not silent either (from entry 1466 the installer
-and the launchers say it beforehand). **When:** the next time the engine is to change for another reason, whatever that
-is: raise it before that change is written, and decide it before that engine is approved. The owner may also ask for it
-by itself at any time. Status: OPEN.
+**Found 25 December 2026 (entry 1466).** `src/research/backup.py` compresses at level 9. Tried in the cloud on one 150
+MB results database: level 9 took 3.3 s for 22.7 MB, level 6 took 1.0 s for 22.9 MB. The file is part of the engine,
+so changing it makes every tree calculate everything again once and needs DEV's SAME proof. With it: progress lines
+from the backup itself, so that a job's own backup at its end is not silent either (from entry 1466 the installer and
+the launchers say it beforehand). **When:** the next time the engine is to change for another reason, whatever that
+is: raise it before that change is written, and decide it before that engine is approved. **RAISED with R-064, 29
+December 2026 (entry 1583).** The owner may also ask for it by itself at any time. Status: OPEN.
 
 ## R-055  The installer's backup messages: two small refinements (with the next installer or copy change)
 
@@ -1915,7 +1915,26 @@ score by itself is no reason: what counts is whether the weighting changes the f
 He agrees (21:34) with the three questions to ask then (does it change the forecasts much; does it only pull them
 towards the most drawn; is the difference far beyond luck, across many settings and in both games) and: "If they turn
 out much the same, I'd keep on".
-**When:** the reviewer's answer to turn 16; with it, consensus; then PCF pauses for R-064. Status: OPEN.
+**CONSENSUS (29 December 2026, 21:44, entry 1583):** the owner, the reviewer (joint turn 17, `136aa35e`,
+`exchange/ChatGPT_R062_R063_Closing_Joint_Turn_17_20261229.md`) and Claude agree on what R-062 and R-063 are. **PAUSED
+for R-064. TO BE CARRIED INTO THE DESIGN when it resumes,** from turn 17 section 3, faults of the trial programs, all
+accepted:
+1. ANY's paths were cut to the shortest of the 360, so a flight could turn before its 1,000 boxes, and the end of a
+   failed first launch was not kept. Fly and keep every launch to its full 1,000 boxes.
+2. A circle of size nought could still catch at its exact centre. Nought must never catch, in the flight and in the
+   views alike.
+3. Circles met at the same instant go by the agreed shuffled order, in the flight and in the views alike; the stopping
+   place must stand for the order really flown.
+4. Every launch is a row of its own, also one that met nothing: why, from where, which way, how far.
+5. A path once kept is never changed: a later, wider circle must not move an old stopping place. A forecast is the
+   same whether made alone, in a catch-up or in a longer run. Forecasts filled in afterwards are marked apart from
+   those saved before their draw.
+Also: why one radian is enough is better put as headings spreading everywhere, so that a free number is aimed at again
+and again; it is no promise of a number of tries. The 11.4 GB leaves out the paths, the indexes and the tables of
+results. The sizing run adds a small slice of the whole grid. **The workers:** his other jobs run 10 workers on the
+3900X, measured at about 84 C (6 December); PCF can do the same, so that the 7 hours on one core become about one:
+Claude's "only a few cores" was too careful.
+**When:** after R-064. Status: OPEN, PAUSED.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
 
@@ -1959,5 +1978,10 @@ with him.
 `DB_INSTALL_OWNER.ini`?); one list with a part for each tree, or a line in each tree's own `ENVIRONMENT.ini`; that a
 backup should say what it left out, since a copy made from it will not have it; that the accepted results and the
 software are never left out by a stray wildcard.
-**When:** after he, the reviewer and Claude agree on joint turn 14 (R-062); PCF then waits for this. No code before
-his word. Status: OPEN.
+**WILDCARDS FOR THE INSTALL LISTS TOO? (his question, relayed by the reviewer, 21:44):** "OK. I don't mind a full
+recalc for good functionality. we have inclusions file (eg in DB) is it worth extending to wildcards ?"
+**THE OUTLINE (29 December 2026, entry 1583):**
+`exchange/Claude_R064_Backup_Exclusions_And_List_Wildcards_Outline_20261229.md`: part A, the list for backups, with
+R-054; part B, the wildcards, by itself. Also raised there: the room on E:, and his own two backup scripts, which no
+list of ours reaches. **When:** his reaction to its four questions; then the reviewer's assessment; then his formal
+decision. Status: OPEN.
