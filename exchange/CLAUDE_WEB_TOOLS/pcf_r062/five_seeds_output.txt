@@ -1,0 +1,24 @@
+FAIR INVENTED DRAWS ONLY. POWERBALL: 46 settings, 5 seeds, 200 draws, 10,000 sevens each. By luck alone 280.0 hits, give or take 13.6
+   the same setting under another seed: its hits differ by 2.0 (standard deviation); the most and the least of its five: 4 apart in the middling setting, 23 in the worst
+   the five settings that lean most on the seed (hits by each seed; by the five together):
+      LEAST recent ANY     outer 20%: [282, 273, 296, 285, 280, 285]
+      MOST recent ANY      outer 20%: [280, 258, 271, 275, 271, 270]
+      LAST - ANY           outer 20%: [300, 299, 296, 282, 297, 288]
+      LEAST whole ANY      outer 20%: [255, 252, 262, 253, 250, 256]
+      MOST whole ANY       outer 20%: [261, 262, 266, 269, 260, 259]
+   different settings under one seed: 12.8 (standard deviation)
+   two seeds agree on 6.77 of the TOP seven; one seed and the five together on 6.85
+   the best of 46 settings: 318 hits by one seed, 318 by the five together; picking the best seed as well: 320
+   8.7 thousandths of a second for each 10,000 sevens, one core of this cloud machine
+FAIR INVENTED DRAWS ONLY. OZLOTTO: 46 settings, 5 seeds, 200 draws, 10,000 sevens each. By luck alone 208.5 hits, give or take 12.4
+   the same setting under another seed: its hits differ by 1.8 (standard deviation); the most and the least of its five: 3 apart in the middling setting, 17 in the worst
+   the five settings that lean most on the seed (hits by each seed; by the five together):
+      LAST - ANY           outer 20%: [204, 199, 207, 201, 190, 202]
+      MOST whole ANY       outer 60%: [213, 206, 218, 203, 216, 212]
+      MOST recent ANY      outer 20%: [210, 196, 201, 198, 199, 201]
+      MOST recent ANY      outer 60%: [205, 209, 206, 214, 217, 213]
+      LAST - ANY           outer 60%: [209, 205, 200, 198, 200, 201]
+   different settings under one seed: 10.7 (standard deviation)
+   two seeds agree on 6.76 of the TOP seven; one seed and the five together on 6.84
+   the best of 46 settings: 238 hits by one seed, 239 by the five together; picking the best seed as well: 240
+   8.8 thousandths of a second for each 10,000 sevens, one core of this cloud machine

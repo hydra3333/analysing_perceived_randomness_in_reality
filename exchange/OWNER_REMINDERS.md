@@ -1790,6 +1790,18 @@ Claude: one certain answer, impossible: many launches lead to the same number, w
 for each direction the chance of catching the number that came can be worked out, so the likelier launches can be
 mapped. The trap: some launch explains any draw (aim straight at the number), so it says nothing unless those launches
 follow a rule that could have been known beforehand.
+**FIVE NIST SEEDS (29 December 2026, 18:09 to 18:27, entry 1575):** "are you feeling lucky ? if so we could add
+iterating all that over our chosen NIST seeds and perhaps 4 other NIST ones that you choose from NIST now (and record
+!) ... depending how much that iterating adds to the compute time." Chosen by rule and written down first: the
+project's pulse and the same minute (10:30 UTC) of the next four days, 1 to 4 November 2026. He fetched them; Claude's
+own readings agree: `exchange/CLAUDE_WEB_TOOLS/pcf_r062/nist_seeds/`.
+**What they add,** fair invented draws (`five_seeds.py`): the time is five times as long: about 80 minutes of flying
+for both games on one cloud core. A setting's hits over 200 draws move by about 2 from seed to seed (luck alone: 13.6
+and 12.4), so for most settings the seed hardly matters; but with the random vector they moved by up to 23. Two seeds
+agree on 6.8 of the TOP seven. **Claude's use of them:** the five are repeats, not choices: each setting's answer
+comes from the five together (50,000 sevens), with the hits by each seed beside it; the best seed is never picked.
+They steady the simulation; they are not more evidence, since the 200 real draws stay the same. (In the trial the
+random directions came from one list for all five seeds; in the real program each seed makes its own.)
 **When:** NEXT, a short proposal for each of R-062 and R-063 and one fresh block for the reviewer (design work: his
 "Extra"). The block of turn 13 was never sent and is replaced. Turn 13's other choices (edges: his wrap first here;
 where it runs; what it leaves) go in with their recommendations. Status: OPEN.

@@ -14,4 +14,14 @@ Seed  Pulse (UTC)                 Address: https://beacon.nist.gov/beacon/2.0/pu
 4     2026-11-03T10:30:00.000Z    1793701800000
 5     2026-11-04T10:30:00.000Z    1793788200000
 
-The four files the owner fetches are kept in this folder, unchanged. No seed is dropped or swapped for its results.
+READ on 29 December 2026 and kept in the_five_seeds.json. The owner fetched the four pulses himself (18:27); his files
+are here, unchanged. Claude had read each of them twice with its web reader, from the pulse itself and from the pulse
+one minute later, which carries the value before it. All 128 characters agree in all three readings; statusCode 0; the
+pulse numbers are 1,440 apart, a day of minutes. NIST's signatures were not checked, as for seed 1 (WF1-12). No seed is
+dropped or swapped for its results.
+
+SHA-256 of his files:
+2  0fc7f2daffe47e4b77f5560bf7e7d400624bcb958e536f47c973172303499826
+3  888c77089742ccbd9704db6a249a2b5cce4fa6cce5d90889be10a1c0941a8af8
+4  781ab309e9846f78bcf0c247fb959651e6e5f8c17268707b4b58ea78427cd074
+5  ee464d8a83221af9750546cf45f3d7d523952c69bb6e3fac80a9d2dc37a954cd

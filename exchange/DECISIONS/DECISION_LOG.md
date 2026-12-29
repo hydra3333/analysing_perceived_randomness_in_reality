@@ -34466,3 +34466,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   apart from it agrees.
 - Nothing is built, and no real draw was read. Next: the two proposals and one fresh block, at "Extra".
 - Next numbers: EX_334 (Claude's); entry 1575; RAT-200; task T056.
+
+## 1575. PCF: FIVE NIST SEEDS, CHOSEN BY RULE, FETCHED AND RECORDED (29 December 2026, 18:09 to 18:27)
+
+- **THE OWNER:** run the whole grid over the project's NIST seed and four more, chosen now and recorded, if the time
+  allows; "no need to follow old rules", "they could even be old ones ... your choice". His words are in R-062.
+- **CHOSEN BY RULE** and written down (`fbf62b95`) before the values were looked at: the same minute on 1, 2, 3 and 4
+  November 2026. He fetched the four; his files are kept unchanged in
+  `exchange/CLAUDE_WEB_TOOLS/pcf_r062/nist_seeds/`. Claude's two readings of each, by its web reader, agree with them
+  in all 128 characters.
+- **TRIED on invented draws only** (`five_seeds.py`): the seed moves a setting's hits by about 2 in 200 draws, but by
+  up to 23 with the random vector; luck alone moves them by 12 to 14. So the five go in as repeats, answered together,
+  never as a choice of the best.
+- Nothing is built, and no real draw was read. Next: his word on the form of his weighting, then the two proposals and
+  one fresh block, at "Extra".
+- Next numbers: EX_334 (Claude's); entry 1576; RAT-200; task T056.
