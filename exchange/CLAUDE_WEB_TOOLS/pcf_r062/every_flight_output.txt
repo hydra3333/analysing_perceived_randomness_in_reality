@@ -1,0 +1,35 @@
+FAIR INVENTED DRAWS ONLY. POWERBALL, 108 settings (every pair but ANY, weighting on), targets (270, 420), 5 seeds of 10,000 sevens.
+
+ONE SIMULATED SEVEN: SELECT * FROM flight WHERE setting=5 AND target=420 AND seed=1 AND seven=17
+   particle  starts at (row, col)  angle  caught at circle  final number  boxes flown  chance there
+          1         34 (7, 4)       312                 1            30         1.41         82.3%
+          2         23 (5, 3)       173                 1            22         0.99         65.9%
+          3          8 (2, 3)       304                 6            12         7.21         92.3%
+          4         15 (3, 5)       114                 4            33         4.47         56.9%
+          5         19 (4, 4)       188                 1            18         0.99         62.2%
+          6          1 (1, 1)       195                 3            32         4.12         92.4%
+          7         35 (7, 5)        54                 7            29         7.21         44.7%
+
+THE PATHS OF ITS LONGEST FLIGHTS, IN ORDER: SELECT * FROM flight_path WHERE (the same)
+   particle  step  number  boxes flown  off centre  chance   times drawn  weight  weight rank  what happened
+          3     1       4         1.39        0.27   38.9%            88    1.05           12  missed
+          3     2      34         2.22        0.29   16.6%            68    0.81           35  missed
+          3     3      30         3.61        0.01   96.5%            84    1.00           17  already taken
+          3     4      21         4.99        0.26   28.4%            71    0.85           34  missed
+          3     5      16         5.82        0.30   33.7%            90    1.07           11  missed
+          3     6      12         7.21        0.03   92.3%            77    0.92           28  CAUGHT
+          4     1      20         0.91        0.41   15.1%            95    1.13            3  missed
+          4     2      24         2.23        0.10   76.4%            83    0.99           19  missed
+          4     3      29         3.15        0.31   34.4%            93    1.11            5  missed
+          4     4      33         4.47        0.20   56.9%            91    1.08            9  CAUGHT
+          7     1       1         1.40        0.23   47.7%            86    1.02           15  missed
+          7     2       6         2.21        0.36    1.8%            72    0.86           31  missed
+          7     3       7         2.79        0.45    2.2%            92    1.10            6  missed
+          7     4      12         3.60        0.13   66.6%            77    0.92           28  already taken
+          7     5      18         5.00        0.10   73.2%            72    0.86           33  already taken
+          7     6      24         6.39        0.32   22.6%            83    0.99           19  missed
+          7     7      29         7.21        0.26   44.7%            93    1.11            5  CAUGHT
+
+CHECK: the view flight against the simulation itself, all 700,000 flights of that setting: 0 differ (47.9 seconds to read)
+HIS BINS from the view flight_path, 2,000 sevens: 0 to 10%: asked 3183, caught 3% (expected 4%); 10 to 20%: asked 3756, caught 15% (expected 16%); 20 to 30%: asked 2494, caught 28% (expected 27%); 30 to 40%: asked 3829, caught 35% (expected 37%); 40 to 50%: asked 4787, caught 46% (expected 45%); 50 to 60%: asked 2181, caught 57% (expected 55%); 60 to 70%: asked 4829, caught 64% (expected 64%); 70 to 80%: asked 2239, caught 76% (expected 76%); 80 to 90%: asked 2047, caught 81% (expected 82%); 90 to 100%: asked 1524, caught 93% (expected 93%)
+THE SIZE: this trial 77 MB {'path': 1, 'flown': 76}, 19,417 path lines; the longest flight caught at circle 51. The whole run of a game (200 targets, weighting on and off): 15 GB; zipped, the flights take 28% of that

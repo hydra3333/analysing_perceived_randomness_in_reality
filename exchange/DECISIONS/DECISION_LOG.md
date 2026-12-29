@@ -34523,3 +34523,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (sections 3 to 7, 10, 11); the reviewer had not yet been sent it.
 - Nothing is built, and no real draw was read. Next: his "blurb now".
 - Next numbers: EX_334 (Claude's); entry 1579; RAT-200; task T056.
+
+## 1579. PCF: EVERY SIMULATED FLIGHT CAN BE TOLD IN FULL, BY HIS LINK TO A PATH TABLE (29 December 2026, 20:01)
+
+- **THE OWNER:** the counts are good as statistics; he also wants, for every prediction, where it started, its vector,
+  where it was caught, and its path in order with the chance, the weighting and its rank, and whether it was captured,
+  "maybe a link to another table or view". His words are in R-062.
+- **HIS LINK MAKES IT SMALL:** the path is kept once, a flight is one character. Tried on invented draws only
+  (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/every_flight.py`): two views in plain SQL tell each flight; none of 700,000
+  differs from the simulation. About 15 GB a game, where Claude had said a terabyte.
+- **IT LIES OUTSIDE THE TREE,** because every database in a tree's `DB` goes into every backup of it.
+- Turn 14's paper is changed to match (sections 4, 5, 7, 10, 11); still not sent. Nothing is built, and no real draw
+  was read. Next: his "blurb now", and a drive with about 30 GB free when it comes to running.
+- Next numbers: EX_334 (Claude's); entry 1580; RAT-200; task T056.

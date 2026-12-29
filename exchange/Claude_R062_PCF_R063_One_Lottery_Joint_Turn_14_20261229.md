@@ -110,7 +110,7 @@ All in `exchange/CLAUDE_WEB_TOOLS/pcf_r062/`, each script with its output.
 | Is it slight all the way? | Powerball yes: a typical circle 13% wider or narrower at the start, 10% at the end. Oz Lotto 33% at the start (0.34 to 1.79 of the plain size), 15% at the end | `weighting_early_and_late.py` |
 | What does another seed change? | About 2 hits in 200 draws for a usual setting; up to 23 (Powerball) and 17 (Oz Lotto) with the vector ANY. Two seeds agree on 6.8 of the TOP seven | `five_seeds.py` |
 | Is the flight program right? | Flights written a second and a third way agree with it within chance, plain and weighted | `circles_and_radii.py`, `weighted_fields.py` |
-| Can every circle met be kept? | Yes: 4 million lines a game. Sorted by tenths of the chance, the share caught matches the chance in every bin (one setting, 20 targets) | `storing_the_intercepts.py` |
+| Can every circle met, and every flight, be kept? | Yes: 4 million counted lines a game (0.2 GB), and every flight at one character each (15 GB). Sorted by tenths of the chance, the share caught matches the chance in every bin (one setting, 20 targets) | `storing_the_intercepts.py`, `every_flight.py` |
 | What does it cost? | About 80 minutes of flying on one cloud core for both games, five seeds, weighting on and off. Not timed on Windows | `five_seeds.py` |
 
 ## 5. What was discussed, and what became of it
@@ -128,7 +128,7 @@ All in `exchange/CLAUDE_WEB_TOOLS/pcf_r062/`, each script with its output.
 | 10% steps, 10 to 100% | his first wish; then "coarser steps ... to lessen set computes" | **IN: 20, 60, 100%.** 10% steps later |
 | Centre-to-centre paths (HABIT, last two moves) | in small circles nothing is left to chance: caught dead centre each time | **SET ASIDE.** He pictures any angle, from a centre |
 | Starting anywhere inside the box | tried; works | **KEPT.** He: "starting at a centre ... seems valid" |
-| Keeping every circle met, or working it out on request | I proposed on request; he: evidence, and "good db material" | **IN: kept, counted by circle** (section 7) |
+| Keeping every circle met, or working it out on request | I proposed on request; he: evidence, and "good db material" | **IN: kept, counted by circle, and every flight told in full** (section 7) |
 | Starts from the longest absent, or an exit place's average place | mine | **KEPT** |
 | Least drawn; whole history for starts and vectors | mine; his | **IN** |
 | Wrapping or bouncing | wrapped first; bounced makes PCF more like LAST (3.1 of 7) | **IN: wrapped. LATER: bounced** |
@@ -174,12 +174,19 @@ frequency, start only and end only, and luck by arithmetic.
   how many caught by each seed, how many passed because the number was taken. Every count and ranking can be rebuilt
   from these lines alone (checked). About 4 million lines, 0.2 GB a game, for the whole run
   (`storing_the_intercepts.py`).
-- **Throw by throw,** with the random number drawn: the first and the last seven of each seed, for every setting and
-  target: about 7 million lines, 0.2 GB a game. All throws of one chosen setting, on request, in a file of its own:
-  about 4 GB. All throws of all settings would be some 36 thousand million lines, a terabyte a game: the one thing not
-  kept.
+- **And every flight, told in full** (the owner, 20:01: "detail for every prediction something like originating
+  position, vector, final capture position, path taken (maybe a link to another table or view) as (in order) [position
+  traversed (including final), probability density encountered at that position, probability weighting rank for the
+  current draw, probability weighting for the current draw ..., captured (true or false), etc]"). His link is the key.
+  The path is kept once, in a table; a flight then needs one character, the circle on its path at which it was caught.
+  Two views in plain SQL give the rest: `flight` (start, angle, final number, boxes flown, chance there) and
+  `flight_path` (each circle in order: number, boxes flown, nearness, chance, times drawn, weight, weight rank, and
+  missed, already taken or CAUGHT). No random number and no program is needed. Tried, and the same as the simulation
+  in all 700,000 flights compared (`every_flight.py`). About 15 GB a game, for every flight of every setting: a file
+  of its own, OUTSIDE the tree, since every database in `DB` goes into every backup. The counted lines above stay,
+  because counting single flights over a whole setting is slow.
 - **ANY has no shared path,** so its circles are kept as counts for each particle by tenths of the chance (asked,
-  caught), with its ten whole sevens throw by throw.
+  caught), and the first ten sevens of each seed are told in full, each with its own path.
 - **Order:** built and rehearsed here on invented draws, with planted worlds to show that it can see what it should; a
   test that later draws change nothing before them; he runs it on invented draws; then, on his GO, once on the real
   ones; I run the same here and compare.
@@ -207,8 +214,9 @@ frequency, start only and end only, and luck by arithmetic.
 ## 10. Differences from what the owner decided or was shown before
 
 1. The weighting is no longer a loop doubling the grid (276 settings): it is on, with one more run with it off.
-2. Every circle met is kept, counted (section 7), at his word: I had first proposed to work them out on request. Only
-   the single throws of all settings together are not.
+2. Every circle met is kept, counted, and every flight can be told in full (section 7), at his word: I had first
+   proposed to work them out on request. Two exceptions of mine: ANY, told in full for its first ten sevens a seed;
+   and the 15 GB file of flights lies outside the tree.
 3. 154 Powerball draws, 1244 to 1397, kept unscored in the first run, for the luckiest: new, and agreed by him
    (19:46).
 4. In R-063, his weighting switch and the five seeds: new, and agreed by him.
@@ -231,7 +239,8 @@ frequency, start only and end only, and luck by arithmetic.
 5. **Averaged chances for PCF too?** With one direction a particle, the chance of each circle can be reckoned exactly,
    given what is taken. It might steady the ranking as in R-063. I left it out to keep the first run simple.
 6. **R-063:** both edges, and the weighting in it from the start?
-7. **Is anything here more than the first run needs?** Or narrowed or lost from what he asked?
+7. **The tables and views of section 7:** is anything missing that a later analysis would want?
+8. **Is anything here more than the first run needs?** Or narrowed or lost from what he asked?
 
 **Next:** your reading; the owner's word on what you raise; a short design note; then the build, on invented draws
 only. No build, run on real draws, method, release or install is asked for or implied.

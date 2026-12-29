@@ -1846,6 +1846,16 @@ game, from which every count and ranking is rebuilt with no random number. The f
 by throw: another 0.2 GB. Every throw of one chosen setting on request: about 4 GB. Only every throw of every setting
 (a terabyte a game) is not kept. Tried on invented draws:
 `exchange/CLAUDE_WEB_TOOLS/pcf_r062/storing_the_intercepts.py`.
+**AND EVERY FLIGHT TOLD IN FULL (his, 20:01):** "good as stats. I had in mind also detail for every prediction
+something like originating position, vector, final capture position, path taken (maybe a link to another table or
+view) as (in order) [position traversed (including final), probability density encountered at that position,
+probability weighting rank for the current draw, probability weighting for the current draw (if it can be
+meaningifully displayed), captured (true or false), etc]". His link is the key: the path is kept once and a flight is
+one character, the circle at which it was caught; two views, `flight` and `flight_path`, tell the rest in plain SQL.
+Tried on invented draws, 0 of 700,000 flights differ (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/every_flight.py`). About 15
+GB a game (this replaces "a terabyte" and the separate first and last sevens above), in a file of its own OUTSIDE the
+tree: every database in `DB` goes into every backup. ANY, whose every flight has its own direction: the first ten
+sevens of each seed in full, the rest as counts.
 **When:** his word on this way of keeping them, then "blurb now"; the reviewer's turn 15; then a short design
 note and the build, on invented draws only. Status: OPEN.
 
