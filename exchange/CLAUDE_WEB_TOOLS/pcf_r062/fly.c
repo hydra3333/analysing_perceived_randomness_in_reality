@@ -44,7 +44,7 @@ void fly(int tickets, int rows, int cols, int numbers, const int *start, const i
             for (long A = way > 0 ? (long)ceil(a - 1) : (long)floor(a + 1); got < 0 && fabs((double)A - a) < far; A += way) {
                 double here = b + (A - a) * db / da;
                 long low = (long)floor(here), B[2] = {low, low + 1};
-                if (way * db < 0) { B[0] = low + 1; B[1] = low; }       /* in the order the path meets them */
+                if (db < 0) { B[0] = low + 1; B[1] = low; }     /* in the order the path meets them (corrected: entry 1572) */
                 for (int i = 0; i < 2 && got < 0; i++) {
                     double along = (A - a) * da + (B[i] - b) * db, off = fabs((B[i] - b) * da - (A - a) * db);
                     long row = flat ? B[i] : A, col = flat ? A : B[i];

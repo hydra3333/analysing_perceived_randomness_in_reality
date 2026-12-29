@@ -27,7 +27,7 @@ function draw(){S.textContent='';el('rect',{x:-.5,y:-.5,width:C,height:R,fill:'n
 function same(){run++;busy=false;taken=[];turn=0;$('hlog').textContent='';$('hgo').textContent='Fly particle 1';$('hsay').textContent='Dashed rings: the last draw, where the seven start.';draw()}
 function fresh(){past=[];for(var i=0;i<40;i++)past.push(seven());start=past[39];dirs=start.map(function(n,k){var sx=0,sy=0,w=0;for(var i=0;i<39;i++){var f=Math.pow(2,(i-38)/3),q=xy(past[i][k]);sx+=f*q[0];sy+=f*q[1];w+=f}var p=xy(n);return [p[0]-sx/w,p[1]-sy/w]});same()}
 function flight(p,v,r,e){var L=Math.hypot(v[0],v[1])||1,u=[v[0]/L,v[1]/L],flat=Math.abs(u[0])>=Math.abs(u[1]),a=flat?p[0]:p[1],b=flat?p[1]:p[0],da=flat?u[0]:u[1],db=flat?u[1]:u[0],way=da>0?1:-1,rolls=[];
- for(var i=1;i<400;i++){var A=a+way*i,here=b+(A-a)*db/da,lo=Math.floor(here),B=way*db<0?[lo+1,lo]:[lo,lo+1];
+ for(var i=1;i<400;i++){var A=a+way*i,here=b+(A-a)*db/da,lo=Math.floor(here),B=db<0?[lo+1,lo]:[lo,lo+1];
   for(var j=0;j<2;j++){var s=(A-a)*da+(B[j]-b)*db,off=Math.abs((B[j]-b)*da-(A-a)*db);if(off>=r)continue;
    var n=(flat?box(B[j],R,e):box(A,R,e))*C+(flat?box(A,C,e):box(B[j],C,e));if(taken.indexOf(n)>=0)continue;
    var c=1-off/r,ok=Math.random()<c;rolls.push({n:n,s:s,c:c,ok:ok});if(ok)return {u:u,rolls:rolls}}}

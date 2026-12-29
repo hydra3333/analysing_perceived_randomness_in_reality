@@ -34421,3 +34421,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   kept with every result, so that anything unexpected can be looked into and played again.
 - Nothing is built, and no real draw was read. Next: his word on the launch and the seeds; then the two proposals.
 - Next numbers: EX_334 (Claude's); entry 1572; RAT-200; task T056.
+
+## 1572. PCF: HIS LOOPS, COARSE STEPS FIRST; A FAULT IN CLAUDE'S TRIAL PROGRAM FOUND AND PUT RIGHT (29 December 2026)
+
+- **THE OWNER, 17:30 and 17:35:** loops, outermost first: the start method, the vector method, then the circle type
+  and the radius of the field, with "coarser steps" to begin with. His words, and where Claude puts the other
+  criteria, are in R-062.
+- **FOUND on invented draws only** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/circles_and_radii.py`): the circle type is
+  only a scale, so one coarse list of five radii serves both; 40 settings a game in a first pass; the reckoning is
+  about 40 seconds a game on one cloud core.
+- **A FAULT, Claude's:** `fly.c`, and the picture `any_angle_picture.html`, asked two circles side by side in the
+  wrong order when a particle flew left or up. Found because a second program, written apart, did not agree at the
+  largest circle (6.6 of 7). Put right; the two now agree within chance at 200,000 sevens. The figures of entry 1571
+  were made again: none moves by more than 0.1. The trials that sorted the circles by distance (entries 1568, 1569)
+  were never touched by it.
+- Nothing is built, and no real draw was read. Next: his word on the grid and the seeds; then the two proposals.
+- Next numbers: EX_334 (Claude's); entry 1573; RAT-200; task T056.

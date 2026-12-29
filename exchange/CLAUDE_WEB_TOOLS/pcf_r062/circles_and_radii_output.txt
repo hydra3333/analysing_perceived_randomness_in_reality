@@ -1,0 +1,31 @@
+FAIR INVENTED DRAWS ONLY. Powerball, 60 targets. The 20 settings by the size of the field in boxes, and how many of the TOP
+seven each shares with the setting above it, and with the largest
+   0.050 boxes =  10% of the inner circle           1.82
+   0.071 boxes =  10% of the outer circle    5.77   2.07
+   0.100 boxes =  20% of the inner circle    5.80   2.27
+   0.141 boxes =  20% of the outer circle    5.95   2.57
+   0.150 boxes =  30% of the inner circle    6.72   2.67
+   0.200 boxes =  40% of the inner circle    5.78   3.12
+   0.212 boxes =  30% of the outer circle    6.63   3.25
+   0.250 boxes =  50% of the inner circle    6.45   3.55
+   0.283 boxes =  40% of the outer circle    6.55   3.75
+   0.300 boxes =  60% of the inner circle    6.75   3.87
+   0.350 boxes =  70% of the inner circle    6.48   4.20
+   0.354 boxes =  50% of the outer circle    6.98   4.22
+   0.400 boxes =  80% of the inner circle    6.37   4.75
+   0.424 boxes =  60% of the outer circle    6.77   4.92
+   0.450 boxes =  90% of the inner circle    6.78   5.12
+   0.495 boxes =  70% of the outer circle    6.37   5.60
+   0.500 boxes = 100% of the inner circle    6.98   5.62
+   0.566 boxes =  80% of the outer circle    6.52   6.02
+   0.636 boxes =  90% of the outer circle    6.57   6.45
+   0.707 boxes = 100% of the outer circle    6.45   7.00
+Two programs written apart, fly.c and NumPy alone: the greatest difference in how often a number is in 200,000 sevens
+   0.050 boxes: 0.0042 in 20 targets and 35 numbers; chance alone gives up to about 0.005
+   0.300 boxes: 0.0043 in 20 targets and 35 numbers; chance alone gives up to about 0.005
+   0.500 boxes: 0.0036 in 20 targets and 35 numbers; chance alone gives up to about 0.005
+   0.707 boxes: 0.0046 in 20 targets and 35 numbers; chance alone gives up to about 0.005
+NumPy alone, one core here: the time
+   0.050 boxes: 0.005 seconds for 10,000 sevens; TOP shares 7.00 of 7 with fly.c's
+   0.300 boxes: 0.005 seconds for 10,000 sevens; TOP shares 7.00 of 7 with fly.c's
+   0.707 boxes: 0.005 seconds for 10,000 sevens; TOP shares 7.00 of 7 with fly.c's

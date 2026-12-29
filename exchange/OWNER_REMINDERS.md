@@ -1717,7 +1717,30 @@ went into that, same for vector)". So the output must hold, for every forecast: 
 the seven particles its exit place, its start and the draw it came from, the average place, the angle and the draws
 that went into them, and each circle its path clips with its chance; and any one simulated seven can be played again
 by its number.
-**When:** his word on this launch and on the seeds; then a proposal for each experiment goes to the reviewer. The four
+**THE LOOPS (the owner, 29 December 2026, 17:30 and 17:35):** "We choose a circle type, large or small, the same for
+all positions. the probability density radius extends linearly from 100% out to 0% to the agreed percentage of the
+circle type's radius. so for all draws in a set the circle type size is fixed and within that the probability density
+radius is chosen and also fixed ... we cild iterate for circle_type in [...] and within that for
+probabiluty_density_radius = 10% to 100%"; "I am imagining outer iterations being over methods of choosing initial
+positions and within that methods of initial vectors. Where your other criteria go (you had some) I am unclear. We may
+want to initially go with coarser steps (eg PD radii) to lessen set computes."
+**So, outermost first** (Claude's placing of the rest; to be agreed):
+1. start method: the last draw's seven; the seven most drawn in the last 25 draws (each at the exit place it last came
+   in)
+2. vector method: ONWARD, the line from the exit place's fading average place through where it is; BACK, the same line
+   the other way; OWN, the fading average of the number's own past moves; and ANY, a direction by pure chance, as the
+   control that tells whether the direction matters at all
+3. edge rule: wrapped first; bounced in a later pass
+4. circle type, inner or outer; 5. the field's radius, as a percentage of it
+- Inside each setting: the 200 target draws; in each, 10,000 simulated sevens; in each, seven particles. Each game by
+  itself. Fixed throughout: the board, the straight-line chance from 100% to 0%, the start number left alone at
+  launch, the seed. Beside them, not loops: LAST, plain frequency, blind luck.
+**Found on invented draws** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/circles_and_radii.py`): only the radius in boxes
+counts; the circle type is the scale it is read on. 70% of the outer circle is the inner circle (0.495 and 0.500 of a
+box; the TOPs share 6.98 of 7), so ONE coarse list serves both types: 10, 30, 50, 70 and 100% of the outer. 10,000
+simulated sevens take 0.005 seconds in NumPy on one cloud core. First pass: 2 starts x 4 vectors x 5 radii = 40
+settings a game.
+**When:** his word on this grid and on the seeds; then a proposal for each experiment goes to the reviewer. The four
 choices of turn 13 wait until then. Status: OPEN.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
