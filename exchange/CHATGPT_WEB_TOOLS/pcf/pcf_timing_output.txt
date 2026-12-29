@@ -1,0 +1,22 @@
+INVENTED ONLY. One process, Python 3.12.16 Linux 2.3.5
+Same invented inputs and uniform variates for both rules. 30 targets, median of 3 timings.
+Includes field, captures and ranking. Excludes input generation, checks, scoring, disk and reports.
+N=35, repeats=100, exposure: median 0.0121s for 30; projected 448 targets 0.180s
+N=35, repeats=100, closest: median 0.0088s for 30; projected 448 targets 0.132s
+  ranked sevens share 5.13/7; identical on 3/30 targets
+N=47, repeats=100, exposure: median 0.0112s for 30; projected 235 targets 0.088s
+N=47, repeats=100, closest: median 0.0098s for 30; projected 235 targets 0.077s
+  ranked sevens share 4.77/7; identical on 1/30 targets
+Both rules, both games serial projection: 0.48s per pair of histories; 999 pairs 0.13 hours. No full histories timed.
+N=35, repeats=1000, exposure: median 0.0563s for 30; projected 448 targets 0.841s
+  target 1 first and last simulated tickets in capture order: [16, 20, 10, 3, 35, 12, 22] [11, 20, 15, 2, 30, 17, 18]
+  top seven (label, inclusions): [(20, 396), (25, 394), (30, 393), (2, 374), (35, 372), (7, 329), (12, 310)]
+N=35, repeats=1000, closest: median 0.0531s for 30; projected 448 targets 0.793s
+  target 1 first and last simulated tickets in capture order: [16, 18, 9, 3, 35, 12, 20] [8, 20, 15, 2, 27, 17, 18]
+  top seven (label, inclusions): [(25, 405), (20, 353), (30, 349), (2, 348), (7, 342), (19, 334), (8, 326)]
+  ranked sevens share 5.70/7; identical on 7/30 targets
+N=47, repeats=1000, exposure: median 0.0623s for 30; projected 235 targets 0.488s
+N=47, repeats=1000, closest: median 0.0658s for 30; projected 235 targets 0.516s
+  ranked sevens share 5.27/7; identical on 1/30 targets
+Both rules, both games serial projection: 2.64s per pair of histories; 999 pairs 0.73 hours. No full histories timed.
+PASS: all simulated rows had seven distinct labels and inclusion counts reconciled.
