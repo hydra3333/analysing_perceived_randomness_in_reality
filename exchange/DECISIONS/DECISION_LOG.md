@@ -34229,3 +34229,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **ASKED OF HIM:** GO, or not, for a page of balls on the sheet to open in his browser, invented draws only. Nothing
   of it is built. No scoring, method, cut or release is authorised.
 - Next numbers: EX_334 (Claude's); entry 1557; RAT-200; task T056.
+
+## 1557. THE BALL PAGE: NOT YET; PROVING ON HIS PC IS A THOUGHT, NOT A REQUIREMENT; LINUX ON HIS PC (29 December 2026)
+
+- **THE OWNER, 13:23:** "not yet, blurb not sent yet, lets explore briefly first. proving on my 3900X is more of a
+  thought to consider each time rather than a requirement". So entry 1556's wording is softened: it is weighed each
+  time, no more. The ball page has no GO; turn 8's block has not gone to the reviewer.
+- **HIS THOUGHT, "not pushing it":** a Linux distribution (Debian) in WSL2 under `D:\DELETE_ME` for the runner's use,
+  as Claude tests on Linux. **Claude's advice: not needed now.** It would repeat what the cloud shows, and says less
+  of his Windows programs than Windows itself does; no job in hand is long enough to want his cores. To weigh again if
+  a C program would run for hours. It would then need the rulebook changed first: from inside Linux his drives appear
+  as `/mnt/g` and `/mnt/t`, which the runner's permission settings do not name. Nothing is installed.
+- Next numbers: EX_334 (Claude's); entry 1558; RAT-200; task T056.
