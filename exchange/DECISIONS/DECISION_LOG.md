@@ -34607,3 +34607,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - The outline is changed to say so, with five questions to the reviewer. Nothing is coded; his formal decision comes
   after the assessment and a short design.
 - Next numbers: EX_334 (Claude's); entry 1585; RAT-200; task T056.
+
+## 1585. R-064: THE BACKUP'S LIST TRAVELS WITH A COPY FROM PROD (29 December 2026, 22:01)
+
+- **THE OWNER:** "since QA is suposed to be like prod, the exlcude list shoudl progbaly travel with copt_from." This
+  changes his answer of 22:00 in that one case. A copy of software, or of both, from PROD's backup brings PROD's list;
+  an install still never touches it.
+- The outline says so (A1c). It means a change of `installer/copying.py`, so the installer changes too: told to him.
+- Next numbers: EX_334 (Claude's); entry 1586; RAT-200; task T056.

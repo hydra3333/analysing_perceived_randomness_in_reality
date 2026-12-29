@@ -17,8 +17,9 @@ assessment.** The two parts stand apart: either can be taken without the other. 
 
 | | Proposal | Why; the alternative |
 | :-- | :-- | :-- |
-| A1 | **Each tree has a list of its own,** `BACKUP_EXCLUDE.ini`, beside its `ENVIRONMENT.ini`; the owner's own file: no approval, never installed, never copied. No list: everything is backed up, as now | It is "whatever tree it is in" by its nature, and an edit works at once. The alternative is the sketch shown to him: one list in DEV with a part for each tree, which reaches the others only by a release |
-| A1a | **It cannot be overwritten or carried off** (his worry: "will get overwritten sooner or later"; "not installable not travel with prod into QA"). An install and a copy write and remove only files they know by name: the software under `src`, the named root files, the files the two lists of `DB` name. This file is none of them, just as `ENVIRONMENT.ini` and `REPORT_SETTINGS.ini` are not. Git ignores it, as it does those two. A test will hold it: after an install, a copy of software and a copy of both, the file is byte for byte as it was, and no release holds one | read in `installer/planner.py` and `installer/copying.py`. An example, `BACKUP_EXCLUDE.example.ini`, does travel, as for the other two |
+| A1 | **Each tree has a list of its own,** `BACKUP_EXCLUDE.ini`, beside its `ENVIRONMENT.ini`; the owner's own file: no approval, never in a release. It travels in one case only, A1c. No list: everything is backed up, as now | It is "whatever tree it is in" by its nature, and an edit works at once. The alternative is the sketch shown to him: one list in DEV with a part for each tree, which reaches the others only by a release |
+| A1a | **An install cannot overwrite it** (his worry: "will get overwritten sooner or later"; "not installable not travel with prod into QA"). An install and a copy write and remove only files they know by name: the software under `src`, the named root files, the files the two lists of `DB` name. This file is none of them, just as `ENVIRONMENT.ini` and `REPORT_SETTINGS.ini` are not. Git ignores it, as it does those two. A test will hold it: after an install the file is byte for byte as it was, and no release holds one | read in `installer/planner.py` and `installer/copying.py`. An example, `BACKUP_EXCLUDE.example.ini`, does travel, as for the other two |
+| A1c | **It travels with `Copy_From_Backup`** (the owner, 22:01, after first saying that it should not: "since QA is suposed to be like prod, the exlcude list shoudl progbaly travel with copt_from"): a copy of software, or of both, brings PROD's list and replaces the one there, and says so. If PROD's backup holds no list, the tree's own is left as it is, and that is said. A copy of data alone (into DEV or QA) does not touch it | A copy is meant to make QA what PROD is. Nothing is lost: the backup made just before the copy holds the old list. It is a change of `installer/copying.py`; the settings files still never travel |
 | A1b | **If it is ever missing, everything is backed up,** and the backup says "no list: nothing left out" | losing it costs space and time, never safety, and shows at the next backup |
 | A2 | **The form of the DB lists:** `[Folders]` and `[Files]`, a path from the tree's folder, `;` for a remark | one form to learn |
 | A3 | **Wildcards in the file's name only:** `*` any characters, `?` exactly one, capitals the same as small letters | `DB\PCF\*.sqlite` catches dated databases. Wildcards in folder names could take far more than meant |
@@ -68,8 +69,8 @@ would make every tree calculate everything again; and the backup must work in tr
 
 ## The owner's answers (29 December 2026, 22:00)
 
-1. **A list in each tree,** not installable and not travelling with a copy: A1 and A1a. "OK to individual lists as
-   long as they are not installable not travel with prod into QA ?"
+1. **A list in each tree,** not installable: A1 and A1a. "OK to individual lists as long as they are not installable
+   not travel with prod into QA ?" **Changed at 22:01: it does travel with a copy of software from PROD** (A1c).
 2. **R-054, the faster backup, at the same time:** yes.
 3. **Part B, the wildcards in the install lists:** yes.
 4. **Room:** E: has 850 GB free, so PCF's databases (about 46 GB, 23 GB once one weighting is dropped) can lie in DEV,
@@ -79,7 +80,8 @@ would make every tree calculate everything again; and the backup must work in tr
 
 ## For the reviewer
 
-1. Part A: is anything a copy or a restore needs at risk from A4 and A5? Is the protected set right, and complete?
+1. Part A: is anything a copy or a restore needs at risk from A4 and A5? Is the protected set right, and complete? And
+   A1c: the list travelling with a copy of software, and left alone where PROD's backup has none?
 2. Part A: the fingerprints and the cost as said above; is anything else worth joining to the one recalculation?
 3. Part B: B2 and B3 above all; is the project's own list rightly left as it is?
 4. One rule written twice, and tested against one table of examples: agreed?
@@ -87,6 +89,7 @@ would make every tree calculate everything again; and the backup must work in tr
 
 **Differences from what he was shown before:** a list in each tree and not one with parts (agreed 22:00); R-054 with
 it (agreed); wildcards for the install lists, after he had said installs need no change (his later question; agreed);
-new here, an example file that travels, and a test that his own list is never touched.
+new here, an example file that travels, a test that an install never touches his own list, and the list travelling
+with a copy from PROD (his, 22:01).
 
 **Next:** the reviewer's assessment; a short design with its tests; the owner's formal decision; only then code.

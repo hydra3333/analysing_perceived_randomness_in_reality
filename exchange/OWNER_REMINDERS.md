@@ -1990,4 +1990,8 @@ to include part B. E: currently has 850Gb free, I'll keep track of large files l
 install and a copy write only files they know by name, so a list of his own cannot be overwritten, no more than
 `ENVIRONMENT.ini`; a test will hold it. Missing, it leaves nothing out, and the backup says so. E: has room, so PCF's
 databases can lie in `DB\PCF`.
+**CHANGED BY HIM (22:01, entry 1585):** "since QA is suposed to be like prod, the exlcude list shoudl progbaly travel
+with copt_from." So a copy of software, or of both, from PROD's backup brings PROD's list, replaces the one there and
+says so; where PROD has none, the tree's own stays. An install still never touches it; a copy of data does not either.
+The backup made before the copy holds the old one. It changes `installer/copying.py`.
 **When:** the reviewer's assessment; then a short design with its tests; then his formal decision. Status: OPEN.
