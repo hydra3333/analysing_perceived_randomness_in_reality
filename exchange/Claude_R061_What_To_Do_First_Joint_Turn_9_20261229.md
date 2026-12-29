@@ -99,11 +99,13 @@ pass: turning and mirroring next. A pass is a reason to look on, never a finding
 **Alternatives:** only number 1 (what was agreed; it leaves the surfaces undecided); only number 2; or park it all now,
 which I would not argue with.
 
-| | Now | Park, on record | Drop |
-| :-- | :-- | :-- | :-- |
-| | blobs that go on; the one count | rolling balls and the page; surfaces c and d; counts as the surface; the stretched board; the Powerball itself; turning and mirroring; age-weighted and median arrows; circles round landings; sizes that learn; R-050 | the line through four places (turn 8, section 3), if the reviewer's arithmetic agrees; the one push as a test of its own; row f as a study |
+| Now | Park, on record | Kept on record too, but I advise against |
+| :-- | :-- | :-- |
+| blobs that go on; the one count | rolling balls and the page; surfaces a to e, counts as the surface among them; the stretched board; the Powerball itself; turning and mirroring; age-weighted and median arrows; circles round landings; sizes that learn; the reviewer's candidates A, C and D | the line through four places (turn 8, section 3), if the reviewer's arithmetic agrees; the one push as a test of its own; row f as a study |
 
-R-058 (cutting combinations) comes after, whatever happens here.
+**R-050 (learned relational geometry), the owner's favoured lead, is not part of this family** and keeps its own place
+on the list, whatever happens here: its board is learnt from the draws and not printed by us. R-058 (cutting
+combinations) comes after, whatever happens here.
 
 ## 5. Asked of the reviewer
 
