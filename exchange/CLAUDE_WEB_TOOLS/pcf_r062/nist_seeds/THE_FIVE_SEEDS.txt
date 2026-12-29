@@ -1,0 +1,17 @@
+R-062 (PCF): THE FIVE NIST SEEDS (chosen 29 December 2026, 18:20 Adelaide)
+
+The owner, 18:09: "iterating all that over our chosen NIST seeds and perhaps 4 other NIST ones that you choose from
+NIST now (and record !)". 18:10: "no need to follow old rules. tell me how and I'll grab them". 18:11: "they could even
+be old ones ... your choice".
+
+THE RULE, chosen by Claude and written down before anyone had looked at the four new values: the project's own pulse,
+and the pulses of the same minute on the next four days. NIST Randomness Beacon 2.0, field outputValue.
+
+Seed  Pulse (UTC)                 Address: https://beacon.nist.gov/beacon/2.0/pulse/time/
+1     2026-10-31T10:30:00.000Z    1793442600000   (held: exchange/EX_110_Claude/)
+2     2026-11-01T10:30:00.000Z    1793529000000
+3     2026-11-02T10:30:00.000Z    1793615400000
+4     2026-11-03T10:30:00.000Z    1793701800000
+5     2026-11-04T10:30:00.000Z    1793788200000
+
+The four files the owner fetches are kept in this folder, unchanged. No seed is dropped or swapped for its results.
