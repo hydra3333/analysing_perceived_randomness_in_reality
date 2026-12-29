@@ -1856,7 +1856,16 @@ Tried on invented draws, 0 of 700,000 flights differ (`exchange/CLAUDE_WEB_TOOLS
 GB a game (this replaces "a terabyte" and the separate first and last sevens above), in a file of its own OUTSIDE the
 tree: every database in `DB` goes into every backup. ANY, whose every flight has its own direction: the first ten
 sevens of each seed in full, the rest as counts.
-**When:** he likes it (20:15) and the block goes to the reviewer; the reviewer's turn 15; then a short design
+**HOW HE WANTS TO WORK WITH IT (29 December 2026, 20:31 to 20:37):** the database is added to at each new draw, not
+worked out afresh (an earlier forecast never changes while the method does not), and holds every level of the loops,
+from game down to flight: "I live that. We can analyse the heck out of it (DB will fit in 3900X memory) and then
+perhaps we can comment out some of the nested for's and replace them with more limited ones as we hone in to choose a
+minimum "optimal" set like an old time materials scientist testing metal alloys." For the design: each loop reads its
+values from a list that he can shorten or make finer, the lists kept with every run; new settings are added beside the
+old; every setting ever tried is counted; and a honed set is tried on draws that did not choose it (the 154 kept back,
+then new ones). Open: all 10,000 sevens a seed as full flights (15 GB a game) or the first 1,000 (1.5 GB, Claude's
+recommendation); adding to one file (recommended) or a new file each time.
+**When:** he likes it (20:15) and the block went to the reviewer (20:31); the reviewer's turn 15; then a short design
 note and the build, on invented draws only. Status: OPEN.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
