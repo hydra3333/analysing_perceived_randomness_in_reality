@@ -34262,3 +34262,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **He offered to fetch frequencies from The Lott's site (13:31): not needed;** every draw is in the project's own
   files, and a count must stop at the draw before the one forecast. Exploring only; nothing built or authorised.
 - Next numbers: EX_334 (Claude's); entry 1560; RAT-200; task T056.
+
+## 1560. CORRECTION OF ENTRY 1559: HIS THREE LANDSCAPES DIFFER WHEN EACH NUMBER HAS ITS OWN WELL (29 December 2026)
+
+- **THE OWNER** described (a) as repulsive, (b) as attractive, stronger the closer, like gravity wells, and both on
+  one map (his words in R-061). **HE IS RIGHT AND ENTRY 1559 WAS TOO WIDE:** the three are one landscape only when the
+  marks are divided out for the edges as in turn 7. With separate marks they act differently:
+  `exchange/CLAUDE_WEB_TOOLS/av_r061/separate_wells.py` and its output, invented draws only.
+- **FOR THE PAPER:** the width of a mark and the way the edges are dealt with are real choices, and the second can
+  undo the first. Claude leans to "both", hills below the average count and wells above it. Exploring only; nothing
+  built or authorised.
+- Next numbers: EX_334 (Claude's); entry 1561; RAT-200; task T056.

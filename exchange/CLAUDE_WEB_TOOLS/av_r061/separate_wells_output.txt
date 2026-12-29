@@ -1,0 +1,13 @@
+Powerball 7x5, all draws counted, no fading. A ball a quarter of a box to the right of a number: is it drawn in or pushed off?
+marks 0.25 of a box wide (numbers away from the edges, and all 35)
+  (a) all hills  drawn in: often drawn   0%, seldom drawn   0%;  all 35:   0%
+  (b) all wells  drawn in: often drawn 100%, seldom drawn 100%;  all 35: 100%
+  (c) both       drawn in: often drawn 100%, seldom drawn   2%;  all 35:  51%
+marks 0.5 of a box wide (numbers away from the edges, and all 35)
+  (a) all hills  drawn in: often drawn  50%, seldom drawn   3%;  all 35:  32%
+  (b) all wells  drawn in: often drawn  92%, seldom drawn  60%;  all 35:  73%
+  (c) both       drawn in: often drawn  66%, seldom drawn  10%;  all 35:  46%
+marks 1.0 of a box wide (numbers away from the edges, and all 35)
+  (a) all hills  drawn in: often drawn  13%, seldom drawn  44%;  all 35:  41%
+  (b) all wells  drawn in: often drawn  64%, seldom drawn  31%;  all 35:  49%
+  (c) both       drawn in: often drawn  38%, seldom drawn  20%;  all 35:  44%

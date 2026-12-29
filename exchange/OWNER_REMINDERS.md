@@ -1567,5 +1567,14 @@ likely tends toward more frequently drawn numbers seen in practise, (d) whatever
 with a pull, (a), (b) and (c) are ONE landscape at different heights above the floor, once the edges are corrected;
 every ball ends in the same place (`three_landscapes.py`, invented draws). The real choices: the often drawn LOW; the
 often drawn HIGH; and (d), no pull, which feels only how uneven the ground is and not which way up it is.
+**His types made plain, and Claude's claim corrected (the owner, 29 December 2026, 13:46):** (a) "is all positive of
+different heights, the higher the more the repulsive strength at a given distance from it centre", (b) "is all
+negative, the deeper the more the attractive strength ... (consider gravity well, the closer the stronger the
+force-type, where (a) is repulsive gravity)", and both on the same map. In THIS picture, each number its own hill or
+well, the three are DIFFERENT (`separate_wells.py`, invented draws, marks a quarter of a box wide): all hills push a
+ball off every number; all wells draw it in to every number; both draw in to the often drawn and push off the seldom
+drawn. They are one landscape only after the reviewer's division for the edges, which takes out what all numbers have
+in common. Claude leans to "both", about the average count: counts differ little, so on all hills or all wells every
+number acts nearly alike. The width of a mark is a real choice too.
 **When:** next: a page of balls on the sheet for his PC, invented draws only, IF HE GIVES GO; then one design paper by
 joint turns, a short list fixed before anything is scored; before any method and before R-058. Status: OPEN.
