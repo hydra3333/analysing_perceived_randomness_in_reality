@@ -1832,11 +1832,19 @@ knowing all prior draws."
   with the draws counted.
 **THE PAPER FOR THE REVIEWER (29 December 2026, entry 1577):**
 `exchange/Claude_R062_PCF_R063_One_Lottery_Joint_Turn_14_20261229.md`, one paper for both experiments, with every
-option talked over and what became of it; turn 13, never sent, is replaced. **New in it, for his word:** to check
-whether a lucky setting is more than lucky, 154 Powerball draws (1244 to 1397) are left unscored in the first run and
+option talked over and what became of it; turn 13, never sent, is replaced. **New in it:** to check whether a lucky setting is more than lucky, 154 Powerball draws (1244 to 1397) are left unscored in the first run and
 only a few luckiest, named beforehand, are put to them: a real lead would show there at about 2.3 usual spreads,
-against 1.3 in a year of new draws. The circles each path clips are worked out on request and not stored.
-**When:** the reviewer's turn 15; then the owner's word on the list of differences (section 10); then a short design
+against 1.3 in a year of new draws. His answers (19:46): "yes to recommended #1" (those 154 draws); "for #3yes. for #4 yes" (R-063 gets his weighting switch and the five seeds, and runs second).
+**EVERY CIRCLE MET IS KEPT (his, 19:46 and 19:48):** "is there a problem storing them ? ... it's a bit like evidence
+for a replay where the random number generator need not be consulted and perhaps that data be subject to future
+analysis (eg how many probability intercepts occurred and for bins of them how many in each bin occurred how eg yes it
+was captured or not it was not captured)"; "good db material." So: one line for each circle on each path (order,
+number, boxes flown, nearness, chance, asked, caught by each seed, passed because taken): 4 million lines, 0.2 GB a
+game, from which every count and ranking is rebuilt with no random number. The first and last seven of each seed throw
+by throw: another 0.2 GB. Every throw of one chosen setting on request: about 4 GB. Only every throw of every setting
+(a terabyte a game) is not kept. Tried on invented draws:
+`exchange/CLAUDE_WEB_TOOLS/pcf_r062/storing_the_intercepts.py`.
+**When:** his word on this way of keeping them, then "blurb now"; the reviewer's turn 15; then a short design
 note and the build, on invented draws only. Status: OPEN.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
@@ -1851,6 +1859,5 @@ reviewer's turn 12 (`693b7b37`). Found on invented draws: two thirds of the path
 wrapped matters more than the ticket rule; ranking by averaged chances is far steadier than by counts; a field one box
 wide repeats about 4 of the last draw's 7. The slight frequency weighting, the last 200 draws, LAST and the other
 controls, and the later sweep are as in R-062.
-**Now set out in** joint turn 14 (entry 1577), section 6: both edges, ranked by averaged chances; new there, for his
-word: his weighting switch and the five seeds of R-062. **When:** after R-062's first run, unless the owner says
+**Now set out in** joint turn 14 (entry 1577), section 6: both edges, ranked by averaged chances; and, agreed by him (19:46), his weighting switch and the five seeds of R-062. **When:** after R-062's first run, unless the owner says
 otherwise; he could not at first picture how it works, and was shown it. Status: OPEN.

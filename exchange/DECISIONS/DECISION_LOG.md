@@ -34509,3 +34509,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Written on Opus, Fable not being available; the reviewer is asked for extra care. Nothing is built; no real draw was
   read.
 - Next numbers: EX_334 (Claude's); entry 1578; RAT-200; task T056.
+
+## 1578. PCF: EVERY CIRCLE MET IS KEPT; THREE POINTS OF TURN 14 AGREED (29 December 2026, 19:46 and 19:48)
+
+- **THE OWNER:** yes to keeping 154 Powerball draws (1244 to 1397) unscored for the luckiest; yes to his weighting
+  switch and the five seeds in R-063; yes to R-063 running second. On the circles met: store them, as evidence for a
+  replay with no random numbers and for later analysis. His words are in R-062. The block for the reviewer is held
+  until this is clear.
+- **TRIED on invented draws only** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/storing_the_intercepts.py`): one line a
+  circle, counted over all sevens and by seed: 4 million lines, 0.2 GB a game. Rebuilt from them alone, every count is
+  the same. By tenths of the chance, the share caught matches the chance.
+- **CLAUDE'S FIRST PROPOSAL,** to work them out on request, is withdrawn. Turn 14's paper is changed to say all this
+  (sections 3 to 7, 10, 11); the reviewer had not yet been sent it.
+- Nothing is built, and no real draw was read. Next: his "blurb now".
+- Next numbers: EX_334 (Claude's); entry 1579; RAT-200; task T056.

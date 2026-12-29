@@ -90,10 +90,10 @@ stays the five seeds together. What might then tell lucky from real, cheapest fi
 3. **Does the same setting stand out in the other game?** Side by side, never pooled.
 4. **What does luck alone give the best of so many?** The same grid on fair invented histories. By arithmetic, the
    best of 138 unrelated settings lies about 2.6 usual spreads up: about 316 hits (Powerball) and 241 (Oz Lotto).
-5. **Powerball targets 1244 to 1397: 154 draws PCF would not have scored,** with 100 or more before each. I propose to
-   leave them unscored in the first run and to put only a few luckiest, named beforehand, to them. They are not unseen
-   by the project, and Oz Lotto has none to spare; but a real lead of that size would show there at about 2.3 usual
-   spreads.
+5. **Powerball targets 1244 to 1397: 154 draws PCF would not have scored,** with 100 or more before each. Agreed by
+   him: they are left unscored in the first run, and only a few luckiest, named beforehand, are put to them. They are
+   not unseen by the project, and Oz Lotto has none to spare; but a real lead of that size would show there at about
+   2.3 usual spreads.
 6. **New draws, the list written down first.** The cleanest and the slowest: a year of them shows a real lead of that
    size at only about 1.3 usual spreads.
 
@@ -110,6 +110,7 @@ All in `exchange/CLAUDE_WEB_TOOLS/pcf_r062/`, each script with its output.
 | Is it slight all the way? | Powerball yes: a typical circle 13% wider or narrower at the start, 10% at the end. Oz Lotto 33% at the start (0.34 to 1.79 of the plain size), 15% at the end | `weighting_early_and_late.py` |
 | What does another seed change? | About 2 hits in 200 draws for a usual setting; up to 23 (Powerball) and 17 (Oz Lotto) with the vector ANY. Two seeds agree on 6.8 of the TOP seven | `five_seeds.py` |
 | Is the flight program right? | Flights written a second and a third way agree with it within chance, plain and weighted | `circles_and_radii.py`, `weighted_fields.py` |
+| Can every circle met be kept? | Yes: 4 million lines a game. Sorted by tenths of the chance, the share caught matches the chance in every bin (one setting, 20 targets) | `storing_the_intercepts.py` |
 | What does it cost? | About 80 minutes of flying on one cloud core for both games, five seeds, weighting on and off. Not timed on Windows | `five_seeds.py` |
 
 ## 5. What was discussed, and what became of it
@@ -127,6 +128,7 @@ All in `exchange/CLAUDE_WEB_TOOLS/pcf_r062/`, each script with its output.
 | 10% steps, 10 to 100% | his first wish; then "coarser steps ... to lessen set computes" | **IN: 20, 60, 100%.** 10% steps later |
 | Centre-to-centre paths (HABIT, last two moves) | in small circles nothing is left to chance: caught dead centre each time | **SET ASIDE.** He pictures any angle, from a centre |
 | Starting anywhere inside the box | tried; works | **KEPT.** He: "starting at a centre ... seems valid" |
+| Keeping every circle met, or working it out on request | I proposed on request; he: evidence, and "good db material" | **IN: kept, counted by circle** (section 7) |
 | Starts from the longest absent, or an exit place's average place | mine | **KEPT** |
 | Least drawn; whole history for starts and vectors | mine; his | **IN** |
 | Wrapping or bouncing | wrapped first; bounced makes PCF more like LAST (3.1 of 7) | **IN: wrapped. LATER: bounced** |
@@ -150,9 +152,9 @@ frequency, start only and end only, and luck by arithmetic.
   then share 6.8 to 6.9 of 7, not 6.0 to 6.3. Counts, first and last sevens stay beside it.
 - **The controls tell things apart** in planted worlds: a path shows as a gain ABOVE start only, not as a gain by
   itself.
-- **My proposal, new to him:** the same weighting switch (tickets x times drawn / times expected), and the same five
+- **Agreed by the owner since:** the same weighting switch (tickets x times drawn / times expected), and the same five
   seeds, so that the two experiments can be set side by side.
-- **When:** after R-062's first run, unless he says otherwise.
+- **When:** after R-062's first run (agreed by him).
 
 ## 7. Where they run and what they leave (you agreed the outline in turn 12)
 
@@ -163,8 +165,21 @@ frequency, start only and end only, and luck by arithmetic.
   new direction each seven, is not yet written or timed that way. The C program stays here as the independent check.
 - **Written:** one SQLite a game and a short text report. For each target and pair: the seven starts, the draws they
   came from, exit places and angles. For each setting and target: every number's count and rank over the five seeds.
-  For each seed: TOP, WORST and hits. The circles a path clips, with their chances, and any one simulated seven are
-  worked out again on request from the recipe, exactly, and not stored.
+  For each seed: TOP, WORST and hits.
+- **And every circle met, kept as evidence** (the owner, 19:46: "a bit like evidence for a replay where the random
+  number generator need not be consulted and perhaps that data be subject to future analysis (eg how many probability
+  intercepts occurred and for bins of them how many in each bin occurred how eg yes it was captured or not it was not
+  captured)"). With one direction a particle, all its sevens fly the same path, so ONE line a circle holds everything
+  counted there: its number, its order on the path, boxes flown, how near the centre, the chance, how many were asked,
+  how many caught by each seed, how many passed because the number was taken. Every count and ranking can be rebuilt
+  from these lines alone (checked). About 4 million lines, 0.2 GB a game, for the whole run
+  (`storing_the_intercepts.py`).
+- **Throw by throw,** with the random number drawn: the first and the last seven of each seed, for every setting and
+  target: about 7 million lines, 0.2 GB a game. All throws of one chosen setting, on request, in a file of its own:
+  about 4 GB. All throws of all settings would be some 36 thousand million lines, a terabyte a game: the one thing not
+  kept.
+- **ANY has no shared path,** so its circles are kept as counts for each particle by tenths of the chance (asked,
+  caught), with its ten whole sevens throw by throw.
 - **Order:** built and rehearsed here on invented draws, with planted worlds to show that it can see what it should; a
   test that later draws change nothing before them; he runs it on invented draws; then, on his GO, once on the real
   ones; I run the same here and compare.
@@ -192,10 +207,12 @@ frequency, start only and end only, and luck by arithmetic.
 ## 10. Differences from what the owner decided or was shown before
 
 1. The weighting is no longer a loop doubling the grid (276 settings): it is on, with one more run with it off.
-2. The circles each path clips are worked out on request and not stored, though I had told him they would be held.
-3. New: 154 Powerball draws, 1244 to 1397, kept unscored in the first run, for the luckiest.
-4. New: in R-063, his weighting switch and the five seeds.
-5. New: R-063 runs after R-062's first run.
+2. Every circle met is kept, counted (section 7), at his word: I had first proposed to work them out on request. Only
+   the single throws of all settings together are not.
+3. 154 Powerball draws, 1244 to 1397, kept unscored in the first run, for the luckiest: new, and agreed by him
+   (19:46).
+4. In R-063, his weighting switch and the five seeds: new, and agreed by him.
+5. R-063 runs after R-062's first run: agreed by him.
 6. Coarse steps of 20, 60 and 100% come before his 10% steps; wrapped comes before bounced. Both as he agreed in talk.
 
 ## 11. Where I should most like your eye
@@ -206,7 +223,8 @@ frequency, start only and end only, and luck by arithmetic.
    absent; the final ranking, a coin from the seed's stream, the same for all settings of that target.
 3. **A number not drawn yet** (possible early in Oz Lotto): its circle is nought, so it cannot be caught; as a LEAST
    start it has no exit place. I propose to leave the circle at nought, count how often it happens, and give it the
-   exit place of its turn in the launch order.
+   exit place of its turn in the launch order. Likewise OWN has no direction when a number has not come before (2 of
+   378 launches tried in Oz Lotto): I propose ONWARD's direction for it, and to count those too.
 4. **Section 3:** is that the right order of checks for the luckiest? Is keeping 1244 to 1397 back worth it, given
    that the forecasts of the 200 draws use those draws as history? I would replay the whole selection on fair
    histories to be sure.
@@ -215,5 +233,5 @@ frequency, start only and end only, and luck by arithmetic.
 6. **R-063:** both edges, and the weighting in it from the start?
 7. **Is anything here more than the first run needs?** Or narrowed or lost from what he asked?
 
-**Next:** your reading; the owner's word on section 10; a short design note; then the build, on invented draws only.
-No build, run on real draws, method, release or install is asked for or implied.
+**Next:** your reading; the owner's word on what you raise; a short design note; then the build, on invented draws
+only. No build, run on real draws, method, release or install is asked for or implied.

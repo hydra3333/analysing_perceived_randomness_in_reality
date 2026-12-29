@@ -1,0 +1,34 @@
+FAIR INVENTED DRAWS ONLY. 50,000 sevens a target (five seeds of 10,000), weighting on.
+AN EXAMPLE: POWERBALL, one target, start LAST, ONWARD, outer 60%. The third particle, from number 8:
+   order  number  boxes flown  chance    asked   caught   passed (taken)
+       1       4         1.39   38.9%   49,693   19,494      307
+       2      34         2.22   16.6%   30,464    5,111       42
+       3      30         3.61   96.5%    4,507    4,351   20,888
+       4      21         4.99   28.4%   18,846    5,401    2,198
+       5      16         5.82   33.7%   15,643    5,267        0
+       6      12         7.21   92.3%   10,376    9,569        0
+       7       8         8.60   47.4%      807      403        0
+       8       3         9.43   24.5%      404       95        0
+       9      34        10.82   86.9%      307      254        2
+   checked against fly.c: the largest difference in how often a number is caught is 2.1 standard errors, of 35
+   every number's count, and so the ranking, rebuilt from the kept lines alone, with no random number: the same
+HIS BINS, from the kept lines alone (the same setting, 20 targets): chance at the point of nearest approach; asked; caught; not
+     0 to  10%  asked 1,465,976  caught    68,006  not 1,397,970   caught   4.6%, expected   4.6%
+    10 to  20%  asked 1,090,936  caught   165,816  not   925,120   caught  15.2%, expected  15.2%
+    20 to  30%  asked 1,708,747  caught   439,185  not 1,269,562   caught  25.7%, expected  25.7%
+    30 to  40%  asked 1,005,243  caught   351,580  not   653,663   caught  35.0%, expected  34.9%
+    40 to  50%  asked 1,586,712  caught   734,945  not   851,767   caught  46.3%, expected  46.3%
+    50 to  60%  asked 1,402,074  caught   773,232  not   628,842   caught  55.1%, expected  55.1%
+    60 to  70%  asked 1,272,618  caught   827,290  not   445,328   caught  65.0%, expected  65.0%
+    70 to  80%  asked 1,342,500  caught 1,009,706  not   332,794   caught  75.2%, expected  75.2%
+    80 to  90%  asked 1,506,722  caught 1,275,916  not   230,806   caught  84.7%, expected  84.6%
+    90 to 100%  asked 1,426,969  caught 1,354,324  not    72,645   caught  94.9%, expected  94.9%
+THE SIZE, from three targets of every pair and circle, weighting on:
+   POWERBALL: 12 circles a path are reached at least once in 50,000; 56 bytes a line; 0 of 378 launches had no direction of their own to go by. The whole run (200 targets, on and off): 4 million lines, 0.2 GB
+      every single throw instead: 19 thousand million captures, 1.9 circles asked for each: 36 thousand million lines, about 1 million million bytes at 30 a line
+      every throw of ten whole sevens for each setting and target (the first and the last of each seed): 7 million lines, about 0.2 GB
+      every throw of ONE setting, all 200 targets: 131 million lines, about 4 GB
+   OZLOTTO: 11 circles a path are reached at least once in 50,000; 56 bytes a line; 2 of 378 launches had no direction of their own to go by. The whole run (200 targets, on and off): 3 million lines, 0.2 GB
+      every single throw instead: 19 thousand million captures, 1.9 circles asked for each: 37 thousand million lines, about 1 million million bytes at 30 a line
+      every throw of ten whole sevens for each setting and target (the first and the last of each seed): 7 million lines, about 0.2 GB
+      every throw of ONE setting, all 200 targets: 133 million lines, about 4 GB
