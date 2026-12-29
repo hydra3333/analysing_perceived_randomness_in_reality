@@ -1,0 +1,26 @@
+R-064, 30 December 2026: the affected tests on the code corrected after the reviewer's reading (run_the_tests_again.sh), in the cloud, on invented trees.
+db_delivery: Ran 44 tests in 18.167s OK
+release: Ran 69 tests in 19.815s OK
+db_lists: Ran 33 tests in 0.067s OK
+tree_commands: Ran 24 tests in 3.056s OK
+command_start: Ran 5 tests in 0.091s OK
+backup_exclude: Ran 29 tests in 9.121s OK
+game_definitions: Ran 14 tests in 0.891s OK
+identity: Ran 25 tests in 0.072s OK
+installed_record: Ran 5 tests in 0.056s OK
+method_status: Ran 23 tests in 0.233s OK (skipped=1)
+compare_science: Ran 63 tests in 36.422s OK
+job_under_lock: Ran 5 tests in 2.173s OK
+job: Ran 42 tests in 71.279s OK
+job_workers: Ran 27 tests in 49.633s OK (skipped=1)
+look_first: Ran 10 tests in 11.936s OK
+file_form: Ran 13 tests in 3.348s OK
+db_documents: Ran 19 tests in 4.634s OK
+file_form_utf8: Ran 19 tests in 1.070s OK
+ov1_workers: Ran 10 tests in 25.671s OK
+fair_law_workers: Ran 13 tests in 42.945s OK
+worker_placement: Ran 29 tests in 31.151s OK (skipped=2)
+
+real	2m56.470s
+user	5m3.974s
+sys	0m12.674s

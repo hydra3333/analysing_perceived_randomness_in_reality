@@ -109,13 +109,19 @@ def files_to_back_up(tree_root: Path, before_change: bool = False) -> Selection:
     return select(tree_root, sorted(found), before_change)
 
 
-def make_backup(settings: TreeSettings, why: str, moment, before_change: bool = False) -> Path:
+def not_made(settings: TreeSettings, fault: BaseException) -> BackupFailed:
+    """The refusal that says which backup was not made, and why."""
+    return BackupFailed(f'the backup of the {settings.role} tree into {settings.backup_root} was not made: '
+                        f'{type(fault).__name__}: {fault}')
+
+
+def make_backup(settings: TreeSettings, why: str, moment, selection: Selection | None = None) -> Path:
     """Make a backup of a tree now.
 
     settings: the tree's settings (its folder, and its backup folder, which is made if it does not exist).
     why: a few words for the file's name, for example 'after job' or 'before install'.
     moment: the present time on the PC's clock, for the file's name.
-    before_change: as files_to_back_up takes it.
+    selection: what goes in, as files_to_back_up gave it; None: worked out here, as for a backup not before a change.
     Returns the backup's path, for example D:\\a_p_r_i_r_backups\\PROD\\PROD_I5-4670_20261215_203000_after_job.zip.
     Raises BackupFailed if the backup folder cannot be made, a folder or a file of the tree cannot be read or
     the ZIP cannot be written; what was begun is removed, so that no half backup is left looking like a whole
@@ -133,7 +139,7 @@ def make_backup(settings: TreeSettings, why: str, moment, before_change: bool = 
         unfinished = path.with_name(f'{path.name}.{os.getpid()}{UNFINISHED_SUFFIX}')
         try:
             with zipfile.ZipFile(unfinished, 'x', compression=ZIP_METHOD, compresslevel=ZIP_LEVEL) as archive:
-                for relative in files_to_back_up(tree_root, before_change).going_in:
+                for relative in (selection or files_to_back_up(tree_root)).going_in:
                     archive.write(tree_root / relative, relative)
             path = put_in_place(unfinished, path)
         except BaseException:
@@ -141,8 +147,7 @@ def make_backup(settings: TreeSettings, why: str, moment, before_change: bool = 
                 unfinished.unlink()
             raise
     except (OSError, zipfile.BadZipFile, ValueError) as fault:
-        raise BackupFailed(f'the backup of the {settings.role} tree into {folder} was not made: '
-                           f'{type(fault).__name__}: {fault}') from None
+        raise not_made(settings, fault) from None
     return path
 
 
@@ -150,30 +155,28 @@ def backup_with_words(settings: TreeSettings, why: str, moment, say, backup=None
                       note: str = '', made: str = '') -> Path:
     """Make a backup and say so: never a silent wait (the owner, decision log entry 1466).
 
-    settings, why, moment, before_change: as make_backup takes them.  say: prints one line.  backup: None for that
-    function (the tests give others; before_change is handed on only when it is True).  note: a sentence to add to the
-    first line.  made: the words before the backup's path when it is done; for example 'Backup made: '.
+    settings, why, moment: as make_backup takes them.  say: prints one line.  backup: None for that function (the tests
+    give others).  before_change: as files_to_back_up takes it.  note: a sentence to add to the first line.  made: the
+    words before the backup's path when it is done; for example 'Backup made: '.
     Says how much there is and what the owner's list leaves out; then, every WORDS_SECONDS, how much of the ZIP is
     written; then the backup's path and how long it took. Returns the path. Raises BackupFailed, as the backup does.
-    The words are only words: if the sizes cannot be read, less is said, and the backup itself decides whether it can
-    be made.
+    What goes in is worked out once, and the same selection is said and written: a list changed or read otherwise a
+    moment later can never leave out more than was said.
     """
     role, folder, started, ended = settings.role, settings.backup_root, time.monotonic(), threading.Event()
     unfinished = f'*.{os.getpid()}{UNFINISHED_SUFFIX}'                  # the name the backup being made has meanwhile
-    what, left_out = '', ()
     try:
         selection = files_to_back_up(settings.tree_root, before_change)
-        databases = [path for path in selection.going_in
-                     if path.lower().startswith(f'{DB_FOLDER}/') and path.lower().endswith(DATABASE_ENDING)]
-        what = (f': {len(selection.going_in):,} files, '
-                f'{size_of(settings.tree_root, selection.going_in) / MEGABYTE:,.0f} MB before compression'
-                + (f', of which {len(databases)} database(s) in DB are '
-                   f'{size_of(settings.tree_root, databases) / MEGABYTE:,.0f} MB' if databases else ''))
-        left_out = selection.words
-    except OSError:
-        pass                                # the backup, which lists the tree again, says what is wrong
-    say(f'Making the backup of the {role} tree{what}.{f" {note}" if note else ""}')
-    for line in left_out:
+    except OSError as fault:
+        raise not_made(settings, fault) from None
+    databases = [path for path in selection.going_in
+                 if path.lower().startswith(f'{DB_FOLDER}/') and path.lower().endswith(DATABASE_ENDING)]
+    say(f'Making the backup of the {role} tree: {len(selection.going_in):,} files, '
+        f'{size_of(settings.tree_root, selection.going_in) / MEGABYTE:,.0f} MB before compression'
+        + (f', of which {len(databases)} database(s) in DB are '
+           f'{size_of(settings.tree_root, databases) / MEGABYTE:,.0f} MB' if databases else '')
+        + f'.{f" {note}" if note else ""}')
+    for line in selection.words:
         say(line)
 
     def say_how_far() -> None:
@@ -189,7 +192,7 @@ def backup_with_words(settings: TreeSettings, why: str, moment, say, backup=None
     words = threading.Thread(target=say_how_far, daemon=True)
     try:
         words.start()
-        path = (backup or make_backup)(settings, why, moment, *((True,) if before_change else ()))
+        path = (backup or make_backup)(settings, why, moment, selection)
     finally:                                # whatever ended it, Ctrl+C too: no word of it comes after this
         ended.set()
         if words.ident is not None:         # None: a Ctrl+C came before it had started

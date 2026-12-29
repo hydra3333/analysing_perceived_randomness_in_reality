@@ -323,7 +323,7 @@ class JobSeriesTests(fx.JobCase):
         fx.write_results(tree, GAME, fx.LAST_AT_START + 5, version=3)
         calls = []
 
-        def backup(settings, why, moment):
+        def backup(settings, why, moment, selection):
             calls.append(why)
         with Planted(dies_in_a_worker):
             code, said = fx.run_job(tree, backup=backup)

@@ -4,11 +4,20 @@ noticed backup_exclude.py | before_change or installed is None or small in insta
 noticed backup_exclude.py | before_change or installed is None or small in installed or small in A -> before_change or installed is None or small in ins
 noticed backup_exclude.py | matches(pattern, database_of(name) or name) -> matches(pattern, name)
 noticed backup_exclude.py | if not can_be_left_out(path) or (kind == FILE and len(parts) == 1): -> if False:
-noticed backup_exclude.py | kind = SECTIONS.get(written[1:-1].strip().lower()) -> kind = SECTIONS.get(written[1:-1].strip().lower(),
+noticed backup_exclude.py | kind = SECTIONS.get(written[1:-1].strip().lower()) if -> kind = SECTIONS.get(written[1:-1].strip().lower(),
 noticed backup_exclude.py | re.escape(character) -> character
 noticed backup_exclude.py | path.startswith(entry.path + '/') -> path.startswith(entry.path)
-noticed backup.py | *((True,) if before_change else ()) -> 
-noticed backup.py | files_to_back_up(tree_root, before_change).going_in -> files_to_back_up(tree_root).going_in
+noticed backup.py | (settings, why, moment, selection) -> (settings, why, moment)
+noticed backup.py |         selection = files_to_back_up(settings.tree_root, before_change ->         selection = files_to_back_up(settings.tree
+noticed backup_exclude.py |         if written.startswith('['): ->         if written.startswith('[') and written.end
+noticed backup_exclude.py | .removesuffix('/').lower() -> .rstrip('/').lower()
+noticed backup_exclude.py | and parts[2] in GAMES -> 
+noticed backup_exclude.py | , object_pairs_hook=each_name_once -> 
+noticed backup_exclude.py | set(record) != RECORD_KEYS or record['format'] != RECORD_FORM -> False
+noticed backup_exclude.py | not all(                 SHA256_FORM.fullmatch(digest) for _, digest i -> False
+noticed backup_exclude.py | any(part in ('', '.', '..') for path, _ in files for part in path.spli -> False
+noticed copying.py | if planner.differing(staged, target.folder, [EXCLUDE_LIST_NAME]): -> if False:
+noticed db_lists.py | if name.lower() != CACHE_FOLDER) -> if name != CACHE_FOLDER)
 noticed receiver.py | before_change=True, -> 
 noticed receiver.py | SETTINGS_FILE_NAME, EXCLUDE_LIST_NAME, ENV -> SETTINGS_FILE_NAME, ENV
 noticed receiver.py | if target.fresh and (Path(source_tree) / name).is_file() -> if target.fresh

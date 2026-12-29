@@ -52,11 +52,14 @@ COMMENT_STARTS = (';', '#')
 # The folder of a tree whose files can be left out, and the parts of a report's path: results/research/<GAME>/reports.
 DB_FOLDER = 'db'
 REPORTS_START, REPORTS_FOLDER = ('results', 'research'), 'reports'
+GAMES = ('powerball', 'ozlotto')
 # A database's ending, and those SQLite adds to its name for its companion files.
 DATABASE_ENDING = '.sqlite'
 COMPANION_ENDINGS = ('-journal', '-wal', '-shm')
 # What an install or a copy brought into DB, as installer/db_delivery.py records it (a test holds the two together).
 INSTALLED_RECORD = Path('records') / 'INSTALLED_DB.json'
+RECORD_FORM, RECORD_KEYS = 'INSTALLED-DB-1', {'format', 'project', 'owner'}
+SHA256_FORM = re.compile(r'[0-9a-f]{64}')
 # The two install lists, which lie at the top of DB (deploy/db_lists.py). What is not committed of them is nowhere else.
 ALWAYS_IN = ('db/db_install_project.ini', 'db/db_install_owner.ini')
 MEGABYTE = 1024 ** 2
@@ -107,14 +110,15 @@ def can_be_left_out(path: str) -> bool:
     """Whether a path (small letters, forward slashes) lies where the list has a say: in DB, or in a game's reports.
     A folder's own path counts: 'db' and 'results/research/powerball/reports' are such places."""
     parts = tuple(path.split('/'))
-    return parts[0] == DB_FOLDER or (parts[:2] == REPORTS_START and len(parts) > 3 and parts[3] == REPORTS_FOLDER)
+    return parts[0] == DB_FOLDER or (parts[:2] == REPORTS_START and len(parts) > 3 and parts[2] in GAMES
+                                     and parts[3] == REPORTS_FOLDER)
 
 
 def entry_path(written: str, kind: str) -> tuple:
     """Bring one line to a path from the tree's folder, or say why it cannot be used.
 
     Returns (path, None), for example ('db/av_*.sqlite', None), or (None, why)."""
-    path = written.replace('\\', '/').rstrip('/').lower()
+    path = written.replace('\\', '/').removesuffix('/').lower()
     parts = path.split('/')
     if path.startswith('/') or ':' in path:
         return None, 'a path is from the tree\'s folder, not from a drive or its root'
@@ -131,17 +135,19 @@ def read_list(text: str) -> tuple:
     """Read the list's lines.
 
     Returns (entries, faults): for example ([Entry(4, 'file', 'DB\\AV_*.sqlite', 'db/av_*.sqlite')], ['line 7,
-    "C:\\x": a path is from the tree's folder, not from a drive or its root']). A line under a section that is neither
-    of the two is a fault, never taken for one of the section before."""
+    "C:\\x": a path is from the tree's folder, not from a drive or its root']). A line that begins with [
+    can only be a heading; under one that is not whole, or neither of the two, every line is a fault, never taken for
+    one of the section before."""
     entries, faults, kind = [], [], None
     for line_number, line in enumerate(text.splitlines(), 1):
         written = line.strip()
         if not written or written.startswith(COMMENT_STARTS):
             continue
-        if written.startswith('[') and written.endswith(']'):
-            kind = SECTIONS.get(written[1:-1].strip().lower())
+        if written.startswith('['):
+            kind = SECTIONS.get(written[1:-1].strip().lower()) if written.endswith(']') else None
             if kind is None:
-                faults.append(f'line {line_number}, "{written}": the two sections are [Folders] and [Files]')
+                faults.append(f'line {line_number}, "{written}": the two headings are [Folders] and [Files], each '
+                              f'alone on its line')
             continue
         path, why = entry_path(written, kind) if kind else (None, 'it stands under neither [Folders] nor [Files]')
         if why:
@@ -163,14 +169,29 @@ def list_of(tree_root: Path) -> tuple:
     return read_list(text)
 
 
+def each_name_once(pairs: list) -> dict:
+    """A JSON object as a dict, for json.loads. Refuses (ValueError) one that gives a name twice, of which a dict would
+    keep the last without a word."""
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError('it gives one name twice')
+    return dict(pairs)
+
+
 def installed_files(tree_root: Path) -> set | None:
     """What the tree's record says an install or a copy brought into DB, as paths from the tree's folder in small
     letters, for example {'db/db_build.bat'}; an empty set if there is no record (a copy then brings nothing of DB);
-    None if the record is there and cannot be made out."""
+    None if the record is there and cannot be made out: its files must be named as installer/db_delivery.py writes them,
+    or a damaged record could pass for one that names nothing."""
     try:
-        record = json.loads((Path(tree_root) / INSTALLED_RECORD).read_bytes())
-        return {f'{DB_FOLDER}/{path.lower()}' for section in ('project', 'owner')
-                for path in (record[section] or {'files': {}})['files']}
+        record = json.loads((Path(tree_root) / INSTALLED_RECORD).read_bytes(), object_pairs_hook=each_name_once)
+        if set(record) != RECORD_KEYS or record['format'] != RECORD_FORM:
+            return None
+        sections = [record[whose] for whose in ('project', 'owner') if whose == 'owner' or record[whose] is not None]
+        files = [item for section in sections for item in section['files'].items()]
+        if any(part in ('', '.', '..') for path, _ in files for part in path.split('/')) or not all(
+                SHA256_FORM.fullmatch(digest) for _, digest in files):
+            return None
+        return {f'{DB_FOLDER}/{path.lower()}' for path, _ in files}
     except FileNotFoundError:
         return set()
     except (OSError, ValueError, KeyError, TypeError, AttributeError):

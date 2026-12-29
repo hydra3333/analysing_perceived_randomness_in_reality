@@ -338,7 +338,7 @@ def never_the_real_updater(tree_root, game_id) -> None:
     raise AssertionError('a test job tried to fetch results without a stand-in for the updater')
 
 
-def backup_left_out(settings, why, moment) -> Path:
+def backup_left_out(settings, why, moment, selection) -> Path:
     """What a test job is given in place of the backup at its end, unless the test is about the backup: nothing
     is written, so that tests stay quick and a tree's files are only what the job itself made."""
     return Path('(no backup is made in this test)')

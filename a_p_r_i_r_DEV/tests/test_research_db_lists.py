@@ -149,6 +149,13 @@ class ARefusedEntry(InventedTree):
             self.assertEqual((len(reading.faults), reading.files), (1, ()))
             self.assertIn(words, reading.faults[0])
 
+    def test_pythons_cache_folder_is_passed_over_in_any_case_below_a_folder_of_either_list(self):
+        self.put(*PROJECT_FILES, 'Kit/__PYCACHE__/notes.sql', 'Kit/sibling.sql', 'system/__PyCache__/theirs.sql')
+        self.write_list(PROJECT, PROJECT_TEXT)
+        self.write_list(OWNER, '[Folders]\nKit\n')
+        project, owner = db_lists.read_both(self.tree)
+        self.assertEqual((owner.files, set(project.files) - {PROJECT}), (('Kit/sibling.sql',), set(PROJECT_FILES)))
+
     def test_an_entry_that_is_another_again_apart_from_case_and_slashes_is_a_fault(self):
         self.put('tools/x.py')
         reading = self.owner_reading('[Files]\ntools/x.py\nTOOLS\\X.py\n')

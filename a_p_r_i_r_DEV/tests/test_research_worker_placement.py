@@ -403,7 +403,7 @@ class InTheJobs(InterruptsRestored, fx.JobCase):
         InterruptsRestored.tearDown(self)
         fx.JobCase.tearDown(self)
 
-    def backup(self, settings, why, moment):
+    def backup(self, settings, why, moment, selection):
         self.backups.append(why)
         return Path('(no backup)')
 

@@ -292,7 +292,7 @@ def files_of_entry(db_folder: Path, entry: Entry) -> tuple:
     found = []
     try:
         for current, folders, names in os.walk(place, onerror=_fail):
-            folders[:] = sorted(name for name in folders if name != CACHE_FOLDER)
+            folders[:] = sorted(name for name in folders if name.lower() != CACHE_FOLDER)    # in any case, as Windows
             relative = Path(current).relative_to(db_folder).as_posix()
             for name in folders + sorted(names):
                 if file_form.is_link(Path(current) / name):

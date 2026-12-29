@@ -742,6 +742,8 @@ def carry_out_copy(staged: Path, zip_name: str, folder: Path, scope: str, older:
             installed_record.write_record(target.folder, record)
             if takes_the_backup_list(staged, target, scope):
                 planner.copy_file(staged, target.folder, EXCLUDE_LIST_NAME)
+                if planner.differing(staged, target.folder, [EXCLUDE_LIST_NAME]):
+                    raise receiver.Failed(f'after the copy {EXCLUDE_LIST_NAME} differs from the backup\'s')
             db_delivery.apply_plan(now.database, target.folder)
             receiver.finish_database(now.database, target.folder)
         if scope in (DATA, BOTH):

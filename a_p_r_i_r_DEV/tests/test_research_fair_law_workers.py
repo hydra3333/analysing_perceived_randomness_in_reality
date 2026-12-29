@@ -366,7 +366,7 @@ class JobWalksTests(fx.JobCase):
         shutil.copytree(pristine, tree)
         calls = []
 
-        def backup(settings, why, moment):
+        def backup(settings, why, moment, selection):
             calls.append(why)
         with Planted(dies_in_a_worker):
             code, said = fx.run_job(tree, backup=backup)

@@ -181,7 +181,7 @@ def recorder():
     """A stand-in for the backup at the job's end that notes each call."""
     calls = []
 
-    def backup(settings, why, moment):
+    def backup(settings, why, moment, selection):
         calls.append(why)
         return Path('(no backup is made in this test)')
     return backup, calls
@@ -697,7 +697,7 @@ class LateStopAndLockTests(fx.JobCase):
     def test_a_stop_during_the_backup_says_what_was_done(self):
         tree = self.tree(variants=('TOY_A_V1',))
 
-        def backup(settings, why, moment):
+        def backup(settings, why, moment, selection):
             raise KeyboardInterrupt
         code, said = fx.run_job(tree, backup=backup)
         self.assertEqual(code, research_job.EXIT_STOPPED_BY_OWNER)
@@ -707,7 +707,7 @@ class LateStopAndLockTests(fx.JobCase):
     def test_a_stop_in_the_closing_lines_after_a_failed_backup_says_it_was_not_made(self):
         tree = self.tree(variants=('TOY_A_V1',))
 
-        def backup(settings, why, moment):
+        def backup(settings, why, moment, selection):
             raise RuntimeError('planted: the backup folder is full')
         stopped, said = [], []
 

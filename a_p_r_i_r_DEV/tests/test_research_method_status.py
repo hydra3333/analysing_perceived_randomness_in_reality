@@ -53,7 +53,7 @@ class StatusCase(fx.JobCase):
         """Run one command in the tree. Returns (exit code, the lines it said)."""
         said = []
 
-        def backup(settings, why, moment):
+        def backup(settings, why, moment, selection):
             """Record the backup asked for; write nothing."""
             self.backups.append(why)
             return Path(f'(a backup {why})')

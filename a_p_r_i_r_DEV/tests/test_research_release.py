@@ -465,7 +465,7 @@ class InstallingARelease(ReleaseCase):
         (folder / 'DB' / 'DB_POWERBALL_d1_20261225_000000000.sqlite').write_bytes(b'x' * 3 * MEGABYTE)
         target, moment, said = receiver.find_target(folder), MOMENT, []
 
-        def slow(settings, why, at, before_change):
+        def slow(settings, why, at, selection):
             """The real backup, held up while its unfinished file lies there."""
             waiting = settings.backup_root / f'x.zip.{receiver.os.getpid()}{receiver.backups.UNFINISHED_SUFFIX}'
             settings.backup_root.mkdir(parents=True, exist_ok=True)
@@ -474,7 +474,7 @@ class InstallingARelease(ReleaseCase):
             while not any('so far' in line for line in said) and time.monotonic() < until:
                 time.sleep(0.01)
             waiting.unlink()
-            return receiver.backups.make_backup(settings, why, at, before_change)
+            return receiver.backups.make_backup(settings, why, at, selection)
         with mock.patch.object(receiver.backups, 'WORDS_SECONDS', 0.05):
             path = receiver.backup_first(target, 'before install', moment, slow, said.append)
             self.assertTrue(path.is_file())

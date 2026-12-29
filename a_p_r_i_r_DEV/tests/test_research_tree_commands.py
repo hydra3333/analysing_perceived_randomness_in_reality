@@ -226,7 +226,7 @@ class TheBackup(fx.JobCase):
     def test_if_the_backup_cannot_be_made_the_job_says_so_loudly_and_what_it_computed_stands(self):
         tree = self.tree()
 
-        def no_room(read, why, moment):
+        def no_room(read, why, moment, selection):
             """A backup that fails."""
             raise backup.BackupFailed('the backup of the DEV tree into T:\\x was not made: OSError: the disk is full')
 
@@ -249,10 +249,10 @@ class TheBackup(fx.JobCase):
         lock, seen = tree / tree_lock.RECORDS_FOLDER / tree_lock.LOCK_NAME, []
         real = backup.make_backup
 
-        def watched(read, why, moment):
+        def watched(read, why, moment, selection):
             """Note whether the lock is held while the backup is made."""
             seen.append((why, lock.exists()))
-            return real(read, why, moment)
+            return real(read, why, moment, selection)
 
         with mock.patch.object(backup, 'make_backup', watched):
             code, printed = run_program(research_command, tree, 'backup')

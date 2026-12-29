@@ -27,8 +27,8 @@ from test_research_db_delivery import DeliveryCase
 from test_research_release import GAME, LATER, MOMENT, TREE_OF_THIS_FILE
 
 import db_lists                                             # noqa: E402  (deploy/, on the path by the line above)
-from installer import copying, layout, receiver             # noqa: E402
-from research import backup, backup_exclude, code_identity, settings              # noqa: E402
+from installer import copying, db_delivery, layout, receiver                      # noqa: E402
+from research import backup, backup_exclude, code_identity, method_status, settings             # noqa: E402
 
 LIST = backup_exclude.LIST_NAME
 REPORTS = f'results/research/{GAME}/reports'
@@ -62,6 +62,8 @@ class ThePatterns(unittest.TestCase):
             self.assertEqual(backup_exclude.database_of(name), database, name)
         self.assertEqual({backup_exclude.DATABASE_ENDING + ending for ending in ('', *backup_exclude.COMPANION_ENDINGS)},
                          set(db_lists.DATABASE_ENDINGS), 'what a database is, on both sides')
+        self.assertEqual((backup_exclude.GAMES, backup_exclude.RECORD_FORM),
+                         (tuple(game.lower() for game in method_status.GAMES), db_delivery.RECORD_FORM))
 
 
 class ExcludeCase(fx.JobCase):
@@ -130,7 +132,8 @@ class WhatTheListLeavesOut(ExcludeCase):
         self.assertEqual(self.backed_up('[Folders]\nDB\n')[0], whole, 'DEV has no installed record: all of DB may stay out')
 
     def test_nothing_else_of_a_tree_can_be_left_out_whatever_the_list_says(self):
-        every = ('src', 'src\\methods', 'source_data', 'records', 'results', 'results\\research',
+        self.put(self.tree, 'results/research/other/reports/private.txt')            # neither of the two games
+        every = ('results\\research\\other\\reports', 'src', 'src\\methods', 'source_data', 'records', 'results', 'results\\research',
                  f'results\\research\\{GAME}', f'results\\research\\{GAME}\\variants', 'results\\studies', '.venv')
         text = '[Folders]\n' + '\n'.join(every) + '\n[Files]\nENVIRONMENT.ini\nBACKUP_EXCLUDE.ini\n*\nDB\nsource_data\\*.csv\n'
         out, said = self.backed_up(text)
@@ -153,9 +156,16 @@ class WhatTheListLeavesOut(ExcludeCase):
         self.assertEqual([re.search(r'line (\d+)', line).group(1) for line in faults],
                          ['1', '3', '4', '5', '6', '7', '10', '11', '12'], faults)
         for number, words in ((0, 'neither [Folders] nor [Files]'), (1, 'not from a drive'), (3, '".."'),
-                              (5, 'only a file\'s own name can have * or ?'), (7, 'the two sections are'),
+                              (5, 'only a file\'s own name can have * or ?'), (7, 'the two headings are'),
                               (8, 'neither [Folders] nor [Files]')):
             self.assertIn(words, faults[number])
+
+    def test_a_heading_that_is_not_whole_ends_the_section_before_and_the_next_sound_one_begins_afresh(self):
+        for heading in ('[Files', '[Files] ; mine', '[', '[Folders'):
+            with self.subTest(heading=heading):
+                out, said = self.backed_up(f'[Folders]\n{heading}\nDB\\mywork\n[Files]\nDB\\notes.txt\nDB\\mywork\\\\\n')
+                self.assertEqual(out, {'DB/notes.txt'}, 'the folder under the bad heading goes in whole')
+                self.assertEqual([re.search(r'line (\d+)', line).group(1) for line in said if 'NOT USED' in line], ['2', '3', '6'])
 
     def test_a_list_that_cannot_be_read_leaves_nothing_out_and_the_backup_is_made(self):
         good = b'[Files]\r\nDB\\notes.txt\r\n'
@@ -176,15 +186,26 @@ class WhatTheListLeavesOut(ExcludeCase):
         databases = self.DATABASE | {'DB/DB_POWERBALL_d1_x.sqlite'}
         own = {'DB/DB_BUILD.bat', 'DB/notes.txt', 'DB/mywork/deep/one.sql', 'DB/mywork/two.csv'}
         self.assertEqual(self.backed_up(every)[0], reports | databases | own, 'the two lists stay in')
-        record.write_text(json.dumps({'project': {'files': {'db_build.BAT': 'a'}},
-                                      'owner': {'files': {'mywork/two.csv': 'b'}}}), encoding='ascii')
+        section = {'release': {'name': 'R', 'time': 't'}, 'copied_from_backup': '', 'files': {}}
+        project = {**section, 'fingerprint': 'c' * 64, 'files': {'db_build.BAT': 'a' * 64}}
+        whole = {'format': 'INSTALLED-DB-1', 'project': project, 'owner': {**section, 'files': {'mywork/two.csv': 'b' * 64}}}
+        record.write_text(json.dumps(whole), encoding='ascii')
+        self.assertIsNone(db_delivery.read_record(self.tree)[1], 'a record as the installer writes it')
         out, said = self.backed_up(every)
         self.assertEqual(out, reports | databases | {'DB/notes.txt', 'DB/mywork/deep/one.sql'})
         self.assertIn('    4 more file(s) it names go in all the same: installed software, or the install lists', said)
-        record.write_text(json.dumps({'project': None, 'owner': {'files': {}}}), encoding='ascii')
+        record.write_text(json.dumps({**whole, 'project': None, 'owner': section}), encoding='ascii')
         self.assertEqual(self.backed_up(every)[0], reports | databases | own, 'a record of none')
-        for damaged in ('{"project": ', '[]', '{}', '{"project": 1, "owner": null}', '{"project": {"files": 7}, "owner": null}'):
+        for damaged in ('{"project": ', '[]', '{}', json.dumps({**whole, 'format': 'x'}), json.dumps({**whole, 'more': 1}),
+                        json.dumps({**whole, 'owner': None}), json.dumps({**whole, 'project': {}}),
+                        json.dumps({**whole, 'project': {**project, 'files': 'abc'}}),
+                        json.dumps({**whole, 'owner': {**section, 'files': ['x.sql']}}),
+                        json.dumps({**whole, 'owner': {**section, 'files': {'x.sql': 'short'}}}),
+                        json.dumps({**whole, 'owner': {**section, 'files': {'x.sql': None}}}),
+                        json.dumps({**whole, 'owner': {**section, 'files': {'a//x.sql': 'a' * 64}}}),
+                        json.dumps(whole)[:-1] + ', "owner": ' + json.dumps(section) + '}'):
             record.write_text(damaged, encoding='ascii')
+            self.assertIsNotNone(db_delivery.read_record(self.tree)[1], damaged)
             out, said = self.backed_up(every)
             self.assertEqual(out, reports | databases, damaged)
             self.assertTrue(any('cannot be made out, so only databases and reports are left out' in line for line in said), said)
@@ -246,11 +267,24 @@ class TheWordsOfABackup(ExcludeCase):
                                   r'1 database\(s\) in DB are 0 MB\.$', 'the database that is left out is not counted')
         self.assertEqual(len(said), 5, said)
 
-    def test_a_tree_that_cannot_be_listed_costs_only_the_words_and_the_backup_says_why(self):
+    def test_what_is_said_is_what_is_written_though_the_list_changes_in_between(self):
+        self.put(self.tree, LIST, b'[Files]\r\nDB\\notes.txt\r\n')
+        said = []
+
+        def say(line):
+            """The owner saves a wider list as the first words appear."""
+            self.put(self.tree, LIST, b'[Folders]\r\nDB\r\n')
+            said.append(line)
+        whole = set(fx.files_under(self.tree, '.', leave_out=()))
+        path = backup.backup_with_words(settings.read_settings(self.tree), 'on demand', MOMENT, say)
+        self.assertEqual(whole - set(held_in(path)), {'DB/notes.txt'})
+        self.assertIn(f'  left out by {LIST}: 1 file(s), 0 MB', said)
+
+    def test_a_tree_that_cannot_be_listed_makes_no_backup_and_says_why(self):
         said, away = [], settings.TreeSettings('DEV', self.root / 'no_such_tree_DEV', self.root / 'backups')
         with self.assertRaisesRegex(backup.BackupFailed, 'was not made: FileNotFoundError'):
             backup.backup_with_words(away, 'on demand', MOMENT, said.append)
-        self.assertEqual(said, ['Making the backup of the DEV tree.'])
+        self.assertEqual((said, (self.root / 'backups').exists()), ([], False))
 
 
 class TheBackupBeforeAChange(DeliveryCase):
@@ -384,6 +418,18 @@ class TheListTravelsIntoQa(DeliveryCase):
         self.assertEqual((after, lines), (self.QAS, []), 'data has nothing to do with it')
         _, after, lines, _ = self.copied(self.PRODS, 'both', self.QAS, 'PROD')
         self.assertEqual((after, 'the backup\'s is not copied' in lines[0]), (self.QAS, True))
+
+    def test_a_list_that_did_not_arrive_whole_is_a_failure_and_never_a_copy_completed(self):
+        zip_path, folder, real = self.zipped(self.PRODS), self.established(self.shipped), copying.planner.copy_file
+
+        def half(source, target, relative):
+            real(source, target, relative)
+            if relative == LIST:
+                (target / LIST).write_bytes(b'half')
+        with mock.patch.object(copying.planner, 'copy_file', half):
+            code, said = self.copy(self.shipped, zip_path, folder, 'software')
+        self.assertEqual(code, receiver.EXIT_FAILED, said)
+        self.assertTrue(any(f'after the copy {LIST} differs' in line for line in said), said)
 
     def test_a_list_that_appears_between_the_plan_and_the_lock_refuses_and_nothing_is_changed(self):
         zip_path, folder = self.zipped(self.PRODS), self.established(self.shipped)
