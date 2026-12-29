@@ -34351,3 +34351,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   on proving experiments. Ratified as committed (RAT-153). Made by `exchange/CLAUDE_WEB_TOOLS/h1v148/make_h1_v148.py`.
 - **H-2 v165** (`b21e62d6`, blurb `7a6bb373`), the reviewer's, is in force as committed.
 - Next numbers: EX_334 (Claude's); entry 1567; RAT-200; task T056.
+
+## 1567. PCF (R-062): A SHORT CONSOLIDATED PROPOSAL, WITH FOUR CHOICES FOR THE OWNER (29 December 2026)
+
+- **THE OWNER, 15:56:** "unfortunately fable is unavailable, you two will have to do the best you can, I'll pop up to
+  "Extra" in place of fable if that helps." So statistical design goes on under Opus at Extra, the reviewer extra
+  vigilant.
+- **THE REVIEWER'S TURN 12** (`693b7b37`), relayed at 16:17: agrees that R-061 is parked and on PCF's first trial;
+  asks for a short proposal to the owner before the detailed design. Its corrections are accepted (R-061's wording;
+  the chance of exactly 0; no "tenth"); one point is disputed: weights that add up to 1 do not keep the step's length.
+- **CLAUDE'S TURN 13:** `exchange/Claude_R062_PCF_Consolidated_Proposal_Joint_Turn_13_20261229.md`. New, on invented
+  draws only (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/`): 66% and 62% of the paths end off a flat board, so the edges
+  matter more than the capture rule; ranking by averaged chances is steadier; the controls tell a path from a place.
+  **The owner chooses:** the edges; the frequency weighting; where it runs; what it leaves.
+- Nothing of PCF is built, and no real draw was read. No build, scoring, method, install or release is authorised.
+- Next numbers: EX_334 (Claude's); entry 1568; RAT-200; task T056.

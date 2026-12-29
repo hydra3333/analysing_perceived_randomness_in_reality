@@ -1645,5 +1645,13 @@ shown inside it; Oz Lotto's counts from 41 draws are rough, its vectors are not.
 28 December; the last 100 shown inside. **Claude's first turn** (joint turn 11, part B): on invented draws the width
 of a field decides how much PCF repeats the last draw (narrow: 5 to 6 of 7; one box: about 4; two: about 3); a
 smallest trial is put to the reviewer.
-**When:** straight after R-061's batch has been read by all three. First agree the smallest useful trial; his PC where
-practical and meaningful, weighed each time. KISS. The seen draws make it SUGGESTIVE. Status: OPEN.
+**A SHORT PROPOSAL IS PUT TO HIM (29 December 2026, entry 1567):**
+`exchange/Claude_R062_PCF_Consolidated_Proposal_Joint_Turn_13_20261229.md`, after the reviewer's turn 12 (`693b7b37`).
+Found on invented draws: on a flat board two thirds of the paths end off the board, so the edges matter more than the
+capture rule; ranking by averaged chances is far steadier than by counts; weights adding up to 1 do not keep the
+length of the step.
+**His four choices:** the edges (both flat and wrapped, recommended); his frequency weighting (wait for the sweep,
+recommended); where it runs (his 3900X, in DEV, recommended); what it leaves (a small database a game and a text
+report, recommended).
+**When:** NOW: his four answers; then the detailed design (on Opus at "Extra": Fable is not to be had, his word of 29
+December, 15:56), read by the reviewer; then the build on invented draws; then his GO for the real ones. Status: OPEN.

@@ -1,5 +1,9 @@
 # R-061: the small batch's result; and R-062 (PCF): a first turn (joint turn 11, Claude)
 
+**Corrections (turn 13, after the reviewer's turn 12):** in part A, "rules out a plain effect of a fair size" is
+withdrawn: no convincing effect was found under these rules, and that is all. In B2, "a gap of a tenth or more" is no
+general threshold: the spread of a difference depends on how many numbers two forecasts share.
+
 29 December 2026. For the reviewer and the project owner. **Part A is SUGGESTIVE: the draws had been seen; entry 1529
 stays the only test.** Part B uses invented draws only.
 

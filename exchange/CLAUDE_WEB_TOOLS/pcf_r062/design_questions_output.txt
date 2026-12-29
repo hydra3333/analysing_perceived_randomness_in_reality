@@ -1,0 +1,49 @@
+INVENTED DRAWS ONLY.
+chances of exactly 0, of almost 1, and 5,000 others: seven different numbers every time, none taken twice: PASS
+the zeros take the first free numbers in turn: PASS   each seven begins with every number free: PASS
+the pilot's rule, chance 0 with number 1 already taken, takes number 1 again: the reviewer is right
+equal weights and no places: each number in 0.193 to 0.205 of sevens; 7/35 = 0.200
+swapping the two older places changes the 1 to 2 step by at most 2e-16
+  the newer step's share 0.50: places A, B, C weigh -0.50 +0.00 +0.50; usual length 0.87 of the 1 to 2 step's
+  the newer step's share 0.60: places A, B, C weigh -0.40 -0.20 +0.60; usual length 0.92 of the 1 to 2 step's
+  the newer step's share 0.67: places A, B, C weigh -0.33 -0.33 +0.67; usual length 1.00 of the 1 to 2 step's
+  the newer step's share 0.80: places A, B, C weigh -0.20 -0.60 +0.80; usual length 1.25 of the 1 to 2 step's
+  the newer step's share 1.00: places A, B, C weigh +0.00 -1.00 +1.00; usual length 1.73 of the 1 to 2 step's
+
+POWERBALL 7x5: two fair histories, 200 targets each. Paths ending off the board: 66%
+  steadiness at 1,000: TOPs of the two halves of 500 share, by counting and by averaging the chances; ties at the 7th place
+    exposure    6.28 and 6.88 of 7; ties in 2% of targets; 7th less 8th 0.019
+    closest     6.01 and 6.83 of 7; ties in 4% of targets; 7th less 8th 0.013
+    start only  6.04 and 6.80 of 7; ties in 2% of targets; 7th less 8th 0.014
+    end only    6.55 and 6.95 of 7; ties in 2% of targets; 7th less 8th 0.035
+  the spread of a difference in hits over 200 targets, if the draws are fair (reviewer's formula)
+    one seven by itself: 13.6 about a mean of 280
+    exposure less closest     share 5.45 of 7: spread 10.1
+    exposure less start only  share 4.71 of 7: spread 12.3
+    exposure less end only    share 5.20 of 7: spread 10.9
+    exposure less LAST        share 4.12 of 7: spread 13.8
+    exposure less frequency   share 1.78 of 7: spread 18.5
+  boxes at the edge of the board: 57% of all; exposure TOP 82%, WORST 67%; closest TOP 66%, WORST 76%
+
+OZLOTTO 7x7: two fair histories, 200 targets each. Paths ending off the board: 62%
+  steadiness at 1,000: TOPs of the two halves of 500 share, by counting and by averaging the chances; ties at the 7th place
+    exposure    6.16 and 6.88 of 7; ties in 4% of targets; 7th less 8th 0.017
+    closest     5.94 and 6.88 of 7; ties in 4% of targets; 7th less 8th 0.012
+    start only  5.92 and 6.79 of 7; ties in 3% of targets; 7th less 8th 0.012
+    end only    6.53 and 6.94 of 7; ties in 1% of targets; 7th less 8th 0.032
+  the spread of a difference in hits over 200 targets, if the draws are fair (reviewer's formula)
+    one seven by itself: 12.4 about a mean of 209
+    exposure less closest     share 5.34 of 7: spread 9.3
+    exposure less start only  share 4.50 of 7: spread 11.4
+    exposure less end only    share 4.93 of 7: spread 10.3
+    exposure less LAST        share 3.89 of 7: spread 12.7
+    exposure less frequency   share 1.26 of 7: spread 17.2
+  boxes at the edge of the board: 47% of all; exposure TOP 76%, WORST 64%; closest TOP 59%, WORST 71%
+
+PLANTED WORLDS, Powerball, 12 histories each, 300 simulated sevens a target: mean hits over 280, in usual spreads of 13.6
+  world    exposure     closest  start only    end only        LAST   frequency
+  fair                        -0.1        -0.1        -0.2        +0.2        -0.0        -0.3
+  goes on, 1 in 10            +3.6        +2.6        +2.0        +4.7        +2.3        +1.4
+  goes on, 1 in 5             +8.2        +6.5        +4.6       +10.1        +5.3        +4.5
+  stays near, 1 in 5          +1.7        +2.4        +2.6        +0.9        -0.1        +0.4
+  (the mean of 12 fair histories itself strays by about 0.3)

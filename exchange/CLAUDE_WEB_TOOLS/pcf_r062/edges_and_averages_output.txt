@@ -1,0 +1,16 @@
+INVENTED DRAWS ONLY.
+1. TOP by 100,000 counted sevens, against 1,000 simulated: shared of 7, Powerball, 20 targets of a fair history
+   by counting 6.65, by averaging the chances 6.88; usual error of a number's share 0.0091 and 0.0015
+2. The edges: two fair histories a game, 1,000 simulated sevens a target, TOP by averaged chances
+   POWERBALL 7x5: 66% of flat paths end off the board; usual path 1.8 boxes flat, 1.7 wrapped; edge boxes are 57% of the numbers
+      exposure    flat and wrapped share 3.34 of 7; with LAST 4.13 and 3.13; edge boxes in the seven 83% and 58%
+      closest     flat and wrapped share 3.77 of 7; with LAST 4.27 and 3.35; edge boxes in the seven 67% and 59%
+      start only  flat and wrapped share 5.25 of 7; with LAST 4.71 and 4.53; edge boxes in the seven 57% and 59%
+      end only    flat and wrapped share 1.98 of 7; with LAST 3.02 and 1.89; edge boxes in the seven 96% and 56%
+      exposure and start only share 4.77 flat, 4.13 wrapped
+   OZLOTTO 7x7: 62% of flat paths end off the board; usual path 2.0 boxes flat, 1.9 wrapped; edge boxes are 47% of the numbers
+      exposure    flat and wrapped share 2.97 of 7; with LAST 3.90 and 2.65; edge boxes in the seven 76% and 47%
+      closest     flat and wrapped share 3.38 of 7; with LAST 4.07 and 2.90; edge boxes in the seven 60% and 46%
+      start only  flat and wrapped share 5.48 of 7; with LAST 4.64 and 4.43; edge boxes in the seven 47% and 46%
+      end only    flat and wrapped share 1.50 of 7; with LAST 2.69 and 1.34; edge boxes in the seven 94% and 48%
+      exposure and start only share 4.52 flat, 3.55 wrapped
