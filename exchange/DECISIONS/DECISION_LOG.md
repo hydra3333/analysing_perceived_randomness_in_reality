@@ -34712,3 +34712,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   whole suite once (the design's test 8). His question of 09:47 (entry 1591) was the reason; he has not said yes in
   words.
 - Next numbers: EX_334 (Claude's); entry 1593; RAT-202; task T056.
+
+## 1593. R-064: THE OWNER ACCEPTS THE TESTS OF THE CHANGED PARTS IN PLACE OF THE WHOLE SUITE (30 December 2026, 10:26)
+
+- **THE OWNER:** "yes accept the tests of the changed parts in place of running DEV's whole test suite once". This
+  settles the design's test 8 and the point entry 1592 left open. It is for R-064; DEV's SAME proof on his PC stays.
+- It allows no pull, approval, release, install or run.
+- Next numbers: EX_334 (Claude's); entry 1594; RAT-202; task T056.
