@@ -34328,3 +34328,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **ANSWER:** doable in both games and cheap; Claude favours it, with the last 100 shown inside it (R-062). For the
   reviewer to weigh; nothing settled, built or run.
 - Next numbers: EX_334 (Claude's); entry 1565; RAT-200; task T056.
+
+## 1565. R-061'S SMALL BATCH: NOTHING PASSED, THE FAMILY PARKED; PCF OVER THE LAST 200 DRAWS (29 December 2026)
+
+- **THE OWNER, 15:46:** "lets do last 200. ok go." The first is for PCF (R-062), the second the GO for the batch
+  frozen at `34906141`.
+- **THE RESULT, run once in the cloud, SUGGESTIVE** (`exchange/CLAUDE_WEB_TOOLS/av_r061/small_batch_real_output.txt`):
+  moved blobs that go on, Powerball: 98 numbers forecast, 22 hits, 19.6 by luck; 258 of 999 fair histories as far out
+  (0.259). Oz Lotto, described: 13, 4, 1.9 (0.104). Low or high ground: Powerball +1.02 (0.311), Oz Lotto -1.13
+  (0.250). The mark was 15 of 999. **Nothing passed; surfaces, balls and blobs are PARKED** by the rule agreed
+  beforehand, all kept in R-061.
+- **PCF, a first turn** (`exchange/Claude_R061_Result_And_R062_PCF_First_Turn_Joint_Turn_11_20261229.md`, part B): on
+  invented draws, the width of a field decides how much a capture rule repeats the last draw
+  (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/`). A smallest trial is put to the reviewer. Nothing of PCF is built or run on
+  real draws; that needs an agreed design and his GO.
+- Next numbers: EX_334 (Claude's); entry 1566; RAT-200; task T056.

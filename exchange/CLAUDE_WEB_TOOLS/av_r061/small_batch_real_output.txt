@@ -1,0 +1,25 @@
+THE DRAWN HISTORY. SUGGESTIVE: a look at draws already seen. The first real run of 28 December stays the only test.
+
+=== POWERBALL, 7x5, 454 draws
+GO ON (452 threes of draws): 72 sightings, 46 with a forecast, 26 sent wholly off the board
+   98 numbers forecast, 22 hits, by luck 19.6: +2.4
+   fair histories: 95 in 100 from -7.2 to +8.6; their sightings 73.4, numbers 102.3
+   upwards: 258 of 999 fair histories as far out; chance 0.259; does not pass
+   shuffled boards: 296 of 999 at or above it; their mean +0.2
+GROUND (448 targets): score +1.02, low ground
+   fair histories: mean -0.03, spread 0.98
+   either way: 310 of 999 fair histories as far out; chance 0.311; does not pass
+   shuffled boards: mean -0.07, spread 0.99; 306 of 999 as far out
+   before dividing +11.163: -0.031 made by leaving out a number's own mark, +11.193 by its place
+
+=== OZLOTTO, 7x7, 241 draws
+GO ON (239 threes of draws): 10 sightings, 5 with a forecast, 5 sent wholly off the board
+   13 numbers forecast, 4 hits, by luck 1.9: +2.1
+   fair histories: 95 in 100 from -2.7 to +3.1; their sightings 15.9, numbers 18.7
+   upwards: 103 of 999 fair histories as far out; chance 0.104; described, not a comparison
+   shuffled boards: 102 of 999 at or above it; their mean +0.1
+GROUND (235 targets): score -1.13, high ground
+   fair histories: mean -0.02, spread 0.98
+   either way: 249 of 999 fair histories as far out; chance 0.250; does not pass
+   shuffled boards: mean +0.01, spread 0.95; 237 of 999 as far out
+   before dividing -7.369: +0.111 made by leaving out a number's own mark, -7.480 by its place

@@ -1595,8 +1595,11 @@ family is parked with all of it kept here.
 **CONSENSUS** (the reviewer's turn 10, `662f36a7`; the owner to the reviewer: "yes to the recommendations in that";
 entry 1563): the small batch, then stop. It is written, checked and frozen on invented draws:
 `exchange/Claude_R061_Small_Batch_Run_Note_20261229.md`.
-**When:** NOW: his GO for the one run on the real draws. Then the three of us read it; nothing passes, park; something
-passes, check it and talk. Status: OPEN.
+**RUN ONCE, 29 December 2026 (entry 1565; suggestive): NOTHING PASSED.** Moved blobs that go on: Powerball 22 hits
+where luck gives 19.6 (chance 0.259); Oz Lotto described, 4 of 13. Low or high ground: +1.02 (0.311) and -1.13
+(0.250). `exchange/Claude_R061_Result_And_R062_PCF_First_Turn_Joint_Turn_11_20261229.md`.
+**When:** PARKED by the rule all three agreed: surfaces, balls and blobs, with every idea above kept. Taken up again
+only on his word or with something new. R-050 is apart. Status: PARKED.
 
 ## R-062  Probabilistic Capture Fields (PCF): seven particles, each caught by a number's field (his, 29 December 2026)
 
@@ -1638,5 +1641,9 @@ unsure how many draws we have to play with and computational cost." Yes: 454 Pow
 December, so it would begin with 254 and 41. Luck's swing falls from about 14% to 10% of the hits (Powerball, two
 spreads), 17% to 12% (Oz Lotto). Seconds of computing, by the reviewer's timing. Claude favours 200, the last 100
 shown inside it; Oz Lotto's counts from 41 draws are rough, its vectors are not. His to decide, with the reviewer.
+**DECIDED (the owner, 15:46): "lets do last 200."** Powerball 1398 to 1597, Oz Lotto 1515 to 1714 by the snapshot of
+28 December; the last 100 shown inside. **Claude's first turn** (joint turn 11, part B): on invented draws the width
+of a field decides how much PCF repeats the last draw (narrow: 5 to 6 of 7; one box: about 4; two: about 3); a
+smallest trial is put to the reviewer.
 **When:** straight after R-061's batch has been read by all three. First agree the smallest useful trial; his PC where
 practical and meaningful, weighed each time. KISS. The seen draws make it SUGGESTIVE. Status: OPEN.

@@ -1,0 +1,32 @@
+Of the seven most often taken: how many are the last draw's; how many the two rules share; and how often a particle is
+caught where it started. (By luck a seven shares 1.40 with the last draw in Powerball, 1.04 in Oz Lotto.)
+POWERBALL 7x5, fields 0.5 of a box wide, 200 targets
+   exposure                   like the last draw 5.28 of 7;  shared with exposure 7.00;  caught at the start 54%
+   closest                    like the last draw 6.09 of 7;  shared with exposure 5.98;  caught at the start 53%
+   the end of the path only   like the last draw 2.94 of 7;  shared with exposure 4.31;  caught at the start 31%
+   no path: round the start   like the last draw 7.00 of 7;  shared with exposure 5.28;  caught at the start 67%
+POWERBALL 7x5, fields 1.0 of a box wide, 200 targets
+   exposure                   like the last draw 4.12 of 7;  shared with exposure 7.00;  caught at the start 24%
+   closest                    like the last draw 4.24 of 7;  shared with exposure 5.47;  caught at the start 20%
+   the end of the path only   like the last draw 3.04 of 7;  shared with exposure 5.25;  caught at the start 25%
+   no path: round the start   like the last draw 4.72 of 7;  shared with exposure 4.75;  caught at the start 22%
+POWERBALL 7x5, fields 2.0 of a box wide, 200 targets
+   exposure                   like the last draw 3.09 of 7;  shared with exposure 7.00;  caught at the start 9%
+   closest                    like the last draw 2.53 of 7;  shared with exposure 4.42;  caught at the start 8%
+   the end of the path only   like the last draw 2.98 of 7;  shared with exposure 4.67;  caught at the start 12%
+   no path: round the start   like the last draw 2.48 of 7;  shared with exposure 3.93;  caught at the start 8%
+OZLOTTO 7x7, fields 0.5 of a box wide, 200 targets
+   exposure                   like the last draw 4.88 of 7;  shared with exposure 7.00;  caught at the start 51%
+   closest                    like the last draw 5.84 of 7;  shared with exposure 5.79;  caught at the start 51%
+   the end of the path only   like the last draw 2.64 of 7;  shared with exposure 4.28;  caught at the start 27%
+   no path: round the start   like the last draw 7.00 of 7;  shared with exposure 4.88;  caught at the start 66%
+OZLOTTO 7x7, fields 1.0 of a box wide, 200 targets
+   exposure                   like the last draw 3.89 of 7;  shared with exposure 7.00;  caught at the start 22%
+   closest                    like the last draw 3.97 of 7;  shared with exposure 5.35;  caught at the start 19%
+   the end of the path only   like the last draw 2.71 of 7;  shared with exposure 5.02;  caught at the start 22%
+   no path: round the start   like the last draw 4.57 of 7;  shared with exposure 4.54;  caught at the start 21%
+OZLOTTO 7x7, fields 2.0 of a box wide, 200 targets
+   exposure                   like the last draw 2.77 of 7;  shared with exposure 7.00;  caught at the start 9%
+   closest                    like the last draw 2.50 of 7;  shared with exposure 4.32;  caught at the start 7%
+   the end of the path only   like the last draw 2.65 of 7;  shared with exposure 4.63;  caught at the start 11%
+   no path: round the start   like the last draw 2.38 of 7;  shared with exposure 3.75;  caught at the start 7%
