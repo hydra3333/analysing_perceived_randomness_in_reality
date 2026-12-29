@@ -1891,9 +1891,15 @@ either in DB (preferably in a subfolder like AV) or in src ..."
   once and needs DEV's SAME proof (manual section 6.3). To weigh: doing it together with another engine change.
 - **DB or src:** any file under `src` outside the methods, the updater and the reports is part of the engine's
   fingerprint; PCF there would set off that recalculation at every change. `DB\PCF`, like `DB\AV`, does not.
-**To think about, nothing settled:** where the lists lie and whose they are (his own, with no approval, like
-`DB_INSTALL_OWNER.ini`?); that a backup should say what it left out, since a copy made from it will not have it; that
-the accepted results and the software are never left out by a stray wildcard; whether the same list serves both, as he
-says separately.
+**NARROWED BY HIM TO BACKUPS (29 December 2026, 20:21):** "OK so Installs is by inclusion list only, exclude by
+default, cool, hence need an exclusion list for backup a but sort of like DB inclusion list but also handling
+wildcards within a folder as well as an setting exclusion for whatever tree it is in." So: installs stay as they are;
+ONE exclusion list, for backups, in the form of the DB lists ([Folders], [Files]) with wildcards inside a folder.
+Claude reads the last part as: what is left out can be set for each tree by itself (DEV, QA, PROD). To be confirmed
+with him.
+**To think about, nothing settled:** where the list lies and whose it is (his own, with no approval, like
+`DB_INSTALL_OWNER.ini`?); one list with a part for each tree, or a line in each tree's own `ENVIRONMENT.ini`; that a
+backup should say what it left out, since a copy made from it will not have it; that the accepted results and the
+software are never left out by a stray wildcard.
 **When:** after he, the reviewer and Claude agree on joint turn 14 (R-062); PCF then waits for this. No code before
 his word. Status: OPEN.
