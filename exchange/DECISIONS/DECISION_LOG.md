@@ -34548,3 +34548,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `src` would do so at each change of its own, one in `DB` would not.
 - The block for joint turn 14 is given to him now. Nothing is built, and no real draw was read.
 - Next numbers: EX_334 (Claude's); entry 1581; RAT-200; task T056.
+
+## 1581. THE REVIEWER'S TURN 15 ON PCF: AGREES, WITH FIVE RULES TO SETTLE; ANSWERS TRIED (29 December 2026, 20:28)
+
+- **THE REVIEWER** (`495ba996`): agrees on both experiments and their order. To settle: trapped flights and zero
+  moves, how RECENT OWN fades, ties, what is kept of the random vector. Read by Claude before the owner relayed it.
+- **TRIED on invented draws only** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/turn_15_checks.py`,
+  `random_vector_in_full.py`): his trap is real, 4,412 of 386 million flights; one simple rule meets every such case;
+  the random vector can be told in full. Five proposals with reasons are in R-062, for the owner.
+- **ACCEPTED, corrections to Claude's turn 14:** "none loses a particle" was wrong; the 2.2 of 7 compared a wrapped
+  flight with a FLAT lottery; the 2.6, 2.3 and 1.3 usual spreads for the luckiest are illustrations, not expectations;
+  "14 to 10%" is two usual spreads; "under one of the TOP seven" is for the last 40 draws, and early in Oz Lotto it is
+  1.85; the 80 minutes were the C program's: about 3.5 hours on one core in NumPy alone; the checks of
+  `every_flight.py` did not count what came back, and the new ones do.
+- **DIFFERENT FROM HIM:** RECENT OWN keeps fading by appearances (his way one move decides); a distance and not a
+  proof of the trap; one database a game that new draws are added to, as the owner has since said, and not one for
+  each run.
+- **THE OWNER (20:31 to 20:37):** the database is added to; he means to analyse it and hone the loops (R-062).
+- Next numbers: EX_334 (Claude's); entry 1582; RAT-200; task T056.

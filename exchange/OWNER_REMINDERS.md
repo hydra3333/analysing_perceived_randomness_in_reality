@@ -1865,8 +1865,28 @@ values from a list that he can shorten or make finer, the lists kept with every 
 old; every setting ever tried is counted; and a honed set is tried on draws that did not choose it (the 154 kept back,
 then new ones). Open: all 10,000 sevens a seed as full flights (15 GB a game) or the first 1,000 (1.5 GB, Claude's
 recommendation); adding to one file (recommended) or a new file each time.
-**When:** he likes it (20:15) and the block went to the reviewer (20:31); the reviewer's turn 15; then a short design
-note and the build, on invented draws only. Status: OPEN.
+**THE REVIEWER'S TURN 15** (`495ba996`, `exchange/ChatGPT_R062_PCF_R063_One_Lottery_Joint_Turn_15_20261229.md`):
+agrees on both experiments, their order, the weighting now, the lucky findings, the 154 draws and the databases; five
+rules to settle first. **Claude's answers, tried on invented draws, for the owner's word:**
+1. **A flight can be trapped** (he is right; Claude had said none was lost): a straight path that comes round on
+   itself may meet only numbers already taken. 4,412 of 386 million flights, all but a few with BACK from the whole
+   history in the smallest circles (`turn_15_checks.py`). Proposed, ONE rule: a flight not caught within 1,000 boxes,
+   or with no direction to begin with, is launched again from the same start in a new direction drawn by chance; both
+   are kept and counted. (He would prove the trap first; the rest is the same.)
+2. **RECENT OWN:** the pilot fades by the number's own APPEARANCES (half for every three later), not by draws as the
+   paper said. He favours draws. Claude: keep appearances: by draws, the latest single move would carry 62 to 68% of
+   the direction, by appearances 21%.
+3. **Ties:** his rule, simpler than Claude's: one order of the numbers, shuffled by chance for each game and draw,
+   settles every tie.
+4. **The random vector told in full too:** 360 directions, one in the middle of each degree, and one table of paths
+   for all starts (`random_vector_in_full.py`: 14,000 flights and every step the same as the simulation; a planted
+   missing line noticed). So it is no longer an exception.
+5. **How much to keep:** the first 1,000 sevens of each seed as full flights, all 10,000 in the counts: about 2 GB a
+   game with the random vector; all 10,000 would be about 20 GB a game.
+**The time, put right:** in Python and NumPy alone, about 3.5 hours for both games on one core here (the 80 minutes
+were the C program's); some of it at once on a few cores.
+**When:** his word on these five; then a short joint turn 16 to close with the reviewer; then PCF pauses for R-064.
+Status: OPEN.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
 

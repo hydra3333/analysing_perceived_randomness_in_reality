@@ -1,0 +1,14 @@
+FAIR INVENTED DRAWS ONLY. One history a game, every 10th of the last 200 targets.
+POWERBALL: 4,412 of 386,400,000 flights were never caught in 2,000 boxes, in 13 of 5,520 runs; 0 of 3,220 launches had no direction
+      LAST whole BACK      inner 20%: 2,199
+      MOST whole BACK      inner 20%: 1,105
+      LEAST whole BACK     inner 20%: 1,094
+      LAST whole BACK      outer 20%: 8
+      MOST recent ANY      inner 20%: 2
+      LEAST recent ANY     inner 20%: 2
+   RECENT OWN, half for every three appearances: the latest single move carries 21% of the weight on average, over 80% for 0% of the numbers
+   RECENT OWN, half for every three draws      : the latest single move carries 62% of the weight on average, over 80% for 19% of the numbers
+OZLOTTO: 0 of 386,400,000 flights were never caught in 2,000 boxes, in 0 of 5,520 runs; 5 of 3,220 launches had no direction
+   RECENT OWN, half for every three appearances: the latest single move carries 22% of the weight on average, over 80% for 0% of the numbers
+   RECENT OWN, half for every three draws      : the latest single move carries 68% of the weight on average, over 80% for 30% of the numbers
+(23 pairs, 6 circles; boards {'POWERBALL': (7, 5), 'OZLOTTO': (7, 7)}, 35 and 47 numbers)

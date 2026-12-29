@@ -1,0 +1,14 @@
+FAIR INVENTED DRAWS ONLY. The table of paths: 360 directions x 3,190 places = 1,148,400 lines, as far as 994 boxes, one table for every start, size, target and board.
+POWERBALL, start LAST, vector ANY, outer 20%, weighted. Against fly.c with the same 360 directions: the largest difference is 2.1 standard errors, of 35. 0 of 700,000 flights launched again. NumPy alone: 0.151 seconds for 10,000 sevens
+   the views against the simulation, 7,000 flights, every step asked, caught or already taken (13,968, 7,000, 1,403): no difference
+   ONE FLIGHT of the random vector: seven 94, particle 5
+      from 34 at 220.5 degrees: number 28 after  1.41 boxes, chance 17.9%, weighting rank 25: missed
+      from 34 at 220.5 degrees: number  8 after  7.81 boxes, chance 37.6%, weighting rank  9: CAUGHT
+   PLANTED: the line of that ending taken out of the table of paths. Noticed: ['6,995 endings where 7,000 are due', 'the steps differ from the tallies of the simulation in 10 of 210 places']
+OZLOTTO, start LAST, vector ANY, outer 20%, weighted. Against fly.c with the same 360 directions: the largest difference is 2.0 standard errors, of 47. 0 of 700,000 flights launched again. NumPy alone: 0.116 seconds for 10,000 sevens
+   the views against the simulation, 7,000 flights, every step asked, caught or already taken (13,970, 7,000, 1,012): no difference
+   ONE FLIGHT of the random vector: seven 427, particle 1
+      from 9 at 337.5 degrees: number 37 after  7.62 boxes, chance 31.2%, weighting rank 28: CAUGHT
+   PLANTED: the line of that ending taken out of the table of paths. Noticed: ['6,996 endings where 7,000 are due', 'the steps differ from the tallies of the simulation in 10 of 210 places']
+THE TIME in NumPy alone, ANY, 10,000 sevens on one core here, weighted: inner 20% 0.254 s; inner 60% 0.053 s; inner 100% 0.032 s; outer 20% 0.127 s; outer 60% 0.038 s; outer 100% 0.023 s
+THE FIXED VECTORS (every_flight.py), 350,000 flights of one setting and target: endings that differ 0; sevens with a number twice 0
