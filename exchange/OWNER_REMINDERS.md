@@ -1861,5 +1861,6 @@ reviewer's turn 12 (`693b7b37`). Found on invented draws: two thirds of the path
 wrapped matters more than the ticket rule; ranking by averaged chances is far steadier than by counts; a field one box
 wide repeats about 4 of the last draw's 7. The slight frequency weighting, the last 200 draws, LAST and the other
 controls, and the later sweep are as in R-062.
-**Now set out in** joint turn 14 (entry 1577), section 6: both edges, ranked by averaged chances; and, agreed by him (19:46), his weighting switch and the five seeds of R-062. **When:** after R-062's first run, unless the owner says
+**Now set out in** joint turn 14 (entry 1577), section 6: both edges, ranked by averaged chances; and, agreed by him
+(19:46), his weighting switch and the five seeds of R-062. **When:** after R-062's first run, unless the owner says
 otherwise; he could not at first picture how it works, and was shown it. Status: OPEN.
