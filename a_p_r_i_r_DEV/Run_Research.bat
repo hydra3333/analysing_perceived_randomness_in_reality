@@ -23,7 +23,7 @@ rem The times (R-056): DB\system\db_times.py says when this starts and ends. Wit
 set "CLOCK=%ROOT%DB\system\db_times.py"
 set "BEGAN="
 if exist "%CLOCK%" for /f "delims=" %%T in ('""%PY%" -I -B "%CLOCK%" START %~n0"') do set "BEGAN=%%T"
-echo When the games are finished this job makes a backup of the whole tree. Nothing is shown while it is made: with large databases in DB that takes minutes. It is not stuck.
+echo When the games are finished this job makes a backup of the tree. With large databases in DB that takes minutes; it says how far it has come.
 "%PY%" -I -B -u "%TOOL%" research %*
 set "CODE=%ERRORLEVEL%"
 if not "%CODE%"=="0" goto :skipped_job

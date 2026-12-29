@@ -16,11 +16,12 @@ What this file is for
     marker), never software, start or retirement files, settings, logs, .venv, the updater's kept files or the
     reports. Software brings the software with its start and retirement files, its environment files and its
     installed record, to which one line naming the backup is added: a trusted snapshot, not an approval. The
-    receiving tree keeps its settings, report settings, logs, reports and inventory. With the software go the files of
-    the DB folder that the backup's own record names (installer/db_delivery.py): the project's as one whole set or not
-    at all, the owner's one by one; and where the tree's DB software will then not be a whole clone of the backup's, a
-    boxed message says so, in the plan and at the end. A copy replaces its scope and never merges; every line keeps
-    its origin. Older data or software needs --older.
+    receiving tree keeps its settings, report settings, logs, reports and inventory; but a QA takes, with the software,
+    the PROD's list of what its backups leave out (BACKUP_EXCLUDE.ini; RAT-200, design A4). With the software go the
+    files of the DB folder that the backup's own record names (installer/db_delivery.py): the project's as one whole
+    set or not at all, the owner's one by one; and where the tree's DB software will then not be a whole clone of the
+    backup's, a boxed message says so, in the plan and at the end. A copy replaces its scope and never merges; every
+    line keeps its origin. Older data or software needs --older.
 
     IN TWO STAGES (RAT-167), as the receiver: stage 1 on the PC's own Python, with the standard library alone
     (copy_stage_one: the backup's path-and-CRC check and its one extraction, its role, the scope, its software
@@ -46,6 +47,7 @@ Which of the project's own modules it uses
     installer.planner           copying a file whole; telling which files differ
     installer.zip_check         the one path-and-CRC check, and staging the backup
     installer.layout            the root files
+    research.backup_exclude     the name of the owner's list of what a backup leaves out
     research.code_identity      the engine's marker and fingerprint
     research.installed_record   the backup's installed record, its check, writing the target's
     research.package_list       the source's list, read as data
@@ -74,6 +76,7 @@ from installer.receiver import ESTABLISHED, EXIT_DONE, EXIT_REFUSED, GAMES, Refu
 from research import backup as backups
 from research import code_identity, installed_record, package_list
 from research import variant_lists as lists
+from research.backup_exclude import LIST_NAME as EXCLUDE_LIST_NAME
 from research.settings import SETTINGS_FILE_NAME, role_of_text
 from research.tree_lock import LOCK_NAME, RECORDS_FOLDER, LaunchRefused, tree_lock
 from research.windows_text import TextRefused, say_line, text_of
@@ -609,6 +612,26 @@ def data_target_problem(target, ask) -> str | None:
     return None
 
 
+def takes_the_backup_list(staged: Path, target, scope: str) -> bool:
+    """Whether a copy brings the owner's list of what a tree's backups leave out (BACKUP_EXCLUDE.ini): with software
+    into a QA, which is to be like PROD, if the PROD's backup holds one (an empty one too). Every other tree keeps its
+    own (the owner, 29 December 2026)."""
+    return scope in (SOFTWARE, BOTH) and target.role == 'QA' and (Path(staged) / EXCLUDE_LIST_NAME).is_file()
+
+
+def backup_list_line(staged: Path, target, scope: str) -> str:
+    """What becomes of that list in a copy of software, as a line of the plan."""
+    here = target.folder / EXCLUDE_LIST_NAME
+    if not takes_the_backup_list(staged, target, scope):
+        return (f'  {EXCLUDE_LIST_NAME} (what a backup leaves out): ' + (
+            'the backup holds none, so this tree keeps its own, if it has one.' if target.role == 'QA' else
+            'this tree keeps its own, if it has one; the backup\'s is not copied.'))
+    now = ('this tree has none now' if not here.is_file() else 'the two are the same'
+           if not planner.differing(staged, target.folder, [EXCLUDE_LIST_NAME]) else
+           'this tree\'s own is replaced; the backup made before the copy obeys it and holds it')
+    return f'  {EXCLUDE_LIST_NAME} (what a backup leaves out): the PROD\'s comes with its software; {now}.'
+
+
 def plan_lines(staged: Path, target, scope: str) -> list:
     """What the copy will change and what will be calculated again, as lines for the owner."""
     lines = []
@@ -620,6 +643,7 @@ def plan_lines(staged: Path, target, scope: str) -> list:
         lines.append('  software: src (the methods with their start and retirement files), the root files and the '
                      'installed record are replaced by the backup\'s; one line naming the backup is added to the '
                      'record (a trusted snapshot, not an approval: DEV\'s next release has the last word).')
+        lines.append(backup_list_line(staged, target, scope))
     if scope == SOFTWARE:
         same = code_identity.infrastructure_fingerprint(staged) == code_identity.stored_fingerprint(target.folder)
         lines.append('  calculated again: ' + ('the stored work is judged by the ordinary checks (the arriving engine '
@@ -716,6 +740,8 @@ def carry_out_copy(staged: Path, zip_name: str, folder: Path, scope: str, older:
             if found:
                 raise receiver.Failed(f'after the copy the software differs from its record: {"; ".join(found)}')
             installed_record.write_record(target.folder, record)
+            if takes_the_backup_list(staged, target, scope):
+                planner.copy_file(staged, target.folder, EXCLUDE_LIST_NAME)
             db_delivery.apply_plan(now.database, target.folder)
             receiver.finish_database(now.database, target.folder)
         if scope in (DATA, BOTH):

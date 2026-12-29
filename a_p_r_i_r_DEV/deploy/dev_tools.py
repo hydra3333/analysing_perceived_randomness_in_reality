@@ -70,6 +70,8 @@ def approve_database(tree_root: Path, made: str, say) -> bool:
     project, owner = db_lists.read_both(tree_root)
     for fault in project.faults:
         say(f'NOT FLAGGED: the database software: {fault}')
+    for warning in project.warnings:
+        say(f'  WARNING: {warning}')
     if project.sound:
         fingerprint = db_delivery.fingerprint_of(db_lists.digests_of(tree_root, project))
         flag = tree_root / layout.DB_FOLDER / layout.DB_FLAG
@@ -80,6 +82,8 @@ def approve_database(tree_root: Path, made: str, say) -> bool:
     his = (f'would send now: {", ".join(owner.files) or "none"}.' if owner.sound else
            f'is at fault, and Make_Release.bat refuses until it is put right: {" ".join(owner.faults)}')
     say(f'  For information, nothing of it approved: the owner\'s own list {his}')
+    for warning in owner.warnings:
+        say(f'  WARNING: {warning}')
     return project.sound
 
 

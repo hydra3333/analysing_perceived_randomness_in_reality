@@ -1,0 +1,29 @@
+noticed backup_exclude.py | before_change or installed is None or small in installed or small in A -> installed is None or small in installed or small i
+noticed backup_exclude.py | before_change or installed is None or small in installed or small in A -> before_change or small in (installed or ()) or sma
+noticed backup_exclude.py | before_change or installed is None or small in installed or small in A -> before_change or installed is None or small in ALW
+noticed backup_exclude.py | before_change or installed is None or small in installed or small in A -> before_change or installed is None or small in ins
+noticed backup_exclude.py | matches(pattern, database_of(name) or name) -> matches(pattern, name)
+noticed backup_exclude.py | if not can_be_left_out(path) or (kind == FILE and len(parts) == 1): -> if False:
+noticed backup_exclude.py | kind = SECTIONS.get(written[1:-1].strip().lower()) -> kind = SECTIONS.get(written[1:-1].strip().lower(),
+noticed backup_exclude.py | re.escape(character) -> character
+noticed backup_exclude.py | path.startswith(entry.path + '/') -> path.startswith(entry.path)
+noticed backup.py | *((True,) if before_change else ()) -> 
+noticed backup.py | files_to_back_up(tree_root, before_change).going_in -> files_to_back_up(tree_root).going_in
+noticed receiver.py | before_change=True, -> 
+noticed receiver.py | SETTINGS_FILE_NAME, EXCLUDE_LIST_NAME, ENV -> SETTINGS_FILE_NAME, ENV
+noticed receiver.py | if target.fresh and (Path(source_tree) / name).is_file() -> if target.fresh
+noticed copying.py | target.role == 'QA' and (Path(staged) -> (Path(staged)
+noticed copying.py | return scope in (SOFTWARE, BOTH) and target.role == 'QA' -> return scope == SOFTWARE and target.role == 'QA'
+noticed copying.py |         lines.append(backup_list_line(staged, target, scope))  -> 
+noticed settings.py |         if inside(root, other) or inside(other, root):             rai ->         if inside(root, other):             raise 
+noticed settings.py |     return _real_absolute_path(str(folder), where) ->     return folder
+noticed db_lists.py | any(_covers(theirs, path) for theirs in project_entries) -> False
+noticed db_lists.py |             if mine.is_pattern:                 break  -> 
+noticed db_lists.py | not (theirs.is_pattern and mine.kind == FOLDER) -> True
+noticed db_lists.py |  or path.lower() == OWNER_LIST.lower():                 continue -> :                 continue
+noticed db_lists.py | or never_carried(name) or path -> or path
+noticed db_lists.py |         if part.lower() == CACHE_FOLDER: ->         if part == 'no such':
+noticed db_lists.py |         return None, f'no folder "{folder}" is in the DB folder' ->         return [], None
+noticed db_lists.py |             if file_form.is_link(place / name):                 return ->             if False:                 return None,
+noticed release_tools.py | project.warnings + owner.warnings -> project.warnings
+noticed dev_tools.py |     for warning in owner.warnings: ->     for warning in ():

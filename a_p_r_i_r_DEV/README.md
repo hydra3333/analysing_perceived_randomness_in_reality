@@ -101,11 +101,11 @@ same shape as the QA tree (`G:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_P
 
 ## The settings file, and how a tree knows which tree it is
 
-`ENVIRONMENT.ini`, at the tree's root, has the same form in every tree: this tree's `role`, then for each of DEV,
-QA and PROD its `tree_root` and `backup_root`. In DEV it is made by copying `ENVIRONMENT.example.ini`; Git ignores
-it. Every command works on the folder its own launcher lies in, and first checks that folder: the role must be
-the ending of the folder's name, and that role's `tree_root` must be that folder. No two trees share a folder,
-none lies inside another, and no backup folder lies inside a tree. A folder that fails any of this runs nothing.
+`ENVIRONMENT.ini`, at the tree's root, has the same form in every tree: this tree's `role`, its `backup_root`, the PC
+it was written for, and the optional lines that `ENVIRONMENT.example.ini` explains (the workers; where experiments
+keep their databases, `experiment_db_root`; and others). It is written from that example; Git ignores DEV's. Every
+command works on the folder its own launcher lies in, and first checks that folder: the role must be the ending of
+the folder's name, and the backup folder must lie outside the tree. A folder that fails any of this runs nothing.
 
 Then the command takes the tree's one lock, `records\TREE.lock`. While it exists every other command in that tree
 refuses. A lock left by a command that was killed is deleted by hand, once nothing of the tree is running. The one
@@ -205,7 +205,8 @@ decision log entry 352).
 
 ## Backups (`Backup.bat`, and the end of every job)
 
-A backup is one plain ZIP of the whole tree at maximum compression, in the tree's backup folder, named with the
+A backup is one plain ZIP of the tree, without what the owner's own `BACKUP_EXCLUDE.ini` leaves out (databases and
+other files of `DB`, and reports; the manual, section 7), in the tree's backup folder, named with the
 role, the date and time and why it was made (`PROD_20261201_201012_after_job.zip`). It leaves out `.venv` (rebuilt
 by the two environment scripts; the job log records the versions) and the lock file. Any ZIP program opens it.
 None is ever written over or deleted by this project. If the backup at the end of a job cannot be made, the job

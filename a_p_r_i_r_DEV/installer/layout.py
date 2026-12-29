@@ -48,19 +48,20 @@ START_PROGRAMS = ('Install_Release.bat', 'Install_Release.py', 'Copy_From_Backup
 # A release's name: RELEASE_<PC>_<yyyymmdd>_<hhmmss>, the PC as a backup's name gives it (S6).
 NAME_PATTERN = re.compile(r'RELEASE_([A-Za-z0-9][A-Za-z0-9-]{0,30})_(\d{8})_(\d{6})\Z')
 # The files every tree has at its root: the root files that run (code_identity.LAUNCHER_FILES: the launcher BATs and
-# the environment scripts) and the three documents DEV's approval also covers (the manual and the two example
-# settings files; owner, decision log entry 402). They are shipped in every release.
+# the environment scripts) and the documents DEV's approval also covers (the manual and the example settings files;
+# owner, decision log entry 402). They are shipped in every release. The settings files themselves, the owner's list of
+# what a backup leaves out among them (BACKUP_EXCLUDE.ini, RAT-200), are never here: they are each tree's own.
 ROOT_FILES = code_identity.LAUNCHER_FILES + ('OPERATIONS_MANUAL.md', 'REPORT_SETTINGS.example.ini',
-                                             'ENVIRONMENT.example.ini')
+                                             'ENVIRONMENT.example.ini', 'BACKUP_EXCLUDE.example.ini')
 # The environment files among them (RAT-171: the four plain BATs and requirements.txt, the list the dependency BAT
-# writes), which the receiver puts in alone at the environment's pause (S7 section 3 step 4), and the two example
-# settings files a fresh folder is given with them.
+# writes), which the receiver puts in alone at the environment's pause (S7 section 3 step 4). The example settings
+# files a fresh folder is given with them are EXAMPLE_SETTINGS below; the first is ENVIRONMENT.ini's.
 ENVIRONMENT_FILES = ('create_venv.bat', 'install_upgrade_dependencies_into_venv.bat', 'activate_venv.bat',
                      'deactivate_venv.bat', 'requirements.txt')
 # The two root programs RAT-171 retired (the environment scripts became plain BATs). An install or a copy of software
 # removes them from a tree that still holds them, by these names only; no other root file is ever removed this way.
 RETIRED_ROOT_FILES = ('create_venv.py', 'install_upgrade_dependencies_into_venv.py')
-EXAMPLE_SETTINGS = ('ENVIRONMENT.example.ini', 'REPORT_SETTINGS.example.ini')
+EXAMPLE_SETTINGS = ('ENVIRONMENT.example.ini', 'REPORT_SETTINGS.example.ini', 'BACKUP_EXCLUDE.example.ini')
 # The parts a release lists, each with its files and its fingerprint.
 PARTS = ('engine', 'updater', 'reporting', 'root', 'installer')
 # The file in DEV's src folder (and in a release's tree\src) that holds DEV's approval of the infrastructure.

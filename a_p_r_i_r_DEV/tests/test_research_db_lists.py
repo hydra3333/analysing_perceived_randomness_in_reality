@@ -124,7 +124,9 @@ class ARefusedEntry(InventedTree):
 
     def test_each_entry_the_design_refuses_is_a_fault_that_names_its_line(self):
         self.put('good.sql')
-        refused = {'*.sql': 'wildcard', 'a?.sql': 'wildcard', 'C:\\x\\y.sql': 'absolute', '/x/y.sql': 'absolute',
+        refused = {'a*/x.sql': 'only a file\'s own name', '?/*.sql': 'only a file\'s own name', '*.sqlite': 'database',
+                   '__pycache__/x.sql': 'no backup holds', 'tools\\__PyCache__\\*.sql': 'no backup holds',
+                   '__pycache__': 'no backup holds', 'C:\\x\\y.sql': 'absolute', '/x/y.sql': 'absolute',
                    '\\\\server\\share\\y.sql': 'absolute', '..\\src\\x.py': 'climbs out', 'a/../../x.py': 'climbs out',
                    '.': 'DB folder itself', 'a//b.sql': 'empty or a dot part', './a.sql': 'empty or a dot part',
                    'CON': 'keeps for a device', 'tools/nul.txt': 'keeps for a device', 'a|b.sql': 'does not allow',
@@ -139,6 +141,13 @@ class ARefusedEntry(InventedTree):
                 self.assertIn(words, reading.faults[0])
                 self.assertEqual(reading.files, (), 'a list at fault resolves to no file at all, the sound one included')
         self.assertEqual(self.owner_reading('[Files]\ngood.sql\n').files, ('good.sql',), 'and without the fault it is sound')
+
+    def test_a_folder_is_named_outright_and_never_inside_pythons_caches(self):
+        self.put('tools/x.py', 'tools/__pycache__/notes.sql')
+        for written, words in (('too*', 'only a file\'s own name'), ('tools\\__pycache__', 'no backup holds')):
+            reading = self.owner_reading(f'[Folders]\n{written}\n')
+            self.assertEqual((len(reading.faults), reading.files), (1, ()))
+            self.assertIn(words, reading.faults[0])
 
     def test_an_entry_that_is_another_again_apart_from_case_and_slashes_is_a_fault(self):
         self.put('tools/x.py')
@@ -246,11 +255,83 @@ class ARefusedEntry(InventedTree):
     def test_every_fault_says_what_to_do(self):
         self.project()
         self.put('system/x.py')
-        self.write_list(OWNER, 'loose.sql\n[Files]\n*.sql\nnot_there.py\nsystem/x.py\n')
+        self.write_list(OWNER, 'loose.sql\n[Files]\nno_folder/*.sql\nnot_there.py\nsystem/x.py\n')
         project, owner = db_lists.read_both(self.tree)
         self.assertEqual(len(owner.faults), 4)
         for fault in owner.faults + db_lists.read_list(self.tree / 'no_such_DB', PROJECT).faults:
             self.assertTrue(fault.endswith(db_lists.WHAT_TO_DO), fault)
+
+
+class APattern(InventedTree):
+    """exchange/Claude_R064_Short_Design_v0_2_20261230.md, part B (RAT-201). How a name fits a pattern is held by the
+    table of test_research_backup_exclude.py."""
+
+    def test_it_names_the_files_of_its_own_folder_that_fit_it_and_never_what_no_list_carries(self):
+        self.put('kit/One.SQL', 'kit/two.sql', 'kit/three.txt', 'kit/deeper/four.sql', 'kit/DB_X.sqlite', 'kit/DB_X.sqlite-wal',
+                 'kit/half.sql.writing', 'kit/__pycache__/x.pyc', 'kit/a_folder.sql/inside.txt', 'top.sql')
+        for text, files in (('kit\\*.sql', ('kit/One.SQL', 'kit/two.sql')), ('kit/*', ('kit/One.SQL', 'kit/three.txt', 'kit/two.sql')),
+                            ('kit/t??.sql', ('kit/two.sql',)), ('*', ('top.sql',)), ('*.sql', ('top.sql',))):
+            with self.subTest(pattern=text):
+                reading = self.owner_reading(f'[Files]\n{text}\n')
+                self.assertEqual((reading.faults, reading.files, reading.warnings), ((), files, ()), 'his own list among them')
+        reading = self.owner_reading('[Files]\nkit/*.sql\nkit/two.sql\n[Folders]\nkit\n')
+        self.assertEqual((reading.faults, reading.files.count('kit/two.sql')), ((), 1), 'named three times over, given once')
+
+    def test_one_that_finds_nothing_is_a_warning_and_one_whose_folder_is_missing_or_cannot_be_listed_is_a_fault(self):
+        self.put('kit/one.txt', 'top.sql')
+        reading = self.owner_reading('[Files]\ntop.sql\nkit/*.sql\nkit/*.sqlite*\n')
+        self.assertEqual((reading.faults, reading.files), ((), ('top.sql',)))
+        self.assertEqual(reading.warnings, tuple(f'{OWNER}, line {line}, "{pattern}": no file fits it now, so it sends nothing'
+                                                 for line, pattern in ((3, 'kit/*.sql'), (4, 'kit/*.sqlite*'))))
+        reading = self.owner_reading('[Files]\ntop.sql\ngone/*.sql\nkit/one.txt/*.sql\n')
+        self.assertEqual(([words in fault for words, fault in zip(('no folder "gone"', 'no folder "kit/one.txt"'),
+                                                                  reading.faults)], reading.files), ([True, True], ()))
+        self.write_list(OWNER, '[Files]\nkit/*.txt\n')
+        for what in ('listdir', 'lstat'):
+            real = getattr(os, what)
+
+            def closed(path, *more, **options):
+                """The kit folder, or what lies in it, may not be looked at."""
+                if 'kit' in Path(path).parts:
+                    raise PermissionError(13, 'Access is denied', str(path))
+                return real(path, *more, **options)
+            with mock.patch.object(db_lists.os, what, closed), mock.patch.object(file_form, 'is_link', return_value=False):
+                reading = db_lists.read_list(self.db, OWNER)
+            self.assertEqual((reading.files, 'cannot be listed whole (PermissionError' in reading.faults[0]), ((), True), what)
+
+    def test_a_link_on_the_way_or_among_the_files_that_fit_is_a_fault(self):
+        self.put('real/x.sql', 'kit/y.sql')
+        if None in [fx.make_folder_link(self.db / place, self.db / 'real') for place in ('linked', 'kit/z.sql')]:
+            self.skipTest('this machine makes no link to a folder')
+        for text in ('linked/*.sql', 'kit/*.sql'):
+            reading = self.owner_reading(f'[Files]\n{text}\n')
+            self.assertEqual((len(reading.faults), 'link or a junction' in reading.faults[0]), (1, True), text)
+        self.assertEqual(self.owner_reading('[Files]\nkit/y*.sql\n').files, ('kit/y.sql',), 'a link that does not fit is no matter')
+
+    def test_his_passes_over_whatever_the_projects_list_covers_by_name_folder_or_pattern_and_says_how_many(self):
+        self.put(*PROJECT_FILES, 'system/mine.py', 'mine.bat', 'kit/theirs_1.sql', 'kit/theirs_2.sql', 'kit/mine.sql')
+        self.write_list(PROJECT, PROJECT_TEXT + 'kit/theirs_*.sql\n')
+        self.write_list(OWNER, '[Files]\n*.bat\nsystem/*.py\nkit/*.sql\n')
+        project, owner = db_lists.read_both(self.tree)
+        self.assertEqual((project.faults, owner.faults, owner.files), ((), (), ('kit/mine.sql', 'mine.bat')))
+        self.assertTrue({'kit/theirs_1.sql', 'kit/theirs_2.sql'} <= set(project.files))
+        self.assertEqual([warning.split(': ')[1] for warning in owner.warnings],
+                         [f'{number} file(s) that fit it are the project\'s own, and are passed over' for number in (1, 2, 2)])
+
+    def test_an_outright_entry_of_his_that_a_pattern_of_the_projects_fits_is_still_an_overlap(self):
+        self.put(*PROJECT_FILES, 'kit/theirs_1.sql', 'kit/theirs_folder.sql/x.txt')
+        self.write_list(PROJECT, PROJECT_TEXT + 'kit/theirs_*.sql\n')
+        for text, overlaps in (('[Files]\nKIT/Theirs_1.sql\n', True), ('[Files]\nkit/theirs_not_there.sql\n', True),
+                               ('[Folders]\nkit\n', True), ('[Folders]\nkit/theirs_folder.sql\n', False)):
+            with self.subTest(list=text):
+                self.write_list(OWNER, text)
+                _, owner = db_lists.read_both(self.tree)
+                self.assertEqual(any('one path cannot be on both lists' in fault for fault in owner.faults), overlaps, owner)
+
+    def test_the_projects_own_list_names_every_file_outright(self):
+        text = (REPOSITORY_ROOT / 'DB' / PROJECT).read_bytes().decode('utf-8')
+        entries, faults = db_lists.parse_list(text, PROJECT)
+        self.assertEqual((faults, [entry.written for entry in entries if entry.is_pattern]), ([], []))
 
 
 class TheTwoListsApart(InventedTree):

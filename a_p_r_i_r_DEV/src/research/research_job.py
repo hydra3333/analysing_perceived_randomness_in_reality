@@ -1228,7 +1228,8 @@ def back_up_after_the_job(job: Job, started: str) -> bool:
     if job.unproved is not None and job.unproved.words:
         return False
     try:
-        path = job.backup(job.settings, 'after job', job.now().astimezone())
+        backups.backup_with_words(job.settings, 'after job', job.now().astimezone(), job.say, job.backup,
+                                  made='Backup made: ')
     except Exception as fault:                  # a backup that fails must not undo or hide the job's work
         text = f'{type(fault).__name__}: {fault}'
         job.failed.append(f'the backup after the job was not made: {text}')
@@ -1237,7 +1238,6 @@ def back_up_after_the_job(job: Job, started: str) -> bool:
         with open(job.settings.tree_root / JOB_LOG, 'ab') as stream:
             stream.write(lists.record_bytes({'started': started, 'note': job.failed[-1]}))
         return False
-    job.say(f'Backup made: {path}')
     return True
 
 

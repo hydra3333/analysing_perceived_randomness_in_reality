@@ -3,35 +3,44 @@
 What this file is for
     Everything a tree computes can be made again, so a backup is a convenience and a protection of what cannot:
     the accepted results (source_data), and the state of the software and of the small files beside the methods.
-    A backup is one ordinary ZIP file of the whole tree at maximum compression, named with the role, the date
+    A backup is one ordinary ZIP file of the whole tree, named with the role, the date
     and time and why it was made, for example PROD_20261201_201012_after_job.zip. Any ZIP program opens it.
     It leaves out the tree's Python environment (.venv, rebuilt by the owner's two scripts; the job log records
-    the versions) and the lock file. Nothing is read twice, no digest is kept, and no backup is ever written
-    over or deleted by this project.
+    the versions), the lock file, and what the owner's own list names (research/backup_exclude.py). Nothing is read
+    twice, no digest is kept, and no backup is ever written over or deleted by this project.
+    backup_with_words makes one and is never a silent wait: how much there is, what is left out, how far it has come.
 
 Which part of the scheme it carries out
-    exchange/Claude_The_Simple_Scheme_v0_2_20261126.md section 7.
+    exchange/Claude_The_Simple_Scheme_v0_2_20261126.md section 7; exchange/Claude_R064_Short_Design_v0_2_20261230.md,
+    A1 to A5 (RAT-200).
 
 Which of the project's own modules it uses
+    research.backup_exclude  what the owner's list leaves out, and the words about it
     research.settings      TreeSettings: the tree's folder and its backup folder; ENVIRONMENT_FOLDER
     research.tree_lock     the lock file's place, to leave it out
 
 What uses it
-    research/research_job.py (after every job), src/research_command.py (Backup.bat), the tools of deploy/ (before
-    every replacement), and the tests.
+    research/research_job.py (after every job), src/research_command.py (Backup.bat), research/method_status.py (before
+    a retirement or a reinstatement), installer/receiver.py (before every install and copy), and the tests.
 """
 from __future__ import annotations
 
 import os
 import re
+import threading
+import time
 import zipfile
 from pathlib import Path
 
+from research.backup_exclude import DATABASE_ENDING, DB_FOLDER, MEGABYTE, Selection, select, size_of
 from research.settings import ENVIRONMENT_FOLDER, PC_PATTERN, TreeSettings, pc_name
 from research.tree_lock import LOCK_NAME, RECORDS_FOLDER
 
-# The compression of a backup: the ordinary ZIP method every ZIP program reads, at its highest level.
-ZIP_METHOD, ZIP_LEVEL = zipfile.ZIP_DEFLATED, 9
+# The compression of a backup: the ordinary ZIP method every ZIP program reads, at its ordinary level. The highest, 9,
+# took three times as long for the same size (150 MB of results database: 3.3 s and 1.0 s, 22.7 and 22.9 MB; R-054).
+ZIP_METHOD, ZIP_LEVEL = zipfile.ZIP_DEFLATED, 6
+# How often a backup says how far it has come, in seconds: seldom enough to read, often enough not to look stuck.
+WORDS_SECONDS = 20
 # A backup is written under its name plus this ending and renamed when it is whole, so that a file ending .zip
 # in the backup folder is always a finished backup.
 UNFINISHED_SUFFIX = '.writing'
@@ -72,9 +81,12 @@ def put_in_place(unfinished: Path, path: Path) -> Path:
             candidate = path.with_name(f'{path.stem}_{number}{path.suffix}')
 
 
-def files_to_back_up(tree_root: Path) -> list:
-    """Every file of a tree that goes into a backup, as paths from the tree root with forward slashes, in order:
-    all of them but the Python environment, the lock file and Python's caches.
+def files_to_back_up(tree_root: Path, before_change: bool = False) -> Selection:
+    """What a backup of a tree holds and what the owner's list leaves out of it (research/backup_exclude.py). Never
+    in question at all: the Python environment, the lock file and Python's caches.
+
+    before_change: True for the backup before an install or a copy, which leaves out only databases and reports.
+    Returns the Selection, its paths from the tree root with forward slashes, in order.
 
     Raises OSError if any folder of the tree cannot be listed (the tree itself included): a backup that silently
     lacked a folder would look whole, and a replacement would then go ahead on the strength of it."""
@@ -94,15 +106,16 @@ def files_to_back_up(tree_root: Path) -> list:
             relative = (Path(current) / name).relative_to(tree_root).as_posix()
             if relative != lock:
                 found.append(relative)
-    return sorted(found)
+    return select(tree_root, sorted(found), before_change)
 
 
-def make_backup(settings: TreeSettings, why: str, moment) -> Path:
+def make_backup(settings: TreeSettings, why: str, moment, before_change: bool = False) -> Path:
     """Make a backup of a tree now.
 
     settings: the tree's settings (its folder, and its backup folder, which is made if it does not exist).
     why: a few words for the file's name, for example 'after job' or 'before install'.
     moment: the present time on the PC's clock, for the file's name.
+    before_change: as files_to_back_up takes it.
     Returns the backup's path, for example D:\\a_p_r_i_r_backups\\PROD\\PROD_I5-4670_20261215_203000_after_job.zip.
     Raises BackupFailed if the backup folder cannot be made, a folder or a file of the tree cannot be read or
     the ZIP cannot be written; what was begun is removed, so that no half backup is left looking like a whole
@@ -120,7 +133,7 @@ def make_backup(settings: TreeSettings, why: str, moment) -> Path:
         unfinished = path.with_name(f'{path.name}.{os.getpid()}{UNFINISHED_SUFFIX}')
         try:
             with zipfile.ZipFile(unfinished, 'x', compression=ZIP_METHOD, compresslevel=ZIP_LEVEL) as archive:
-                for relative in files_to_back_up(tree_root):
+                for relative in files_to_back_up(tree_root, before_change).going_in:
                     archive.write(tree_root / relative, relative)
             path = put_in_place(unfinished, path)
         except BaseException:
@@ -130,4 +143,57 @@ def make_backup(settings: TreeSettings, why: str, moment) -> Path:
     except (OSError, zipfile.BadZipFile, ValueError) as fault:
         raise BackupFailed(f'the backup of the {settings.role} tree into {folder} was not made: '
                            f'{type(fault).__name__}: {fault}') from None
+    return path
+
+
+def backup_with_words(settings: TreeSettings, why: str, moment, say, backup=None, before_change: bool = False,
+                      note: str = '', made: str = '') -> Path:
+    """Make a backup and say so: never a silent wait (the owner, decision log entry 1466).
+
+    settings, why, moment, before_change: as make_backup takes them.  say: prints one line.  backup: None for that
+    function (the tests give others; before_change is handed on only when it is True).  note: a sentence to add to the
+    first line.  made: the words before the backup's path when it is done; for example 'Backup made: '.
+    Says how much there is and what the owner's list leaves out; then, every WORDS_SECONDS, how much of the ZIP is
+    written; then the backup's path and how long it took. Returns the path. Raises BackupFailed, as the backup does.
+    The words are only words: if the sizes cannot be read, less is said, and the backup itself decides whether it can
+    be made.
+    """
+    role, folder, started, ended = settings.role, settings.backup_root, time.monotonic(), threading.Event()
+    unfinished = f'*.{os.getpid()}{UNFINISHED_SUFFIX}'                  # the name the backup being made has meanwhile
+    what, left_out = '', ()
+    try:
+        selection = files_to_back_up(settings.tree_root, before_change)
+        databases = [path for path in selection.going_in
+                     if path.lower().startswith(f'{DB_FOLDER}/') and path.lower().endswith(DATABASE_ENDING)]
+        what = (f': {len(selection.going_in):,} files, '
+                f'{size_of(settings.tree_root, selection.going_in) / MEGABYTE:,.0f} MB before compression'
+                + (f', of which {len(databases)} database(s) in DB are '
+                   f'{size_of(settings.tree_root, databases) / MEGABYTE:,.0f} MB' if databases else ''))
+        left_out = selection.words
+    except OSError:
+        pass                                # the backup, which lists the tree again, says what is wrong
+    say(f'Making the backup of the {role} tree{what}.{f" {note}" if note else ""}')
+    for line in left_out:
+        say(line)
+
+    def say_how_far() -> None:
+        """Until the backup ends: now and then, what its unfinished file holds."""
+        while not ended.wait(WORDS_SECONDS):
+            try:
+                written = sum(path.stat().st_size for path in folder.glob(unfinished))
+            except OSError:                 # it was renamed at this very moment: the next words are the last ones
+                continue
+            say(f'    backup: {written / MEGABYTE:,.0f} MB of the ZIP written; '
+                f'{time.monotonic() - started:.0f} s so far')
+
+    words = threading.Thread(target=say_how_far, daemon=True)
+    try:
+        words.start()
+        path = (backup or make_backup)(settings, why, moment, *((True,) if before_change else ()))
+    finally:                                # whatever ended it, Ctrl+C too: no word of it comes after this
+        ended.set()
+        if words.ident is not None:         # None: a Ctrl+C came before it had started
+            words.join()
+    say(f'{made or f"Backup made of the {role} tree: "}{path}')
+    say(f'    it took {time.monotonic() - started:.0f} s')
     return path

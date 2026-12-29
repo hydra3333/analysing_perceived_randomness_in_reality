@@ -48,7 +48,7 @@ AV_RUN.bat REAL
   counted once.
 - **Each run makes a NEW database for each game** in the `DB` folder, `AV_POWERBALL_d1597_<date>_<time>.sqlite` or
   `AV_POWERBALL_INVENTED_1_<date>_<time>.sqlite`: about 150 MB for both games. They go into every backup of the tree
-  while they are there. Delete the ones you no longer want.
+  while they are there, unless you leave them out (the manual, section 7). Delete the ones you no longer want.
 - **The report** is made in the `DB` folder, to open in a browser, and the same in short as `.txt`.
   `AV_REPORT_INVENTED.html` is made afresh each time. **A `REAL` report has a name of its own**, with its last draws and
   its stamp: `AV_REPORT_REAL_POWERBALL_d1597_OZLOTTO_d1714_<date>_<time>.html`. A new run gets a name

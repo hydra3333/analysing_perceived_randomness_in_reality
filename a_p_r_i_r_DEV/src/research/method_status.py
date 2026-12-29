@@ -25,7 +25,7 @@ Which part of the design it carries out
     record (S1); until then a method is "installed" when its folder is a valid variant folder of this tree.
 
 Which of the project's own modules it uses
-    research.backup           make_backup, BackupFailed: the one backup before the first real change
+    research.backup           backup_with_words, BackupFailed: the one backup before the first real change
     research.method_flags     the retirement file: its name, how it is read and written
     research.reader           results_on_file and results_paths: the last draw this tree holds of each game
     research.variant_folders  find_variants: the methods this tree holds
@@ -381,8 +381,8 @@ def main(arguments, settings, retiring: bool, moment, say=print, backup=backups.
             if not plan.changes:
                 say(f'{word} - END - nothing to do; nothing was changed.')
                 return EXIT_DONE
-            path = backup(settings, f'before {word.lower()}', moment)
-            say(f'  Backup made first: {path}')
+            backups.backup_with_words(settings, f'before {word.lower()}', moment, say, backup,
+                                      made='  Backup made first: ')
             apply_changes(plan.changes)
     except (StatusRefused, LaunchRefused, backups.BackupFailed) as refusal:
         say(f'REFUSED: {refusal}')

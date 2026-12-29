@@ -4,6 +4,8 @@
 /ENVIRONMENT.ini
 # The tree's own report settings, if the owner makes one from REPORT_SETTINGS.example.ini (each tree has its own).
 /REPORT_SETTINGS.ini
+# The owner's own list of what this tree's backups leave out, if he makes one from BACKUP_EXCLUDE.example.ini.
+/BACKUP_EXCLUDE.ini
 /.venv/
 /source_data/
 /results/

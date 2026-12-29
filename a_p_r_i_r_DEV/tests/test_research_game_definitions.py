@@ -406,8 +406,8 @@ class BothProgramsAndTheCommands(unittest.TestCase):
             self.assertFalse((tree / 'results').exists(), command)
         code, printed = self.run_a_command(tree, 'backup', 'faulty_tree_code.game_profiles')
         self.assertEqual(code, 0, printed)
-        self.assertTrue(printed[-1].startswith(f'Backup made of the DEV tree at {tree}: '), printed)
-        self.assertTrue(Path(printed[-1].split(': ', 1)[1]).is_file(), 'the backup is there')
+        self.assertTrue(printed[-2].startswith(f'Backup made of the DEV tree at {tree}: '), printed)
+        self.assertTrue(Path(printed[-2].split(': ', 1)[1]).is_file(), 'the backup is there')
         # Any other fault of loading is a fault, and is never dressed up as the refusal.
         with self.assertRaisesRegex(RuntimeError, 'something else is wrong'):
             self.run_a_command(tree, 'research', 'other_fault')

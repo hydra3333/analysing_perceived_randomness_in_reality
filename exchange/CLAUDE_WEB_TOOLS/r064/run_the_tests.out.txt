@@ -1,0 +1,28 @@
+R-064, 30 December 2026: the tests of the parts it changes and of what uses them (run_the_tests.sh), in the cloud, on invented trees.
+release, tree_commands and file_form were run again after the four launchers' words were put back; that run is what is shown.
+release: Ran 69 tests in 25.712s OK
+db_delivery: Ran 44 tests in 20.320s OK
+backup_exclude: Ran 26 tests in 8.270s OK
+db_lists: Ran 32 tests in 0.045s OK
+tree_commands: Ran 24 tests in 3.668s OK
+command_start: Ran 5 tests in 0.103s OK
+compare_science: Ran 63 tests in 42.909s OK
+game_definitions: Ran 14 tests in 0.888s OK
+identity: Ran 25 tests in 0.070s OK
+installed_record: Ran 5 tests in 0.061s OK
+method_status: Ran 23 tests in 0.259s OK (skipped=1)
+job: Ran 42 tests in 75.473s OK
+job_under_lock: Ran 5 tests in 2.142s OK
+job_workers: Ran 27 tests in 49.799s OK (skipped=1)
+look_first: Ran 10 tests in 11.436s OK
+reporting_job: Ran 49 tests in 63.808s OK
+reporting_recovery: Ran 16 tests in 37.973s OK
+db_build: Ran 44 tests in 30.031s OK
+db_open: Ran 8 tests in 1.275s OK (skipped=1)
+db_session: Ran 26 tests in 3.897s OK (skipped=1)
+db_movie: Ran 7 tests in 0.869s OK
+db_documents: Ran 19 tests in 5.298s OK
+environment_scripts: Ran 7 tests in 0.002s OK
+file_form: Ran 13 tests in 4.728s OK
+file_form_utf8: Ran 19 tests in 0.998s OK
+study_E_068: Ran 76 tests in 88.863s OK

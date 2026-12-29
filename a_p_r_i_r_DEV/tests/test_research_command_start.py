@@ -54,7 +54,7 @@ class TheStart(fx.JobCase):
         self.assertFalse((tree / 'records' / 'TREE.lock').exists())
         code, said, started = self.run_command(tree, 'backup')
         self.assertEqual(code, 0, said)
-        self.assertTrue(said[-1].startswith('Backup made of the QA tree'), said)
+        self.assertTrue(said[-2].startswith('Backup made of the QA tree'), said)
 
     def test_the_software_is_checked_and_the_command_works_under_the_lock_taken_first(self):
         tree = fx.make_tree(self.root / 'q', role='QA')

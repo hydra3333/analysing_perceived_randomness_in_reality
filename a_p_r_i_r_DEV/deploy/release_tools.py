@@ -115,6 +115,7 @@ def database_sets(dev: Path) -> DatabaseSets:
     part = {'project': {'fingerprint': fingerprint, 'files': files} if approved else None, 'owner': {'files': his}}
     said = [] if approved else ['  left out: the database software (not approved as it stands; Make_Installable.bat '
                                 'DB)']
+    said += [f'  WARNING: {warning}' for warning in project.warnings + owner.warnings]
     problem = db_delivery.release_problem(part)
     return DatabaseSets(part, tuple(said + db_delivery.describe_release(part)),
                         (f'the files that DEV\'s two DB lists name cannot be released: {problem}',) if problem else ())

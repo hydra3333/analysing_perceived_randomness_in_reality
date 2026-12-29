@@ -223,16 +223,17 @@ def backup_alone(settings, under_lock: str | None = None) -> int:
     being written. settings: the tree's settings. under_lock: None to take the lock, or the key of the lock held
     for it. Returns 0, or EXIT_BAD_COMMAND if the lock is held or the backup could not be made (the reason is
     printed)."""
-    from research.backup import BackupFailed, make_backup
+    from research.backup import BackupFailed, backup_with_words
     from research.tree_lock import LaunchRefused, tree_lock
+    from research.windows_text import say_line
     moment = datetime.now().astimezone()
     try:
         with tree_lock(settings.tree_root, 'backup', moment.strftime('%Y-%m-%d %H:%M'), held_key=under_lock):
-            path = make_backup(settings, 'on demand', moment)
+            backup_with_words(settings, 'on demand', moment, say_line,
+                              made=f'Backup made of the {settings.role} tree at {settings.tree_root}: ')
     except (LaunchRefused, BackupFailed) as refusal:
         print(f'REFUSED: {refusal}')
         return EXIT_BAD_COMMAND
-    print(f'Backup made of the {settings.role} tree at {settings.tree_root}: {path}')
     return 0
 
 

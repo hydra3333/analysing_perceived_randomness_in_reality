@@ -51,8 +51,6 @@ from __future__ import annotations
 import json
 import os
 import subprocess
-import threading
-import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -60,6 +58,7 @@ from installer import db_delivery, layout, planner
 from installer.release_check import RETIRED, Release
 from research import backup as backups
 from research import installed_record, package_list
+from research.backup_exclude import LIST_NAME as EXCLUDE_LIST_NAME
 from research.method_flags import RETIRED_NAME
 from research.settings import ROLES, SETTINGS_FILE_NAME, SettingsRefused, read_settings
 from research.tree_lock import EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_FOLDER, LaunchRefused, tree_lock
@@ -86,9 +85,6 @@ ASK_ENVIRONMENT = ('import json, platform\nfrom importlib import metadata\n'
                    'for d in metadata.distributions() if d.metadata["Name"]}}))')
 # How long one step of waiting for the tree's job lasts; between steps Python notices a Ctrl+C.
 WAIT_STEP_SECONDS = 1.0
-# How often a backup being made says how far it has come, in seconds.
-BACKUP_WORDS_SECONDS = 20
-MEGABYTE = 1024 ** 2
 
 
 class Refused(Exception):
@@ -155,8 +151,8 @@ def find_target(folder: Path, holding_lock: bool = False) -> Target:
     with no role, or with DEV; a held lock (unless the receiver itself holds it: holding_lock, for the check made
     again under it); anything that is neither empty, nor paused, nor an established tree of its role (its settings
     must be readable and name that role). An empty records folder (left by an earlier pause's lock) is no content. A
-    paused folder holds only what the pause put in, the settings and .venv the owner then made, and the record the
-    dependency script writes as it fills the .venv (DEPENDENCY_RECORD_FOLDER; B3's STOP, entry 1074)."""
+    paused folder holds only what the pause put in, the settings, the backup list and .venv the owner then made, and
+    the record the dependency script writes as it fills the .venv (DEPENDENCY_RECORD_FOLDER; entry 1074)."""
     folder = Path(os.path.realpath(folder))
     role = role_of_folder(folder)
     if not folder.is_dir():
@@ -175,7 +171,7 @@ def find_target(folder: Path, holding_lock: bool = False) -> Target:
     if records.is_dir() and {entry.name for entry in records.iterdir()} <= ({LOCK_NAME} if holding_lock else set()):
         names.discard(RECORDS_FOLDER)
     pause = (set(layout.ENVIRONMENT_FILES) | set(layout.EXAMPLE_SETTINGS)
-             | {SETTINGS_FILE_NAME, ENVIRONMENT_FOLDER, DEPENDENCY_RECORD_FOLDER})
+             | {SETTINGS_FILE_NAME, EXCLUDE_LIST_NAME, ENVIRONMENT_FOLDER, DEPENDENCY_RECORD_FOLDER})
     if not names:
         return Target(folder, role, EMPTY)
     if names <= pause and set(layout.ENVIRONMENT_FILES) <= names:
@@ -269,10 +265,11 @@ def environment_instructions(target: Target, command: str = 'Install_Release.bat
 
 
 def put_in_environment(target: Target, source_tree: Path) -> list:
-    """Put in only the arriving software's five environment files (and, in a fresh folder, the two example settings
-    files), then check that they are in place. Returns the names put in. Raises OSError if one cannot be written,
-    or Failed if one is not in place afterwards."""
-    names = list(layout.ENVIRONMENT_FILES) + (list(layout.EXAMPLE_SETTINGS) if target.fresh else [])
+    """Put in only the arriving software's five environment files (and, in a fresh folder, the example settings files
+    it holds: an older backup has two, not three), then check that they are in place. Returns the names put in. Raises
+    OSError if one cannot be written, or Failed if one is not in place afterwards."""
+    names = list(layout.ENVIRONMENT_FILES) + [name for name in layout.EXAMPLE_SETTINGS
+                                              if target.fresh and (Path(source_tree) / name).is_file()]
     for name in names:
         planner.copy_file(source_tree, target.folder, name)
     wrong = planner.differing(source_tree, target.folder, names)
@@ -306,45 +303,11 @@ def backup_first(target: Target, why: str, moment, backup, say) -> Path:
     """The backup of an established tree before a change, never a silent wait (the owner, decision log entry 1466).
 
     target: the tree.  why, moment: as research.backup.make_backup takes them, for example 'before install'.  backup:
-    that function (the tests give others).  say: prints one line.
-    Says how much there is to back up; then, every BACKUP_WORDS_SECONDS, how much of the ZIP is written; then the
-    backup's path and how long it took. Returns the path. Raises BackupFailed, as the backup does. The words are only
-    words: if the sizes cannot be read, less is said, and the backup itself decides whether it can be made.
-    """
-    role, folder, started, ended = target.role, target.settings.backup_root, time.monotonic(), threading.Event()
-    unfinished = f'*.{os.getpid()}{backups.UNFINISHED_SUFFIX}'          # the name the backup being made has meanwhile
-    try:
-        sizes = {name: (target.folder / name).stat().st_size for name in backups.files_to_back_up(target.folder)}
-        databases = [size for name, size in sizes.items() if name.startswith('DB/') and name.endswith('.sqlite')]
-        what = (f': {len(sizes):,} files, {sum(sizes.values()) / MEGABYTE:,.0f} MB before compression'
-                + (f', of which {len(databases)} database(s) in DB are {sum(databases) / MEGABYTE:,.0f} MB'
-                   if databases else ''))
-    except OSError:
-        what = ''
-    say(f'Making the backup of the {role} tree{what}. Nothing is changed until it is whole. With large databases in DB '
-        f'it takes minutes.')
-
-    def say_how_far() -> None:
-        """Until the backup ends: now and then, what its unfinished file holds."""
-        while not ended.wait(BACKUP_WORDS_SECONDS):
-            try:
-                written = sum(path.stat().st_size for path in folder.glob(unfinished))
-            except OSError:                 # it was renamed at this very moment: the next words are the last ones
-                continue
-            say(f'    backup: {written / MEGABYTE:,.0f} MB of the ZIP written; '
-                f'{time.monotonic() - started:.0f} s so far')
-
-    words = threading.Thread(target=say_how_far, daemon=True)
-    try:
-        words.start()
-        path = backup(target.settings, why, moment)
-    finally:                                # whatever ended it, Ctrl+C too: no word of it comes after this
-        ended.set()
-        if words.ident is not None:         # None: a Ctrl+C came before it had started
-            words.join()
-    say(f'Backup made of the {role} tree: {path}')
-    say(f'    it took {time.monotonic() - started:.0f} s')
-    return path
+    that function (the tests give others).  say: prints one line. It is the backup BEFORE A CHANGE: the owner's list
+    leaves out of it only databases and reports (research/backup_exclude.py).
+    Returns the path. Raises BackupFailed, as the backup does."""
+    return backups.backup_with_words(target.settings, why, moment, say, backup, before_change=True,
+                                     note='Nothing is changed until it is whole.')
 
 
 def run_tree_job(target: Target, key: str, say) -> int:

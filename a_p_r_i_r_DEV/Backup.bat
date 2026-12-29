@@ -1,7 +1,7 @@
 @echo off
 setlocal DisableDelayedExpansion
 rem A backup of THIS tree now (the simple scheme v0.2, section 7): one plain ZIP in the tree's backup folder,
-rem without .venv and the lock file. The research job makes one at its end anyway.
+rem without .venv, the lock file and what BACKUP_EXCLUDE.ini names. The research job makes one at its end anyway.
 rem Usage: Backup.bat
 rem It starts src\research_command.py with the word "backup", by this tree's own Python, in isolated mode and
 rem writing no cache; what is typed after the command is passed on unchanged. The tree is the folder this file is in.
@@ -15,7 +15,7 @@ rem The times (R-056): DB\system\db_times.py says when this starts and ends. Wit
 set "CLOCK=%ROOT%DB\system\db_times.py"
 set "BEGAN="
 if exist "%CLOCK%" for /f "delims=" %%T in ('""%PY%" -I -B "%CLOCK%" START %~n0"') do set "BEGAN=%%T"
-echo Making a backup of this tree. Nothing is shown until it is made: with large databases in DB that takes minutes. It is not stuck.
+echo Making a backup of this tree. With large databases in DB that takes minutes; it says how far it has come.
 "%PY%" -I -B -u "%TOOL%" backup %*
 set "CODE=%ERRORLEVEL%"
 if defined BEGAN "%PY%" -I -B "%CLOCK%" END %~n0 "%BEGAN%"

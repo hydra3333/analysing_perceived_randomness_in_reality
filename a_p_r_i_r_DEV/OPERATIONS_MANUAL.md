@@ -12,7 +12,9 @@ E_029 and E_030, RAT-191), **and 24 December 2026** (R-052: the results database
 copy of software now carry of `DB`; `Make_Installable.bat DB`; the helper BATs, now six; the launchers' description),
 **and 25 December 2026** (the first helper BAT approves the database software too; section 13: a database holds the
 ranking reports the tree holds, and says so in a box where any are missing; section 7: how long a backup takes, and
-that it says so), **and 26 December 2026** (every command shows its times: Appendix A).
+that it says so), **and 26 December 2026** (every command shows its times: Appendix A), **and 30 December 2026**
+(RAT-200, RAT-201: section 7: `BACKUP_EXCLUDE.ini`, your own list of what a backup leaves out, and every backup says how
+far it has come; section 5: `experiment_db_root`; section 11.3: the list goes with software into a QA).
 Written by the Claude web chat from the code of build stages B1 and B2 (DEV, the integrated design RAT-163 with
 RAT-164 to RAT-166). It replaces edition 3,
 the long one, which is in Git's history; the reasons behind the rules are in the specifications, the decision log
@@ -134,7 +136,8 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 - The database software, and the files of your own that you list: with the software (section 13). A results database:
   never; each tree builds its own.
 - Settings files (`ENVIRONMENT.ini`, `REPORT_SETTINGS.ini`) are never copied, installed over or written by a program
-  (you may put back a tree's own settings from its own backup by hand).
+  (you may put back a tree's own settings from its own backup by hand). `BACKUP_EXCLUDE.ini` likewise, but for one
+  thing: a copy of software from a PROD's backup into a QA brings PROD's (section 11.3).
 
 **The rules that matter.**
 
@@ -161,6 +164,7 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 | `ENVIRONMENT.example.ini` | the settings' form, each line explained | yes |
 | `*.bat` at the root | the launchers, each a BAT that starts a program under `src\` (or, in DEV, `deploy\`); the environment scripts; `Run_Studies.bat`, the one list of the tree's studies (RAT-188) | yes |
 | `OPERATIONS_MANUAL.md` | this manual | yes (the master) |
+| `BACKUP_EXCLUDE.example.ini`, `BACKUP_EXCLUDE.ini` | the backup list explained; the tree's own, if made (section 7) | the example only |
 | `REPORT_SETTINGS.example.ini`, `REPORT_SETTINGS.ini` | the report settings explained; the tree's own, if made (section 3) | the example only |
 | `src\research\` | the engine: reading results, forecasting, scoring, OV-1, the job | yes |
 | `src\reporting\` | the reporting part, with `studies\` (each study's files, for example `studies\E_068\`; RAT-188) | yes |
@@ -264,7 +268,11 @@ Exit code: 0 finished cleanly; 1 not cleanly, or a game stopped; 3, 4, 5 belong 
     POWERBALL: results on file through draw 1594; 64 methods in the tree
     POWERBALL: finished. Results on file through draw 1594; written: 64 forecasts, 64 scores, ...
     OZLOTTO: ...
+    Making the backup of the PROD tree: 1,234 files, 1,600 MB before compression, of which 2 database(s) in DB are ...
+      left out by BACKUP_EXCLUDE.ini: ...
+        backup: 120 MB of the ZIP written; 20 s so far
     Backup made: T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261128_121921_after_job.zip
+        it took 45 s
     RESEARCH JOB - END - 2026-11-28 12:19 - the PROD tree at G:\a_p_r_i_r_PROD
     The job finished.
 
@@ -526,11 +534,14 @@ copied, installed over or rewritten by a program):
 | `workers` | the number of worker processes (below) | no (default 2) |
 | `spread` | `auto` or `off` (below) | no (default `auto`) |
 | `instance` | a short word, only for two trees of one role sharing a PC or a backup folder | no |
+| `experiment_db_root` | the folder, outside the tree and its backups, where the experiments keep their databases and reports, each in a folder of its own | no (an experiment that needs it refuses and says so; nothing else is stopped) |
 
 - The file names no tree's folder: the tree is the folder its launchers lie in.
 - Refused, plainly, with nothing done: a missing or unreadable file; the earlier form that named all three trees
   (write it afresh from the example); a folder whose name does not end in the role; a relative path, a link or
   junction, a network place, or a file where a folder should be.
+- `experiment_db_root`: on the 3900X `D:\a_p_r_i_r\EXPERIMENT_DB\DEV` (or `\QA`, `\PROD`), on the i5
+  `E:\a_p_r_i_r\EXPERIMENT_DB\PROD`. **No backup of a tree holds what lies there:** keeping it safe is yours to do.
 - If `pc` is not this PC, every command warns (`WARNING W6`: check the workers, the backup folder and `.venv`) and
   goes on.
 
@@ -725,18 +736,33 @@ STOP:** nothing is released or installed; keep the backup; report the whole outp
 - **Names:** `<ROLE>_<PC>[_<instance>]_<date>_<time>_<why>.zip`, for example
   `PROD_I5-4670_20261215_203000_after_job.zip`; `<why>` is `after_job`, `before_retire`, `before_reinstate` or
   `on_demand`.
-- **A backup takes minutes where large databases lie in `DB`,** since each is compressed again every time. An install
-  or a copy says how much there is, then every 20 seconds how far its backup has come. A job, `Backup.bat`, a
-  retirement and a reinstatement say it once, at their start, and are then silent until the backup is made.
+- **A backup takes minutes where large databases lie in `DB`,** since each is compressed again every time. Every backup
+  says how much there is and what is left out, then every 20 seconds how far it has come, then how long it took.
 - Written under a temporary name and named only when whole; **never written over** (a number is added if the name is
   taken); never deleted by the system: delete old ones yourself.
 - A backup needs only the settings, the tree's own Python and the lock: it works when the software, the environment
   or the definitions are in trouble. It holds no `.venv`. If `.venv` cannot run, copy the tree's folder by hand.
 - **DEV is not restored from a tree backup:** its software is in Git; its results come back by its job, from your
   full-project backup, or by a copy of data from a PROD's or a QA's backup (`Copy_From_Backup`, section 11.3).
-- **A tree's backup holds its `DB` folder whole, every results database in it included,** and copies files as they
-  are: close whatever has a database open before a job or a backup, and delete the databases you have finished with
-  (section 13).
+- **Without a list of yours a tree's backup holds its `DB` folder whole, every results database in it included.** It
+  copies files as they are: close whatever has a database open before a job or a backup, and delete the databases you
+  have finished with (section 13).
+- **What a backup leaves out is yours to say, tree by tree: `BACKUP_EXCLUDE.ini`** (RAT-200). Copy
+  `BACKUP_EXCLUDE.example.ini`, which explains itself, to that name beside it, and take the `;` from the lines you want:
+
+      [Files]
+      DB\AV_*.sqlite
+      DB\DB_*.sqlite
+
+  - Only what lies in `DB`, and the reports (`results\research\<GAME>\reports`), can be left out. All else always goes
+    in, and in `DB` so do the files an install or a copy put there, the two install lists, and, before an install or a
+    copy, everything but databases and reports: whatever is about to be replaced is in the backup made just before.
+  - **The games' databases can hold research tables of your own,** which `DB_BUILD.bat` cannot make again. Before you
+    leave the databases out, keep a copy of those outside the tree (`DB_SAVE.bat` makes a sound one).
+  - A line that is wrong, or a list that cannot be read, leaves nothing out, and the backup says so. The list never
+    stops a backup, and changing it makes nothing be calculated again. No list: nothing is left out.
+  - **A tree put back by hand from a backup without its reports** needs `Run_Reports.bat ALL` before its databases are
+    built, or they hold the latest draws' reports only.
 - Run your full-project backup and copying script with the trees idle (it refuses while DEV's lock exists).
 
 ---
@@ -1058,7 +1084,7 @@ Python, and only when that environment is ready; stage 1 starts it for you. You 
    - **The environment's pause:** if the tree has no settings file or no `.venv`, or its `.venv` lacks a package
      the release's list requires, it shows a preliminary plan (the full plan cannot be shown until the
      environment is ready; `--show` stops here, writing nothing), takes the tree's lock, backs up an established
-     tree, puts in only the five environment files (and, in a fresh folder, the two example settings files),
+     tree, puts in only the five environment files (and, in a fresh folder, the example settings files),
      releases the lock and ends
      `NOT FINISHED` (exit 6) with exact instructions. Do them, then the same command again (the same window will do:
      `create_venv.bat` leaves nothing active). No program makes, fills or deletes a `.venv` by itself. The record the
@@ -1124,7 +1150,8 @@ commands.
   record names:** the project's as one whole approved set or not at all, yours one by one as they stand in the backup;
   never a database or a file no list named. A box, in the plan and at the end, says so if the tree will not be a full
   clone of the backup's `DB` software. The tree keeps its settings, report settings, logs and
-  reports.
+  reports. **A QA takes PROD's `BACKUP_EXCLUDE.ini` with the software,** an empty one too, since it is to be like PROD;
+  the plan says so beforehand. If PROD's backup holds none, and in every other copy, the tree keeps its own.
 - It shows both games' last draws on each side and any draw that differs. Older data or software needs `--older`.
   Then the tree's own job, without fetching; its notices about starts and retirements are expected.
 - **The environment:** a copy of `software` or `both` pauses for the environment as an install does (11.2), the
@@ -1156,8 +1183,9 @@ commands.
   `Copy_From_Backup.bat --check <backup.zip> <a tree whose .venv is ready>` it, from any unpacked release, and compare
   its role, release and pairs with what you expect; rename the tree aside; unpack the backup into an empty folder of the
   tree's name, never over a live tree; build `.venv` to the list in the restored dependency script; review the settings
-  (another PC: adjust them); `Run_Research.bat --no-update`; then the ordinary run. A damaged backup: use another, or
-  start fresh. DEV: your full-project backup or DEV's own backup, then Git.
+  (another PC: adjust them); if the backup left the reports out (section 7), `Run_Reports.bat ALL`; then
+  `Run_Research.bat --no-update`; then the ordinary run. A damaged backup: use another, or start fresh. DEV: your
+  full-project backup or DEV's own backup, then Git.
 - **A move:** tasks off, no job running; move the folder; delete and rebuild `.venv`; adjust the settings (the PC,
   the backup folder) and the tasks; run. Nothing is made again because of the move.
 - **A left or kept lock:** section 8.4; then run again, restore, or start fresh, as you choose.
@@ -1207,7 +1235,8 @@ tables join are in the two documents of each game there. In short, from the tree
 - **Each build makes a new file and leaves earlier databases alone,** your research in them included. Your own SQL can
   change one, and `DB_QUERY.bat` with `--memory --save` can replace the original; to keep both, use `--save-as` with a
   fresh name. **Keep every database's name ending in `.sqlite`:** Git, a release and an install know a database by it.
-  You delete the ones you have finished with; until then each is in every backup of the tree (section 7).
+  You delete the ones you have finished with; until then each is in every backup of the tree, unless you leave them out
+  (section 7).
 - **A database holds the ranking reports its tree holds, where they are current and valid.** A tree that has only its
   latest draws' reports gives a much smaller database (a third of the size in December 2026), with the science whole,
   and `DB_BUILD.bat` and every opening then say so in a box of asterisks, with what to do. For every draw's reports:
@@ -1217,10 +1246,12 @@ tables join are in the two documents of each game there. In short, from the tree
   whenever you like, always under that name. Open it in a browser and choose the game. It is for looking only.
 - **`DB\AV` holds the study AV, average vectors:** `AV_RUN.bat`, run by `Run_Research.bat` where it is needed, and by
   you at any time. It makes databases and a report of its own in `DB`, about 150 MB, which every backup of that tree
-  carries until you delete them. `DB\AV\AV_README.md` says how to run it and how to ask its databases questions.
+  carries until you delete them or leave them out (section 7). `DB\AV\AV_README.md` says how to run it and how to ask
+  its databases questions.
 - **Two lists in DEV's `DB` folder say what travels** (11.1 to 11.3): `DB_INSTALL_PROJECT.ini`, the database software,
   approved by `Make_Installable.bat DB`; and your own `DB_INSTALL_OWNER.ini`, which needs no approval and which no
-  approval touches. A fault in either stops `Make_Release.bat`, naming the line.
+  approval touches. In a file's name `*` and `?` stand for other characters; one that finds nothing is only a warning.
+  A fault in either list stops `Make_Release.bat`, naming the line.
 - **In a QA or a PROD, `DB_BUILD.bat` refuses** if the database software there is not the set that was installed.
   Remedy: install a release that carries it. Your databases stay usable meanwhile.
 
@@ -1360,7 +1391,8 @@ Run_Reports.bat [{LAST | DRAW n | ALL [--workbooks]}] [--game {POWERBALL | OZLOT
 Backup.bat
 
   Makes a backup of this tree now: <ROLE>_<PC>[_<instance>]_<date>_<time>_on_demand.zip in the tree's
-  backup_root. Needs only the settings, the tree's Python and the lock. No options.
+  backup_root, without what BACKUP_EXCLUDE.ini leaves out (section 7). Says how far it has come. Needs only
+  the settings, the tree's Python and the lock. No options.
 
   Exit: 0 made, 2 refused or not made (the reason is printed).
 ```

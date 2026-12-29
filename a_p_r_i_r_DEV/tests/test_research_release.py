@@ -35,6 +35,7 @@ import dev_tools                                            # noqa: E402  (after
 import release_tools                                        # noqa: E402
 from installer import copying, layout, planner, receiver, release_check, start_programs, zip_check   # noqa: E402
 from research import backup, installed_record, method_flags, package_list, settings   # noqa: E402
+from research.backup_exclude import MEGABYTE                # noqa: E402
 
 GAME = fx.GAME
 MOMENT = datetime(2026, 12, 12, 15, 30, 0)
@@ -461,25 +462,26 @@ class InstallingARelease(ReleaseCase):
         folder = self.fresh_tree(self.release(self.dev()))
         fx.write_results(folder, GAME, fx.LAST_AT_START)
         (folder / 'DB').mkdir(exist_ok=True)
-        (folder / 'DB' / 'DB_POWERBALL_d1_20261225_000000000.sqlite').write_bytes(b'x' * 3 * receiver.MEGABYTE)
+        (folder / 'DB' / 'DB_POWERBALL_d1_20261225_000000000.sqlite').write_bytes(b'x' * 3 * MEGABYTE)
         target, moment, said = receiver.find_target(folder), MOMENT, []
 
-        def slow(settings, why, at):
+        def slow(settings, why, at, before_change):
             """The real backup, held up while its unfinished file lies there."""
             waiting = settings.backup_root / f'x.zip.{receiver.os.getpid()}{receiver.backups.UNFINISHED_SUFFIX}'
             settings.backup_root.mkdir(parents=True, exist_ok=True)
-            waiting.write_bytes(b'z' * 2 * receiver.MEGABYTE)
+            waiting.write_bytes(b'z' * 2 * MEGABYTE)
             until = time.monotonic() + 30
             while not any('so far' in line for line in said) and time.monotonic() < until:
                 time.sleep(0.01)
             waiting.unlink()
-            return receiver.backups.make_backup(settings, why, at)
-        with mock.patch.object(receiver, 'BACKUP_WORDS_SECONDS', 0.05):
+            return receiver.backups.make_backup(settings, why, at, before_change)
+        with mock.patch.object(receiver.backups, 'WORDS_SECONDS', 0.05):
             path = receiver.backup_first(target, 'before install', moment, slow, said.append)
             self.assertTrue(path.is_file())
             self.assertRegex(said[0], r'^Making the backup of the QA tree: [\d,]+ files, \d+ MB before compression, of which '
                                       r'1 database\(s\) in DB are 3 MB\. Nothing is changed until it is whole\.')
-            self.assertRegex(said[1], r'^    backup: 2 MB of the ZIP written; \d+ s so far$')
+            self.assertEqual(said[1], '  no BACKUP_EXCLUDE.ini in this tree: nothing is left out')
+            self.assertRegex(said[2], r'^    backup: 2 MB of the ZIP written; \d+ s so far$')
             self.assertEqual(said[-2], f'Backup made of the QA tree: {path}')
             self.assertRegex(said[-1], r'^    it took \d+ s$')
             count = len(said)

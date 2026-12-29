@@ -11,11 +11,14 @@ What this file is for
         ; workers = 2                               (optional: the job's worker processes; absent means 2)
         ; spread = auto                             (optional: "auto" or "off"; absent means auto)
         ; instance = i5                             (optional: a short word, for two trees of one role on a PC)
+        ; experiment_db_root = D:\a_p_r_i_r\EXPERIMENT_DB\PROD   (optional: the experiments' own folder)
         pc = I5-4670                                (the PC the file was written for)
     The folder's name must end in the role, so a tree that was copied or renamed runs nothing. backup_root and
-    transfer_root are real local folders outside the tree. A file that names another PC than this one is a warning
-    at the start of every command (S1 step 1), never a refusal, and no program rewrites the file. A file in the
-    earlier form (naming all three trees' folders) is refused, saying that it must be written afresh from
+    transfer_root are real local folders outside the tree. experiment_db_root is kept as written: only an experiment
+    that needs the folder checks it (experiment_folder), so that a wrong one never stops the ordinary work
+    (exchange/Claude_R064_Short_Design_v0_2_20261230.md, A6; RAT-200). A file that names another PC than this one is
+    a warning at the start of every command (S1 step 1), never a refusal, and no program rewrites the file. A file in
+    the earlier form (naming all three trees' folders) is refused, saying that it must be written afresh from
     ENVIRONMENT.example.ini: the one-off step for DEV at the first install (REQ-24). Neither an install nor a copy
     ever writes this file.
 
@@ -49,6 +52,8 @@ def pc_name() -> str:
 # The settings file's name, at the root of every tree, and the example it is written from.
 SETTINGS_FILE_NAME = 'ENVIRONMENT.ini'
 EXAMPLE_FILE_NAME = 'ENVIRONMENT.example.ini'
+# The setting that names the folder outside the tree where the experiments keep their databases and reports.
+EXPERIMENTS_KEY = 'experiment_db_root'
 # The three roles a tree can have.
 ROLES = ('DEV', 'QA', 'PROD')
 # The words of [environment] spread (RAT-154 section 3), and its meaning when the line is absent.
@@ -74,7 +79,8 @@ class TreeSettings:
     in.  backup_root: where its backups go.  transfer_root: the optional transfer folder, or None.
     workers: the number the file gives under [environment] workers, or None if it gives none.
     spread: 'auto' or 'off' as the file gives it, or None if it gives none.  instance: the optional instance word,
-    or None.  pc: the PC the file was written for.
+    or None.  pc: the PC the file was written for.  experiment_db_root: the experiments' folder exactly as written, not
+    checked (experiment_folder checks it), or None.
     """
     role: str
     tree_root: Path
@@ -84,6 +90,7 @@ class TreeSettings:
     spread: str | None = None
     instance: str | None = None
     pc: str = ''
+    experiment_db_root: str | None = None
 
     @property
     def spread_value(self) -> str:
@@ -182,7 +189,7 @@ def settings_from_text(text: str, file_path, tree_root: Path) -> TreeSettings:
     the earlier form; a missing key; a role that is not DEV, QA or PROD; a workers value that is not a whole number
     of at least 1; a spread value that is not "auto" or "off"; an instance or a PC that is not a short word; a
     backup or transfer folder that is relative, not real, or the tree itself or inside it. (Whether this PC allows
-    that many workers is checked by read_settings.)
+    that many workers is checked by read_settings; the experiments' folder, by experiment_folder.)
     """
     parser = configparser.ConfigParser(interpolation=None, delimiters=('=',), strict=True)
     parser.optionxform = str
@@ -239,7 +246,34 @@ def settings_from_text(text: str, file_path, tree_root: Path) -> TreeSettings:
                                   f'or lies inside it, or holds it. It must be a folder outside the tree.')
     return TreeSettings(role=role, tree_root=Path(tree_root), backup_root=folders['backup_root'],
                         transfer_root=folders['transfer_root'], workers=workers, spread=spread, instance=instance,
-                        pc=pc)
+                        pc=pc, experiment_db_root=value(EXPERIMENTS_KEY, required=False))
+
+
+def experiment_folder(settings: TreeSettings, name: str) -> Path:
+    """The folder one experiment keeps its databases and reports in, made if it is not there yet.
+
+    settings: the tree's.  name: the experiment's own folder, for example 'R_062_PCF'.
+    Returns, for example, D:\\a_p_r_i_r\\EXPERIMENT_DB\\DEV\\R_062_PCF. Refuses (SettingsRefused), saying what to
+    write, if the settings name no such folder, or one that is not a full real path on this PC, or one that is the tree
+    or its backup folder, or lies in either, or holds either; or if it cannot be made. Only an experiment calls this.
+    """
+    where = f'{settings.tree_root / SETTINGS_FILE_NAME} [environment] {EXPERIMENTS_KEY}'
+    if settings.experiment_db_root is None:
+        raise SettingsRefused(f'{where}: this setting is missing, and this experiment keeps its databases there. Add a '
+                              f'line such as {EXPERIMENTS_KEY} = D:\\a_p_r_i_r\\EXPERIMENT_DB\\{settings.role} (see '
+                              f'{EXAMPLE_FILE_NAME}).')
+    root = _real_absolute_path(settings.experiment_db_root, where)
+    for other, words in ((settings.tree_root, 'the tree'), (settings.backup_root, 'the backup folder')):
+        if inside(root, other) or inside(other, root):
+            raise SettingsRefused(f'{where}: "{root}" is {words} "{other}", or lies inside it, or holds it. It must be '
+                                  f'a folder outside the tree and its backups.')
+    folder = root / name
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+    except OSError as fault:
+        raise SettingsRefused(f'{where}: the folder {folder} cannot be made '
+                              f'({type(fault).__name__}: {fault}).') from None
+    return _real_absolute_path(str(folder), where)
 
 
 def read_settings(tree_folder: Path, must_be: str | None = None) -> TreeSettings:

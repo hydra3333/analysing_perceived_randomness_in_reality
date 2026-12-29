@@ -410,9 +410,11 @@ DB_QUERY.bat <file> my_changes.sql --memory --save-as my_copy.sqlite
 ## 7. Backups, disk space, and keeping a database whole
 
 - **Every database here is in every backup of the tree,** and a backup is made after every job. Each one you keep adds
-  its size and some time to every backup. Delete the ones you have finished with; a build report can go with its
-  database. `Run_Research.bat` builds a new one after a clean job wherever the newest does not match the tree in all
-  five comparisons. While a game's report inventory is missing or cannot be read, that is after every job.
+  its size and some time to every backup. Delete the ones you have finished with, or leave databases out of that tree's
+  backups with a list of your own (`BACKUP_EXCLUDE.ini`; the manual, section 7), but then keep a copy of any that holds
+  research tables of yours; a build report can go with its database. `Run_Research.bat` builds a new one after a clean
+  job wherever the newest does not match the tree in all five comparisons. While a game's report inventory is missing
+  or cannot be read, that is after every job.
 - **A tree's backup copies files as they are.** A database that something is writing at that moment can be copied half
   changed. **Close the shell, scripts and graphical programs that have a database open before a job or a backup is
   due.**
@@ -603,7 +605,8 @@ DEV's `DB` folder is where your work is made. A release takes to the other trees
 | Arriving in another tree | replaces whatever is at that path | replaces whatever is at that path |
 | Taken off the list | removed from the other trees (left, and named, where it may be yours) | left where it is, and no longer sent |
 
-Yours looks like this. A path is from the `DB` folder; a folder means everything under it; there are no wildcards.
+Yours looks like this. A path is from the `DB` folder; a folder means everything under it. In a file's own name, never
+in a folder's, `*` is any run of characters and `?` exactly one; capitals and small letters are the same.
 
 ```text
 [Folders]
@@ -612,13 +615,18 @@ my_research_tools
 [Files]
 prize_analysis.py
 notes\interesting_queries.sql
+mywork\*.sql
 ```
 
 - **A listed file replaces the other tree's copy, always,** one you edited there included. Edit in DEV.
 - **A database whose name ends in `.sqlite` is never sent,** whatever lists it. Each tree builds its own.
-- **A mistake in either list stops the release,** and the message names the line: a file that is not there, a path
-  that climbs out of `DB`, an entry that overlaps the project's. If your own list is not there, or is empty, that is
-  no mistake: none of yours is sent. The project's list must be there.
+- **A line with `*` or `?` sends the files that fit it when the release is made,** in that one folder and not deeper.
+  `Make_Installable.bat DB` and the release name every one of them. One that finds nothing is only a warning, and one
+  that also fits files of the project's passes over those and says how many. Keep such lines narrow: `*.html` would
+  send your AV reports, which hold the draws, and would replace files of the same name in the other tree.
+- **A mistake in either list stops the release,** and the message names the line: a file or a folder that is not there,
+  a path that climbs out of `DB`, an entry that overlaps the project's, anything in a `__pycache__` folder. If your own
+  list is not there, or is empty, that is no mistake: none of yours is sent. The project's list must be there.
 - A file you make in another tree and never list in DEV stays in that tree, and no copy of software takes it along. A
   file that a release once put in a tree is named in that tree's record, and a copy from a backup made while it was
   named still brings it, even after you have taken it off DEV's list.

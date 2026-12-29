@@ -223,6 +223,29 @@ class WhatAReleaseCarriesOfDb(DeliveryCase):
         self.assertIn('DB, the project\'s software: 6 files, fingerprint', said)
         self.assertIn('DB, the owner\'s files: a/b/c.d.sql, mine.sql, tools of mine/deep/x.y.z.py', said)
 
+    def test_a_pattern_of_his_sends_the_files_that_fit_it_named_alike_at_the_approval_and_in_the_release(self):
+        dev = self.dev()
+        for name in ('work/a.sql', 'work/B.SQL', 'work/c.txt', 'work/deeper/d.sql', 'mine.bat', 'x.sqlite', 'half.bat.writing'):
+            self.put(dev, name)
+        self.his_list(dev, 'work\\*.sql', '*.bat', 'work/none_*.py')
+        said = self.approve(dev)
+        self.assertIn('  For information, nothing of it approved: the owner\'s own list would send now: mine.bat, work/a.sql, '
+                      'work/B.SQL.', said)
+        warned = [f'  WARNING: {OWNER_LIST}, line 4, "*.bat": 1 file(s) that fit it are the project\'s own, and are passed over',
+                  f'  WARNING: {OWNER_LIST}, line 5, "work/none_*.py": no file fits it now, so it sends nothing']
+        self.assertEqual([line for line in said if 'WARNING' in line], warned)
+        for state in ('approved', 'not approved'):          # DB_BUILD.bat is the project's, whether or not it may travel now
+            with self.subTest(state=state):
+                if state == 'not approved':
+                    self.put(dev, 'system/db_build.py', '# changed after the approval\r\n')
+                sets, release = release_tools.database_sets(dev), self.next_release(dev)
+                self.assertEqual([line for line in sets.said if 'WARNING' in line], warned)
+                part = release.document['database']
+                self.assertEqual(part['project'] is None, state == 'not approved')
+                self.assertEqual(sorted(part['owner']['files']), ['mine.bat', 'work/B.SQL', 'work/a.sql'])
+                self.assertFalse(any(mark in path for path in part['owner']['files'] for mark in '*?'), 'names, never patterns')
+                self.assertIn('  DB, the owner\'s files: mine.bat, work/B.SQL, work/a.sql', release_check.describe(release))
+
     def test_a_list_at_fault_refuses_the_release_naming_the_list_and_the_entry_and_nothing_is_made(self):
         dev = self.dev()
         self.approve(dev)
@@ -1022,11 +1045,11 @@ class WhatTheTwoSidesShare(DeliveryCase):
         self.assertEqual(db_delivery.fingerprint_of(digests | {FLAG: 'c' * 64}), db_software.fingerprint_of(digests))
 
     def test_what_a_list_refuses_as_a_path_a_record_and_a_release_refuse_too(self):
-        for written in ('../x.sql', 'a/../x', '/x', 'c:/x', 'a//b', 'a/./b', 'a\\b', 'x?', 'x.', 'x ', 'nul.txt', 'a/CON',
-                        'x.sqlite', 'x.SQLITE-wal', '', 'a\tb'):
+        for written in ('../x.sql', 'a/../x', '/x', 'c:/x', 'a//b', 'a/./b', 'a\\b', 'x?', 'a/*.sql', 'x.', 'x ', 'nul.txt',
+                        'a/CON', 'x.sqlite', 'x.SQLITE-wal', '', 'a\tb'):
             self.assertIsNotNone(db_delivery.name_problem(written), written)
-            if '\\' not in written:             # DEV's reader takes either slash in a list
-                self.assertIsNotNone(db_lists.entry_path(written)[1], written)
+            if '\\' not in written and '?' not in written and '*' not in written:   # DEV's reader takes either slash,
+                self.assertIsNotNone(db_lists.entry_path(written)[1], written)     # and a pattern; a release never does
         self.assertEqual(db_delivery.name_problem('a/../../x.sql'), 'it climbs out of the DB folder')
         for written in ('x.sql', 'a/b/c.d.sql', 'tools of mine/x', '.gitignore', 'd\u00e9j\u00e0.sql'):
             self.assertEqual((db_delivery.name_problem(written), db_lists.entry_path(written)), (None, (written, None)))
