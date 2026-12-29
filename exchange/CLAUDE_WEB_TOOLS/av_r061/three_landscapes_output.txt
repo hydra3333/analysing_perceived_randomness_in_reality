@@ -1,0 +1,10 @@
+POWERBALL: 71 forecasts, 7 balls each from rest
+  (a) hills alone    greatest difference of slope from (b) 6.7e-16; sevens unlike (b)'s: 0
+  (b) valleys alone  greatest difference of slope from (b) 0.0e+00; sevens unlike (b)'s: 0
+  (c) both           greatest difference of slope from (b) 6.4e-16; sevens unlike (b)'s: 0
+  the reverse, the often drawn high: sevens unlike (b)'s: 71
+OZLOTTO: 28 forecasts, 7 balls each from rest
+  (a) hills alone    greatest difference of slope from (b) 1.0e-15; sevens unlike (b)'s: 0
+  (b) valleys alone  greatest difference of slope from (b) 0.0e+00; sevens unlike (b)'s: 0
+  (c) both           greatest difference of slope from (b) 6.2e-16; sevens unlike (b)'s: 0
+  the reverse, the often drawn high: sevens unlike (b)'s: 28

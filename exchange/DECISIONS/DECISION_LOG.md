@@ -34252,3 +34252,13 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   This belongs in turn 8's block when he asks for it: turn 8 kept the curved surface apart without saying so.
   Exploring only; nothing built or authorised.
 - Next numbers: EX_334 (Claude's); entry 1559; RAT-200; task T056.
+
+## 1559. HIS FOUR TYPES OF SURFACE COME DOWN TO THREE CHOICES (29 December 2026, 13:38)
+
+- **THE OWNER** named four types: hills alone, valleys alone, both, and the "curved surface alone" (his words in
+  R-061). **CHECKED** on invented draws (`exchange/CLAUDE_WEB_TOOLS/av_r061/three_landscapes.py`): with a pull and the
+  edges corrected, the first three give the same slopes and the same sevens, since only slope moves a ball. So the
+  choices are: the often drawn low, the often drawn high, or no pull at all.
+- **He offered to fetch frequencies from The Lott's site (13:31): not needed;** every draw is in the project's own
+  files, and a count must stop at the draw before the one forecast. Exploring only; nothing built or authorised.
+- Next numbers: EX_334 (Claude's); entry 1560; RAT-200; task T056.

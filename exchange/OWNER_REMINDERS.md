@@ -1561,5 +1561,11 @@ manifold(s) in regard to surfaces ?" Kept for the paper. Claude's first thoughts
 - The Powerball itself: one number a draw, so its path needs no pairing, which every seven-number path must assume.
   One hit in 20 by luck, so slow to show anything. The study AV has never used it. (Read so by Claude; he may have
   meant the game.)
+**His four types (29 December 2026, 13:38):** "(a) hills alone which bend paths away with perhaps smaller hills for a
+higher past frequency hit number, (b) valleys alone which act opposite to (a), (c) both (a) and (b) which presumably
+likely tends toward more frequently drawn numbers seen in practise, (d) whatever a "curved surface alone" is". Claude:
+with a pull, (a), (b) and (c) are ONE landscape at different heights above the floor, once the edges are corrected;
+every ball ends in the same place (`three_landscapes.py`, invented draws). The real choices: the often drawn LOW; the
+often drawn HIGH; and (d), no pull, which feels only how uneven the ground is and not which way up it is.
 **When:** next: a page of balls on the sheet for his PC, invented draws only, IF HE GIVES GO; then one design paper by
 joint turns, a short list fixed before anything is scored; before any method and before R-058. Status: OPEN.
