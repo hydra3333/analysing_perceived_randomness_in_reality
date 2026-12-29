@@ -1,0 +1,9 @@
+A ball passes a round mark at 0.7 to one side, from 3 to the left, speed 1. Its place to the side after 6 (0.700 is straight on)
+  mark 0.2 high or deep, no gravity: curved surface alone: hill 0.655, valley 0.655
+  mark 0.2 high or deep, gravity: hill 1.565, valley -0.064
+  mark 0.5 high or deep, no gravity: curved surface alone: hill 0.430, valley 0.430
+  mark 0.5 high or deep, gravity: hill 2.747, valley -1.031
+COUNTS, if every number is equally likely: the usual spread of how often each has come
+  Powerball mains, 453 draws: 90.6 each, give or take 8.5, or 9%
+  Oz Lotto mains, 240 draws: 35.7 each, give or take 5.5, or 15%
+  the Powerball itself, 453 draws: 22.7 each, give or take 4.6, or 20%

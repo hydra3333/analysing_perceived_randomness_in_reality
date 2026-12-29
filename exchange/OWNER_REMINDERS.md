@@ -1545,5 +1545,21 @@ many fading dents; when to read it if it never stops; whether its path covers nu
 and wells are ONE landscape, used in different ways: its height, one push, a rolling ball, a stretched board. On ten
 fair invented histories the ball does something of its own; one push mostly puts the last draw back; a line through
 four places leaves the newest arrow out.
+**What the surface is made of (the owner, 29 December 2026, 13:30):** "I was considering the natures of surfaces
+choices, eg gently hill-like and/or gently valley-like perhaps based on occurrence already-observed frequencies from
+existing draws or something, even powerball itself lends itself to that is my guess. Are we using Riemannian
+manifold(s) in regard to surfaces ?" Kept for the paper. Claude's first thoughts:
+- Not so far: a FLAT board with a push laid on it. The stretched board and a truly curved surface are Riemannian
+  manifolds. On a curved surface alone a hill and a valley of one shape bend a path exactly alike
+  (`exchange/CLAUDE_WEB_TOOLS/av_r061/hill_or_valley.py`); only the pull tells them apart. So if hills and valleys are
+  to mean different things, the pull is needed.
+- Counts so far as the surface: the same landscape with fading switched off; the fade is one dial from "lately" to
+  "ever". Taken against the average count, so often-drawn is a valley and seldom-drawn a hill, or the reverse. Counts
+  of earlier draws only.
+- Gentle it would be: in fair draws a count strays by about 9% (Powerball mains), 15% (Oz Lotto mains), 20% (the
+  Powerball itself, 1 to 20).
+- The Powerball itself: one number a draw, so its path needs no pairing, which every seven-number path must assume.
+  One hit in 20 by luck, so slow to show anything. The study AV has never used it. (Read so by Claude; he may have
+  meant the game.)
 **When:** next: a page of balls on the sheet for his PC, invented draws only, IF HE GIVES GO; then one design paper by
 joint turns, a short list fixed before anything is scored; before any method and before R-058. Status: OPEN.

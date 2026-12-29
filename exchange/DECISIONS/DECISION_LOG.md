@@ -34241,3 +34241,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   a C program would run for hours. It would then need the rulebook changed first: from inside Linux his drives appear
   as `/mnt/g` and `/mnt/t`, which the runner's permission settings do not name. Nothing is installed.
 - Next numbers: EX_334 (Claude's); entry 1558; RAT-200; task T056.
+
+## 1558. WHAT THE SURFACE IS MADE OF: HILLS, VALLEYS AND COUNTS; IS IT A RIEMANNIAN MANIFOLD? (29 December 2026, 13:30)
+
+- **THE OWNER ASKED** whether the surface might be gently hilly or valley-like, made from how often numbers have come,
+  "even powerball itself", and whether Riemannian manifolds are in use. His words are in R-061, with Claude's first
+  thoughts.
+- **THE ANSWER:** not so far (a flat board with a push on it). A truly curved surface is one, but by itself it cannot
+  tell a hill from a valley: `exchange/CLAUDE_WEB_TOOLS/av_r061/hill_or_valley.py` and its output, no draws in it.
+  This belongs in turn 8's block when he asks for it: turn 8 kept the curved surface apart without saying so.
+  Exploring only; nothing built or authorised.
+- Next numbers: EX_334 (Claude's); entry 1559; RAT-200; task T056.
