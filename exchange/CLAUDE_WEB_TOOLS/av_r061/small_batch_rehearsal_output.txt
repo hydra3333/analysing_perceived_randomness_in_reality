@@ -1,0 +1,25 @@
+A REHEARSAL on fair invented history 1300. No real draw.
+
+=== POWERBALL, 7x5, 454 draws
+GO ON (452 threes of draws): 67 sightings, 42 with a forecast, 25 sent wholly off the board
+   94 numbers forecast, 20 hits, by luck 18.8: +1.2
+   fair histories: 95 in 100 from -7.2 to +8.6; their sightings 73.4, numbers 102.3
+   upwards: 371 of 999 fair histories as far out; chance 0.372; does not pass
+   shuffled boards: 353 of 999 at or above it; their mean -0.2
+GROUND (448 targets): score +1.04, low ground
+   fair histories: mean -0.03, spread 0.98
+   either way: 307 of 999 fair histories as far out; chance 0.308; does not pass
+   shuffled boards: mean +0.24, spread 0.98; 306 of 999 as far out
+   before dividing +10.848: +1.903 made by leaving out a number's own mark, +8.945 by its place
+
+=== OZLOTTO, 7x7, 241 draws
+GO ON (239 threes of draws): 20 sightings, 6 with a forecast, 14 sent wholly off the board
+   10 numbers forecast, 1 hits, by luck 1.5: -0.5
+   fair histories: 95 in 100 from -2.7 to +3.1; their sightings 15.9, numbers 18.7
+   upwards: 626 of 999 fair histories as far out; chance 0.627; described, not a comparison
+   shuffled boards: 615 of 999 at or above it; their mean -0.0
+GROUND (235 targets): score +1.45, low ground
+   fair histories: mean -0.02, spread 0.98
+   either way: 139 of 999 fair histories as far out; chance 0.140; does not pass
+   shuffled boards: mean -0.10, spread 1.02; 164 of 999 as far out
+   before dividing +10.263: -0.249 made by leaving out a number's own mark, +10.512 by its place

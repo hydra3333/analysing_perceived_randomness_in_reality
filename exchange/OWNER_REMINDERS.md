@@ -1592,5 +1592,46 @@ Jacobi's, which can.)
 `exchange/Claude_R061_What_To_Do_First_Joint_Turn_9_20261229.md`, entry 1562): first one small batch, moved blobs that
 go on (Powerball) and the one count of low or high ground (both games); then stop and think: nothing passes, the
 family is parked with all of it kept here.
-**When:** at the reviewer's answer to turns 8 and 9; then his word on what is done first and what is parked. No ball
-page, scoring, method or cut before that. Status: OPEN.
+**CONSENSUS** (the reviewer's turn 10, `662f36a7`; the owner to the reviewer: "yes to the recommendations in that";
+entry 1563): the small batch, then stop. It is written, checked and frozen on invented draws:
+`exchange/Claude_R061_Small_Batch_Run_Note_20261229.md`.
+**When:** NOW: his GO for the one run on the real draws. Then the three of us read it; nothing passes, park; something
+passes, check it and talk. Status: OPEN.
+
+## R-062  Probabilistic Capture Fields (PCF): seven particles, each caught by a number's field (his, 29 December 2026)
+
+**What the owner wants** (to the reviewer; kept whole in the reviewer's four papers of 29 December, below): every
+numbered place has a probability field round its centre; a projected particle may be captured by it; a place that has
+captured is taken for the rest of that simulated draw; seven particles go one after another in exit order; starts and
+vectors perhaps from the previous three sets of places, matched by exit order; a place's strength perhaps very
+slightly weighted by how often its number has come. "PCF" is a name for discussion only. **A separate experiment,
+straight after R-061's small batch, even if R-061 is parked.**
+**His first experiment, in his words:** "for draws 0..N could we use the first N-100 draws to somehow seed the vector
+etc then walk-forward predicting the last 100 draws in turn and comparing predictions vs actuals ?" Powerball 1498 to
+1597, Oz Lotto 1615 to 1714, earlier draws only at each step, the snapshot frozen first. **And later:** "we should
+identify/guess the most important (maybe 5 or 10?) variables and then do the walk-forward process a number of times
+under [Full Factorial Design/Grid Search/Parameter Sweep] dependng on the computation cost ... a thought for later."
+**His place for it:** "ok lets put that asnext on out list after "Back to R-061"."
+**Kept open, nothing settled:**
+- TWO capture rules, both by chance and both to be compared: exposure added up along the vector, and the field at the
+  vector's closest approach. A third to keep: true capture as the particle travels.
+- Fixed board; wrapping round, the same for steps and for distances; learned geometry (R-050) later; counts deciding
+  where a number sits; equal or slightly weighted strengths; vectors from the last step or from three draws, newer
+  weighted more; how often a particle is caught where it started; two wanting one place; the order of launch; chances
+  worked out directly as well as by simulated draws. Curved spaces and gravity stay parked.
+- 100 target draws and the number of simulated draws at each target are two different numbers; 100 simulated to begin
+  with, with checkpoints 1, 10, 50, 100 (500, 1,000).
+- Kept for comparing: the first and the last simulated seven, TOP and WORST of one ranking, LAST, plain frequency, the
+  actual draw, the whole ranking, hits, divisions where defined, how it goes over the targets, steadiness and
+  turnover.
+**His own caution, shared by both AIs:** it may be only an elaborate frequency predictor; he knows that in fair draws
+nothing can gain. **Claude's first thoughts:** (1) by closest approach a particle's own starting place is at distance
+nought, so it always has the strongest field on the path: this rule leans on LAST from the start, and LAST must stand
+beside every result; (2) over 100 targets luck alone gives 140 hits give or take 9.6 (Powerball) and 104 give or take
+8.8 (Oz Lotto), the reviewer's figures, so this shows how it BEHAVES and could show only a large gain; (3) five
+variables at two levels are 32 runs, ten are 1,024: few, and chosen first.
+**Papers:** the reviewer's `exchange/ChatGPT_Probabilistic_Capture_Owner_Idea_20261229.md`,
+`exchange/ChatGPT_PCF_Parked_Timing_Note_20261229.md`, `exchange/ChatGPT_R061_Then_PCF_Walk_Forward_20261229.md`,
+`exchange/ChatGPT_PCF_Future_Parameter_Sweep_20261229.md`; timing in `exchange/CHATGPT_WEB_TOOLS/pcf/`.
+**When:** straight after R-061's batch has been read by all three. First agree the smallest useful trial; his PC where
+practical and meaningful, weighed each time. KISS. The seen draws make it SUGGESTIVE. Status: OPEN.

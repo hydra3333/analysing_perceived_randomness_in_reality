@@ -34303,3 +34303,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - No real draw was looked at. No scoring, page, method, cut or release is authorised. If a rule is to be frozen, that
   is statistical design, for Fable if it is to be had.
 - Next numbers: EX_334 (Claude's); entry 1563; RAT-200; task T056.
+
+## 1563. CONSENSUS ON R-061'S SMALL BATCH, NOW FROZEN; THEN HIS NEW EXPERIMENT, PCF, AS R-062 (29 December 2026)
+
+- **THE REVIEWER'S TURN 10** (`662f36a7`), relayed at 15:37: agrees with turn 9: one batch, three comparisons, .05/3
+  each, then stop whatever comes. **THE OWNER,** to the reviewer (`5a52eee3`): "ok lets put that asnext on out list
+  after "Back to R-061 - where we left off" so yes to the recommendations in that."
+- **THE BATCH IS WRITTEN, CHECKED AND FROZEN** (`exchange/Claude_R061_Small_Batch_Run_Note_20261229.md`;
+  `exchange/CLAUDE_WEB_TOOLS/av_r061/small_batch.py`), with all of turn 10's corrections, on invented draws only: a
+  second, slower program agrees; 999 fair histories made; a rehearsal ordinary. **The real draws are NOT scored:**
+  that waits for his GO, asked now. No disagreement is left with the reviewer.
+- **HIS NEW IDEA, PROBABILISTIC CAPTURE FIELDS, IS R-062:** a separate experiment straight after the batch: walk
+  forward over the last 100 draws of each game, two capture rules compared; a sweep of a few variables later. His
+  words and every open option are in R-062 and in the reviewer's four papers.
+- **HIS ORDER:** 1 the batch; 2 read it together and stop; 3 PCF. R-050 stays available by itself; R-058 waits.
+  Reviewer's handover H-2 v165 is in force. The next H-1 is made when the batch has been read. No page, method,
+  install or release is authorised.
+- Next numbers: EX_334 (Claude's); entry 1564; RAT-200; task T056.
