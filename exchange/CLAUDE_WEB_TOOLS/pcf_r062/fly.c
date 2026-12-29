@@ -18,11 +18,14 @@ static int fold(long v, int n, int bounce) {
 }
 
 /* moves: for each of the 7 particles, count[k] moves (down, across), beginning at first[k].  start: 7 numbers from 0.
+   radius: each number's own.
    loose: 1 if a particle starts anywhere in its box and aims at anywhere in the box it goes to, 0 for centre to centre.
    taken: tickets x 7.  told: fields asked, boxes flown, distance from the centre as a part of the radius (sums over captures), captures,
    captures within a thousandth of the centre, never caught. */
 void fly(int tickets, int rows, int cols, int numbers, const int *start, const int *first, const int *count, const double *moves,
-         double radius, int bounce, int loose, double far, uint64_t seed, int *taken, double *told) {
+         const double *radius, int bounce, int loose, double far, uint64_t seed, int *taken, double *told) {
+    double widest = 0;
+    for (int n = 0; n < numbers; n++) if (radius[n] > widest) widest = radius[n];
     state = seed;
     for (int t = 0; t < tickets; t++) {
         char used[64] = {0};
@@ -38,25 +41,37 @@ void fly(int tickets, int rows, int cols, int numbers, const int *start, const i
             double length = hypot(dy, dx);
             if (length < 1e-9) { double turn = 6.283185307179586 * chance(); dy = sin(turn); dx = cos(turn); length = 1; }
             dy /= length; dx /= length;
-            int flat = fabs(dx) >= fabs(dy);                   /* walk along the longer way: at most two boxes each time */
+            int flat = fabs(dx) >= fabs(dy);                   /* walk along the longer way, one row or column of boxes at a time */
             double a = flat ? x : y, b = flat ? y : x, da = flat ? dx : dy, db = flat ? dy : dx;
-            int way = da > 0 ? 1 : -1;
+            int way = da > 0 ? 1 : -1, held = 0;
+            struct { double along, off; int number; } met[64];             /* fields met and not yet asked, in the order of the path */
             for (long A = way > 0 ? (long)ceil(a - 1) : (long)floor(a + 1); got < 0 && fabs((double)A - a) < far; A += way) {
                 double here = b + (A - a) * db / da;
-                long low = (long)floor(here), B[2] = {low, low + 1};
-                if (db < 0) { B[0] = low + 1; B[1] = low; }     /* in the order the path meets them (corrected: entry 1572) */
-                for (int i = 0; i < 2 && got < 0; i++) {
-                    double along = (A - a) * da + (B[i] - b) * db, off = fabs((B[i] - b) * da - (A - a) * db);
-                    long row = flat ? B[i] : A, col = flat ? A : B[i];
-                    if (along <= 1e-12 || off >= radius || (row == own_row && col == own_col)) continue;
+                for (long B = (long)ceil(here - widest / fabs(da)); B <= (long)floor(here + widest / fabs(da)); B++) {
+                    double along = (A - a) * da + (B - b) * db, off = fabs((B - b) * da - (A - a) * db);
+                    long row = flat ? B : A, col = flat ? A : B;
+                    if (along <= 1e-12 || (row == own_row && col == own_col)) continue;
                     int number = fold(row, rows, bounce) * cols + fold(col, cols, bounce);
-                    if (number >= numbers || used[number]) continue;
+                    if (number >= numbers || off > radius[number] - 1e-12) continue;   /* its edge: no chance */
+                    int at = held++;
+                    for (; at > 0 && met[at - 1].along > along; at--) met[at] = met[at - 1];
+                    met[at].along = along; met[at].off = off; met[at].number = number;
+                }
+                /* the next row or column can hold nothing nearer than this, so all that is nearer can be asked now */
+                double sure = (fabs((double)(A + way) - a) - widest * fabs(db)) / fabs(da);
+                int asked = 0;
+                for (; asked < held && met[asked].along < sure && got < 0; asked++) {
+                    int number = met[asked].number;
+                    if (used[number]) continue;
                     told[0] += 1;
-                    if (chance() < 1 - off / radius) {
+                    if (chance() < 1 - met[asked].off / radius[number]) {
                         got = number;
-                        told[1] += along; told[2] += off / radius; told[3] += 1; told[4] += off / radius < .001;
+                        told[1] += met[asked].along; told[2] += met[asked].off / radius[number];
+                        told[3] += 1; told[4] += met[asked].off / radius[number] < .001;
                     }
                 }
+                for (int k2 = asked; k2 < held; k2++) met[k2 - asked] = met[k2];
+                held -= asked;
             }
             if (got < 0) {
                 told[5] += 1;

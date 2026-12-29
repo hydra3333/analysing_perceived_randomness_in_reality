@@ -1,0 +1,55 @@
+FAIR INVENTED DRAWS ONLY. 23 pairs of start and vector, 6 fields: 138 settings a game; one history a game, the last 60 targets.
+
+POWERBALL: boxes flown; of the TOP seven, how many change from draw to draw; never caught, in 100 (where any)
+                                inner 20%        inner 60%       inner 100%        outer 20%        outer 60%       outer 100%
+LAST  recent ONWARD       10.4  5.2         3.5  5.7         2.2  5.7         7.3  5.4         2.5  5.6         1.6  5.6    
+LAST  recent BACK         10.3  5.4         3.6  5.1         2.2  5.0         7.3  5.4         2.6  5.0         1.6  5.2    
+LAST  recent OWN          10.5  5.4         3.5  5.4         2.2  5.2         7.5  5.4         2.6  5.3         1.6  5.2    
+LAST  whole  ONWARD       10.2  5.5         3.8  5.9         2.4  5.7         7.4  5.6         2.8  5.6         1.7  5.6    
+LAST  whole  BACK         10.1  5.6         3.7  5.7         2.4  5.5         7.3  5.7         2.7  5.7         1.7  5.6    
+LAST  whole  OWN           8.7  5.2         3.3  5.3         2.1  4.8         6.5  5.2         2.4  5.0         1.6  4.9    
+LAST  -      ANY          10.4  5.7         3.5  5.5         2.2  5.4         7.3  5.4         2.5  5.3         1.6  5.3    
+MOST  recent ONWARD       10.2  5.6         3.5  5.3         2.2  5.0         7.2  5.3         2.5  5.1         1.6  4.4    
+MOST  recent BACK         10.3  5.5         3.5  5.4         2.2  5.0         7.3  5.4         2.5  5.2         1.6  4.4    
+MOST  recent OWN          10.4  3.0         3.4  2.6         2.1  2.5         7.3  3.0         2.4  2.4         1.6  2.1    
+MOST  recent ANY          10.4  5.0         3.5  3.9         2.2  2.8         7.3  4.7         2.5  3.0         1.6  2.7    
+MOST  whole  ONWARD       10.0  4.8         3.6  2.6         2.3  2.1         7.1  3.9         2.7  2.3         1.7  1.9    
+MOST  whole  BACK         10.4  4.6         3.7  2.6         2.3  1.9         7.4  4.1         2.7  2.1         1.7  1.9    
+MOST  whole  OWN           7.6  1.5         3.2  1.1         2.0  0.8         5.9  1.3         2.3  0.8         1.5  0.6    
+MOST  whole  ANY          10.4  4.5         3.5  3.1         2.2  2.2         7.3  4.2         2.5  2.6         1.6  1.7    
+LEAST recent ONWARD        9.9  5.5         3.5  5.4         2.2  4.8         7.0  5.5         2.5  5.0         1.7  4.0    
+LEAST recent BACK         10.1  5.4         3.5  5.2         2.2  4.8         7.2  5.4         2.5  5.1         1.6  4.2    
+LEAST recent OWN          10.7  1.7         3.6  1.6         2.2  1.5         7.6  1.7         2.6  1.4         1.6  1.7    
+LEAST recent ANY          10.4  4.8         3.5  3.5         2.2  2.8         7.3  4.4         2.5  2.9         1.6  2.4    
+LEAST whole  ONWARD       10.1  4.3         3.7  2.4         2.3  2.0         7.2  3.8         2.7  2.2         1.7  1.7    
+LEAST whole  BACK          9.9  4.4         3.6  2.5         2.3  1.9         7.1  3.6         2.7  2.2         1.7  1.8    
+LEAST whole  OWN           8.6  1.2         3.1  0.5         2.0  0.6         6.4  1.1         2.3  0.6         1.6  0.4    
+LEAST whole  ANY          10.4  5.1         3.5  3.8         2.2  2.1         7.3  4.8         2.5  2.6         1.6  1.1    
+Any two of the 138 settings share 1.56 of 7 on average; 1.1% of the pairs share more than 5
+
+OZLOTTO: boxes flown; of the TOP seven, how many change from draw to draw; never caught, in 100 (where any)
+                                inner 20%        inner 60%       inner 100%        outer 20%        outer 60%       outer 100%
+LAST  recent ONWARD       10.6  5.7         3.6  6.0         2.2  6.1         7.5  5.9         2.6  6.0         1.7  6.0    
+LAST  recent BACK         10.5  5.9         3.7  5.6         2.3  5.7         7.5  5.9         2.7  5.7         1.7  5.8    
+LAST  recent OWN          10.3  5.8         3.6  5.8         2.2  5.7         7.4  6.0         2.6  5.7         1.7  5.5    
+LAST  whole  ONWARD       10.7  6.1         3.7  6.0         2.2  6.0         7.6  6.1         2.6  6.0         1.6  6.1    
+LAST  whole  BACK         10.3  5.8         3.6  5.7         2.2  6.1         7.4  5.7         2.6  6.1         1.7  6.3    
+LAST  whole  OWN           8.9  5.9         3.5  5.6         2.2  5.4         6.9  5.9         2.6  5.4         1.7  5.3    
+LAST  -      ANY          10.5  5.9         3.6  6.0         2.2  5.9         7.5  6.0         2.6  6.1         1.7  6.0    
+MOST  recent ONWARD       10.7  5.6         3.6  5.6         2.3  5.1         7.5  5.9         2.6  5.2         1.7  4.5    
+MOST  recent BACK         10.4  5.9         3.6  5.5         2.2  5.1         7.5  5.9         2.6  5.3         1.7  4.4    
+MOST  recent OWN          11.2  2.7         3.8  2.7         2.4  2.7         7.9  2.5         2.8  2.6         1.8  2.4    
+MOST  recent ANY          10.5  5.1         3.6  3.7         2.2  2.8         7.4  4.9         2.6  3.1         1.7  2.4    
+MOST  whole  ONWARD       10.6  5.1         3.7  2.9         2.3  2.0         7.7  4.6         2.6  2.3         1.7  1.6    
+MOST  whole  BACK         10.3  5.2         3.5  3.1         2.1  1.9         7.4  4.8         2.5  2.4         1.6  1.6    
+MOST  whole  OWN           8.6  1.7         3.5  1.4         2.2  1.3         6.5  1.8         2.5  1.3         1.7  0.9    
+MOST  whole  ANY          10.5  4.9         3.5  3.2         2.2  2.0         7.4  4.6         2.6  2.1         1.6  1.6    
+LEAST recent ONWARD       10.2  5.9         3.6  5.7         2.2  4.9         7.3  5.8         2.6  5.2         1.7  4.3    
+LEAST recent BACK         10.0  5.8         3.5  5.7         2.2  4.9         7.1  5.8         2.5  5.3         1.6  4.2    
+LEAST recent OWN          10.6  1.4         3.7  1.5         2.3  1.3         7.4  1.2         2.7  1.3         1.7  1.2    
+LEAST recent ANY          10.5  4.8         3.6  3.3         2.2  2.6         7.4  4.5         2.6  2.8         1.7  2.1    
+LEAST whole  ONWARD       10.6  5.5         3.7  3.2         2.3  1.9         7.7  5.0         2.6  2.1         1.7  1.4    
+LEAST whole  BACK         10.7  5.5         3.7  3.0         2.2  1.8         7.7  4.7         2.6  2.2         1.7  1.6    
+LEAST whole  OWN           9.1  1.4         3.5  1.3         2.2  0.9         7.0  1.2         2.5  0.9         1.7  0.8    
+LEAST whole  ANY          10.6  5.1         3.6  2.9         2.3  2.0         7.5  4.1         2.6  2.3         1.7  1.8    
+Any two of the 138 settings share 1.21 of 7 on average; 1.1% of the pairs share more than 5

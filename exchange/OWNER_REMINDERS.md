@@ -1762,8 +1762,37 @@ it, and their TOPs share 4.0 of 7; the shorter way round, all of them differ
   from the last two moves alone (centre to centre: nothing left to chance in small fields), and from one past move
   picked by chance (HABIT).
 First pass: 2 starts x 4 vectors x 2 circle types x 3 percentages = 48 settings a game, wrapped.
-**When:** his word on the methods and on the seeds; then a proposal for each experiment goes to the reviewer. The four
-choices of turn 13 wait until then. Status: OPEN.
+**SETTLED IN TALK SINCE (29 December 2026, 17:49 to 17:53, entry 1574):**
+- **Starts and vectors from the whole history too** (his): "how about a variation of "Most drawn"the seven drawn most
+  often in the draws 0..x where x+1 is the draw being predicted ? Similar for vector somehow ?" So a MEMORY: RECENT
+  (the last 25 draws; vectors fading) or WHOLE (every draw before the target, all counting alike).
+- **His answers (17:52):** "ok to your stuff kept in reserve. 1. yes 2. add in 3. yes. yes to whole history version."
+  (1: these starts and four vectors for a first pass. 2: least drawn, added now. 3: the NIST seed for repeatable runs,
+  and a fresh one, written down, when he wants a surprise.)
+- **23 pairs of start and vector:** LAST with ONWARD, BACK and OWN in both memories, and ANY (7); MOST and LEAST, each
+  recent and whole, with the four vectors in the same memory (16). By 6 sizes of field: 138 settings.
+- **His weighting, brought in now (17:53):** "don't forget the weighting of the probability densities, I am incluined
+  to add that in now." As a loop of its own, PLAIN or WEIGHTED: 276 settings a game. Claude's form of it, to be
+  confirmed by him: a number's field is wider or narrower in proportion to how often it has come in every draw before
+  the target (10% more often, a 10% wider radius), so his rule stays whole: 100% at the centre, straight down to 0% at
+  the edge.
+**Tried, fair invented draws only** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/`): `first_pass_grid.py`: all 138 settings
+work, no particle is lost, and two settings share 1.2 to 1.6 of 7, about luck; starting from the whole history with
+OWN the TOP hardly changes (0.4 to 1.8 of 7 a draw), nearly one ticket for the whole run: shown, not judged.
+`weighted_fields.py`: the narrowest and widest fields are 0.83 and 1.21 of the plain one (Powerball), 0.72 and 1.33
+(Oz Lotto); the weighting changes under one of the TOP seven (another seed alone changes 0.2) and brings in about half
+a number more of the seven most drawn: slight, as he first said. By the last 25 draws alone it would be 0.2 to 2
+times: not slight. A flight written a second way agrees with the fast one, fields weighted.
+**FOR LATER, NOT NOW (his, 17:49):** "if we do a backward walk from draw N to draw 0, is it possible to back-computer
+initial conditions (start positions, vectors) or is that pragmatically impossiible since random numbers drive the
+probability of capture according to the closest intercept highest probability density value ? Seems impossible to me."
+Claude: one certain answer, impossible: many launches lead to the same number, with chance between. Odds, possible:
+for each direction the chance of catching the number that came can be worked out, so the likelier launches can be
+mapped. The trap: some launch explains any draw (aim straight at the number), so it says nothing unless those launches
+follow a rule that could have been known beforehand.
+**When:** NEXT, a short proposal for each of R-062 and R-063 and one fresh block for the reviewer (design work: his
+"Extra"). The block of turn 13 was never sent and is replaced. Turn 13's other choices (edges: his wrap first here;
+where it runs; what it leaves) go in with their recommendations. Status: OPEN.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
 

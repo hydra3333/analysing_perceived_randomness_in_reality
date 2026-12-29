@@ -43,5 +43,6 @@ if __name__ == '__main__':
             number = int(draws[target - 1, turn])
             found = vectors(target, number, turn, way_round)
             print(f'  exit place {turn + 1}: its last six numbers {(draws[target - 6:target, turn] + 1).tolist()}, '
-                  f'moves (down, right) {found["recent"]};\n      starts at {number + 1}; onward {angle(found["onward"]):.0f}, back {angle(found["back"]):.0f}, '
+                  f'moves (down, right) {found["recent"]};\n'
+                  f'      starts at {number + 1}; onward {angle(found["onward"]):.0f}, back {angle(found["back"]):.0f}, '
                   f'own {angle(found["own"]):.0f} degrees ({(draws[:target - 1] == number).sum()} past moves)')

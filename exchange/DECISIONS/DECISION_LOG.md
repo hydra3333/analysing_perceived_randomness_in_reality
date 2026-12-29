@@ -34450,3 +34450,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   wraps asks, they differ. So moves are measured that way.
 - Nothing is built, and no real draw was read. Next: his word on the methods and the seeds; then the two proposals.
 - Next numbers: EX_334 (Claude's); entry 1574; RAT-200; task T056.
+
+## 1574. PCF: WHOLE HISTORY, LEAST DRAWN, SEEDS AND HIS WEIGHTING IN; BACKWARDS FOR LATER (29 December 2026)
+
+- **THE OWNER (17:49 to 17:53):** starts and vectors from the whole history as well as the recent; least drawn added;
+  the NIST seed for repeatable runs and a fresh one, written down, when wanted; his weighting of the fields by how
+  often a number has come, now and not left to a later sweep (both AIs had advised waiting; he decides). For later,
+  not now: walking backwards to work out the launches. His words are in R-062.
+- **TRIED on invented draws only:** `first_pass_grid.py`, `recent_or_whole_history.py`, `weighted_fields.py` in
+  `exchange/CLAUDE_WEB_TOOLS/pcf_r062/`, each with its output. Now 276 settings a game, about 20 minutes for both
+  games on one cloud core.
+- **THE FLIGHT PROGRAM** (`fly.c`) now takes a field size for each number. The same draws as before in all 2,560
+  settings compared, once a field touched at exactly its edge (a path at exactly 45 degrees, the largest circle) is
+  left unasked in both; one line of `any_angle_output.txt` moved by 0.1 or less and is stored afresh. A flight written
+  apart from it agrees.
+- Nothing is built, and no real draw was read. Next: the two proposals and one fresh block, at "Extra".
+- Next numbers: EX_334 (Claude's); entry 1575; RAT-200; task T056.

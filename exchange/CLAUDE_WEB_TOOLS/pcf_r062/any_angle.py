@@ -33,8 +33,9 @@ def built():
 FLY = built()
 
 
-def simulate(name: str, starts, moves: list, radius: float, loose: bool, seed: int, bounce: bool = False, tickets: int = TICKETS) -> tuple:
-    """((tickets, 7) numbers from 0; fields asked, boxes flown, part of the radius off the centre, dead centre, never caught)."""
+def simulate(name: str, starts, moves: list, radius, loose: bool, seed: int, bounce: bool = False, tickets: int = TICKETS) -> tuple:
+    """radius: one for all, or each number's own.
+    ((tickets, 7) numbers from 0; fields asked, boxes flown, part of the radius off the centre, dead centre, never caught)."""
     rows, cols = BOARDS[name]
     count = np.array([len(one) for one in moves], dtype=np.int32)
     first, flat = (np.cumsum(count) - count).astype(np.int32), np.array([move for one in moves for move in one], dtype=float).ravel()
@@ -42,9 +43,10 @@ def simulate(name: str, starts, moves: list, radius: float, loose: bool, seed: i
 
     def of(array, kind):
         return array.ctypes.data_as(ctypes.POINTER(kind))
+    each = np.broadcast_to(np.asarray(radius, dtype=float), av_games.GAMES[name].numbers).copy()
     FLY(tickets, rows, cols, av_games.GAMES[name].numbers, of(np.array(starts, dtype=np.int32), ctypes.c_int), of(first, ctypes.c_int),
-        of(count, ctypes.c_int), of(flat, ctypes.c_double), ctypes.c_double(radius), int(bounce), int(loose), ctypes.c_double(FAR),
-        ctypes.c_uint64(seed), of(taken, ctypes.c_int), of(told, ctypes.c_double))
+        of(count, ctypes.c_int), of(flat, ctypes.c_double), of(each, ctypes.c_double),
+        int(bounce), int(loose), ctypes.c_double(FAR), ctypes.c_uint64(seed), of(taken, ctypes.c_int), of(told, ctypes.c_double))
     return taken, told[0] / told[3], told[1] / told[3], told[2] / told[3], told[4] / told[3], told[5] / (7 * tickets)
 
 

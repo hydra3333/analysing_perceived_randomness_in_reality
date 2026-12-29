@@ -1,0 +1,34 @@
+FAIR INVENTED DRAWS ONLY. One history a game, the last 200 targets. Numbers of the TOP seven that change from one draw to the next,
+and how many it shares with the last draw. (By luck two sevens share 1.40 and 1.04. LAST itself changes 5.6 and 6.0.)
+POWERBALL
+   start LAST         vector ONWARD  recent  changes 5.5 of 7 (its starts 5.7); shares 1.27 with LAST
+   start LAST         vector BACK    recent  changes 5.0 of 7 (its starts 5.7); shares 1.18 with LAST
+   start LAST         vector OWN     recent  changes 5.4 of 7 (its starts 5.7); shares 1.30 with LAST
+   start LAST         vector ANY             changes 5.6 of 7 (its starts 5.7); shares 0.52 with LAST
+   start LAST         vector ONWARD  whole   changes 5.5 of 7 (its starts 5.7); shares 1.27 with LAST
+   start LAST         vector BACK    whole   changes 5.5 of 7 (its starts 5.7); shares 1.24 with LAST
+   start LAST         vector OWN     whole   changes 5.1 of 7 (its starts 5.7); shares 1.24 with LAST
+   start MOST recent  vector ONWARD  recent  changes 5.0 of 7 (its starts 1.0); shares 1.43 with LAST
+   start MOST recent  vector BACK    recent  changes 5.1 of 7 (its starts 1.0); shares 1.30 with LAST
+   start MOST recent  vector OWN     recent  changes 2.5 of 7 (its starts 1.0); shares 1.36 with LAST
+   start MOST recent  vector ANY             changes 2.9 of 7 (its starts 1.0); shares 1.28 with LAST
+   start MOST whole   vector ONWARD  whole   changes 2.3 of 7 (its starts 0.2); shares 1.41 with LAST
+   start MOST whole   vector BACK    whole   changes 2.2 of 7 (its starts 0.2); shares 1.36 with LAST
+   start MOST whole   vector OWN     whole   changes 0.9 of 7 (its starts 0.2); shares 1.30 with LAST
+   start MOST whole   vector ANY             changes 2.0 of 7 (its starts 0.2); shares 1.34 with LAST
+OZLOTTO
+   start LAST         vector ONWARD  recent  changes 6.0 of 7 (its starts 5.9); shares 0.90 with LAST
+   start LAST         vector BACK    recent  changes 5.6 of 7 (its starts 5.9); shares 0.97 with LAST
+   start LAST         vector OWN     recent  changes 5.7 of 7 (its starts 5.9); shares 1.00 with LAST
+   start LAST         vector ANY             changes 5.9 of 7 (its starts 5.9); shares 0.48 with LAST
+   start LAST         vector ONWARD  whole   changes 6.0 of 7 (its starts 5.9); shares 0.99 with LAST
+   start LAST         vector BACK    whole   changes 6.0 of 7 (its starts 5.9); shares 0.97 with LAST
+   start LAST         vector OWN     whole   changes 5.4 of 7 (its starts 5.9); shares 1.06 with LAST
+   start MOST recent  vector ONWARD  recent  changes 5.3 of 7 (its starts 1.3); shares 1.14 with LAST
+   start MOST recent  vector BACK    recent  changes 5.2 of 7 (its starts 1.3); shares 1.10 with LAST
+   start MOST recent  vector OWN     recent  changes 2.5 of 7 (its starts 1.3); shares 1.16 with LAST
+   start MOST recent  vector ANY             changes 3.2 of 7 (its starts 1.3); shares 1.00 with LAST
+   start MOST whole   vector ONWARD  whole   changes 2.9 of 7 (its starts 0.4); shares 1.07 with LAST
+   start MOST whole   vector BACK    whole   changes 2.9 of 7 (its starts 0.4); shares 1.07 with LAST
+   start MOST whole   vector OWN     whole   changes 1.3 of 7 (its starts 0.4); shares 1.01 with LAST
+   start MOST whole   vector ANY             changes 2.2 of 7 (its starts 0.4); shares 0.95 with LAST

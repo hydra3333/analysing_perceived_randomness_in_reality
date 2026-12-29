@@ -28,7 +28,8 @@ def top(name, starts, moves, seed) -> set:
 
 def main() -> None:
     print('FAIR INVENTED DRAWS ONLY. Two histories a game, the last 100 targets, start at the last draw\'s seven, wrapped, '
-          'field 60% of the\nouter circle. Two directions with nothing in common are 90 degrees apart on average; by luck two sevens share 1.40 and 1.04.')
+          'field 60% of the\nouter circle. Two directions with nothing in common are 90 degrees apart on average; '
+          'by luck two sevens share 1.40 and 1.04.')
     for name, (rows, cols) in BOARDS.items():
         size, place = np.array([rows, cols], dtype=float), boxes(name)
         middle = place.mean(axis=0)
