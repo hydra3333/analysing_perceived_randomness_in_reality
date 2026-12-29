@@ -403,8 +403,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 - **For Claude: H-1 v149** (H-1 v148 with a new section 6ZU, entries 1567 to 1585; ratified under RAT-153 as committed,
   entry 1586): `doc/HANDOVER/Claude_Primary_Handover_H1_v149.md`
-  (SHA-256 `604a447c9e920af9b29bed4682ad7d22df1d864c50df08f050d53e1110695e13`) and its blurb beside it
-  (SHA-256 `dbeccbb07d1f03d62f79d2f7c67aa4e5479a3e7a53196e1911f6fd0a10f92795`).
+  (SHA-256 `1957821f23b5ac663f75dfae664ba6ec035bcc03115aa0fb242255b74ad4c613`) and its blurb beside it
+  (SHA-256 `b0766d8de6d1995f1800f67d514b2ce20883447aae79500b538e9a358b47a90b`).
   H-1 v147 (entry 1551) and earlier are history.
 - **For the reviewer: H-2 v165, or its later one when published** (ratified as committed under RAT-153; recorded
   by Claude in entry 1566; commits `b21e62d6`, `7a6bb373`):
