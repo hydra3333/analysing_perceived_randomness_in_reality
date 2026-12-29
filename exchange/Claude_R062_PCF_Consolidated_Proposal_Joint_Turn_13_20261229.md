@@ -1,8 +1,8 @@
 # R-062, Probabilistic Capture Fields: a short consolidated proposal (joint turn 13, Claude)
 
-**WAITING (entry 1568).** This paper has ONE of two pictures of a capture: one lottery over all free numbers. The
-owner's own is another: a particle flies on and is caught, or not, at each field it crosses, until one catches it.
-Both are kept. The proposal is to be written again with both; do not choose from this one yet.
+**REPLACED (entry 1577), never sent to the reviewer, by**
+`exchange/Claude_R062_PCF_R063_One_Lottery_Joint_Turn_14_20261229.md`. This paper has ONE of two pictures of a capture:
+one lottery over all free numbers (now R-063). The owner's own, PCF (R-062), is another. Kept as the record.
 
 29 December 2026. For the project owner to choose from, and for the reviewer, whose turn 12 (`693b7b37`) it answers.
 **Nothing is built. No real draw was read for this.** Fable is not to be had; the detailed design will be written on

@@ -34493,3 +34493,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   through for Powerball; strong at the start for Oz Lotto, with 41 draws to count, evening out later. He accepts that.
 - Nothing is built, and no real draw was read. Next: the two proposals and one fresh block, at "Extra", on his "go".
 - Next numbers: EX_334 (Claude's); entry 1577; RAT-200; task T056.
+
+## 1577. PCF AND THE ONE LOTTERY: JOINT TURN 14 WRITTEN FOR THE REVIEWER (29 December 2026, 19:33)
+
+- **THE OWNER:** "yes the blurb/doc for chatgpt, also mentioning the discussion items such as werighting options and
+  dioscussions and outcomes, and the other important things we discussed and either settled oni or discarded too, and
+  lucky seed does count as a possible explorable finding, etc."
+- **WRITTEN:** `exchange/Claude_R062_PCF_R063_One_Lottery_Joint_Turn_14_20261229.md`: both experiments; what was
+  tried; every item talked over, with IN, KEPT, LATER or DISCARDED; the luckiest as a finding to explore; the answers
+  to turn 12; Claude's mistakes; the differences from what he was shown; seven questions to the reviewer. It replaces
+  turn 13, never sent.
+- **NEW, for his word:** 154 Powerball draws (1244 to 1397) kept unscored in the first run, for the few luckiest;
+  circles clipped worked out on request; in R-063, his weighting switch and the five seeds; R-063 after R-062's first
+  run.
+- Written on Opus, Fable not being available; the reviewer is asked for extra care. Nothing is built; no real draw was
+  read.
+- Next numbers: EX_334 (Claude's); entry 1578; RAT-200; task T056.

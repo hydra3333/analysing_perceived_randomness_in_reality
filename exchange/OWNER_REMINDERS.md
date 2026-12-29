@@ -1830,9 +1830,14 @@ knowing all prior draws."
   (19:29): "that's ok it'll be bumpy at the start but even out as more draws are predicted/measured". So the whole
   percentage, with no softening. Kept in reserve: only a part of it (his "some fraction"): half, or a part that grows
   with the draws counted.
-**When:** NEXT, a short proposal for each of R-062 and R-063 and one fresh block for the reviewer (design work: his
-"Extra"). The block of turn 13 was never sent and is replaced. Turn 13's other choices (edges: his wrap first here;
-where it runs; what it leaves) go in with their recommendations. Status: OPEN.
+**THE PAPER FOR THE REVIEWER (29 December 2026, entry 1577):**
+`exchange/Claude_R062_PCF_R063_One_Lottery_Joint_Turn_14_20261229.md`, one paper for both experiments, with every
+option talked over and what became of it; turn 13, never sent, is replaced. **New in it, for his word:** to check
+whether a lucky setting is more than lucky, 154 Powerball draws (1244 to 1397) are left unscored in the first run and
+only a few luckiest, named beforehand, are put to them: a real lead would show there at about 2.3 usual spreads,
+against 1.3 in a year of new draws. The circles each path clips are worked out on request and not stored.
+**When:** the reviewer's turn 15; then the owner's word on the list of differences (section 10); then a short design
+note and the build, on invented draws only. Status: OPEN.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
 
@@ -1846,5 +1851,6 @@ reviewer's turn 12 (`693b7b37`). Found on invented draws: two thirds of the path
 wrapped matters more than the ticket rule; ranking by averaged chances is far steadier than by counts; a field one box
 wide repeats about 4 of the last draw's 7. The slight frequency weighting, the last 200 draws, LAST and the other
 controls, and the later sweep are as in R-062.
-**When:** with or after R-062, as the owner says; he could not yet picture how it works, and was shown it. Status:
-OPEN.
+**Now set out in** joint turn 14 (entry 1577), section 6: both edges, ranked by averaged chances; new there, for his
+word: his weighting switch and the five seeds of R-062. **When:** after R-062's first run, unless the owner says
+otherwise; he could not at first picture how it works, and was shown it. Status: OPEN.
