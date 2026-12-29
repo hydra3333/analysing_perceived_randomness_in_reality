@@ -34644,3 +34644,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (R-054).
 - His formal decision on part A and on part B waits for the reviewer's reading. Nothing is coded.
 - Next numbers: EX_334 (Claude's); entry 1589; RAT-200; task T056.
+
+## 1589. R-064: THE REVIEWER PASSES THE DESIGN; v0.2 WAITS FOR THE OWNER'S FORMAL DECISION (30 December 2026)
+
+- **THE REVIEWER** (`0109e872`): part B a pass; part A a pass on conditions. He prefers the one plain rule to his own
+  list of protected files.
+- **HIS TWO FINDINGS:** an install list can name a file inside a `__pycache__` folder, which no backup holds: tried,
+  true; no list in use names one. The lists will refuse it. And a line leaving out all of DEV's `DB` would leave out
+  the two install lists and uncommitted work: the two lists now always go in, and the design says the rest plainly.
+- **v0.2** (`exchange/Claude_R064_Short_Design_v0_2_20261230.md`) holds these and the owner's choices of 09:10. It
+  waits for his formal decision, one on each part. Nothing is coded.
+- Next numbers: EX_334 (Claude's); entry 1590; RAT-200; task T056.

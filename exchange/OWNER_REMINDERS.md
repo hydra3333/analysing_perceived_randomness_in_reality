@@ -2020,5 +2020,6 @@ reports stay out. In it too: the list travels into QA only; the experiments' fol
 one recalculation.
 **HIS ANSWERS (09:10, entry 1588):** what the list can leave out, where it travels, and the experiments' folder: "yes
 to the recommendation" to each; "plus also do the fast backup change too".
-**When:** the reviewer's reading of the design; then HIS FORMAL DECISION, one on part A and one on part B; no code
-before it. Status: OPEN.
+**THE REVIEWER'S READING (`0109e872`, entry 1589):** part B a pass, part A a pass on conditions, met in v0.2:
+`exchange/Claude_R064_Short_Design_v0_2_20261230.md`. **When:** HIS FORMAL DECISION, one on part A and one on part B;
+no code before it. Status: OPEN.
