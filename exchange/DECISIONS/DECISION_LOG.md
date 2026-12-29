@@ -34566,3 +34566,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   each run.
 - **THE OWNER (20:31 to 20:37):** the database is added to; he means to analyse it and hone the loops (R-062).
 - Next numbers: EX_334 (Claude's); entry 1582; RAT-200; task T056.
+
+## 1582. PCF: HIS ONE-RADIAN RULE; ALL EVIDENCE KEPT; CLOSING TURN 16 WRITTEN (29 December 2026, 21:06 to 21:11)
+
+- **THE OWNER** settled the five points (R-062, in his words): a trapped flight turns a fixed angle clockwise, his
+  idea, with no random number; the rest as recommended; and every flight is kept, by the reviewer's addendum to turn
+  15, relayed by him and saved in `exchange/`. A small disposable run comes first, for sizing; the database is added
+  to and catches up.
+- **TRIED on invented draws only** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/complete_evidence.py`): the opposite direction
+  frees no trapped flight, one radian frees all; all 96.6 million flights of two targets kept, 840,000 read back with
+  no difference; about 46 GB for both games and both weightings.
+- **WRITTEN:** the closing joint turn 16, `exchange/Claude_R062_R063_Closing_Joint_Turn_16_20261229.md`, asking the
+  reviewer for consensus. After it PCF pauses for R-064.
+- Nothing is built, and no real draw was read.
+- Next numbers: EX_334 (Claude's); entry 1583; RAT-200; task T056.

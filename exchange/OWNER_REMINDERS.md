@@ -1885,8 +1885,29 @@ rules to settle first. **Claude's answers, tried on invented draws, for the owne
    game with the random vector; all 10,000 would be about 20 GB a game.
 **The time, put right:** in Python and NumPy alone, about 3.5 hours for both games on one core here (the 80 minutes
 were the C program's); some of it at once on a few cores.
-**When:** his word on these five; then a short joint turn 16 to close with the reviewer; then PCF pauses for R-064.
-Status: OPEN.
+**HIS DECISIONS ON THE FIVE (29 December 2026, 21:06), entry 1582:**
+1. "what happens if we start in the opposite direction rather than a random ? Hmm it is possible the mechanism may be
+   invoked multiple times, perhaps repeatability may be useful rather than a random number, how about rotate clockwise
+   by an fixed number of radians guaranteed never to return to the start point after one revolution ?." **SETTLED, his
+   rule: ONE RADIAN clockwise,** as often as needed, from the same start. Tried: the opposite direction frees none of
+   1,162 trapped flights (it is the same closed line); one radian frees all 1,185.
+2. "I agree" (RECENT OWN fades by appearances). 3. "ok if you both agree" (one shuffled order for ties: both agree).
+   4. "ok" (ANY from 360 set directions, told in full).
+5. **ALL the evidence is kept,** by the reviewer's addendum after talking with him: "I had discussed with claude the
+   need to have those available in the db in full for analysis, perhaps I wan using poor language." So neither "ten
+   sevens" nor "the first 1,000". Tried whole (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/complete_evidence.py`): 11.4 GB for
+   each game and weighting, about 46 GB in four files, each fitting in his PC's memory by itself; one simulated
+   predicted draw told in a thousandth of a second by SQL; about 7 hours to make on one cloud core, not yet tuned.
+**A SIZING RUN FIRST (21:09):** "maybe the first actual full run chooses only 1 of each parameter in its nested "FOR"
+tree, to assist in assessing likely sizing for a full run; that DB would be disposable." Claude suggests invented
+draws, and two settings (a fixed vector and ANY, smallest circle).
+**ADDED TO, AND CATCHING UP (21:11):** "I see the DB is fixed in place and cumulative i,e, added to at each run.
+Presumably it is designed to start from scratch if non existent and to perform a "catchup" when we fall behind for
+some weeks." Yes: one rule for all: whatever draw is missing is made, whatever has been drawn since is scored.
+**Words from now on:** simulated predicted draw; aggregated prediction; actual draw; particle flight. **Papers:**
+`exchange/ChatGPT_R062_PCF_Addendum_To_Joint_Turn_15_20261229.md`;
+`exchange/Claude_R062_R063_Closing_Joint_Turn_16_20261229.md`.
+**When:** the reviewer's answer to turn 16; with it, consensus; then PCF pauses for R-064. Status: OPEN.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
 

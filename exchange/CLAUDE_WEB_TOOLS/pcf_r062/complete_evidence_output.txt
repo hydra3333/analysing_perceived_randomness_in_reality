@@ -1,0 +1,25 @@
+FAIR INVENTED DRAWS ONLY. POWERBALL.
+THE TRAP: target 394, start and vector LAST whole BACK, inner 20%: 1.63% of the flights are never caught. Relaunched from the same start:
+   the opposite direction   caught 0, still not caught 1162
+   one radian clockwise     caught 1185, still not caught 0
+
+THE STORE: 138 settings, weighting on, 2 targets, 5 seeds, 10,000 simulated predicted draws: 96,600,000 flights, 10698 launched again; made in 64 seconds; 130 MB {'flown': '113.2', 'aim': '1.2', 'ray': '14.7'}
+   200 targets: 11.4 GB a game with the weighting on, as much again with it off
+
+THE CHECKS, every flight read back through the view `flight`:
+   840,000 flights (a fixed vector, the random one and the trapped one): 0 differ, are missing, or repeat a number; 212,051 flights a second
+   unpacked in Python instead, all 96,600,000 flights: 1,181 million a second
+
+ONE SIMULATED PREDICTED DRAW, the last of its seed, in SQL:
+   setting 25 (LAST whole BACK): 19 steps in 1 thousandths of a second
+   setting 5 (LAST recent ONWARD): 22 steps in 1 thousandths of a second
+      particle 1 from 34 at 311.9 degrees: number 30 after  1.41 boxes, chance 82.3%, weighting rank 17: CAUGHT
+      particle 2 from 23 at 172.6 degrees: number 22 after  0.99 boxes, chance 65.9%, weighting rank 29: CAUGHT
+      particle 3 from  8 at 303.9 degrees: number  4 after  1.39 boxes, chance 38.9%, weighting rank 12: missed
+      particle 3 from  8 at 303.9 degrees: number 34 after  2.22 boxes, chance 16.6%, weighting rank 35: missed
+      particle 3 from  8 at 303.9 degrees: number 30 after  3.61 boxes, chance 96.5%, weighting rank 17: already taken
+      particle 3 from  8 at 303.9 degrees: number 21 after  4.99 boxes, chance 28.4%, weighting rank 34: missed
+
+A FLIGHT LAUNCHED AGAIN, in SQL (3 thousandths of a second):
+      launch 1 from 3 at 305.5 degrees: 116 circles met, 116 already taken, 997.9 boxes: not caught
+      launch 2 from 3 at 2.8 degrees: 3 circles met, 0 already taken, 19.0 boxes: caught by 7
