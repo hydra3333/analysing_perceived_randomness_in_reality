@@ -34666,3 +34666,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **RAT-201, PART B:** `*` and `?` in the file names of the two install lists.
 - It allows the code and its tests, on main in `a_p_r_i_r_DEV/`. No approval, release, install or run.
 - Next numbers: EX_334 (Claude's); entry 1591; RAT-202; task T056.
+
+## 1591. R-064 IS BUILT: THE CODE AND ITS TESTS ARE ON MAIN (30 December 2026)
+
+- **Commit `21b3e625`,** both parts of `exchange/Claude_R064_Short_Design_v0_2_20261230.md`, written on Opus without
+  Fable. New: `src/research/backup_exclude.py` and `BACKUP_EXCLUDE.example.ini`. Nothing is approved, released,
+  installed or run.
+- **THE OWNER, 09:47, of the whole suite:** "do you REALLy need to run the full test suite ?" No: it was stopped part
+  way, and no result is claimed from it. Run instead: 26 test files, those of the parts changed and of what uses them;
+  all pass. No method, forecast or score is touched, and no method's own tests were run. DEV's SAME proof on his PC
+  stays.
+- **Checked too:** 29 faults planted one at a time in the new code; the tests noticed every one. Scripts and outputs:
+  `exchange/CLAUDE_WEB_TOOLS/r064/`.
+- **DIFFERENCES FROM THE APPROVED DESIGN:** (1) those tests in place of DEV's whole suite once; (2) the four launchers
+  whose words said that nothing is shown during a backup now say that it shows how far it has come; (3)
+  `Retire_Method.bat` and `Reinstate_Method.bat` speak during their backup too; (4) a fresh folder paused for its
+  environment is given the new example, if the source holds it, and may already hold the owner's own list; (5)
+  `README.md` and `DB/AV/AV_README.md` are brought up to date, the first also where it still described the earlier
+  form of `ENVIRONMENT.ini`.
+- **What it costs when he pulls,** as the design says: DEV's next job calculates everything again (15 to 30 minutes),
+  and a release is refused until INFRA and DB are approved again. DEV's proof needs a backup made BEFORE the pull (the
+  manual, section 6.3).
+- **Coding practices met,** with the two exceptions ratified in the design: the matching of `*` and `?` is written
+  twice, and `experiment_db_root` is checked only by the experiment that uses it.
+- Next numbers: EX_334 (Claude's); entry 1592; RAT-202; task T056.
