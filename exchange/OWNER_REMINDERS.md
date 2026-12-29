@@ -1588,5 +1588,9 @@ path among the wells is a straightest path (geodesic) of a curved space made fro
 energy; the same path, so no new forecast. Configuration space applies if the seven balls push on each other; they do
 not here. (The plain curved sheet of entry 1558, which cannot tell a hill from a valley, is another space than
 Jacobi's, which can.)
-**When:** next: a page of balls on the sheet for his PC, invented draws only, IF HE GIVES GO; then one design paper by
-joint turns, a short list fixed before anything is scored; before any method and before R-058. Status: OPEN.
+**PUT TO THE REVIEWER FOR CONSENSUS** (Claude's turn 9,
+`exchange/Claude_R061_What_To_Do_First_Joint_Turn_9_20261229.md`, entry 1562): first one small batch, moved blobs that
+go on (Powerball) and the one count of low or high ground (both games); then stop and think: nothing passes, the
+family is parked with all of it kept here.
+**When:** at the reviewer's answer to turns 8 and 9; then his word on what is done first and what is parked. No ball
+page, scoring, method or cut before that. Status: OPEN.

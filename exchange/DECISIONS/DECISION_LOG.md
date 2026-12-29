@@ -34285,3 +34285,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   within chance). It would be one more look, so it needs the reviewer's check and his GO. Nothing run, built or
   authorised.
 - Next numbers: EX_334 (Claude's); entry 1562; RAT-200; task T056.
+
+## 1562. JOINT TURN 9: WHAT TO DO FIRST, IF ANYTHING, AND WHAT TO PARK; FOR CONSENSUS (29 December 2026, 14:09)
+
+- **THE OWNER:** "lets perhaps re-consider doing the initial thing you and chatgpt seemed to be in agreement on, then
+  outline the various surface-type scenarios and The Jacobi metric and anything else you think was usefully discussed
+  here and recommend whatever you think to chatgpt and then lets see if consensus is to be had on what to do initially
+  (if anything) and what to park or not and where to from here ? Is that OK ?"
+- **DONE:** `exchange/Claude_R061_What_To_Do_First_Joint_Turn_9_20261229.md`, to be read with turn 8, which had not
+  been relayed. **Recommended:** one small batch with its rule frozen first: moved blobs that go on by the same step
+  (what both AIs had agreed on; Powerball tested, Oz Lotto described), and one count of whether draws fall on low or
+  high ground (both games, either way, a number's own dent left out). Three comparisons, .05/3 each. Then stop and
+  think: if nothing passes, park the family.
+- **EVIDENCE, invented draws only:** `exchange/CLAUDE_WEB_TOOLS/av_r061/could_one_count_see_it.py` and its output:
+  quiet on fair draws; sees 1 number in 5 moving to a touching box 99% and 96% of the time, 1 in 10 about half, 1 in
+  20 seldom.
+- No real draw was looked at. No scoring, page, method, cut or release is authorised. If a rule is to be frozen, that
+  is statistical design, for Fable if it is to be had.
+- Next numbers: EX_334 (Claude's); entry 1563; RAT-200; task T056.
