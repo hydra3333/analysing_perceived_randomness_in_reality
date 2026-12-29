@@ -34655,3 +34655,14 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **v0.2** (`exchange/Claude_R064_Short_Design_v0_2_20261230.md`) holds these and the owner's choices of 09:10. It
   waits for his formal decision, one on each part. Nothing is coded.
 - Next numbers: EX_334 (Claude's); entry 1590; RAT-200; task T056.
+
+## 1590. RAT-200 AND RAT-201: THE OWNER APPROVES R-064, PART A AND PART B (30 December 2026, 09:23)
+
+- **THE OWNER:** "yes approved all", to the question whether he formally approves part A and part B of
+  `exchange/Claude_R064_Short_Design_v0_2_20261230.md`, so that Claude can write the code into DEV.
+- **RAT-200, PART A:** `BACKUP_EXCLUDE.ini` in each tree, travelling only into QA with a copy of software from PROD;
+  the faster backup with its own words (R-054); the optional setting `experiment_db_root`. A formal decision under his
+  standing rule for shared software: the engine, the root files and the installer change.
+- **RAT-201, PART B:** `*` and `?` in the file names of the two install lists.
+- It allows the code and its tests, on main in `a_p_r_i_r_DEV/`. No approval, release, install or run.
+- Next numbers: EX_334 (Claude's); entry 1591; RAT-202; task T056.

@@ -2021,5 +2021,6 @@ one recalculation.
 **HIS ANSWERS (09:10, entry 1588):** what the list can leave out, where it travels, and the experiments' folder: "yes
 to the recommendation" to each; "plus also do the fast backup change too".
 **THE REVIEWER'S READING (`0109e872`, entry 1589):** part B a pass, part A a pass on conditions, met in v0.2:
-`exchange/Claude_R064_Short_Design_v0_2_20261230.md`. **When:** HIS FORMAL DECISION, one on part A and one on part B;
-no code before it. Status: OPEN.
+`exchange/Claude_R064_Short_Design_v0_2_20261230.md`. **APPROVED (30 December 2026, 09:23, entry 1590):** "yes approved all": part A is RAT-200, part B is RAT-201.
+**When:** Claude writes the code and the tests; the reviewer reads them; then the owner's own steps, each with his
+word: pull, DEV's SAME proof, the approvals, a release, the installs. Status: OPEN, being built.
