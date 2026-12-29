@@ -1,0 +1,55 @@
+<h2 class="sr-only">A particle flies across a board of 35 numbers. Each field it crosses gets one roll of chance to catch it; if missed it flies on.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<svg id="b" viewBox="-0.62 -0.62 5.24 7.24" style="width:300px;flex:none" role="img" aria-label="Board of 35 numbers, seven rows of five"></svg>
+<div style="flex:1;min-width:250px">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+<button id="go">Fly particle 1</button><button id="again">Start again</button></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><label for="r" style="font-size:13px;color:var(--text-secondary);width:118px">Field radius</label><input type="range" id="r" min="0.5" max="1.2" step="0.1" value="0.8" style="flex:1"><span id="ro" style="font-size:13px;width:52px">0.8 box</span></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><label for="k" style="font-size:13px;color:var(--text-secondary);width:118px">Chance at centre</label><input type="range" id="k" min="10" max="90" step="10" value="50" style="flex:1"><span id="ko" style="font-size:13px;width:52px">50%</span></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><label for="e" style="font-size:13px;color:var(--text-secondary);width:118px">At the edge</label><select id="e" style="flex:1"><option value="w">Wraps round</option><option value="b">Bounces back</option></select></div>
+<ol id="log" style="font-size:13px;line-height:1.6;margin:0;padding-left:20px;min-height:150px"></ol>
+<p id="say" aria-live="polite" aria-atomic="true" style="font-size:14px;font-weight:500;margin:10px 0 0">Press the button to begin.</p>
+</div></div>
+<script>
+(function(){
+var R=7,C=5,N=35,$=function(i){return document.getElementById(i)},S=$('b'),ns='http://www.w3.org/2000/svg';
+var three,taken,turn,busy=false,run=0;
+function el(t,a,p){var x=document.createElementNS(ns,t);for(var k in a)x.setAttribute(k,a[k]);(p||S).appendChild(x);return x}
+function seven(){var a=[];while(a.length<7){var n=Math.floor(Math.random()*N);if(a.indexOf(n)<0)a.push(n)}return a}
+function xy(n){return [n%C,Math.floor(n/C)]}
+function mod(a,m){return ((a%m)+m)%m}
+function fold(v,s,edge){if(edge==='w')return mod(v+.5,s)-.5;var m=mod(v+.5,2*s);return m<s?m-.5:2*s-m-.5}
+function draw(){S.textContent='';var rad=+$('r').value;
+ el('rect',{x:-.5,y:-.5,width:C,height:R,fill:'none',stroke:'var(--border-stronger)','stroke-width':.02});
+ for(var n=0;n<N;n++){var p=xy(n),t=taken.indexOf(n)>=0;
+  if(!t)el('circle',{cx:p[0],cy:p[1],r:rad,fill:'#7F77DD','fill-opacity':.09});
+  if(t)el('circle',{cx:p[0],cy:p[1],r:.34,fill:'#1D9E75'});
+  if(three[2].indexOf(n)>=0)el('circle',{cx:p[0],cy:p[1],r:.41,fill:'none',stroke:'#D85A30','stroke-width':.035,'stroke-dasharray':'.09 .07'});
+  var x=el('text',{x:p[0],y:p[1]+.1,'text-anchor':'middle',style:'font-size:.29px;font-weight:'+(t?500:400)+';fill:'+(t?'#fff':'var(--text-primary)')});x.textContent=n+1}}
+function reset(){run++;busy=false;three=[seven(),seven(),seven()];taken=[];turn=0;$('log').textContent='';$('say').textContent='Dashed rings: the last draw, where the seven particles start.';$('go').textContent='Fly particle 1';draw()}
+function fields(p,u,rad,peak,edge){var a=[];for(var n=0;n<N;n++){if(taken.indexOf(n)>=0)continue;var q=xy(n);
+ for(var i=-6;i<=6;i++)for(var j=-6;j<=6;j++){var fx=edge==='b'&&mod(i,2)===1,fy=edge==='b'&&mod(j,2)===1;
+  var dx=(fx?C-1-q[0]:q[0])+i*C-p[0],dy=(fy?R-1-q[1]:q[1])+j*R-p[1],s=dx*u[0]+dy*u[1];
+  if(s<1e-6||s>25)continue;var d=Math.sqrt(Math.max(0,dx*dx+dy*dy-s*s));if(d<rad)a.push({n:n,s:s,c:peak*(1-d*d/rad/rad)})}}
+ return a.sort(function(x,y){return x.s-y.s})}
+function fly(){if(busy)return;if(turn>6){reset();return}
+ var rad=+$('r').value,peak=$('k').value/100,edge=$('e').value,A=xy(three[0][turn]),B=xy(three[1][turn]),p=xy(three[2][turn]);
+ var v=[2*(p[0]-B[0])+B[0]-A[0],2*(p[1]-B[1])+B[1]-A[1]],L=Math.hypot(v[0],v[1]);if(L<1e-9){v=[1,0];L=1}
+ var u=[v[0]/L,v[1]/L],list=fields(p,u,rad,peak,edge),rolls=[],end=25,got=-1;
+ for(var i=0;i<list.length;i++){var z=Math.random();rolls.push({f:list[i],z:z,ok:z<list[i].c});if(z<list[i].c){end=list[i].s;got=list[i].n;break}}
+ draw();$('log').textContent='';busy=true;var mine=run,s=0,last=p.slice(),k=0,pts='M'+p[0]+' '+p[1],path=el('path',{d:pts,fill:'none',stroke:'#D85A30','stroke-width':.05,'stroke-linejoin':'round'});
+ var still=document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function upto(to){while(s<to){s=Math.min(to,s+.05);var x=fold(p[0]+u[0]*s,C,edge),y=fold(p[1]+u[1]*s,R,edge);pts+=(Math.abs(x-last[0])>.6||Math.abs(y-last[1])>.6?'M':'L')+x.toFixed(3)+' '+y.toFixed(3);last=[x,y];
+   while(k<rolls.length&&rolls[k].f.s<=s+1e-9){var r=rolls[k++],g=r.f;el('circle',{cx:fold(p[0]+u[0]*g.s,C,edge),cy:fold(p[1]+u[1]*g.s,R,edge),r:.075,fill:r.ok?'#1D9E75':'#D85A30'});
+     var li=document.createElement('li');li.textContent='Field of '+(g.n+1)+': chance '+Math.round(g.c*100)+'%, '+(r.ok?'caught':'missed, flies on');if($('log').children.length<14||r.ok)$('log').appendChild(li)}}
+  path.setAttribute('d',pts)}
+ function done(){busy=false;turn++;if(got<0){$('say').textContent='Particle '+turn+' met no field that caught it in 25 boxes.'}else{taken.push(got);var q=xy(got);el('circle',{cx:q[0],cy:q[1],r:.34,fill:'#1D9E75'});var t=el('text',{x:q[0],y:q[1]+.1,'text-anchor':'middle',style:'font-size:.29px;font-weight:500;fill:#fff'});t.textContent=got+1;
+   $('say').textContent='Particle '+turn+' was caught by '+(got+1)+' after '+rolls.length+(rolls.length===1?' roll.':' rolls.')+(turn===7?' One simulated seven is complete.':'')}
+  $('go').textContent=turn>6?'Fly another seven':'Fly particle '+(turn+1)}
+ if(still){upto(end);done();return}
+ (function step(){if(mine!==run)return;upto(Math.min(end,s+.09));if(s<end-1e-9)requestAnimationFrame(step);else done()})()}
+$('go').onclick=fly;$('again').onclick=reset;
+$('r').oninput=function(){$('ro').textContent=(+this.value).toFixed(1)+' box';if(!busy)draw()};
+$('k').oninput=function(){$('ko').textContent=this.value+'%'};
+reset()})();
+</script>

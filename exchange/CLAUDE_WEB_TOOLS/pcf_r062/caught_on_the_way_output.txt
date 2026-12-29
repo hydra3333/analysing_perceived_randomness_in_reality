@@ -1,0 +1,10 @@
+FAIR INVENTED DRAWS ONLY. Powerball 7x5, two histories, every 4th of the last 200 targets; the TOP seven of each.
+his picture                                     fields  boxes   caught   like  like the   never
+radius, chance at the centre, edge, start        asked  flown at start   LAST   lottery  caught
+1.0, 50%, WRAPPED, start asked                     2.6    1.0      48%   6.91      4.26    0.0%
+1.0, 50%, WRAPPED, start left alone                3.2    1.8       1%   1.29      2.18    0.0%
+1.0, 50%, BOUNCED, start left alone                3.2    1.9      22%   3.11      4.03    0.0%
+1.0, 90%, WRAPPED, start left alone                1.9    1.1       0%   1.33      2.27    0.0%
+1.0, 20%, WRAPPED, start left alone                7.5    4.4       3%   1.30      2.01    0.0%
+0.6, 50%, WRAPPED, start left alone                2.8    2.8       1%   1.33      2.07    0.0%
+(LAST and the lottery: numbers shared, of 7; by luck 1.40. The lottery is the closest-approach rule on the flat board.)

@@ -34366,3 +34366,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   **The owner chooses:** the edges; the frequency weighting; where it runs; what it leaves.
 - Nothing of PCF is built, and no real draw was read. No build, scoring, method, install or release is authorised.
 - Next numbers: EX_334 (Claude's); entry 1568; RAT-200; task T056.
+
+## 1568. PCF: TWO PICTURES OF A CAPTURE, THE OWNER'S OWN AND THE TWO AIs', BOTH KEPT (29 December 2026, 16:39)
+
+- **THE OWNER:** "captures are certain (that is the design, sooner or later a capture occurs due to a probability
+  triggering a capture). The probability of a capture in an unoccupied position depends on its probability density
+  (and radius to 0%) and the vector an incoming thing arrives at and then at the nearest intersection perhaps some
+  random number is generated and factored/weighted to determine if a capture occurs at that intersection and thus into
+  that position and if no then the vector continues under some rule (wraparound or reflection or something) until
+  another probability density is encountered and so on." Then (16:42): "not wrong picture just a different one I wish
+  not to lose."
+- **SO WE WERE NOT ON THE SAME PAGE, and he found it.** The reviewer's papers and Claude's turns 11 and 13 have one
+  lottery over all free numbers, weighed by closeness to a path of fixed length, in two forms; his picture stood there
+  only as an alternative for later. **BOTH ARE KEPT.** Turn 13 and its four choices wait; its block had not gone to
+  the reviewer.
+- **MEASURED on invented draws only** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/caught_on_the_way.py`): the two give
+  different sevens; a particle must not be asked at the number it starts from, or PCF only repeats the last draw. A
+  small picture to play with was shown to him in the chat (`caught_on_the_way_picture.html` there).
+- Nothing of PCF is built, and no real draw was read.
+- Next numbers: EX_334 (Claude's); entry 1569; RAT-200; task T056.

@@ -1653,5 +1653,19 @@ length of the step.
 **His four choices:** the edges (both flat and wrapped, recommended); his frequency weighting (wait for the sweep,
 recommended); where it runs (his 3900X, in DEV, recommended); what it leaves (a small database a game and a text
 report, recommended).
-**When:** NOW: his four answers; then the detailed design (on Opus at "Extra": Fable is not to be had, his word of 29
-December, 15:56), read by the reviewer; then the build on invented draws; then his GO for the real ones. Status: OPEN.
+**TWO PICTURES OF A CAPTURE, BOTH KEPT (the owner, 29 December 2026, 16:39 and 16:42):** his own: "captures are
+certain (that is the design, sooner or later a capture occurs due to a probability triggering a capture). The
+probability of a capture in an unoccupied position depends on its probability density (and radius to 0%) and the
+vector an incoming thing arrives at and then at the nearest intersection perhaps some random number is generated and
+factored/weighted to determine if a capture occurs at that intersection and thus into that position and if no then the
+vector continues under some rule (wraparound or reflection or something) until another probability density is
+encountered and so on." And: "not wrong picture just a different one I wish not to lose."
+- **CAUGHT ON THE WAY (his):** chance is asked at each field the path crosses, in turn, until one catches.
+- **ONE LOTTERY (what the reviewer and Claude had written, in two forms, exposure and closest approach):** all free
+  numbers weighed at once by closeness to a path of fixed length, and one drawn.
+They are not the same thing: on invented draws their TOPs share 2.0 to 2.3 of 7 with wrapping (luck 1.4), 4.0 with
+bouncing (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/caught_on_the_way.py`, against closest approach on the flat board). In
+his, the edge rule is part of the thing itself; as Claude reads it, only the DIRECTION of a step matters; and the
+number a particle starts from must be left alone at the start, or PCF repeats the last draw (6.9 of 7).
+**When:** he is exploring this before anything goes to the reviewer; the four choices of turn 13 wait. Then the
+proposal is written again with both pictures in it. Status: OPEN.
