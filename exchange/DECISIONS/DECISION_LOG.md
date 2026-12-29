@@ -34343,3 +34343,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/`). A smallest trial is put to the reviewer. Nothing of PCF is built or run on
   real draws; that needs an agreed design and his GO.
 - Next numbers: EX_334 (Claude's); entry 1566; RAT-200; task T056.
+
+## 1566. H-1 v148 IN FORCE; THE REVIEWER'S H-2 v165 RECORDED (29 December 2026)
+
+- **H-1 v148** (`doc/HANDOVER/Claude_Primary_Handover_H1_v148.md` and its blurb) is H-1 v147 with a new section 6ZT,
+  entries 1552 to 1565: the yardstick, R-061 parked after its small batch, PCF next (R-062), and the owner's thought
+  on proving experiments. Ratified as committed (RAT-153). Made by `exchange/CLAUDE_WEB_TOOLS/h1v148/make_h1_v148.py`.
+- **H-2 v165** (`b21e62d6`, blurb `7a6bb373`), the reviewer's, is in force as committed.
+- Next numbers: EX_334 (Claude's); entry 1567; RAT-200; task T056.
