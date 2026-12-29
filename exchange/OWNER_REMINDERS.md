@@ -2017,5 +2017,8 @@ and R-054, and found that the backup before an install must hold a file the inst
 record names it. `exchange/Claude_R064_Short_Design_v0_1_20261230.md` meets it by one rule: the list can leave out
 only what lies in `DB`, and the reports; installed files always go in; before an install or a copy only databases and
 reports stay out. In it too: the list travels into QA only; the experiments' folder (`experiment_db_root`), to use the
-one recalculation. **When:** the reviewer's reading of the design; then HIS FORMAL DECISION, one on part A and one on
-part B; no code before it. Status: OPEN.
+one recalculation.
+**HIS ANSWERS (09:10, entry 1588):** what the list can leave out, where it travels, and the experiments' folder: "yes
+to the recommendation" to each; "plus also do the fast backup change too".
+**When:** the reviewer's reading of the design; then HIS FORMAL DECISION, one on part A and one on part B; no code
+before it. Status: OPEN.

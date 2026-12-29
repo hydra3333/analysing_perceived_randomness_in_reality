@@ -34636,3 +34636,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - PCF no longer needs the list, since its databases lie outside every tree; the list serves the games' and AV's.
 - Nothing is coded.
 - Next numbers: EX_334 (Claude's); entry 1588; RAT-200; task T056.
+
+## 1588. R-064: THE OWNER TAKES THE THREE RECOMMENDATIONS OF THE DESIGN (30 December 2026, 09:10)
+
+- **THE OWNER:** yes to each: the list can leave out anything in `DB` but installed files, and the reports; it travels
+  into QA only; the experiments' folder goes in with the same engine change. "plus also do the fast backup change too"
+  (R-054).
+- His formal decision on part A and on part B waits for the reviewer's reading. Nothing is coded.
+- Next numbers: EX_334 (Claude's); entry 1589; RAT-200; task T056.

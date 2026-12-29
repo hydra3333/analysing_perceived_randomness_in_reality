@@ -133,6 +133,10 @@ nothing is said twice. A backup that fails still leaves no file that looks whole
 3. **The experiments' folder goes in with this engine change** (recommended), to use the one recalculation.
 4. **Part A,** as designed: formal yes or no, after the reviewer's reading. 5. **Part B,** the same, by itself.
 
+**HIS ANSWERS (30 December 2026, 09:10):** 1, 2 and 3 as recommended: "yes to the recommendation", each; "plus also do
+the fast backup change too" (A5, R-054). 4 and 5, his formal decision on part A and on part B, wait for the reviewer's
+reading.
+
 ## Differences from what he was shown before
 
 1. PCF's databases go to the experiments' folder on an SSD, and not in `DB\PCF` (his agreement; my note of 29 December
