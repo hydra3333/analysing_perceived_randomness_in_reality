@@ -1934,6 +1934,24 @@ and again; it is no promise of a number of tries. The 11.4 GB leaves out the pat
 results. The sizing run adds a small slice of the whole grid. **The workers:** his other jobs run 10 workers on the
 3900X, measured at about 84 C (6 December); PCF can do the same, so that the 7 hours on one core become about one:
 Claude's "only a few cores" was too careful.
+**WHERE ITS DATABASES LIE (his agreement, relayed by the reviewer 30 December 2026, entry 1587):** on SSD, in a folder
+each tree's own `ENVIRONMENT.ini` names, for every experiment and not PCF alone: "yes to '**One further thought:**
+given R-063 and potentially other future experiments, consider a more general setting' with subfolders."
+`experiment_db_root = D:\a_p_r_i_r\EXPERIMENT_DB\DEV` (QA, PROD alike; the i5 `E:\a_p_r_i_r\EXPERIMENT_DB\PROD`), and
+under it `R_062_PCF`, `R_063_ONE_LOTTERY`. This replaces "in `DB\PCF`"; its programs stay there. No backup of a tree
+holds them: their safe-keeping is his own. The setting itself is in R-064's design. For PCF's design: how the DB
+commands find and open such a database, on disk and in memory.
+**PROGRESS LINES (agreed by him with the reviewer, the same message;
+`exchange/ChatGPT_R064_Experiment_Location_And_Progress_20261230.md`, section 3, for R-062 and R-063):** one common
+function; called at chosen outer FOR levels, inner calls there but commented out; no clock and no reckoning inside the
+flights or the simulations; elapsed, remaining and ETA worked out only when a line is printed; one line an update, old
+lines kept, thousands separated, with the values of the loops at that level; the start with the work intended, changes
+of phase, long writing and checking, warnings at once, the end with time, sizes and places; the total is the work of
+THIS run; with several workers only the main program speaks. Simple arithmetic, no monitoring. For example:
+`Completed=23,400/138,000 (16.96%) Elapsed=00:24:18 Remaining=01:59:01 ETA=15:43:22 Game=PB Weight=ON
+Start=MOST_RECENT Vector=OWN Circle=OUTER Radius=60%`. **Claude's first thought on the unit, for the design:** one
+draw of one game and weighting, all its settings, is a piece of even size, so the ETA is fair (settings differ up to
+twentyfold in time), and catching up is the same piece fewer times; the loops inside it can still name their settings.
 **When:** after R-064. Status: OPEN, PAUSED.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
@@ -1994,4 +2012,10 @@ databases can lie in `DB\PCF`.
 with copt_from." So a copy of software, or of both, from PROD's backup brings PROD's list, replaces the one there and
 says so; where PROD has none, the tree's own stays. An install still never touches it; a copy of data does not either.
 The backup made before the copy holds the old one. It changes `installer/copying.py`.
-**When:** the reviewer's assessment; then a short design with its tests; then his formal decision. Status: OPEN.
+**THE REVIEWER'S ASSESSMENT (`e491d7d0`) AND THE SHORT DESIGN (30 December 2026, entry 1587):** he supports both parts
+and R-054, and found that the backup before an install must hold a file the install is about to replace though no
+record names it. `exchange/Claude_R064_Short_Design_v0_1_20261230.md` meets it by one rule: the list can leave out
+only what lies in `DB`, and the reports; installed files always go in; before an install or a copy only databases and
+reports stay out. In it too: the list travels into QA only; the experiments' folder (`experiment_db_root`), to use the
+one recalculation. **When:** the reviewer's reading of the design; then HIS FORMAL DECISION, one on part A and one on
+part B; no code before it. Status: OPEN.

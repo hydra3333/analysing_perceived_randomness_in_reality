@@ -34622,3 +34622,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   entries 1567 to 1585: PCF and the one lottery agreed by all three and paused, with his decisions; R-064 in hand.
   Ratified as committed (RAT-153). Made by `exchange/CLAUDE_WEB_TOOLS/h1v149/make_h1_v149.py`.
 - Next numbers: EX_334 (Claude's); entry 1587; RAT-200; task T056.
+
+## 1587. R-064: THE SHORT DESIGN; THE EXPERIMENTS' FOLDER; PROGRESS LINES FOR PCF (30 December 2026, 08:14)
+
+- **THE REVIEWER'S ASSESSMENT** (`e491d7d0`): supports parts A and B, and R-054 with A. Its best finding: a backup
+  made before an install must hold a file in `DB` that the install is about to replace, though no record names it.
+- **TWO AGREEMENTS OF THE OWNER,** relayed by the reviewer and kept in R-062: the experiments' databases lie on SSD in
+  a folder named in each tree's own `ENVIRONMENT.ini` (`experiment_db_root`), a subfolder for each experiment; and
+  progress lines, one a step, from the outer loops only.
+- **WRITTEN:** `exchange/Claude_R064_Short_Design_v0_1_20261230.md`, for the reviewer's reading and then the owner's
+  formal decision, one for each part. One plain rule takes the place of a list of protected files. The engine, the
+  root files and the installer change with part A: told to him there.
+- PCF no longer needs the list, since its databases lie outside every tree; the list serves the games' and AV's.
+- Nothing is coded.
+- Next numbers: EX_334 (Claude's); entry 1588; RAT-200; task T056.
