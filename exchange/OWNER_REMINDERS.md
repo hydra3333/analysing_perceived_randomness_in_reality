@@ -1907,6 +1907,11 @@ some weeks." Yes: one rule for all: whatever draw is missing is made, whatever h
 **Words from now on:** simulated predicted draw; aggregated prediction; actual draw; particle flight. **Papers:**
 `exchange/ChatGPT_R062_PCF_Addendum_To_Joint_Turn_15_20261229.md`;
 `exchange/Claude_R062_R063_Closing_Joint_Turn_16_20261229.md`.
+**WEIGHTING ON AND OFF, THEN DECIDE (his, 21:32):** "We could do it and then analyse immediately to decide to keep or
+discard weighting and thus do away with 22GB - seems like worth doing ?" Claude: yes. Both are run, compared at once,
+and the flights of the one not kept are deleted; its small tables of results stay, and its flights can be made again
+exactly from the recipe. By luck alone a setting's on and off differ by about 7 to 8 hits in 200 draws, so a higher
+score by itself is no reason: what counts is whether the weighting changes the forecasts enough to be worth keeping.
 **When:** the reviewer's answer to turn 16; with it, consensus; then PCF pauses for R-064. Status: OPEN.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
