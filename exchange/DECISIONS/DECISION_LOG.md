@@ -34407,3 +34407,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   runs of R-062 and R-063, and a fresh seed, written down, for looking. His to decide; D-9 to D-11 stand.
 - He also confirmed (17:03): the inner circle touches the sides of the box, the outer its corners.
 - Next numbers: EX_334 (Claude's); entry 1571; RAT-200; task T056.
+
+## 1571. PCF: PATHS AT ANY ANGLE FROM A CENTRE; EVERY RESULT CARRIES ITS RECIPE (29 December 2026, 17:13 to 17:19)
+
+- **THE OWNER** pictures a plane with "vectors possible at any angle", clipping any part of a circle, and a start at a
+  centre taken from past draws. Claude had built centre to centre, which allows only some angles. His words are in
+  R-062.
+- **TRIED on invented draws only** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/any_angle.py`, `fly.c`; the picture shown to
+  him: `any_angle_picture.html`): from a centre, along the line from where the exit place has been of late through
+  where it is now. It gives any angle, leaves chance at every radius, and depends little on the seed. Claude suggests
+  it in place of HABIT.
+- **HIS REQUIREMENT:** the seed, the settings, and how each start and each vector was made and from what data, are
+  kept with every result, so that anything unexpected can be looked into and played again.
+- Nothing is built, and no real draw was read. Next: his word on the launch and the seeds; then the two proposals.
+- Next numbers: EX_334 (Claude's); entry 1572; RAT-200; task T056.

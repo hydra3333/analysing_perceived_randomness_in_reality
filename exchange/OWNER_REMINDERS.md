@@ -1698,8 +1698,27 @@ start at the last draw's seven; the direction is one of the moves made the other
 next in the same exit place, picked by chance: all 35 numbers are reached at every radius, about 4 of 7 change. Two
 seeds agree on 6.2 to 6.6 of 7 at 1,000 simulated sevens and 6.75 at 10,000. Starting at a point inside the box and
 not at its centre is another way out of the dead-centre trap, not tried.
-**When:** his word on the launch, the seeds and the radii; then a proposal for each experiment goes to the reviewer.
-The four choices of turn 13 wait until then. Status: OPEN.
+**ANY ANGLE, FROM A CENTRE (the owner, 29 December 2026, 17:13 to 17:19):** "I had treated it as adjoining boxes
+projected onto a 2D geometry space with vectors possible at any angle (to be determined by some criteria derived from
+past draws) thus easily able to "clip" any part of a radii which may be some subset of the circle"; "starting at a
+centre (the position to be derived from past draws) seems valid"; "exiting one probability well and striking another
+with some other probability of it being captured". So a path need not run from centre to centre, as Claude had it
+(HABIT is set aside for that, kept).
+**What fits it, tried on fair invented draws** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/any_angle.py`, `fly.c`; called
+FADING, from the centre): start at the centre of the last draw's number; the direction is the line from where that
+exit place has been of late (a fading average, each draw counting half of the one three draws later) through where it
+is now, carried on. Any angle can come of it. Each particle then has ONE path a draw, and chance lies only in which
+circle catches it: about 2 circles are clipped before a capture; it flies 15 boxes at a 10% radius, 3 at 50%, 1.7 at
+100%; about 5 of the TOP seven change from draw to draw; two seeds agree on 6.9 or more of 7 at 10,000 simulated
+sevens.
+**EVERY RESULT CARRIES ITS RECIPE (the owner, 17:19):** "it will never work, but if it does show an unexpected result
+knowing the seed may be important as well as the other parameters (how the start position was selected and what data
+went into that, same for vector)". So the output must hold, for every forecast: the seed; every setting; for each of
+the seven particles its exit place, its start and the draw it came from, the average place, the angle and the draws
+that went into them, and each circle its path clips with its chance; and any one simulated seven can be played again
+by its number.
+**When:** his word on this launch and on the seeds; then a proposal for each experiment goes to the reviewer. The four
+choices of turn 13 wait until then. Status: OPEN.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
 

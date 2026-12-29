@@ -1,0 +1,49 @@
+<h2 class="sr-only">A particle leaves the centre of its number at any angle and flies on. Each circle it clips may catch it: certain at the centre, no chance at the rim.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<svg id="hb" viewBox="-0.62 -0.62 5.24 7.24" style="width:300px;flex:none" role="img" aria-label="Board of 35 numbers, seven rows of five"></svg>
+<div style="flex:1;min-width:250px">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button id="hgo">Fly particle 1</button><button id="hsame">Same draw again</button><button id="hnew">New draws</button></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><label for="hr" style="font-size:13px;color:var(--text-secondary);width:92px">Circle size</label><input type="range" id="hr" min="10" max="100" step="10" value="50" style="flex:1"><span id="hro" style="font-size:13px;width:44px">50%</span></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><label for="he" style="font-size:13px;color:var(--text-secondary);width:92px">At the edge</label><select id="he" style="flex:1"><option value="w">Wraps round</option><option value="b">Bounces back</option></select></div>
+<ol id="hlog" style="font-size:13px;line-height:1.6;margin:0;padding-left:20px;min-height:170px"></ol>
+<p id="hsay" aria-live="polite" aria-atomic="true" style="font-size:14px;font-weight:500;margin:10px 0 0"></p>
+</div></div>
+<script>
+(function(){
+var R=7,C=5,N=35,O=Math.SQRT1_2,$=function(i){return document.getElementById(i)},S=$('hb'),ns='http://www.w3.org/2000/svg';
+var past,start,dirs,taken,turn,busy,run=0;
+function el(t,a,txt){var x=document.createElementNS(ns,t);for(var k in a)x.setAttribute(k,a[k]);if(txt!==undefined)x.textContent=txt;S.appendChild(x);return x}
+function seven(){var a=[];while(a.length<7){var n=Math.floor(Math.random()*N);if(a.indexOf(n)<0)a.push(n)}return a}
+function xy(n){return [n%C,Math.floor(n/C)]}
+function mod(a,m){return ((a%m)+m)%m}
+function fold(v,s,e){if(e==='w')return mod(v+.5,s)-.5;var m=mod(v+.5,2*s);return m<s?m-.5:2*s-m-.5}
+function box(v,s,e){return Math.round(fold(v,s,e))}
+function radius(){return O*$('hr').value/100}
+function draw(){S.textContent='';el('rect',{x:-.5,y:-.5,width:C,height:R,fill:'none',stroke:'var(--border-stronger)','stroke-width':.02});
+ for(var n=0;n<N;n++){var p=xy(n),t=taken.indexOf(n)>=0;
+  if(t)el('circle',{cx:p[0],cy:p[1],r:.34,fill:'#1D9E75'});else el('circle',{cx:p[0],cy:p[1],r:radius(),fill:'#7F77DD','fill-opacity':.2});
+  if(start.indexOf(n)>=0)el('circle',{cx:p[0],cy:p[1],r:.41,fill:'none',stroke:'#D85A30','stroke-width':.03,'stroke-dasharray':'.09 .07'});
+  el('text',{x:p[0],y:p[1]+.1,'text-anchor':'middle',style:'font-size:.27px;font-weight:'+(t?500:400)+';fill:'+(t?'#fff':'var(--text-primary)')},n+1)}}
+function same(){run++;busy=false;taken=[];turn=0;$('hlog').textContent='';$('hgo').textContent='Fly particle 1';$('hsay').textContent='Dashed rings: the last draw, where the seven start.';draw()}
+function fresh(){past=[];for(var i=0;i<40;i++)past.push(seven());start=past[39];dirs=start.map(function(n,k){var sx=0,sy=0,w=0;for(var i=0;i<39;i++){var f=Math.pow(2,(i-38)/3),q=xy(past[i][k]);sx+=f*q[0];sy+=f*q[1];w+=f}var p=xy(n);return [p[0]-sx/w,p[1]-sy/w]});same()}
+function flight(p,v,r,e){var L=Math.hypot(v[0],v[1])||1,u=[v[0]/L,v[1]/L],flat=Math.abs(u[0])>=Math.abs(u[1]),a=flat?p[0]:p[1],b=flat?p[1]:p[0],da=flat?u[0]:u[1],db=flat?u[1]:u[0],way=da>0?1:-1,rolls=[];
+ for(var i=1;i<400;i++){var A=a+way*i,here=b+(A-a)*db/da,lo=Math.floor(here),B=way*db<0?[lo+1,lo]:[lo,lo+1];
+  for(var j=0;j<2;j++){var s=(A-a)*da+(B[j]-b)*db,off=Math.abs((B[j]-b)*da-(A-a)*db);if(off>=r)continue;
+   var n=(flat?box(B[j],R,e):box(A,R,e))*C+(flat?box(A,C,e):box(B[j],C,e));if(taken.indexOf(n)>=0)continue;
+   var c=1-off/r,ok=Math.random()<c;rolls.push({n:n,s:s,c:c,ok:ok});if(ok)return {u:u,rolls:rolls}}}
+ return {u:u,rolls:rolls}}
+function fly(){if(busy)return;if(turn>6){same();return}
+ var e=$('he').value,p=xy(start[turn]),f=flight(p,dirs[turn],radius(),e),rolls=f.rolls,u=f.u,hit=rolls.length&&rolls[rolls.length-1].ok?rolls[rolls.length-1]:null,end=hit?hit.s:60;
+ draw();$('hlog').textContent='';busy=true;var mine=run,s=0,k=0,last=p.slice(),pts='M'+p[0]+' '+p[1],line=el('path',{d:pts,fill:'none',stroke:'#D85A30','stroke-width':.045,'stroke-linejoin':'round'}),pace=Math.max(.06,end/110);
+ var still=document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function upto(to){while(s<to){s=Math.min(to,s+.05);var x=fold(p[0]+u[0]*s,C,e),y=fold(p[1]+u[1]*s,R,e);pts+=(Math.abs(x-last[0])>.6||Math.abs(y-last[1])>.6?'M':'L')+x.toFixed(3)+' '+y.toFixed(3);last=[x,y];
+   while(k<rolls.length&&rolls[k].s<=s+1e-9){var g=rolls[k++];el('circle',{cx:fold(p[0]+u[0]*g.s,C,e),cy:fold(p[1]+u[1]*g.s,R,e),r:.07,fill:g.ok?'#1D9E75':'#D85A30'});
+     if(k<=8||g.ok){var li=document.createElement('li');li.value=k;li.textContent='Clips '+(g.n+1)+': chance '+Math.round(g.c*100)+'%, '+(g.ok?'caught':'flies on');$('hlog').appendChild(li)}}}
+  line.setAttribute('d',pts)}
+ function done(){busy=false;turn++;if(hit){taken.push(hit.n);var q=xy(hit.n);el('circle',{cx:q[0],cy:q[1],r:.34,fill:'#1D9E75'});el('text',{x:q[0],y:q[1]+.1,'text-anchor':'middle',style:'font-size:.27px;font-weight:500;fill:#fff'},hit.n+1);
+   $('hsay').textContent='Particle '+turn+' left '+(start[turn-1]+1)+' and was caught by '+(hit.n+1)+' after '+hit.s.toFixed(1)+' boxes.'+(turn===7?' One simulated seven is complete.':'')}else $('hsay').textContent='Particle '+turn+' was not caught.';
+  $('hgo').textContent=turn>6?'Same draw again':'Fly particle '+(turn+1)}
+ if(still){upto(end);done();return}
+ (function step(){if(mine!==run)return;upto(Math.min(end,s+pace));if(s<end-1e-9)requestAnimationFrame(step);else done()})()}
+$('hgo').onclick=fly;$('hsame').onclick=same;$('hnew').onclick=fresh;$('hr').oninput=function(){$('hro').textContent=this.value+'%';if(!busy)draw()};fresh()})();
+</script>
