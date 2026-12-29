@@ -34690,3 +34690,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Coding practices met,** with the two exceptions ratified in the design: the matching of `*` and `?` is written
   twice, and `experiment_db_root` is checked only by the experiment that uses it.
 - Next numbers: EX_334 (Claude's); entry 1592; RAT-202; task T056.
+
+## 1592. R-064: THE REVIEWER READS THE CODE, FIVE FINDINGS, ALL TAKEN IN (30 December 2026)
+
+- **`exchange/ChatGPT_R064_Build_Review_20261230.md` (`d613a4e5`):** corrections before the owner pulls for DEV's SAME
+  proof; an ordinary backup with today's software is fine meanwhile.
+- **Taken in, commit `a4380b62`:** (R64-1) both install lists pass over a `__pycache__` folder below a listed folder
+  in any case; (R64-2) a heading that is not whole, such as `[Files`, ends the section before it, so a folder under it
+  goes in, and only one slash at the end of a path is passed over; (R64-3) what goes into a backup is worked out once,
+  and the same selection is said and written; (R64-4) a damaged record of the installed files is told from an empty
+  one: its form, each SHA-256, a name given twice; (R64-5) only the reports of the two games can be left out; and a
+  list copied into QA is compared with PROD's afterwards.
+- **R64-2 and R64-3 were real faults of Claude's code:** a mistyped heading could leave a whole folder out, and a list
+  saved while a backup began could leave out more than was said.
+- **NOT TAKEN IN, two small points, and why:** a path that cannot be looked at in a folder unpacked a moment before
+  (too remote), and a check that an experiment's folder name is one plain name (it is a constant in the experiment's
+  own code; to be kept in mind for PCF).
+- **Tests:** 21 files, those the corrections touch, all pass; 38 planted faults, all noticed. In the cloud on Linux;
+  no `.bat` file and nothing on Windows has been run. `exchange/CLAUDE_WEB_TOOLS/r064/`.
+- **STILL TO BE SAID BY THE OWNER, as the reviewer asks:** that the tests of the changed parts stand in place of DEV's
+  whole suite once (the design's test 8). His question of 09:47 (entry 1591) was the reason; he has not said yes in
+  words.
+- Next numbers: EX_334 (Claude's); entry 1593; RAT-202; task T056.
