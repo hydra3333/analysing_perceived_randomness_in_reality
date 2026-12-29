@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 29 December 2026, 21:47 (entries 1116 to 1583: seven families released on 14 December; E_73 and
+**Last updated:** 29 December 2026, 22:00 (entries 1116 to 1584: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -72,7 +72,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   on; the one check made first found nothing unusual. THE MOVIES ARE NOW A DATABASE COMMAND: `DB\DB_MOVIE.bat` makes
   `DB\DB_MOVIE.html` for both games, and `DB_BUILD.bat` calls it. NEXT, YOURS: pull and run it once in DEV; then a
   release when you want it in QA and PROD (INFRA and DB approved). NEWEST: your idea of AVERAGE VECTORS as a forecast
-  (entries 1511 to 1583): THE PROPOSAL, with the final movie, is
+  (entries 1511 to 1584): THE PROPOSAL, with the final movie, is
   `exchange/Claude_Average_Vectors_And_Movies_Proposal_v0_5_20261227.md`; small again, inside DEV's `DB` and installed
   like the rest, at your word; the reviewer passed v0.4 on conditions and v0.5 meets them, with LOWEST kept and WORST
   added; YOU APPROVED IT ALL and gave GO for step 1, on invented draws only (entry 1519): STEP 1 IS BUILT (entry 1521;
@@ -100,8 +100,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   balls and blobs are PARKED, all kept. NEXT: YOUR NEW EXPERIMENT, Probabilistic Capture Fields (R-062), over the LAST
   200 draws: YOUR OWN PICTURE of a capture (PCF, R-062) and the two AIs' (the one lottery, R-063) are TWO EXPERIMENTS,
   talked through on 29 December (entries 1568 to 1583; joint turns 14 to 17). CONSENSUS OF ALL THREE; PCF IS PAUSED,
-  everything for its design kept in R-062. NEXT, your reaction to the outline of R-064 (what backups leave out;
-  wildcards in the install lists); then PCF's design note; then R-058. The incoming leads are settled (entries 1486 to
+  everything for its design kept in R-062. NEXT, R-064 (what backups
+  leave out; wildcards in the install lists): you have answered its outline (entry 1584); the reviewer assesses it; then PCF's design note; then R-058. The incoming leads are settled (entries 1486 to
   1489 and 1503; the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485
   and 1487): a task may copy DEV's databases into scratch by reading instead of building them again; pull to put it in
   force. Then QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the
@@ -448,4 +448,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1584; RAT-200; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1585; RAT-200; task T056. The decision log's last entry is the authority.

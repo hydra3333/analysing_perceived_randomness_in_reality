@@ -1,8 +1,9 @@
 # R-064: leaving files out of backups, and wildcards in the install lists. A short outline (Claude)
 
 29 December 2026. For the project owner's reaction, and for the reviewer's assessment of shared software under the
-owner's standing rule. It follows his words of 20:15 and 20:21 and the reviewer's message of 21:44. **Nothing is
-decided or coded.** The two parts stand apart: either can be taken without the other. Written on Opus, without Fable.
+owner's standing rule. It follows his words of 20:15 and 20:21 and the reviewer's message of 21:44. **The owner has
+answered its questions (22:00, below); nothing is coded, and his formal decision comes after the reviewer's
+assessment.** The two parts stand apart: either can be taken without the other. Written on Opus, without Fable.
 
 ## How it is today (read in the code)
 
@@ -17,6 +18,8 @@ decided or coded.** The two parts stand apart: either can be taken without the o
 | | Proposal | Why; the alternative |
 | :-- | :-- | :-- |
 | A1 | **Each tree has a list of its own,** `BACKUP_EXCLUDE.ini`, beside its `ENVIRONMENT.ini`; the owner's own file: no approval, never installed, never copied. No list: everything is backed up, as now | It is "whatever tree it is in" by its nature, and an edit works at once. The alternative is the sketch shown to him: one list in DEV with a part for each tree, which reaches the others only by a release |
+| A1a | **It cannot be overwritten or carried off** (his worry: "will get overwritten sooner or later"; "not installable not travel with prod into QA"). An install and a copy write and remove only files they know by name: the software under `src`, the named root files, the files the two lists of `DB` name. This file is none of them, just as `ENVIRONMENT.ini` and `REPORT_SETTINGS.ini` are not. Git ignores it, as it does those two. A test will hold it: after an install, a copy of software and a copy of both, the file is byte for byte as it was, and no release holds one | read in `installer/planner.py` and `installer/copying.py`. An example, `BACKUP_EXCLUDE.example.ini`, does travel, as for the other two |
+| A1b | **If it is ever missing, everything is backed up,** and the backup says "no list: nothing left out" | losing it costs space and time, never safety, and shows at the next backup |
 | A2 | **The form of the DB lists:** `[Folders]` and `[Files]`, a path from the tree's folder, `;` for a remark | one form to learn |
 | A3 | **Wildcards in the file's name only:** `*` any characters, `?` exactly one, capitals the same as small letters | `DB\PCF\*.sqlite` catches dated databases. Wildcards in folder names could take far more than meant |
 | A4 | **When in doubt, it goes in.** A line that is wrong leaves nothing out and is named on the screen; the backup is still made | no new stop; a mistake costs space and not safety |
@@ -63,24 +66,27 @@ list names no file today, and a folder entry already does much the same: everyth
 and test both against one table of examples. Shared code would tie DEV's lists to the engine, so that a change to them
 would make every tree calculate everything again; and the backup must work in trees that have no `deploy` folder.
 
-## Two things no list of ours can mend
+## The owner's answers (29 December 2026, 22:00)
 
-1. **Room on E:.** DEV lies on E:, which the owner has said is running out of space. PCF needs about 46 GB, 23 GB once
-   one weighting is dropped. Left out of backups, it still has to lie somewhere. So PCF's design should let him say
-   where its databases go, `DB\PCF` or another drive.
-2. **His own two backup scripts** (`backup_a_p_r_i_r.bat`, `0-Backup-DO_COPY.bat`) copy the whole repository folder
-   and know nothing of this list. If PCF's databases lie in DEV, those scripts take them too, unless he adds a line
-   there.
+1. **A list in each tree,** not installable and not travelling with a copy: A1 and A1a. "OK to individual lists as
+   long as they are not installable not travel with prod into QA ?"
+2. **R-054, the faster backup, at the same time:** yes.
+3. **Part B, the wildcards in the install lists:** yes.
+4. **Room:** E: has 850 GB free, so PCF's databases (about 46 GB, 23 GB once one weighting is dropped) can lie in DEV,
+   in `DB\PCF`. My note that E: was short of room is out of date.
+5. **His own two backup scripts** copy the whole repository folder and know nothing of this list: "I'll keep track of
+   large files like sqlite."
 
-## For the owner's word
+## For the reviewer
 
-1. Part A: a list for each tree, in that tree (recommended), or one list with a part for each tree?
-2. Part A together with R-054 (recommended), or alone?
-3. Part B: yes, as small as this (recommended), or leave it?
-4. How much room is free on E:, and would he rather PCF's databases lay on another drive?
+1. Part A: is anything a copy or a restore needs at risk from A4 and A5? Is the protected set right, and complete?
+2. Part A: the fingerprints and the cost as said above; is anything else worth joining to the one recalculation?
+3. Part B: B2 and B3 above all; is the project's own list rightly left as it is?
+4. One rule written twice, and tested against one table of examples: agreed?
+5. Is anything here more than is needed, or narrowed from what he asked?
 
-**Differences from what he was shown before:** a list in each tree and not one with parts; R-054 with it; wildcards
-for the install lists, after he had said installs need no change (his later question, 21:44).
+**Differences from what he was shown before:** a list in each tree and not one with parts (agreed 22:00); R-054 with
+it (agreed); wildcards for the install lists, after he had said installs need no change (his later question; agreed);
+new here, an example file that travels, and a test that his own list is never touched.
 
-**Next:** his reaction; the reviewer's assessment; then a short design with its tests. No code before his formal
-decision.
+**Next:** the reviewer's assessment; a short design with its tests; the owner's formal decision; only then code.

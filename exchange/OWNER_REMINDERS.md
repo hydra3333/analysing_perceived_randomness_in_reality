@@ -1982,6 +1982,12 @@ software are never left out by a stray wildcard.
 recalc for good functionality. we have inclusions file (eg in DB) is it worth extending to wildcards ?"
 **THE OUTLINE (29 December 2026, entry 1583):**
 `exchange/Claude_R064_Backup_Exclusions_And_List_Wildcards_Outline_20261229.md`: part A, the list for backups, with
-R-054; part B, the wildcards, by itself. Also raised there: the room on E:, and his own two backup scripts, which no
-list of ours reaches. **When:** his reaction to its four questions; then the reviewer's assessment; then his formal
-decision. Status: OPEN.
+R-054; part B, the wildcards, by itself.
+**HIS ANSWERS (29 December 2026, 22:00, entry 1584):** "1. Part A I fear the list in one tree or other will get
+overwritten sooner or later. no way around it even with shared list hence OK to individual lists as long as they are
+not installable not travel with prod into QA ? please advise on your thoughts. 2. yes to faster at same time. 3. Yes
+to include part B. E: currently has 850Gb free, I'll keep track of large files like sqlite." Read in the code: an
+install and a copy write only files they know by name, so a list of his own cannot be overwritten, no more than
+`ENVIRONMENT.ini`; a test will hold it. Missing, it leaves nothing out, and the backup says so. E: has room, so PCF's
+databases can lie in `DB\PCF`.
+**When:** the reviewer's assessment; then a short design with its tests; then his formal decision. Status: OPEN.

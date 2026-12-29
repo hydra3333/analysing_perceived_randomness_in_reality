@@ -34595,3 +34595,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   folder whatever our list says.
 - Nothing is decided or coded. Next: his reaction to four questions; then the reviewer's assessment.
 - Next numbers: EX_334 (Claude's); entry 1584; RAT-200; task T056.
+
+## 1584. R-064: THE OWNER ANSWERS THE OUTLINE; IT GOES TO THE REVIEWER (29 December 2026, 22:00)
+
+- **THE OWNER:** a list in each tree, as long as it is not installable and does not travel with a copy; the faster
+  backup (R-054) at the same time; wildcards in the install lists, yes; E: has 850 GB free, and he will keep track of
+  large files. His words are in R-064.
+- **HIS WORRY, that a list would be overwritten sooner or later:** read in `installer/planner.py` and
+  `installer/copying.py`: an install and a copy write and remove only files they know by name, so his list is as safe
+  as `ENVIRONMENT.ini`. Git is to ignore it, and a test is to hold it.
+- The outline is changed to say so, with five questions to the reviewer. Nothing is coded; his formal decision comes
+  after the assessment and a short design.
+- Next numbers: EX_334 (Claude's); entry 1585; RAT-200; task T056.
