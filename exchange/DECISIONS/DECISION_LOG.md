@@ -34398,3 +34398,12 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   suggests directions from each number's own past moves (HABIT).
 - Nothing of either is built, and no real draw was read. The reviewer has not been sent turn 13.
 - Next numbers: EX_334 (Claude's); entry 1570; RAT-200; task T056.
+
+## 1570. PCF'S SEED: THE NIST PULSE OF 31 OCTOBER, OR A NEW ONE? (29 December 2026, 17:04)
+
+- **THE OWNER:** "we once had aNIST seed, perhaps use that ? or a new one ?" Found: the pulse of
+  2026-10-31T10:30:00.000Z, policy `N1_ROOT_NIST_C2_20261031T1030Z_V1`, approved by him on 31 October (SD-2) for the
+  fair-draw simulator; its file is still in `exchange/EX_110_Claude/`. **Claude advises that one** for the repeatable
+  runs of R-062 and R-063, and a fresh seed, written down, for looking. His to decide; D-9 to D-11 stand.
+- He also confirmed (17:03): the inner circle touches the sides of the box, the outer its corners.
+- Next numbers: EX_334 (Claude's); entry 1571; RAT-200; task T056.

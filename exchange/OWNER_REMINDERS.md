@@ -1682,6 +1682,13 @@ number a particle starts from must be left alone at the start, or PCF repeats th
   open to suggestions (based on top ranking for number of times a number arises may at face value generate too many of
   the same results or not for a rolling ranking based on the latest know set of draws, try it and see for rolling
   evaluation, or some other means you suggest based on some known attribute).
+**THE SEED (the owner, 17:04):** "we once had aNIST seed, perhaps use that ? or a new one ?" It is the NIST Randomness
+Beacon's pulse of 2026-10-31T10:30:00.000Z (index 2007128), announced before it existed, fetched by him, read again by
+Claude, approved by him (SD-1, SD-2; D-9 to D-11); saved in
+`exchange/EX_110_Claude/nist_pulse_owner_20261031T1030Z.json`. Claude advises using THAT ONE for the repeatable runs:
+it was fixed two months before PCF was thought of, so nobody can have picked it to suit. Each experiment, game and
+draw takes its own stream from it by name, so nothing is shared with its earlier use. A new pulse is another
+"universe" (D-10): allowed, kept beside the old and counted. FRESH seeds are for looking, each written down.
 **Tried on fair invented draws** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/radii_and_launches.py`,
 `does_the_seed_matter.py`; Powerball, wrapped): with each particle's direction fixed by its last two moves (MOVES), a
 10% radius leaves nothing to chance: it goes from centre to centre, is caught dead centre every time, and 98% of the
