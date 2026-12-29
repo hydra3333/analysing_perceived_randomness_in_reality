@@ -234,7 +234,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
   its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v149 is in
-  force (entry 1566).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
+  force (entry 1586).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
   **R-052 is RESUMED (entries 1362 to 1370), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
   (entry 1367): active, unretired variants only;** reported ranks kept as reported, gaps and all; a separate database
@@ -401,8 +401,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v149** (H-1 v147 with a new section 6ZT, entries 1552 to 1565; ratified under RAT-153 as committed,
-  entry 1566): `doc/HANDOVER/Claude_Primary_Handover_H1_v149.md`
+- **For Claude: H-1 v149** (H-1 v148 with a new section 6ZU, entries 1567 to 1585; ratified under RAT-153 as committed,
+  entry 1586): `doc/HANDOVER/Claude_Primary_Handover_H1_v149.md`
   (SHA-256 `604a447c9e920af9b29bed4682ad7d22df1d864c50df08f050d53e1110695e13`) and its blurb beside it
   (SHA-256 `dbeccbb07d1f03d62f79d2f7c67aa4e5479a3e7a53196e1911f6fd0a10f92795`).
   H-1 v147 (entry 1551) and earlier are history.
