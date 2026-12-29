@@ -34615,3 +34615,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   an install still never touches it.
 - The outline says so (A1c). It means a change of `installer/copying.py`, so the installer changes too: told to him.
 - Next numbers: EX_334 (Claude's); entry 1586; RAT-200; task T056.
+
+## 1586. H-1 v149 IN FORCE (29 December 2026)
+
+- **H-1 v149** (`doc/HANDOVER/Claude_Primary_Handover_H1_v149.md` and its blurb) is H-1 v148 with a new section 6ZU,
+  entries 1567 to 1585: PCF and the one lottery agreed by all three and paused, with his decisions; R-064 in hand.
+  Ratified as committed (RAT-153). Made by `exchange/CLAUDE_WEB_TOOLS/h1v149/make_h1_v149.py`.
+- Next numbers: EX_334 (Claude's); entry 1587; RAT-200; task T056.
