@@ -1667,5 +1667,44 @@ They are not the same thing: on invented draws their TOPs share 2.0 to 2.3 of 7 
 bouncing (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/caught_on_the_way.py`, against closest approach on the flat board). In
 his, the edge rule is part of the thing itself; as Claude reads it, only the DIRECTION of a step matters; and the
 number a particle starts from must be left alone at the start, or PCF repeats the last draw (6.9 of 7).
-**When:** he is exploring this before anything goes to the reviewer; the four choices of turn 13 wait. Then the
-proposal is written again with both pictures in it. Status: OPEN.
+**TWO SEPARATE EXPERIMENTS (the owner, 29 December 2026, 17:00: "Lets call yours and mine 2 separate experiments
+?"):** R-062 is HIS, PCF, caught on the way; the one lottery is R-063, below.
+**His settings and wishes for R-062, in his words (17:00 and 17:03):**
+- "a centre probability of 100% going out linearly to 0% the radius, so maybe we iterate radii from 10% of the box's
+  circle (we tried inner circle and outer circle IIRC)) 100% of circle in 10% increments"; "inner a circle contained
+  within a position box touching the sides, outer the circle touches the corners". Claude measures in tenths of the
+  OUTER circle (0.707 of a box); the inner one is 71% of it.
+- "Choce of random number generator and seed seems important, perhaps try/retain a specific seed for repeatability
+  inspection, and some other method which yields randome number every time that none of us can predict." Claude
+  proposes: SEEDED, a seed typed in; and FRESH, a seed from Windows' own secure source, unknown to anyone beforehand
+  and written down afterwards, so that it too can be repeated.
+- "The number (or point in geometry space) and vector that a particle starts from needs to be based on prior history -
+  open to suggestions (based on top ranking for number of times a number arises may at face value generate too many of
+  the same results or not for a rolling ranking based on the latest know set of draws, try it and see for rolling
+  evaluation, or some other means you suggest based on some known attribute).
+**Tried on fair invented draws** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/radii_and_launches.py`,
+`does_the_seed_matter.py`; Powerball, wrapped): with each particle's direction fixed by its last two moves (MOVES), a
+10% radius leaves nothing to chance: it goes from centre to centre, is caught dead centre every time, and 98% of the
+simulated sevens are the same (12% at 50%, 8% at 100%). Starting from the seven most drawn in the last 25 draws
+(RANKED), his doubt is right: only 1.4 to 2.1 of the TOP seven change from draw to draw. **Claude suggests HABIT:**
+start at the last draw's seven; the direction is one of the moves made the other times that number came, to what came
+next in the same exit place, picked by chance: all 35 numbers are reached at every radius, about 4 of 7 change. Two
+seeds agree on 6.2 to 6.6 of 7 at 1,000 simulated sevens and 6.75 at 10,000. Starting at a point inside the box and
+not at its centre is another way out of the dead-centre trap, not tried.
+**When:** his word on the launch, the seeds and the radii; then a proposal for each experiment goes to the reviewer.
+The four choices of turn 13 wait until then. Status: OPEN.
+
+## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
+
+**What it is:** for each of seven particles, a path of fixed length from the last draw's place; every free number gets
+tickets, the more the nearer the path (exp(-d^2 / 2), one box wide); one ticket is drawn; that number is taken. Two
+ways of handing out tickets: closeness added up along the path (exposure), and at its nearest point (closest
+approach). Written by the reviewer as an interpretation of the owner's capture idea (R-062) and carried on by Claude;
+made an experiment of its own on the owner's word (29 December 2026, 17:00).
+**Where it stands:** `exchange/Claude_R062_PCF_Consolidated_Proposal_Joint_Turn_13_20261229.md` describes it, with the
+reviewer's turn 12 (`693b7b37`). Found on invented draws: two thirds of the paths end off a flat board, so flat or
+wrapped matters more than the ticket rule; ranking by averaged chances is far steadier than by counts; a field one box
+wide repeats about 4 of the last draw's 7. The slight frequency weighting, the last 200 draws, LAST and the other
+controls, and the later sweep are as in R-062.
+**When:** with or after R-062, as the owner says; he could not yet picture how it works, and was shown it. Status:
+OPEN.

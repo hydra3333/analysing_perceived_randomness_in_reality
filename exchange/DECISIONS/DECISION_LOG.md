@@ -34385,3 +34385,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   small picture to play with was shown to him in the chat (`caught_on_the_way_picture.html` there).
 - Nothing of PCF is built, and no real draw was read.
 - Next numbers: EX_334 (Claude's); entry 1569; RAT-200; task T056.
+
+## 1569. TWO SEPARATE EXPERIMENTS: HIS, R-062, AND THE ONE LOTTERY, R-063; HIS SETTINGS TRIED (29 December 2026, 17:00)
+
+- **THE OWNER:** "Lets call yours and mine 2 separate experiments ?" So R-062 is his, caught on the way, and R-063 the
+  two AIs' one lottery. The working picture "look[s] about right". His settings are in R-062 in his words: 100% at the
+  centre, straight down to 0% at the radius; radii from 10% to 100% of the box's circle; a fixed seed to repeat, and
+  one that nobody can predict; starts and directions from prior history, open to suggestions.
+- **TRIED on invented draws only** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/radii_and_launches.py`,
+  `does_the_seed_matter.py`): at small radii a fixed direction leaves nothing to chance (98% of simulated sevens the
+  same at 10%); starting from the most drawn gives nearly the same forecast draw after draw, as he suspected. Claude
+  suggests directions from each number's own past moves (HABIT).
+- Nothing of either is built, and no real draw was read. The reviewer has not been sent turn 13.
+- Next numbers: EX_334 (Claude's); entry 1570; RAT-200; task T056.

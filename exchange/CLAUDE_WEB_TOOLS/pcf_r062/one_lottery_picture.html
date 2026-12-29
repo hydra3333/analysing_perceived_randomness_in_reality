@@ -1,0 +1,40 @@
+<h2 class="sr-only">One lottery: a path is drawn across the board, every free number gets tickets by its closeness to the path, and one ticket is drawn.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<svg id="lb" viewBox="-0.62 -0.62 5.24 7.24" style="width:300px;flex:none" role="img" aria-label="Board of 35 numbers with each number's share of the tickets"></svg>
+<div style="flex:1;min-width:250px">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button id="lgo">Draw one ticket</button><button id="lagain">Start again</button></div>
+<ol style="font-size:13px;line-height:1.6;margin:0 0 12px;padding-left:20px">
+<li>Draw the path, of fixed length.</li><li>Hand out tickets: nearer the path, more tickets.</li><li>Draw one ticket. That number is taken.</li></ol>
+<div id="top" style="font-size:13px;line-height:1.7;min-height:130px"></div>
+<p id="lsay" aria-live="polite" aria-atomic="true" style="font-size:14px;font-weight:500;margin:10px 0 0"></p>
+</div></div>
+<script>
+(function(){
+var R=7,C=5,N=35,$=function(i){return document.getElementById(i)},S=$('lb'),ns='http://www.w3.org/2000/svg',three,taken,turn,share,shown;
+function el(t,a,txt){var x=document.createElementNS(ns,t);for(var k in a)x.setAttribute(k,a[k]);if(txt!==undefined)x.textContent=txt;S.appendChild(x)}
+function seven(){var a=[];while(a.length<7){var n=Math.floor(Math.random()*N);if(a.indexOf(n)<0)a.push(n)}return a}
+function xy(n){return [n%C,Math.floor(n/C)]}
+function path(){var A=xy(three[0][turn]),B=xy(three[1][turn]),p=xy(three[2][turn]);return [p,[p[0]+(2*(p[0]-B[0])+B[0]-A[0])/3,p[1]+(2*(p[1]-B[1])+B[1]-A[1])/3]]}
+function tickets(){var q=path(),p=q[0],v=[q[1][0]-p[0],q[1][1]-p[1]],L=v[0]*v[0]+v[1]*v[1],w=[],sum=0;
+ for(var n=0;n<N;n++){var a=xy(n),dx=a[0]-p[0],dy=a[1]-p[1],t=L?Math.max(0,Math.min(1,(dx*v[0]+dy*v[1])/L)):0,d=Math.pow(dx-t*v[0],2)+Math.pow(dy-t*v[1],2);
+  w[n]=taken.indexOf(n)>=0?0:Math.exp(-d/2);sum+=w[n]}
+ return w.map(function(x){return x/sum})}
+function draw(win){S.textContent='';el('rect',{x:-.5,y:-.5,width:C,height:R,fill:'none',stroke:'var(--border-stronger)','stroke-width':.02});
+ for(var n=0;n<N;n++){var p=xy(n),t=taken.indexOf(n)>=0;
+  if(!t)el('rect',{x:p[0]-.46,y:p[1]-.46,width:.92,height:.92,rx:.08,fill:'#7F77DD','fill-opacity':Math.min(.75,share[n]*3.6)});
+  else el('circle',{cx:p[0],cy:p[1],r:.36,fill:'#1D9E75'});
+  el('text',{x:p[0],y:p[1]+(t?.1:.02),'text-anchor':'middle',style:'font-size:.28px;font-weight:'+(t?500:400)+';fill:'+(t?'#fff':'var(--text-primary)')},n+1);
+  if(!t&&share[n]>=.005)el('text',{x:p[0],y:p[1]+.32,'text-anchor':'middle',style:'font-size:.21px;fill:var(--text-primary)'},Math.round(share[n]*100)+'%')}
+ var q=path();el('line',{x1:q[0][0],y1:q[0][1],x2:q[1][0],y2:q[1][1],stroke:'#D85A30','stroke-width':.06,'stroke-linecap':'round'});
+ el('circle',{cx:q[0][0],cy:q[0][1],r:.1,fill:'#D85A30'})}
+function table(){var o=share.map(function(s,n){return [s,n]}).sort(function(a,b){return b[0]-a[0]}).slice(0,5),h=$('top');h.textContent='';
+ o.forEach(function(x){var d=document.createElement('div');d.textContent='Number '+(x[1]+1)+': '+Math.round(x[0]*1000)+' of 1,000 tickets';h.appendChild(d)});
+ var r=document.createElement('div');r.style.color='var(--text-secondary)';r.textContent='All the others: '+Math.round(1000*(1-o.reduce(function(s,x){return s+x[0]},0)))+' tickets';h.appendChild(r)}
+function ready(){share=tickets();shown=false;draw();table();$('lgo').textContent='Draw one ticket';$('lsay').textContent='Particle '+(turn+1)+': tickets are handed out.'}
+function reset(){three=[seven(),seven(),seven()];taken=[];turn=0;ready()}
+function go(){if(shown){if(turn===6){reset();return}turn++;ready();return}
+ var z=Math.random(),n=0,s=share[0];while(s<z&&n<N-1){n++;s+=share[n]}
+ taken.push(n);shown=true;draw();$('lsay').textContent='Particle '+(turn+1)+': number '+(n+1)+' wins, with '+Math.round(share[n]*1000)+' of the 1,000 tickets.'+(turn===6?' One simulated seven is complete.':'');
+ $('lgo').textContent=turn===6?'Another seven':'Next particle'}
+$('lgo').onclick=go;$('lagain').onclick=reset;reset()})();
+</script>
