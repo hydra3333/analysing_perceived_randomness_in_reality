@@ -1740,7 +1740,29 @@ counts; the circle type is the scale it is read on. 70% of the outer circle is t
 box; the TOPs share 6.98 of 7), so ONE coarse list serves both types: 10, 30, 50, 70 and 100% of the outer. 10,000
 simulated sevens take 0.005 seconds in NumPy on one cloud core. First pass: 2 starts x 4 vectors x 5 radii = 40
 settings a game.
-**When:** his word on this grid and on the seeds; then a proposal for each experiment goes to the reviewer. The four
+**CORRECTED since (17:39 to 17:41, entry 1573).** (a) **The circle type matters** (the owner): "in the 2D space the
+area of the probability density for a position is greater using the large circle than the small circle and thus any
+"box" has a greater chance of a capture": at the same percentage the large circle's field has twice the area. HIS TWO
+LOOPS STAY AS HE GAVE THEM; coarse steps 20, 60 and 100% of each type give six different sizes. (b) **Moves are
+measured the shorter way round** on a board that wraps. Straight across, the average of an exit place's moves only
+points out from the middle of the board (13 degrees off, on fair invented draws), BACK and OWN both only point in to
+it, and their TOPs share 4.0 of 7; the shorter way round, all of them differ
+(`exchange/CLAUDE_WEB_TOOLS/pcf_r062/are_the_vectors_different.py`).
+**The methods for a first pass, as put to him:**
+- START, LAST: the last draw's seven, launched in exit order.
+- START, MOST: the seven most drawn in the last 25 draws, the most drawn first, each at the exit place it last came
+  in.
+- VECTOR, ONWARD: the average of that exit place's recent moves (each counting half of the one three draws later),
+  carried on.
+- VECTOR, BACK: the same, reversed. VECTOR, ANY: a direction by pure chance, new for each simulated seven; the
+  control.
+- VECTOR, OWN: the average, fading alike, of the moves made after that number's earlier appearances, in whatever exit
+  place it came.
+- Kept, not in the first pass: starts from the least drawn, the longest absent, an exit place's average place; vectors
+  from the last two moves alone (centre to centre: nothing left to chance in small fields), and from one past move
+  picked by chance (HABIT).
+First pass: 2 starts x 4 vectors x 2 circle types x 3 percentages = 48 settings a game, wrapped.
+**When:** his word on the methods and on the seeds; then a proposal for each experiment goes to the reviewer. The four
 choices of turn 13 wait until then. Status: OPEN.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)

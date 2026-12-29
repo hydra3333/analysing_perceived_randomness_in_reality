@@ -34438,3 +34438,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   were never touched by it.
 - Nothing is built, and no real draw was read. Next: his word on the grid and the seeds; then the two proposals.
 - Next numbers: EX_334 (Claude's); entry 1573; RAT-200; task T056.
+
+## 1573. PCF: THE CIRCLE TYPE STAYS A LOOP; THE START AND VECTOR METHODS SET OUT (29 December 2026, 17:39 and 17:41)
+
+- **THE OWNER CORRECTED CLAUDE:** at the same percentage the large circle gives a larger field and so a greater chance
+  of capture. So his two loops, circle type and percentage, stay; coarse steps 20, 60 and 100% of each. He asked for
+  the start and vector methods to be set out: they are in R-062.
+- **FOUND while working an example, on invented draws only** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/methods_example.py`,
+  `are_the_vectors_different.py`): with moves measured straight across the board, two of the four vector methods were
+  nearly one, since every average only points to or from the middle. Measured the shorter way round, as a board that
+  wraps asks, they differ. So moves are measured that way.
+- Nothing is built, and no real draw was read. Next: his word on the methods and the seeds; then the two proposals.
+- Next numbers: EX_334 (Claude's); entry 1574; RAT-200; task T056.

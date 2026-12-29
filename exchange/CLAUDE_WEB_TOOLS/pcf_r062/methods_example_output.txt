@@ -1,0 +1,32 @@
+FAIR INVENTED DRAWS ONLY. The last draw, in exit order: [34, 23, 8, 15, 19, 1, 35]
+The seven most drawn in the last 25, and how often: [(23, 9), (8, 8), (11, 8), (5, 7), (21, 7), (26, 7), (35, 7)]
+Moves measured straight across the board
+  exit place 1: its last six numbers [10, 32, 21, 18, 35, 34], moves (down, right) [[5, -3], [-2, -1], [-1, 2], [3, 2], [0, -1]];
+      starts at 34; onward 72, back 252, own 249 degrees (67 past moves)
+  exit place 2: its last six numbers [25, 13, 6, 22, 24, 23], moves (down, right) [[-2, -2], [-1, -2], [3, 1], [0, 2], [0, -1]];
+      starts at 23; onward 85, back 265, own 237 degrees (85 past moves)
+  exit place 3: its last six numbers [26, 35, 20, 9, 16, 8], moves (down, right) [[1, 4], [-3, 0], [-2, -1], [2, -3], [-2, 2]];
+      starts at 8; onward 271, back 91, own 107 degrees (90 past moves)
+  exit place 4: its last six numbers [23, 17, 24, 27, 5, 15], moves (down, right) [[-1, -1], [1, 2], [1, -2], [-5, 3], [2, 0]];
+      starts at 15; onward 331, back 151, own 168 degrees (71 past moves)
+  exit place 5: its last six numbers [8, 26, 23, 11, 10, 19], moves (down, right) [[4, -2], [-1, 2], [-2, -2], [-1, 4], [2, -1]];
+      starts at 19; onward 13, back 193, own 168 degrees (79 past moves)
+  exit place 6: its last six numbers [34, 28, 26, 2, 23, 1], moves (down, right) [[-1, -1], [0, -2], [-5, 1], [4, 1], [-4, -2]];
+      starts at 1; onward 245, back 65, own 37 degrees (85 past moves)
+  exit place 7: its last six numbers [11, 22, 4, 24, 33, 35], moves (down, right) [[2, 1], [-4, 2], [4, 0], [2, -1], [0, 2]];
+      starts at 35; onward 54, back 234, own 246 degrees (86 past moves)
+Moves measured the shorter way round
+  exit place 1: its last six numbers [10, 32, 21, 18, 35, 34], moves (down, right) [[-2, 2], [-2, -1], [-1, 2], [3, 2], [0, -1]];
+      starts at 34; onward 312, back 132, own 269 degrees (67 past moves)
+  exit place 2: its last six numbers [25, 13, 6, 22, 24, 23], moves (down, right) [[-2, -2], [-1, -2], [3, 1], [0, 2], [0, -1]];
+      starts at 23; onward 173, back 353, own 172 degrees (85 past moves)
+  exit place 3: its last six numbers [26, 35, 20, 9, 16, 8], moves (down, right) [[1, -1], [-3, 0], [-2, -1], [2, 2], [-2, 2]];
+      starts at 8; onward 304, back 124, own 233 degrees (90 past moves)
+  exit place 4: its last six numbers [23, 17, 24, 27, 5, 15], moves (down, right) [[-1, -1], [1, 2], [1, -2], [2, -2], [2, 0]];
+      starts at 15; onward 114, back 294, own 82 degrees (71 past moves)
+  exit place 5: its last six numbers [8, 26, 23, 11, 10, 19], moves (down, right) [[-3, -2], [-1, 2], [-2, -2], [-1, -1], [2, -1]];
+      starts at 19; onward 188, back 8, own 79 degrees (79 past moves)
+  exit place 6: its last six numbers [34, 28, 26, 2, 23, 1], moves (down, right) [[-1, -1], [0, -2], [2, 1], [-3, 1], [3, -2]];
+      starts at 1; onward 195, back 15, own 152 degrees (85 past moves)
+  exit place 7: its last six numbers [11, 22, 4, 24, 33, 35], moves (down, right) [[2, 1], [3, 2], [-3, 0], [2, -1], [0, 2]];
+      starts at 35; onward 54, back 234, own 108 degrees (86 past moves)

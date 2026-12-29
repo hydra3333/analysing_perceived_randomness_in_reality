@@ -1,0 +1,18 @@
+FAIR INVENTED DRAWS ONLY. Two histories a game, the last 100 targets, start at the last draw's seven, wrapped, field 60% of the
+outer circle. Two directions with nothing in common are 90 degrees apart on average; by luck two sevens share 1.40 and 1.04.
+POWERBALL, moves measured FLAT
+   degrees apart: ONWARD and straight out from the middle 13; OWN and straight in to it 13; OWN and BACK 19
+   TOPs share: ONWARD-BACK 0.52, ONWARD-OWN 0.54, BACK-OWN 3.98, ONWARD-ANY 1.51, BACK-ANY 1.44, OWN-ANY 1.40
+   changed from draw to draw: ONWARD 4.9, BACK 3.5, OWN 3.6, ANY 5.6
+POWERBALL, moves measured ROUND
+   degrees apart: ONWARD and straight out from the middle 91; OWN and straight in to it 98; OWN and BACK 92
+   TOPs share: ONWARD-BACK 1.22, ONWARD-OWN 1.44, BACK-OWN 1.62, ONWARD-ANY 1.50, BACK-ANY 1.43, OWN-ANY 1.54
+   changed from draw to draw: ONWARD 5.7, BACK 5.0, OWN 5.4, ANY 5.6
+OZLOTTO, moves measured FLAT
+   degrees apart: ONWARD and straight out from the middle 16; OWN and straight in to it 16; OWN and BACK 21
+   TOPs share: ONWARD-BACK 0.37, ONWARD-OWN 0.39, BACK-OWN 3.65, ONWARD-ANY 1.16, BACK-ANY 1.04, OWN-ANY 1.14
+   changed from draw to draw: ONWARD 5.6, BACK 4.2, OWN 4.4, ANY 6.0
+OZLOTTO, moves measured ROUND
+   degrees apart: ONWARD and straight out from the middle 90; OWN and straight in to it 86; OWN and BACK 89
+   TOPs share: ONWARD-BACK 0.92, ONWARD-OWN 1.30, BACK-OWN 1.33, ONWARD-ANY 1.17, BACK-ANY 1.14, OWN-ANY 1.22
+   changed from draw to draw: ONWARD 5.9, BACK 5.6, OWN 5.8, ANY 6.0
