@@ -1576,5 +1576,17 @@ ball off every number; all wells draw it in to every number; both draw in to the
 drawn. They are one landscape only after the reviewer's division for the edges, which takes out what all numbers have
 in common. Claude leans to "both", about the average count: counts differ little, so on all hills or all wells every
 number acts nearly alike. The width of a mark is a real choice too.
+**The owner's doubt, and Claude's advice (29 December 2026, 14:01):** "I am beginning to lose confidence that this may
+turn out to be useful, what do you think ?" Claude: it probably will not forecast, and its choices (sign, width,
+fading, speed, start, edges) are outgrowing the draws. ADVICE, not decided: no ball page yet; ONE plain count first,
+in both games: do the next draw's numbers fall on the low ground or the high ground of the fading landscape more than
+luck allows, either way, beside fair histories and shuffled boards? Ordinary: park the whole surface family, with all
+of it kept here. Not ordinary: the balls have earned their page. It does not strictly rule out a ball doing something
+the ground's height does not show. Needs the reviewer's check and his GO.
+**His two notes on manifolds** (same message): the Jacobi metric is right and applies: at one fixed energy, a ball's
+path among the wells is a straightest path (geodesic) of a curved space made from the landscape; a new space for each
+energy; the same path, so no new forecast. Configuration space applies if the seven balls push on each other; they do
+not here. (The plain curved sheet of entry 1558, which cannot tell a hill from a valley, is another space than
+Jacobi's, which can.)
 **When:** next: a page of balls on the sheet for his PC, invented draws only, IF HE GIVES GO; then one design paper by
 joint turns, a short list fixed before anything is scored; before any method and before R-058. Status: OPEN.

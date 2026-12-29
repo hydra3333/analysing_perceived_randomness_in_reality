@@ -34273,3 +34273,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   undo the first. Claude leans to "both", hills below the average count and wells above it. Exploring only; nothing
   built or authorised.
 - Next numbers: EX_334 (Claude's); entry 1561; RAT-200; task T056.
+
+## 1561. HIS DOUBT ABOUT THE SURFACES; CLAUDE ADVISES ONE PLAIN COUNT BEFORE ANYTHING IS BUILT (29 December 2026)
+
+- **THE OWNER, 14:01:** "I am beginning to lose confidence that this may turn out to be useful, what do you think ?"
+  He asked too whether this is still the landscape of turn 8 (it is; pure curvature was a side road), and noted
+  configuration space and the Jacobi metric (both in R-061).
+- **CLAUDE'S ADVICE, his to decide:** leave the ball page; ask one plain question of the draws first: does the next
+  draw fall on low or high ground of the fading landscape more than luck allows, either way? If not, park the surface
+  family; if so, go on. Not asked of the real draws before in this form; its nearest kin is MATRIX_A's HEAT (Oz Lotto,
+  within chance). It would be one more look, so it needs the reviewer's check and his GO. Nothing run, built or
+  authorised.
+- Next numbers: EX_334 (Claude's); entry 1562; RAT-200; task T056.
