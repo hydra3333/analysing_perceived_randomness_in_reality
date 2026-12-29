@@ -1832,9 +1832,11 @@ knowing all prior draws."
   with the draws counted.
 **THE PAPER FOR THE REVIEWER (29 December 2026, entry 1577):**
 `exchange/Claude_R062_PCF_R063_One_Lottery_Joint_Turn_14_20261229.md`, one paper for both experiments, with every
-option talked over and what became of it; turn 13, never sent, is replaced. **New in it:** to check whether a lucky setting is more than lucky, 154 Powerball draws (1244 to 1397) are left unscored in the first run and
-only a few luckiest, named beforehand, are put to them: a real lead would show there at about 2.3 usual spreads,
-against 1.3 in a year of new draws. His answers (19:46): "yes to recommended #1" (those 154 draws); "for #3yes. for #4 yes" (R-063 gets his weighting switch and the five seeds, and runs second).
+option talked over and what became of it; turn 13, never sent, is replaced. **New in it:** to check whether a lucky
+setting is more than lucky, 154 Powerball draws (1244 to 1397) are left unscored in the first run and only a few
+luckiest, named beforehand, are put to them: a real lead would show there at about 2.3 usual spreads, against 1.3 in a
+year of new draws. His answers (19:46): "yes to recommended #1" (those 154 draws); "for #3yes. for #4 yes" (R-063 gets
+his weighting switch and the five seeds, and runs second).
 **EVERY CIRCLE MET IS KEPT (his, 19:46 and 19:48):** "is there a problem storing them ? ... it's a bit like evidence
 for a replay where the random number generator need not be consulted and perhaps that data be subject to future
 analysis (eg how many probability intercepts occurred and for bins of them how many in each bin occurred how eg yes it
