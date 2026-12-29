@@ -1856,7 +1856,7 @@ Tried on invented draws, 0 of 700,000 flights differ (`exchange/CLAUDE_WEB_TOOLS
 GB a game (this replaces "a terabyte" and the separate first and last sevens above), in a file of its own OUTSIDE the
 tree: every database in `DB` goes into every backup. ANY, whose every flight has its own direction: the first ten
 sevens of each seed in full, the rest as counts.
-**When:** his word on this way of keeping them, then "blurb now"; the reviewer's turn 15; then a short design
+**When:** he likes it (20:15) and the block goes to the reviewer; the reviewer's turn 15; then a short design
 note and the build, on invented draws only. Status: OPEN.
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
@@ -1874,3 +1874,26 @@ controls, and the later sweep are as in R-062.
 **Now set out in** joint turn 14 (entry 1577), section 6: both edges, ranked by averaged chances; and, agreed by him
 (19:46), his weighting switch and the five seeds of R-062. **When:** after R-062's first run, unless the owner says
 otherwise; he could not at first picture how it works, and was shown it. Status: OPEN.
+
+## R-064  Exclusion lists, one for backups and one for installs, with wildcards (his, 29 December 2026, 20:15)
+
+**What the owner wants, in his words:** "I like that. After we (including chatgpt) arrive at consensus I'd like to
+pause this for us to consider exclusion lists files, eg separately: for backup, for installs (like we use to include
+files in DB installs) which also permits wildcards (so as to catch dated .sqlite databases). That way this can live
+either in DB (preferably in a subfolder like AV) or in src ..."
+**How it is today** (read in the code, 29 December 2026):
+- **Backups** take every file of a tree but `.venv`, the lock file and Python's caches (`src/research/backup.py`,
+  `files_to_back_up`). There is no list. So every database in `DB` is in every backup, and one is made after every
+  job.
+- **Installs** already leave out every database (`*.sqlite`), whatever lists it, and everything in `DB` that neither
+  install list names. A folder on a list means everything under it. No wildcards.
+- **What a change would cost:** `backup.py` is an engine file, so changing it makes every tree recalculate everything
+  once and needs DEV's SAME proof (manual section 6.3). To weigh: doing it together with another engine change.
+- **DB or src:** any file under `src` outside the methods, the updater and the reports is part of the engine's
+  fingerprint; PCF there would set off that recalculation at every change. `DB\PCF`, like `DB\AV`, does not.
+**To think about, nothing settled:** where the lists lie and whose they are (his own, with no approval, like
+`DB_INSTALL_OWNER.ini`?); that a backup should say what it left out, since a copy made from it will not have it; that
+the accepted results and the software are never left out by a stray wildcard; whether the same list serves both, as he
+says separately.
+**When:** after he, the reviewer and Claude agree on joint turn 14 (R-062); PCF then waits for this. No code before
+his word. Status: OPEN.

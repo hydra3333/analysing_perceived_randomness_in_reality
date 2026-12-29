@@ -34536,3 +34536,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Turn 14's paper is changed to match (sections 4, 5, 7, 10, 11); still not sent. Nothing is built, and no real draw
   was read. Next: his "blurb now", and a drive with about 30 GB free when it comes to running.
 - Next numbers: EX_334 (Claude's); entry 1580; RAT-200; task T056.
+
+## 1580. PCF'S RECORDS LIKED; NEXT AFTER CONSENSUS: EXCLUSION LISTS FOR BACKUPS AND INSTALLS (29 December 2026, 20:15)
+
+- **THE OWNER** likes the way every flight is told (entry 1579). Once he, the reviewer and Claude agree on turn 14,
+  PCF PAUSES so that exclusion lists can be considered, one for backups and one for installs, with wildcards, so that
+  PCF and its dated databases can live in `DB`, in a subfolder like AV, or in `src`. New reminder R-064, with his
+  words and how it is today.
+- **FOUND in the code:** backups have no list and take every database; installs already leave out every database; the
+  backup program is an engine file, so a change to it costs one full recalculation in every tree; and a program under
+  `src` would do so at each change of its own, one in `DB` would not.
+- The block for joint turn 14 is given to him now. Nothing is built, and no real draw was read.
+- Next numbers: EX_334 (Claude's); entry 1581; RAT-200; task T056.

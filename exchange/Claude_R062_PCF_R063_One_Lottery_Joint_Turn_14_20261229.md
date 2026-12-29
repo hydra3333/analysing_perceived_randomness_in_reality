@@ -182,9 +182,11 @@ frequency, start only and end only, and luck by arithmetic.
   Two views in plain SQL give the rest: `flight` (start, angle, final number, boxes flown, chance there) and
   `flight_path` (each circle in order: number, boxes flown, nearness, chance, times drawn, weight, weight rank, and
   missed, already taken or CAUGHT). No random number and no program is needed. Tried, and the same as the simulation
-  in all 700,000 flights compared (`every_flight.py`). About 15 GB a game, for every flight of every setting: a file
-  of its own, OUTSIDE the tree, since every database in `DB` goes into every backup. The counted lines above stay,
-  because counting single flights over a whole setting is slow.
+  in all 700,000 flights compared (`every_flight.py`). About 15 GB a game, for every flight of every setting, in a
+  file of its own. Every database in `DB` goes into every backup of the tree today, so WHERE it lies waits on the
+  owner's next item (R-064: exclusion lists, one for backups and one for installs, with wildcards), which he takes up
+  after we three agree on this paper; he would like it in `DB\PCF`, as AV is. If that is not settled first, it lies
+  outside the tree. The counted lines above stay, because counting single flights over a whole setting is slow.
 - **ANY has no shared path,** so its circles are kept as counts for each particle by tenths of the chance (asked,
   caught), and the first ten sevens of each seed are told in full, each with its own path.
 - **Order:** built and rehearsed here on invented draws, with planted worlds to show that it can see what it should; a
@@ -216,7 +218,7 @@ frequency, start only and end only, and luck by arithmetic.
 1. The weighting is no longer a loop doubling the grid (276 settings): it is on, with one more run with it off.
 2. Every circle met is kept, counted, and every flight can be told in full (section 7), at his word: I had first
    proposed to work them out on request. Two exceptions of mine: ANY, told in full for its first ten sevens a seed;
-   and the 15 GB file of flights lies outside the tree.
+   and where the 15 GB file of flights lies waits on R-064.
 3. 154 Powerball draws, 1244 to 1397, kept unscored in the first run, for the luckiest: new, and agreed by him
    (19:46).
 4. In R-063, his weighting switch and the five seeds: new, and agreed by him.
