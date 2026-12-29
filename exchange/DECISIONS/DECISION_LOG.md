@@ -34481,3 +34481,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Nothing is built, and no real draw was read. Next: his word on the form of his weighting, then the two proposals and
   one fresh block, at "Extra".
 - Next numbers: EX_334 (Claude's); entry 1576; RAT-200; task T056.
+
+## 1576. PCF: HIS WEIGHTING SETTLED: ON THE CIRCLE SIZE, A SWITCH, ON BY DEFAULT (29 December 2026, 19:27 to 19:30)
+
+- **THE OWNER:** a number drawn more often than expected, counted over all the draws before the one predicted, gets a
+  slightly greater chance of capture; a switch, on by default; any method Claude deems best, and he leans to the
+  percentage above or below the expected number. His words are in R-062.
+- **FIRST FORM:** that whole percentage on the circle's size. **KEPT AS A SECOND FORM at his word:** the same
+  percentage on the gradient, the circle's size left alone.
+- **CHECKED on invented draws only** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/weighting_early_and_late.py`): slight all
+  through for Powerball; strong at the start for Oz Lotto, with 41 draws to count, evening out later. He accepts that.
+- Nothing is built, and no real draw was read. Next: the two proposals and one fresh block, at "Extra", on his "go".
+- Next numbers: EX_334 (Claude's); entry 1577; RAT-200; task T056.

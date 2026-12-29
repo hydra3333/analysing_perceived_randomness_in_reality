@@ -1807,6 +1807,29 @@ report lists the luckiest settings and seeds, each with its whole recipe so that
 luckiest of so many tried; the answer of a setting stays the five seeds together. What tells a lucky one from a real
 one is the draws still to come: Claude suggests following the few luckiest, written down beforehand, on new draws. For
 the proposal.
+**HIS WEIGHTING, SETTLED (29 December 2026, 19:27 to 19:30, entry 1576; it replaces "to be confirmed" and the loop of
+its own above).** "Weighting was meant to slightly increase the probability of capture of those positions which were
+observed to have been drawn more often in reality as counted by all of the draws prior to the one being predicted. I'd
+like to be able turn this on/off (default on). That could mean by any method you deem "best", eg one of
+a) probability density increased from zero at it furtherest edge and gradient across radius reduced
+b) increased circle size
+c) by ranking calculated % increase/decrease of observed number of times drawn vs expected average from real draws to
+that point (or some fraction of that percentage, "prior drawn luck" or something), and applying that to the number's
+probability density gradient or to the circle size on the 2D probabilities surface
+I lean to some form of C in the basis that is what we see in real life and it evolves on a per draw basis, from
+knowing all prior draws."
+- **In the first pass:** (c) on the circle size: the radius times (times drawn / times expected), over every draw
+  before the target, worked out afresh at each draw. A switch, ON unless turned off. 138 settings with it on; the same
+  138 with it off, as a comparison, are Claude's suggestion for the proposal.
+- **NOT TO BE LOST (his, 19:30: "let's not lose (c) gradiant as an idea though"):** the same percentage on the
+  GRADIENT, the circle's size left alone: a number drawn more often keeps its circle but its chance falls away more
+  gently, so that it is still above nothing at the edge (his (a)); one drawn less often falls away faster. Different
+  from a wider circle, which reaches further. A second form to try, after the first.
+- **Early Oz Lotto draws:** with 41 draws to count, a typical circle is 33% wider or narrower (0.34 to 1.79 of the
+  plain size) and by the end 15%; Powerball 13% to 10% (`weighting_early_and_late.py`, invented draws). His answer
+  (19:29): "that's ok it'll be bumpy at the start but even out as more draws are predicted/measured". So the whole
+  percentage, with no softening. Kept in reserve: only a part of it (his "some fraction"): half, or a part that grows
+  with the draws counted.
 **When:** NEXT, a short proposal for each of R-062 and R-063 and one fresh block for the reviewer (design work: his
 "Extra"). The block of turn 13 was never sent and is replaced. Turn 13's other choices (edges: his wrap first here;
 where it runs; what it leaves) go in with their recommendations. Status: OPEN.

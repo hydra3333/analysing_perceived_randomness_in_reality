@@ -1,0 +1,18 @@
+FAIR INVENTED DRAWS ONLY. How much each kind changes the circles (a typical number; the narrowest and widest) and how many of the
+TOP seven it changes. Another seed alone changes about 0.2 of the seven. Circles: 60 invented histories; TOP: one history.
+POWERBALL, the first 20 of the 200 draws (254 to 273 draws to count):
+   FULL     a typical circle 13% wider or narrower; from 0.74 to 1.28 of the plain size; changes 0.98 of the TOP seven
+   GROWING  a typical circle 9% wider or narrower; from 0.81 to 1.20 of the plain size; changes 0.77 of the TOP seven
+   HALF     a typical circle 6% wider or narrower; from 0.87 to 1.14 of the plain size; changes 0.61 of the TOP seven
+POWERBALL, the last 20 of the 200 draws (434 to 453 draws to count):
+   FULL     a typical circle 10% wider or narrower; from 0.80 to 1.21 of the plain size; changes 0.86 of the TOP seven
+   GROWING  a typical circle 8% wider or narrower; from 0.83 to 1.17 of the plain size; changes 0.73 of the TOP seven
+   HALF     a typical circle 5% wider or narrower; from 0.90 to 1.10 of the plain size; changes 0.50 of the TOP seven
+OZLOTTO, the first 20 of the 200 draws (41 to 60 draws to count):
+   FULL     a typical circle 33% wider or narrower; from 0.34 to 1.79 of the plain size; changes 1.85 of the TOP seven
+   GROWING  a typical circle 11% wider or narrower; from 0.78 to 1.27 of the plain size; changes 0.83 of the TOP seven
+   HALF     a typical circle 17% wider or narrower; from 0.67 to 1.40 of the plain size; changes 1.14 of the TOP seven
+OZLOTTO, the last 20 of the 200 draws (221 to 240 draws to count):
+   FULL     a typical circle 15% wider or narrower; from 0.68 to 1.36 of the plain size; changes 1.00 of the TOP seven
+   GROWING  a typical circle 11% wider or narrower; from 0.77 to 1.25 of the plain size; changes 0.76 of the TOP seven
+   HALF     a typical circle 8% wider or narrower; from 0.84 to 1.18 of the plain size; changes 0.59 of the TOP seven
