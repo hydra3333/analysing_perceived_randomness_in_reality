@@ -34320,3 +34320,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Reviewer's handover H-2 v165 is in force. The next H-1 is made when the batch has been read. No page, method,
   install or release is authorised.
 - Next numbers: EX_334 (Claude's); entry 1564; RAT-200; task T056.
+
+## 1564. PAUSE BEFORE THE SMALL BATCH; PCF OVER THE LAST 200 DRAWS AND NOT 100? (29 December 2026, 15:44)
+
+- **THE OWNER:** "pause. is "last 200" rather than "last 100" doable Im unsure how many draws we have to play with and
+  computational cost." **So R-061's batch is NOT run;** it waits for his GO as before.
+- **ANSWER:** doable in both games and cheap; Claude favours it, with the last 100 shown inside it (R-062). For the
+  reviewer to weigh; nothing settled, built or run.
+- Next numbers: EX_334 (Claude's); entry 1565; RAT-200; task T056.

@@ -1633,5 +1633,10 @@ variables at two levels are 32 runs, ten are 1,024: few, and chosen first.
 **Papers:** the reviewer's `exchange/ChatGPT_Probabilistic_Capture_Owner_Idea_20261229.md`,
 `exchange/ChatGPT_PCF_Parked_Timing_Note_20261229.md`, `exchange/ChatGPT_R061_Then_PCF_Walk_Forward_20261229.md`,
 `exchange/ChatGPT_PCF_Future_Parameter_Sweep_20261229.md`; timing in `exchange/CHATGPT_WEB_TOOLS/pcf/`.
+**The last 200 and not 100? (the owner, 29 December 2026, 15:44):** "is "last 200" rather than "last 100" doable Im
+unsure how many draws we have to play with and computational cost." Yes: 454 Powerball and 241 Oz Lotto draws to 28
+December, so it would begin with 254 and 41. Luck's swing falls from about 14% to 10% of the hits (Powerball, two
+spreads), 17% to 12% (Oz Lotto). Seconds of computing, by the reviewer's timing. Claude favours 200, the last 100
+shown inside it; Oz Lotto's counts from 41 draws are rough, its vectors are not. His to decide, with the reviewer.
 **When:** straight after R-061's batch has been read by all three. First agree the smallest useful trial; his PC where
 practical and meaningful, weighed each time. KISS. The seen draws make it SUGGESTIVE. Status: OPEN.
