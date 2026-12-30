@@ -78,7 +78,7 @@ the backup, the installer, DB, reporting. Nothing in it may be needed to calcula
 | C04 an older release into a new tree | Easier than in my version: older software ignores the new top folder, which would be left lying unused. Still to be tested |
 | C05 | The engine's rule is unchanged. Test: every program file belongs to exactly one part, one method, DB, or DEV's own tools |
 | C08 | 10 program files name the new folder on the path. Test each start point from another folder |
-| C11 | The owner's scripts: no change. The SAME proof's typed command changes, in the manual, if `deploy` moves |
+| C11 | The owner's scripts: no change; he has no others of his own as yet that use these files (his words, 30 December, 19:51: "no other scripts of mine as yet"). The SAME proof's typed command changes, in the manual, if `deploy` moves |
 | New: C12 | A copy of software must also remove `infrastructure` where the backup, being older, has none |
 | New: C13 | The import names would be `shared`, `backup`, `installer`, `deploy`, so that the installer's own imports read the same in DEV and in a release |
 
