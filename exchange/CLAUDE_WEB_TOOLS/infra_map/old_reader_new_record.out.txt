@@ -1,0 +1,4 @@
+the reader comes from a_p_r_i_r_DEV/src/research/installed_record.py
+today's record: read; the tree is as recorded; an older release is refused without --older
+today's form, one more line: read; the tree is as recorded; an older release is refused without --older
+a new form with five parts: CANNOT BE READ; the tree is -; an older release is LET THROUGH without a word

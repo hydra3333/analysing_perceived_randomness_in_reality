@@ -34798,3 +34798,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   none of it in research. Claude's proposal of entry 1597 has exactly those: `infrastructure\backup`,
   `infrastructure\installer`, `infrastructure\shared`. That map is still a proposal.
 - Next numbers: EX_334 (Claude's); entry 1599; RAT-202; task T056.
+
+## 1599. INFRASTRUCTURE AND RESEARCH: THE REVIEWER'S TURN 3 AND CLAUDE'S TURN 4 (30 December 2026)
+
+- **THE REVIEWER'S TURN 3 (`1a01ba2d`),** relayed by the owner at 20:13: he supports the owner's three homes and
+  moving `installer` and `deploy`; seven matters to settle first (T01 to T07); R64-4 is closed for the code of
+  `2a1a9028`.
+- **CLAUDE'S TURN 4,** `exchange/Claude_Infrastructure_And_Research_Joint_Turn_4_20261230.md`: the findings are taken
+  in, some more simply. The installed record keeps its form and gains one line: the software installed today was run
+  against it and still reads it and still refuses an older release, which a form with five parts would let through
+  (`exchange/CLAUDE_WEB_TOOLS/infra_map/old_reader_new_record.py`).
+- **The checklist is made by a program,** `every_reference.py`: 682 lines in 152 files that name something that would
+  move; run again after the move it is the test that nothing is left.
+- **HOLDS WHILE R-064 IS PAUSED:** no pull at all, since DEV lies inside the repository; and not helper 1
+  (`1_Flag_And_Release_3900X.bat`), which begins with a pull.
+- **Asked of the owner:** his word for a throwaway trial of the move in the cloud, nothing of it committed to DEV.
+  Nothing else is approved or asked.
+- Next numbers: EX_334 (Claude's); entry 1600; RAT-202; task T056.

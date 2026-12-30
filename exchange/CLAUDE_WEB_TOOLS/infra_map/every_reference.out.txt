@@ -1,0 +1,700 @@
+637 files read; 682 lines found in 152 files
+
+LINES, BY ROW AND KIND
+  M01 backup: programs: CODE 5; programs: WORDS 8; tests: CODE 6; tests: WORDS 2
+  M02 backup_exclude: programs: CODE 3; programs: WORDS 7; tests: CODE 2; tests: WORDS 1
+  M03 db_record: programs: CODE 3; programs: WORDS 3; tests: CODE 1
+  M04 settings: programs: CODE 19; programs: WORDS 14; tests: CODE 14; tests: WORDS 3
+  M05 tree_lock: programs: CODE 17; programs: WORDS 17; tests: CODE 13; tests: WORDS 9
+  M06 package_list: programs: CODE 4; programs: WORDS 4; tests: CODE 3; tests: WORDS 1
+  M07 installed_record: programs: CODE 7; programs: WORDS 6; tests: CODE 5; tests: WORDS 2
+  M09 code_identity, the part that would leave: programs: CODE 16; programs: WORDS 1; tests: CODE 16
+  M10 the clock: documents 1; launchers 20; programs: CODE 20; programs: WORDS 14; tests: CODE 18; tests: WORDS 2
+  S06 installer: documents 1; programs: CODE 10; programs: WORDS 36; tests: CODE 8; tests: WORDS 1
+  S07 deploy: beside 3; documents 23; launchers 9; programs 14; programs: CODE 9; programs: WORDS 31; template 5; template: CODE 1; template: WORDS 1; tests: CODE 70; tests: WORDS 26
+  P the import path: beside: CODE 1; programs: CODE 21; template: CODE 9; tests: CODE 116
+FILES, BY KIND: beside 1; beside: CODE 1; documents 9; launchers 10; programs 2; programs: CODE 40; programs: WORDS 45; template 5; template: CODE 2; template: WORDS 1; tests: CODE 71; tests: WORDS 29
+HISTORY, not to be changed: 86 finished scripts of the two AIs and the runner name such files
+
+S07 deploy | beside | CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md:9 | **The living system and three trees (from 1 December 2026).** The first system (the top-level `src\`, `tests\`, `deploy\`, `archive\`, its launchers a
+S07 deploy | beside | CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md:24 | 6. **Nothing of the first system comes back.** Never restore, check out, extract, copy or run any file of the retired first system, from the tag `befo
+S07 deploy | beside | CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md:25 | 7. **Three kinds of command.** (a) **Never, anywhere:** the results updater, in any version and in any way of starting it: `src\results_master_v0_*.py
+P the import path | beside: CODE | CLAUDE_CODE_WORKING_FOLDER_TREE/tools/check_module_origin.py:42 | sys.path[:0] = [str(repo / 'src' / 'methods'), str(repo / 'src'), str(repo / 'tests')]
+M10 the clock | launchers | a_p_r_i_r_DEV/Backup.bat:14 | rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
+M10 the clock | launchers | a_p_r_i_r_DEV/Backup.bat:15 | set "CLOCK=%ROOT%DB\system\db_times.py"
+P the import path | programs: CODE | a_p_r_i_r_DEV/DB/AV/av_games.py:29 | SOURCE_FOLDER = Path(__file__).resolve().parents[2] / 'src'
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/DB/AV/av_run.py:25 | db_times                 the start, the end and the elapsed time
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/DB/AV/av_run.py:26 | research.settings        read_settings: the tree
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/AV/av_run.py:48 | import db_times                                                         # noqa: E402
+M04 settings | programs: CODE | a_p_r_i_r_DEV/DB/AV/av_run.py:50 | from research.settings import SettingsRefused, read_settings            # noqa: E402
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/AV/av_run.py:231 | clock = db_times.Clock()
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/AV/av_run.py:244 | clock = db_times.Clock()
+S07 deploy | documents | a_p_r_i_r_DEV/DB/DB_DIAGRAMS_OZLOTTO.md:3 | Definition version 4. Made by DEV's tool `deploy/db_documents.py` from `system/definition_OZLOTTO.sql`, read back from
+S07 deploy | documents | a_p_r_i_r_DEV/DB/DB_DIAGRAMS_POWERBALL.md:3 | Definition version 4. Made by DEV's tool `deploy/db_documents.py` from `system/definition_POWERBALL.sql`, read back
+S07 deploy | documents | a_p_r_i_r_DEV/DB/DB_FIELD_REPORT_OZLOTTO.md:3 | Definition version 4: 38 tables, 17 supplied views, 990 fields. Made by DEV's tool `deploy/db_documents.py` from
+S07 deploy | documents | a_p_r_i_r_DEV/DB/DB_FIELD_REPORT_POWERBALL.md:3 | Definition version 4: 38 tables, 17 supplied views, 1,231 fields. Made by DEV's tool `deploy/db_documents.py` from
+S07 deploy | documents | a_p_r_i_r_DEV/DB/DB_README.md:680 | - `deploy\db_definitions.py` keeps the parts made from the ranking reports' columns; `deploy\db_documents.py` makes
+M07 installed_record | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_acceptance.py:28 | research.installed_record  check: in a QA or a PROD, the software against its installed record
+M07 installed_record | programs: CODE | a_p_r_i_r_DEV/DB/system/db_acceptance.py:44 | from research import installed_record, method_flags, research_job, science_identity, windows_text
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_build.py:38 | research.tree_lock, research.settings   enter_tree, tree_lock; the PC's name
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_build.py:38 | research.tree_lock, research.settings   enter_tree, tree_lock; the PC's name
+M07 installed_record | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_build.py:39 | research.installed_record               check: a QA's or a PROD's software against its record
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_build.py:51 | db_times        the start, the end and the elapsed time of the build and its stages, and how far it has come
+P the import path | programs: CODE | a_p_r_i_r_DEV/DB/system/db_build.py:73 | IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', SYSTEM_FOLDER)
+M04 settings | programs: CODE | a_p_r_i_r_DEV/DB/system/db_build.py:78 | from research.settings import SettingsRefused, pc_name              # noqa: E402
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_build.py:79 | from research.tree_lock import LaunchRefused, enter_tree, tree_lock    # noqa: E402
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_build.py:80 | import db_times                                                     # noqa: E402
+M07 installed_record | programs: CODE | a_p_r_i_r_DEV/DB/system/db_build.py:234 | from research import code_identity, installed_record, research_job, science_identity
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/DB/system/db_build.py:250 | 'bld_reporting_fingerprint': code_identity.reporting_fingerprint(tree_root),
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_build.py:387 | stages: db_times.Stages, told how far this has come.
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_build.py:424 | stages: db_times.Stages, moved on here.
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_build.py:509 | stages, db_folder = db_times.Stages(game_id, STAGES), settings.tree_root / DB_FOLDER
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_build.py:565 | stages: the build's db_times.Stages; the stage it failed in is ended here."""
+M07 installed_record | programs: CODE | a_p_r_i_r_DEV/DB/system/db_build.py:577 | from research.installed_record import check
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_build.py:598 | clock = db_times.Clock()
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_dictionary.py:13 | made by DEV's tool (deploy/db_definitions.py); '<measure>', '<sort>' and '<heading>' in it stand for the name:
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_dictionary.py:29 | deploy/db_definitions.py and deploy/db_documents.py (DEV's tools: the made parts of the definitions; the readable
+S07 deploy | programs: CODE | a_p_r_i_r_DEV/DB/system/db_fit.py:47 | '(deploy\\db_definitions.py says what differs).')
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_movie.py:22 | db_times                 the start, the end and the elapsed time
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_movie.py:23 | research.settings        read_settings: the tree
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_movie.py:43 | import db_times                                                         # noqa: E402
+M04 settings | programs: CODE | a_p_r_i_r_DEV/DB/system/db_movie.py:44 | from research.settings import SettingsRefused, read_settings            # noqa: E402
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_movie.py:141 | clock = db_times.Clock()
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_open.py:19 | db_times             the start, the end and the elapsed time of the session
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_open.py:38 | import db_times                                             # noqa: E402
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_open.py:99 | clock = db_times.Clock()
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_python.py:19 | db_times                 the start, the end and the elapsed time of the script
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_python.py:37 | import db_times                                             # noqa: E402
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_python.py:54 | clock = db_times.Clock()
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_query.py:35 | db_times                      the start, the end and the elapsed time, of the run and of each statement
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_query.py:59 | import db_times                                             # noqa: E402
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_query.py:283 | print(f'  statement {statement.number}: {"" if finished else "NOT FINISHED; "}elapsed {db_times.elapsed(seconds)}',
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_query.py:484 | database, progress, clock = None, Progress(), db_times.Clock()
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_report_fields.py:24 | deploy/db_definitions.py (DEV: it makes the wide tables and the tall views of the definitions, and holds the
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/DB/system/db_report_state.py:196 | now = inventory.new_inventory(records, acceptance.identity, code_identity.reporting_fingerprint(tree_root),
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_save.py:32 | db_times             the start, the end and the elapsed time of the run
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_save.py:55 | import db_times                                             # noqa: E402
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_save.py:383 | database, path, clock, started = None, None, db_times.Clock(), False
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_session.py:47 | research.settings    read_settings: the tree this file lies in
+M04 settings | programs: CODE | a_p_r_i_r_DEV/DB/system/db_session.py:66 | from research.settings import SettingsRefused, read_settings
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_software.py:21 | db_lists (deploy/, in DEV only)   read_list: the project's list, resolved against the disk
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_software.py:26 | DEV's approval (deploy/dev_tools.py), and the record by the installer (installer/db_delivery.py); a test holds
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_software.py:26 | DEV's approval (deploy/dev_tools.py), and the record by the installer (installer/db_delivery.py); a test holds
+S07 deploy | programs: CODE | a_p_r_i_r_DEV/DB/system/db_software.py:41 | DEPLOY_FOLDER = 'deploy'
+S07 deploy | programs: CODE | a_p_r_i_r_DEV/DB/system/db_software.py:90 | folder = Path(tools_root) / DEPLOY_FOLDER
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_status.py:32 | research.tree_lock            where the tree's lock lies
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/DB/system/db_status.py:89 | from research.code_identity import reporting_fingerprint
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/DB/system/db_status.py:116 | from research.tree_lock import LOCK_NAME, RECORDS_FOLDER
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_times.py:15 | db_times.py START <command's name>             says START and the time, and gives that time to the BAT
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_times.py:16 | db_times.py END <command's name> "<that time>" says when it started and ended, the time between, and END
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/DB/system/db_times.py:29 | installer/start_programs.py, for Install_Release and Copy_From_Backup; and the tests.
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_OZLOTTO.sql:16 | --   deploy/db_definitions.py makes those from the reporting part's own columns; they are never edited by hand.
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_OZLOTTO.sql:342 | -- GENERATED: BEGIN track_result (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_OZLOTTO.sql:812 | -- GENERATED: BEGIN method_result (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_OZLOTTO.sql:1175 | -- GENERATED: BEGIN v_track_measure (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_OZLOTTO.sql:1327 | -- GENERATED: BEGIN v_track_rank (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_OZLOTTO.sql:1413 | -- GENERATED: BEGIN v_method_measure (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_OZLOTTO.sql:1456 | -- GENERATED: BEGIN v_method_rank (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_POWERBALL.sql:16 | --   deploy/db_definitions.py makes those from the reporting part's own columns; they are never edited by hand.
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_POWERBALL.sql:342 | -- GENERATED: BEGIN track_result (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_POWERBALL.sql:961 | -- GENERATED: BEGIN method_result (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_POWERBALL.sql:1414 | -- GENERATED: BEGIN v_track_measure (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_POWERBALL.sql:1615 | -- GENERATED: BEGIN v_track_rank (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_POWERBALL.sql:1735 | -- GENERATED: BEGIN v_method_measure (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | programs | a_p_r_i_r_DEV/DB/system/definition_POWERBALL.sql:1811 | -- GENERATED: BEGIN v_method_rank (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | documents | a_p_r_i_r_DEV/DB/system/dictionary_OZLOTTO.txt:14 | #   entries of the many like fields of the two wide tables. DEV's tool deploy/db_definitions.py makes those from
+S07 deploy | documents | a_p_r_i_r_DEV/DB/system/dictionary_OZLOTTO.txt:438 | # GENERATED: BEGIN track_result (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | documents | a_p_r_i_r_DEV/DB/system/dictionary_OZLOTTO.txt:1436 | # GENERATED: BEGIN method_result (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | documents | a_p_r_i_r_DEV/DB/system/dictionary_POWERBALL.txt:14 | #   entries of the many like fields of the two wide tables. DEV's tool deploy/db_definitions.py makes those from
+S07 deploy | documents | a_p_r_i_r_DEV/DB/system/dictionary_POWERBALL.txt:449 | # GENERATED: BEGIN track_result (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | documents | a_p_r_i_r_DEV/DB/system/dictionary_POWERBALL.txt:1758 | # GENERATED: BEGIN method_result (made by deploy/db_definitions.py; never edited by hand)
+S07 deploy | launchers | a_p_r_i_r_DEV/Make_Installable.bat:7 | rem It starts deploy\dev_command.py with the word "make_installable", by this tree's own Python, in isolated mode and
+S07 deploy | launchers | a_p_r_i_r_DEV/Make_Installable.bat:11 | set "TOOL=%ROOT%deploy\dev_command.py"
+M10 the clock | launchers | a_p_r_i_r_DEV/Make_Installable.bat:15 | rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
+M10 the clock | launchers | a_p_r_i_r_DEV/Make_Installable.bat:16 | set "CLOCK=%ROOT%DB\system\db_times.py"
+S07 deploy | launchers | a_p_r_i_r_DEV/Make_Installable.bat:30 | echo REFUSED: deploy\dev_command.py beside this launcher is missing. The software of this tree is not whole: install the release again. 1>&2
+S07 deploy | launchers | a_p_r_i_r_DEV/Make_Release.bat:6 | rem It starts deploy\dev_command.py with the word "make_release", by this tree's own Python, in isolated mode and
+S07 deploy | launchers | a_p_r_i_r_DEV/Make_Release.bat:10 | set "TOOL=%ROOT%deploy\dev_command.py"
+M10 the clock | launchers | a_p_r_i_r_DEV/Make_Release.bat:14 | rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
+M10 the clock | launchers | a_p_r_i_r_DEV/Make_Release.bat:15 | set "CLOCK=%ROOT%DB\system\db_times.py"
+S07 deploy | launchers | a_p_r_i_r_DEV/Make_Release.bat:29 | echo REFUSED: deploy\dev_command.py beside this launcher is missing. The software of this tree is not whole: install the release again. 1>&2
+S07 deploy | documents | a_p_r_i_r_DEV/OPERATIONS_MANUAL.md:125 | | DEV | `E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV` (in Git) | writing and testing software; the only tree w
+S07 deploy | documents | a_p_r_i_r_DEV/OPERATIONS_MANUAL.md:165 | | `*.bat` at the root | the launchers, each a BAT that starts a program under `src\` (or, in DEV, `deploy\`); the environment scripts; `Run_Studies.ba
+S07 deploy | documents | a_p_r_i_r_DEV/OPERATIONS_MANUAL.md:676 | .venv\Scripts\python.exe -I -B deploy\compare_science_with_backup.py DEV_3900X_20261130_101500_on_demand.zip
+S07 deploy | documents | a_p_r_i_r_DEV/OPERATIONS_MANUAL.md:1204 | `deploy\file_form.py`. The updater keeps its own reading and writing of its files (RAT-148); the engine's reader
+S07 deploy | documents | a_p_r_i_r_DEV/OPERATIONS_MANUAL.md:1264 | the tree's own Python and starts the command's program (`src\research_command.py`, or in DEV `deploy\dev_command.py`)
+M10 the clock | documents | a_p_r_i_r_DEV/OPERATIONS_MANUAL.md:1281 | come from `DB\system\db_times.py`; a tree without it runs its commands without them.
+S07 deploy | documents | a_p_r_i_r_DEV/OPERATIONS_MANUAL.md:1553 | .venv\Scripts\python.exe -I -B deploy\compare_science_with_backup.py backup_file.zip
+S07 deploy | documents | a_p_r_i_r_DEV/README.md:5 | same shape as the QA tree (`G:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_PROD`), plus `deploy\` and
+S07 deploy | documents | a_p_r_i_r_DEV/README.md:34 | DEV with it, `deploy\compare_science_with_backup.py` showed the science unchanged (SAME), he measured the
+S07 deploy | documents | a_p_r_i_r_DEV/README.md:225 | - `Make_Release.bat [folder]` writes one release ZIP of DEV's approved software (`deploy\release_tools.py`).
+S07 deploy | documents | a_p_r_i_r_DEV/README.md:226 | - `deploy\compare_science_with_backup.py <backup>`, run with DEV's own Python (`.venv\Scripts\python.exe -I -B`),
+S06 installer | documents | a_p_r_i_r_DEV/README.md:235 | unpacks it whole outside every tree and runs its start programs from there. `installer\` is their code (the
+S07 deploy | documents | a_p_r_i_r_DEV/README.md:238 | `planner.py` (the plan of an install, formerly `deploy\install_tools.py`), `copying.py` (`Copy_From_Backup`),
+S07 deploy | documents | a_p_r_i_r_DEV/README.md:321 | This engine was compared with the frozen engine by `deploy\compare_with_frozen.py`, each run in its own Python
+M10 the clock | launchers | a_p_r_i_r_DEV/Reinstate_Method.bat:14 | rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
+M10 the clock | launchers | a_p_r_i_r_DEV/Reinstate_Method.bat:15 | set "CLOCK=%ROOT%DB\system\db_times.py"
+M10 the clock | launchers | a_p_r_i_r_DEV/Retire_Method.bat:14 | rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
+M10 the clock | launchers | a_p_r_i_r_DEV/Retire_Method.bat:15 | set "CLOCK=%ROOT%DB\system\db_times.py"
+M10 the clock | launchers | a_p_r_i_r_DEV/Run_Reports.bat:14 | rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
+M10 the clock | launchers | a_p_r_i_r_DEV/Run_Reports.bat:15 | set "CLOCK=%ROOT%DB\system\db_times.py"
+M10 the clock | launchers | a_p_r_i_r_DEV/Run_Research.bat:22 | rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
+M10 the clock | launchers | a_p_r_i_r_DEV/Run_Research.bat:23 | set "CLOCK=%ROOT%DB\system\db_times.py"
+M10 the clock | launchers | a_p_r_i_r_DEV/Run_Results_Updater.bat:14 | rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
+M10 the clock | launchers | a_p_r_i_r_DEV/Run_Results_Updater.bat:15 | set "CLOCK=%ROOT%DB\system\db_times.py"
+M10 the clock | launchers | a_p_r_i_r_DEV/Run_Studies.bat:15 | rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
+M10 the clock | launchers | a_p_r_i_r_DEV/Run_Studies.bat:16 | set "CLOCK=%ROOT%DB\system\db_times.py"
+S07 deploy | launchers | a_p_r_i_r_DEV/Who_Uses.bat:5 | rem It starts deploy\dev_command.py with the word "who_uses", by this tree's own Python, in isolated mode and
+S07 deploy | launchers | a_p_r_i_r_DEV/Who_Uses.bat:9 | set "TOOL=%ROOT%deploy\dev_command.py"
+M10 the clock | launchers | a_p_r_i_r_DEV/Who_Uses.bat:13 | rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
+M10 the clock | launchers | a_p_r_i_r_DEV/Who_Uses.bat:14 | set "CLOCK=%ROOT%DB\system\db_times.py"
+S07 deploy | launchers | a_p_r_i_r_DEV/Who_Uses.bat:28 | echo REFUSED: deploy\dev_command.py beside this launcher is missing. The software of this tree is not whole: install the release again. 1>&2
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/compare_science_with_backup.py:34 | .venv\\Scripts\\python.exe -I -B deploy\\compare_science_with_backup.py <backup>
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/deploy/compare_science_with_backup.py:51 | research.settings         pc_name: this PC's name, which a line made again here records
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/deploy/compare_science_with_backup.py:52 | research.settings         SettingsRefused
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/deploy/compare_science_with_backup.py:53 | research.tree_lock        enter_tree (the folder is the DEV tree its settings say), LOCK_NAME, RECORDS_FOLDER
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/compare_science_with_backup.py:77 | # The tree this program lies in: <tree>/deploy/compare_science_with_backup.py.
+S07 deploy | programs: CODE | a_p_r_i_r_DEV/deploy/compare_science_with_backup.py:80 | IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT / 'deploy')
+P the import path | programs: CODE | a_p_r_i_r_DEV/deploy/compare_science_with_backup.py:80 | IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT / 'deploy')
+M04 settings | programs: CODE | a_p_r_i_r_DEV/deploy/compare_science_with_backup.py:583 | from research.settings import SETTINGS_FILE_NAME, role_of_text
+M04 settings | programs: CODE | a_p_r_i_r_DEV/deploy/compare_science_with_backup.py:615 | from research.settings import pc_name
+M04 settings | programs: CODE | a_p_r_i_r_DEV/deploy/compare_science_with_backup.py:618 | from research.settings import SettingsRefused
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/deploy/compare_science_with_backup.py:619 | from research.tree_lock import LOCK_NAME, RECORDS_FOLDER, LaunchRefused, enter_tree
+S07 deploy | programs: CODE | a_p_r_i_r_DEV/deploy/compare_science_with_backup.py:710 | print('Usage, in DEV\'s folder: .venv\\Scripts\\python.exe -I -B deploy\\compare_science_with_backup.py '
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/db_definitions.py:33 | .venv\\Scripts\\python.exe -I -B deploy\\db_definitions.py CHECK
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/db_definitions.py:34 | .venv\\Scripts\\python.exe -I -B deploy\\db_definitions.py WRITE
+P the import path | programs: CODE | a_p_r_i_r_DEV/deploy/db_definitions.py:43 | for _folder in (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT / 'DB' / 'system'):
+S07 deploy | programs: CODE | a_p_r_i_r_DEV/deploy/db_definitions.py:373 | 'deploy/db_definitions.py.')
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/db_documents.py:21 | db_definitions (deploy/)        where the definitions and the dictionary sources lie; the patterns of the wide
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/db_documents.py:31 | .venv\\Scripts\\python.exe -I -B deploy\\db_documents.py CHECK
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/db_documents.py:32 | .venv\\Scripts\\python.exe -I -B deploy\\db_documents.py WRITE
+S07 deploy | programs: CODE | a_p_r_i_r_DEV/deploy/db_documents.py:428 | fill(f'Definition version {model.version}. Made by DEV\'s tool `deploy/db_documents.py` from '
+S07 deploy | programs: CODE | a_p_r_i_r_DEV/deploy/db_documents.py:624 | f'`deploy/db_documents.py` from `system/definition_{model.game}.sql` and '
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/db_lists.py:21 | file_form (deploy/)     is_link: whether a path is a link, a junction or another reparse point, never followed
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/db_lists.py:24 | deploy/dev_tools.py (DEV's approval of DB) and deploy/release_tools.py (a release's two sets);
+M02 backup_exclude | programs: WORDS | a_p_r_i_r_DEV/deploy/db_lists.py:26 | are the project's); and the tests. The list of what a backup leaves out (src/research/backup_exclude.py) matches
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/deploy/db_lists.py:47 | # approval's flag (installer/layout.py's DB_FLAG, which a test holds equal; it need not be there before the first).
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/deploy/db_lists.py:65 | # A file still being written: the name the installer gives a file while it copies it (installer/planner.py).
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/deploy/dev_command.py:17 | research.tree_lock    enter_tree: the first step
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/dev_command.py:29 | # The tree this program lies in: <tree>/deploy/dev_command.py.
+S07 deploy | programs: CODE | a_p_r_i_r_DEV/deploy/dev_command.py:33 | IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT / 'deploy', TREE_ROOT)
+P the import path | programs: CODE | a_p_r_i_r_DEV/deploy/dev_command.py:33 | IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT / 'deploy', TREE_ROOT)
+M04 settings | programs: CODE | a_p_r_i_r_DEV/deploy/dev_command.py:51 | from research.settings import SettingsRefused
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/deploy/dev_command.py:52 | from research.tree_lock import LaunchRefused, enter_tree
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/deploy/dev_tools.py:25 | research.tree_lock         the tree's lock, held while methods are read and flags are written
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/dev_tools.py:28 | db_lists (deploy/)         the two lists of the DB folder
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/dev_tools.py:31 | deploy/dev_command.py (the program behind Make_Installable.bat and Who_Uses.bat), and the tests.
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/deploy/dev_tools.py:41 | from research.tree_lock import tree_lock
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/deploy/dev_tools.py:58 | 'installer_fingerprint': '7c1d...'} (installer/layout.py, which the release's own check uses too). Only the
+P the import path | programs: CODE | a_p_r_i_r_DEV/deploy/dev_tools.py:130 | written = method_flags.write_installable(tree_root / 'src', fingerprints, made)
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/deploy/release_tools.py:10 | Inside, one top folder of the same name holds the two start programs, installer\, tree\ (the software as it lies
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/release_tools.py:27 | db_lists (deploy/)         the two lists of the DB folder, and the files they name
+M06 package_list | programs: WORDS | a_p_r_i_r_DEV/deploy/release_tools.py:31 | research.package_list      DEV's list, and how DEV's environment differs from it
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/deploy/release_tools.py:32 | research.settings          the PC's name; whether a folder lies inside DEV
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/deploy/release_tools.py:33 | research.tree_lock         DEV's lock while the release is made
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/release_tools.py:38 | deploy/dev_command.py (the program behind Make_Release.bat), and the tests.
+M06 package_list | programs: CODE | a_p_r_i_r_DEV/deploy/release_tools.py:50 | from research import method_flags, package_list
+M04 settings | programs: CODE | a_p_r_i_r_DEV/deploy/release_tools.py:51 | from research.settings import PC_PATTERN, inside, pc_name
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/deploy/release_tools.py:52 | from research.tree_lock import LaunchRefused, tree_lock
+S06 installer | programs: CODE | a_p_r_i_r_DEV/deploy/release_tools.py:158 | parts['installer'] = {'fingerprint': approval['installer_fingerprint'], 'files': sorted(installer_files)}
+S06 installer | programs: CODE | a_p_r_i_r_DEV/deploy/release_tools.py:182 | found.append(f'the installer\'s start programs are missing from installer\\{layout.START_FOLDER}: '
+P the import path | programs: CODE | a_p_r_i_r_DEV/deploy/release_tools.py:185 | state = method_flags.installable_state(dev / 'src', approval)
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/deploy/tree_parts.py:7 | the release's layout (installer/layout.py), the one place that knows them, so that DEV's approval, a release and
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/deploy/tree_parts.py:8 | its receiver never disagree. Copying, backing up and running a tree's job moved to the receiver (installer/,
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/tree_parts.py:9 | S7, build stage B2), with the plan of an install (formerly deploy/install_tools.py).
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/deploy/tree_parts.py:22 | deploy/dev_tools.py, method_template/diagnostic_cases.py, and the tests.
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/deploy/tree_parts.py:36 | # The files every tree has at its root (installer/layout.py): the root files that run and the three documents.
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/deploy/tree_parts.py:51 | that covers them, documents included (installer/layout.py, root_fingerprint). No research job reads it."""
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/copying.py:21 | files of the DB folder that the backup's own record names (installer/db_delivery.py): the project's as one whole
+M02 backup_exclude | programs: WORDS | a_p_r_i_r_DEV/installer/copying.py:50 | research.backup_exclude     the name of the owner's list of what a backup leaves out
+M07 installed_record | programs: WORDS | a_p_r_i_r_DEV/installer/copying.py:52 | research.installed_record   the backup's installed record, its check, writing the target's
+M06 package_list | programs: WORDS | a_p_r_i_r_DEV/installer/copying.py:53 | research.package_list       the source's list, read as data
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/installer/copying.py:56 | research.settings           the role a backup's settings file names (in either form)
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/copying.py:60 | installer/start_programs.py (Copy_From_Backup), and the tests.
+M01 backup | programs: CODE | a_p_r_i_r_DEV/installer/copying.py:76 | from research import backup as backups
+M06 package_list | programs: CODE | a_p_r_i_r_DEV/installer/copying.py:77 | from research import code_identity, installed_record, package_list
+M07 installed_record | programs: CODE | a_p_r_i_r_DEV/installer/copying.py:77 | from research import code_identity, installed_record, package_list
+M02 backup_exclude | programs: CODE | a_p_r_i_r_DEV/installer/copying.py:79 | from research.backup_exclude import LIST_NAME as EXCLUDE_LIST_NAME
+M04 settings | programs: CODE | a_p_r_i_r_DEV/installer/copying.py:80 | from research.settings import SETTINGS_FILE_NAME, role_of_text
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/installer/copying.py:81 | from research.tree_lock import LOCK_NAME, RECORDS_FOLDER, LaunchRefused, tree_lock
+M04 settings | programs: CODE | a_p_r_i_r_DEV/installer/copying.py:579 | from research.settings import SettingsRefused, read_settings
+P the import path | programs: CODE | a_p_r_i_r_DEV/installer/copying.py:693 | if (target / 'src').exists():
+P the import path | programs: CODE | a_p_r_i_r_DEV/installer/copying.py:694 | shutil.rmtree(target / 'src')
+P the import path | programs: CODE | a_p_r_i_r_DEV/installer/copying.py:695 | for relative in files_under(staged / 'src'):
+M03 db_record | programs: WORDS | a_p_r_i_r_DEV/installer/db_delivery.py:27 | research.db_record        that record: its form, its reading, and what a plain path of DB is
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/db_delivery.py:32 | installer/release_check.py, installer/planner.py, installer/receiver.py and installer/copying.py; in DEV
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/installer/db_delivery.py:33 | deploy/dev_tools.py and deploy/release_tools.py; and the tests.
+M03 db_record | programs: CODE | a_p_r_i_r_DEV/installer/db_delivery.py:48 | from research.db_record import OWNER, PROJECT, RECORD_FORM, files_problem, key_of, read_record, record_problem
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/layout.py:5 | top folder RELEASE_<PC>_<yyyymmdd>_<hhmmss> holds the two start programs, installer\, tree\ and RELEASE.json.
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/layout.py:10 | The installer lies in DEV in the folder installer\, its start programs in installer\start\. In a release the
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/layout.py:11 | start programs lie at the top and the rest in installer\. The installer's fingerprint is made over the names
+M03 db_record | programs: WORDS | a_p_r_i_r_DEV/installer/layout.py:22 | research.db_record       where a tree keeps its record of the DB files it was given
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/installer/layout.py:25 | deploy/tree_parts.py and deploy/dev_tools.py (DEV's approval), deploy/release_tools.py (Make_Release),
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/layout.py:26 | installer/release_check.py (the release's own check), installer/db_delivery.py, installer/receiver.py, and the
+M03 db_record | programs: CODE | a_p_r_i_r_DEV/installer/layout.py:36 | from research import code_identity, db_record
+S06 installer | programs: CODE | a_p_r_i_r_DEV/installer/layout.py:41 | INSTALLER_FOLDER = 'installer'
+M09 code_identity, the part that would leave | programs: WORDS | a_p_r_i_r_DEV/installer/layout.py:52 | # The files every tree has at its root: the root files that run (code_identity.LAUNCHER_FILES: the launcher BATs and
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/installer/layout.py:56 | ROOT_FILES = code_identity.LAUNCHER_FILES + ('OPERATIONS_MANUAL.md', 'REPORT_SETTINGS.example.ini',
+S06 installer | programs: CODE | a_p_r_i_r_DEV/installer/layout.py:68 | PARTS = ('engine', 'updater', 'reporting', 'root', 'installer')
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/layout.py:97 | name order. named: {name: the file's path}, for example {'installer/receiver.py': Path(...)}. Returns 64
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/layout.py:110 | {'Install_Release.bat': <DEV>/installer/start/Install_Release.bat, 'installer/receiver.py': ...}; {} if DEV has
+S06 installer | programs: CODE | a_p_r_i_r_DEV/installer/layout.py:112 | folder, found = Path(dev_root) / INSTALLER_FOLDER, {}
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/installer/layout.py:147 | 'updater': code_identity.updater_files(tree_root),
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/installer/layout.py:148 | 'reporting': code_identity.reporting_files(tree_root),
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/installer/layout.py:158 | 'updater_fingerprint': code_identity.updater_fingerprint(tree_root),
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/installer/layout.py:159 | 'reporting_fingerprint': code_identity.reporting_fingerprint(tree_root),
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/installer/planner.py:4 | Today's planner (deploy/install_tools.py), moved into the installer (the integrated design, S7 section 4). From
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/planner.py:26 | installer/receiver.py, and the tests.
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/planner.py:68 | database: what the release does in the tree's DB folder (installer/db_delivery.py), which is no part of the
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/installer/planner.py:134 | + code_identity.updater_files(target)
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/installer/planner.py:135 | + code_identity.reporting_files(target)) - set(wanted)) + [
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/receiver.py:19 | This file holds those steps and the install of a release (S7 section 4); installer/copying.py the copies.
+M01 backup | programs: WORDS | a_p_r_i_r_DEV/installer/receiver.py:38 | research.backup             make_backup: the backup before a change; files_to_back_up: what it will hold
+M07 installed_record | programs: WORDS | a_p_r_i_r_DEV/installer/receiver.py:39 | research.installed_record   the record's form, its fingerprints, reading and writing it
+M06 package_list | programs: WORDS | a_p_r_i_r_DEV/installer/receiver.py:41 | research.package_list       the list, read as data, and how an environment differs from it
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/installer/receiver.py:43 | research.settings           the target's settings
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/installer/receiver.py:44 | research.tree_lock          the target's lock, in the same form as every command's
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/receiver.py:47 | installer/start_programs.py (Install_Release), installer/copying.py, and the tests.
+M01 backup | programs: CODE | a_p_r_i_r_DEV/installer/receiver.py:59 | from research import backup as backups
+M06 package_list | programs: CODE | a_p_r_i_r_DEV/installer/receiver.py:60 | from research import installed_record, package_list
+M07 installed_record | programs: CODE | a_p_r_i_r_DEV/installer/receiver.py:60 | from research import installed_record, package_list
+M02 backup_exclude | programs: CODE | a_p_r_i_r_DEV/installer/receiver.py:61 | from research.backup_exclude import LIST_NAME as EXCLUDE_LIST_NAME
+M04 settings | programs: CODE | a_p_r_i_r_DEV/installer/receiver.py:63 | from research.settings import ROLES, SETTINGS_FILE_NAME, SettingsRefused, read_settings
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/installer/receiver.py:64 | from research.tree_lock import EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_FOLDER, LaunchRefused, tree_lock
+P the import path | programs: CODE | a_p_r_i_r_DEV/installer/receiver.py:179 | if (folder / SETTINGS_FILE_NAME).is_file() and (folder / 'src').is_dir():
+M01 backup | programs: WORDS | a_p_r_i_r_DEV/installer/receiver.py:305 | target: the tree.  why, moment: as research.backup.make_backup takes them, for example 'before install'.  backup:
+M02 backup_exclude | programs: WORDS | a_p_r_i_r_DEV/installer/receiver.py:307 | leaves out of it only databases and reports (research/backup_exclude.py).
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/release_check.py:31 | installer/start_programs.py (both start programs), installer/receiver.py and installer/copying.py, and the tests.
+M04 settings | programs: CODE | a_p_r_i_r_DEV/installer/release_check.py:44 | from research.settings import inside
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/release_check.py:203 | start programs at the top, the rest under installer/); each software part's files and DEV's approval of the
+S06 installer | programs: CODE | a_p_r_i_r_DEV/installer/release_check.py:206 | names = {layout.RELEASE_FILE} | set(document['parts']['installer']['files'])
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/installer/release_check.py:225 | now = {'engine': code_identity.infrastructure_fingerprint(tree), 'updater': code_identity.updater_fingerprint(tree),
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/installer/release_check.py:226 | 'reporting': code_identity.reporting_fingerprint(tree), 'root': layout.root_fingerprint(tree),
+S06 installer | programs: CODE | a_p_r_i_r_DEV/installer/release_check.py:227 | 'installer': layout.sha256_lines_fingerprint({name: Path(release_root) / name
+S06 installer | programs: CODE | a_p_r_i_r_DEV/installer/release_check.py:228 | for name in parts['installer']['files']})}
+S06 installer | programs: CODE | a_p_r_i_r_DEV/installer/release_check.py:233 | state = method_flags.installable_state(tree / 'src', layout.approval_fingerprints(tree, now['installer']))
+P the import path | programs: CODE | a_p_r_i_r_DEV/installer/release_check.py:233 | state = method_flags.installable_state(tree / 'src', layout.approval_fingerprints(tree, now['installer']))
+S06 installer | programs: CODE | a_p_r_i_r_DEV/installer/release_check.py:268 | for name in document['parts']['installer']['files']:
+P the import path | programs: CODE | a_p_r_i_r_DEV/installer/release_check.py:273 | methods_root = tree / 'src' / 'methods'
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/start/Copy_From_Backup.py:6 | tree\src) first on Python's import path and hands over to installer\start_programs.py, which checks the release whole before anything of a tree is rea
+P the import path | programs: CODE | a_p_r_i_r_DEV/installer/start/Copy_From_Backup.py:19 | sys.path[:0] = [str(RELEASE), str(RELEASE / 'tree' / 'src'), str(RELEASE / 'tree' / 'src' / 'methods')]
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/start/Install_Release.py:6 | tree\src) first on Python's import path and hands over to installer\start_programs.py, which checks the release whole before anything of a tree is rea
+P the import path | programs: CODE | a_p_r_i_r_DEV/installer/start/Install_Release.py:19 | sys.path[:0] = [str(RELEASE), str(RELEASE / 'tree' / 'src'), str(RELEASE / 'tree' / 'src' / 'methods')]
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/installer/start_programs.py:21 | db_times                  the release's own copy (tree\DB\system): when a command started, ended, how long (R-056)
+M10 the clock | programs: WORDS | a_p_r_i_r_DEV/installer/start_programs.py:143 | release that carries no database software has no db_times.py: the work is then done without the times."""
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/installer/start_programs.py:145 | if STAGE_TWO in arguments or not (folder / 'db_times.py').is_file():
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/installer/start_programs.py:148 | import db_times
+M10 the clock | programs: CODE | a_p_r_i_r_DEV/installer/start_programs.py:149 | with db_times.shown(name):
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/zip_check.py:11 | unpacked contents against its list and DEV's approval (installer/release_check.py; RAT-164).
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/installer/zip_check.py:21 | installer/copying.py (Copy_From_Backup, its check and its copies), and the tests.
+S07 deploy | template | a_p_r_i_r_DEV/method_template/Interim_Proposal_Findings_20261130.md:170 | deploy/
+S07 deploy | template | a_p_r_i_r_DEV/method_template/Method_Template_Detailed_Design_v0_1_DRAFT_20261130.md:38 | _common/contract_task.py, _common/game_profiles.py, deploy/tree_parts.py
+S07 deploy | template | a_p_r_i_r_DEV/method_template/Method_Template_Detailed_Design_v0_2_DRAFT_20261130.md:41 | _common/contract_task.py, _common/game_profiles.py, deploy/tree_parts.py
+S07 deploy | template | a_p_r_i_r_DEV/method_template/Method_Template_Detailed_Design_v0_3_CANDIDATE_20261130.md:51 | _common/contract_task.py, _common/game_profiles.py, deploy/tree_parts.py
+S07 deploy | template | a_p_r_i_r_DEV/method_template/Method_Template_Investigation_And_Proposed_Direction_v0_1_20261130.md:119 | - deploy/dev_command.py, dev_tools.py, install_tools.py, tree_parts.py, tree_tools.py.
+S07 deploy | template: CODE | a_p_r_i_r_DEV/method_template/diagnose.py:44 | IMPORT_FOLDERS = ('src', 'src/methods', 'tests', 'deploy', 'method_template')
+P the import path | template: CODE | a_p_r_i_r_DEV/method_template/diagnose.py:44 | IMPORT_FOLDERS = ('src', 'src/methods', 'tests', 'deploy', 'method_template')
+S07 deploy | template: WORDS | a_p_r_i_r_DEV/method_template/diagnostic_cases.py:37 | tree_parts (deploy/)        infrastructure_paths: what an install would carry (case 12)
+P the import path | template: CODE | a_p_r_i_r_DEV/method_template/diagnostic_cases.py:72 | LIVING_METHODS = DEV_ROOT / 'src' / 'methods'
+P the import path | template: CODE | a_p_r_i_r_DEV/method_template/diagnostic_cases.py:270 | methods = tree / 'src' / 'methods'
+P the import path | template: CODE | a_p_r_i_r_DEV/method_template/diagnostic_cases.py:305 | methods = str(tree / 'src' / 'methods')
+P the import path | template: CODE | a_p_r_i_r_DEV/method_template/diagnostic_cases.py:329 | root = (tree / 'src' / 'methods').resolve()
+P the import path | template: CODE | a_p_r_i_r_DEV/method_template/diagnostic_cases.py:345 | variants, refused = find_variants(tree / 'src' / 'methods')
+P the import path | template: CODE | a_p_r_i_r_DEV/method_template/diagnostic_cases.py:495 | copied = tree / 'src' / 'methods' / relative
+P the import path | template: CODE | a_p_r_i_r_DEV/method_template/diagnostic_cases.py:971 | living = demonstration_marks(DEV_ROOT / 'src')
+P the import path | template: CODE | a_p_r_i_r_DEV/method_template/diagnostic_cases.py:973 | planted = workdir / 'planted' / 'src'
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/src/reporting/report_job.py:58 | research.tree_lock         enter_tree, tree_lock: the tree's identity and its lock
+M04 settings | programs: CODE | a_p_r_i_r_DEV/src/reporting/report_job.py:82 | from research.settings import SettingsRefused
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/src/reporting/report_job.py:83 | from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/src/reporting/report_job.py:114 | # tree's lock is kept (research.tree_lock.EXIT_LOCK_KEPT). The last three are the research job's own (S5).
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/src/reporting/report_job.py:577 | plan = RankingPlan(records, settings, request, scored, code_identity.reporting_fingerprint(records.tree_root))
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/src/reporting/studies/E_068/study_e68.py:28 | research.tree_lock         enter_tree (the tree, its settings and working folders), tree_lock (the tree's
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/src/reporting/studies/E_068/study_e68.py:31 | research.settings          SettingsRefused
+M07 installed_record | programs: WORDS | a_p_r_i_r_DEV/src/reporting/studies/E_068/study_e68.py:35 | research.installed_record  check, SoftwareDiffers (a QA's or a PROD's software against its record)
+P the import path | programs: CODE | a_p_r_i_r_DEV/src/reporting/studies/E_068/study_e68.py:58 | IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', STUDY_FOLDER)
+M07 installed_record | programs: CODE | a_p_r_i_r_DEV/src/reporting/studies/E_068/study_e68.py:65 | from research.installed_record import SoftwareDiffers, check as check_installed   # noqa: E402
+M04 settings | programs: CODE | a_p_r_i_r_DEV/src/reporting/studies/E_068/study_e68.py:68 | from research.settings import SettingsRefused                            # noqa: E402
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/src/reporting/studies/E_068/study_e68.py:69 | from research.tree_lock import LaunchRefused, check_real_folder, enter_tree, tree_lock    # noqa: E402
+M02 backup_exclude | programs: WORDS | a_p_r_i_r_DEV/src/research/backup.py:9 | the versions), the lock file, and what the owner's own list names (research/backup_exclude.py). Nothing is read
+M02 backup_exclude | programs: WORDS | a_p_r_i_r_DEV/src/research/backup.py:18 | research.backup_exclude  what the owner's list leaves out, and the words about it
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/src/research/backup.py:19 | research.settings      TreeSettings: the tree's folder and its backup folder; ENVIRONMENT_FOLDER
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/src/research/backup.py:20 | research.tree_lock     the lock file's place, to leave it out
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/src/research/backup.py:24 | a retirement or a reinstatement), installer/receiver.py (before every install and copy), and the tests.
+M02 backup_exclude | programs: CODE | a_p_r_i_r_DEV/src/research/backup.py:35 | from research.backup_exclude import DATABASE_ENDING, DB_FOLDER, MEGABYTE, Selection, select, size_of
+M04 settings | programs: CODE | a_p_r_i_r_DEV/src/research/backup.py:36 | from research.settings import ENVIRONMENT_FOLDER, PC_PATTERN, TreeSettings, pc_name
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/src/research/backup.py:37 | from research.tree_lock import LOCK_NAME, RECORDS_FOLDER
+M02 backup_exclude | programs: WORDS | a_p_r_i_r_DEV/src/research/backup.py:85 | """What a backup of a tree holds and what the owner's list leaves out of it (research/backup_exclude.py). Never
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/src/research/backup_exclude.py:6 | copy of software from a PROD's backup into a QA brings PROD's (installer/copying.py). For example:
+M03 db_record | programs: WORDS | a_p_r_i_r_DEV/src/research/backup_exclude.py:31 | research.db_record       the record of what an install or a copy put into DB
+M01 backup | programs: WORDS | a_p_r_i_r_DEV/src/research/backup_exclude.py:35 | research/backup.py, and the tests. It must work in every tree, so it uses nothing of deploy/ or installer/; the
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/src/research/backup_exclude.py:35 | research/backup.py, and the tests. It must work in every tree, so it uses nothing of deploy/ or installer/; the
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/src/research/backup_exclude.py:36 | install lists of DB (deploy/db_lists.py) match * and ? by the same rules, held together by one table of tests.
+M03 db_record | programs: CODE | a_p_r_i_r_DEV/src/research/backup_exclude.py:44 | from research.db_record import OWNER, PROJECT, RECORD, key_of, read_record
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/src/research/backup_exclude.py:60 | # The two install lists, which lie at the top of DB (deploy/db_lists.py). What is not committed of them is nowhere else.
+P the import path | programs: CODE | a_p_r_i_r_DEV/src/research/code_identity.py:65 | source = Path(tree_root) / 'src'
+P the import path | programs: CODE | a_p_r_i_r_DEV/src/research/code_identity.py:91 | folder = Path(tree_root) / 'src' / part
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/src/research/db_record.py:6 | (installer/db_delivery.py). A backup goes by it too, since those files always go in. Both read it here, by the one
+M02 backup_exclude | programs: WORDS | a_p_r_i_r_DEV/src/research/db_record.py:17 | research/backup_exclude.py, installer/db_delivery.py, installer/layout.py (the record's place), and the tests.
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/src/research/db_record.py:17 | research/backup_exclude.py, installer/db_delivery.py, installer/layout.py (the record's place), and the tests.
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/src/research/db_record.py:38 | # What no list may carry (deploy/db_lists.py, which DEV alone has; a test holds the two together): a database and its
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/src/research/installed_record.py:55 | 'updater': code_identity.updater_fingerprint(tree_root),
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/src/research/installed_record.py:56 | 'reporting': code_identity.reporting_fingerprint(tree_root),
+M09 code_identity, the part that would leave | programs: CODE | a_p_r_i_r_DEV/src/research/installed_record.py:57 | 'launchers': code_identity.launchers_fingerprint(tree_root)}
+P the import path | programs: CODE | a_p_r_i_r_DEV/src/research/installed_record.py:64 | methods_root = Path(tree_root) / 'src' / 'methods'
+M01 backup | programs: WORDS | a_p_r_i_r_DEV/src/research/method_status.py:28 | research.backup           backup_with_words, BackupFailed: the one backup before the first real change
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/src/research/method_status.py:32 | research.tree_lock        tree_lock, LaunchRefused: the tree's lock, held by each command
+M01 backup | programs: CODE | a_p_r_i_r_DEV/src/research/method_status.py:45 | from research import backup as backups
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/src/research/method_status.py:48 | from research.tree_lock import LaunchRefused, tree_lock
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/src/research/package_list.py:14 | research_command.py (the start of every command), deploy/release_tools.py (Make_Release), installer/receiver.py
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/src/research/package_list.py:14 | research_command.py (the start of every command), deploy/release_tools.py (Make_Release), installer/receiver.py
+S06 installer | programs: WORDS | a_p_r_i_r_DEV/src/research/package_list.py:15 | and installer/copying.py (an install or a copy).
+P the import path | programs: CODE | a_p_r_i_r_DEV/src/research/reader.py:238 | SOURCE_FOLDER = 'source_data'
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/src/research/research_job.py:36 | research.settings          the tree's role and paths
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/src/research/research_job.py:37 | research.tree_lock         enter_tree: the tree's identity and working folders; the tree's lock, kept when a
+M01 backup | programs: WORDS | a_p_r_i_r_DEV/src/research/research_job.py:39 | research.backup            the backup at the end of the job
+M01 backup | programs: CODE | a_p_r_i_r_DEV/src/research/research_job.py:74 | from research import backup as backups
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/src/research/research_job.py:84 | from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
+M04 settings | programs: CODE | a_p_r_i_r_DEV/src/research/research_job.py:88 | from research.settings import SettingsRefused, TreeSettings, pc_name
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/src/research/research_job.py:106 | # ended, and the tree's lock is kept (EXIT_LOCK_KEPT, research/tree_lock.py, which an install or a copy also reads).
+M01 backup | programs: WORDS | a_p_r_i_r_DEV/src/research/research_job.py:131 | backup: called with (settings, why, the time) to make the backup at the job's end; see research/backup.py.
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/src/research/research_job.py:1132 | installing command that holds it keeps it too (research/tree_lock.py).
+M01 backup | programs: WORDS | a_p_r_i_r_DEV/src/research/settings.py:29 | src/research_command.py and research/research_job.py (every command, first), research/backup.py, the tools of
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/src/research/settings.py:30 | deploy/, and the tests.
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/src/research/tree_lock.py:34 | to be the tree the file says (research/settings.py), and the folders a command writes in must be real
+M04 settings | programs: WORDS | a_p_r_i_r_DEV/src/research/tree_lock.py:43 | research.settings          read_settings: the tree's identity
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/src/research/tree_lock.py:48 | src/research_command.py, research/research_job.py, the tools of deploy/, and the tests.
+M04 settings | programs: CODE | a_p_r_i_r_DEV/src/research/tree_lock.py:56 | from research.settings import TreeSettings, read_settings
+S07 deploy | programs: WORDS | a_p_r_i_r_DEV/src/research/windows_text.py:27 | points (src/research_command.py, deploy/dev_command.py, deploy/compare_science_with_backup.py).
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/src/research_command.py:29 | research.tree_lock         enter_tree: the first step; tree_lock: the tree's lock (step 3)
+M07 installed_record | programs: WORDS | a_p_r_i_r_DEV/src/research_command.py:30 | research.installed_record  check: step 4, in a QA or a PROD
+M06 package_list | programs: WORDS | a_p_r_i_r_DEV/src/research_command.py:31 | research.package_list      read_list, differences: step 5
+M01 backup | programs: WORDS | a_p_r_i_r_DEV/src/research_command.py:34 | research.backup            make_backup: a backup now
+P the import path | programs: CODE | a_p_r_i_r_DEV/src/research_command.py:53 | IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods')
+M07 installed_record | programs: CODE | a_p_r_i_r_DEV/src/research_command.py:85 | from research.installed_record import check
+M06 package_list | programs: CODE | a_p_r_i_r_DEV/src/research_command.py:100 | from research.package_list import LIST_FILE_NAME, ListUnreadable, differences, read_list
+M04 settings | programs: CODE | a_p_r_i_r_DEV/src/research_command.py:150 | from research.settings import SettingsRefused
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/src/research_command.py:151 | from research.tree_lock import LaunchRefused, enter_tree
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/src/research_command.py:164 | from research.tree_lock import EXIT_LOCK_KEPT, tree_lock
+M01 backup | programs: CODE | a_p_r_i_r_DEV/src/research_command.py:226 | from research.backup import BackupFailed, backup_with_words
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/src/research_command.py:227 | from research.tree_lock import LaunchRefused, tree_lock
+M05 tree_lock | programs: CODE | a_p_r_i_r_DEV/src/research_command.py:250 | from research.tree_lock import LaunchRefused, tree_lock
+M05 tree_lock | programs: WORDS | a_p_r_i_r_DEV/src/updater/results_updater.py:1295 | The caller holds the tree's lock (research/tree_lock.py): the research job, or the command program when
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/av_fixtures.py:18 | for _folder in ('src', 'src/methods', 'DB/system', 'DB/AV', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/av_fixtures.py:18 | for _folder in ('src', 'src/methods', 'DB/system', 'DB/AV', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/benchmark_mr12_grid.py:33 | sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'src'), str(Path(__file__).resolve().parents[1] / 'src' / 'methods')]
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/db_fixtures.py:24 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/db_fixtures.py:24 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/research_fixtures.py:187 | from research.settings import pc_name
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/research_fixtures.py:210 | (tree / 'src' / 'methods').mkdir(parents=True)
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/research_fixtures.py:212 | (tree / 'src' / ENGINE_FILE).write_text('# an invented file of the engine\n', encoding='ascii')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/research_fixtures.py:291 | folder = tree / 'src' / 'methods' / family / variant
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/research_fixtures.py:312 | self.methods_root = str(tree / 'src' / 'methods')
+M01 backup | tests: WORDS | a_p_r_i_r_DEV/tests/research_fixtures.py:352 | the test's own stand-in; the backup at the end is left out unless the test gives research.backup.make_backup.
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/research_fixtures.py:426 | return tree / 'src' / 'methods' / family / variant
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/research_fixtures.py:435 | write_flag(folder / IN_PLACE_NAME, {'fingerprint': read_variant(tree / 'src' / 'methods', family, variant).fingerprint,
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_backup_exclude.py:7 | the backup's matching and the install lists' (deploy/db_lists.py) together.
+M01 backup | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_backup_exclude.py:10 | research.backup_exclude, research.backup, research.settings     what is tested
+M02 backup_exclude | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_backup_exclude.py:10 | research.backup_exclude, research.backup, research.settings     what is tested
+M04 settings | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_backup_exclude.py:10 | research.backup_exclude, research.backup, research.settings     what is tested
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_backup_exclude.py:11 | db_lists (deploy/)                                              its matching, against the same table
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_backup_exclude.py:29 | import db_lists                                             # noqa: E402  (deploy/, on the path by the line above)
+M01 backup | tests: CODE | a_p_r_i_r_DEV/tests/test_research_backup_exclude.py:31 | from research import backup, backup_exclude, code_identity, method_status, settings             # noqa: E402
+M02 backup_exclude | tests: CODE | a_p_r_i_r_DEV/tests/test_research_backup_exclude.py:31 | from research import backup, backup_exclude, code_identity, method_status, settings             # noqa: E402
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_backup_exclude.py:31 | from research import backup, backup_exclude, code_identity, method_status, settings             # noqa: E402
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_command_start.py:19 | sys.path[:0] = [str(TREE_OF_THIS_FILE / 'src')]
+M06 package_list | tests: CODE | a_p_r_i_r_DEV/tests/test_research_command_start.py:22 | from research import package_list                           # noqa: E402
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_command_start.py:38 | mock.patch.object(research_command, 'IMPORT_FOLDERS', (TREE_OF_THIS_FILE / 'src',)), \
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_compare_science.py:1 | """Tests of deploy/compare_science_with_backup.py: the read-only proof that a rebuild moved no science.
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_compare_science.py:19 | sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'deploy')]
+M01 backup | tests: CODE | a_p_r_i_r_DEV/tests/test_research_compare_science.py:21 | from research import backup, method_flags, research_job, science_identity     # noqa: E402
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_compare_science.py:22 | from research.settings import read_settings                 # noqa: E402
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_compare_science.py:119 | (self.dev / 'src' / fx.ENGINE_FILE).write_text('# the invented engine, changed\n', encoding='ascii')
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_compare_science.py:251 | from research.settings import pc_name
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_acceptance.py:13 | file_form (deploy/)               the project's checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_acceptance.py:24 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_acceptance.py:24 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+M10 the clock | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_build.py:11 | db_build, db_software, db_fit, db_writer, db_rows, db_checks, db_dictionary, db_times (DB/system/)   the code
+M07 installed_record | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_build.py:13 | research.installed_record, research.research_job, research.science_identity   a QA tree's record; where files lie
+M05 tree_lock | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_build.py:14 | research.tree_lock                    the tree's lock, taken by a test to show a build refused
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_build.py:16 | file_form (deploy/)                   the project's checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_build.py:38 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_build.py:38 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_build.py:49 | import db_times                                             # noqa: E402
+M07 installed_record | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_build.py:54 | from research import installed_record, research_job, science_identity     # noqa: E402
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_build.py:55 | from research.tree_lock import tree_lock                    # noqa: E402
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_build.py:67 | 'DB/system/db_times.py', 'tests/test_research_db_build.py')
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_build.py:746 | with mock.patch.object(db_writer, 'STEPS_BETWEEN_WORDS', 50), mock.patch.object(db_times, 'QUIET_SECONDS', 0):
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_build.py:754 | with mock.patch.object(db_times, 'QUIET_SECONDS', 0):
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_checks.py:13 | file_form (deploy/)                     the project's checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_checks.py:26 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_checks.py:26 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_definitions.py:11 | db_definitions, file_form (deploy/)            DEV's tool under test; the project's checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_definitions.py:29 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_definitions.py:29 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_definitions.py:510 | paths += ['deploy/db_definitions.py', 'deploy/file_form.py', 'tests/test_research_db_definitions.py']
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_definitions.py:517 | if path != 'deploy/file_form.py':                # the checker's own long lines are older than this slice
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_definitions.py:523 | for path in ('DB/system/db_report_fields.py', 'DB/system/db_dictionary.py', 'deploy/db_definitions.py'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_delivery.py:21 | import db_lists                                             # noqa: E402  (deploy/, on the path by the line above)
+M01 backup | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_delivery.py:27 | from research import backup, db_record, installed_record, method_flags, settings             # noqa: E402
+M03 db_record | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_delivery.py:27 | from research import backup, db_record, installed_record, method_flags, settings             # noqa: E402
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_delivery.py:27 | from research import backup, db_record, installed_record, method_flags, settings             # noqa: E402
+M07 installed_record | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_delivery.py:27 | from research import backup, db_record, installed_record, method_flags, settings             # noqa: E402
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_delivery.py:114 | return (method_flags.installable_state(dev / 'src', dev_tools.infrastructure_fingerprints(dev)),
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_delivery.py:122 | infra = (dev / 'src' / 'I_AM_INSTALLABLE').read_bytes()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_delivery.py:125 | self.assertEqual((dev / 'src' / 'I_AM_INSTALLABLE').read_bytes(), infra)
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_delivery.py:148 | infra, said = (dev / 'src' / 'I_AM_INSTALLABLE').read_bytes(), []
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_delivery.py:153 | self.assertEqual(((dev / 'src' / 'I_AM_INSTALLABLE').read_bytes(), self.states(dev)), (infra, (flagged, flagged)))
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_documents.py:8 | db_documents, db_lists, file_form (deploy/)     the tool; the lists' reader; the checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_documents.py:25 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_documents.py:25 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_documents.py:60 | self.assertEqual(db_documents.differences(game), [], 'run deploy\\db_documents.py WRITE and commit the documents')
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_documents.py:288 | there = (REPOSITORY_ROOT if path.startswith('deploy/') else DB) / path
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_documents.py:299 | files = [f'DB/{name}' for name in MADE + [GUIDE]] + ['deploy/db_documents.py', 'tests/test_research_db_documents.py']
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_examples.py:9 | file_form (deploy/)              the project's checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_examples.py:27 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_examples.py:27 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_lists.py:8 | db_lists (deploy/)      the reader under test
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_lists.py:9 | file_form (deploy/)     the project's one checker of the form of a file, for the reader's own form
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_lists.py:23 | # The reader is imported from deploy/, as the tools that will use it import it.
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_lists.py:24 | if str(REPOSITORY_ROOT / 'deploy') not in sys.path:
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_lists.py:25 | sys.path.insert(0, str(REPOSITORY_ROOT / 'deploy'))
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_lists.py:423 | paths = ['deploy/db_lists.py', 'tests/test_research_db_lists.py']
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_lists.py:426 | source = (REPOSITORY_ROOT / 'deploy' / 'db_lists.py').read_bytes().decode('utf-8')
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_movie.py:17 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_movie.py:17 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_open.py:9 | file_form (deploy/)                           the project's checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_open.py:25 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_open.py:25 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_query.py:8 | file_form (deploy/)                   the project's checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_query.py:31 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_query.py:31 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_query.py:37 | import db_times                                             # noqa: E402
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_query.py:74 | self.assertEqual(db_times.elapsed(seconds), words)
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_query.py:77 | with mock.patch.object(db_times.time, 'monotonic', side_effect=[100.0, 162.5]), mock.patch.object(
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_query.py:78 | db_times, 'date_and_time', side_effect=['2026-12-25 10:00:00.000', '2026-12-25 09:00:00.000']):
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_query.py:79 | self.assertEqual(db_times.Clock().words(), 'Started 2026-12-25 10:00:00.000; ended 2026-12-25 '
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_query.py:81 | self.assertRegex(db_times.date_and_time(), r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}$')
+M10 the clock | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_query.py:84 | # R-056: the launchers start db_times.py as a program, before and after their command
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_query.py:86 | done = subprocess.run([sys.executable, '-I', '-B', db_times.__file__, *words], capture_output=True,
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_query.py:95 | with mock.patch.object(db_times, 'date_and_time', return_value='2026-12-26 00:01:00.500'), \
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_query.py:97 | db_times.main(['END', 'Run_Research', '2026-12-25 22:59:59.750'])
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_reference.py:12 | file_form (deploy/)                           the project's checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_reference.py:26 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_reference.py:26 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_report_files.py:13 | file_form (deploy/)                   the project's checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_report_files.py:28 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_report_files.py:28 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_report_state.py:13 | file_form (deploy/)                   the project's checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_report_state.py:29 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_report_state.py:29 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_rows.py:17 | file_form (deploy/)                              the checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_rows.py:28 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_rows.py:28 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_save.py:8 | file_form (deploy/)                           the project's checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_save.py:25 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_save.py:25 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_db_session.py:10 | file_form (deploy/)              the project's checker of a file's form
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_session.py:25 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_session.py:25 | for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_session.py:37 | from research.settings import read_settings                 # noqa: E402
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_session.py:157 | (tree / 'src' / 'reporting').mkdir(parents=True, exist_ok=True)     # an invented tree has none of its own
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_db_session.py:158 | (tree / 'src' / 'reporting' / 'another.py').write_bytes(b'#\r\n')
+M06 package_list | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_environment_scripts.py:6 | requirements.txt, which the other programs read (research.package_list), never the BAT itself. No Python or package
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_environment_scripts.py:18 | sys.path[:0] = [str(TREE_OF_THIS_FILE / 'src')]
+M06 package_list | tests: CODE | a_p_r_i_r_DEV/tests/test_research_environment_scripts.py:19 | from research import package_list                           # noqa: E402  (after the path line above)
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_file_form.py:9 | file_form (deploy/)     the project's one checker of the form of a file
+M05 tree_lock | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_file_form.py:10 | research.windows_text, reporting.printouts, research.tree_lock, research.method_flags   the writers under test
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_file_form.py:21 | # The checker is imported from deploy/, as the tools that use it import it.
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_file_form.py:22 | if str(REPOSITORY_ROOT / 'deploy') not in sys.path:
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_file_form.py:23 | sys.path.insert(0, str(REPOSITORY_ROOT / 'deploy'))
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_file_form.py:28 | from research import method_flags, tree_lock               # noqa: E402
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_file_form.py:143 | (tree / 'src' / 'methods' / FAMILY / 'TOY_B_V1' / method_flags.RETIRED_NAME).write_bytes(b'')
+M04 settings | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_file_form_utf8.py:16 | research.windows_text, research.settings, research.method_flags, research.tree_lock, research.variant_lists,
+M05 tree_lock | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_file_form_utf8.py:16 | research.windows_text, research.settings, research.method_flags, research.tree_lock, research.variant_lists,
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_file_form_utf8.py:17 | reporting.printouts, reporting.inventory, reporting.report_settings, deploy/file_form.py, and the fixtures.
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_file_form_utf8.py:30 | if str(REPOSITORY_ROOT / 'deploy') not in sys.path:
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_file_form_utf8.py:31 | sys.path.insert(0, str(REPOSITORY_ROOT / 'deploy'))
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_file_form_utf8.py:37 | from research import method_flags, reader, settings, tree_lock, variant_lists  # noqa: E402
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_file_form_utf8.py:37 | from research import method_flags, reader, settings, tree_lock, variant_lists  # noqa: E402
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_file_form_utf8.py:216 | for top in ('src', 'deploy'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_forecasts.py:279 | self.variant = variant_folders.read_variant(self.tree / 'src' / 'methods', 'E_901', 'TOY_COUNTS_V1')
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_game_definitions.py:25 | if str(TREE_OF_THIS_FILE / 'deploy') not in sys.path:
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_game_definitions.py:26 | sys.path.insert(0, str(TREE_OF_THIS_FILE / 'deploy'))
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_game_definitions.py:58 | def in_a_new_process(statements: str, methods_folder: Path = TREE_OF_THIS_FILE / 'src' / 'methods') -> tuple:
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_game_definitions.py:145 | shutil.copytree(MASTER_FILE.parent, tree / 'src' / 'methods' / '_common',
+M01 backup | tests: CODE | a_p_r_i_r_DEV/tests/test_research_game_definitions.py:366 | 'import research.settings, research.tree_lock, research.backup; '
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_game_definitions.py:366 | 'import research.settings, research.tree_lock, research.backup; '
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_game_definitions.py:366 | 'import research.settings, research.tree_lock, research.backup; '
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_game_definitions.py:376 | mock.patch.object(research_command, 'IMPORT_FOLDERS', (TREE_OF_THIS_FILE / 'src',)), \
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:16 | from research import code_identity, method_flags, settings, variant_folders
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:135 | self.methods = self.tree / 'src' / 'methods'
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:233 | elsewhere = variant_folders.read_variant(other / 'src' / 'methods', 'E_901', 'TOY_COUNTS_V1')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:253 | (self.tree / 'src' / 'methods' / '_common').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:254 | (self.tree / 'src' / 'methods' / '_common' / 'shared.py').write_text('# shared\n', encoding='ascii')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:266 | (self.tree / 'src' / fixtures.ENGINE_FILE).write_text('# changed\n', encoding='ascii')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:268 | (self.tree / 'src' / 'research').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:269 | (self.tree / 'src' / 'research' / 'new_module.py').write_text('# new\n', encoding='ascii')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:271 | (self.tree / 'src' / 'methods' / '_common' / 'shared.py').unlink()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:279 | (self.tree / 'src' / 'methods' / '_shared').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:280 | (self.tree / 'src' / 'methods' / '_shared' / 'helper.py').write_text('# a helper methods list\n', encoding='ascii')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:282 | (self.tree / 'src' / name).write_bytes(b'; a flag\r\n')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:284 | (self.tree / 'src' / '__pycache__').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_identity.py:285 | (self.tree / 'src' / '__pycache__' / 'toy_engine.cpython-315.pyc').write_bytes(b'\0')
+M07 installed_record | tests: CODE | a_p_r_i_r_DEV/tests/test_research_installed_record.py:14 | from research import code_identity, installed_record
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_installed_record.py:23 | for name in code_identity.LAUNCHER_FILES + ('OPERATIONS_MANUAL.md',):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_installed_record.py:25 | (tree / 'src' / 'updater').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_installed_record.py:26 | (tree / 'src' / 'updater' / 'results_updater.py').write_bytes(b'# the updater\r\n')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_installed_record.py:52 | fault = PermissionError(13, 'Permission denied', str(tree / 'src' / 'research' / 'job.py'))
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_installed_record.py:80 | updater = tree / 'src' / 'updater' / 'results_updater.py'
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:25 | from research import code_identity, method_flags, research_job, science_identity, tree_lock
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:41 | WORKER_FILE = TREE_OF_THIS_FILE / 'src' / 'research' / 'work_pool.py'
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:219 | (tree / 'src' / fx.ENGINE_FILE).write_text('# the engine, changed\n', encoding='ascii')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:248 | (tree / 'src' / method_flags.INSTALLABLE_NAME).write_bytes(b'; the engine may be installed\r\n')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:249 | (tree / 'src' / '__pycache__').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:250 | (tree / 'src' / '__pycache__' / 'x.pyc').write_bytes(b'cache')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:253 | (tree / 'src' / 'methods' / '_common').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:254 | (tree / 'src' / 'methods' / '_common' / 'shared.py').write_text('# shared engine code\n', encoding='ascii')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:400 | (tree / 'src' / fx.ENGINE_FILE).write_text('# the engine, changed\n', encoding='ascii')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:684 | engine = sorted((TREE_OF_THIS_FILE / 'src' / 'research').glob('*.py')) + [TREE_OF_THIS_FILE / 'src'
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:706 | for path in sorted((TREE_OF_THIS_FILE / 'src' / 'research').glob('*.py')) + [TREE_OF_THIS_FILE / 'src'
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:733 | shutil.copytree(TREE_OF_THIS_FILE / 'src' / folder, tree / 'src' / folder,
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:749 | self.assertEqual(list((tree / 'src').rglob('__pycache__')), [], 'started this way Python writes no cache')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job.py:757 | mock.patch.object(research_command, 'IMPORT_FOLDERS', (tree / 'src', tree / 'src' / 'methods')), \
+M05 tree_lock | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_job_under_lock.py:2 | another command holds (installer/receiver.py; research/tree_lock.py).
+S06 installer | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_job_under_lock.py:2 | another command holds (installer/receiver.py; research/tree_lock.py).
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job_under_lock.py:20 | from research import tree_lock                              # noqa: E402
+M05 tree_lock | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_job_workers.py:17 | research.research_job, research.work_pool, research.tree_lock, and the fixtures (tests/research_fixtures.py).
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_job_workers.py:29 | from research import forecast_engine, research_job, tree_lock, work_pool
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_011_E_033.py:27 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_011_E_033.py:27 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_012.py:34 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_013_E_035_E_072.py:25 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_013_E_035_E_072.py:25 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_022.py:32 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_027.py:23 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_027.py:23 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_028.py:37 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_029.py:40 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_030.py:42 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_031.py:40 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_037.py:24 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_037.py:24 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_040.py:29 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_040.py:29 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_041.py:33 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_045.py:25 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_046.py:34 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_048.py:34 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_056.py:32 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_056.py:32 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_057.py:39 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_058_E_059.py:29 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_061.py:36 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_073.py:31 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_073.py:31 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_074.py:30 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_074.py:30 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_075.py:32 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_075.py:32 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_076.py:32 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_076.py:32 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_077.py:34 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_E_077.py:34 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+M05 tree_lock | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_method_status.py:19 | research.tree_lock       enter_tree: the settings of an invented tree; the lock's name
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_status.py:34 | from research.tree_lock import LOCK_NAME, RECORDS_FOLDER, enter_tree
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_template.py:42 | for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_template.py:147 | self.assertEqual(dc.demonstration_marks(DEV_ROOT / 'src'), [])
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_method_template.py:332 | self.assertNotIn(str(tree / 'src' / 'methods'), sys.path)
+M04 settings | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_processor_layout.py:2 | spread setting (research/settings.py) and the lock's latch (research/tree_lock.py): worker spreading, RAT-154
+M05 tree_lock | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_processor_layout.py:2 | spread setting (research/settings.py) and the lock's latch (research/tree_lock.py): worker spreading, RAT-154
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_processor_layout.py:20 | from research import settings, tree_lock
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_processor_layout.py:20 | from research import settings, tree_lock
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:30 | for folder in (TREE_OF_THIS_FILE / 'deploy', TREE_OF_THIS_FILE):
+M01 backup | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:37 | from research import backup, installed_record, method_flags, package_list, settings   # noqa: E402
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:37 | from research import backup, installed_record, method_flags, package_list, settings   # noqa: E402
+M06 package_list | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:37 | from research import backup, installed_record, method_flags, package_list, settings   # noqa: E402
+M07 installed_record | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:37 | from research import backup, installed_record, method_flags, package_list, settings   # noqa: E402
+M02 backup_exclude | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:38 | from research.backup_exclude import MEGABYTE                # noqa: E402
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:82 | (dev / 'src' / part).mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:83 | (dev / 'src' / part / '__init__.py').write_bytes(f'"""An invented {part}."""\r\n'.encode('ascii'))
+S06 installer | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:89 | shutil.copytree(TREE_OF_THIS_FILE / 'installer', dev / 'installer',
+S06 installer | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:201 | self.assertEqual(top, sorted(['RELEASE.json', 'installer', 'tree', *layout.START_PROGRAMS]))
+S06 installer | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:231 | for change in ('src/toy_engine.py', 'OPERATIONS_MANUAL.md', 'installer/receiver.py'):
+S06 installer | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:306 | ('changed', 'installer/receiver.py'), ('changed', 'tree/OPERATIONS_MANUAL.md'),
+S06 installer | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:309 | ('unlisted', 'tree/src/research_extra.py'), ('unlisted', 'installer/extra.py'))):
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:521 | times = self.root / 'a release' / 'tree' / 'DB' / 'system' / 'db_times.py'
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:527 | shutil.copyfile(TREE_OF_THIS_FILE / 'DB' / 'system' / 'db_times.py', times)
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:534 | sys.modules.pop('db_times', None)
+S06 installer | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:536 | text = (TREE_OF_THIS_FILE / 'installer' / 'start' / f'{name}.py').read_text(encoding='ascii')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:838 | self.assertFalse((folder / 'src').exists())
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:1147 | (dev / 'src' / fx.ENGINE_FILE).unlink()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:1149 | shutil.copytree(TREE_OF_THIS_FILE / 'src' / name, dev / 'src' / name,
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:1151 | for name in [path.name for path in (TREE_OF_THIS_FILE / 'src').iterdir() if path.is_file()]:
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:1152 | shutil.copyfile(TREE_OF_THIS_FILE / 'src' / name, dev / 'src' / name)
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:1153 | (dev / 'src' / 'I_AM_INSTALLABLE').unlink(missing_ok=True)
+S06 installer | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:1156 | shutil.copytree(TREE_OF_THIS_FILE / 'installer', dev / 'installer',
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_release.py:1265 | that starts deploy\\dev_command.py (tested with the other launchers in test_research_tree_commands)."""
+S06 installer | tests: CODE | a_p_r_i_r_DEV/tests/test_research_release.py:1268 | pairs = [TREE_OF_THIS_FILE / 'installer' / 'start' / name for name in layout.START_PROGRAMS]
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_report_workers.py:29 | from research import research_job, tree_lock, work_pool
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_reporting_job.py:175 | engine, reporting = code_identity.infrastructure_fingerprint(tree), code_identity.reporting_fingerprint(tree)
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_reporting_job.py:176 | (tree / 'src' / 'reporting').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_reporting_job.py:177 | (tree / 'src' / 'reporting' / 'printouts.py').write_text('# an invented print-out\n', encoding='ascii')
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_reporting_job.py:179 | self.assertNotEqual(code_identity.reporting_fingerprint(tree), reporting)
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_reporting_job.py:180 | self.assertEqual(code_identity.reporting_files(tree), ['src/reporting/printouts.py'])
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_reporting_job.py:818 | now = inventory.new_inventory(records, identity, code_identity.reporting_fingerprint(tree),
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_reporting_job.py:838 | now = inventory.new_inventory(records, identity, code_identity.reporting_fingerprint(tree), noted.text_sorts)
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_reporting_job.py:853 | now = inventory.new_inventory(records, identity, code_identity.reporting_fingerprint(tree), noted.text_sorts)
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_reporting_job.py:869 | now = inventory.new_inventory(records, identity, code_identity.reporting_fingerprint(tree), noted.text_sorts)
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_reporting_job.py:876 | now = inventory.new_inventory(records, identity, code_identity.reporting_fingerprint(tree), noted.text_sorts)
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_reporting_measures.py:769 | reporting = code_identity.reporting_files(living)
+M07 installed_record | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_study_E_068.py:16 | research.installed_record         record_of, write_record, methods_now (a QA tree's record, made here)
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_study_E_068.py:23 | file_form (deploy/)               the project's file-form check
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_study_E_068.py:44 | STUDY = DEV_ROOT / 'src' / 'reporting' / 'studies' / 'E_068'
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_study_E_068.py:45 | for _folder in (DEV_ROOT, DEV_ROOT / 'deploy', DEV_ROOT / 'tests', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src',
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_study_E_068.py:45 | for _folder in (DEV_ROOT, DEV_ROOT / 'deploy', DEV_ROOT / 'tests', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src',
+M07 installed_record | tests: CODE | a_p_r_i_r_DEV/tests/test_research_study_E_068.py:57 | from research import installed_record                       # noqa: E402
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:22 | if str(TREE_OF_THIS_FILE / 'deploy') not in sys.path:
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:23 | sys.path.insert(0, str(TREE_OF_THIS_FILE / 'deploy'))
+M01 backup | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:29 | from research import backup, code_identity, method_flags, research_job, settings, tree_lock    # noqa: E402
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:29 | from research import backup, code_identity, method_flags, research_job, settings, tree_lock    # noqa: E402
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:29 | from research import backup, code_identity, method_flags, research_job, settings, tree_lock    # noqa: E402
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:34 | TIMES_START = ('set "CLOCK=%ROOT%DB\\system\\db_times.py"\r\nset "BEGAN="\r\nif exist "%CLOCK%" for /f "delims=" %%T in '
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:43 | folders = (tree / 'src', tree / 'src' / 'methods') + ((TREE_OF_THIS_FILE / 'deploy',) if program is dev_command
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:43 | folders = (tree / 'src', tree / 'src' / 'methods') + ((TREE_OF_THIS_FILE / 'deploy',) if program is dev_command
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:140 | (tree / 'src' / '__pycache__').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:141 | (tree / 'src' / '__pycache__' / 'x.pyc').write_bytes(b'cache')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:279 | (tree / 'src' / 'updater').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:280 | (tree / 'src' / 'updater' / 'results_updater.py').write_text('# the updater\n', encoding='ascii')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:291 | fingerprint = read_variant(tree / 'src' / 'methods', 'E_901', name).fingerprint
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:294 | flag = method_flags.read_flag(tree / 'src' / method_flags.INSTALLABLE_NAME)
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:296 | (engine_before, code_identity.updater_fingerprint(tree)))
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:332 | (tree / 'src' / fx.ENGINE_FILE).write_text('# the engine, changed\n', encoding='ascii')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:335 | now = {'fingerprint': read_variant(tree / 'src' / 'methods', 'E_901', 'TOY_A_V1').fingerprint}
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:337 | self.assertEqual(method_flags.installable_state(tree / 'src', dev_tools.infrastructure_fingerprints(tree)),
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:363 | helpers = tree / 'src' / 'methods' / '_shared'
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:366 | (tree / 'src' / 'methods' / 'E_901').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:367 | (tree / 'src' / 'methods' / 'E_901' / 'core_v1.py').write_text('# the family\'s calculation\n', encoding='ascii')
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:416 | ('Make_Installable', 'deploy', 'dev_command.py', dev_command.COMMANDS, 'make_installable'),
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:417 | ('Who_Uses', 'deploy', 'dev_command.py', dev_command.COMMANDS, 'who_uses'),
+S07 deploy | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:418 | ('Make_Release', 'deploy', 'dev_command.py', dev_command.COMMANDS, 'make_release')):
+M10 the clock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:451 | self.assertNotIn('db_times', (TREE_OF_THIS_FILE / f'{name}.bat').read_bytes().decode('ascii'))
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:458 | self.assertEqual(len(code_identity.LAUNCHER_FILES), 12)
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:459 | self.assertIn('Run_Studies.bat', code_identity.LAUNCHER_FILES)
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:460 | self.assertEqual([name for name in code_identity.LAUNCHER_FILES if not name.endswith('.bat')],
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:462 | for name in code_identity.LAUNCHER_FILES:
+M09 code_identity, the part that would leave | tests: CODE | a_p_r_i_r_DEV/tests/test_research_tree_commands.py:467 | self.assertNotIn(removed, code_identity.LAUNCHER_FILES)
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_updater.py:26 | from research import code_identity, research_job, science_identity, tree_lock
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_updater.py:1199 | mock.patch.object(research_command, 'IMPORT_FOLDERS', (TREE_OF_THIS_FILE / 'src',)), \
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_updater.py:1223 | mock.patch.object(research_command, 'IMPORT_FOLDERS', (TREE_OF_THIS_FILE / 'src',)), \
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_updater.py:1510 | (tree / 'src' / 'updater').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_updater.py:1511 | (tree / 'src' / 'updater' / 'results_updater.py').write_text('# the updater\n', encoding='ascii')
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_updater.py:1514 | (tree / 'src' / 'research').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_updater.py:1515 | (tree / 'src' / 'research' / 'updater').mkdir()
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/test_research_updater.py:1516 | (tree / 'src' / 'research' / 'updater' / 'x.py').write_text('# engine code in a folder of that name\n',
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_work_pool.py:19 | from research import settings, work_pool
+M05 tree_lock | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_worker_placement.py:2 | research/tree_lock.py, research/research_job.py, reporting/report_job.py): worker spreading, RAT-154
+M05 tree_lock | tests: WORDS | a_p_r_i_r_DEV/tests/test_research_worker_placement.py:19 | research.processor_layout, research.work_pool, research.tree_lock, research.research_job,
+M05 tree_lock | tests: CODE | a_p_r_i_r_DEV/tests/test_research_worker_placement.py:38 | from research import research_job, tree_lock, work_pool
+M04 settings | tests: CODE | a_p_r_i_r_DEV/tests/test_research_worker_placement.py:39 | from research import settings as settings_module
+S07 deploy | tests: WORDS | a_p_r_i_r_DEV/tests/updater_fixtures.py:5 | invented results only. The helpers it needs are here. They were in deploy/compare_updater_with_frozen.py, the
+P the import path | tests: CODE | a_p_r_i_r_DEV/tests/updater_fixtures.py:32 | NEW_FILE = Path(__file__).resolve().parents[1] / 'src' / 'updater' / 'results_updater.py'
