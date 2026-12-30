@@ -1,0 +1,4 @@
+845 files read; 0 live lines name an old place or name; 18 lines of words do
+
+52 programs and tests find their tree by counting the folders above them; 52 find it
+

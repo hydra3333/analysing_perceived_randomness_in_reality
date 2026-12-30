@@ -1,0 +1,208 @@
+842 files read; 205 live lines name an old place or name; 172 lines of words do
+  Backup.bat:15: a file in its old place; the clock's old name: set "CLOCK=%ROOT%DB\system\db_times.py"
+  DB/AV/av_run.py:48: the clock's old name: import db_times                                                         # noqa: E402
+  DB/AV/av_run.py:50: a module by its old name: from research.settings import SettingsRefused, read_settings            # noqa: E402
+  DB/AV/av_run.py:231: the clock's old name: clock = db_times.Clock()
+  DB/AV/av_run.py:244: the clock's old name: clock = db_times.Clock()
+  DB/system/db_acceptance.py:44: a module by its old name: from research import installed_record, method_flags, research_job, science_identity, windows_text
+  DB/system/db_build.py:78: a module by its old name: from research.settings import SettingsRefused, pc_name              # noqa: E402
+  DB/system/db_build.py:79: a module by its old name: from research.tree_lock import LaunchRefused, enter_tree, tree_lock    # noqa: E402
+  DB/system/db_build.py:80: the clock's old name: import db_times                                                     # noqa: E402
+  DB/system/db_build.py:234: a module by its old name: from research import code_identity, installed_record, research_job, science_identity
+  DB/system/db_build.py:509: the clock's old name: stages, db_folder = db_times.Stages(game_id, STAGES), settings.tree_root / DB_FOLDER
+  DB/system/db_build.py:577: a module by its old name: from research.installed_record import check
+  DB/system/db_build.py:598: the clock's old name: clock = db_times.Clock()
+  DB/system/db_fit.py:47: deploy at the top: '(deploy\\db_definitions.py says what differs).')
+  DB/system/db_movie.py:43: the clock's old name: import db_times                                                         # noqa: E402
+  DB/system/db_movie.py:44: a module by its old name: from research.settings import SettingsRefused, read_settings            # noqa: E402
+  DB/system/db_movie.py:141: the clock's old name: clock = db_times.Clock()
+  DB/system/db_open.py:38: the clock's old name: import db_times                                             # noqa: E402
+  DB/system/db_open.py:99: the clock's old name: clock = db_times.Clock()
+  DB/system/db_python.py:37: the clock's old name: import db_times                                             # noqa: E402
+  DB/system/db_python.py:54: the clock's old name: clock = db_times.Clock()
+  DB/system/db_query.py:59: the clock's old name: import db_times                                             # noqa: E402
+  DB/system/db_query.py:283: the clock's old name: print(f'  statement {statement.number}: {"" if finished else "NOT FINISHED; "}elapsed {db_times.elapsed(seconds)}',
+  DB/system/db_query.py:484: the clock's old name: database, progress, clock = None, Progress(), db_times.Clock()
+  DB/system/db_save.py:55: the clock's old name: import db_times                                             # noqa: E402
+  DB/system/db_save.py:383: the clock's old name: database, path, clock, started = None, None, db_times.Clock(), False
+  DB/system/db_session.py:66: a module by its old name: from research.settings import SettingsRefused, read_settings
+  DB/system/db_status.py:116: a module by its old name: from research.tree_lock import LOCK_NAME, RECORDS_FOLDER
+  Make_Installable.bat:11: deploy at the top: set "TOOL=%ROOT%deploy\dev_command.py"
+  Make_Installable.bat:16: a file in its old place; the clock's old name: set "CLOCK=%ROOT%DB\system\db_times.py"
+  Make_Installable.bat:30: deploy at the top: echo REFUSED: deploy\dev_command.py beside this launcher is missing. The software of this tree is not whole: install the
+  Make_Release.bat:10: deploy at the top: set "TOOL=%ROOT%deploy\dev_command.py"
+  Make_Release.bat:15: a file in its old place; the clock's old name: set "CLOCK=%ROOT%DB\system\db_times.py"
+  Make_Release.bat:29: deploy at the top: echo REFUSED: deploy\dev_command.py beside this launcher is missing. The software of this tree is not whole: install the
+  Reinstate_Method.bat:15: a file in its old place; the clock's old name: set "CLOCK=%ROOT%DB\system\db_times.py"
+  Retire_Method.bat:15: a file in its old place; the clock's old name: set "CLOCK=%ROOT%DB\system\db_times.py"
+  Run_Reports.bat:15: a file in its old place; the clock's old name: set "CLOCK=%ROOT%DB\system\db_times.py"
+  Run_Research.bat:23: a file in its old place; the clock's old name: set "CLOCK=%ROOT%DB\system\db_times.py"
+  Run_Results_Updater.bat:15: a file in its old place; the clock's old name: set "CLOCK=%ROOT%DB\system\db_times.py"
+  Run_Studies.bat:16: a file in its old place; the clock's old name: set "CLOCK=%ROOT%DB\system\db_times.py"
+  Who_Uses.bat:9: deploy at the top: set "TOOL=%ROOT%deploy\dev_command.py"
+  Who_Uses.bat:14: a file in its old place; the clock's old name: set "CLOCK=%ROOT%DB\system\db_times.py"
+  Who_Uses.bat:28: deploy at the top: echo REFUSED: deploy\dev_command.py beside this launcher is missing. The software of this tree is not whole: install the
+  deploy/compare_science_with_backup.py:80: deploy at the top: IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT / 'deploy')
+  deploy/compare_science_with_backup.py:583: a module by its old name: from research.settings import SETTINGS_FILE_NAME, role_of_text
+  deploy/compare_science_with_backup.py:615: a module by its old name: from research.settings import pc_name
+  deploy/compare_science_with_backup.py:618: a module by its old name: from research.settings import SettingsRefused
+  deploy/compare_science_with_backup.py:619: a module by its old name: from research.tree_lock import LOCK_NAME, RECORDS_FOLDER, LaunchRefused, enter_tree
+  deploy/compare_science_with_backup.py:710: deploy at the top: print('Usage, in DEV\'s folder: .venv\\Scripts\\python.exe -I -B deploy\\compare_science_with_backup.py '
+  deploy/db_definitions.py:373: deploy at the top: 'deploy/db_definitions.py.')
+  deploy/db_documents.py:428: deploy at the top: fill(f'Definition version {model.version}. Made by DEV\'s tool `deploy/db_documents.py` from '
+  deploy/db_documents.py:624: deploy at the top: f'`deploy/db_documents.py` from `system/definition_{model.game}.sql` and '
+  deploy/dev_command.py:33: deploy at the top: IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT / 'deploy', TREE_ROOT)
+  deploy/dev_command.py:51: a module by its old name: from research.settings import SettingsRefused
+  deploy/dev_command.py:52: a module by its old name: from research.tree_lock import LaunchRefused, enter_tree
+  deploy/dev_tools.py:41: a module by its old name: from research.tree_lock import tree_lock
+  deploy/release_tools.py:50: a module by its old name: from research import method_flags, package_list
+  deploy/release_tools.py:51: a module by its old name: from research.settings import PC_PATTERN, inside, pc_name
+  deploy/release_tools.py:52: a module by its old name: from research.tree_lock import LaunchRefused, tree_lock
+  installer/copying.py:76: a module by its old name; a short name of a folder: from research import backup as backups
+  installer/copying.py:77: a module by its old name: from research import code_identity, installed_record, package_list
+  installer/copying.py:79: a module by its old name: from research.backup_exclude import LIST_NAME as EXCLUDE_LIST_NAME
+  installer/copying.py:80: a module by its old name: from research.settings import SETTINGS_FILE_NAME, role_of_text
+  installer/copying.py:81: a module by its old name: from research.tree_lock import LOCK_NAME, RECORDS_FOLDER, LaunchRefused, tree_lock
+  installer/copying.py:579: a module by its old name: from research.settings import SettingsRefused, read_settings
+  installer/db_delivery.py:48: a module by its old name: from research.db_record import OWNER, PROJECT, RECORD_FORM, files_problem, key_of, read_record, record_problem
+  installer/layout.py:36: a module by its old name: from research import code_identity, db_record
+  installer/layout.py:56: what left code_identity: ROOT_FILES = code_identity.LAUNCHER_FILES + ('OPERATIONS_MANUAL.md', 'REPORT_SETTINGS.example.ini',
+  installer/receiver.py:59: a module by its old name; a short name of a folder: from research import backup as backups
+  installer/receiver.py:60: a module by its old name: from research import installed_record, package_list
+  installer/receiver.py:61: a module by its old name: from research.backup_exclude import LIST_NAME as EXCLUDE_LIST_NAME
+  installer/receiver.py:63: a module by its old name: from research.settings import ROLES, SETTINGS_FILE_NAME, SettingsRefused, read_settings
+  installer/receiver.py:64: a module by its old name: from research.tree_lock import EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_FOLDER, LaunchRefused, tree_lock
+  installer/release_check.py:44: a module by its old name: from research.settings import inside
+  installer/start_programs.py:145: the clock's old name: if STAGE_TWO in arguments or not (folder / 'db_times.py').is_file():
+  installer/start_programs.py:148: the clock's old name: import db_times
+  installer/start_programs.py:149: the clock's old name: with db_times.shown(name):
+  src/reporting/report_job.py:82: a module by its old name: from research.settings import SettingsRefused
+  src/reporting/report_job.py:83: a module by its old name: from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
+  src/reporting/studies/E_068/study_e68.py:65: a module by its old name: from research.installed_record import SoftwareDiffers, check as check_installed   # noqa: E402
+  src/reporting/studies/E_068/study_e68.py:68: a module by its old name: from research.settings import SettingsRefused                            # noqa: E402
+  src/reporting/studies/E_068/study_e68.py:69: a module by its old name: from research.tree_lock import LaunchRefused, check_real_folder, enter_tree, tree_lock    # noqa: E402
+  src/research/backup.py:35: a module by its old name: from research.backup_exclude import DATABASE_ENDING, DB_FOLDER, MEGABYTE, Selection, select, size_of
+  src/research/backup.py:36: a module by its old name: from research.settings import ENVIRONMENT_FOLDER, PC_PATTERN, TreeSettings, pc_name
+  src/research/backup.py:37: a module by its old name: from research.tree_lock import LOCK_NAME, RECORDS_FOLDER
+  src/research/backup_exclude.py:44: a module by its old name: from research.db_record import OWNER, PROJECT, RECORD, key_of, read_record
+  src/research/installed_record.py:57: what left code_identity: 'launchers': code_identity.launchers_fingerprint(tree_root)}
+  src/research/method_status.py:45: a module by its old name; a short name of a folder: from research import backup as backups
+  src/research/method_status.py:48: a module by its old name: from research.tree_lock import LaunchRefused, tree_lock
+  src/research/research_job.py:74: a module by its old name; a short name of a folder: from research import backup as backups
+  src/research/research_job.py:84: a module by its old name: from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
+  src/research/research_job.py:88: a module by its old name: from research.settings import SettingsRefused, TreeSettings, pc_name
+  src/research/tree_lock.py:56: a module by its old name: from research.settings import TreeSettings, read_settings
+  src/research_command.py:85: a module by its old name: from research.installed_record import check
+  src/research_command.py:100: a module by its old name: from research.package_list import LIST_FILE_NAME, ListUnreadable, differences, read_list
+  src/research_command.py:150: a module by its old name: from research.settings import SettingsRefused
+  src/research_command.py:151: a module by its old name: from research.tree_lock import LaunchRefused, enter_tree
+  src/research_command.py:164: a module by its old name: from research.tree_lock import EXIT_LOCK_KEPT, tree_lock
+  src/research_command.py:226: a module by its old name: from research.backup import BackupFailed, backup_with_words
+  src/research_command.py:227: a module by its old name: from research.tree_lock import LaunchRefused, tree_lock
+  src/research_command.py:250: a module by its old name: from research.tree_lock import LaunchRefused, tree_lock
+  tests/research_fixtures.py:187: a module by its old name: from research.settings import pc_name
+  tests/test_research_backup_exclude.py:31: a module by its old name: from research import backup, backup_exclude, code_identity, method_status, settings             # noqa: E402
+  tests/test_research_command_start.py:22: a module by its old name: from research import package_list                           # noqa: E402
+  tests/test_research_compare_science.py:19: deploy at the top: sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'deploy')]
+  tests/test_research_compare_science.py:21: a module by its old name: from research import backup, method_flags, research_job, science_identity     # noqa: E402
+  tests/test_research_compare_science.py:22: a module by its old name: from research.settings import read_settings                 # noqa: E402
+  tests/test_research_compare_science.py:251: a module by its old name: from research.settings import pc_name
+  tests/test_research_db_build.py:49: the clock's old name: import db_times                                             # noqa: E402
+  tests/test_research_db_build.py:54: a module by its old name: from research import installed_record, research_job, science_identity     # noqa: E402
+  tests/test_research_db_build.py:55: a module by its old name: from research.tree_lock import tree_lock                    # noqa: E402
+  tests/test_research_db_build.py:67: a file in its old place; the clock's old name: 'DB/system/db_times.py', 'tests/test_research_db_build.py')
+  tests/test_research_db_build.py:746: the clock's old name: with mock.patch.object(db_writer, 'STEPS_BETWEEN_WORDS', 50), mock.patch.object(db_times, 'QUIET_SECONDS', 0):
+  tests/test_research_db_build.py:754: the clock's old name: with mock.patch.object(db_times, 'QUIET_SECONDS', 0):
+  tests/test_research_db_definitions.py:510: deploy at the top: paths += ['deploy/db_definitions.py', 'deploy/file_form.py', 'tests/test_research_db_definitions.py']
+  tests/test_research_db_definitions.py:517: deploy at the top: if path != 'deploy/file_form.py':                # the checker's own long lines are older than this slice
+  tests/test_research_db_definitions.py:523: deploy at the top: for path in ('DB/system/db_report_fields.py', 'DB/system/db_dictionary.py', 'deploy/db_definitions.py'):
+  tests/test_research_db_delivery.py:27: a module by its old name: from research import backup, db_record, installed_record, method_flags, settings             # noqa: E402
+  tests/test_research_db_documents.py:60: deploy at the top: self.assertEqual(db_documents.differences(game), [], 'run deploy\\db_documents.py WRITE and commit the documents')
+  tests/test_research_db_documents.py:299: deploy at the top: files = [f'DB/{name}' for name in MADE + [GUIDE]] + ['deploy/db_documents.py', 'tests/test_research_db_documents.py']
+  tests/test_research_db_lists.py:24: deploy at the top: if str(REPOSITORY_ROOT / 'deploy') not in sys.path:
+  tests/test_research_db_lists.py:25: deploy at the top: sys.path.insert(0, str(REPOSITORY_ROOT / 'deploy'))
+  tests/test_research_db_lists.py:423: deploy at the top: paths = ['deploy/db_lists.py', 'tests/test_research_db_lists.py']
+  tests/test_research_db_lists.py:426: deploy at the top: source = (REPOSITORY_ROOT / 'deploy' / 'db_lists.py').read_bytes().decode('utf-8')
+  tests/test_research_db_query.py:37: the clock's old name: import db_times                                             # noqa: E402
+  tests/test_research_db_query.py:74: the clock's old name: self.assertEqual(db_times.elapsed(seconds), words)
+  tests/test_research_db_query.py:77: the clock's old name: with mock.patch.object(db_times.time, 'monotonic', side_effect=[100.0, 162.5]), mock.patch.object(
+  tests/test_research_db_query.py:78: the clock's old name: db_times, 'date_and_time', side_effect=['2026-12-25 10:00:00.000', '2026-12-25 09:00:00.000']):
+  tests/test_research_db_query.py:79: the clock's old name: self.assertEqual(db_times.Clock().words(), 'Started 2026-12-25 10:00:00.000; ended 2026-12-25 '
+  tests/test_research_db_query.py:81: the clock's old name: self.assertRegex(db_times.date_and_time(), r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}$')
+  tests/test_research_db_query.py:86: the clock's old name: done = subprocess.run([sys.executable, '-I', '-B', db_times.__file__, *words], capture_output=True,
+  tests/test_research_db_query.py:95: the clock's old name: with mock.patch.object(db_times, 'date_and_time', return_value='2026-12-26 00:01:00.500'), \
+  tests/test_research_db_query.py:97: the clock's old name: db_times.main(['END', 'Run_Research', '2026-12-25 22:59:59.750'])
+  tests/test_research_db_session.py:37: a module by its old name: from research.settings import read_settings                 # noqa: E402
+  tests/test_research_environment_scripts.py:19: a module by its old name: from research import package_list                           # noqa: E402  (after the path line above)
+  tests/test_research_file_form.py:22: deploy at the top: if str(REPOSITORY_ROOT / 'deploy') not in sys.path:
+  tests/test_research_file_form.py:23: deploy at the top: sys.path.insert(0, str(REPOSITORY_ROOT / 'deploy'))
+  tests/test_research_file_form.py:28: a module by its old name: from research import method_flags, tree_lock               # noqa: E402
+  tests/test_research_file_form_utf8.py:30: deploy at the top: if str(REPOSITORY_ROOT / 'deploy') not in sys.path:
+  tests/test_research_file_form_utf8.py:31: deploy at the top: sys.path.insert(0, str(REPOSITORY_ROOT / 'deploy'))
+  tests/test_research_file_form_utf8.py:37: a module by its old name: from research import method_flags, reader, settings, tree_lock, variant_lists  # noqa: E402
+  tests/test_research_game_definitions.py:25: deploy at the top: if str(TREE_OF_THIS_FILE / 'deploy') not in sys.path:
+  tests/test_research_game_definitions.py:26: deploy at the top: sys.path.insert(0, str(TREE_OF_THIS_FILE / 'deploy'))
+  tests/test_research_game_definitions.py:366: a module by its old name: 'import research.settings, research.tree_lock, research.backup; '
+  tests/test_research_identity.py:16: a module by its old name: from research import code_identity, method_flags, settings, variant_folders
+  tests/test_research_installed_record.py:14: a module by its old name: from research import code_identity, installed_record
+  tests/test_research_installed_record.py:23: what left code_identity: for name in code_identity.LAUNCHER_FILES + ('OPERATIONS_MANUAL.md',):
+  tests/test_research_job.py:25: a module by its old name: from research import code_identity, method_flags, research_job, science_identity, tree_lock
+  tests/test_research_job_under_lock.py:20: a module by its old name: from research import tree_lock                              # noqa: E402
+  tests/test_research_job_workers.py:29: a module by its old name: from research import forecast_engine, research_job, tree_lock, work_pool
+  tests/test_research_method_E_011_E_033.py:27: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+  tests/test_research_method_E_012.py:34: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_013_E_035_E_072.py:25: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+  tests/test_research_method_E_022.py:32: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_027.py:23: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+  tests/test_research_method_E_028.py:37: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_029.py:40: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_030.py:42: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_031.py:40: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_037.py:24: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+  tests/test_research_method_E_040.py:29: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+  tests/test_research_method_E_041.py:33: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_045.py:25: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_046.py:34: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_048.py:34: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_056.py:32: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+  tests/test_research_method_E_057.py:39: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_058_E_059.py:29: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_061.py:36: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_method_E_073.py:31: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+  tests/test_research_method_E_074.py:30: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+  tests/test_research_method_E_075.py:32: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+  tests/test_research_method_E_076.py:32: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+  tests/test_research_method_E_077.py:34: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+  tests/test_research_method_status.py:34: a module by its old name: from research.tree_lock import LOCK_NAME, RECORDS_FOLDER, enter_tree
+  tests/test_research_method_template.py:42: deploy at the top: for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+  tests/test_research_processor_layout.py:20: a module by its old name: from research import settings, tree_lock
+  tests/test_research_release.py:30: deploy at the top: for folder in (TREE_OF_THIS_FILE / 'deploy', TREE_OF_THIS_FILE):
+  tests/test_research_release.py:37: a module by its old name: from research import backup, installed_record, method_flags, package_list, settings   # noqa: E402
+  tests/test_research_release.py:38: a module by its old name: from research.backup_exclude import MEGABYTE                # noqa: E402
+  tests/test_research_release.py:89: installer at the top of a tree: shutil.copytree(TREE_OF_THIS_FILE / 'installer', dev / 'installer',
+  tests/test_research_release.py:521: the clock's old name: times = self.root / 'a release' / 'tree' / 'DB' / 'system' / 'db_times.py'
+  tests/test_research_release.py:527: the clock's old name: shutil.copyfile(TREE_OF_THIS_FILE / 'DB' / 'system' / 'db_times.py', times)
+  tests/test_research_release.py:534: the clock's old name: sys.modules.pop('db_times', None)
+  tests/test_research_release.py:536: installer at the top of a tree: text = (TREE_OF_THIS_FILE / 'installer' / 'start' / f'{name}.py').read_text(encoding='ascii')
+  tests/test_research_release.py:1156: installer at the top of a tree: shutil.copytree(TREE_OF_THIS_FILE / 'installer', dev / 'installer',
+  tests/test_research_release.py:1268: installer at the top of a tree: pairs = [TREE_OF_THIS_FILE / 'installer' / 'start' / name for name in layout.START_PROGRAMS]
+  tests/test_research_report_workers.py:29: a module by its old name: from research import research_job, tree_lock, work_pool
+  tests/test_research_study_E_068.py:45: deploy at the top: for _folder in (DEV_ROOT, DEV_ROOT / 'deploy', DEV_ROOT / 'tests', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src',
+  tests/test_research_study_E_068.py:57: a module by its old name: from research import installed_record                       # noqa: E402
+  tests/test_research_tree_commands.py:22: deploy at the top: if str(TREE_OF_THIS_FILE / 'deploy') not in sys.path:
+  tests/test_research_tree_commands.py:23: deploy at the top: sys.path.insert(0, str(TREE_OF_THIS_FILE / 'deploy'))
+  tests/test_research_tree_commands.py:29: a module by its old name: from research import backup, code_identity, method_flags, research_job, settings, tree_lock    # noqa: E402
+  tests/test_research_tree_commands.py:34: a file in its old place; the clock's old name: TIMES_START = ('set "CLOCK=%ROOT%DB\\system\\db_times.py"\r\nset "BEGAN="\r\nif exist "%CLOCK%" for /f "delims=" %%T in 
+  tests/test_research_tree_commands.py:43: deploy at the top: folders = (tree / 'src', tree / 'src' / 'methods') + ((TREE_OF_THIS_FILE / 'deploy',) if program is dev_command
+  tests/test_research_tree_commands.py:451: the clock's old name: self.assertNotIn('db_times', (TREE_OF_THIS_FILE / f'{name}.bat').read_bytes().decode('ascii'))
+  tests/test_research_tree_commands.py:458: what left code_identity: self.assertEqual(len(code_identity.LAUNCHER_FILES), 12)
+  tests/test_research_tree_commands.py:459: what left code_identity: self.assertIn('Run_Studies.bat', code_identity.LAUNCHER_FILES)
+  tests/test_research_tree_commands.py:460: what left code_identity: self.assertEqual([name for name in code_identity.LAUNCHER_FILES if not name.endswith('.bat')],
+  tests/test_research_tree_commands.py:462: what left code_identity: for name in code_identity.LAUNCHER_FILES:
+  tests/test_research_tree_commands.py:467: what left code_identity: self.assertNotIn(removed, code_identity.LAUNCHER_FILES)
+  tests/test_research_updater.py:26: a module by its old name: from research import code_identity, research_job, science_identity, tree_lock
+  tests/test_research_work_pool.py:19: a module by its old name: from research import settings, work_pool
+  tests/test_research_worker_placement.py:38: a module by its old name: from research import research_job, tree_lock, work_pool
+  tests/test_research_worker_placement.py:39: a module by its old name: from research import settings as settings_module
+52 programs and tests find their tree by counting the folders above them; 52 find it
+

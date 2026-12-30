@@ -34815,3 +34815,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Asked of the owner:** his word for a throwaway trial of the move in the cloud, nothing of it committed to DEV.
   Nothing else is approved or asked.
 - Next numbers: EX_334 (Claude's); entry 1600; RAT-202; task T056.
+
+## 1600. INFRASTRUCTURE AND RESEARCH: THE TRIAL, THE REVIEWER'S TURN 5 AND THE ONE PAPER (30 December 2026)
+
+- **THE OWNER'S WORD FOR THE TRIAL (30 December 2026, 20:23):** "yes please", to the question whether Claude may run
+  the throwaway trial of the move in the cloud. Made on a copy; nothing of it is in DEV or on his PC.
+- **THE REVIEWER'S TURN 5 (`82befeb6`),** relayed by the owner at 20:49: he agrees with the folders; five findings
+  (J5-1 to J5-5); he recommends that Claude write the one paper; R-064 stays paused, no pull and no helper 1.
+- **WHAT THE TRIAL SHOWED** (`exchange/CLAUDE_WEB_TOOLS/infra_trial/`, scripts and printed output): today's released
+  software (`db9820c4`) and the moved software, each by its own commands on invented trees, 69 of 69 checks pass; the
+  project's own proof says SAME on six real variants and two games of invented draws; 205 live lines used an old place
+  or name before the move and none after; of 958 tests in the 35 files that use what moved, 5 fail, each only for a
+  line the script made too long. On Linux only; no BAT was run.
+- **J5-1 IS REAL:** today's copier would take a backup of the new layout, say COPY COMPLETED and leave a tree that
+  cannot start. Cured in the trial: the installed record's "launchers" fingerprint also covers the files of
+  `infrastructure\shared` and `infrastructure\backup`, so today's copier refuses it and changes nothing. The extra
+  line in the record that turn 4 proposed is not needed.
+- **A FAULT IN WHAT BOTH AIs HAD AGREED, found by the trial:** with the short import names a file of the owner's
+  called `backup.py` or `shared.py` beside a script he runs with `DB_PYTHON.bat` would be hidden by the project's. The
+  names are written in full instead (`infrastructure.shared.settings`).
+- **THE ONE PAPER,** `exchange/Claude_Infrastructure_And_Research_Plan_v0_1_20261230.md`: with the reviewer first,
+  then for the owner's decision; its section 3 lists each difference from what he decided. Nothing is approved. R-064
+  stays paused.
+- Next numbers: EX_334 (Claude's); entry 1601; RAT-202; task T056.

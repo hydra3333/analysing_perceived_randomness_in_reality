@@ -1,0 +1,101 @@
+A: today's DEV, its own backup, a pull that brings the move, its job, and the SAME proof
+  PASS  today's DEV runs its job
+  PASS  it makes its backup
+  SEEN: left behind by the pull (Python's own caches, which Git does not touch): installer/__pycache__
+  PASS  after the pull its job runs
+  PASS  it calculated everything again once
+  PASS  the project's own proof says SAME
+  OZLOTTO: OV-1 series over all: 1 lists, 160 lines in the backup and 160 in the tree; allowed differences used: none; missing 0, unexpected 0, changed 0 | RESULT: SAME: the methods, each one's establishment and retirement, and every forecast, score and OV-1 line of the tree are the same as in the backup, but for the allowed differences listed above.
+  POWERBALL: forecasts of each method compared: {'E_001/FULL_HISTORY_RAW_COUNTS_V1': 161, 'E_012/REGIME_W1_P3_V1': 110, 'E_012/REGIME_W8_P3_V1': 110, 'E_029/FIRST_OUT_V1': 110, 'E_061/DBB_LABEL_RING_K1_V1': 58, 'E_061/DBB_LABEL_RING_K3_V1': 58, 'E_901/TOY_A_V1': 159, 'E_901/TOY_B_V1': 159}
+  OZLOTTO: forecasts of each method compared: {'E_001/FULL_HISTORY_RAW_COUNTS_V1': 161, 'E_012/REGIME_W1_P3_V1': 110, 'E_012/REGIME_W8_P3_V1': 110, 'E_029/FIRST_OUT_V1': 110, 'E_061/DBB_LABEL_RING_K1_V1': 58, 'E_061/DBB_LABEL_RING_K3_V1': 58, 'E_901/TOY_A_V1': 159, 'E_901/TOY_B_V1': 159}
+SETTING UP: today's software makes its release, a QA, a PROD with work, and the PROD's backup
+  PASS  today's QA runs its job
+  PASS  today's PROD runs its job
+  PASS  today's PROD makes a backup
+  (12 files of results)
+MAKING: the moved software makes its releases
+  PASS  the release holds shared and backup in its tree, the installer at its top, and no deploy
+  PASS  Install_Release --check passes it
+B: today's QA, the new release with DB
+  PASS  --show plans it and changes nothing
+  PASS  it installs and its job completes
+  PASS  the tree has the new layout, nothing old left
+  PASS  its record keeps the same form, the same four parts and nothing more
+  PASS  every forecast and score is the same, its time of making apart
+  PASS  its DB programs start
+  PASS  the next job finds nothing to calculate again
+C: today's QA, the new release without DB
+  PASS  it installs and its job completes
+  PASS  the plan said beforehand that its DB programs may not start
+  SEEN: its old DB programs do not start: ModuleNotFoundError: No module named 'research.settings'
+  PASS  the release with DB then puts it right
+D: an empty folder, the new release
+  PASS  it has the new layout
+  PASS  its job runs, with the same forecasts and scores as today's software made
+E: a QA of the new layout, the software and data of today's PROD, from its old backup
+  PASS  (first it is given the new layout)
+  PASS  without --older it is refused, and nothing changes
+  PASS  with --older the copy completes and its job runs
+  PASS  the tree goes back whole to the old layout
+  PASS  its results are the PROD's
+  PASS  its DB programs start
+  PASS  the new release then brings it forward again
+F: a PROD of the new layout; its backup into a QA of the old
+  PASS  PROD is brought forward
+  PASS  it makes a backup
+  PASS  the backup holds the two folders
+  PASS  its software goes into an old QA, whose job runs
+  PASS  and both software and data into a QA of the new
+  PASS  and both into an empty PROD folder, through its pause
+J: today's OWN copier (from its unpacked release) given the backup of a PROD of the new layout (the reviewer's J5-1)
+  PASS  software : refused, and not a file of the tree changed
+  PASS  software --older: refused, and not a file of the tree changed
+  PASS  both : refused, and not a file of the tree changed
+  PASS  both --older: refused, and not a file of the tree changed
+  PASS  today's copier still takes today's own backup
+   and the new copier given a new backup that is damaged
+  PASS  without_both_folders: refused, nothing changed
+  PASS  without_one_folder: refused, nothing changed
+  PASS  one_file_changed: refused, nothing changed
+  PASS  one_file_missing: refused, nothing changed
+  PASS  without the cure (the launchers' fingerprint as it is today) today's copier says COPY COMPLETED and the tree cannot start: J5-1 is real
+G: a DEV of the new layout, the data of today's PROD from its old backup
+  PASS  the copy completes and its job runs
+  PASS  its results are the PROD's
+H: an install, and a copy, that stop half way
+  PASS  an install stopped after 0 files keeps the lock, its job does not run (a trace), and the same command finishes it
+  PASS  an install stopped after 3 files keeps the lock, its job does not run (a trace), and the same command finishes it
+  PASS  an install stopped after 10 files keeps the lock, its job does not run (a trace), and the same command finishes it
+  PASS  an install stopped after 20 files keeps the lock, its job does not run (plain words), and the same command finishes it
+  PASS  an install stopped after 26 files keeps the lock, its job does not run (plain words), and the same command finishes it
+  SEEN: a copy stopped at the one moment when src is gone: the lock is kept; the same command then ends with 2: REFUSED: /k0_QA is neither an empty folder, nor a fresh folder paused for its environment, nor an established QA tree (it holds .venv, BACKUP_EXCLUDE.example.ini, Backup.bat, DB, ENVIRONMENT.example.ini, ENVIRONMENT.ini...). Nothing was changed. Choose an empty folder whose name ends in its role, or the tree itself.
+  PASS  a copy of an old backup stopped after 1 files keeps the lock, the job does not run (plain words), and the same command finishes it
+  PASS  a copy of an old backup stopped after 20 files keeps the lock, the job does not run (plain words), and the same command finishes it
+  PASS  a copy of an old backup stopped after 40 files keeps the lock, the job does not run (plain words), and the same command finishes it
+  PASS  a copy of an old backup stopped after 70 files keeps the lock, the job does not run (plain words), and the same command finishes it
+I: an older release on a tree of the new layout
+  PASS  today's own installer refuses, without --older
+  SEEN: with --older it ends with 0; the tree has shared\\settings left and src\\research\\settings.py
+  PASS  its job runs
+  SEEN: it now has the old software, and the two folders lie there unused
+  PASS  the new release brings it forward again
+THE TWO FINGERPRINTS
+  PASS  a change in infrastructure\shared: DEV calculates nothing again
+  PASS  the same change in a QA stops it
+  PASS  so does a file added there
+  PASS  so does a file missing there
+  SEEN: with a file missing its words are: STOP: THE INSTALLED SOFTWARE DIFFERS FROM ITS RECORD (/tmp/w/rig/d_QA/records/INSTALLED.json): the launchers, or the files of infrastructure\shared or infrastructure\backup, differ from the record. No
+  PASS  until a release of it is installed
+  PASS  a change in the engine: DEV calculates everything again, with the same results
+A LATER RELEASE THAT CHANGES INFRASTRUCTURE ALONE, AND DROPS A FILE OF IT
+  PASS  a file more arrives
+  PASS  and a file less goes, and nothing is calculated again
+A FILE OF THE OWNER'S WITH THE NAME OF ONE OF THE FOLDERS
+  PASS  his script beside his own shared.py, run by DB_PYTHON, gets his own and the helper too
+  PASS  his script beside his own backup.py, run by DB_PYTHON, gets his own and the helper too
+
+69 of 69 checks PASS
+
+real	4m2.395s
+user	3m40.953s
+sys	0m8.602s

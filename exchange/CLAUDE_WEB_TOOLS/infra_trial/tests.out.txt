@@ -1,0 +1,42 @@
+The tests of the parts that moved or use what moved, on the throwaway copy (Linux, 30 December 2026, 21:10 to 21:21).
+The five failures are one each, and the same one: lines the moving script made too long for the project's form
+(DB/system/db_software.py, db_report_fields.py, db_query.py, DB/DB_README.md, tests/test_research_db_examples.py).
+The method tests were loaded only (24 files, 627 tests, none failed to load). DEV's whole suite was not run.
+
+av_database: Ran 35 tests in 183.415s OK
+av_rules: Ran 15 tests in 1.270s OK
+av_walk: Ran 19 tests in 15.902s OK
+research_backup_exclude: Ran 29 tests in 8.118s OK
+research_command_start: Ran 5 tests in 0.095s OK
+research_compare_science: Ran 63 tests in 28.947s OK
+research_db_build: Ran 44 tests in 22.088s FAILED (failures=1)
+research_db_definitions: Ran 27 tests in 0.671s FAILED (failures=1)
+research_db_delivery: Ran 44 tests in 17.675s OK
+research_db_documents: Ran 19 tests in 4.005s FAILED (failures=1)
+research_db_examples: Ran 6 tests in 6.388s FAILED (failures=1)
+research_db_lists: Ran 33 tests in 0.048s OK
+research_db_movie: Ran 7 tests in 0.664s OK
+research_db_open: Ran 8 tests in 1.068s OK (skipped=1)
+research_db_query: Ran 36 tests in 5.026s FAILED (failures=1)
+research_db_save: Ran 19 tests in 3.320s OK
+research_db_session: Ran 26 tests in 3.311s OK (skipped=1)
+research_environment_scripts: Ran 7 tests in 0.003s OK
+research_file_form: Ran 13 tests in 2.950s OK
+research_file_form_utf8: Ran 19 tests in 0.765s OK
+research_game_definitions: Ran 14 tests in 0.843s OK
+research_identity: Ran 25 tests in 0.078s OK
+research_installed_record: Ran 5 tests in 0.061s OK
+research_job: Ran 42 tests in 53.736s OK
+research_job_under_lock: Ran 5 tests in 2.095s OK
+research_job_workers: Ran 27 tests in 46.375s OK (skipped=1)
+research_method_status: Ran 23 tests in 0.283s OK (skipped=1)
+research_processor_layout: Ran 27 tests in 0.071s OK
+research_release: Ran 69 tests in 20.207s OK
+research_report_workers: Ran 14 tests in 67.749s OK (skipped=1)
+research_study_E_068: Ran 76 tests in 96.998s OK
+research_tree_commands: Ran 24 tests in 3.670s OK
+research_updater: Ran 61 tests in 43.526s OK
+research_work_pool: Ran 43 tests in 20.726s OK
+research_worker_placement: Ran 29 tests in 37.479s OK (skipped=2)
+
+35 files, 958 tests, 953 pass or are skipped as before, 5 fail
