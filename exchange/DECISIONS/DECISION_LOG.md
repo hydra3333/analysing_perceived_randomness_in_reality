@@ -34838,3 +34838,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   then for the owner's decision; its section 3 lists each difference from what he decided. Nothing is approved. R-064
   stays paused.
 - Next numbers: EX_334 (Claude's); entry 1601; RAT-202; task T056.
+
+## 1601. H-1 v150 IN FORCE (30 December 2026)
+
+- **H-1 v150** (`doc/HANDOVER/Claude_Primary_Handover_H1_v150.md` and its blurb) is H-1 v149 with a new section 6ZV,
+  entries 1586 to 1600: R-064 built and paused, the owner's grouping, the trial of the move, the one plan paper, and the
+  two holds (no pull of DEV, no helper 1). Ratified as committed (RAT-153). Made by
+  `exchange/CLAUDE_WEB_TOOLS/h1v150/make_h1_v150.py`.
+- Next numbers: EX_334 (Claude's); entry 1602; RAT-202; task T056.
