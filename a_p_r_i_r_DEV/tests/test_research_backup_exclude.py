@@ -203,6 +203,13 @@ class WhatTheListLeavesOut(ExcludeCase):
                         json.dumps({**whole, 'owner': {**section, 'files': {'x.sql': 'short'}}}),
                         json.dumps({**whole, 'owner': {**section, 'files': {'x.sql': None}}}),
                         json.dumps({**whole, 'owner': {**section, 'files': {'a//x.sql': 'a' * 64}}}),
+                        json.dumps({**whole, 'owner': {**section, 'files': {'mywork\\two.csv': 'b' * 64}}}),
+                        json.dumps({**whole, 'owner': {name: value for name, value in whole['owner'].items() if name != 'release'}}),
+                        json.dumps({**whole, 'owner': {**whole['owner'], 'release': {'name': 'R', 'time': 7}}}),
+                        json.dumps({**whole, 'owner': {**whole['owner'], 'copied_from_backup': None}}),
+                        json.dumps({**whole, 'owner': {**whole['owner'], 'more': 1}}),
+                        json.dumps({**whole, 'project': {**project, 'fingerprint': 'short'}}),
+                        json.dumps({**whole, 'project': {name: value for name, value in project.items() if name != 'fingerprint'}}),
                         json.dumps(whole)[:-1] + ', "owner": ' + json.dumps(section) + '}'):
             record.write_text(damaged, encoding='ascii')
             self.assertIsNotNone(db_delivery.read_record(self.tree)[1], damaged)

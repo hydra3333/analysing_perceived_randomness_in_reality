@@ -59,7 +59,10 @@ COMPANION_ENDINGS = ('-journal', '-wal', '-shm')
 # What an install or a copy brought into DB, as installer/db_delivery.py records it (a test holds the two together).
 INSTALLED_RECORD = Path('records') / 'INSTALLED_DB.json'
 RECORD_FORM, RECORD_KEYS = 'INSTALLED-DB-1', {'format', 'project', 'owner'}
+SECTION_KEYS = {'release', 'copied_from_backup', 'files'}                   # and 'fingerprint' in the project's
 SHA256_FORM = re.compile(r'[0-9a-f]{64}')
+# What no path in the record holds: a character that Windows does not allow in a name, the backslash among them.
+NOT_IN_A_PATH = re.compile(r'[<>:"|?*\\\x00-\x1f]')
 # The two install lists, which lie at the top of DB (deploy/db_lists.py). What is not committed of them is nowhere else.
 ALWAYS_IN = ('db/db_install_project.ini', 'db/db_install_owner.ini')
 MEGABYTE = 1024 ** 2
@@ -177,21 +180,36 @@ def each_name_once(pairs: list) -> dict:
     return dict(pairs)
 
 
+def section_is_sound(section: dict, is_project: bool) -> bool:
+    """Whether a section of the record is as installer/db_delivery.py writes it. What is no section at all may raise
+    TypeError, KeyError or AttributeError instead."""
+    release = section['release']
+    texts = [section['copied_from_backup'], release['name'], release['time']]
+    return (set(section) == SECTION_KEYS | ({'fingerprint'} if is_project else set())
+            and set(release) == {'name', 'time'} and all(type(text) is str for text in texts)
+            and (not is_project or SHA256_FORM.fullmatch(section['fingerprint']) is not None)
+            and all(SHA256_FORM.fullmatch(digest) and not NOT_IN_A_PATH.search(path)
+                    and not any(part in ('', '.', '..') for part in path.split('/'))
+                    for path, digest in section['files'].items()))
+
+
 def installed_files(tree_root: Path) -> set | None:
     """What the tree's record says an install or a copy brought into DB, as paths from the tree's folder in small
     letters, for example {'db/db_build.bat'}; an empty set if there is no record (a copy then brings nothing of DB);
-    None if the record is there and cannot be made out: its files must be named as installer/db_delivery.py writes them,
-    or a damaged record could pass for one that names nothing."""
+    None if the record is there and cannot be made out: it must be as installer/db_delivery.py writes it, or a damaged
+    one could pass for one that names less."""
     try:
         record = json.loads((Path(tree_root) / INSTALLED_RECORD).read_bytes(), object_pairs_hook=each_name_once)
         if set(record) != RECORD_KEYS or record['format'] != RECORD_FORM:
             return None
-        sections = [record[whose] for whose in ('project', 'owner') if whose == 'owner' or record[whose] is not None]
-        files = [item for section in sections for item in section['files'].items()]
-        if any(part in ('', '.', '..') for path, _ in files for part in path.split('/')) or not all(
-                SHA256_FORM.fullmatch(digest) for _, digest in files):
-            return None
-        return {f'{DB_FOLDER}/{path.lower()}' for path, _ in files}
+        found = set()
+        for whose in ('project', 'owner'):
+            if whose == 'project' and record[whose] is None:
+                continue                                    # a tree that was never given the project's set
+            if not section_is_sound(record[whose], whose == 'project'):
+                return None
+            found |= {f'{DB_FOLDER}/{path.lower()}' for path in record[whose]['files']}
+        return found
     except FileNotFoundError:
         return set()
     except (OSError, ValueError, KeyError, TypeError, AttributeError):

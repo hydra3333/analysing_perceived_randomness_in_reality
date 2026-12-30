@@ -1,0 +1,21 @@
+The faults planted in backup_exclude.py, run again after the recheck of 30 December 2026 (the other files are unchanged since planted_faults.out.txt).
+noticed backup_exclude.py | before_change or installed is None or small in installed or small in A -> installed is None or small in installed or small i
+noticed backup_exclude.py | before_change or installed is None or small in installed or small in A -> before_change or small in (installed or ()) or sma
+noticed backup_exclude.py | before_change or installed is None or small in installed or small in A -> before_change or installed is None or small in ALW
+noticed backup_exclude.py | before_change or installed is None or small in installed or small in A -> before_change or installed is None or small in ins
+noticed backup_exclude.py | matches(pattern, database_of(name) or name) -> matches(pattern, name)
+noticed backup_exclude.py | if not can_be_left_out(path) or (kind == FILE and len(parts) == 1): -> if False:
+noticed backup_exclude.py | kind = SECTIONS.get(written[1:-1].strip().lower()) if -> kind = SECTIONS.get(written[1:-1].strip().lower(),
+noticed backup_exclude.py | re.escape(character) -> character
+noticed backup_exclude.py | path.startswith(entry.path + '/') -> path.startswith(entry.path)
+noticed backup_exclude.py |         if written.startswith('['): ->         if written.startswith('[') and written.end
+noticed backup_exclude.py | .removesuffix('/').lower() -> .rstrip('/').lower()
+noticed backup_exclude.py | and parts[2] in GAMES -> 
+noticed backup_exclude.py | , object_pairs_hook=each_name_once -> 
+noticed backup_exclude.py | set(record) != RECORD_KEYS or record['format'] != RECORD_FORM -> False
+noticed backup_exclude.py | SHA256_FORM.fullmatch(digest) and not NOT -> not NOT
+noticed backup_exclude.py | and not NOT_IN_A_PATH.search(path) -> 
+noticed backup_exclude.py | and not any(part in ('', '.', '..') for part in path.split('/'))  ->  
+noticed backup_exclude.py | set(section) == SECTION_KEYS | ({'fingerprint'} if is_project else set -> True
+noticed backup_exclude.py | and (not is_project or SHA256_FORM.fullmatch(section['fingerprint']) i -> 
+noticed backup_exclude.py | and all(type(text) is str for text in texts) -> 
