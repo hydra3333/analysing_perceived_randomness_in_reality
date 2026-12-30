@@ -34881,3 +34881,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   DEV's `DB` in between.
 - **STILL HELD:** no pull, no helper 1, no proof, approval, release or install.
 - Next numbers: EX_334 (Claude's); entry 1604; RAT-203; task T056.
+
+## 1604. RAT-202 IS WRITTEN: INFRASTRUCTURE APART FROM RESEARCH, WITH R-064 IN IT, FOR THE REVIEWER (31 December 2026)
+
+- **THE CODE: `e13fd2d4` on `main`** (149 files; read it with `git show -M`). `src` holds research; the new folder
+  `infrastructure` holds `shared` and `backup`, which every tree is given, and `installer` and `deploy`, which stay in
+  DEV. The BATs, the settings files, the lists and the two approvals are where they were. The four parts of R-064 lie
+  in it at their new places. **COST: every tree calculates everything once, and DEV needs its SAME proof,** as R-064
+  already did.
+- **AS THE PLAN SAYS (its sections 3 to 5):** one list of the two folders, read by the approval, the release
+  (`RELEASE-3`), its own check, the install, the copy and the record; the record's form kept, its "launchers"
+  fingerprint going on over their files; one matcher of `*` and `?`, one reader of the DB record, one listing of a
+  folder's files, in which a folder that cannot be read is an error; the manual's new parts (sections 1, 6, 11).
+- **WHERE THE BUILD DIFFERS FROM THE PLAN, three small things:** 1, twenty remarks in DB's definitions and
+  dictionaries still say `deploy/db_definitions.py`: a changed definition needs a new version, and no database should
+  become different for a remark; they follow at the next real change. 2, the runner's rulebook v0.14 is a CANDIDATE
+  (`exchange/Claude_Runner_Rulebook_v0_14_Candidate_20261231.md`), since only the owner's word puts a rulebook in
+  force. 3, four test files could not run alone, or not wholly: two had been so before, two only after the move, found
+  by starting each test file by itself; all four are put right.
+- **WHAT WAS RUN (`exchange/CLAUDE_WEB_TOOLS/infra_build/`),** in the cloud, on Linux, with invented draws: today's
+  release against the final code, 72 of 72 checks; the project's tests of what moved or changed, 44 files, 1,142 tests,
+  none failing; 27 faults planted, 27 noticed; no user of a moved file lost; every program finds its own modules.
+- **NOT SHOWN:** Windows and the BATs, real results, DEV's whole test suite. The methods' tests were loaded, not run.
+- **NEXT:** the reviewer reads the code; the owner says whether the rulebook v0.14 is ratified. **STILL HELD: no pull,
+  no helper 1, no rehearsal, proof, approval, release or install** until he says so for each (the plan, section 10).
+- Next numbers: EX_334 (Claude's); entry 1605; RAT-203; task T056.

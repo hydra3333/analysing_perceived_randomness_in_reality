@@ -2031,9 +2031,11 @@ grouping); the reviewer's turn 3 (`1a01ba2d`); Claude's turn 4 (entry 1599); the
 with today's released software against the moved software. **THE ONE PAPER:**
 `exchange/Claude_Infrastructure_And_Research_Plan_v0_2_20261230.md`, amended after the reviewer's conditional pass
 (`62271746`, entry 1602): **APPROVED (30 December 2026, 23:42, RAT-202,
-entry 1603):** "1. yes 2. per your recommendation." Claude writes it now; then the reviewer reads it. No pull yet.
+entry 1603):** "1. yes 2. per your recommendation." **WRITTEN (31 December 2026, entry 1604, `e13fd2d4` on `main`):**
+what was run is in `exchange/CLAUDE_WEB_TOOLS/infra_build/`. Now the reviewer reads the code. **No pull yet, no helper 1.**
 **When, after that:** the owner's own steps,
 each with his word: `Backup.bat` in DEV, pull, DEV's job, the SAME proof, the approvals INFRA and DB, a
 release, the installs; then his own `BACKUP_EXCLUDE.ini` files and `experiment_db_root` lines. His
 `DB_INSTALL_OWNER.ini` still says "No wildcards": his to change. The runner's rulebook v0.14 comes before the next
-runner task. Status: OPEN, PAUSED.
+runner task: a candidate for his ratification, `exchange/Claude_Runner_Rulebook_v0_14_Candidate_20261231.md`.
+Status: OPEN; with the reviewer.
