@@ -34906,3 +34906,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** the reviewer reads the code; the owner says whether the rulebook v0.14 is ratified. **STILL HELD: no pull,
   no helper 1, no rehearsal, proof, approval, release or install** until he says so for each (the plan, section 10).
 - Next numbers: EX_334 (Claude's); entry 1605; RAT-203; task T056.
+
+## 1605. H-1 v151 IN FORCE (31 December 2026)
+
+- **H-1 v151** (`doc/HANDOVER/Claude_Primary_Handover_H1_v151.md` and its blurb) is H-1 v150 with a new section 6ZW,
+  entries 1601 to 1604: the plan approved (RAT-202), its code on `main` for the reviewer, where each moved file now
+  lies, and the two holds, which stand. Ratified as committed (RAT-153). Made by
+  `exchange/CLAUDE_WEB_TOOLS/h1v151/make_h1_v151.py`.
+- Next numbers: EX_334 (Claude's); entry 1606; RAT-203; task T056.
