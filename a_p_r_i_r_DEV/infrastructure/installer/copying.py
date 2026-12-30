@@ -45,12 +45,13 @@ Which of the project's own modules it uses
     infrastructure.backup.backup_exclude     the name of the owner's list of what a backup leaves out
     infrastructure.shared.installed_record   the backup's installed record, its check, writing the target's
     infrastructure.shared.package_list       the source's list, read as data
+    infrastructure.shared.parts              the two folders of infrastructure a copy of software replaces
     infrastructure.shared.settings           the role a backup's settings file names (in either form)
     installer.db_delivery                    what a backup brings into the DB folder, and its plan
     installer.layout                         the root files
     installer.planner                        copying a file whole; telling which files differ
-    installer.receiver                       the common contract: the target, the environment, the lock, the backup,
-                                             the job
+    installer.receiver                       the common contract: the target, its folders' check, the environment, the
+                                             lock, the backup, the job
     installer.zip_check                      the one path-and-CRC check, and staging the backup
     research.code_identity                   the engine's marker and fingerprint; the files of a folder
     research.reader                          each game's accepted pair
@@ -501,6 +502,8 @@ def plan_copy(staged: Path, zip_name: str, folder: Path, scope: str, older: bool
     different answer refuses (S7 section 3 step 3). Returns the CopyPlan. Refuses (Refused); an environment not
     ready is a refusal (stage 2 never pauses)."""
     target, source_role = source_and_target(staged, folder, scope, holding_lock)
+    if scope in (SOFTWARE, BOTH):
+        receiver.check_replaced_folders(target.folder)
     problems = (data_problems(staged) if scope in (DATA, BOTH) else []) + (
         software_problems(staged) if scope in (SOFTWARE, BOTH) else [])
     if problems:
@@ -632,9 +635,14 @@ def plan_lines(staged: Path, target, scope: str) -> list:
                      'and the engine\'s marker are replaced by the backup\'s; the tree keeps its settings, report '
                      'settings, logs, reports and inventory (their own test decides what is made again).')
     if scope in (SOFTWARE, BOTH):
-        lines.append('  software: src (the methods with their start and retirement files), the root files and the '
-                     'installed record are replaced by the backup\'s; one line naming the backup is added to the '
-                     'record (a trusted snapshot, not an approval: DEV\'s next release has the last word).')
+        lines.append('  software: src (the methods with their start and retirement files), infrastructure\\shared, '
+                     'infrastructure\\backup, the root files and the installed record are replaced by the backup\'s; '
+                     'one line naming the backup is added to the record (a trusted snapshot, not an approval: DEV\'s '
+                     'next release has the last word).')
+        if parts.missing_folders(staged) and parts.folder_files(target.folder):
+            lines.append('  NOTE: this backup is from before the folder infrastructure (RAT-202) and brings none: '
+                         'infrastructure\\shared and infrastructure\\backup are taken away from this tree, with every '
+                         'file in them. The software of the backup does without them.')
         lines.append(backup_list_line(staged, target, scope))
     if scope == SOFTWARE:
         same = code_identity.infrastructure_fingerprint(staged) == code_identity.stored_fingerprint(target.folder)
@@ -680,7 +688,8 @@ def copy_data(staged: Path, target: Path) -> list:
 
 def copy_software(staged: Path, target: Path, zip_name: str) -> dict:
     """Replace the target's software by the source's: src and the two folders of infrastructure a tree is given, each
-    whole, then the root files last. A backup from before those folders brings none, and the target's are taken away;
+    whole, then the root files last (check_replaced_folders has found them to be real folders of the target). A
+    backup from before those folders brings none, and the target's are taken away;
     nothing else of the target's infrastructure\\ is looked at. Returns the installed record the tree is to have, the
     source's with one line naming the backup; the caller verifies the tree against it, then writes it (S7 step 6:
     verify, then write)."""

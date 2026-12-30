@@ -686,7 +686,20 @@ A rebuild prints one `REBUILD:` line saying why.
 
 **When:** before a pull that changes the engine, and before any change meant to leave the results alone.
 
-**The order, each step on your own go,** in DEV, from a plain command window
+**FOR RAT-202 (infrastructure in a folder of its own) THE ORDER IS ANOTHER: do not follow the steps below for it.** You
+will have a step sheet; it goes by section 10 of `exchange\Claude_Infrastructure_And_Research_Plan_v0_2_20261230.md`:
+
+1. Look, in each tree, whether anything called `infrastructure` or `infrastructure.py` is there already.
+2. `Backup.bat` in DEV, then the pull. **After the pull run nothing in DEV, nor helper 1,** until step 3 has passed.
+3. The rehearsal on throwaway trees under `D:\DELETE_ME`, by the runner.
+4. In DEV: `Run_Research.bat --no-update`, then the comparison (step 5 below) with the backup of step 2: SAME.
+5. Only then the approvals, `Make_Installable.bat INFRA` and `Make_Installable.bat DB`, and the release; then QA, the
+   PRODs.
+
+**Keep the backup of step 2** until every tree has the release: a backup made later, of a tree that is part way, does
+not take its place. (This part goes when RAT-202 is in every tree.)
+
+**The order for every other change, each step on your own go,** in DEV, from a plain command window
 (`cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV`):
 
 1. **Back up DEV:** `Backup.bat`. Note the name it prints (`Backup made of the DEV tree at ...: <path>`).
@@ -1186,13 +1199,20 @@ commands.
   folder as for a new tree, or restore the backup it made before the change (section 11.4). A backup does not hold what
   your `BACKUP_EXCLUDE.ini` left out, nor a database kept outside the tree.
 - **Use the newest release's `Copy_From_Backup`.** One of a release before RAT-202 does not know `infrastructure\`: it
-  refuses software from a newer backup, with `--older` too, and refuses to bring data into a newer tree. A refusal that
-  the software "differs from its record" there means the tool is too old, not that the backup is damaged. Never edit a
-  record to get past it.
+  refuses software from a newer backup, with `--older` too, and refuses to bring data into a newer tree. **A refusal
+  that the software "differs from its record" can therefore mean two things:** the tool is too old, or the software
+  really is damaged or changed. Run the same command again with the newest release's tool. If it still says so, the
+  backup or the tree is not sound: use another backup, or install the newest release again. Never edit a record to get
+  past it.
 - **Two kinds of tree or backup cannot give their software to another,** though nothing is wrong with their results: one
   from before RAT-202 that holds files of its own in `infrastructure\shared\` or `infrastructure\backup\`; and one taken
-  back with a release from before RAT-202 and `--older`, which leaves those two folders behind. For the first, move the
-  files out; for the second, install the newest release again. The way back from a release is the backup made before it.
+  back with a release from before RAT-202 and `--older`, which leaves those two folders behind. For the first, move your
+  files out of those two folders in the tree the backup was made of, and make a new backup: never change a backup. For
+  the second, install the newest release again, then make a new backup. The way back from a release is the backup made
+  before it.
+- **`src\`, `infrastructure\`, `infrastructure\shared\` and `infrastructure\backup\` must be real folders of the tree.**
+  An install, and a copy of software, replaces what is in them. If one of them is a link or a junction to another
+  place, or a file is in its way, both refuse before anything is changed, and name it.
 - **The environment:** a copy of `software` or `both` pauses for the environment as an install does (11.2), the
   environment files taken from the checked backup. A copy of `data` alone never pauses: if the target's `.venv` is
   not at the tree's own list, it is refused with instructions (rebuild the `.venv` with the tree's own environment

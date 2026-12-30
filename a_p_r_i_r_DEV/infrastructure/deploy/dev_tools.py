@@ -71,13 +71,18 @@ def approve_infrastructure(tree_root: Path, made: str, say) -> bool:
     of each of its parts.
     made: when, as text.  say: prints one line.
     Returns True if the flag is as it should be; False, no flag written, if one of the two folders every tree is given
-    has no file: a release without it would bring a tree that cannot start."""
-    missing = parts.missing_folders(tree_root)
+    has no file (a release without it would bring a tree that cannot start), or if a file or a folder of it cannot be
+    read (what cannot be read is not approved)."""
+    try:
+        missing = parts.missing_folders(tree_root)
+        fingerprints = infrastructure_fingerprints(tree_root)
+    except OSError as fault:
+        say(f'NOT FLAGGED: the infrastructure: {type(fault).__name__}: {fault}. Put it right, then run this again.')
+        return False
     if missing:
         say(f'NOT FLAGGED: the infrastructure: there is no file in {" or in ".join(missing)}, which every tree must be '
             f'given. Take DEV\'s software from Git again.')
         return False
-    fingerprints = infrastructure_fingerprints(tree_root)
     written = method_flags.write_installable(tree_root / 'src', fingerprints, made)
     say(f'{"flagged" if written else "already flagged, unchanged"}: the infrastructure (engine '
         f'{fingerprints["fingerprint"][:12]}..., updater {fingerprints["updater_fingerprint"][:12]}..., '

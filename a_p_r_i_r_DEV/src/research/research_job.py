@@ -258,10 +258,10 @@ def settle_infrastructure(job: Job, rebuild_all: bool) -> None:
     method, coming back unchanged, would otherwise be taken as up to date).
     """
     tree_root = job.settings.tree_root
+    why, with_results = whole_tree_rebuild(tree_root, rebuild_all)      # first: it refuses what cannot be read
     current = code_identity.infrastructure_fingerprint(tree_root)
     stored = code_identity.stored_fingerprint(tree_root)
     research = tree_root / lists.RESEARCH_FOLDER
-    why, with_results = whole_tree_rebuild(tree_root, rebuild_all)
     if why is not None:
         for game_id in GAMES:
             science_identity.remove_identity(tree_root, game_id)   # a game's record goes with the work it describes
@@ -276,10 +276,9 @@ def settle_infrastructure(job: Job, rebuild_all: bool) -> None:
 
 def whole_tree_rebuild(tree_root: Path, rebuild_all: bool) -> tuple:
     """Whether the whole tree's stored work is to be deleted (S3 step 3), and why: (why or None, the stored method
-    results found). Writes nothing. Refuses the job (StoredWorkUnreachable) if the engine's marker, or a folder of
-    stored method results, is there but cannot be reached: a file that cannot be read is never taken for one that
-    is not there (the reviewer's B2-B04)."""
-    current = code_identity.infrastructure_fingerprint(tree_root)
+    results found). Writes nothing. Refuses the job (StoredWorkUnreachable) if a file of the engine, its marker, or a
+    folder of stored method results, is there but cannot be reached: a file that cannot be read is never taken for one
+    that is not there (the reviewer's B2-B04)."""
     research = tree_root / lists.RESEARCH_FOLDER
 
     def cannot_know(fault) -> StoredWorkUnreachable:
@@ -288,8 +287,9 @@ def whole_tree_rebuild(tree_root: Path, rebuild_all: bool) -> tuple:
             f'no game was worked and the engine\'s marker is left as it is. Put the drive or its permissions right, '
             f'then run again.')
     try:
+        current = code_identity.infrastructure_fingerprint(tree_root)
         bytes_if_there(research / code_identity.STORED_NAME)  # read only to tell "cannot be reached" from "none"
-    except Unreachable as fault:
+    except (Unreachable, OSError) as fault:
         raise cannot_know(fault) from None
     stored = code_identity.stored_fingerprint(tree_root)
     if stored == current and not rebuild_all:   # nothing global: an ordinary job looks only at its own games

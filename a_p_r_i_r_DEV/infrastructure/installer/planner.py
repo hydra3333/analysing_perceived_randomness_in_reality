@@ -15,12 +15,13 @@ Which part of the design it carries out
     the tree can take; nothing unnamed is changed; no absent retired method is installed).
 
 Which of the project's own modules it uses
-    installer.db_delivery      the plan of the DB folder's files, and carrying it out
-    installer.layout           the root files
-    research.code_identity     the parts' files
-    research.method_flags      the names of the three small files beside a method, never copied
-    research.variant_folders   the methods of the release and of the target, by their declarations
-    research.windows_text      reading a declaration of a method folder that fails its checks
+    infrastructure.shared.parts   the files of the two folders of infrastructure
+    installer.db_delivery         the plan of the DB folder's files, and carrying it out
+    installer.layout              the root files
+    research.code_identity        the parts' files
+    research.method_flags         the names of the three small files beside a method, never copied
+    research.variant_folders      the methods of the release and of the target, by their declarations
+    research.windows_text         reading a declaration of a method folder that fails its checks
 
 What uses it
     installer/receiver.py, and the tests.
@@ -61,8 +62,8 @@ class Plan:
     """What an install would do, worked out from the release and the target as they are.
 
     infrastructure: infrastructure files to copy, the root files among them (paths from the tree root).
-    infrastructure_gone: files of the target's engine, updater or reporting part the release no longer has, and any
-        of the retired root programs (layout.RETIRED_ROOT_FILES) the target still holds.
+    infrastructure_gone: files of the target's engine, updater, reporting part or two folders of infrastructure the
+        release no longer has, and any of the retired root programs (layout.RETIRED_ROOT_FILES) the target still holds.
     engine_differs: the engine's fingerprint changes, so the target's job makes everything again.
     steps: the methods added or replaced.  passed_over: (identity, why) for each method not installed.
     left_alone: methods the target holds and the release brings no software for.
@@ -233,9 +234,9 @@ def describe(plan: Plan, statuses: dict) -> list:
         lines.append(f'  infrastructure: {len(plan.infrastructure)} files added or replaced, '
                      f'{len(plan.infrastructure_gone)} removed. '
                      + ('The engine differs: the tree\'s job makes everything again, in both games.'
-                        if plan.engine_differs else 'The engine is the same (only the updater, the reporting part or '
-                                                    'the root files differ): no forecast or score is made again on '
-                                                    'its account.'))
+                        if plan.engine_differs else 'The engine is the same (only the updater, the reporting part, '
+                                                    'infrastructure\\shared, infrastructure\\backup or the root files '
+                                                    'differ): no forecast or score is made again on its account.'))
     for step in plan.steps:
         lines.append(f'  {step.kind}: {step.identity}'
                      + (' (its results in this tree are made again)' if step.kind == REPLACE else ''))
@@ -249,10 +250,10 @@ def describe(plan: Plan, statuses: dict) -> list:
 
 
 def apply_plan(source: Path, target: Path, plan: Plan) -> None:
-    """Carry the plan out in the target: remove what the release no longer has, copy the engine, the updater and
-    the reporting part, then each method (clearing what its declaration no longer lists; the three small files
-    stay), the DB folder's named files, and the root files last. Raises OSError if a file cannot be removed or
-    copied."""
+    """Carry the plan out in the target: remove what the release no longer has, copy the engine, the updater, the
+    reporting part and the two folders of infrastructure, then each method (clearing what its declaration no longer
+    lists; the three small files stay), the DB folder's named files, and the root files last. Raises OSError if a file
+    cannot be removed or copied."""
     root = set(layout.ROOT_FILES)
     for relative in plan.infrastructure_gone:
         (target / relative).unlink()

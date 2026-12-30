@@ -35,8 +35,10 @@ Which of the project's own modules it uses
                                              hold
     infrastructure.shared.installed_record   the record's form, its fingerprints, reading and writing it
     infrastructure.shared.package_list       the list, read as data, and how an environment differs from it
+    infrastructure.shared.parts              the two folders of infrastructure a tree is given
     infrastructure.shared.settings           the target's settings
-    infrastructure.shared.tree_lock          the target's lock, in the same form as every command's
+    infrastructure.shared.tree_lock          the target's lock, in the same form as every command's; the check that a
+                                             folder is a real one of its tree
     installer.db_delivery                    what a release brings into the DB folder, its plan and the DB folder's own
                                              record
     installer.layout                         the environment files, the example settings files, the root files
@@ -59,9 +61,10 @@ from pathlib import Path
 
 from infrastructure.backup import backup as backups
 from infrastructure.backup.backup_exclude import LIST_NAME as EXCLUDE_LIST_NAME
-from infrastructure.shared import installed_record, package_list
+from infrastructure.shared import installed_record, package_list, parts
 from infrastructure.shared.settings import ROLES, SETTINGS_FILE_NAME, SettingsRefused, read_settings
-from infrastructure.shared.tree_lock import EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_FOLDER, LaunchRefused, tree_lock
+from infrastructure.shared.tree_lock import (EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_FOLDER, LaunchRefused,
+                                             check_real_folder, tree_lock)
 from installer import db_delivery, layout, planner
 from installer.release_check import RETIRED, Release
 from research.method_flags import RETIRED_NAME
@@ -78,6 +81,9 @@ GAMES = ('POWERBALL', 'OZLOTTO')
 EMPTY, PAUSED, ESTABLISHED = 'an empty folder', 'a fresh folder paused for its environment', 'an established tree'
 # The roles an install or a copy may be made into (DEV takes its software from Git).
 RECEIVING_ROLES = ('QA', 'PROD')
+# The folders of a tree whose files an install or a copy of software replaces, each after the folder it lies in: they
+# must be real folders of that tree. Not DB, whose files are placed one by one by name (installer/db_delivery.py).
+REPLACED_FOLDERS = ('src', parts.HOME, *parts.GIVEN_FOLDERS)
 # The Python environment's folder and its program, on Windows and (for the tests) elsewhere.
 ENVIRONMENT_FOLDER = '.venv'
 VENV_PYTHON = ('Scripts', 'python.exe') if os.name == 'nt' else ('bin', 'python')
@@ -192,6 +198,17 @@ def find_target(folder: Path, holding_lock: bool = False) -> Target:
     raise Refused(f'{folder} is neither an empty folder, nor a fresh folder paused for its environment, nor an '
                   f'established {role} tree (it holds {", ".join(sorted(names)[:6])}...). Nothing was changed. Choose '
                   f'an empty folder whose name ends in its role, or the tree itself.')
+
+
+def check_replaced_folders(folder: Path) -> None:
+    """Refuse (Refused) unless each folder of a tree whose files an install or a copy of software replaces
+    (REPLACED_FOLDERS) is a real folder inside that tree, or does not exist yet: through a link or a junction, files of
+    another place would be written over or deleted. Changes nothing, and looks at nothing else in the tree."""
+    try:
+        for relative in REPLACED_FOLDERS:
+            check_real_folder(folder, relative)
+    except LaunchRefused as fault:
+        raise Refused(str(fault)) from None
 
 
 def settings_if_any(folder: Path):
@@ -585,6 +602,7 @@ def work_out_install(release: Release, folder: Path, older: bool, ask, holding_l
     section 3 step 3). Refuses (Refused, method_status.StatusRefused) or raises OSError. Stage 2."""
     from research import method_status
     target = find_target(folder, holding_lock=holding_lock)
+    check_replaced_folders(target.folder)
     older_lines = check_older(target.record, release.name, older, 'release')
     plan = planner.plan_install(release.tree, target.folder, release.methods)
     plan.database = database_plan(db_delivery.delivery_of_release(release), target)

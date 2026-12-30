@@ -13,7 +13,8 @@ What this file is for
     refused on its account.
     The three small files beside a method and Python's own cache files are never part of it.
     It also holds the one listing of a folder's files (files_of_folder) that every fingerprint but the engine's own,
-    a release and a copy go by.
+    a release and a copy go by, and the one way both walk a folder, in which nothing is missed without a word
+    (walk_whole).
 
 Which part of the scheme it carries out
     exchange/Claude_The_Simple_Scheme_v0_2_20261126.md sections 4 and 5 step 4, as amended by RAT-74 Part B
@@ -58,15 +59,31 @@ def cannot_be_listed(fault: OSError) -> None:
     raise fault
 
 
+def walk_whole(top: Path):
+    """os.walk over a folder from which nothing may be missed: gives (folder, the folders in it, the files in it) for
+    each, and nothing where there is no such folder. The folders in it may be cut down by the caller, as with os.walk.
+    Raises OSError where that cannot be said: the folder cannot be asked about (access denied is never taken for "not
+    there"), one in it cannot be listed, or one in it is a link or a junction to another place, whose files are not
+    this folder's."""
+    try:
+        os.lstat(top)
+    except FileNotFoundError:
+        return
+    for current, folders, names in os.walk(top, onerror=cannot_be_listed):
+        yield current, folders, names
+        for path in [os.path.join(current, name) for name in folders]:
+            if os.path.islink(path) or os.path.isjunction(path):
+                raise OSError(f'{path} is a link or a junction to another place, not a folder of its own. Remove the '
+                              f'link (never what it points to)')
+
+
 def files_of_folder(folder: Path) -> list:
     """Every file under a folder, as paths from it with forward slashes, in order, Python's caches left out; for example
     ['__init__.py', 'settings.py']; [] if there is no such folder. Only names inside the folder are judged, never those
-    of the folders it lies in. Raises OSError if a folder in it cannot be listed."""
+    of the folders it lies in. Raises OSError as walk_whole does."""
     folder = Path(folder)
-    if not os.path.lexists(folder):
-        return []
     found = []
-    for current, folders, names in os.walk(folder, onerror=cannot_be_listed):
+    for current, folders, names in walk_whole(folder):
         folders[:] = [name for name in folders if name != CACHE_FOLDER]
         found += [(Path(current) / name).relative_to(folder).as_posix() for name in names
                   if not name.endswith(CACHE_ENDINGS)]
@@ -76,12 +93,10 @@ def files_of_folder(folder: Path) -> list:
 def infrastructure_files(tree_root: Path) -> list:
     """Every infrastructure file of a tree (the updater's and the reporting part's left out), as paths from
     the tree root with forward slashes, in order; for example ['src/methods/_common/__init__.py', ...,
-    'src/research/scoring.py', 'src/research_command.py']."""
+    'src/research/scoring.py', 'src/research_command.py']. Raises OSError as walk_whole does."""
     source = Path(tree_root) / 'src'
     found = []
-    if not os.path.lexists(source):
-        return found
-    for current, folders, names in os.walk(source, onerror=cannot_be_listed):
+    for current, folders, names in walk_whole(source):
         here = Path(current).relative_to(source).parts
         folders[:] = sorted(name for name in folders if name != CACHE_FOLDER
                             and not (here == ('methods',) and name != COMMON_FOLDER)

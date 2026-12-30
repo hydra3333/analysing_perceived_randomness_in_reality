@@ -15,10 +15,12 @@ from __future__ import annotations
 import ast
 import hashlib
 import os
+import shutil
 import subprocess
 import sys
 import unittest
 import zipfile
+from contextlib import contextmanager
 from datetime import timedelta
 from pathlib import Path
 from unittest import mock
@@ -27,11 +29,13 @@ import research_fixtures as fx
 from test_research_db_delivery import DeliveryCase
 from test_research_release import LATER, MOMENT, TREE_OF_THIS_FILE, ReleaseCase
 
-import dev_tools  # noqa: E402  (infrastructure/deploy/, on the path by the line above)
+import db_lists  # noqa: E402  (infrastructure/deploy/, on the path by the line above)
+import dev_tools  # noqa: E402
+import release_tools  # noqa: E402
 from infrastructure.backup import backup  # noqa: E402
 from infrastructure.shared import installed_record, parts, settings  # noqa: E402
 from installer import copying, receiver, release_check    # noqa: E402
-from research import code_identity, method_flags            # noqa: E402
+from research import code_identity, method_flags, research_job  # noqa: E402
 
 # The twelve root files of the releases before the two folders. If a launcher is ever added to parts.LAUNCHER_FILES, the record of a tree
 # or a backup from before it must still be judged by this list: this copy is here so that such a change is noticed.
@@ -54,15 +58,15 @@ def as_an_older_release_reads(tree: Path) -> str:
     return hashlib.sha256(''.join(lines).encode('utf-8')).hexdigest()
 
 
-def programs() -> list:
-    """Every Python file of this DEV that is the project's own, but the tests: (its path from the tree, its syntax tree)."""
-    found = []
-    for folder in ('src', 'infrastructure', 'DB', 'method_template'):
-        for name in code_identity.files_of_folder(TREE_OF_THIS_FILE / folder):
-            if name.endswith('.py'):
-                path = TREE_OF_THIS_FILE / folder / name
-                found.append((f'{folder}/{name}', ast.parse(path.read_bytes())))
-    return found
+def programs(dev: Path = TREE_OF_THIS_FILE) -> list:
+    """Every Python file of a DEV that is the project's own, but the tests: (its path from the tree, its syntax tree). Of DB only what the
+    project's list names: whatever else lies there is the owner's, and no test reads it."""
+    names = [f'{folder}/{name}' for folder in ('src', 'infrastructure', 'method_template')
+             for name in code_identity.files_of_folder(dev / folder)]
+    listed = db_lists.read_list(dev / db_lists.DB_FOLDER, db_lists.PROJECT_LIST)
+    assert listed.sound and listed.files, listed.faults
+    names += [f'{db_lists.DB_FOLDER}/{name}' for name in listed.files]
+    return [(name, ast.parse((dev / name).read_bytes())) for name in names if name.endswith('.py')]
 
 
 def imported_by(tree: ast.AST) -> set:
@@ -71,12 +75,49 @@ def imported_by(tree: ast.AST) -> set:
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             found |= {alias.name for alias in node.names}
-        elif isinstance(node, ast.ImportFrom):
+        elif isinstance(node, ast.ImportFrom) and node.level == 0:      # not "from . import x", which names no other folder
             found |= {node.module} | {f'{node.module}.{alias.name}' for alias in node.names}
     return found
 
 
-class TheFolderItself(unittest.TestCase):
+def wrongly_named(files: list) -> list:
+    """Each import, in the files that programs() gives, that is not by a module's full name, in words; [] if every one is."""
+    found = []
+    for name, tree in files:
+        for module in sorted(imported_by(tree)):
+            if module.split('.')[0] in ('shared', 'backup', 'deploy'):
+                found.append(f'{name}: {module} would hide a file of the owner\'s of that name')
+            if module.startswith(('infrastructure.installer', 'infrastructure.deploy')):
+                found.append(f'{name}: {module} has one name in DEV and another in a release')
+    return found
+
+
+def link_to(case: unittest.TestCase, link: Path, folder: Path) -> None:
+    """Make a link (on Windows perhaps a junction) to a folder, or skip the test where this machine allows neither."""
+    if fx.make_folder_link(link, folder) is None:
+        case.skipTest('this machine allows neither a symbolic link nor a junction')
+
+
+def take_away(path: Path) -> None:
+    """Remove a file, or a link to a folder and never what it points to."""
+    os.rmdir(path) if os.name == 'nt' and path.is_dir() else os.unlink(path)
+
+
+@contextmanager
+def closed_to_questions(folder: Path):
+    """While this lasts, Windows or Linux will not even say whether a folder is there: access denied, as for a folder in one that is
+    closed to this user."""
+    real = os.lstat
+
+    def asked(path, **words):
+        if isinstance(path, (str, os.PathLike)) and Path(path) == folder:
+            raise PermissionError(13, 'Permission denied', str(path))
+        return real(path, **words)
+    with mock.patch.object(os, 'lstat', asked):
+        yield
+
+
+class TheFolderItself(fx.JobCase):
     """Plan sections 4 and 5: what lies in infrastructure, and that no science needs it."""
 
     def test_it_holds_its_four_folders_and_no_file_of_its_own(self):
@@ -85,12 +126,20 @@ class TheFolderItself(unittest.TestCase):
                          'a file directly in infrastructure would be in no fingerprint and in no release')
 
     def test_its_modules_are_called_by_their_full_names_everywhere(self):
-        for name, tree in programs():
-            for module in imported_by(tree):
-                first = module.split('.')[0]
-                self.assertNotIn(first, ('shared', 'backup', 'deploy'), f'{name}: it would hide a file of the owner\'s of that name')
-                self.assertFalse(module.startswith(('infrastructure.installer', 'infrastructure.deploy')),
-                                 f'{name}: {module} has one name in DEV and another in a release')
+        self.assertEqual(wrongly_named(programs()), [])
+
+    def test_of_db_only_what_the_projects_list_names_is_read(self):
+        dev = self.root / 'invented_DEV'
+        for name, text in (('DB/DB_INSTALL_PROJECT.ini', '[Folders]\r\nsystem\r\n[Files]\r\nDB_INSTALL_PROJECT.ini\r\n'),
+                           ('DB/DB_INSTALL_OWNER.ini', '[Files]\r\nprize.py\r\n'), ('DB/prize.py', 'import backup\r\n'),
+                           ('DB/mine/half_written.py', 'def (\r\n'), ('DB/system/I_AM_INSTALLABLE', ''),
+                           ('DB/system/good.py', 'from . import beside\r\nfrom infrastructure.shared import settings\r\n')):
+            (dev / name).parent.mkdir(parents=True, exist_ok=True)
+            (dev / name).write_bytes(text.encode('ascii'))
+        self.assertEqual([name for name, _ in programs(dev)], ['DB/system/good.py'])
+        self.assertEqual(wrongly_named(programs(dev)), [])
+        (dev / 'DB/system/bad.py').write_bytes(b'from backup import make_backup\r\nimport infrastructure.deploy.db_lists\r\n')
+        self.assertEqual([line.split(':')[0] for line in wrongly_named(programs(dev))], ['DB/system/bad.py'] * 3)
 
     def test_a_module_is_in_shared_only_if_two_of_its_users_need_it(self):
         users = {}
@@ -185,9 +234,64 @@ class TheOneFingerprint(fx.JobCase):
                 self.assertIn('the software could not be read', str(raised.exception))
         installed_record.check(tree)
 
+    def test_a_folder_that_cannot_be_asked_about_is_a_stop_and_one_that_is_not_there_is_none(self):
+        tree = self.with_launchers()
+        self.assertEqual((parts.folder_files(tree), code_identity.updater_files(tree)), ([], []), 'a tree from before the folders')
+        fx.make_infrastructure_folders(tree)
+        (tree / 'src').mkdir(exist_ok=True)
+        installed_record.write_record(tree, installed_record.record_of(tree, 'RELEASE_3900X_20261231_101500', 'ab' * 32,
+                                                                       installed_record.methods_now(tree)))
+        for closed in ('infrastructure/shared', 'infrastructure/backup', 'src/reporting', 'src'):
+            with self.subTest(closed), closed_to_questions(tree / closed), \
+                    self.assertRaises(installed_record.SoftwareDiffers) as raised:
+                installed_record.check(tree)
+            self.assertIn('PermissionError', str(raised.exception))
+        with closed_to_questions(tree / 'src'), self.assertRaises(research_job.StoredWorkUnreachable) as raised:
+            research_job.whole_tree_rebuild(tree, False)
+        self.assertIn('Nothing was deleted', str(raised.exception))
+        installed_record.check(tree)
+
+    def test_a_folder_that_is_a_link_to_another_place_is_an_error_and_is_not_followed(self):
+        tree = self.with_launchers()
+        fx.make_infrastructure_folders(tree)
+        elsewhere = self.root / 'elsewhere'
+        elsewhere.mkdir()
+        (elsewhere / 'his.py').write_bytes(b'# not of this tree\r\n')
+        for place, listing in (('infrastructure/shared/deeper', parts.folder_files),
+                               ('src/research/deeper', code_identity.infrastructure_files)):
+            (tree / place).parent.mkdir(parents=True, exist_ok=True)
+            link_to(self, tree / place, elsewhere)
+            with self.subTest(place), self.assertRaisesRegex(OSError, 'deeper is a link or a junction'):
+                listing(tree)
+            take_away(tree / place)
+            (tree / place).mkdir()
+            with self.subTest(place, kind='a junction'), self.assertRaisesRegex(OSError, 'deeper is a link or a junction'), \
+                    mock.patch.object(os.path, 'isjunction', lambda path, place=place: Path(path) == tree / place):
+                listing(tree)
+            listing(tree)
+
 
 class ApprovedAndReleased(ReleaseCase):
     """Plan section 5: DEV's approval, a release and its own check go by the one list of the two folders."""
+
+    def test_what_cannot_be_read_is_neither_approved_nor_released_nor_passed(self):
+        dev = self.dev()
+        release = self.release(dev)
+        flag = dev / 'src' / method_flags.INSTALLABLE_NAME
+        flag.unlink()
+        for folder in parts.GIVEN_FOLDERS:
+            said = []
+            with self.subTest(folder), closed_to_questions(dev / folder):
+                code = dev_tools.make_installable(settings.read_settings(dev), ['ALL', 'INFRA'], MOMENT, say=said.append)
+                self.assertEqual(code, dev_tools.EXIT_NOT_ALL, said)
+                self.assertIn('NOT FLAGGED: the infrastructure: PermissionError', '\n'.join(said))
+                self.assertFalse(flag.exists())
+                code = release_tools.make_release(settings.read_settings(dev), [str(self.root / 'transfer')], LATER, say=said.append)
+                self.assertEqual(code, release_tools.EXIT_REFUSED, said)
+                self.assertIn('REFUSED: a file of DEV could not be read', '\n'.join(said))
+            with self.subTest(folder), closed_to_questions(release.tree / folder), self.assertRaises(release_check.ReleaseRefused):
+                release_check.check_release(release.root)
+        release_check.check_release(release.root)
 
     def test_an_approval_needs_both_folders_and_ends_with_a_change_in_either(self):
         dev = self.dev()
@@ -300,6 +404,65 @@ class InstalledAndCopied(ReleaseCase):
             self.assertEqual((tree / parts.HOME).exists(), there, 'the empty folder goes, one with a file of the owner\'s stays')
             self.assertTrue((tree / 'src/research/settings.py').is_file())
             installed_record.check(tree)
+
+    def test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed(self):
+        release = self.release(self.dev())
+        _, zip_path = self.prod_with_work(release)
+        qa = self.fresh_tree(release)
+        (qa / 'Backup.bat').write_bytes(b'rem changed, so that an install has something to do\r\n')
+        elsewhere = self.root / 'elsewhere'
+        for name in (parts.HOME, *parts.GIVEN_FOLDERS, 'src'):
+            aside, outside = self.root / 'aside', elsewhere / name.replace('/', '_')
+            (qa / name).rename(aside)
+            shutil.copytree(aside, outside)
+            (outside / 'his.txt').write_bytes(b'a file of the owner\'s, in another place\r\n')
+            for kind, put in (('a link', lambda: link_to(self, qa / name, outside)), ('a file', lambda: (qa / name).write_bytes(b'x'))):
+                if (name, kind) == ('src', 'a file'):
+                    continue                                        # then it is no established tree, and refused as that
+                put()
+                before = fx.files_under(self.root, folder='.', leave_out=())
+                for act in (lambda *words: self.receive_stage_two(release, qa, *words),
+                            lambda *words: self.copy(release, zip_path, qa, copying.SOFTWARE, *words),
+                            lambda *words: self.copy(release, zip_path, qa, copying.BOTH, *words)):
+                    for words in (('--show',), ()):
+                        with self.subTest(name=name, kind=kind, words=words):
+                            code, said = act(*words)
+                            self.assertEqual(code, receiver.EXIT_REFUSED, said)
+                            self.assertRegex('\n'.join(said), 'is a link or a junction|is not a real folder of this tree')
+                            self.assertEqual(fx.files_under(self.root, folder='.', leave_out=()), before)
+                take_away(qa / name)
+            aside.rename(qa / name)
+        code, said = self.receive(release, qa)
+        self.assertEqual(code, 0, said)
+
+    def test_a_link_deeper_in_them_stops_an_install_and_a_copy_never_follows_it(self):
+        release = self.release(self.dev())
+        _, zip_path = self.prod_with_work(release)
+        qa = self.fresh_tree(release)
+        elsewhere = self.root / 'elsewhere'
+        elsewhere.mkdir()
+        (elsewhere / 'his.py').write_bytes(b'# in another place\r\n')
+        link_to(self, qa / 'infrastructure/shared/deeper', elsewhere)
+        code, said = self.receive_stage_two(release, qa)
+        self.assertEqual(code, receiver.EXIT_REFUSED, said)
+        self.assertIn('deeper is a link or a junction', '\n'.join(said))
+        code, said = self.copy(release, zip_path, qa, copying.SOFTWARE)
+        self.assertEqual(sorted(path.name for path in elsewhere.iterdir()), ['his.py'], said)
+        self.assertEqual(code, 0, said)
+        self.assertFalse(os.path.lexists(qa / 'infrastructure/shared/deeper'))
+        installed_record.check(qa)
+
+    def test_the_plan_of_a_copy_names_the_two_folders_and_says_when_they_go(self):
+        release = self.release(self.dev())
+        prod, zip_new = self.prod_with_work(release)
+        qa = self.fresh_tree(release)
+        zip_old = self.zipped(self.before_the_folders(prod))
+        gone = 'infrastructure\\shared and infrastructure\\backup are taken away from this tree'
+        for zip_path, expected in ((zip_new, False), (zip_old, True)):
+            code, said = self.copy(release, zip_path, qa, copying.SOFTWARE, '--show')
+            self.assertEqual(code, 0, said)
+            self.assertIn('retirement files), infrastructure\\shared, infrastructure\\backup, the root files', '\n'.join(said))
+            self.assertEqual(gone in '\n'.join(said), expected, said)
 
     def test_a_backup_without_a_folder_or_with_a_file_changed_is_no_source_of_software(self):
         release = self.release(self.dev())

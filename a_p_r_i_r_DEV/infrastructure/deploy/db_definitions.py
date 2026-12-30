@@ -57,6 +57,9 @@ DICTIONARY_NAME = 'dictionary_{game}.txt'
 CHECK, WRITE = 'CHECK', 'WRITE'
 # The lines that begin and end a made part, after the file's own comment mark ('--' in SQL, '#' in a dictionary).
 BEGIN_WORDS, END_WORDS = 'GENERATED: BEGIN ', 'GENERATED: END '
+# The BEGIN lines and the opening remarks of the four files still say "deploy/db_definitions.py", where this tool lay
+# before RAT-202. They are put right at the next change that gives a definition a new version, never for their own
+# sake: a definition's bytes are part of what a database is.
 SQL_MARK, DICTIONARY_MARK = '--', '#'
 # The widest a line of the made parts may be (the coding practices' 120), and the column at which a field's
 # comment begins where it fits on the field's own line.

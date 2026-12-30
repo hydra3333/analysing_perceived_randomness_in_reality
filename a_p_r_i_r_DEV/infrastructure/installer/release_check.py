@@ -175,7 +175,7 @@ def read_release_file(release_root: Path) -> dict:
 def files_found(release_root: Path) -> list:
     """Every file under the release's folder, as paths from it with forward slashes, in order. Refuses
     (ReleaseRefused) an entry that is neither an ordinary file nor a folder (a link, a junction or another reparse
-    point is never entered), or a folder that cannot be listed."""
+    point is never entered), one that cannot be looked at, or a folder that cannot be listed."""
     release_root, found = Path(release_root), []
 
     def not_listed(fault: OSError):
@@ -185,8 +185,12 @@ def files_found(release_root: Path) -> list:
     for current, folders, names in os.walk(release_root, onerror=not_listed):
         for name in list(folders) + names:
             path = Path(current) / name
-            mode = os.lstat(path).st_mode
-            attributes = getattr(os.lstat(path), 'st_file_attributes', 0)
+            try:
+                status = os.lstat(path)
+            except OSError as fault:
+                raise refusal(release_root, f'"{path.relative_to(release_root).as_posix()}" cannot be looked at '
+                                            f'({fault})') from None
+            mode, attributes = status.st_mode, getattr(status, 'st_file_attributes', 0)
             if stat.S_ISLNK(mode) or attributes & getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0) or not (
                     stat.S_ISDIR(mode) or stat.S_ISREG(mode)):
                 raise refusal(release_root, f'"{path.relative_to(release_root).as_posix()}" is not an ordinary file '

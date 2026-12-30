@@ -1233,7 +1233,7 @@ class TheStartProgramsOnThePcsOwnPython(ReleaseCase):
     def test_a_refusal_names_the_fault_then_numbered_steps_with_a_complete_example(self):
         release = self.release(self.dev())
         for main, words, heading, example in (
-                (start_programs.install_main, [], 'HOW TO INSTALL A RELEASE', 'Install_Release.bat T:\\a_p_r_i_r_QA'),
+                (start_programs.install_main, [], 'HOW TO INSTALL A RELEASE', 'Install_Release.bat G:\\a_p_r_i_r_QA'),
                 (start_programs.install_main, [str(self.root / 'nowhere_QA')], 'HOW TO INSTALL', '--show'),
                 (start_programs.copy_main, ['backup.zip', 'T:\\x_QA'], 'HOW TO COPY FROM A BACKUP', ' data --show')):
             said = []

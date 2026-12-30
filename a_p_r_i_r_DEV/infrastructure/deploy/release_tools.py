@@ -260,8 +260,8 @@ def write_release_zip(settings, arguments: list, moment, say=say_line) -> int:
             f'second.')
         return EXIT_REFUSED
     except OSError as fault:
-        say(f'REFUSED: the release could not be written into {folder} ({type(fault).__name__}: {fault}). Nothing '
-            f'was left behind.')
+        say(f'REFUSED: a file of DEV could not be read, or the release could not be written into {folder} '
+            f'({type(fault).__name__}: {fault}). Nothing was left behind.')
         return EXIT_REFUSED
     included = sum(1 for entry in document['methods'].values() if entry['included'])
     retired = sum(1 for entry in document['methods'].values() if entry['status'] == 'retired')

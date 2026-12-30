@@ -55,7 +55,7 @@ INSTALL_STEPS = r"""HOW TO INSTALL A RELEASE (the manual, section 11.2):
      nothing of it running (its Scheduled Tasks off). An established tree is backed up before it is changed.
   4. In a command window in the unpacked release folder (for example D:\transfer\RELEASE_3900X_20261215_203000),
      see the plan first, giving the target's full path:
-       Install_Release.bat T:\a_p_r_i_r_QA --show
+       Install_Release.bat G:\a_p_r_i_r_QA --show
   5. Then the same command without --show. Add --older only to install a release older than the tree last applied.
   6. If it ends NOT FINISHED (exit 6), do the environment steps it gives, then run step 5 again.
   7. Install_Release.bat --check only checks the unpacked release; it changes nothing."""
@@ -67,13 +67,13 @@ COPY_STEPS = r"""HOW TO COPY FROM A BACKUP (the manual, section 11.3):
      a QA, or into a PROD or an empty _PROD folder). Nothing of the target may be running.
   3. In a command window in the unpacked release folder (for example D:\transfer\RELEASE_3900X_20261215_203000),
      look at the backup first (it changes nothing), giving full paths; with a tree named, its .venv checks the pairs:
-       Copy_From_Backup.bat --check T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_job.zip T:\a_p_r_i_r_QA
+       Copy_From_Backup.bat --check T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_job.zip G:\a_p_r_i_r_QA
      or, with no healthy tree (for a restore), the backup alone (its pairs are then not checked):
        Copy_From_Backup.bat --check T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_job.zip
      If the pair check is "not completed", the backup has not failed: name a tree whose .venv is ready, or rebuild
      that tree's .venv with its own environment scripts.
   4. See the plan:
-       Copy_From_Backup.bat T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_job.zip T:\a_p_r_i_r_QA data --show
+       Copy_From_Backup.bat T:\a_p_r_i_r_backups\PROD\PROD_3900X_20261215_203000_job.zip G:\a_p_r_i_r_QA data --show
   5. Then the same command without --show (the target is backed up first). Add --older only to copy older data or
      software than the tree holds.
   6. If it ends NOT FINISHED (exit 6), or is refused because the target's .venv is not at its list, do the
