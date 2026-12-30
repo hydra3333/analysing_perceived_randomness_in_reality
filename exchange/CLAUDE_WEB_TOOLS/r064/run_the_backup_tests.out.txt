@@ -1,8 +1,10 @@
-backup_exclude: Ran 29 tests in 11.109s OK
-tree_commands: Ran 24 tests in 3.262s OK
-release: Ran 69 tests in 21.723s OK
-db_delivery: Ran 44 tests in 21.387s OK
-command_start: Ran 5 tests in 0.090s OK
-method_status: Ran 23 tests in 0.263s OK (skipped=1)
-installed_record: Ran 5 tests in 0.058s OK
-file_form: Ran 13 tests in 4.027s OK
+backup_exclude: Ran 29 tests in 9.207s OK
+tree_commands: Ran 24 tests in 2.890s OK
+release: Ran 69 tests in 19.499s OK
+db_delivery: Ran 44 tests in 18.225s OK
+command_start: Ran 5 tests in 0.080s OK
+method_status: Ran 23 tests in 0.254s OK (skipped=1)
+installed_record: Ran 5 tests in 0.077s OK
+identity: Ran 25 tests in 0.084s OK
+db_build: Ran 44 tests in 29.987s OK
+file_form: Ran 13 tests in 3.604s OK

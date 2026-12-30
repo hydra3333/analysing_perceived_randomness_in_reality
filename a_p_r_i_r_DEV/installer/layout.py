@@ -19,6 +19,8 @@ Which of the project's own modules it uses
     research.code_identity   the engine's, the updater's and the reporting part's files and fingerprints; the root
                              files that run; the one way a file is hashed
 
+    research.db_record       where a tree keeps its record of the DB files it was given
+
 What uses it
     deploy/tree_parts.py and deploy/dev_tools.py (DEV's approval), deploy/release_tools.py (Make_Release),
     installer/release_check.py (the release's own check), installer/db_delivery.py, installer/receiver.py, and the
@@ -31,7 +33,7 @@ import os
 import re
 from pathlib import Path
 
-from research import code_identity
+from research import code_identity, db_record
 
 # The four things at a release's top (besides its two start programs): the file that lists the release, the
 # installer's folder, and the folder that holds the software as it lies in a tree.
@@ -71,7 +73,7 @@ INFRASTRUCTURE_FLAG = 'src/I_AM_INSTALLABLE'
 # it has an approval of its own (Make_Installable.bat DB), and nothing of it is in the infrastructure's.
 DB_FOLDER = 'DB'
 DB_FLAG = 'system/I_AM_INSTALLABLE'
-DB_RECORD = 'records/INSTALLED_DB.json'
+DB_RECORD = db_record.RECORD
 # Python's own caches, which are never part of a release or a part.
 CACHE_FOLDER = '__pycache__'
 CACHE_SUFFIXES = ('.pyc', '.pyo')

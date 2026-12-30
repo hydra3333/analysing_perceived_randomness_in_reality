@@ -24,7 +24,7 @@ import release_tools                                        # noqa: E402
 import test_research_db_build as real                       # noqa: E402  (a worked tree; it puts DB/system on the path)
 import db_software                                          # noqa: E402
 from installer import copying, db_delivery, layout, receiver, release_check       # noqa: E402
-from research import backup, installed_record, method_flags, settings             # noqa: E402
+from research import backup, db_record, installed_record, method_flags, settings             # noqa: E402
 
 OWNER_LIST, PROJECT_LIST = db_lists.OWNER_LIST, db_lists.PROJECT_LIST
 FLAG = layout.DB_FLAG
@@ -1038,7 +1038,7 @@ class WhatTheTwoSidesShare(DeliveryCase):
     def test_the_record_and_the_flag_have_one_name_and_a_set_one_fingerprint_on_every_side(self):
         self.assertEqual((db_delivery.RECORD_FORM, layout.DB_RECORD, layout.DB_FLAG, layout.DB_FOLDER),
                          (db_software.RECORD_FORM, db_software.RECORD.as_posix(), db_software.FLAG, db_software.DB_FOLDER))
-        self.assertEqual((db_delivery.DATABASE_ENDINGS, db_delivery.WINDOWS_DEVICE_NAMES, layout.DB_FOLDER),
+        self.assertEqual((db_record.DATABASE_ENDINGS, db_record.WINDOWS_DEVICE_NAMES, layout.DB_FOLDER),
                          (db_lists.DATABASE_ENDINGS, db_lists.WINDOWS_DEVICE_NAMES, db_lists.DB_FOLDER))
         self.assertTrue(db_lists.never_carried('x' + db_delivery.UNFINISHED_SUFFIX))
         digests = {'b/x.sql': 'a' * 64, 'A.bat': 'b' * 64}
@@ -1047,12 +1047,12 @@ class WhatTheTwoSidesShare(DeliveryCase):
     def test_what_a_list_refuses_as_a_path_a_record_and_a_release_refuse_too(self):
         for written in ('../x.sql', 'a/../x', '/x', 'c:/x', 'a//b', 'a/./b', 'a\\b', 'x?', 'a/*.sql', 'x.', 'x ', 'nul.txt',
                         'a/CON', 'x.sqlite', 'x.SQLITE-wal', '', 'a\tb'):
-            self.assertIsNotNone(db_delivery.name_problem(written), written)
+            self.assertIsNotNone(db_record.name_problem(written), written)
             if '\\' not in written and '?' not in written and '*' not in written:   # DEV's reader takes either slash,
                 self.assertIsNotNone(db_lists.entry_path(written)[1], written)     # and a pattern; a release never does
-        self.assertEqual(db_delivery.name_problem('a/../../x.sql'), 'it climbs out of the DB folder')
+        self.assertEqual(db_record.name_problem('a/../../x.sql'), 'it climbs out of the DB folder')
         for written in ('x.sql', 'a/b/c.d.sql', 'tools of mine/x', '.gitignore', 'd\u00e9j\u00e0.sql'):
-            self.assertEqual((db_delivery.name_problem(written), db_lists.entry_path(written)), (None, (written, None)))
+            self.assertEqual((db_record.name_problem(written), db_lists.entry_path(written)), (None, (written, None)))
 
     def test_two_paths_meet_when_they_cannot_both_be_files(self):
         found = {(one, other): db_delivery.meet(one, other) for one, other in (

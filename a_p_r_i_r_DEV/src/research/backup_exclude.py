@@ -28,6 +28,7 @@ Which part of the design it carries out
     exchange/Claude_R064_Short_Design_v0_2_20261230.md, A1 to A3 (RAT-200).
 
 Which of the project's own modules it uses
+    research.db_record       the record of what an install or a copy put into DB
     research.windows_text    the list's text form
 
 What uses it
@@ -36,11 +37,11 @@ What uses it
 """
 from __future__ import annotations
 
-import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from research.db_record import OWNER, PROJECT, RECORD, key_of, read_record
 from research.windows_text import TextRefused, text_of
 
 # The owner's list, at the top of a tree, and the example that travels with the software.
@@ -56,13 +57,6 @@ GAMES = ('powerball', 'ozlotto')
 # A database's ending, and those SQLite adds to its name for its companion files.
 DATABASE_ENDING = '.sqlite'
 COMPANION_ENDINGS = ('-journal', '-wal', '-shm')
-# What an install or a copy brought into DB, as installer/db_delivery.py records it (a test holds the two together).
-INSTALLED_RECORD = Path('records') / 'INSTALLED_DB.json'
-RECORD_FORM, RECORD_KEYS = 'INSTALLED-DB-1', {'format', 'project', 'owner'}
-SECTION_KEYS = {'release', 'copied_from_backup', 'files'}                   # and 'fingerprint' in the project's
-SHA256_FORM = re.compile(r'[0-9a-f]{64}')
-# What no path in the record holds: a character that Windows does not allow in a name, the backslash among them.
-NOT_IN_A_PATH = re.compile(r'[<>:"|?*\\\x00-\x1f]')
 # The two install lists, which lie at the top of DB (deploy/db_lists.py). What is not committed of them is nowhere else.
 ALWAYS_IN = ('db/db_install_project.ini', 'db/db_install_owner.ini')
 MEGABYTE = 1024 ** 2
@@ -172,48 +166,15 @@ def list_of(tree_root: Path) -> tuple:
     return read_list(text)
 
 
-def each_name_once(pairs: list) -> dict:
-    """A JSON object as a dict, for json.loads. Refuses (ValueError) one that gives a name twice, of which a dict would
-    keep the last without a word."""
-    if len(dict(pairs)) != len(pairs):
-        raise ValueError('it gives one name twice')
-    return dict(pairs)
-
-
-def section_is_sound(section: dict, is_project: bool) -> bool:
-    """Whether a section of the record is as installer/db_delivery.py writes it. What is no section at all may raise
-    TypeError, KeyError or AttributeError instead."""
-    release = section['release']
-    texts = [section['copied_from_backup'], release['name'], release['time']]
-    return (set(section) == SECTION_KEYS | ({'fingerprint'} if is_project else set())
-            and set(release) == {'name', 'time'} and all(type(text) is str for text in texts)
-            and (not is_project or SHA256_FORM.fullmatch(section['fingerprint']) is not None)
-            and all(SHA256_FORM.fullmatch(digest) and not NOT_IN_A_PATH.search(path)
-                    and not any(part in ('', '.', '..') for part in path.split('/'))
-                    for path, digest in section['files'].items()))
-
-
 def installed_files(tree_root: Path) -> set | None:
     """What the tree's record says an install or a copy brought into DB, as paths from the tree's folder in small
     letters, for example {'db/db_build.bat'}; an empty set if there is no record (a copy then brings nothing of DB);
-    None if the record is there and cannot be made out: it must be as installer/db_delivery.py writes it, or a damaged
-    one could pass for one that names less."""
-    try:
-        record = json.loads((Path(tree_root) / INSTALLED_RECORD).read_bytes(), object_pairs_hook=each_name_once)
-        if set(record) != RECORD_KEYS or record['format'] != RECORD_FORM:
-            return None
-        found = set()
-        for whose in ('project', 'owner'):
-            if whose == 'project' and record[whose] is None:
-                continue                                    # a tree that was never given the project's set
-            if not section_is_sound(record[whose], whose == 'project'):
-                return None
-            found |= {f'{DB_FOLDER}/{path.lower()}' for path in record[whose]['files']}
-        return found
-    except FileNotFoundError:
-        return set()
-    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+    None if the record is there and is not sound, by the installer's own reading of it."""
+    record, why = read_record(tree_root)
+    if why:
         return None
+    return {f'{DB_FOLDER}/{key_of(path)}' for whose in (PROJECT, OWNER) if record and record[whose]
+            for path in record[whose]['files']}
 
 
 def covers(entry: Entry, path: str) -> bool:
@@ -267,6 +228,6 @@ def select(tree_root: Path, paths: list, before_change: bool = False) -> Selecti
             'before a change only databases and reports are left out' if before_change else
             'installed software, or the install lists'))
     if installed is None:
-        words.append(f'    WARNING: {INSTALLED_RECORD} cannot be made out, so only databases and reports are left out')
+        words.append(f'    WARNING: {RECORD} cannot be made out, so only databases and reports are left out')
     words += [f'    NOT USED: {fault}' for fault in faults]
     return Selection(tuple(going_in), tuple(left_out), tuple(words))

@@ -62,8 +62,8 @@ class ThePatterns(unittest.TestCase):
             self.assertEqual(backup_exclude.database_of(name), database, name)
         self.assertEqual({backup_exclude.DATABASE_ENDING + ending for ending in ('', *backup_exclude.COMPANION_ENDINGS)},
                          set(db_lists.DATABASE_ENDINGS), 'what a database is, on both sides')
-        self.assertEqual((backup_exclude.GAMES, backup_exclude.RECORD_FORM),
-                         (tuple(game.lower() for game in method_status.GAMES), db_delivery.RECORD_FORM))
+        self.assertEqual(backup_exclude.GAMES, tuple(game.lower() for game in method_status.GAMES))
+        self.assertIs(backup_exclude.read_record, db_delivery.read_record, 'one reader of the installed record')
 
 
 class ExcludeCase(fx.JobCase):
@@ -204,6 +204,10 @@ class WhatTheListLeavesOut(ExcludeCase):
                         json.dumps({**whole, 'owner': {**section, 'files': {'x.sql': None}}}),
                         json.dumps({**whole, 'owner': {**section, 'files': {'a//x.sql': 'a' * 64}}}),
                         json.dumps({**whole, 'owner': {**section, 'files': {'mywork\\two.csv': 'b' * 64}}}),
+                        *(json.dumps({**whole, 'owner': {**section, 'files': dict.fromkeys(paths, 'b' * 64)}}) for paths in (
+                            ['mywork/two.csv.'], ['mywork/two.csv '], ['mywork./two.csv'], ['mywork/nul.csv'], ['x.sqlite'],
+                            ['mywork/two.csv', 'MyWork/Two.csv'], ['mywork', 'mywork/two.csv'], ['DB_BUILD.BAT'])),
+                        b'\xef\xbb\xbf'.decode('utf-8') + json.dumps(whole),
                         json.dumps({**whole, 'owner': {name: value for name, value in whole['owner'].items() if name != 'release'}}),
                         json.dumps({**whole, 'owner': {**whole['owner'], 'release': {'name': 'R', 'time': 7}}}),
                         json.dumps({**whole, 'owner': {**whole['owner'], 'copied_from_backup': None}}),
@@ -211,7 +215,7 @@ class WhatTheListLeavesOut(ExcludeCase):
                         json.dumps({**whole, 'project': {**project, 'fingerprint': 'short'}}),
                         json.dumps({**whole, 'project': {name: value for name, value in project.items() if name != 'fingerprint'}}),
                         json.dumps(whole)[:-1] + ', "owner": ' + json.dumps(section) + '}'):
-            record.write_text(damaged, encoding='ascii')
+            record.write_text(damaged, encoding='utf-8')
             self.assertIsNotNone(db_delivery.read_record(self.tree)[1], damaged)
             out, said = self.backed_up(every)
             self.assertEqual(out, reports | databases, damaged)
