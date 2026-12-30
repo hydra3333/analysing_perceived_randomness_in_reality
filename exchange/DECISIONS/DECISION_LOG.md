@@ -34733,3 +34733,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   ZIP's own contents checked; 8 test files of backups and what makes them pass; the 20 faults planted in this one file
   are all noticed.
 - Next numbers: EX_334 (Claude's); entry 1595; RAT-202; task T056.
+
+## 1595. R-064: ONE READER OF THE INSTALLED RECORD, FOR THE BACKUP AND THE INSTALLER (30 December 2026)
+
+- **THE REVIEWER, relayed by the owner at 10:43:** R64-4 is substantially corrected; a damaged record that names
+  `mywork/two.csv.` could still leave `mywork/two.csv` unprotected; complete the check, so that both readers agree.
+  The pull and the SAME proof stay held.
+- **Taken in, commit `2a1a9028`,** by removing the second copy instead of completing it: the installer's own seven
+  functions that read and check the record are moved, unchanged, to `src/research/db_record.py`, and both the
+  installer and the backup use them. Neither can accept a record that the other refuses.
+- **DIFFERENCE FROM THE APPROVED DESIGN (a sixth, after the five of entry 1591):** a further new engine file, and
+  `installer/db_delivery.py` changes. It costs nothing more: the engine and the installer change in R-064 anyway. From
+  now on a change of that record's form is a change of the engine.
+- **Tests:** 29 kinds of damaged record; 10 test files (backups, installs, copies, the record, the database's build)
+  pass; the 16 faults planted in the two files are all noticed. In the cloud on Linux.
+- Next numbers: EX_334 (Claude's); entry 1596; RAT-202; task T056.
