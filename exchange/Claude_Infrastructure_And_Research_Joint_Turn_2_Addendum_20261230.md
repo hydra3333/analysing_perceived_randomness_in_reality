@@ -12,6 +12,12 @@ pushing it) groping/separating ... maybe something like infrastructure and share
 installer) perhaps in subfolders under infrastructure ? research has its own. db has its own. reporting an d updater
 belong with regular weekly methods runs. please consider."
 
+**The owner's aim, 30 December 2026, 19:50 ("this was my ain"):** "Ah. I thought so. they all look misplaced. a
+backuper is a backuper. an installer is an installer. it seems both share some code. none are specifically research.
+we need to take a very hard look at what we have done. I am unwilling to do go ahead with what we have in place." It
+is the test for any map: a backup's code in one folder, an installer's in another, what they share in a third, and
+none of it in research.
+
 **The reviewer's thought, relayed by the owner:** *Infrastructure* (Shared, Backup, Installer, Deployment); *Research*
 (Engine, Methods, Evaluation, Studies, Reporting, Updater); *DB* (System, Examples, Experiments, Owner's working
 area).

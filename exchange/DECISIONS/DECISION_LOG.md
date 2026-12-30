@@ -34786,3 +34786,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Still open with the owner:** whether the aim in one line is right; whether any script of his own uses files in
   `src\research`; and his word, later, for a throwaway trial of the move in the cloud. R-064 and PCF stay paused.
 - Next numbers: EX_334 (Claude's); entry 1598; RAT-202; task T056.
+
+## 1598. THE OWNER'S AIM, AND R-064 DOES NOT GO IN AS IT STANDS (30 December 2026, 19:50)
+
+- **THE OWNER, of his aim:** "Ah. I thought so. they all look misplaced. a backuper is a backuper. an installer is an
+  installer. it seems both share some code. none are specifically research. we need to take a very hard look at what
+  we have done. I am unwilling to do go ahead with what we have in place."
+- **What it settles:** the present placing does not go into any tree. R-064 goes in only with the regrouping, once the
+  two AIs and he agree on it. It is still not reverted (entry 1596).
+- **What it is the test of:** a backup's code in one place, an installer's in another, what they share in a third,
+  none of it in research. Claude's proposal of entry 1597 has exactly those: `infrastructure\backup`,
+  `infrastructure\installer`, `infrastructure\shared`. That map is still a proposal.
+- Next numbers: EX_334 (Claude's); entry 1599; RAT-202; task T056.
