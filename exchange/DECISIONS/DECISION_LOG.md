@@ -34748,3 +34748,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Tests:** 29 kinds of damaged record; 10 test files (backups, installs, copies, the record, the database's build)
   pass; the 16 faults planted in the two files are all noticed. In the cloud on Linux.
 - Next numbers: EX_334 (Claude's); entry 1596; RAT-202; task T056.
+
+## 1596. THE OWNER PAUSES R-064: FIRST, WHERE INFRASTRUCTURE FILES BELONG (30 December 2026, 17:09 to 17:42)
+
+- **THE OWNER, 17:09:** "please pause. i have not sent the blurb to chatgpt. we need to examine what we have done by
+  spreading infrastructure type files all over the place." At 17:42 he relays the reviewer's joint turn 1 (`34691602`)
+  and adds to Claude: "do not intentionally nor accidentally limit yourself to only the areas etc that they looked
+  in/at", and "also the related ini and json files."
+- **R-064 IS PAUSED, NOT REVERTED.** No further code, pull of DEV, SAME proof, approval, release or install. RAT-200,
+  RAT-201 and the corrections of entries 1591 to 1595 stand and go in with whatever is agreed. `2a1a9028` is still to
+  be read by the reviewer. PCF stays paused. The trees in use are not touched by this.
+- **CLAUDE'S TURN 2:** `exchange/Claude_Infrastructure_And_Research_Joint_Turn_2_20261230.md`: an inventory of every
+  program and of the settings, lists and records; what uses what, read from the code by program
+  (`exchange/CLAUDE_WEB_TOOLS/infra_map/`); four options.
+- **CLAUDE'S PROPOSAL, NOT APPROVED:** one new folder, `src\infrastructure`, with its own fingerprint, as the updater
+  and the reporting part have; `installer`, `deploy`, `DB` and the settings files stay where they are. None of the
+  fourteen science modules traced reaches any of the nine files concerned.
+- **Asked of the owner:** his own grouping in his words, which turn 1 calls a candidate but does not give; whether he
+  agrees with the aim; whether any script of his own uses files in `src\research`.
+- Next numbers: EX_334 (Claude's); entry 1597; RAT-202; task T056.

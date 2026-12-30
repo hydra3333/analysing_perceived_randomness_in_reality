@@ -1,0 +1,16 @@
+forecast_engine: reaches of the nine: none
+scoring: reaches of the nine: none
+readout: reaches of the nine: none
+reader: reaches of the nine: none
+ov1_ledger: reaches of the nine: none
+ov1_numeric: reaches of the nine: none
+game_state: reaches of the nine: none
+variant_lists: reaches of the nine: none
+variant_folders: reaches of the nine: none
+science_identity: reaches of the nine: none
+look_first: reaches of the nine: none
+work_pool: reaches of the nine: none
+processor_layout: reaches of the nine: none
+method_flags: reaches of the nine: none
+files that import one of the nine: 27 programs, 28 tests
+files that name infrastructure_files or infrastructure_fingerprint: 8 programs, 8 tests

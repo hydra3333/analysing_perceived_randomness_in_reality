@@ -1,0 +1,433 @@
+EACH MODULE: what it imports (* only inside a function), and what imports it (tests counted)
+
+DB/AV/av_chance.py
+   imports: DB/AV/av_games.py, DB/AV/av_rules.py, DB/AV/av_walk.py, src/research/windows_text.py
+   used by: DB/AV/av_database.py, DB/AV/av_report.py, DB/AV/av_run.py   [3 test files]
+DB/AV/av_database.py
+   imports: DB/AV/av_chance.py, DB/AV/av_games.py, DB/AV/av_invented.py, DB/AV/av_rules.py, DB/AV/av_walk.py, DB/system/db_build.py, DB/system/db_checks.py, DB/system/db_writer.py, src/research/windows_text.py
+   used by: DB/AV/av_report.py, DB/AV/av_run.py   [2 test files]
+DB/AV/av_games.py
+   imports: src/evaluation/divisions.py
+   used by: DB/AV/av_chance.py, DB/AV/av_database.py, DB/AV/av_invented.py, DB/AV/av_report.py, DB/AV/av_run.py, DB/AV/av_walk.py   [3 test files]
+DB/AV/av_invented.py
+   imports: DB/AV/av_games.py
+   used by: DB/AV/av_database.py, DB/AV/av_run.py   [2 test files]
+DB/AV/av_report.py
+   imports: DB/AV/av_chance.py, DB/AV/av_database.py, DB/AV/av_games.py, DB/AV/av_rules.py, src/research/windows_text.py
+   used by: DB/AV/av_run.py   [2 test files]
+DB/AV/av_rules.py
+   imports: -
+   used by: DB/AV/av_chance.py, DB/AV/av_database.py, DB/AV/av_report.py, DB/AV/av_run.py, DB/AV/av_walk.py   [3 test files]
+DB/AV/av_run.py
+   imports: DB/AV/av_chance.py, DB/AV/av_database.py, DB/AV/av_games.py, DB/AV/av_invented.py, DB/AV/av_report.py, DB/AV/av_rules.py, DB/system/db_build.py, DB/system/db_checks.py, DB/system/db_find.py, DB/system/db_session.py, DB/system/db_times.py, src/research/reader.py, src/research/settings.py, src/research/windows_text.py
+   used by: -   [1 test files]
+DB/AV/av_walk.py
+   imports: DB/AV/av_games.py, DB/AV/av_rules.py
+   used by: DB/AV/av_chance.py, DB/AV/av_database.py   [2 test files]
+DB/e.py
+   imports: -
+   used by: -   [0 test files]
+DB/examples/10_one_row_of_everything.py
+   imports: DB/system/db_session.py
+   used by: -   [0 test files]
+DB/examples/11_work_in_memory.py
+   imports: DB/system/db_session.py
+   used by: -   [0 test files]
+DB/system/db_acceptance.py
+   imports: src/reporting/report_inputs.py, src/research/game_state.py, src/research/installed_record.py, src/research/method_flags.py, src/research/research_job.py, src/research/science_identity.py, src/research/variant_folders.py, src/research/windows_text.py
+   used by: DB/system/db_build.py   [4 test files]
+DB/system/db_build.py
+   imports: *DB/system/db_acceptance.py, *DB/system/db_checks.py, *DB/system/db_dictionary.py, *DB/system/db_find.py, *DB/system/db_fit.py, *DB/system/db_reference.py, *DB/system/db_report_files.py, *DB/system/db_report_state.py, *DB/system/db_rows.py, *DB/system/db_session.py, *DB/system/db_software.py, *DB/system/db_status.py, DB/system/db_times.py, *DB/system/db_writer.py, *src/research/code_identity.py, *src/research/installed_record.py, *src/research/research_job.py, *src/research/science_identity.py, src/research/settings.py, src/research/tree_lock.py, *src/research/windows_text.py
+   used by: DB/AV/av_database.py, DB/AV/av_run.py, DB/system/db_find.py, DB/system/db_movie.py, DB/system/db_open.py, DB/system/db_python.py, DB/system/db_query.py, DB/system/db_save.py, DB/system/db_session.py, DB/system/db_status.py   [3 test files]
+DB/system/db_checks.py
+   imports: -
+   used by: DB/AV/av_database.py, DB/AV/av_run.py, DB/system/db_build.py, DB/system/db_writer.py   [4 test files]
+DB/system/db_dictionary.py
+   imports: -
+   used by: DB/system/db_build.py, DB/system/db_writer.py, deploy/db_definitions.py, deploy/db_documents.py   [3 test files]
+DB/system/db_find.py
+   imports: DB/system/db_build.py, DB/system/db_writer.py
+   used by: DB/AV/av_run.py, DB/system/db_build.py, DB/system/db_movie.py, DB/system/db_save.py, DB/system/db_session.py   [2 test files]
+DB/system/db_fit.py
+   imports: DB/system/db_reference.py, DB/system/db_report_fields.py, src/methods/_common/game_profiles.py, src/reporting/fair_laws.py, src/reporting/hit_rates.py, src/reporting/measures.py, src/reporting/method_reports.py, src/reporting/method_table.py
+   used by: DB/system/db_build.py   [1 test files]
+DB/system/db_movie.py
+   imports: DB/system/db_build.py, DB/system/db_find.py, DB/system/db_session.py, DB/system/db_times.py, src/research/settings.py, src/research/windows_text.py
+   used by: -   [1 test files]
+DB/system/db_open.py
+   imports: DB/system/db_build.py, DB/system/db_session.py, DB/system/db_times.py, *src/research/windows_text.py
+   used by: -   [1 test files]
+DB/system/db_python.py
+   imports: DB/system/db_build.py, DB/system/db_times.py, *src/research/windows_text.py
+   used by: -   [0 test files]
+DB/system/db_query.py
+   imports: DB/system/db_build.py, DB/system/db_session.py, DB/system/db_times.py, *src/research/windows_text.py
+   used by: DB/system/db_save.py   [6 test files]
+DB/system/db_reference.py
+   imports: DB/system/db_report_fields.py, src/methods/_common/game_profiles.py, src/reporting/fair_laws.py, src/reporting/hit_rates.py, src/reporting/measures.py, src/reporting/method_reports.py
+   used by: DB/system/db_build.py, DB/system/db_fit.py   [4 test files]
+DB/system/db_report_fields.py
+   imports: src/reporting/hit_rates.py, src/reporting/measures.py, src/reporting/method_reports.py, src/reporting/ranking_reports.py
+   used by: DB/system/db_fit.py, DB/system/db_reference.py, DB/system/db_report_files.py, DB/system/db_report_state.py, deploy/db_definitions.py, deploy/db_documents.py   [5 test files]
+DB/system/db_report_files.py
+   imports: DB/system/db_report_fields.py, src/reporting/fair_laws.py, src/reporting/hit_rates.py, src/reporting/measures.py, src/reporting/ranking_reports.py
+   used by: DB/system/db_build.py   [3 test files]
+DB/system/db_report_state.py
+   imports: DB/system/db_report_fields.py, src/reporting/fair_laws.py, src/reporting/hit_rates.py, src/reporting/inventory.py, src/reporting/measures.py, src/reporting/method_reports.py, src/reporting/printouts.py, src/reporting/ranking_reports.py, src/reporting/report_job.py, src/reporting/report_settings.py, src/reporting/track_table.py, src/research/code_identity.py
+   used by: DB/system/db_build.py, DB/system/db_status.py   [2 test files]
+DB/system/db_rows.py
+   imports: src/methods/_common/game_profiles.py, src/reporting/method_table.py, src/research/forecast_engine.py, src/research/method_flags.py, src/research/ov1_ledger.py, src/research/reader.py, src/research/variant_lists.py
+   used by: DB/system/db_build.py   [3 test files]
+DB/system/db_save.py
+   imports: DB/system/db_build.py, DB/system/db_find.py, DB/system/db_query.py, DB/system/db_session.py, DB/system/db_times.py, DB/system/db_writer.py, *src/research/windows_text.py
+   used by: -   [2 test files]
+DB/system/db_session.py
+   imports: DB/system/db_build.py, DB/system/db_find.py, DB/system/db_status.py, DB/system/db_writer.py, src/research/settings.py
+   used by: DB/AV/av_run.py, DB/examples/10_one_row_of_everything.py, DB/examples/11_work_in_memory.py, DB/system/db_build.py, DB/system/db_movie.py, DB/system/db_open.py, DB/system/db_query.py, DB/system/db_save.py   [5 test files]
+DB/system/db_software.py
+   imports: *deploy/db_lists.py, src/research/windows_text.py
+   used by: DB/system/db_build.py, DB/system/db_status.py   [3 test files]
+DB/system/db_status.py
+   imports: DB/system/db_build.py, *DB/system/db_report_state.py, DB/system/db_software.py, *src/reporting/inventory.py, *src/reporting/printouts.py, *src/research/code_identity.py, *src/research/reader.py, *src/research/science_identity.py, *src/research/tree_lock.py
+   used by: DB/system/db_build.py, DB/system/db_session.py   [2 test files]
+DB/system/db_times.py
+   imports: -
+   used by: DB/AV/av_run.py, DB/system/db_build.py, DB/system/db_movie.py, DB/system/db_open.py, DB/system/db_python.py, DB/system/db_query.py, DB/system/db_save.py, installer/start_programs.py   [2 test files]
+DB/system/db_writer.py
+   imports: DB/system/db_checks.py, DB/system/db_dictionary.py
+   used by: DB/AV/av_database.py, DB/system/db_build.py, DB/system/db_find.py, DB/system/db_save.py, DB/system/db_session.py   [3 test files]
+cpu_topology_tester/hwmonitor_log_summary.py
+   imports: -
+   used by: -   [0 test files]
+cpu_topology_tester/make_v0_3_plan_baseline.py
+   imports: -
+   used by: -   [0 test files]
+cpu_topology_tester/worker_spreading_probe.py
+   imports: -
+   used by: cpu_topology_tester/worker_spreading_probe_tests.py   [0 test files]
+cpu_topology_tester/worker_spreading_probe_tests.py
+   imports: cpu_topology_tester/worker_spreading_probe.py
+   used by: -   [0 test files]
+deploy/compare_science_with_backup.py
+   imports: *src/research/method_flags.py, *src/research/ov1_ledger.py, *src/research/reader.py, *src/research/research_job.py, *src/research/settings.py, *src/research/tree_lock.py, *src/research/variant_folders.py, *src/research/variant_lists.py, *src/research/windows_text.py
+   used by: -   [1 test files]
+deploy/db_definitions.py
+   imports: DB/system/db_dictionary.py, DB/system/db_report_fields.py, src/reporting/fair_laws.py, src/research/windows_text.py
+   used by: deploy/db_documents.py   [1 test files]
+deploy/db_documents.py
+   imports: DB/system/db_dictionary.py, DB/system/db_report_fields.py, deploy/db_definitions.py, src/reporting/fair_laws.py, src/reporting/measures.py, src/research/windows_text.py
+   used by: -   [1 test files]
+deploy/db_lists.py
+   imports: deploy/file_form.py
+   used by: DB/system/db_software.py, deploy/dev_tools.py, deploy/release_tools.py   [9 test files]
+deploy/dev_command.py
+   imports: *deploy/dev_tools.py, *deploy/release_tools.py, *src/research/settings.py, *src/research/tree_lock.py, *src/research/windows_text.py
+   used by: -   [1 test files]
+deploy/dev_tools.py
+   imports: deploy/db_lists.py, deploy/tree_parts.py, installer/db_delivery.py, installer/layout.py, src/research/method_flags.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research/windows_text.py
+   used by: deploy/dev_command.py   [3 test files]
+deploy/file_form.py
+   imports: -
+   used by: deploy/db_lists.py   [21 test files]
+deploy/release_tools.py
+   imports: deploy/db_lists.py, installer/db_delivery.py, installer/layout.py, src/research/method_flags.py, src/research/package_list.py, src/research/settings.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research/windows_text.py
+   used by: deploy/dev_command.py   [2 test files]
+deploy/tree_parts.py
+   imports: installer/layout.py
+   used by: deploy/dev_tools.py   [3 test files]
+installer/__init__.py
+   imports: -
+   used by: -   [0 test files]
+installer/copying.py
+   imports: installer/db_delivery.py, installer/layout.py, installer/planner.py, installer/receiver.py, installer/zip_check.py, src/research/backup.py, src/research/backup_exclude.py, src/research/code_identity.py, src/research/installed_record.py, src/research/package_list.py, *src/research/reader.py, *src/research/science_identity.py, *src/research/settings.py, src/research/tree_lock.py, src/research/variant_lists.py, src/research/windows_text.py
+   used by: installer/start_programs.py   [3 test files]
+installer/db_delivery.py
+   imports: installer/layout.py, src/research/code_identity.py, src/research/db_record.py, src/research/method_flags.py, src/research/windows_text.py
+   used by: deploy/dev_tools.py, deploy/release_tools.py, installer/copying.py, installer/planner.py, installer/receiver.py, installer/release_check.py   [2 test files]
+installer/layout.py
+   imports: src/research/code_identity.py, src/research/db_record.py
+   used by: deploy/dev_tools.py, deploy/release_tools.py, deploy/tree_parts.py, installer/copying.py, installer/db_delivery.py, installer/planner.py, installer/receiver.py, installer/release_check.py   [4 test files]
+installer/planner.py
+   imports: installer/db_delivery.py, installer/layout.py, src/research/code_identity.py, src/research/method_flags.py, src/research/variant_folders.py, src/research/windows_text.py
+   used by: installer/copying.py, installer/receiver.py   [1 test files]
+installer/receiver.py
+   imports: installer/db_delivery.py, installer/layout.py, installer/planner.py, installer/release_check.py, src/research/backup.py, src/research/backup_exclude.py, src/research/installed_record.py, src/research/method_flags.py, *src/research/method_status.py, src/research/package_list.py, *src/research/reader.py, src/research/settings.py, src/research/tree_lock.py, src/research/windows_text.py
+   used by: installer/copying.py, installer/start_programs.py   [4 test files]
+installer/release_check.py
+   imports: installer/db_delivery.py, installer/layout.py, src/research/code_identity.py, src/research/method_flags.py, src/research/settings.py, src/research/variant_folders.py, src/research/windows_text.py
+   used by: installer/receiver.py, installer/start_programs.py   [2 test files]
+installer/start/Copy_From_Backup.py
+   imports: *installer/start_programs.py, *src/research/windows_text.py
+   used by: -   [0 test files]
+installer/start/Install_Release.py
+   imports: *installer/start_programs.py, *src/research/windows_text.py
+   used by: -   [0 test files]
+installer/start_programs.py
+   imports: *DB/system/db_times.py, *installer/copying.py, *installer/receiver.py, installer/release_check.py, src/research/windows_text.py
+   used by: installer/start/Copy_From_Backup.py, installer/start/Install_Release.py   [1 test files]
+installer/zip_check.py
+   imports: -
+   used by: installer/copying.py   [1 test files]
+src/evaluation/__init__.py
+   imports: -
+   used by: -   [0 test files]
+src/evaluation/divisions.py
+   imports: -
+   used by: DB/AV/av_games.py, src/reporting/fair_laws.py, src/reporting/method_reports.py, src/reporting/track_table.py, src/reporting/workbook.py, src/research/scoring.py   [2 test files]
+src/methods/_common/__init__.py
+   imports: -
+   used by: -   [0 test files]
+src/methods/_common/canonical_encoding.py
+   imports: -
+   used by: src/methods/_common/contract_records.py, src/research/reader.py, src/research/variant_lists.py   [1 test files]
+src/methods/_common/contract_forecast.py
+   imports: src/methods/_common/contract_records.py, src/methods/_common/contract_task.py, src/methods/_common/contract_vocab.py
+   used by: src/research/readout.py   [1 test files]
+src/methods/_common/contract_records.py
+   imports: src/methods/_common/canonical_encoding.py, src/methods/_common/contract_vocab.py, src/methods/_common/game_profiles.py
+   used by: src/methods/_common/contract_forecast.py, src/methods/_common/contract_task.py, src/reporting/method_table.py, src/research/forecast_engine.py, src/research/readout.py   [1 test files]
+src/methods/_common/contract_task.py
+   imports: src/methods/_common/contract_records.py, src/methods/_common/contract_vocab.py
+   used by: src/methods/_common/contract_forecast.py, src/research/forecast_engine.py   [0 test files]
+src/methods/_common/contract_vocab.py
+   imports: -
+   used by: src/methods/_common/contract_forecast.py, src/methods/_common/contract_records.py, src/methods/_common/contract_task.py   [0 test files]
+src/methods/_common/game_profiles.py
+   imports: -
+   used by: DB/system/db_fit.py, DB/system/db_reference.py, DB/system/db_rows.py, src/methods/_common/contract_records.py, src/reporting/printouts.py, src/reporting/studies/E_068/study_e68.py, src/reporting/track_table.py, src/research/forecast_engine.py, src/research/ov1_ledger.py, src/research/reader.py, src/research/readout.py, src/research/research_job.py, src/research/scoring.py, src/research/variant_folders.py, src/updater/results_updater.py   [2 test files]
+src/methods/_shared/occurrence_counts_v1.py
+   imports: -
+   used by: -   [0 test files]
+src/methods/_shared/polynomial_fits_v1.py
+   imports: -
+   used by: -   [0 test files]
+src/methods/_shared/recurrence_gaps_v1.py
+   imports: -
+   used by: -   [0 test files]
+src/methods/_shared/wave_fit_v1.py
+   imports: -
+   used by: -   [4 test files]
+src/reporting/__init__.py
+   imports: -
+   used by: -   [0 test files]
+src/reporting/draw_detail.py
+   imports: src/reporting/method_table.py, src/reporting/ranking_reports.py, src/reporting/track_table.py, src/research/forecast_engine.py
+   used by: src/reporting/workbook.py   [1 test files]
+src/reporting/fair_laws.py
+   imports: src/evaluation/divisions.py, *src/research/work_pool.py
+   used by: DB/system/db_fit.py, DB/system/db_reference.py, DB/system/db_report_files.py, DB/system/db_report_state.py, deploy/db_definitions.py, deploy/db_documents.py, src/reporting/hit_rates.py, src/reporting/measures.py, src/reporting/method_reports.py, src/reporting/method_table.py, src/reporting/ranking_reports.py, src/reporting/report_draws.py, src/reporting/report_job.py, src/reporting/report_settings.py, src/reporting/shading.py, src/reporting/track_table.py, src/research/research_job.py   [18 test files]
+src/reporting/hit_rates.py
+   imports: src/reporting/fair_laws.py, src/reporting/measures.py, src/reporting/ranking_reports.py
+   used by: DB/system/db_fit.py, DB/system/db_reference.py, DB/system/db_report_fields.py, DB/system/db_report_files.py, DB/system/db_report_state.py, src/reporting/report_draws.py, src/reporting/report_job.py, src/reporting/workbook.py   [3 test files]
+src/reporting/inventory.py
+   imports: src/research/variant_lists.py, src/research/windows_text.py
+   used by: DB/system/db_report_state.py, DB/system/db_status.py, src/reporting/report_draws.py, src/reporting/report_job.py   [5 test files]
+src/reporting/measures.py
+   imports: src/reporting/fair_laws.py
+   used by: DB/system/db_fit.py, DB/system/db_reference.py, DB/system/db_report_fields.py, DB/system/db_report_files.py, DB/system/db_report_state.py, deploy/db_documents.py, src/reporting/hit_rates.py, src/reporting/method_reports.py, src/reporting/method_table.py, src/reporting/ranking_reports.py, src/reporting/report_job.py, src/reporting/report_settings.py, src/reporting/shading.py, src/reporting/workbook.py   [11 test files]
+src/reporting/method_reports.py
+   imports: src/evaluation/divisions.py, src/reporting/fair_laws.py, src/reporting/measures.py, src/reporting/method_table.py, src/reporting/printouts.py, src/reporting/ranking_reports.py
+   used by: DB/system/db_fit.py, DB/system/db_reference.py, DB/system/db_report_fields.py, DB/system/db_report_state.py, src/reporting/report_draws.py, src/reporting/report_job.py, src/reporting/workbook.py   [3 test files]
+src/reporting/method_table.py
+   imports: src/methods/_common/contract_records.py, src/reporting/fair_laws.py, src/reporting/measures.py, src/reporting/track_table.py, src/research/variant_lists.py
+   used by: DB/system/db_fit.py, DB/system/db_rows.py, src/reporting/draw_detail.py, src/reporting/method_reports.py, src/reporting/report_draws.py, src/reporting/report_job.py   [7 test files]
+src/reporting/printouts.py
+   imports: src/methods/_common/game_profiles.py, src/research/game_state.py, src/research/ov1_ledger.py, src/research/ov1_numeric.py, src/research/variant_lists.py, src/research/windows_text.py
+   used by: DB/system/db_report_state.py, DB/system/db_status.py, src/reporting/method_reports.py, src/reporting/ranking_reports.py, src/reporting/report_draws.py, src/reporting/report_job.py   [7 test files]
+src/reporting/ranking_reports.py
+   imports: src/reporting/fair_laws.py, src/reporting/measures.py, src/reporting/printouts.py, src/reporting/track_table.py
+   used by: DB/system/db_report_fields.py, DB/system/db_report_files.py, DB/system/db_report_state.py, src/reporting/draw_detail.py, src/reporting/hit_rates.py, src/reporting/method_reports.py, src/reporting/report_draws.py, src/reporting/report_job.py, src/reporting/shading.py, src/reporting/workbook.py   [12 test files]
+src/reporting/report_draws.py
+   imports: src/reporting/fair_laws.py, src/reporting/hit_rates.py, src/reporting/inventory.py, src/reporting/method_reports.py, src/reporting/method_table.py, src/reporting/printouts.py, src/reporting/ranking_reports.py, *src/reporting/report_inputs.py, src/reporting/report_settings.py, src/reporting/workbook.py, *src/research/science_identity.py, *src/research/work_pool.py
+   used by: src/reporting/report_job.py   [1 test files]
+src/reporting/report_inputs.py
+   imports: src/research/code_identity.py, src/research/game_state.py, src/research/method_flags.py, src/research/ov1_ledger.py, src/research/reader.py, src/research/science_identity.py, src/research/variant_folders.py, src/research/variant_lists.py
+   used by: DB/system/db_acceptance.py, src/reporting/report_draws.py, src/reporting/report_job.py   [3 test files]
+src/reporting/report_job.py
+   imports: src/reporting/fair_laws.py, src/reporting/hit_rates.py, src/reporting/inventory.py, src/reporting/measures.py, src/reporting/method_reports.py, src/reporting/method_table.py, src/reporting/printouts.py, src/reporting/ranking_reports.py, *src/reporting/report_draws.py, src/reporting/report_inputs.py, src/reporting/report_settings.py, src/reporting/track_table.py, src/reporting/workbook.py, src/research/code_identity.py, src/research/processor_layout.py, src/research/science_identity.py, src/research/settings.py, src/research/tree_lock.py, src/research/windows_text.py, *src/research/work_pool.py
+   used by: DB/system/db_report_state.py, src/research/research_job.py, src/research_command.py   [9 test files]
+src/reporting/report_settings.py
+   imports: src/reporting/fair_laws.py, src/reporting/measures.py, src/research/windows_text.py
+   used by: DB/system/db_report_state.py, src/reporting/report_draws.py, src/reporting/report_job.py   [5 test files]
+src/reporting/shading.py
+   imports: src/reporting/fair_laws.py, src/reporting/measures.py, src/reporting/ranking_reports.py, src/reporting/track_table.py
+   used by: src/reporting/workbook.py   [5 test files]
+src/reporting/studies/E_068/collective_law_v1.py
+   imports: -
+   used by: src/reporting/studies/E_068/study_e68.py   [0 test files]
+src/reporting/studies/E_068/study_e68.py
+   imports: src/methods/_common/game_profiles.py, src/reporting/studies/E_068/collective_law_v1.py, src/research/installed_record.py, src/research/reader.py, src/research/scoring.py, src/research/settings.py, src/research/tree_lock.py, src/research/windows_text.py
+   used by: -   [0 test files]
+src/reporting/track_table.py
+   imports: src/evaluation/divisions.py, src/methods/_common/game_profiles.py, src/reporting/fair_laws.py, src/research/forecast_engine.py, src/research/game_state.py
+   used by: DB/system/db_report_state.py, src/reporting/draw_detail.py, src/reporting/method_table.py, src/reporting/ranking_reports.py, src/reporting/report_job.py, src/reporting/shading.py, src/reporting/workbook.py   [11 test files]
+src/reporting/workbook.py
+   imports: src/evaluation/divisions.py, src/reporting/draw_detail.py, src/reporting/hit_rates.py, src/reporting/measures.py, src/reporting/method_reports.py, src/reporting/ranking_reports.py, src/reporting/shading.py, src/reporting/track_table.py, src/research/forecast_engine.py, src/research/game_state.py
+   used by: src/reporting/report_draws.py, src/reporting/report_job.py   [6 test files]
+src/research/__init__.py
+   imports: -
+   used by: src/research/work_pool.py   [0 test files]
+src/research/backup.py
+   imports: src/research/backup_exclude.py, src/research/settings.py, src/research/tree_lock.py
+   used by: installer/copying.py, installer/receiver.py, src/research/method_status.py, src/research/research_job.py, src/research_command.py   [5 test files]
+src/research/backup_exclude.py
+   imports: src/research/db_record.py, src/research/windows_text.py
+   used by: installer/copying.py, installer/receiver.py, src/research/backup.py   [2 test files]
+src/research/code_identity.py
+   imports: src/research/method_flags.py, src/research/variant_lists.py
+   used by: DB/system/db_build.py, DB/system/db_report_state.py, DB/system/db_status.py, installer/copying.py, installer/db_delivery.py, installer/layout.py, installer/planner.py, installer/release_check.py, src/reporting/report_inputs.py, src/reporting/report_job.py, src/research/installed_record.py, src/research/research_job.py   [10 test files]
+src/research/db_record.py
+   imports: src/research/windows_text.py
+   used by: installer/db_delivery.py, installer/layout.py, src/research/backup_exclude.py   [1 test files]
+src/research/forecast_engine.py
+   imports: src/methods/_common/contract_records.py, src/methods/_common/contract_task.py, src/methods/_common/game_profiles.py, src/research/method_api.py, src/research/reader.py, src/research/readout.py, src/research/variant_folders.py, src/research/work_pool.py
+   used by: DB/system/db_rows.py, src/reporting/draw_detail.py, src/reporting/track_table.py, src/reporting/workbook.py, src/research/research_job.py   [3 test files]
+src/research/game_state.py
+   imports: src/research/method_flags.py, src/research/reader.py, src/research/scoring.py, src/research/variant_folders.py, src/research/variant_lists.py
+   used by: DB/system/db_acceptance.py, src/reporting/printouts.py, src/reporting/report_inputs.py, src/reporting/track_table.py, src/reporting/workbook.py, src/research/ov1_ledger.py, src/research/research_job.py   [3 test files]
+src/research/installed_record.py
+   imports: src/research/code_identity.py, src/research/variant_folders.py, src/research/windows_text.py
+   used by: DB/system/db_acceptance.py, DB/system/db_build.py, installer/copying.py, installer/receiver.py, src/reporting/studies/E_068/study_e68.py, src/research_command.py   [5 test files]
+src/research/look_first.py
+   imports: src/research/method_flags.py, src/research/science_identity.py, src/research/variant_lists.py
+   used by: src/research/research_job.py   [1 test files]
+src/research/method_api.py
+   imports: -
+   used by: src/research/forecast_engine.py   [7 test files]
+src/research/method_flags.py
+   imports: src/research/windows_text.py
+   used by: DB/system/db_acceptance.py, DB/system/db_rows.py, deploy/compare_science_with_backup.py, deploy/dev_tools.py, deploy/release_tools.py, installer/db_delivery.py, installer/planner.py, installer/receiver.py, installer/release_check.py, src/reporting/report_inputs.py, src/research/code_identity.py, src/research/game_state.py, src/research/look_first.py, src/research/method_status.py, src/research/research_job.py, src/research/variant_folders.py   [17 test files]
+src/research/method_status.py
+   imports: src/research/backup.py, src/research/method_flags.py, src/research/reader.py, src/research/tree_lock.py, src/research/variant_folders.py
+   used by: installer/receiver.py, src/research_command.py   [2 test files]
+src/research/ov1_ledger.py
+   imports: src/methods/_common/game_profiles.py, src/research/game_state.py, src/research/ov1_numeric.py, src/research/variant_lists.py, src/research/work_pool.py
+   used by: DB/system/db_rows.py, deploy/compare_science_with_backup.py, src/reporting/printouts.py, src/reporting/report_inputs.py, src/research/research_job.py, src/research/science_identity.py   [3 test files]
+src/research/ov1_numeric.py
+   imports: -
+   used by: src/reporting/printouts.py, src/research/ov1_ledger.py   [3 test files]
+src/research/package_list.py
+   imports: -
+   used by: deploy/release_tools.py, installer/copying.py, installer/receiver.py, src/research_command.py   [3 test files]
+src/research/processor_layout.py
+   imports: -
+   used by: src/reporting/report_job.py, src/research/research_job.py, src/research/work_pool.py   [3 test files]
+src/research/reader.py
+   imports: *src/methods/_common/canonical_encoding.py, src/methods/_common/game_profiles.py
+   used by: DB/AV/av_run.py, DB/system/db_rows.py, DB/system/db_status.py, deploy/compare_science_with_backup.py, installer/copying.py, installer/receiver.py, src/reporting/report_inputs.py, src/reporting/studies/E_068/study_e68.py, src/research/forecast_engine.py, src/research/game_state.py, src/research/method_status.py, src/research/research_job.py, src/research/scoring.py, src/updater/results_updater.py   [8 test files]
+src/research/readout.py
+   imports: src/methods/_common/contract_forecast.py, src/methods/_common/contract_records.py, src/methods/_common/game_profiles.py
+   used by: src/research/forecast_engine.py   [1 test files]
+src/research/research_job.py
+   imports: src/methods/_common/game_profiles.py, *src/reporting/fair_laws.py, *src/reporting/report_job.py, src/research/backup.py, src/research/code_identity.py, src/research/forecast_engine.py, src/research/game_state.py, src/research/look_first.py, src/research/method_flags.py, src/research/ov1_ledger.py, src/research/processor_layout.py, src/research/reader.py, src/research/science_identity.py, src/research/scoring.py, src/research/settings.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research/variant_lists.py, src/research/windows_text.py, src/research/work_pool.py, *src/updater/results_updater.py
+   used by: DB/system/db_acceptance.py, DB/system/db_build.py, deploy/compare_science_with_backup.py, src/research_command.py   [13 test files]
+src/research/science_identity.py
+   imports: src/research/ov1_ledger.py, src/research/variant_lists.py, src/research/windows_text.py
+   used by: DB/system/db_acceptance.py, DB/system/db_build.py, DB/system/db_status.py, installer/copying.py, src/reporting/report_draws.py, src/reporting/report_inputs.py, src/reporting/report_job.py, src/research/look_first.py, src/research/research_job.py   [8 test files]
+src/research/scoring.py
+   imports: src/evaluation/divisions.py, src/methods/_common/game_profiles.py, src/research/reader.py
+   used by: src/reporting/studies/E_068/study_e68.py, src/research/game_state.py, src/research/research_job.py   [1 test files]
+src/research/settings.py
+   imports: src/research/windows_text.py, *src/research/work_pool.py
+   used by: DB/AV/av_run.py, DB/system/db_build.py, DB/system/db_movie.py, DB/system/db_session.py, deploy/compare_science_with_backup.py, deploy/dev_command.py, deploy/release_tools.py, installer/copying.py, installer/receiver.py, installer/release_check.py, src/reporting/report_job.py, src/reporting/studies/E_068/study_e68.py, src/research/backup.py, src/research/research_job.py, src/research/tree_lock.py, src/research_command.py   [12 test files]
+src/research/tree_lock.py
+   imports: src/research/settings.py, src/research/windows_text.py, src/research/work_pool.py
+   used by: DB/system/db_build.py, DB/system/db_status.py, deploy/compare_science_with_backup.py, deploy/dev_command.py, deploy/dev_tools.py, deploy/release_tools.py, installer/copying.py, installer/receiver.py, src/reporting/report_job.py, src/reporting/studies/E_068/study_e68.py, src/research/backup.py, src/research/method_status.py, src/research/research_job.py, src/research_command.py   [12 test files]
+src/research/variant_folders.py
+   imports: src/methods/_common/game_profiles.py, src/research/method_flags.py, src/research/windows_text.py
+   used by: DB/system/db_acceptance.py, deploy/compare_science_with_backup.py, deploy/dev_tools.py, deploy/release_tools.py, installer/planner.py, installer/release_check.py, src/reporting/report_inputs.py, src/research/forecast_engine.py, src/research/game_state.py, src/research/installed_record.py, src/research/method_status.py, src/research/research_job.py   [4 test files]
+src/research/variant_lists.py
+   imports: src/methods/_common/canonical_encoding.py
+   used by: DB/system/db_rows.py, deploy/compare_science_with_backup.py, installer/copying.py, src/reporting/inventory.py, src/reporting/method_table.py, src/reporting/printouts.py, src/reporting/report_inputs.py, src/research/code_identity.py, src/research/game_state.py, src/research/look_first.py, src/research/ov1_ledger.py, src/research/research_job.py, src/research/science_identity.py, src/updater/results_updater.py   [11 test files]
+src/research/windows_text.py
+   imports: -
+   used by: DB/AV/av_chance.py, DB/AV/av_database.py, DB/AV/av_report.py, DB/AV/av_run.py, DB/system/db_acceptance.py, DB/system/db_build.py, DB/system/db_movie.py, DB/system/db_open.py, DB/system/db_python.py, DB/system/db_query.py, DB/system/db_save.py, DB/system/db_software.py, deploy/compare_science_with_backup.py, deploy/db_definitions.py, deploy/db_documents.py, deploy/dev_command.py, deploy/dev_tools.py, deploy/release_tools.py, installer/copying.py, installer/db_delivery.py, installer/planner.py, installer/receiver.py, installer/release_check.py, installer/start/Copy_From_Backup.py, installer/start/Install_Release.py, installer/start_programs.py, src/reporting/inventory.py, src/reporting/printouts.py, src/reporting/report_job.py, src/reporting/report_settings.py, src/reporting/studies/E_068/study_e68.py, src/research/backup_exclude.py, src/research/db_record.py, src/research/installed_record.py, src/research/method_flags.py, src/research/research_job.py, src/research/science_identity.py, src/research/settings.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research_command.py   [4 test files]
+src/research/work_pool.py
+   imports: *src/research/__init__.py, src/research/processor_layout.py
+   used by: src/reporting/fair_laws.py, src/reporting/report_draws.py, src/reporting/report_job.py, src/research/forecast_engine.py, src/research/ov1_ledger.py, src/research/research_job.py, src/research/settings.py, src/research/tree_lock.py   [7 test files]
+src/research_command.py
+   imports: *src/reporting/report_job.py, *src/research/backup.py, *src/research/installed_record.py, *src/research/method_status.py, *src/research/package_list.py, *src/research/research_job.py, *src/research/settings.py, *src/research/tree_lock.py, *src/research/windows_text.py, *src/updater/results_updater.py
+   used by: -   [5 test files]
+src/updater/__init__.py
+   imports: -
+   used by: -   [0 test files]
+src/updater/results_updater.py
+   imports: src/methods/_common/game_profiles.py, src/research/reader.py, src/research/variant_lists.py
+   used by: src/research/research_job.py, src/research_command.py   [1 test files]
+
+IMPORTS BETWEEN AREAS (from -> to: how many files, which targets)
+
+DB/AV -> DB/system: 2 file(s); db_build, db_checks, db_find, db_session, db_times, db_writer
+DB/AV -> src/evaluation: 1 file(s); divisions
+DB/AV -> src/research: 4 file(s); reader, settings, windows_text
+DB/examples -> DB/system: 2 file(s); db_session
+DB/system -> deploy: 1 file(s); db_lists
+DB/system -> src/methods/_common: 3 file(s); game_profiles
+DB/system -> src/reporting: 8 file(s); fair_laws, hit_rates, inventory, measures, method_reports, method_table, printouts, ranking_reports, report_inputs, report_job, report_settings, track_table
+DB/system -> src/research: 12 file(s); code_identity, forecast_engine, game_state, installed_record, method_flags, ov1_ledger, reader, research_job, science_identity, settings, tree_lock, variant_folders, variant_lists, windows_text
+deploy -> DB/system: 2 file(s); db_dictionary, db_report_fields
+deploy -> installer: 3 file(s); db_delivery, layout
+deploy -> src/reporting: 2 file(s); fair_laws, measures
+deploy -> src/research: 6 file(s); method_flags, ov1_ledger, package_list, reader, research_job, settings, tree_lock, variant_folders, variant_lists, windows_text
+installer -> DB/system: 1 file(s); db_times
+installer -> src/research: 9 file(s); backup, backup_exclude, code_identity, db_record, installed_record, method_flags, method_status, package_list, reader, science_identity, settings, tree_lock, variant_folders, variant_lists, windows_text
+src/reporting -> src/evaluation: 4 file(s); divisions
+src/reporting -> src/methods/_common: 4 file(s); contract_records, game_profiles
+src/reporting -> src/research: 12 file(s); code_identity, forecast_engine, game_state, installed_record, method_flags, ov1_ledger, ov1_numeric, processor_layout, reader, science_identity, scoring, settings, tree_lock, variant_folders, variant_lists, windows_text, work_pool
+src/research -> src/evaluation: 1 file(s); divisions
+src/research -> src/methods/_common: 8 file(s); canonical_encoding, contract_forecast, contract_records, contract_task, game_profiles
+src/research -> src/reporting: 1 file(s); fair_laws, report_job
+src/research -> src/updater: 1 file(s); results_updater
+src/research_command.py -> src/reporting: 1 file(s); report_job
+src/research_command.py -> src/research: 1 file(s); backup, installed_record, method_status, package_list, research_job, settings, tree_lock, windows_text
+src/research_command.py -> src/updater: 1 file(s); results_updater
+src/updater -> src/methods/_common: 1 file(s); game_profiles
+src/updater -> src/research: 1 file(s); reader, variant_lists
+
+WHAT EACH STARTING POINT REACHES IN ALL
+
+src/research/forecast_engine.py:
+   src/methods/_common/canonical_encoding.py, src/methods/_common/contract_forecast.py, src/methods/_common/contract_records.py, src/methods/_common/contract_task.py, src/methods/_common/contract_vocab.py, src/methods/_common/game_profiles.py, src/research/__init__.py, src/research/method_api.py, src/research/method_flags.py, src/research/processor_layout.py, src/research/reader.py, src/research/readout.py, src/research/variant_folders.py, src/research/windows_text.py, src/research/work_pool.py
+src/research/scoring.py:
+   src/evaluation/divisions.py, src/methods/_common/canonical_encoding.py, src/methods/_common/game_profiles.py, src/research/reader.py
+src/research/work_pool.py:
+   src/research/__init__.py, src/research/processor_layout.py
+src/research/backup.py:
+   src/research/__init__.py, src/research/backup_exclude.py, src/research/db_record.py, src/research/processor_layout.py, src/research/settings.py, src/research/tree_lock.py, src/research/windows_text.py, src/research/work_pool.py
+src/research/method_status.py:
+   src/methods/_common/canonical_encoding.py, src/methods/_common/game_profiles.py, src/research/__init__.py, src/research/backup.py, src/research/backup_exclude.py, src/research/db_record.py, src/research/method_flags.py, src/research/processor_layout.py, src/research/reader.py, src/research/settings.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research/windows_text.py, src/research/work_pool.py
+src/research/settings.py:
+   src/research/__init__.py, src/research/processor_layout.py, src/research/windows_text.py, src/research/work_pool.py
+src/research/tree_lock.py:
+   src/research/__init__.py, src/research/processor_layout.py, src/research/settings.py, src/research/windows_text.py, src/research/work_pool.py
+src/research/research_job.py:
+   src/evaluation/divisions.py, src/methods/_common/canonical_encoding.py, src/methods/_common/contract_forecast.py, src/methods/_common/contract_records.py, src/methods/_common/contract_task.py, src/methods/_common/contract_vocab.py, src/methods/_common/game_profiles.py, src/reporting/draw_detail.py, src/reporting/fair_laws.py, src/reporting/hit_rates.py, src/reporting/inventory.py, src/reporting/measures.py, src/reporting/method_reports.py, src/reporting/method_table.py, src/reporting/printouts.py, src/reporting/ranking_reports.py, src/reporting/report_draws.py, src/reporting/report_inputs.py, src/reporting/report_job.py, src/reporting/report_settings.py, src/reporting/shading.py, src/reporting/track_table.py, src/reporting/workbook.py, src/research/__init__.py, src/research/backup.py, src/research/backup_exclude.py, src/research/code_identity.py, src/research/db_record.py, src/research/forecast_engine.py, src/research/game_state.py, src/research/look_first.py, src/research/method_api.py, src/research/method_flags.py, src/research/ov1_ledger.py, src/research/ov1_numeric.py, src/research/processor_layout.py, src/research/reader.py, src/research/readout.py, src/research/science_identity.py, src/research/scoring.py, src/research/settings.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research/variant_lists.py, src/research/windows_text.py, src/research/work_pool.py, src/updater/results_updater.py
+src/research_command.py:
+   src/evaluation/divisions.py, src/methods/_common/canonical_encoding.py, src/methods/_common/contract_forecast.py, src/methods/_common/contract_records.py, src/methods/_common/contract_task.py, src/methods/_common/contract_vocab.py, src/methods/_common/game_profiles.py, src/reporting/draw_detail.py, src/reporting/fair_laws.py, src/reporting/hit_rates.py, src/reporting/inventory.py, src/reporting/measures.py, src/reporting/method_reports.py, src/reporting/method_table.py, src/reporting/printouts.py, src/reporting/ranking_reports.py, src/reporting/report_draws.py, src/reporting/report_inputs.py, src/reporting/report_job.py, src/reporting/report_settings.py, src/reporting/shading.py, src/reporting/track_table.py, src/reporting/workbook.py, src/research/__init__.py, src/research/backup.py, src/research/backup_exclude.py, src/research/code_identity.py, src/research/db_record.py, src/research/forecast_engine.py, src/research/game_state.py, src/research/installed_record.py, src/research/look_first.py, src/research/method_api.py, src/research/method_flags.py, src/research/method_status.py, src/research/ov1_ledger.py, src/research/ov1_numeric.py, src/research/package_list.py, src/research/processor_layout.py, src/research/reader.py, src/research/readout.py, src/research/research_job.py, src/research/science_identity.py, src/research/scoring.py, src/research/settings.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research/variant_lists.py, src/research/windows_text.py, src/research/work_pool.py, src/updater/results_updater.py
+src/updater/results_updater.py:
+   src/methods/_common/canonical_encoding.py, src/methods/_common/game_profiles.py, src/research/reader.py, src/research/variant_lists.py
+src/reporting/report_job.py:
+   src/evaluation/divisions.py, src/methods/_common/canonical_encoding.py, src/methods/_common/contract_forecast.py, src/methods/_common/contract_records.py, src/methods/_common/contract_task.py, src/methods/_common/contract_vocab.py, src/methods/_common/game_profiles.py, src/reporting/draw_detail.py, src/reporting/fair_laws.py, src/reporting/hit_rates.py, src/reporting/inventory.py, src/reporting/measures.py, src/reporting/method_reports.py, src/reporting/method_table.py, src/reporting/printouts.py, src/reporting/ranking_reports.py, src/reporting/report_draws.py, src/reporting/report_inputs.py, src/reporting/report_settings.py, src/reporting/shading.py, src/reporting/track_table.py, src/reporting/workbook.py, src/research/__init__.py, src/research/code_identity.py, src/research/forecast_engine.py, src/research/game_state.py, src/research/method_api.py, src/research/method_flags.py, src/research/ov1_ledger.py, src/research/ov1_numeric.py, src/research/processor_layout.py, src/research/reader.py, src/research/readout.py, src/research/science_identity.py, src/research/scoring.py, src/research/settings.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research/variant_lists.py, src/research/windows_text.py, src/research/work_pool.py
+installer/start_programs.py:
+   DB/system/db_times.py, installer/copying.py, installer/db_delivery.py, installer/layout.py, installer/planner.py, installer/receiver.py, installer/release_check.py, installer/zip_check.py, src/evaluation/divisions.py, src/methods/_common/canonical_encoding.py, src/methods/_common/game_profiles.py, src/research/__init__.py, src/research/backup.py, src/research/backup_exclude.py, src/research/code_identity.py, src/research/db_record.py, src/research/game_state.py, src/research/installed_record.py, src/research/method_flags.py, src/research/method_status.py, src/research/ov1_ledger.py, src/research/ov1_numeric.py, src/research/package_list.py, src/research/processor_layout.py, src/research/reader.py, src/research/science_identity.py, src/research/scoring.py, src/research/settings.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research/variant_lists.py, src/research/windows_text.py, src/research/work_pool.py
+installer/receiver.py:
+   installer/db_delivery.py, installer/layout.py, installer/planner.py, installer/release_check.py, src/methods/_common/canonical_encoding.py, src/methods/_common/game_profiles.py, src/research/__init__.py, src/research/backup.py, src/research/backup_exclude.py, src/research/code_identity.py, src/research/db_record.py, src/research/installed_record.py, src/research/method_flags.py, src/research/method_status.py, src/research/package_list.py, src/research/processor_layout.py, src/research/reader.py, src/research/settings.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research/variant_lists.py, src/research/windows_text.py, src/research/work_pool.py
+installer/copying.py:
+   installer/db_delivery.py, installer/layout.py, installer/planner.py, installer/receiver.py, installer/release_check.py, installer/zip_check.py, src/evaluation/divisions.py, src/methods/_common/canonical_encoding.py, src/methods/_common/game_profiles.py, src/research/__init__.py, src/research/backup.py, src/research/backup_exclude.py, src/research/code_identity.py, src/research/db_record.py, src/research/game_state.py, src/research/installed_record.py, src/research/method_flags.py, src/research/method_status.py, src/research/ov1_ledger.py, src/research/ov1_numeric.py, src/research/package_list.py, src/research/processor_layout.py, src/research/reader.py, src/research/science_identity.py, src/research/scoring.py, src/research/settings.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research/variant_lists.py, src/research/windows_text.py, src/research/work_pool.py
+deploy/dev_command.py:
+   deploy/db_lists.py, deploy/dev_tools.py, deploy/file_form.py, deploy/release_tools.py, deploy/tree_parts.py, installer/db_delivery.py, installer/layout.py, src/methods/_common/canonical_encoding.py, src/methods/_common/game_profiles.py, src/research/__init__.py, src/research/code_identity.py, src/research/db_record.py, src/research/method_flags.py, src/research/package_list.py, src/research/processor_layout.py, src/research/settings.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research/variant_lists.py, src/research/windows_text.py, src/research/work_pool.py
+DB/system/db_build.py:
+   DB/system/db_acceptance.py, DB/system/db_build.py, DB/system/db_checks.py, DB/system/db_dictionary.py, DB/system/db_find.py, DB/system/db_fit.py, DB/system/db_reference.py, DB/system/db_report_fields.py, DB/system/db_report_files.py, DB/system/db_report_state.py, DB/system/db_rows.py, DB/system/db_session.py, DB/system/db_software.py, DB/system/db_status.py, DB/system/db_times.py, DB/system/db_writer.py, deploy/db_lists.py, deploy/file_form.py, src/evaluation/divisions.py, src/methods/_common/canonical_encoding.py, src/methods/_common/contract_forecast.py, src/methods/_common/contract_records.py, src/methods/_common/contract_task.py, src/methods/_common/contract_vocab.py, src/methods/_common/game_profiles.py, src/reporting/draw_detail.py, src/reporting/fair_laws.py, src/reporting/hit_rates.py, src/reporting/inventory.py, src/reporting/measures.py, src/reporting/method_reports.py, src/reporting/method_table.py, src/reporting/printouts.py, src/reporting/ranking_reports.py, src/reporting/report_draws.py, src/reporting/report_inputs.py, src/reporting/report_job.py, src/reporting/report_settings.py, src/reporting/shading.py, src/reporting/track_table.py, src/reporting/workbook.py, src/research/__init__.py, src/research/backup.py, src/research/backup_exclude.py, src/research/code_identity.py, src/research/db_record.py, src/research/forecast_engine.py, src/research/game_state.py, src/research/installed_record.py, src/research/look_first.py, src/research/method_api.py, src/research/method_flags.py, src/research/ov1_ledger.py, src/research/ov1_numeric.py, src/research/processor_layout.py, src/research/reader.py, src/research/readout.py, src/research/research_job.py, src/research/science_identity.py, src/research/scoring.py, src/research/settings.py, src/research/tree_lock.py, src/research/variant_folders.py, src/research/variant_lists.py, src/research/windows_text.py, src/research/work_pool.py, src/updater/results_updater.py
+
+IMPORTS BY A COMPUTED NAME, which cannot be followed by reading
+
+DB/system/db_build.py:580: importlib.import_module('_common.game_profiles')
+DB/system/db_python.py:57: runpy.run_path(str(script), run_name='__main__')
+cpu_topology_tester/make_v0_3_plan_baseline.py:34: importlib.util.spec_from_file_location('probe_v03_frozen', path)
+src/research/variant_folders.py:221: importlib.import_module(f'{variant.family}.{variant.variant}.method')
+src/research/work_pool.py:173: importlib.import_module(task.module)
+src/research_command.py:118: importlib.import_module(DEFINITIONS_MODULE)
+tests/test_research_method_template.py:354: importlib.import_module('_shared.occurrence_counts_v1')
+tests/test_research_updater.py:165: importlib.util.spec_from_file_location('updater_with_its_fetcher', ufx.NEW_FILE)
+tests/test_research_updater.py:364: importlib.util.spec_from_file_location('updater_with_its_fetcher_again', ufx.NEW_FILE)
+tests/updater_fixtures.py:42: importlib.util.spec_from_file_location(name, path)
