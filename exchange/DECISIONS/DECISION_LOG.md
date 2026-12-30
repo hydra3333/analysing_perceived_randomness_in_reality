@@ -34864,3 +34864,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   its backup (recommended), or after it. Nothing is approved.
 - **STILL HELD:** no pull, no helper 1; no proof, approval, release or install.
 - Next numbers: EX_334 (Claude's); entry 1603; RAT-202; task T056.
+
+## 1603. RAT-202: THE OWNER APPROVES THE PLAN, INFRASTRUCTURE APART FROM RESEARCH (30 December 2026, 23:42)
+
+- **THE OWNER (30 December 2026, 23:42):** "1. yes 2. per your recommendation." To: 1, may Claude write the plan into
+  DEV's code on `main`, with R-064 in it, for the reviewer to read; 2, when the time comes, is DEV pulled before the
+  rehearsal, straight after its backup.
+- **RAT-202: `exchange/Claude_Infrastructure_And_Research_Plan_v0_2_20261230.md` is approved,** with its thirteen
+  differences (section 3) and its order of work (section 10). It changes RAT-200 (where the new files lie) and RAT-201
+  (one matcher in place of two). It covers the writing and the reviewer's reading. Every pull, run, rehearsal,
+  approval, release and install stays a separate word of his.
+- **HIS BACKUP OF DEV,** made on 30 December at 10:05:
+  `T:\a_p_r_i_r_backups\DEV\DEV_3900X_20261230_100516_on_demand.zip`, 675,233,939 bytes. It serves the SAME proof if
+  nothing has run in DEV since; if anything has, a fresh one is made before the pull. It is some 400 MB smaller than
+  the backup after the job of 28 December (1,075,955,490 bytes); he has been asked whether databases were taken out of
+  DEV's `DB` in between.
+- **STILL HELD:** no pull, no helper 1, no proof, approval, release or install.
+- Next numbers: EX_334 (Claude's); entry 1604; RAT-203; task T056.
