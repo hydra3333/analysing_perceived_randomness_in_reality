@@ -34767,3 +34767,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **Asked of the owner:** his own grouping in his words, which turn 1 calls a candidate but does not give; whether he
   agrees with the aim; whether any script of his own uses files in `src\research`.
 - Next numbers: EX_334 (Claude's); entry 1597; RAT-202; task T056.
+
+## 1597. THE OWNER'S OWN GROUPING, AND CLAUDE CHANGES HIS PROPOSAL TO IT (30 December 2026, 19:48)
+
+- **THE OWNER, "my initial thought (not knowing the dependencies)":** "at face value (not pushing it)
+  groping/separating ... maybe something like infrastructure and shared infrastructure (backup and installer) perhaps
+  in subfolders under infrastructure ? research has its own. db has its own. reporting an d updater belong with
+  regular weekly methods runs. please consider."
+- **THE REVIEWER'S THOUGHT, relayed:** Infrastructure (Shared, Backup, Installer, Deployment); Research (Engine,
+  Methods, Evaluation, Studies, Reporting, Updater); DB (System, Examples, Experiments, Owner's working area).
+- **CLAUDE'S PROPOSAL IS NOW THE OWNER'S PICTURE, NOT APPROVED:** three homes side by side: a new top folder
+  `infrastructure` (`shared`, `backup`, `installer`, `deploy`), `src` as Research unchanged, and `DB`. It replaces
+  `src\infrastructure` of entry 1596: that put infrastructure inside research and needed exceptions in the engine's
+  rule, and Claude had overstated the cost of a folder outside `src`.
+- **What it costs beyond entry 1596:** the new folder on Python's path in 10 program files and 42 test files. The one
+  recalculation in each tree is the same.
+  `exchange/Claude_Infrastructure_And_Research_Joint_Turn_2_Addendum_20261230.md`.
+- **Still open with the owner:** whether the aim in one line is right; whether any script of his own uses files in
+  `src\research`; and his word, later, for a throwaway trial of the move in the cloud. R-064 and PCF stay paused.
+- Next numbers: EX_334 (Claude's); entry 1598; RAT-202; task T056.
