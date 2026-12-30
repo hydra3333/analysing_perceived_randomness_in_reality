@@ -10,7 +10,8 @@ How the source text is written
     A line that begins '#' is a comment. A line that begins '@' describes a table or a view:
         @ <table or view> | <its three letters> | <what one row is>
     A line that begins '%' is a pattern, from which the entries of the two wide tables' many like fields are
-    made by DEV's tool (deploy/db_definitions.py); '<measure>', '<sort>' and '<heading>' in it stand for the name:
+    made by DEV's tool (infrastructure/deploy/db_definitions.py); '<measure>', '<sort>' and '<heading>' in it stand for
+    the name:
         % <three letters>.<part> | <origin> | <source> | <meaning> [| <unit> [| <what an empty value means>]]
     Every other line is a field's entry, in the same form with the field's name first:
         <field> | <origin> | <source> | <meaning> [| <unit> [| <what an empty value means>]]
@@ -26,9 +27,9 @@ Which of the project's own modules it uses
     None: standard library only.
 
 What uses it
-    deploy/db_definitions.py and deploy/db_documents.py (DEV's tools: the made parts of the definitions; the readable
-    field report and the diagrams), db_build.py and db_writer.py (the build fills the dictionary table and the
-    descriptions of supplied_object from it), and the tests.
+    infrastructure/deploy/db_definitions.py and infrastructure/deploy/db_documents.py (DEV's tools: the made parts of
+    the definitions; the readable field report and the diagrams), db_build.py and db_writer.py (the build fills the
+    dictionary table and the descriptions of supplied_object from it), and the tests.
 """
 from __future__ import annotations
 

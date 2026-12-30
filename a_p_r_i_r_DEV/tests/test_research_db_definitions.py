@@ -26,7 +26,7 @@ from unittest import mock
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 # The modules are imported from where the tools that use them import them.
-for _folder in ('src', 'src/methods', 'DB/system', 'deploy'):
+for _folder in ('src', 'src/methods', '.', 'DB/system', 'infrastructure/deploy'):
     if str(REPOSITORY_ROOT / _folder) not in sys.path:
         sys.path.insert(0, str(REPOSITORY_ROOT / _folder))
 
@@ -507,20 +507,20 @@ class TheFilesOwnForm(unittest.TestCase):
         paths = [f'DB/system/{name}' for name in ('db_report_fields.py', 'db_dictionary.py')]
         paths += [f'DB/system/{name}_{game}.{end}' for game in GAMES
                   for name, end in (('definition', 'sql'), ('dictionary', 'txt'))]
-        paths += ['deploy/db_definitions.py', 'deploy/file_form.py', 'tests/test_research_db_definitions.py']
+        paths += ['infrastructure/deploy/db_definitions.py', 'infrastructure/deploy/file_form.py', 'tests/test_research_db_definitions.py']
         faults = file_form.faults_of_files(REPOSITORY_ROOT, paths)
         self.assertEqual(faults, [], '\n' + file_form.describe(faults))
         for path in paths:
             data = (REPOSITORY_ROOT / path).read_bytes()
             limit = 140 if path.startswith('tests/') else 120
             long = [number for number, line in enumerate(data.decode('utf-8').split('\r\n'), 1) if len(line) > limit]
-            if path != 'deploy/file_form.py':                # the checker's own long lines are older than this slice
+            if path != 'infrastructure/deploy/file_form.py':                # the checker's own long lines are older than this slice
                 self.assertEqual(long, [], f'{path}: lines longer than {limit} characters')
             if path.endswith(('.sql', '.txt')):
                 self.assertTrue(data.isascii(), f'{path} is plain ASCII')
 
     def test_the_new_code_names_every_encoding_and_line_ending_and_the_rule_and_the_reader_write_nothing(self):
-        for path in ('DB/system/db_report_fields.py', 'DB/system/db_dictionary.py', 'deploy/db_definitions.py'):
+        for path in ('DB/system/db_report_fields.py', 'DB/system/db_dictionary.py', 'infrastructure/deploy/db_definitions.py'):
             source = (REPOSITORY_ROOT / path).read_bytes().decode('utf-8')
             with self.subTest(path=path):
                 self.assertEqual(file_form.text_without_a_named_encoding(source), [])

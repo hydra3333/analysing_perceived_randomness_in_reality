@@ -33,24 +33,24 @@ Which part of the scheme it carries out
     and the slowest methods are said at the end of each game (never part of a line or a digest).
 
 Which of the project's own modules it uses
-    research.settings          the tree's role and paths
-    research.tree_lock         enter_tree: the tree's identity and working folders; the tree's lock, kept when a
-                               worker of the job could not be proved to have ended
-    research.backup            the backup at the end of the job
-    research.code_identity     the infrastructure's fingerprint
-    research.variant_folders   find_variants, load_method: the methods in the tree
-    research.method_flags      the small files beside a method: retired, in place since
-    research.game_state        the game's records in memory
-    research.forecast_engine   forecast_task: one forecast, in a worker or here; view_digest_for: what it was
-                               computed from
-    research.work_pool         the job's own worker processes (the multiprocessing design, RAT-140, Part A)
-    research.scoring           score_content: one score
-    research.ov1_ledger        both OV-1 series, and the line on the second one in the job's ending
-    research.science_identity  what each game's stored science was made from, written at the end of its work
-    reporting.report_job       the reports: loaded at the end of each game's work, so that a fault in it leaves
-                               the forecasts and scores as they are
-    research.variant_lists     the list files
-    updater.results_updater    the results updater: loaded only when a job fetches (never with --no-update)
+    infrastructure.backup.backup      the backup at the end of the job
+    infrastructure.shared.settings    the tree's role and paths
+    infrastructure.shared.tree_lock   enter_tree: the tree's identity and working folders; the tree's lock, kept when a
+                                      worker of the job could not be proved to have ended
+    reporting.report_job              the reports: loaded at the end of each game's work, so that a fault in it leaves
+                                      the forecasts and scores as they are
+    research.code_identity            the infrastructure's fingerprint
+    research.forecast_engine          forecast_task: one forecast, in a worker or here; view_digest_for: what it was
+                                      computed from
+    research.game_state               the game's records in memory
+    research.method_flags             the small files beside a method: retired, in place since
+    research.ov1_ledger               both OV-1 series, and the line on the second one in the job's ending
+    research.science_identity         what each game's stored science was made from, written at the end of its work
+    research.scoring                  score_content: one score
+    research.variant_folders          find_variants, load_method: the methods in the tree
+    research.variant_lists            the list files
+    research.work_pool                the job's own worker processes (the multiprocessing design, RAT-140, Part A)
+    updater.results_updater           the results updater: loaded only when a job fetches (never with --no-update)
 
 What uses it
     src/research_command.py (the program behind Run_Research.bat), and the tests.
@@ -71,21 +71,21 @@ from datetime import datetime, timezone
 from importlib import metadata
 from pathlib import Path
 
-from research import backup as backups
-from research import code_identity, method_flags, ov1_ledger, science_identity
-from research import variant_lists as lists
 from _common.game_profiles import get_profile
+from infrastructure.backup import backup as backups
+from infrastructure.shared.settings import SettingsRefused, TreeSettings, pc_name
+from infrastructure.shared.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
+from research import code_identity, method_flags, ov1_ledger, science_identity
+from research import processor_layout
+from research import variant_lists as lists
 from research.forecast_engine import (ANSWER, FORECAST, FORECAST_REPLY_SCHEMA, INSUFFICIENT_HISTORY, METHOD_FAILED,
                                       NO_FORECAST, NOT_LOADED, RAISED, content_digest, snapshot_token,
                                       view_digest_for)
 from research.game_state import (MAIN_BARREL, NEW_VERSION_REASONS, GameRecords, VariantState,
                                  lists_of_variants_not_installed, load_variant_state, summarise_target_line)
-from research import processor_layout
-from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
 from research.look_first import StoredWorkUnreachable, Unreachable, bytes_if_there, look, unreachable_under
 from research.reader import ResultsRefused, results_on_file
 from research.scoring import score_content
-from research.settings import SettingsRefused, TreeSettings, pc_name
 from research.variant_folders import VariantRefused, find_variants, load_method
 from research.windows_text import say_line
 from research.work_pool import MOST_WORKERS, PoolFatal, Task, Workers, WorkersNotGone
@@ -103,7 +103,8 @@ WEBSITE_STOPS = ('Stop',)
 PROGRESS_EVERY_DRAWS = 25
 # The job's exit codes: finished; a game stopped or a method failed; the job itself refused before any game; the
 # job's worker processes failed (PoolFatal); the owner stopped the job (Ctrl+C); a worker could not be proved to have
-# ended, and the tree's lock is kept (EXIT_LOCK_KEPT, research/tree_lock.py, which an install or a copy also reads).
+# ended, and the tree's lock is kept (EXIT_LOCK_KEPT, infrastructure/shared/tree_lock.py, which an install or a copy
+# also reads).
 EXIT_FINISHED, EXIT_GAME_STOPPED, EXIT_REFUSED, EXIT_WORKERS_FAILED, EXIT_STOPPED_BY_OWNER = 0, 1, 2, 3, 4
 # How many of a game's slowest methods are named at the end of its work.
 SLOWEST_SHOWN = 5
@@ -128,7 +129,8 @@ class Job:
     rebuild: the identities --rebuild names (empty if none).  no_update: True to leave the updater out.
     update: called with (tree root, game) to fetch new official results; see update_with_the_trees_updater.
     fetching_stopped: True once the website has stopped the updater in this job; nothing more is fetched then.
-    backup: called with (settings, why, the time) to make the backup at the job's end; see research/backup.py.
+    backup: called with (settings, why, the time) to make the backup at the job's end; see
+    infrastructure/backup/backup.py.
     now: gives the present time (UTC); a test passes a fixed one.  say: prints one line for the owner.
     checkpoint: called with a label after each kind of write; see no_checkpoint.
     warnings: every warning said so far, to be said again at the end.  counts: {game: Counter of what was written}.
@@ -1129,7 +1131,7 @@ def run(tree_root: Path, games, *, no_update: bool = False, rebuild=(), rebuild_
     is held or is not the one named by under_lock, an unknown --rebuild name); 3 the job's worker processes
     failed (a job-log line, no backup); 4 the owner stopped it (Ctrl+C); 5 (EXIT_LOCK_KEPT) a worker process of
     the job could not be proved to have ended: the tree's lock is kept, marked in the lock file itself so that an
-    installing command that holds it keeps it too (research/tree_lock.py).
+    installing command that holds it keeps it too (infrastructure/shared/tree_lock.py).
     """
     now = now or (lambda: datetime.now(timezone.utc))
     started = now().astimezone().strftime('%Y-%m-%d %H:%M')

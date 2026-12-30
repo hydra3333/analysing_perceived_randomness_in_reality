@@ -13,7 +13,7 @@ seeds, not statistical proofs.
 Which of the project's own modules it uses
     src/reporting/studies/E_068/collective_law_v1   the pure law, both routes, the wealths and bits
     src/reporting/studies/E_068/study_e68           the walk-forward program (any tree, RAT-188; RAT-190)
-    research.installed_record         record_of, write_record, methods_now (a QA tree's record, made here)
+    infrastructure.shared.installed_record         record_of, write_record, methods_now (a QA tree's record, made here)
     research.reader                   sound_last_line (a ledger's last line, to continue it as the updater does)
     updater.results_updater           ledger_line (the NO_CHANGE line written in the updater's own form)
     installer.layout                  part_files, ROOT_FILES (what a release carries)
@@ -42,8 +42,8 @@ from unittest import mock
 
 DEV_ROOT = Path(__file__).resolve().parents[1]
 STUDY = DEV_ROOT / 'src' / 'reporting' / 'studies' / 'E_068'
-for _folder in (DEV_ROOT, DEV_ROOT / 'deploy', DEV_ROOT / 'tests', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src',
-                STUDY):
+for _folder in (DEV_ROOT, DEV_ROOT / 'infrastructure', DEV_ROOT / 'infrastructure' / 'deploy', DEV_ROOT / 'tests',
+                DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src', STUDY):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 
@@ -53,8 +53,8 @@ import research_fixtures as fixtures                        # noqa: E402
 import study_e68                                            # noqa: E402
 from _shared import wave_fit_v1                             # noqa: E402
 from E_061 import core_v1 as e61                            # noqa: E402
+from infrastructure.shared import installed_record  # noqa: E402
 from installer import layout                                # noqa: E402
-from research import installed_record                       # noqa: E402
 from research.reader import sound_last_line                 # noqa: E402
 from updater.results_updater import ledger_line             # noqa: E402
 

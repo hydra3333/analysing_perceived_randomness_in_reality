@@ -1,5 +1,5 @@
 """Tests of the processor's layout and the plan of one physical core per worker (research/processor_layout.py), the
-spread setting (research/settings.py) and the lock's latch (research/tree_lock.py): worker spreading, RAT-154
+spread setting (infrastructure/shared/settings.py) and the lock's latch (infrastructure/shared/tree_lock.py): worker spreading, RAT-154
 (doc/Predictive_Randomness_Worker_Spreading_Specification_v0_4.md sections 2, 3, 4.1, 4.2 and 7).
 
 Everything here is pure: the layouts are the two real buffers Windows gave on the owner's PCs (hardware
@@ -16,8 +16,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from infrastructure.shared import settings, tree_lock
 from research import processor_layout as pl
-from research import settings, tree_lock
 
 FROZEN = json.loads((Path(__file__).resolve().parent / 'processor_layout_frozen_plans.json')
                     .read_text(encoding='utf-8'))

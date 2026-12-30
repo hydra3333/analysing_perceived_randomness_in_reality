@@ -31,6 +31,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from _common.game_profiles import get_profile
+from infrastructure.shared import parts
 from research.reader import header_for
 
 # The fixed time every test job runs at, so that two runs of the same work write the same bytes.
@@ -184,7 +185,7 @@ WORKERS = 1
 def settings_text(role: str, backup_root: Path, workers: int | None = WORKERS, pc: str | None = None) -> str:
     """The text of a settings file in the form of the integrated design (S6 section 1): the role, the backup folder,
     the workers (None: no line) and the PC it is written for (this PC unless another is given)."""
-    from research.settings import pc_name
+    from infrastructure.shared.settings import pc_name
     lines = ['[environment]', f'role = {role}', f'backup_root = {backup_root}', f'pc = {pc or pc_name()}']
     return '\n'.join(lines + ([f'workers = {workers}'] if workers is not None else [])) + '\n'
 
@@ -212,6 +213,14 @@ def make_tree(root: Path, role: str = 'DEV') -> Path:
     (tree / 'src' / ENGINE_FILE).write_text('# an invented file of the engine\n', encoding='ascii')
     (tree / 'ENVIRONMENT.ini').write_text(settings_text(role, backup_place(tree, role)), encoding='utf-8')
     return tree
+
+
+def make_infrastructure_folders(tree: Path) -> None:
+    """Give an invented tree the two folders of infrastructure every real tree is given (RAT-202), one invented file in
+    each: infrastructure/backup/invented.py and infrastructure/shared/invented.py."""
+    for folder in parts.GIVEN_FOLDERS:
+        (tree / folder).mkdir(parents=True)
+        (tree / folder / 'invented.py').write_bytes(b'# an invented file\r\n')
 
 
 def make_db_folder(dev: Path) -> None:
@@ -349,7 +358,7 @@ def run_job(tree: Path, games=(GAME,), **options) -> tuple:
 
     tree: the tree.  games: the games to work.  options: run()'s other arguments (no_update, rebuild,
     rebuild_all, checkpoint, update, backup); the updater is left out unless a test says otherwise, and is then
-    the test's own stand-in; the backup at the end is left out unless the test gives research.backup.make_backup.
+    the test's own stand-in; the backup at the end is left out unless the test gives infrastructure.backup.backup.make_backup.
     Returns (the exit code, the lines the job said), for example (0, ['RESEARCH JOB - START - ...', ...]).
     """
     from research import research_job

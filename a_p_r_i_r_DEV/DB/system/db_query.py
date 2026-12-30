@@ -30,10 +30,10 @@ Which part of the specification it carries out
     doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md (RAT-193), section 8 (loading saved work).
 
 Which of the project's own modules it uses
-    db_build                      TREE_ROOT, stamp_now, wrapped
-    db_session                    connect, save, save_as, refuse_name; DatabaseRefused
-    db_times                      the start, the end and the elapsed time, of the run and of each statement
-    research.windows_text         set_up_standard_streams
+    db_build                              TREE_ROOT, stamp_now, wrapped
+    db_session                            connect, save, save_as, refuse_name; DatabaseRefused
+    infrastructure.shared.command_times   the start, the end and the elapsed time, of the run and of each statement
+    research.windows_text                 set_up_standard_streams
 
 What uses it
     DB/DB_QUERY.bat, db_save.py (the CSV's form), and the tests.
@@ -56,7 +56,7 @@ if str(SYSTEM_FOLDER) not in sys.path:
 
 import db_build                                             # noqa: E402
 import db_session                                           # noqa: E402
-import db_times                                             # noqa: E402
+from infrastructure.shared import command_times  # noqa: E402
 from db_session import DatabaseRefused                      # noqa: E402
 
 USAGE = ('DB_QUERY.bat <database> my_query.sql [--readonly] [--csv out.csv] [--memory [--save | --save-as '
@@ -280,7 +280,8 @@ class Refuser:
 def say_time(statement: Statement, seconds: float, finished: bool = True) -> None:
     """Show how long one statement took, its answer printed or written among it. Every statement is shown, however many
     the file has (the owner's decision: decision log, entry 1456), one that failed or was stopped among them."""
-    print(f'  statement {statement.number}: {"" if finished else "NOT FINISHED; "}elapsed {db_times.elapsed(seconds)}',
+    print(f'  statement {statement.number}: {"" if finished else "NOT FINISHED; "}elapsed '
+          f'{command_times.elapsed(seconds)}',
           flush=True)
 
 
@@ -481,7 +482,7 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
     Returns the exit code: 0 done; 2 refused before anything was run; 3 a fault, and nothing kept; 4 the file was run
     whole and what came after it (naming the CSV, the save from memory, a message) failed or was cut off, or it
     cannot be told whether it was run whole: the screen says which."""
-    database, progress, clock = None, Progress(), db_times.Clock()
+    database, progress, clock = None, Progress(), command_times.Clock()
     try:
         asked = arguments_of(words)
         sql_path = Path(os.path.abspath(asked.sql))

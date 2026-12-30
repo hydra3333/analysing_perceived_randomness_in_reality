@@ -22,7 +22,7 @@ from pathlib import Path
 from unittest import mock
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+for _folder in ('src', 'src/methods', '.', 'DB/system', 'infrastructure/deploy', 'tests'):
     if str(REPOSITORY_ROOT / _folder) not in sys.path:
         sys.path.insert(0, str(REPOSITORY_ROOT / _folder))
 
@@ -34,7 +34,7 @@ import file_form                                            # noqa: E402
 import research_fixtures as fx                              # noqa: E402
 from db_find import DatabaseRefused                         # noqa: E402
 from db_fixtures import GAME, LAST_DRAW, LATER_STAMP, STAMP, DatabaseCase, everything_in, small_database  # noqa: E402
-from research.settings import read_settings                 # noqa: E402
+from infrastructure.shared.settings import read_settings  # noqa: E402
 from test_research_db_build import build, give_installed_records, made, worked_tree      # noqa: E402
 
 OTHER = 'OZLOTTO'

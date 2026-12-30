@@ -14,13 +14,12 @@ copy of software now carry of `DB`; `Make_Installable.bat DB`; the helper BATs, 
 ranking reports the tree holds, and says so in a box where any are missing; section 7: how long a backup takes, and
 that it says so), **and 26 December 2026** (every command shows its times: Appendix A), **and 30 December 2026**
 (RAT-200, RAT-201: section 7: `BACKUP_EXCLUDE.ini`, your own list of what a backup leaves out, and every backup says how
-far it has come; section 5: `experiment_db_root`; section 11.3: the list goes with software into a QA).
-Written by the Claude web chat from the code of build stages B1 and B2 (DEV, the integrated design RAT-163 with
-RAT-164 to RAT-166). It replaces edition 3,
-the long one, which is in Git's history; the reasons behind the rules are in the specifications, the decision log
-and Git, not here.
-**Status: in use, under RAT-165.** It describes DEV's software; each tree holds the copy of this manual that its last
-install gave it.
+far it has come; section 5: `experiment_db_root`; section 11.3: the list goes with software into a QA; RAT-202: what
+runs a tree lies in `infrastructure\`, apart from the research in `src\`: sections 1, 6 and 11). Written by the Claude
+web chat from the code of build stages B1 and B2 (DEV, the integrated design RAT-163 with RAT-164 to RAT-166). It
+replaces edition 3, the long one, which is in Git's history; the reasons behind the rules are in the specifications,
+the decision log and Git, not here. **Status: in use, under RAT-165.** It describes DEV's software; each tree holds the
+copy of this manual that its last install gave it.
 
 - **What it is:** a how-to for the person who runs the system: what to type, what you should see, what to do when
   something else appears. Not a specification: the owner's agreed requirements are the authority. If this manual
@@ -122,7 +121,7 @@ The expected finding is a carefully measured null: no method predicts better tha
 
 | Tree | Where | For |
 |---|---|---|
-| DEV | `E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV` (in Git) | writing and testing software; the only tree with `deploy\`, `tests\` and `method_template\` |
+| DEV | `E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV` (in Git) | writing and testing software; the only tree with `infrastructure\installer\`, `infrastructure\deploy\`, `tests\` and `method_template\` |
 | QA | `G:\a_p_r_i_r_QA` | trying new software on real results before PROD |
 | PROD | `G:\a_p_r_i_r_PROD` | production: run after every draw |
 
@@ -162,7 +161,7 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 |---|---|---|
 | `ENVIRONMENT.ini` | the tree's settings (section 5) | no |
 | `ENVIRONMENT.example.ini` | the settings' form, each line explained | yes |
-| `*.bat` at the root | the launchers, each a BAT that starts a program under `src\` (or, in DEV, `deploy\`); the environment scripts; `Run_Studies.bat`, the one list of the tree's studies (RAT-188) | yes |
+| `*.bat` at the root | the launchers, each a BAT that starts a program under `src\` (or, in DEV, `infrastructure\deploy\`); the environment scripts; `Run_Studies.bat`, the one list of the tree's studies (RAT-188) | yes |
 | `OPERATIONS_MANUAL.md` | this manual | yes (the master) |
 | `BACKUP_EXCLUDE.example.ini`, `BACKUP_EXCLUDE.ini` | the backup list explained; the tree's own, if made (section 7) | the example only |
 | `REPORT_SETTINGS.example.ini`, `REPORT_SETTINGS.ini` | the report settings explained; the tree's own, if made (section 3) | the example only |
@@ -170,7 +169,10 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 | `src\reporting\` | the reporting part, with `studies\` (each study's files, for example `studies\E_068\`; RAT-188) | yes |
 | `src\updater\` | the results updater | yes |
 | `src\methods\` | the methods (Appendix B), `_shared\` helpers, `_common\` with `GAME_DEFINITIONS.json` | yes |
-| `src\I_AM_INSTALLABLE` | the infrastructure's flag | yes |
+| `src\I_AM_INSTALLABLE` | DEV's approval of all but the methods and `DB` (`Make_Installable.bat INFRA`) | yes |
+| `infrastructure\shared\` | what the commands, the backup, the installer, `DB` and the reports share in running a tree: its settings, its lock, the package list, the two installed records, the times shown | yes |
+| `infrastructure\backup\` | making a backup, and your list of what it leaves out | yes |
+| `infrastructure\installer\`, `infrastructure\deploy\` | DEV only: the installer that a release carries at its top, and DEV's own tools | yes |
 | `source_data\` | the accepted results (`<GAME>_results_master.csv` and its ledger), `grabs\`, `backups\` | no |
 | `results\research\<GAME>\` | each method's `forecasts.jsonl` and `scores.jsonl` (under `variants\`), the OV-1 series, `reports\`, the game's record `SCIENCE_IDENTITY.json` | no |
 | `results\research\INFRASTRUCTURE` | the engine fingerprint the results were made with | no |
@@ -178,6 +180,27 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 | `records\` | `TREE.lock` while a command runs; `JOB_LOG.jsonl`, one line a job; in QA and PROD `INSTALLED.json`, the installed record, and `INSTALLED_DB.json`, the record of the `DB` files a release or a copy put there | no |
 | `DB\` | the results databases, their software and your own work with them (section 13) | all but the databases and their build reports |
 | `.venv\` | the tree's Python environment | no |
+
+**Research, and what runs a tree** (RAT-202). `src\` is the research: what calculates, scores and reports, and the job.
+`infrastructure\` is what runs a tree, and no forecast, score or report depends on it. `infrastructure\shared\` and
+`infrastructure\backup\` are the project's, as `src\` is: every install, and every copy of software, replaces them. Keep
+nothing of your own in them, and give nothing else of your own the name `infrastructure`.
+
+**The settings, the lists and the records.**
+
+| File | Who writes it | What reads it |
+|---|---|---|
+| `ENVIRONMENT.ini` | you | every command, first |
+| `BACKUP_EXCLUDE.ini` | you; a QA also takes PROD's with software (section 11.3) | every backup |
+| `REPORT_SETTINGS.ini` | you | the reports |
+| `DB\DB_INSTALL_PROJECT.ini` | the project, in DEV | `Make_Installable.bat DB`, `Make_Release.bat`, DEV's `DB_BUILD.bat` |
+| `DB\DB_INSTALL_OWNER.ini` | you, in DEV | `Make_Release.bat` |
+| `requirements.txt` | the script that installs the packages | the start of every command, `Make_Release.bat`, the installer |
+| `records\INSTALLED.json` | an install, or a copy of software | the start of every command in a QA or a PROD but a backup; `DB_BUILD.bat`; the installer |
+| `records\INSTALLED_DB.json` | the same, for the files of `DB` | `DB_BUILD.bat`, every backup, the installer |
+| `results\research\<GAME>\SCIENCE_IDENTITY.json` | the research job | the job, `DB_BUILD.bat`, a copy of data |
+| `src\methods\_common\GAME_DEFINITIONS.json` | the project, in DEV | the engine, the methods, the reports, the updater, `DB` |
+| `RELEASE.json`, at a release's top | `Make_Release.bat` | the two start programs of that release |
 
 **The fingerprints** (a SHA-256 over a set of files).
 
@@ -190,7 +213,8 @@ Backups: each tree's own `backup_root` (today `T:\a_p_r_i_r_backups\DEV`, `\QA`,
 - **The database software's:** the files `DB\DB_INSTALL_PROJECT.ini` names. Makes nothing again; a database built by
   another says so when it is opened.
 - **The updater's and the launchers':** decide only what may be installed and what the installed record checks;
-  they make nothing again. This manual is in no fingerprint that makes anything again.
+  they make nothing again. In the installed record, "launchers" covers the launchers, `infrastructure\shared\` and
+  `infrastructure\backup\` together. This manual is in no fingerprint that makes anything again.
 
 **The master file of game definitions,** `src\methods\_common\GAME_DEFINITIONS.json`:
 
@@ -646,7 +670,7 @@ protection.
 | a helper shared by methods (`_shared\`, a family's core) | every method using it (`Who_Uses.bat`) | depends |
 | the engine (`src\` outside methods, updater, reporting), `GAME_DEFINITIONS.json` included | everything, **both games**, even with `--game` (the other game is filled by the next job that works it) | about 15 to 30 minutes (observed 15 and 26) |
 | the reporting part (`src\reporting\`) | no forecast or score; every report held | `LAST` seconds; after `ALL` about 4 minutes |
-| the updater, a launcher, the environment scripts, the installer, this manual, the database software | nothing | none |
+| the updater, a launcher, the environment scripts, anything in `infrastructure\`, this manual, the database software | nothing | none |
 
 A rebuild prints one `REBUILD:` line saying why.
 
@@ -673,7 +697,7 @@ A rebuild prints one `REBUILD:` line saying why.
    required: the accepted results must be the same file in the backup and in DEV.
 5. **Compare:**
 
-       .venv\Scripts\python.exe -I -B deploy\compare_science_with_backup.py DEV_3900X_20261130_101500_on_demand.zip
+       .venv\Scripts\python.exe -I -B infrastructure\deploy\compare_science_with_backup.py DEV_3900X_20261130_101500_on_demand.zip
 
    with the name from step 1 (or a full path).
 6. **MEASURE** (when the reporting part changed): `Run_Reports.bat`, `Run_Reports.bat ALL`, then
@@ -1109,8 +1133,9 @@ Python, and only when that environment is ready; stage 1 starts it for you. You 
    here is reinstated; the same in both is left untouched, with its own reason.
    **In `DB`** it touches only files that a list names: each one that arrives is put in place, whatever lay there;
    one the project no longer supplies is removed (but left, and named, where it may be yours); one you no longer list
-   stays. Your databases and unlisted files are
-   never touched. The plan names every replacement and removal. If a file of yours takes the place of a project file
+   stays. Your databases and unlisted files are never touched. The plan names every replacement and removal. If the
+   release carries no database software and the tree has some, the plan says that what the tree keeps may not start with
+   the new software: a release that carries it puts that right. If a file of yours takes the place of a project file
    and no database software came in the same release, a box says that `DB_BUILD.bat` will refuse in that tree until
    a release brings it.
 5. It verifies the tree against the installed record it is to have, then writes that record (only if it changes),
@@ -1145,15 +1170,29 @@ commands.
 
 - **Data** brings both games' accepted pairs, the lists, both OV-1 series, each game's record and the engine's
   marker; never software, settings, logs, `.venv`, the updater's kept files or the reports. **Software** brings
-  `src\` (with start and retirement files), the root files and the installed record, one line naming the backup:
-  a trusted snapshot; DEV's next release has the last word. **Software also brings the `DB` files that the backup's own
-  record names:** the project's as one whole approved set or not at all, yours one by one as they stand in the backup;
-  never a database or a file no list named. A box, in the plan and at the end, says so if the tree will not be a full
-  clone of the backup's `DB` software. The tree keeps its settings, report settings, logs and
-  reports. **A QA takes PROD's `BACKUP_EXCLUDE.ini` with the software,** an empty one too, since it is to be like PROD;
-  the plan says so beforehand. If PROD's backup holds none, and in every other copy, the tree keeps its own.
+  `src\` (with start and retirement files), `infrastructure\shared\` and `infrastructure\backup\`, the root files and
+  the installed record, one line naming the backup: a trusted snapshot; DEV's next release has the last word.
+  **Software also brings the `DB` files that the backup's own record names:** the project's as one whole approved set
+  or not at all, yours one by one as they stand in the backup; never a database or a file no list named. A box, in the
+  plan and at the end, says so if the tree will not be a full clone of the backup's `DB` software. The tree keeps its
+  settings, report settings, logs and reports. **A QA takes PROD's `BACKUP_EXCLUDE.ini` with the software,** an empty
+  one too, since it is to be like PROD; the plan says so beforehand. If PROD's backup holds none, and in every other
+  copy, the tree keeps its own.
 - It shows both games' last draws on each side and any draw that differs. Older data or software needs `--older`.
   Then the tree's own job, without fetching; its notices about starts and retirements are expected.
+- **A copy of software that stops part way** (exit 7, the lock kept): when nothing of the tree is running, remove the
+  lock (section 8.4) and run the same command again. If it then refuses because the folder is no longer an established
+  tree (it stopped after the old `src\` was taken away and before the new one was put there), start afresh in an empty
+  folder as for a new tree, or restore the backup it made before the change (section 11.4). A backup does not hold what
+  your `BACKUP_EXCLUDE.ini` left out, nor a database kept outside the tree.
+- **Use the newest release's `Copy_From_Backup`.** One of a release before RAT-202 does not know `infrastructure\`: it
+  refuses software from a newer backup, with `--older` too, and refuses to bring data into a newer tree. A refusal that
+  the software "differs from its record" there means the tool is too old, not that the backup is damaged. Never edit a
+  record to get past it.
+- **Two kinds of tree or backup cannot give their software to another,** though nothing is wrong with their results: one
+  from before RAT-202 that holds files of its own in `infrastructure\shared\` or `infrastructure\backup\`; and one taken
+  back with a release from before RAT-202 and `--older`, which leaves those two folders behind. For the first, move the
+  files out; for the second, install the newest release again. The way back from a release is the backup made before it.
 - **The environment:** a copy of `software` or `both` pauses for the environment as an install does (11.2), the
   environment files taken from the checked backup. A copy of `data` alone never pauses: if the target's `.venv` is
   not at the tree's own list, it is refused with instructions (rebuild the `.venv` with the tree's own environment
@@ -1201,8 +1240,8 @@ commands.
   definition (the lists' records, the results files) stays ASCII. A reader refuses a file that is not UTF-8, begins
   with a byte-order mark or holds a NUL, naming the file and the byte. Git converts nothing. Standards:
   `doc\FILE_FORM_STANDARD_v0_2.md` and `doc\FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md`; DEV's checker
-  `deploy\file_form.py`. The updater keeps its own reading and writing of its files (RAT-148); the engine's reader
-  guards everything computed from them.
+  `infrastructure\deploy\file_form.py`. The updater keeps its own reading and writing of its files (RAT-148); the
+  engine's reader guards everything computed from them.
 - **Opening the files:** Notepad++ or Notepad read them as UTF-8. Save as "UTF-8", never "UTF-8-BOM". Excel reads a
   double-clicked CSV in the old Windows encoding; every CSV here is ASCII today; if one ever is not, use Data, From
   Text/CSV, File Origin "65001: Unicode (UTF-8)".
@@ -1261,8 +1300,8 @@ tables join are in the two documents of each game there. In short, from the tree
 
 Every command works on the tree its file lies in, after the start checks of section 9.1. Run it from that tree's
 folder (`cd /d <tree>`). `[ ]` optional; `{ a | b }` choose one; `...` may repeat. Every launcher is a BAT: it finds
-the tree's own Python and starts the command's program (`src\research_command.py`, or in DEV `deploy\dev_command.py`)
-with its word. The four environment scripts are plain BATs alone (RAT-171).
+the tree's own Python and starts the command's program (`src\research_command.py`, or in DEV
+`infrastructure\deploy\dev_command.py`) with its word. The four environment scripts are plain BATs alone (RAT-171).
 
 **Every command shows its times** (from 26 December 2026): when it started, first; when it ended and how long it took,
 last. `Install_Release` and `Copy_From_Backup` do too; only the four environment scripts do not. These lines stay on
@@ -1278,7 +1317,7 @@ Run_Reports - END
 
 An elapsed time is days, hours, minutes, seconds. `Run_Research.bat` runs the studies and builds the databases, so
 theirs lie inside its own. If you press Ctrl+C and answer Y to "Terminate batch job", the end is not shown. The times
-come from `DB\system\db_times.py`; a tree without it runs its commands without them.
+come from `infrastructure\shared\command_times.py`; a tree without it runs its commands without them.
 
 ### Run_Research.bat (every tree)
 
@@ -1455,8 +1494,9 @@ Make_Installable.bat {INFRA | DB} ...
 
   family/variant   Those methods.
   ALL              Every method.
-  INFRA            The infrastructure: the engine's, updater's, reporting part's, root files' and
-                   installer's fingerprints, in src\I_AM_INSTALLABLE.
+  INFRA            Everything but the methods and DB: the fingerprints of the engine, the updater, the
+                   reporting part, the root files, infrastructure\shared with infrastructure\backup, and
+                   the installer, in src\I_AM_INSTALLABLE. Not flagged if one of those two folders is empty.
   DB               The database software: every file DB\DB_INSTALL_PROJECT.ini names, in
                    DB\system\I_AM_INSTALLABLE. An approval of its own: it does not touch INFRA's, nor
                    INFRA's it. It also says, for information, what your own list would send now.
@@ -1550,7 +1590,7 @@ Who_Uses.bat helper_file
 ### compare_science_with_backup.py (DEV only)
 
 ```
-.venv\Scripts\python.exe -I -B deploy\compare_science_with_backup.py backup_file.zip
+.venv\Scripts\python.exe -I -B infrastructure\deploy\compare_science_with_backup.py backup_file.zip
 
   The proof that a change moved no science (section 6.3): DEV's methods and every forecast, score and
   OV-1 line against one of DEV's own backups (a name in its backup folder, or a full path). Reads only;

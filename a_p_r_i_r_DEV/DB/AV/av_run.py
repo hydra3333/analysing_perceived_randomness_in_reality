@@ -22,8 +22,8 @@ Which of the project's own modules it uses
     db_find, db_session      built_databases, find, build_facts: the results databases of a game; open_file: read-only;
                              DatabaseRefused
     research.reader          results_on_file: the tree's own accepted results, their last draw and their SHA-256
-    db_times                 the start, the end and the elapsed time
-    research.settings        read_settings: the tree
+    infrastructure.shared.command_times   the start, the end and the elapsed time
+    infrastructure.shared.settings        read_settings: the tree
     research.windows_text    set_up_standard_streams, TextRefused
 
 What uses it
@@ -45,9 +45,9 @@ import db_build                                                         # noqa: 
 import db_checks                                                        # noqa: E402
 import db_find                                                          # noqa: E402
 import db_session                                                       # noqa: E402
-import db_times                                                         # noqa: E402
+from infrastructure.shared import command_times  # noqa: E402
+from infrastructure.shared.settings import SettingsRefused, read_settings  # noqa: E402
 from research.reader import ResultsRefused, results_on_file             # noqa: E402
-from research.settings import SettingsRefused, read_settings            # noqa: E402
 from research.windows_text import TextRefused, set_up_standard_streams  # noqa: E402
 
 import av_chance                                                        # noqa: E402
@@ -228,7 +228,7 @@ def run(asked: argparse.Namespace, tree_folder: Path) -> None:
         if invented:
             print(f'  {held_to_the_chance_file(path, game, asked.number)}', flush=True)
         made.append(path)
-    clock = db_times.Clock()
+    clock = command_times.Clock()
     page, text = av_report.make(made, db_folder, asked.kind)
     print(f'  made: {page.name}, and in short {text.name} ({clock.so_far()}). Open {page} in your browser.')
     if asked.kind == av_database.INVENTED:
@@ -241,7 +241,7 @@ def run(asked: argparse.Namespace, tree_folder: Path) -> None:
 def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
     """Run the command. words: what follows AV_RUN.bat.  tree_folder: the tree (the tests give an invented one).
     Returns 0 when all was made, 2 when it was not; what was made before a refusal stays, and is named."""
-    clock = db_times.Clock()
+    clock = command_times.Clock()
     try:
         asked = arguments_of(words)
         print(f'AV_RUN - START - average vectors, {asked.kind} draws. Started {clock.started}.', flush=True)

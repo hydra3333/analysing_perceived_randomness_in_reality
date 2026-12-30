@@ -677,7 +677,8 @@ mistake, `Run_Reports.bat ALL --game <GAME>` makes the game's reports again; the
   sources (`dictionary_<GAME>.txt`) say what a database is. A changed definition gets a new version; the files it
   replaces go to `system\archive` with the old version in their names, in the same commit. No database is ever brought
   from one version to another: a current one is a new build.
-- `deploy\db_definitions.py` keeps the parts made from the ranking reports' columns; `deploy\db_documents.py` makes
-  the field reports and the diagrams. Each has `CHECK` and `WRITE`, and the tests fail if anything is out of step.
+- Two tools in `infrastructure\deploy`: `db_definitions.py` keeps the parts made from the ranking reports' columns;
+  `db_documents.py` makes the field reports and the diagrams. Each has `CHECK` and `WRITE`, and the tests fail if
+  anything is out of step.
 - Any change to a file the project's list names needs `Make_Installable.bat DB` before a release carries the software.
   It touches no other approval, and nothing of it makes a forecast, a score or a report again.

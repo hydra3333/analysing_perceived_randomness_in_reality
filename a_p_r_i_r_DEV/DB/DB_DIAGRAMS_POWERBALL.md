@@ -1,9 +1,8 @@
 # The diagrams and keys of POWERBALL's results database
 
-Definition version 4. Made by DEV's tool `deploy/db_documents.py` from `system/definition_POWERBALL.sql`, read back
-from SQLite; never edited by hand. What each field means is in `DB_FIELD_REPORT_POWERBALL.md`; how to work in a
-database is in `DB_README.md`. GitHub draws the diagrams when this file is opened there; a plain text editor shows
-their text.
+Definition version 4. Made by DEV's tool `db_documents.py` from `system/definition_POWERBALL.sql`, read back from
+SQLite; never edited by hand. What each field means is in `DB_FIELD_REPORT_POWERBALL.md`; how to work in a database is
+in `DB_README.md`. GitHub draws the diagrams when this file is opened there; a plain text editor shows their text.
 
 ## 1. How to read it
 

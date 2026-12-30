@@ -39,12 +39,14 @@ Which part of the specification it carries out
     doc/Predictive_Randomness_R052_Model_And_Loader_Design_v0_8.md (RAT-193), section 4.5: the settings on each route.
 
 Which of the project's own modules it uses
-    db_build        TREE_ROOT, DB_FOLDER, stamp_now, wrapped
-    db_find         find, build_facts, study_facts, new_database_path; DatabaseRefused, which every refusal here is
-    db_status       status_lines, study_lines: what is said at an opening; reports_notice: the box where reports are
-                    missing
-    db_writer       claim, is_free: a new file of this program's own; name_it: a rename that never replaces a file
-    research.settings    read_settings: the tree this file lies in
+    db_build                         TREE_ROOT, DB_FOLDER, stamp_now, wrapped
+    db_find                          find, build_facts, study_facts, new_database_path; DatabaseRefused, which every
+                                     refusal here is
+    db_status                        status_lines, study_lines: what is said at an opening; reports_notice: the box
+                                     where reports are missing
+    db_writer                        claim, is_free: a new file of this program's own; name_it: a rename that never
+                                     replaces a file
+    infrastructure.shared.settings   read_settings: the tree this file lies in
 
 What uses it
     db_query.py, the other supplied commands, the examples, the owner's own scripts, and the tests.
@@ -63,7 +65,7 @@ import db_find
 import db_status
 import db_writer
 from db_find import DatabaseRefused
-from research.settings import SettingsRefused, read_settings
+from infrastructure.shared.settings import SettingsRefused, read_settings
 
 # The most of the PC's RAM a database may take to be worked in in memory: three quarters, as a fraction.
 RAM_SHARE = (3, 4)

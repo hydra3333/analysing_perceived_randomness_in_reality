@@ -25,11 +25,11 @@ Which part of the design it carries out
     record (S1); until then a method is "installed" when its folder is a valid variant folder of this tree.
 
 Which of the project's own modules it uses
-    research.backup           backup_with_words, BackupFailed: the one backup before the first real change
-    research.method_flags     the retirement file: its name, how it is read and written
-    research.reader           results_on_file and results_paths: the last draw this tree holds of each game
-    research.variant_folders  find_variants: the methods this tree holds
-    research.tree_lock        tree_lock, LaunchRefused: the tree's lock, held by each command
+    infrastructure.backup.backup      backup_with_words, BackupFailed: the one backup before the first real change
+    infrastructure.shared.tree_lock   tree_lock, LaunchRefused: the tree's lock, held by each command
+    research.method_flags             the retirement file: its name, how it is read and written
+    research.reader                   results_on_file and results_paths: the last draw this tree holds of each game
+    research.variant_folders          find_variants: the methods this tree holds
 
 What uses it
     research_command.py (the commands retire and reinstate), the installer (later), and the tests.
@@ -42,10 +42,10 @@ import stat
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from research import backup as backups
+from infrastructure.backup import backup as backups
+from infrastructure.shared.tree_lock import LaunchRefused, tree_lock
 from research import method_flags
 from research.reader import ResultsRefused, results_on_file, results_paths
-from research.tree_lock import LaunchRefused, tree_lock
 from research.variant_folders import find_variants
 
 # The two games, in the order their draws are written into a retirement file (as the research job writes them).

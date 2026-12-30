@@ -16,7 +16,8 @@ import time
 import unittest
 from pathlib import Path
 
-from research import settings, work_pool
+from infrastructure.shared import settings
+from research import work_pool
 from research.work_pool import PoolFatal, Task, Workers
 
 HERE = 'test_research_work_pool'

@@ -36,7 +36,7 @@ from pathlib import Path
 
 DEV_ROOT = Path(__file__).resolve().parents[1]
 # The template's folder and deploy/ are put on the path, as diagnose.py puts them, to import the cases from.
-for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template'):
+for _folder in (DEV_ROOT / 'infrastructure' / 'deploy', DEV_ROOT / 'method_template'):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 

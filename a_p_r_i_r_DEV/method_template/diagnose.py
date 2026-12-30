@@ -41,7 +41,7 @@ from pathlib import Path
 # on the path here.
 TEMPLATE_FOLDER = Path(__file__).resolve().parent
 DEV_ROOT = TEMPLATE_FOLDER.parent
-IMPORT_FOLDERS = ('src', 'src/methods', 'tests', 'deploy', 'method_template')
+IMPORT_FOLDERS = ('src', 'src/methods', '.', 'tests', 'infrastructure/deploy', 'method_template')
 # What the command answers: every case passed; a case failed (or the check found something wrong); the command
 # was given something it cannot work on, and nothing was tried.
 EXIT_PASSED, EXIT_FAILED, EXIT_REFUSED = 0, 1, 2

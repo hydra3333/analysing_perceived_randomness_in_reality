@@ -246,7 +246,7 @@ PROGRAM_VERSION = 'worker_spreading_probe v0.4 (6 December 2026)'
 # The four variables the project sets to 1 before any numerical import (research/__init__.py).
 THREAD_VARIABLES = ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS')
 
-# The project's worker cap (research/settings.py check_workers): the usable processors, never above 30.
+# The project's worker cap (infrastructure/shared/settings.py check_workers): the usable processors, never above 30.
 CAP_LIMIT = 30
 
 # Exit codes (see the header). The worst outcome is the one reported.

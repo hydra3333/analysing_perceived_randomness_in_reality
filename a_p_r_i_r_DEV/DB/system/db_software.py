@@ -18,37 +18,33 @@ Which part of the specification it carries out
     installed record, the project's section of it).
 
 Which of the project's own modules it uses
-    db_lists (deploy/, in DEV only)   read_list: the project's list, resolved against the disk
-    research.windows_text             text_of: the record is project text
+    db_lists (infrastructure/deploy/, in DEV only)   read_list: the project's list, resolved against the disk
+    infrastructure.shared.db_record                  the record: its place, its form, and reading it whole
 
 What uses it
     db_build.py (the build), db_status.py (the lines at every opening), and the tests. The fingerprint is written by
-    DEV's approval (deploy/dev_tools.py), and the record by the installer (installer/db_delivery.py); a test holds
-    the three to one form.
+    DEV's approval (infrastructure/deploy/dev_tools.py), and the record by the installer (installer/db_delivery.py); a
+    test holds the three to one form.
 """
 from __future__ import annotations
 
 import hashlib
-import json
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from research.windows_text import TextRefused, text_of
+from infrastructure.shared import db_record
 
 # The folder of a tree that holds the database facility, and DEV's folder of tools, from the tree root.
 DB_FOLDER = 'DB'
-DEPLOY_FOLDER = 'deploy'
+DEPLOY_FOLDER = 'infrastructure/deploy'
 # DEV's approval flag of the project's DB files, from the DB folder: in the set's folder, never in its fingerprint.
 FLAG = 'system/I_AM_INSTALLABLE'
-# DB's own installed record in a QA or a PROD, from the tree root, and the form named inside it. Its "project"
-# section is {"release": {"name": ..., "time": ...}, "fingerprint": <64 hex>, "files": {<path>: <sha256>}}, or
-# null where no release has brought the project's set.
-RECORD = Path('records') / 'INSTALLED_DB.json'
-RECORD_FORM = 'INSTALLED-DB-1'
+# DB's own installed record in a QA or a PROD, from the tree root. Its "project" section is null where no release has
+# brought the project's set.
+RECORD = Path(db_record.RECORD)
 # The remedy in a QA or a PROD, in the design's words.
 REMEDY = 'Nothing has been changed. Install a release that carries DB (the database software).'
-DIGEST_LENGTH = 64
 
 
 class SoftwareRefused(Exception):
@@ -106,29 +102,20 @@ def read_record(tree_root: Path) -> dict:
     """The project's section of DB's installed record: {'release': {...}, 'fingerprint': ..., 'files': {...}}.
 
     Refuses (SoftwareRefused) a record that is missing, cannot be read, is of another form, or holds no project
-    set: each means that no installed database software can be vouched for in this tree.
+    set, or a set of no files: each means that no installed database software can be vouched for in this tree. The
+    record is read by the installer's and the backup's own reader, so that what is sound for one is sound for all.
     """
     path = Path(tree_root) / RECORD
-    try:
-        record = json.loads(text_of(path.read_bytes(), str(path)))
-        if type(record) is not dict or record.get('format') != RECORD_FORM:
-            raise ValueError(f'not a record of the form {RECORD_FORM}')
-        project = record.get('project')
-        if project is None:
-            raise SoftwareRefused(f'{path}: no release has brought the database software to this tree. {REMEDY}')
-        files = project.get('files') if type(project) is dict else None
-        release = project.get('release') if type(project) is dict else None
-        if (type(files) is not dict or not files or type(release) is not dict or type(release.get('name')) is not str
-                or type(project.get('fingerprint')) is not str
-                or not all(type(name) is str and type(digest) is str and len(digest) == DIGEST_LENGTH
-                           for name, digest in files.items())):
-            raise ValueError('its "project" section does not name a release, a fingerprint and each file with its '
-                             'SHA-256')
-    except FileNotFoundError:
-        raise SoftwareRefused(f'{path}: this tree has no record of installed database software. {REMEDY}') from None
-    except (OSError, TextRefused, ValueError) as fault:
-        raise SoftwareRefused(f'{path}: the record of installed database software cannot be read ({fault}). '
-                              f'{REMEDY}') from None
+    record, damaged = db_record.read_record(tree_root)
+    if record is None and damaged is None:
+        raise SoftwareRefused(f'{path}: this tree has no record of installed database software. {REMEDY}')
+    if record is None:
+        raise SoftwareRefused(f'{path}: the record of installed database software cannot be read ({damaged}). {REMEDY}')
+    project = record[db_record.PROJECT]
+    if project is None:
+        raise SoftwareRefused(f'{path}: no release has brought the database software to this tree. {REMEDY}')
+    if not project['files']:
+        raise SoftwareRefused(f'{path}: the record names no file of the database software. {REMEDY}')
     return project
 
 

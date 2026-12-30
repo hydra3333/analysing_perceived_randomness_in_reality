@@ -1,6 +1,6 @@
 # The field report of POWERBALL's results database
 
-Definition version 4: 38 tables, 17 supplied views, 1,231 fields. Made by DEV's tool `deploy/db_documents.py` from
+Definition version 4: 38 tables, 17 supplied views, 1,231 fields. Made by DEV's tool `db_documents.py` from
 `system/definition_POWERBALL.sql` and `system/dictionary_POWERBALL.txt`; never edited by hand. The same words are in
 every built database: `SELECT * FROM v_dictionary_report`. The keys and references are drawn in
 `DB_DIAGRAMS_POWERBALL.md`, whose numbers (R01 ...) are used here. The fields that are easy to misread are in

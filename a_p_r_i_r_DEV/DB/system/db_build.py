@@ -35,8 +35,11 @@ Which part of the specification it carries out
     (RAT-193): section 4, command 1; section 7 (what a build checks of its own software).
 
 Which of the project's own modules it uses
-    research.tree_lock, research.settings   enter_tree, tree_lock; the PC's name
-    research.installed_record               check: a QA's or a PROD's software against its record
+    infrastructure.shared.tree_lock         enter_tree, tree_lock
+    infrastructure.shared.settings          the PC's name
+    infrastructure.shared.installed_record  check: a QA's or a PROD's software against its record
+    infrastructure.shared.command_times     the start, the end and the elapsed time of the build and its stages, and
+                                            how far it has come
     research.code_identity                  the engine's and the reporting part's fingerprints
     research.science_identity, research.research_job, reporting.inventory, reporting.printouts
                                             where the identity, the job log and the report inventory lie
@@ -48,7 +51,6 @@ Which of the project's own modules it uses
     db_report_files each ranking CSV read whole, its seven checks, and its rows
     db_dictionary, db_checks                the readers of the dictionary's source and of the check queries
     db_find, db_session, db_status      with --if-needed: a game's newest database, and how it stands against the tree
-    db_times        the start, the end and the elapsed time of the build and its stages, and how far it has come
     db_writer       the new file, the rows, what the build made, the checks, the finish
 
 What uses it
@@ -70,14 +72,14 @@ from pathlib import Path
 # project folder, go at the front of Python's import path, with this folder for the loader's own modules.
 SYSTEM_FOLDER = Path(__file__).resolve().parent
 TREE_ROOT = SYSTEM_FOLDER.parents[1]
-IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', SYSTEM_FOLDER)
+IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT, SYSTEM_FOLDER)
 for _folder in reversed(IMPORT_FOLDERS):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 
-from research.settings import SettingsRefused, pc_name              # noqa: E402
-from research.tree_lock import LaunchRefused, enter_tree, tree_lock    # noqa: E402
-import db_times                                                     # noqa: E402
+from infrastructure.shared import command_times  # noqa: E402
+from infrastructure.shared.settings import SettingsRefused, pc_name  # noqa: E402
+from infrastructure.shared.tree_lock import LaunchRefused, enter_tree, tree_lock  # noqa: E402
 
 # The games, in the order BOTH builds them, and the word for both.
 GAMES = ('POWERBALL', 'OZLOTTO')
@@ -231,7 +233,8 @@ def build_row(settings, game_id: str, acceptance, software, stamp: str, version:
     version: the definition's version, as the new database carries it.  reports: db_report_state.ReportState.
     Returns (row, source_file rows), each {field: value}.
     """
-    from research import code_identity, installed_record, research_job, science_identity
+    from infrastructure.shared import installed_record
+    from research import code_identity, research_job, science_identity
     tree_root, results = settings.tree_root, acceptance.records.results
     identity_path = science_identity.identity_path(tree_root, game_id)
     identity_bytes = identity_path.read_bytes()
@@ -384,7 +387,7 @@ def load_reports(database, game_id: str, acceptance, reports, tally, stages) -> 
     """Read every ranking CSV that is present and current, whole, and load the rows of each that passes its checks.
 
     reports: db_report_state.ReportState.  tally: db_report_files.Tally, fed with the science as it was loaded.
-    stages: db_times.Stages, told how far this has come.
+    stages: command_times.Stages, told how far this has come.
     Returns {(draw, kind): (valid, the role the file says, the FileFault or None)} for the files examined. A file
     that fails is left out with its reason, and only that file; the build goes on. (Rows that SQLite refuses from a
     file that passed mean that the rule and the definition disagree: that is no fault of the file, and fails the
@@ -421,7 +424,7 @@ def load(database, settings, game_id: str, acceptance, software, stamp: str, tex
     """Steps 4, 6 and 7 of the loader on a new database: the fit, the rows, what the build made, the checks.
 
     database: the new database's connection.  texts: {'dictionary': ..., 'check': ...}, the two files' text.
-    stages: db_times.Stages, moved on here.
+    stages: command_times.Stages, moved on here.
     Returns the facts the report needs ('row', 'counts', 'checks', 'loading', 'unknown_e', 'not_due'). Refuses
     (Failed).
     """
@@ -506,7 +509,7 @@ def build_game(settings, game_id: str, software) -> Outcome:
     """
     import db_acceptance
     import db_writer
-    stages, db_folder = db_times.Stages(game_id, STAGES), settings.tree_root / DB_FOLDER
+    stages, db_folder = command_times.Stages(game_id, STAGES), settings.tree_root / DB_FOLDER
     stamp, working, database, outcome = stamp_now(), None, None, None
     stages.begin(LOOK)
     try:
@@ -562,7 +565,7 @@ def build_game(settings, game_id: str, software) -> Outcome:
 
 def failed_outcome(settings, game_id: str, stamp: str, findings: list, stages) -> Outcome:
     """The Outcome of a build that failed, its report written beside the databases (a new file each time).
-    stages: the build's db_times.Stages; the stage it failed in is ended here."""
+    stages: the build's command_times.Stages; the stage it failed in is ended here."""
     stages.end()
     lines = failure_lines(settings, game_id, stamp, findings, stages.table())
     path = settings.tree_root / DB_FOLDER / FAILED_NAME.format(game=game_id, stamp=stamp)
@@ -574,7 +577,7 @@ def start_refusal(settings) -> str | None:
     its installed record; a master file of game definitions that is missing or faulty. None if nothing does."""
     try:
         if settings.role != 'DEV':
-            from research.installed_record import check
+            from infrastructure.shared.installed_record import check
             check(settings.tree_root)
         import importlib
         importlib.import_module('_common.game_profiles')    # loaded here, so that its refusal is said plainly
@@ -595,7 +598,7 @@ def main(arguments: list, tree_folder: Path = TREE_ROOT) -> int:
     the screen only, and nothing written but the lock while it was held); 3 a game was not built (its own report says
     why; with BOTH, a game that was built keeps its new database).
     """
-    clock = db_times.Clock()
+    clock = command_times.Clock()
     try:
         games = games_asked([word for word in arguments if word.lower() != IF_NEEDED])
         settings = enter_tree(Path(tree_folder))

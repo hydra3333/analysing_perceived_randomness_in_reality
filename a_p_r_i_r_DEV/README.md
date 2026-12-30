@@ -2,10 +2,11 @@
 
 This folder is the DEV tree of the research system as the simple scheme describes it
 (`exchange/Claude_The_Simple_Scheme_v0_2_20261126.md`, agreed by the project owner on 26 November 2026). It has the
-same shape as the QA tree (`G:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_PROD`), plus `deploy\` and
-`tests\`. The first system, which this one replaced and was compared with, was retired at the tidy of 1 December
-2026 (RAT-108): it is no longer at the top of the repository, and can be read from the Git tag
-`before_tidy_20261201`. Where the steps below speak of "the frozen engine", they mean that system as it was then.
+same shape as the QA tree (`G:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_PROD`), plus
+`infrastructure\installer\`, `infrastructure\deploy\` and `tests\`. The first system, which this one replaced and was
+compared with, was retired at the tidy of 1 December 2026 (RAT-108): it is no longer at the top of the repository, and
+can be read from the Git tag `before_tidy_20261201`. Where the steps below speak of "the frozen engine", they mean that
+system as it was then.
 
 ## Where the work stands
 
@@ -31,8 +32,8 @@ same shape as the QA tree (`G:\a_p_r_i_r_QA`) and the PROD tree (`G:\a_p_r_i_r_P
   carries a copy to the root of QA and PROD.
 - **The reporting work, phase 1 (done, RAT-74 and RAT-80):** the reporting part `src\reporting\` and
   `Run_Reports.bat` (below), in five slices, each passed by the reviewer. On 29 November 2026 the owner rebuilt
-  DEV with it, `deploy\compare_science_with_backup.py` showed the science unchanged (SAME), he measured the
-  reports, and he installed it in PROD and QA.
+  DEV with it, `infrastructure\deploy\compare_science_with_backup.py` showed the science unchanged (SAME), he measured
+  the reports, and he installed it in PROD and QA.
 - **Phase 2 (done, RAT-92 with amendment A1, RAT-95):** MR16, the method table, the shading of each Z, At a glance
   and the Draw detail sheets; installed in DEV, QA and PROD on 30 November 2026.
 - **The method template (done, RAT-101 and RAT-102):** `method_template\`, the starting point of every new method
@@ -217,31 +218,32 @@ read fails the backup: none is ever made that silently lacks part of the tree.
 
 - `Make_Installable.bat family/variant ... | ALL | INFRA | DB` writes the flag `I_AM_INSTALLABLE` beside each method
   named (ALL: every method) with the method's fingerprint, and for INFRA once in `src\` with the engine's
-  fingerprint, the updater's, the reporting part's, the root files' and the installer's, and for DB once in
-  `DB\system\` with the fingerprint of the project's database software, an approval of its own. A flag is out of date as soon as a file
-  it vouches for changes. (Only the engine's fingerprint makes results again, and the reporting part's the reports;
-  the others only decide what may be installed.)
+  fingerprint, the updater's, the reporting part's, the root files', that of `infrastructure\shared\` with
+  `infrastructure\backup\`, and the installer's, and for DB once in `DB\system\` with the fingerprint of the project's
+  database software, an approval of its own. A flag is out of date as soon as a file it vouches for changes. (Only the
+  engine's fingerprint makes results again, and the reporting part's the reports; the others only decide what may be
+  installed.)
 - `Who_Uses.bat helper_file` lists every method that uses a helper file. It changes nothing and takes no lock.
-- `Make_Release.bat [folder]` writes one release ZIP of DEV's approved software (`deploy\release_tools.py`).
-- `deploy\compare_science_with_backup.py <backup>`, run with DEV's own Python (`.venv\Scripts\python.exe -I -B`),
-  compares DEV's methods (the roster, and each one's `IN_PLACE_SINCE` and `I_AM_RETIRED`) and every forecast,
-  score and OV-1 line of DEV with one of DEV's backups, and names everything missing, unexpected or changed; only
-  five fields that making a record again must change are allowed to differ, each in one direction
-  (`OPERATIONS_MANUAL.md` section 3). It writes nothing. Exit 0 SAME, 1 DIFFERENT, 2 not compared.
+- `Make_Release.bat [folder]` writes one release ZIP of DEV's approved software
+  (`infrastructure\deploy\release_tools.py`).
+- `infrastructure\deploy\compare_science_with_backup.py <backup>`, run with DEV's own Python
+  (`.venv\Scripts\python.exe -I -B`), compares DEV's methods (the roster, and each one's `IN_PLACE_SINCE` and
+  `I_AM_RETIRED`) and every forecast, score and OV-1 line of DEV with one of DEV's backups, and names everything
+  missing, unexpected or changed; only five fields that making a record again must change are allowed to differ, each in
+  one direction (`OPERATIONS_MANUAL.md` section 3). It writes nothing. Exit 0 SAME, 1 DIFFERENT, 2 not compared.
 
 ## The release and its receiver (build stage B2)
 
 Software moves from DEV to QA and PROD only as a release: `Make_Release.bat` in DEV writes one ZIP; the owner
-unpacks it whole outside every tree and runs its start programs from there. `installer\` is their code (the
-integrated design, S7): `layout.py` (what a release is), `release_check.py` (the release's own check, before
-anything of a tree is read), `receiver.py` (the common contract of installs and copies, and the install),
-`planner.py` (the plan of an install, formerly `deploy\install_tools.py`), `copying.py` (`Copy_From_Backup`),
-`zip_check.py` (the path-and-CRC check of a backup), and `start\` (the two start programs, which lie at a release's
-top). It runs in two stages: stage 1 on the PC's own Python with the standard library alone (the release's
-check, the target, the environment, and the pause when the environment is not ready); stage 2 on the target's own
-`.venv` Python, started by stage 1, for the rest. It never runs from inside the tree it changes, and it is the only
-writer of a QA's or a PROD's installed record. How to use it:
-`OPERATIONS_MANUAL.md` section 11 and Appendix A.
+unpacks it whole outside every tree and runs its start programs from there. `infrastructure\installer\` is their code
+(the integrated design, S7): `layout.py` (what a release is), `release_check.py` (the release's own check, before
+anything of a tree is read), `receiver.py` (the common contract of installs and copies, and the install), `planner.py`
+(the plan of an install, formerly `deploy\install_tools.py`), `copying.py` (`Copy_From_Backup`), `zip_check.py` (the
+path-and-CRC check of a backup), and `start\` (the two start programs, which lie at a release's top). It runs in two
+stages: stage 1 on the PC's own Python with the standard library alone (the release's check, the target, the
+environment, and the pause when the environment is not ready); stage 2 on the target's own `.venv` Python, started by
+stage 1, for the rest. It never runs from inside the tree it changes, and it is the only writer of a QA's or a PROD's
+installed record. How to use it: `OPERATIONS_MANUAL.md` section 11 and Appendix A.
 
 ## The results updater (`Run_Results_Updater.bat`)
 

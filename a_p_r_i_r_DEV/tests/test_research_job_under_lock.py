@@ -1,5 +1,5 @@
 """Tests of waiting for a tree's own research job without ever ending it, and of a job that works under the lock
-another command holds (installer/receiver.py; research/tree_lock.py).
+another command holds (installer/receiver.py; infrastructure/shared/tree_lock.py).
 
 Both mechanisms are the receiver's (S7 section 3 step 7): it starts the tree's job, which borrows its lock by key,
 and waits for it however long it takes, ending no process. The receiver's other tests are in
@@ -14,10 +14,12 @@ from unittest import mock
 
 import research_fixtures as fx
 
-if str(Path(__file__).resolve().parents[1]) not in sys.path:
-    sys.path.append(str(Path(__file__).resolve().parents[1]))
-from installer import receiver                              # noqa: E402  (after the path line above)
-from research import tree_lock                              # noqa: E402
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+for _folder in (REPOSITORY_ROOT, REPOSITORY_ROOT / 'infrastructure'):
+    if str(_folder) not in sys.path:
+        sys.path.append(str(_folder))
+from infrastructure.shared import tree_lock  # noqa: E402  (after the path lines above)
+from installer import receiver  # noqa: E402
 
 GAME = fx.GAME
 

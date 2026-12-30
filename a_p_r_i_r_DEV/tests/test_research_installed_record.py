@@ -6,12 +6,17 @@ nothing; nothing is changed by the check.
 """
 import json
 import shutil
+import sys
 import unittest
 from pathlib import Path
 from unittest import mock
 
 import research_fixtures as fx
-from research import code_identity, installed_record
+from infrastructure.shared import installed_record, parts
+from research import code_identity
+
+if str(Path(__file__).resolve().parents[1] / 'infrastructure' / 'deploy') not in sys.path:
+    sys.path.append(str(Path(__file__).resolve().parents[1] / 'infrastructure' / 'deploy'))     # for tree_parts below
 
 
 class TheInstalledRecord(fx.JobCase):
@@ -20,7 +25,7 @@ class TheInstalledRecord(fx.JobCase):
         """A tree of the role with two toy methods, its launchers and manual, and the record the receiver would
         write for exactly this software."""
         tree = self.tree(role=role)
-        for name in code_identity.LAUNCHER_FILES + ('OPERATIONS_MANUAL.md',):
+        for name in parts.LAUNCHER_FILES + ('OPERATIONS_MANUAL.md',):
             (tree / name).write_bytes(b'rem ' + name.encode('ascii') + b'\r\n')
         (tree / 'src' / 'updater').mkdir()
         (tree / 'src' / 'updater' / 'results_updater.py').write_bytes(b'# the updater\r\n')
@@ -83,7 +88,7 @@ class TheInstalledRecord(fx.JobCase):
         updater.write_bytes(b'# the updater\r\n')
         launcher = (tree / 'Run_Research.bat').read_bytes()
         (tree / 'Run_Research.bat').unlink()
-        self.assertIn('the launchers differ from the record', self.stopped(tree))
+        self.assertIn('the launchers, infrastructure\\shared or infrastructure\\backup differ from the record', self.stopped(tree))
         (tree / 'Run_Research.bat').write_bytes(launcher)
         installed_record.check(tree)
         method = fx.method_folder(tree, 'E_901', 'TOY_A_V1') / 'method.py'

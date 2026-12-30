@@ -10,9 +10,9 @@ may run by hand: for example on a new PC, to see how Windows reports its process
 **What nothing does with it.** No job, launcher, install, copy, backup or test of the suite runs or imports anything
 in this folder. It lies outside every fingerprint (the engine's covers `src/` only) and outside every install (an
 install copies the engine's, the updater's and the reporting part's files under `src/` and the root launchers only:
-`deploy/tree_parts.py`, `infrastructure_paths`), so it lives in DEV and in Git, as `method_template/` and `tests/` do,
-and is never copied into QA or PROD. It needs only Python and NumPy (and, optionally, threadpoolctl); it reads no
-file of the project and writes only its one record, by a plain name, in the folder it is run in.
+`infrastructure/deploy/tree_parts.py`, `infrastructure_paths`; and since RAT-202 `infrastructure/shared` and
+`infrastructure/backup`), so it lives in DEV and in Git, as `method_template/` and `tests/` do, and is never copied into
+QA or PROD. It needs only Python and NumPy (and, optionally, threadpoolctl); it reads no file of the project and writes only its one record, by a plain name, in the folder it is run in.
 
 **What is in it** (each file's bytes exactly as reviewed; SHA-256):
 

@@ -11,8 +11,8 @@ set "TOOL=%ROOT%src\research_command.py"
 if not exist "%ROOT%ENVIRONMENT.ini" goto :missing_settings
 if not exist "%PY%" goto :missing_venv
 if not exist "%TOOL%" goto :missing_tool
-rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
-set "CLOCK=%ROOT%DB\system\db_times.py"
+rem The times (R-056): infrastructure\shared\command_times.py says when this starts and ends. Without it this runs all the same.
+set "CLOCK=%ROOT%infrastructure\shared\command_times.py"
 set "BEGAN="
 if exist "%CLOCK%" for /f "delims=" %%T in ('""%PY%" -I -B "%CLOCK%" START %~n0"') do set "BEGAN=%%T"
 echo If this changes anything, a backup of the tree is made first. With large databases in DB that takes minutes; it says how far it has come.

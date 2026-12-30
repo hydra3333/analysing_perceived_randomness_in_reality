@@ -13,8 +13,8 @@ Which part of the project's rules it tests
     doc/FILE_FORM_STANDARD_Amendment_UTF8_v0_3.md (RAT-142) rules 1 to 8 and 10, and section 5.
 
 Which of the project's own modules it uses
-    research.windows_text, research.settings, research.method_flags, research.tree_lock, research.variant_lists,
-    reporting.printouts, reporting.inventory, reporting.report_settings, deploy/file_form.py, and the fixtures.
+    research.windows_text, infrastructure.shared.settings, research.method_flags, infrastructure.shared.tree_lock, research.variant_lists,
+    reporting.printouts, reporting.inventory, reporting.report_settings, infrastructure/deploy/file_form.py, and the fixtures.
 """
 import contextlib
 import io
@@ -27,14 +27,15 @@ import unittest
 from pathlib import Path
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-if str(REPOSITORY_ROOT / 'deploy') not in sys.path:
-    sys.path.insert(0, str(REPOSITORY_ROOT / 'deploy'))
+if str(REPOSITORY_ROOT / 'infrastructure' / 'deploy') not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT / 'infrastructure' / 'deploy'))
 
 import file_form                                            # noqa: E402  (after the path line above)
 import research_fixtures as fx                              # noqa: E402
 from _common.canonical_encoding import canonical_bytes     # noqa: E402
+from infrastructure.shared import settings, tree_lock  # noqa: E402
 from reporting import inventory, printouts, report_settings  # noqa: E402
-from research import method_flags, reader, settings, tree_lock, variant_lists  # noqa: E402
+from research import method_flags, reader, variant_lists  # noqa: E402
 from research.windows_text import (SIGNATURE, TextRefused, line_feeds_only, say_line, text_bytes,  # noqa: E402
                                    text_of)
 
@@ -213,7 +214,7 @@ class TheChecker(unittest.TestCase):
         self.assertEqual([line for line, _ in file_form.text_without_a_named_encoding(source)], [2, 3, 5])
 
     def test_the_living_code_names_every_encoding_and_every_line_ending(self):
-        for top in ('src', 'deploy'):
+        for top in ('src', 'infrastructure/deploy', 'infrastructure/shared', 'infrastructure/backup'):
             for path in sorted((REPOSITORY_ROOT / top).rglob('*.py')):
                 source = path.read_bytes().decode('utf-8')
                 with self.subTest(path=path.relative_to(REPOSITORY_ROOT).as_posix()):

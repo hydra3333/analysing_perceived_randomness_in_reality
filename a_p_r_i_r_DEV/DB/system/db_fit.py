@@ -44,7 +44,7 @@ from db_reference import MAIN, MEAN_RANK_MEASURE, PAIR_MEASURE
 # The remedy, in the design's words, said once after the differences found.
 REMEDY = ('The database software and this tree\'s reporting part do not fit. Nothing was loaded. Install a release '
           'that carries a matching DB; in DEV, bring the definition up to the reporting part under a new version '
-          '(deploy\\db_definitions.py says what differs).')
+          '(infrastructure\\deploy\\db_definitions.py says what differs).')
 # The most names said of one kind of difference; the count is always given.
 NAMES_SHOWN = 6
 # The invented barrel the reviewed figures of a draw are tried on: numbers 1 to 4, two picked and two drawn; numbers

@@ -15,26 +15,27 @@ Which part of the scheme it carries out
     command's own: 1, the settings (the tree's first step: the folder is the tree its settings say; its working
     folders are its own); 2, the Python running is the tree's own environment; 3, the tree's lock, taken here and
     held to the command's end (the command works under it with its key, as a job started by an installing command
-    does; a research job started with --under-lock borrows that command's lock instead); 4, in a QA or a PROD, the installed software against its record (a STOP if it differs; in
-    DEV, today's checks); 5, the environment against the list of required packages in the tree's own dependency
-    script, each one missing a warning (W6; no version compared, RAT-170); 6, the master file of game definitions, so that a missing or faulty file is refused
-    in one plain line and not by a traceback (RAT-157 section 3.2). A refusal or a STOP ends the command with exit
-    code 2 before any work of its own; the warnings are said at once and again at the end of the run. A backup
+    does; a research job started with --under-lock borrows that command's lock instead); 4, in a QA or a PROD, the
+    installed software against its record (a STOP if it differs; in DEV, today's checks); 5, the environment against the
+    list of required packages in the tree's own dependency script, each one missing a warning (W6; no version compared,
+    RAT-170); 6, the master file of game definitions, so that a missing or faulty file is refused in one plain line and
+    not by a traceback (RAT-157 section 3.2). A refusal or a STOP ends the command with exit code 2
+    before any work of its own; the warnings are said at once and again at the end of the run. A backup
     makes steps 1 to 3 only: a fault in the software, the environment or the definitions never prevents one, since
     a backup is how a tree in trouble is preserved. Steps 4 to 6 are made under the lock, so that nothing can
     change the software between its check and its use (the reviewer's B2-B01). If the command ends with
     EXIT_LOCK_KEPT (a worker not proved to have ended), the lock is kept, marked or not.
 
 Which of the project's own modules it uses
-    research.tree_lock         enter_tree: the first step; tree_lock: the tree's lock (step 3)
-    research.installed_record  check: step 4, in a QA or a PROD
-    research.package_list      read_list, differences: step 5
-    research.research_job      main: the research job
-    reporting.report_job       main: the reports, without a research job
-    research.backup            make_backup: a backup now
-    research.method_status     main: retire or reinstate a method in this tree
-    updater.results_updater    main: the results updater
-    _common.game_profiles      loaded before a command that needs the game definitions, for its refusal
+    _common.game_profiles                    loaded before a command that needs the game definitions, for its refusal
+    infrastructure.backup.backup             make_backup: a backup now
+    infrastructure.shared.installed_record   check: step 4, in a QA or a PROD
+    infrastructure.shared.package_list       read_list, differences: step 5
+    infrastructure.shared.tree_lock          enter_tree: the first step; tree_lock: the tree's lock (step 3)
+    reporting.report_job                     main: the reports, without a research job
+    research.method_status                   main: retire or reinstate a method in this tree
+    research.research_job                    main: the research job
+    updater.results_updater                  main: the results updater
 
 What uses it
     Run_Research.bat, Run_Reports.bat, Run_Results_Updater.bat, Backup.bat, Retire_Method.bat and
@@ -50,7 +51,7 @@ from pathlib import Path
 TREE_ROOT = Path(__file__).resolve().parents[1]
 # The two folders Python imports the project's code from: the engine (research, evaluation), the reporting part
 # and the updater; and the methods.
-IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods')
+IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT)
 # The commands, by the word the launcher gives.
 COMMANDS = ('research', 'reports', 'update', 'backup', 'retire', 'reinstate')
 # The exit code when the program refuses before a command runs: an unknown command, bad settings, a foreign Python.
@@ -82,7 +83,7 @@ def installed_refusal(role: str) -> str | None:
     if role == 'DEV':
         return None
     try:
-        from research.installed_record import check
+        from infrastructure.shared.installed_record import check
         check(TREE_ROOT)
     except Exception as fault:
         if is_definitions_refusal(fault):
@@ -97,7 +98,7 @@ def environment_warnings() -> list:
     """S1 step 5: this environment against the list of required packages in the tree's own dependency script, read
     as data (RAT-170: no Python or package version is compared). Returns the warnings (W6), one for each required
     package not installed, or one naming a list that cannot be read; [] if every required package is installed."""
-    from research.package_list import LIST_FILE_NAME, ListUnreadable, differences, read_list
+    from infrastructure.shared.package_list import LIST_FILE_NAME, ListUnreadable, differences, read_list
     try:
         the_list = read_list(TREE_ROOT / LIST_FILE_NAME)
     except ListUnreadable as fault:
@@ -147,8 +148,8 @@ def run_command(arguments) -> int:
               f'tree\'s folder, for example Run_Research.bat.')
         return EXIT_BAD_COMMAND
     sys.path[:0] = [str(folder) for folder in IMPORT_FOLDERS]
-    from research.settings import SettingsRefused
-    from research.tree_lock import LaunchRefused, enter_tree
+    from infrastructure.shared.settings import SettingsRefused
+    from infrastructure.shared.tree_lock import LaunchRefused, enter_tree
     try:
         settings = enter_tree(TREE_ROOT)
     except (SettingsRefused, LaunchRefused) as refusal:
@@ -161,7 +162,7 @@ def run_command(arguments) -> int:
     warnings = [f'{W6}{settings.other_pc()}'] if settings.other_pc() else []    # step 1: another PC (S6 section 1)
     for line in warnings:
         print(line)
-    from research.tree_lock import EXIT_LOCK_KEPT, tree_lock
+    from infrastructure.shared.tree_lock import EXIT_LOCK_KEPT, tree_lock
     when = datetime.now().astimezone().strftime('%Y-%m-%d %H:%M')
     try:
         with tree_lock(settings.tree_root, LOCK_PURPOSES[arguments[0]], when,
@@ -223,8 +224,8 @@ def backup_alone(settings, under_lock: str | None = None) -> int:
     being written. settings: the tree's settings. under_lock: None to take the lock, or the key of the lock held
     for it. Returns 0, or EXIT_BAD_COMMAND if the lock is held or the backup could not be made (the reason is
     printed)."""
-    from research.backup import BackupFailed, backup_with_words
-    from research.tree_lock import LaunchRefused, tree_lock
+    from infrastructure.backup.backup import BackupFailed, backup_with_words
+    from infrastructure.shared.tree_lock import LaunchRefused, tree_lock
     from research.windows_text import say_line
     moment = datetime.now().astimezone()
     try:
@@ -247,7 +248,7 @@ def update_alone(settings, arguments, under_lock: str | None = None) -> int:
     Returns the updater's exit code (0 done or nothing new, 1 a check failed, 2 STOP, 3 refused), or
     EXIT_BAD_COMMAND if the tree's lock is held.
     """
-    from research.tree_lock import LaunchRefused, tree_lock
+    from infrastructure.shared.tree_lock import LaunchRefused, tree_lock
     from updater.results_updater import main as update
     started = datetime.now().astimezone().strftime('%Y-%m-%d %H:%M')
     print(f'RESULTS UPDATER - START - {started} - the {settings.role} tree at {settings.tree_root}')

@@ -22,8 +22,8 @@ from pathlib import Path
 from unittest import mock
 
 TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
-if str(TREE_OF_THIS_FILE / 'deploy') not in sys.path:
-    sys.path.insert(0, str(TREE_OF_THIS_FILE / 'deploy'))
+if str(TREE_OF_THIS_FILE / 'infrastructure' / 'deploy') not in sys.path:
+    sys.path.insert(0, str(TREE_OF_THIS_FILE / 'infrastructure' / 'deploy'))
 
 import file_form                                            # noqa: E402  (after the path line above)
 import research_command                                     # noqa: E402
@@ -58,7 +58,7 @@ APPROVED_ERAS = {'POWERBALL': (1144, date(2018, 4, 19), 3, 35, 1, 20, 'powerball
 def in_a_new_process(statements: str, methods_folder: Path = TREE_OF_THIS_FILE / 'src' / 'methods') -> tuple:
     """Run some Python statements in a new process that imports the project's code from this tree's src and
     from the given methods folder. Returns (the exit code, what it printed, what it wrote as errors)."""
-    program = (f'import sys; sys.path[:0] = [{str(TREE_OF_THIS_FILE / "src")!r}, {str(methods_folder)!r}]; '
+    program = (f'import sys; sys.path[:0] = [{str(TREE_OF_THIS_FILE / "src")!r}, {str(TREE_OF_THIS_FILE)!r}, {str(methods_folder)!r}]; '
                + statements)
     done = subprocess.run([sys.executable, '-I', '-B', '-c', program], capture_output=True, text=True,
                           encoding='utf-8', timeout=120)
@@ -363,7 +363,7 @@ class BothProgramsAndTheCommands(unittest.TestCase):
 
     def test_a_backup_needs_none_of_the_definitions(self):
         code, printed, errors = in_a_new_process(
-            'import research.settings, research.tree_lock, research.backup; '
+            'import infrastructure.shared.settings, infrastructure.shared.tree_lock, infrastructure.backup.backup; '
             'print([name for name in sys.modules if "game_profiles" in name])', self.methods)
         self.assertEqual((code, printed.strip()), (0, '[]'), errors)
 
@@ -373,7 +373,7 @@ class BothProgramsAndTheCommands(unittest.TestCase):
         printed, path_before = io.StringIO(), list(sys.path)
         try:
             with mock.patch.object(research_command, 'TREE_ROOT', tree), \
-                    mock.patch.object(research_command, 'IMPORT_FOLDERS', (TREE_OF_THIS_FILE / 'src',)), \
+                    mock.patch.object(research_command, 'IMPORT_FOLDERS', (TREE_OF_THIS_FILE / 'src', TREE_OF_THIS_FILE)), \
                     mock.patch.object(research_command, 'DEFINITIONS_MODULE', module), \
                     mock.patch.object(sys, 'prefix', str(tree / '.venv')), contextlib.redirect_stdout(printed):
                 code = research_command.run_command([command])

@@ -22,7 +22,7 @@ import unittest
 from pathlib import Path
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+for _folder in ('src', 'src/methods', '.', 'DB/system', 'infrastructure/deploy', 'tests'):
     if str(REPOSITORY_ROOT / _folder) not in sys.path:
         sys.path.insert(0, str(REPOSITORY_ROOT / _folder))
 
@@ -57,7 +57,7 @@ class TheMadeDocuments(unittest.TestCase):
 
     def test_they_are_exactly_what_the_definitions_and_the_dictionaries_give_now(self):
         for game in GAMES:
-            self.assertEqual(db_documents.differences(game), [], 'run deploy\\db_documents.py WRITE and commit the documents')
+            self.assertEqual(db_documents.differences(game), [], 'run infrastructure\\deploy\\db_documents.py WRITE and commit them')
 
     def test_every_table_view_and_field_is_in_the_field_report_with_its_own_words(self):
         for game, model in self.models.items():
@@ -281,11 +281,11 @@ class TheGuide(unittest.TestCase):
         told = {word for word in re.findall(r'\b[a-z]+_\w+', text) if word.split('_')[0] in begun or word.startswith('v_')}
         self.assertGreater(len(told), 40)
         self.assertEqual(told - known - {'v_'} - set(re.findall(r'\bAS (\w+)', text)), set())
-        named = set(re.findall(r'(?:\bDB_|\bexamples\\|\bsystem\\|\bdeploy\\)[\w\\]+\.(?:md|bat|ini|exe|py|sql)\b', text))
+        named = set(re.findall(r'(?:\bDB_|\bexamples\\|\bsystem\\|\binfrastructure\\)[\w\\]+\.(?:md|bat|ini|exe|py|sql)\b', text))
         self.assertGreater(len(named), 15)
         for name in named:
             path = name.replace('\\', '/')
-            there = (REPOSITORY_ROOT if path.startswith('deploy/') else DB) / path
+            there = (REPOSITORY_ROOT if path.startswith('infrastructure/') else DB) / path
             self.assertTrue(there.is_file() or name == 'DB_INSTALL_OWNER.ini', name)
         for launcher in ('DB_BUILD', 'DB_QUERY', 'DB_SAVE', 'DB_OPEN', 'DB_PYTHON'):
             self.assertIn(f'| `{launcher}.bat ', text)
@@ -296,7 +296,7 @@ class TheGuide(unittest.TestCase):
 class TheForm(unittest.TestCase):
 
     def test_the_files_are_in_their_form_and_no_line_of_words_is_wider_than_a_screen(self):
-        files = [f'DB/{name}' for name in MADE + [GUIDE]] + ['deploy/db_documents.py', 'tests/test_research_db_documents.py']
+        files = [f'DB/{name}' for name in MADE + [GUIDE]] + ['infrastructure/deploy/db_documents.py', 'tests/test_research_db_documents.py']
         faults = file_form.faults_of_files(REPOSITORY_ROOT, files)
         self.assertEqual(faults, [], '\n' + file_form.describe(faults))
         for name in files:

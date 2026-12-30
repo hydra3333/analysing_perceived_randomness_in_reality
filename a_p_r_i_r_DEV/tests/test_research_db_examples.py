@@ -24,7 +24,7 @@ from pathlib import Path
 from unittest import mock
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+for _folder in ('src', 'src/methods', '.', 'DB/system', 'infrastructure/deploy', 'tests'):
     if str(REPOSITORY_ROOT / _folder) not in sys.path:
         sys.path.insert(0, str(REPOSITORY_ROOT / _folder))
 
@@ -140,7 +140,7 @@ class TheExamples(fx.JobCase):
         self.assertEqual(unique, {pick for pick in picks if picks.count(pick) == 1})
 
     def test_the_python_examples_run_as_his_scripts_and_the_one_that_saves_makes_a_new_file_only(self):
-        for name in ('src/research', 'src/reporting', 'src/methods/_common'):       # the tree's own software, for the helper
+        for name in ('src/research', 'src/reporting', 'src/methods/_common', 'infrastructure'):   # the tree's own, for the helper
             shutil.copytree(REPOSITORY_ROOT / name, self.made / name, dirs_exist_ok=True)
         path = self.paths[GAME]
         before = everything_in(path)
@@ -157,6 +157,14 @@ class TheExamples(fx.JobCase):
         self.assertIn('    drw_number = 1144\n', done.stdout)
         self.assertIn('more fields (give ALL to see them)', done.stdout)
         self.assertNotIn('more fields', start('examples/10_one_row_of_everything.py', GAME, 'ALL').stdout)
+        for name in ('shared', 'backup', 'installer'):      # a helper of his own by the name of one of our folders is not hidden (RAT-202)
+            (self.made / 'DB' / f'{name}.py').write_text('VALUE = 7\n', encoding='ascii')
+            (self.made / 'DB/his_script.py').write_text(f'import {name}\nimport db_session\nprint({name}.VALUE, db_session.__name__)\n',
+                                                        encoding='ascii')
+            done = start('his_script.py')
+            self.assertEqual((done.returncode, done.stdout.strip()), (0, '7 db_session'), done.stdout + done.stderr)
+            (self.made / 'DB' / f'{name}.py').unlink()
+        (self.made / 'DB/his_script.py').unlink()
         done = start('examples/11_work_in_memory.py', GAME, 'my_copy.sqlite')
         if sys.platform != 'win32':         # the size check has no RAM to read here: the refusal is its own words
             self.assertIn('RAM cannot be read from Windows', done.stderr)

@@ -25,8 +25,9 @@ import shutil
 import unittest
 
 import research_fixtures as fx
+from infrastructure.shared import tree_lock
 from reporting import report_draws, report_job
-from research import research_job, tree_lock, work_pool
+from research import research_job, work_pool
 from research.work_pool import PoolFatal, Reply
 
 GAME = fx.GAME

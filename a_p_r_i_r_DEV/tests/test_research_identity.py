@@ -13,7 +13,8 @@ from pathlib import Path
 from unittest import mock
 
 import research_fixtures as fixtures
-from research import code_identity, method_flags, settings, variant_folders
+from infrastructure.shared import settings
+from research import code_identity, method_flags, variant_folders
 
 TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
 

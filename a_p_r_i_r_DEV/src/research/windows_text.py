@@ -24,7 +24,8 @@ Which of the project's own modules it uses
 
 What uses it
     The engine's, the reporting part's and the deploy tools' writers and readers of ordinary text, and the entry
-    points (src/research_command.py, deploy/dev_command.py, deploy/compare_science_with_backup.py).
+    points (src/research_command.py, infrastructure/deploy/dev_command.py,
+    infrastructure/deploy/compare_science_with_backup.py).
 """
 from __future__ import annotations
 

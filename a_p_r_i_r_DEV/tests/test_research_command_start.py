@@ -16,10 +16,10 @@ from pathlib import Path
 from unittest import mock
 
 TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(TREE_OF_THIS_FILE / 'src')]
+sys.path[:0] = [str(TREE_OF_THIS_FILE / 'src'), str(TREE_OF_THIS_FILE)]
 import research_command                                     # noqa: E402  (after the path line above)
 import research_fixtures as fx                              # noqa: E402
-from research import package_list                           # noqa: E402
+from infrastructure.shared import package_list  # noqa: E402
 
 UPDATER_MAIN = 'updater.results_updater.main'
 
@@ -35,7 +35,7 @@ class TheStart(fx.JobCase):
         started, printed, path_before = [], io.StringIO(), list(sys.path)
         try:
             with mock.patch.object(research_command, 'TREE_ROOT', tree), \
-                    mock.patch.object(research_command, 'IMPORT_FOLDERS', (TREE_OF_THIS_FILE / 'src',)), \
+                    mock.patch.object(research_command, 'IMPORT_FOLDERS', (TREE_OF_THIS_FILE / 'src', TREE_OF_THIS_FILE)), \
                     mock.patch.object(sys, 'prefix', str(tree / '.venv')), \
                     mock.patch(UPDATER_MAIN, lambda words, root: started.append(root) or 0), \
                     contextlib.redirect_stdout(printed):

@@ -8,10 +8,10 @@ that built a database is recorded, and in a QA or a PROD it must be the set that
 files are never looked at; nothing outside the DB folder is changed.
 
 Which of the project's own modules it uses
-    db_build, db_software, db_fit, db_writer, db_rows, db_checks, db_dictionary, db_times (DB/system/)   the code
+    db_build, db_software, db_fit, db_writer, db_rows, db_checks, db_dictionary, command_times (DB/system/)   the code
                                           under test
-    research.installed_record, research.research_job, research.science_identity   a QA tree's record; where files lie
-    research.tree_lock                    the tree's lock, taken by a test to show a build refused
+    infrastructure.shared.installed_record, research.research_job, research.science_identity   a QA tree's record; where files lie
+    infrastructure.shared.tree_lock                    the tree's lock, taken by a test to show a build refused
     reporting.method_table, reporting.fair_laws    replaced in a test by code that answers otherwise
     file_form (deploy/)                   the project's checker of a file's form
     research_fixtures (tests/)            invented trees and the real job run in them
@@ -35,7 +35,7 @@ from pathlib import Path
 from unittest import mock
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+for _folder in ('src', 'src/methods', '.', 'DB/system', 'infrastructure/deploy', 'tests'):
     if str(REPOSITORY_ROOT / _folder) not in sys.path:
         sys.path.insert(0, str(REPOSITORY_ROOT / _folder))
 
@@ -46,13 +46,14 @@ import db_fit                                               # noqa: E402
 import db_report_fields as fields                           # noqa: E402
 import db_rows                                              # noqa: E402
 import db_software                                          # noqa: E402
-import db_times                                             # noqa: E402
+from infrastructure.shared import command_times, db_record  # noqa: E402
 import db_writer                                            # noqa: E402
 import file_form                                            # noqa: E402
 import research_fixtures as fx                              # noqa: E402
+from infrastructure.shared import installed_record  # noqa: E402
+from infrastructure.shared.tree_lock import tree_lock  # noqa: E402
 from reporting import fair_laws, method_table               # noqa: E402
-from research import installed_record, research_job, science_identity     # noqa: E402
-from research.tree_lock import tree_lock                    # noqa: E402
+from research import research_job, science_identity  # noqa: E402
 from research.windows_text import text_bytes                # noqa: E402
 from test_research_db_definitions import GAMES, definition_text       # noqa: E402
 
@@ -64,7 +65,7 @@ NO_SHA = '0' * 64
 # The files of this part of the build, for the test of their form.
 NEW_FILES = ('DB/DB_BUILD.bat', 'DB/DB_BUILD_AND_RUN_AV.bat', 'DB/DB_INSTALL_PROJECT.ini', 'DB/system/db_build.py', 'DB/system/db_fit.py',
              'DB/system/db_software.py', 'DB/system/db_writer.py', 'DB/system/db_rows.py',
-             'DB/system/db_times.py', 'tests/test_research_db_build.py')
+             'infrastructure/shared/command_times.py', 'tests/test_research_db_build.py')
 
 
 def copy_db(tree: Path) -> None:
@@ -135,7 +136,7 @@ def give_installed_records(tree: Path) -> None:
 
 def write_db_record(tree: Path, software, change=None) -> None:
     """Write DB's own installed record for a set of files as they stand; change is called with the record."""
-    record = {'format': db_software.RECORD_FORM,
+    record = {'format': db_record.RECORD_FORM,
               'project': {'release': {'name': DB_RELEASE, 'time': '2026-12-24 10:00'},
                           'copied_from_backup': '', 'fingerprint': software.fingerprint,
                           'files': {path: db_software.sha256_of(tree / 'DB' / path) for path in software.files}},
@@ -261,9 +262,10 @@ class TheDatabaseSoftwareOfATree(fx.JobCase):
         for words, change in (
                 ('no release has brought the database software', lambda record: record.update(project=None)),
                 ('not a record of the form', lambda record: record.update(format='INSTALLED-1')),
-                ('does not name a release', lambda record: record['project'].pop('fingerprint')),
-                ('does not name a release', lambda record: record['project'].update(files={})),
-                ('does not name a release', lambda record: record['project']['files'].update({'x.py': 'abc'})),
+                ('its section "project": it does not hold exactly', lambda record: record['project'].pop('fingerprint')),
+                ('names no file of the database software', lambda record: record['project'].update(files={})),
+                ('"x.py" has no SHA-256', lambda record: record['project']['files'].update({'x.py': 'abc'})),
+                ('its section "owner"', lambda record: record.update(owner=None)),
                 ('the record\'s fingerprint is not that of the files it names',
                  lambda record: record['project'].update(fingerprint=NO_SHA))):
             write_db_record(self.made, software, change)
@@ -743,7 +745,7 @@ class ABuild(fx.JobCase):
         self.assertEqual([step for step in plan if 'AUTOMATIC' in step], [], 'and it makes no index of its own')
         database = opened(self, tree / 'DB' / made(tree)['databases'][0])
         self.assertGreater(database.execute('SELECT count(*) FROM sqlite_stat1').fetchone()[0], 10, 'and they stay')
-        with mock.patch.object(db_writer, 'STEPS_BETWEEN_WORDS', 50), mock.patch.object(db_times, 'QUIET_SECONDS', 0):
+        with mock.patch.object(db_writer, 'STEPS_BETWEEN_WORDS', 50), mock.patch.object(command_times, 'QUIET_SECONDS', 0):
             said = build(tree, GAME)[1]
         self.assertRegex(said, r'\n    at check query \d+ of 31, \w+; \d{3} \d\d:\d\d:\d\d\.\d{3} so far\n',
                          'a long statement says where it is')
@@ -751,7 +753,7 @@ class ABuild(fx.JobCase):
     def test_a_long_stage_says_now_and_then_how_far_it_has_come(self):
         tree = worked_tree(self, games=(GAME,))
         self.assertNotIn('so far', build(tree, GAME)[1], 'a stage of a moment says nothing between')
-        with mock.patch.object(db_times, 'QUIET_SECONDS', 0):
+        with mock.patch.object(command_times, 'QUIET_SECONDS', 0):
             said = build(tree, GAME)[1]
         for words in ('1 of 2 variants', '0 of 1 draws', '0 of 31 check queries', '30 of 31 check queries'):
             self.assertRegex(said, rf'\n    {words}; \d{{3}} \d\d:\d\d:\d\d\.\d{{3}} so far\n')

@@ -3,7 +3,7 @@ section 1; RAT-170; RAT-171).
 
 The environment scripts are four plain BATs alone, with no Python program beside them (RAT-171). The dependency BAT is
 the one place the required packages are listed, without versions; each run writes them, one per line, to
-requirements.txt, which the other programs read (research.package_list), never the BAT itself. No Python or package
+requirements.txt, which the other programs read (infrastructure.shared.package_list), never the BAT itself. No Python or package
 version is prescribed or compared, and no package beside them is named.
 The BATs cannot run here (they need Windows): they are checked as text, and the owner's PC proves them when a .venv
 is made.
@@ -15,8 +15,8 @@ import unittest
 from pathlib import Path
 
 TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(TREE_OF_THIS_FILE / 'src')]
-from research import package_list                           # noqa: E402  (after the path line above)
+sys.path[:0] = [str(TREE_OF_THIS_FILE / 'src'), str(TREE_OF_THIS_FILE)]
+from infrastructure.shared import package_list  # noqa: E402  (after the path line above)
 
 DEPS = TREE_OF_THIS_FILE / 'install_upgrade_dependencies_into_venv.bat'
 CREATE = TREE_OF_THIS_FILE / 'create_venv.bat'

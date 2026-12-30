@@ -15,9 +15,9 @@ Which part of the specification it carries out
     doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md (RAT-193), section 4, command 5.
 
 Which of the project's own modules it uses
-    db_build                 IMPORT_FOLDERS: the folders the supplied modules lie in
-    db_times                 the start, the end and the elapsed time of the script
-    research.windows_text    set_up_standard_streams
+    db_build                              IMPORT_FOLDERS: the folders the supplied modules lie in
+    infrastructure.shared.command_times   the start, the end and the elapsed time of the script
+    research.windows_text                 set_up_standard_streams
 
 What uses it
     DB/DB_PYTHON.bat and the tests.
@@ -34,7 +34,7 @@ if str(SYSTEM_FOLDER) not in sys.path:
     sys.path.insert(0, str(SYSTEM_FOLDER))
 
 import db_build                                             # noqa: E402
-import db_times                                             # noqa: E402
+from infrastructure.shared import command_times  # noqa: E402
 
 USAGE = 'DB_PYTHON.bat my_script.py [its own words ...]'
 EXIT_REFUSED = 2
@@ -51,7 +51,7 @@ def main(words: list) -> int:
     supplied = [str(folder) for folder in db_build.IMPORT_FOLDERS]
     sys.path[:] = supplied + [folder for folder in sys.path if folder not in supplied] + [str(script.parent)]
     sys.argv = [str(script), *words[1:]]
-    clock = db_times.Clock()
+    clock = command_times.Clock()
     print(f'DB_PYTHON - START - {script.name}\nStarted {clock.started}.', file=sys.stderr, flush=True)
     try:
         runpy.run_path(str(script), run_name='__main__')

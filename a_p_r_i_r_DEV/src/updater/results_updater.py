@@ -1292,7 +1292,7 @@ def cmd_update(root: Path, games: list[str], months_back: int, browser: str, pau
     out, the real browser is started).  today: the last date asked for (left out, the PC's date).
     results: a list each game's result is added to, so that the caller can say a repair's warning again at its
     end (the research job does); left out, it is said again here, at the end of the run.
-    The caller holds the tree's lock (research/tree_lock.py): the research job, or the command program when
+    The caller holds the tree's lock (infrastructure/shared/tree_lock.py): the research job, or the command program when
     the updater is started by itself. The first system's updater had a lock of its own; the tree's one lock
     stands in its place.
     Each game is fetched and checked whole before its results file is touched, and its result is printed as

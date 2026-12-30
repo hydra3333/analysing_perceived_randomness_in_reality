@@ -25,13 +25,13 @@ Which part of the specification it carries out
     forward, and the contract of the file of his own work).
 
 Which of the project's own modules it uses
-    db_build             TREE_ROOT, stamp_now, wrapped
-    db_find              new_database_path
-    db_query             quoted_name, write_answer (the CSV's form)
-    db_session           connect, sound_copy, refuse_name; DatabaseRefused
-    db_times             the start, the end and the elapsed time of the run
-    db_writer            name_it: a rename that never replaces a file
-    research.windows_text    set_up_standard_streams
+    db_build                              TREE_ROOT, stamp_now, wrapped
+    db_find                               new_database_path
+    db_query                              quoted_name, write_answer (the CSV's form)
+    db_session                            connect, sound_copy, refuse_name; DatabaseRefused
+    db_writer                             name_it: a rename that never replaces a file
+    infrastructure.shared.command_times   the start, the end and the elapsed time of the run
+    research.windows_text                 set_up_standard_streams
 
 What uses it
     DB/DB_SAVE.bat and the tests.
@@ -52,7 +52,7 @@ if str(SYSTEM_FOLDER) not in sys.path:
 import db_build                                             # noqa: E402
 import db_find                                              # noqa: E402
 import db_session                                           # noqa: E402
-import db_times                                             # noqa: E402
+from infrastructure.shared import command_times  # noqa: E402
 import db_writer                                            # noqa: E402
 from db_query import quoted_name, write_answer              # noqa: E402
 from db_session import DatabaseRefused                      # noqa: E402
@@ -380,7 +380,7 @@ def file_to_write(database, kind: str, table: str | None, folder: Path) -> Path:
 def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
     """Run the command. words: what follows DB_SAVE.bat.  tree_folder: the tree (the tests give an invented one).
     Returns the exit code: 0 the file was written; 2 refused or failed, and no file was written."""
-    database, path, clock, started = None, None, db_times.Clock(), False
+    database, path, clock, started = None, None, command_times.Clock(), False
     try:
         word, kind, name, path = asked_for(words)
         database = db_session.connect(word, readonly=True, isolation_level=None, tree_folder=tree_folder)

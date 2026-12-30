@@ -27,7 +27,8 @@ from types import SimpleNamespace
 from unittest import mock
 
 DEV_ROOT = Path(__file__).resolve().parents[1]
-for _folder in (DEV_ROOT / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods', DEV_ROOT / 'src'):
+for _folder in (DEV_ROOT / 'infrastructure' / 'deploy', DEV_ROOT / 'method_template', DEV_ROOT / 'src' / 'methods',
+                DEV_ROOT / 'src', DEV_ROOT):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 

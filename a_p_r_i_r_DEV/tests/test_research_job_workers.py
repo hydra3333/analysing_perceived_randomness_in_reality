@@ -14,7 +14,7 @@ Which part of the design it tests
     Part A); the reviewer's S1-R03 (the lock).
 
 Which of the project's own modules it uses
-    research.research_job, research.work_pool, research.tree_lock, and the fixtures (tests/research_fixtures.py).
+    research.research_job, research.work_pool, infrastructure.shared.tree_lock, and the fixtures (tests/research_fixtures.py).
 """
 from __future__ import annotations
 
@@ -26,7 +26,8 @@ import unittest
 from pathlib import Path
 
 import research_fixtures as fx
-from research import forecast_engine, research_job, tree_lock, work_pool
+from infrastructure.shared import tree_lock
+from research import forecast_engine, research_job, work_pool
 from research import variant_lists as lists
 from research_fixtures import GAME, LAST_AFTER_NEW
 

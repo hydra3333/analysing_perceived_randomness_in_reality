@@ -23,7 +23,8 @@ TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
 import research_command
 import research_fixtures as fx
 import updater_fixtures as ufx
-from research import code_identity, research_job, science_identity, tree_lock
+from infrastructure.shared import tree_lock
+from research import code_identity, research_job, science_identity
 from research.reader import ResultsRefused, results_on_file
 
 # The updater under test, loaded from its file with its real fetcher replaced by one that refuses.
@@ -1196,7 +1197,7 @@ class TheCommandLine(WithATree):
         path_before, printed = list(sys.path), io.StringIO()
         try:
             with mock.patch.object(research_command, 'TREE_ROOT', tree), \
-                    mock.patch.object(research_command, 'IMPORT_FOLDERS', (TREE_OF_THIS_FILE / 'src',)), \
+                    mock.patch.object(research_command, 'IMPORT_FOLDERS', (TREE_OF_THIS_FILE / 'src', TREE_OF_THIS_FILE)), \
                     mock.patch.object(sys, 'prefix', str(tree / '.venv')), \
                     mock.patch('updater.results_updater.main', stand_in), contextlib.redirect_stdout(printed):
                 self.assertEqual(research_command.run_command(['update', '--months-back', '11']), 0)
@@ -1220,7 +1221,7 @@ class TheCommandLine(WithATree):
                                        'its ledger before anything else and says what it finds.')):
                 printed = io.StringIO()
                 with mock.patch.object(research_command, 'TREE_ROOT', tree), \
-                        mock.patch.object(research_command, 'IMPORT_FOLDERS', (TREE_OF_THIS_FILE / 'src',)), \
+                        mock.patch.object(research_command, 'IMPORT_FOLDERS', (TREE_OF_THIS_FILE / 'src', TREE_OF_THIS_FILE)), \
                         mock.patch.object(sys, 'prefix', str(tree / '.venv')), \
                         mock.patch('updater.results_updater.main', lambda arguments, root, code=code: code), \
                         contextlib.redirect_stdout(printed):

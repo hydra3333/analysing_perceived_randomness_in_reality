@@ -23,8 +23,10 @@ import dev_tools                                            # noqa: E402
 import release_tools                                        # noqa: E402
 import test_research_db_build as real                       # noqa: E402  (a worked tree; it puts DB/system on the path)
 import db_software                                          # noqa: E402
+from infrastructure.backup import backup  # noqa: E402
+from infrastructure.shared import db_record, installed_record, settings  # noqa: E402
 from installer import copying, db_delivery, layout, receiver, release_check       # noqa: E402
-from research import backup, db_record, installed_record, method_flags, settings             # noqa: E402
+from research import method_flags  # noqa: E402
 
 OWNER_LIST, PROJECT_LIST = db_lists.OWNER_LIST, db_lists.PROJECT_LIST
 FLAG = layout.DB_FLAG
@@ -323,8 +325,8 @@ class WhatAReleaseCarriesOfDb(DeliveryCase):
                        lambda part: part['owner']['files'].update({'x.sql': 'short'})):
             altered(change)
             refused('RELEASE.json is not of the release\'s form: "database"')
-        listed.write_bytes(whole.replace(b'RELEASE-2', b'RELEASE-1'))
-        refused('"format" is not RELEASE-2')
+        listed.write_bytes(whole.replace(b'RELEASE-3', b'RELEASE-2'))
+        refused('"format" is not RELEASE-3')
 
 
 class InstallingDbFiles(DeliveryCase):
@@ -1036,8 +1038,8 @@ class WhatTheTwoSidesShare(DeliveryCase):
     """The names, rules and fingerprints that DEV's tools, the installer and the build each hold, held together."""
 
     def test_the_record_and_the_flag_have_one_name_and_a_set_one_fingerprint_on_every_side(self):
-        self.assertEqual((db_delivery.RECORD_FORM, layout.DB_RECORD, layout.DB_FLAG, layout.DB_FOLDER),
-                         (db_software.RECORD_FORM, db_software.RECORD.as_posix(), db_software.FLAG, db_software.DB_FOLDER))
+        self.assertEqual((layout.DB_RECORD, layout.DB_FLAG, layout.DB_FOLDER),
+                         (db_software.RECORD.as_posix(), db_software.FLAG, db_software.DB_FOLDER))
         self.assertEqual((db_record.DATABASE_ENDINGS, db_record.WINDOWS_DEVICE_NAMES, layout.DB_FOLDER),
                          (db_lists.DATABASE_ENDINGS, db_lists.WINDOWS_DEVICE_NAMES, db_lists.DB_FOLDER))
         self.assertTrue(db_lists.never_carried('x' + db_delivery.UNFINISHED_SUFFIX))

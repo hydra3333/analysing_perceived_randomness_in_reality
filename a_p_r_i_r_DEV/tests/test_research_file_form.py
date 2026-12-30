@@ -5,9 +5,18 @@ Each test is named for the rule it proves and plants the fault that rule must ca
 (the simple scheme v0.2: everything CRLF; doc/FILE_FORM_STANDARD_v0_2.md sections 3B and 4).
 
 Which of the project's own modules it uses
-    research_fixtures       invented trees, toy variants and the research job run in them
-    file_form (deploy/)     the project's one checker of the form of a file
-    research.windows_text, reporting.printouts, research.tree_lock, research.method_flags   the writers under test
+    research.windows_text, reporting.printouts, infrastructure.shared.tree_lock, research.method_flags   the writers
+                                                                                                         under test
+    research_fixtures                                                                                    invented
+                                                                                                         trees, toy
+                                                                                                         variants and
+                                                                                                         the research
+                                                                                                         job run in
+                                                                                                         them file_form
+                                                                                                         (deploy/) the
+                                                                                                         project's one
+                                                                                                         checker of the
+                                                                                                         form of a file
 
 What uses it
     The project's test suite.
@@ -19,13 +28,14 @@ from pathlib import Path
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 # The checker is imported from deploy/, as the tools that use it import it.
-if str(REPOSITORY_ROOT / 'deploy') not in sys.path:
-    sys.path.insert(0, str(REPOSITORY_ROOT / 'deploy'))
+if str(REPOSITORY_ROOT / 'infrastructure' / 'deploy') not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT / 'infrastructure' / 'deploy'))
 
 import file_form                                            # noqa: E402  (after the path line above)
 import research_fixtures as fx                              # noqa: E402
+from infrastructure.shared import tree_lock  # noqa: E402
 from reporting import printouts as reports                 # noqa: E402
-from research import method_flags, tree_lock               # noqa: E402
+from research import method_flags  # noqa: E402
 from research.windows_text import LINE_ENDING, windows_lines                       # noqa: E402
 
 GAME = fx.GAME

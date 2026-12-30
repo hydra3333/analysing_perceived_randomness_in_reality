@@ -22,14 +22,15 @@ Which part of the specification it carries out
     for the owner's rule its section 2.0.
 
 Which of the project's own modules it uses
-    research.variant_folders   find_variants: the method folders, and those that fail their checks
-    research.method_flags      status_of: a method's retirement file, read (never written)
-    research.game_state        lists_of_variants_not_installed: stored results with no software here
-    research.installed_record  check: in a QA or a PROD, the software against its installed record
-    research.science_identity  read_identity: what the last finished job said the science was made from
-    research.research_job      JOB_LOG: where the job log is kept
-    research.windows_text      text_of: project text read strictly
-    reporting.report_inputs    load_game: the stored science read through the engine's own readers, and checked
+    infrastructure.shared.installed_record   check: in a QA or a PROD, the software against its installed record
+    reporting.report_inputs                  load_game: the stored science read through the engine's own readers, and
+                                             checked
+    research.game_state                      lists_of_variants_not_installed: stored results with no software here
+    research.method_flags                    status_of: a method's retirement file, read (never written)
+    research.research_job                    JOB_LOG: where the job log is kept
+    research.science_identity                read_identity: what the last finished job said the science was made from
+    research.variant_folders                 find_variants: the method folders, and those that fail their checks
+    research.windows_text                    text_of: project text read strictly
 
 What uses it
     db_build.py (the build) and tests/test_research_db_acceptance.py.
@@ -40,8 +41,9 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from infrastructure.shared import installed_record
 from reporting import report_inputs
-from research import installed_record, method_flags, research_job, science_identity, windows_text
+from research import method_flags, research_job, science_identity, windows_text
 from research.game_state import lists_of_variants_not_installed
 from research.variant_folders import find_variants
 

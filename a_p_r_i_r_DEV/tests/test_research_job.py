@@ -20,9 +20,10 @@ from unittest import mock
 
 import research_command
 import research_fixtures as fx
+from infrastructure.shared import tree_lock
 from reporting import measures, printouts as reports, ranking_reports
 from reporting.fair_laws import laws_of_game
-from research import code_identity, method_flags, research_job, science_identity, tree_lock
+from research import code_identity, method_flags, research_job, science_identity
 
 GAME = fx.GAME
 TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
@@ -732,6 +733,8 @@ class TheCommandProgram(fx.JobCase):
         for folder in ('research', 'evaluation', 'methods/_common'):
             shutil.copytree(TREE_OF_THIS_FILE / 'src' / folder, tree / 'src' / folder,
                             ignore=shutil.ignore_patterns('__pycache__'))
+        shutil.copytree(TREE_OF_THIS_FILE / 'infrastructure', tree / 'infrastructure',
+                        ignore=shutil.ignore_patterns('__pycache__', 'installer', 'deploy'))
         shutil.copy(TREE_OF_THIS_FILE / 'src/research_command.py', tree / 'src/research_command.py')
         return tree
 
@@ -754,7 +757,7 @@ class TheCommandProgram(fx.JobCase):
         printed = io.StringIO()
         try:
             with mock.patch.object(research_command, 'TREE_ROOT', tree), \
-                    mock.patch.object(research_command, 'IMPORT_FOLDERS', (tree / 'src', tree / 'src' / 'methods')), \
+                    mock.patch.object(research_command, 'IMPORT_FOLDERS', (tree / 'src', tree / 'src' / 'methods', tree)), \
                     mock.patch.object(sys, 'prefix', str(tree / '.venv')), contextlib.redirect_stdout(printed):
                 code = research_command.run_command(['research', '--game', GAME, '--no-update'])
         finally:

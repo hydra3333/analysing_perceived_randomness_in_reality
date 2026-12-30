@@ -38,7 +38,7 @@ Source baseline: 97f09fbd588b7555493f31d253768d28519b83af (entry 500,
 P2-S3 FINAL PASS; Claude working on P2-S4). Key interface blobs compared with
 265eefaa6aa9faebc148edb95e43df5ed492eee2: forecast_engine.py, variant_folders.py,
 reader.py, readout.py, research_job.py, tests/research_fixtures.py,
-_common/contract_task.py, _common/game_profiles.py, deploy/tree_parts.py
+_common/contract_task.py, _common/game_profiles.py, infrastructure/deploy/tree_parts.py
 all unchanged. Read actual interface functions and RAT-40 coding practices.
 Recheck affected blobs when implementing, after reporting/tidy work.
 Q4 recheck at 9307202367406c679d8d23a5d248c1ee3f3ac28b (entry 501):

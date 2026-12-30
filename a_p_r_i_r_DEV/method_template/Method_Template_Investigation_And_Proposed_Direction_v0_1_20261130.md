@@ -116,7 +116,7 @@ Primary reference paths, relative to a_p_r_i_r_DEV/ unless otherwise stated:
 - tests/research_fixtures.py, test_research_job.py (existing test mechanisms).
 - src/research_command.py, Run_Research.bat, Make_Installable.bat, Install.bat,
   Create_Tree.bat, Copy_From_PROD.bat.
-- deploy/dev_command.py, dev_tools.py, install_tools.py, tree_parts.py, tree_tools.py.
+- infrastructure/deploy/dev_command.py, dev_tools.py, install_tools.py, tree_parts.py, tree_tools.py.
 - Repository-level exchange/Claude_The_Simple_Scheme_v0_2_20261126.md;
   doc/CODING_PRACTICES_v0_1.md (RAT-40), doc/FILE_FORM_STANDARD_v0_2.md (RAT-49
   as amended by simple scheme), doc/ROADMAP.md, exchange/OWNER_REMINDERS.md.

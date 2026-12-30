@@ -24,17 +24,17 @@ Which part of the specification it carries out
     that is this run's byte for byte, is left as it is (same_output_as_on_disk).
 
 Which of the project's own modules it uses
-    collective_law_v1          the law, both routes, the wealths and bits (this study's own pure module)
-    research.tree_lock         enter_tree (the tree, its settings and working folders), tree_lock (the tree's
-                               own lock, held for the whole run), check_real_folder (the output folders),
-                               LaunchRefused
-    research.settings          SettingsRefused
-    research.reader            results_on_file (the accepted results, read once a game), permitted_view (the
-                               draws before a target and nothing else), ResultsRefused, LedgerFault
-    research.scoring           read_outcome (the target's own draw, read only after its laws are fixed)
-    research.installed_record  check, SoftwareDiffers (a QA's or a PROD's software against its record)
-    research.windows_text      windows_lines (every text file ends its lines CRLF)
-    _common.game_profiles      get_profile (the main barrel's lowest and highest numbers)
+    _common.game_profiles                    get_profile (the main barrel's lowest and highest numbers)
+    collective_law_v1                        the law, both routes, the wealths and bits (this study's own pure module)
+    infrastructure.shared.installed_record   check, SoftwareDiffers (a QA's or a PROD's software against its record)
+    infrastructure.shared.settings           SettingsRefused
+    infrastructure.shared.tree_lock          enter_tree (the tree, its settings and working folders), tree_lock (the
+                                             tree's own lock, held for the whole run), check_real_folder (the output
+                                             folders), LaunchRefused
+    research.reader                          results_on_file (the accepted results, read once a game), permitted_view
+                                             (the draws before a target and nothing else), ResultsRefused, LedgerFault
+    research.scoring                         read_outcome (the target's own draw, read only after its laws are fixed)
+    research.windows_text                    windows_lines (every text file ends its lines CRLF)
 
 What uses it
     src/reporting/studies/E_068/Run_Study_E68.bat (its launcher, called only by the tree's Run_Studies.bat) and
@@ -55,18 +55,18 @@ from pathlib import Path
 STUDY_FOLDER = Path(__file__).resolve().parent
 TREE_ROOT = STUDY_FOLDER.parents[3]
 # The folders Python imports from: the engine and the methods' common code of the tree, and this study's folder.
-IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', STUDY_FOLDER)
+IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT, STUDY_FOLDER)
 for _folder in reversed(IMPORT_FOLDERS):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))
 
 import collective_law_v1 as law                                          # noqa: E402  (after the path lines)
 from _common.game_profiles import get_profile                            # noqa: E402
-from research.installed_record import SoftwareDiffers, check as check_installed   # noqa: E402
+from infrastructure.shared.installed_record import SoftwareDiffers, check as check_installed  # noqa: E402
+from infrastructure.shared.settings import SettingsRefused  # noqa: E402
+from infrastructure.shared.tree_lock import LaunchRefused, check_real_folder, enter_tree, tree_lock  # noqa: E402
 from research.reader import LedgerFault, ResultsRefused, permitted_view, results_on_file   # noqa: E402
 from research.scoring import read_outcome                                # noqa: E402
-from research.settings import SettingsRefused                            # noqa: E402
-from research.tree_lock import LaunchRefused, check_real_folder, enter_tree, tree_lock    # noqa: E402
 from research.windows_text import windows_lines                          # noqa: E402
 
 # The games, in the order the study runs them, and the word for both.

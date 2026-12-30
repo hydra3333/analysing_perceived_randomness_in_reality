@@ -14,10 +14,10 @@ Which part of the specification it carries out
     (the two shipped tools), as amended by RAT-194.
 
 Which of the project's own modules it uses
-    db_build             SYSTEM_FOLDER, TREE_ROOT, wrapped
-    db_session           connect; DatabaseRefused
-    db_times             the start, the end and the elapsed time of the session
-    research.windows_text    set_up_standard_streams
+    db_build                              SYSTEM_FOLDER, TREE_ROOT, wrapped
+    db_session                            connect; DatabaseRefused
+    infrastructure.shared.command_times   the start, the end and the elapsed time of the session
+    research.windows_text                 set_up_standard_streams
 
 What uses it
     DB/DB_OPEN.bat and the tests.
@@ -35,7 +35,7 @@ if str(SYSTEM_FOLDER) not in sys.path:
 
 import db_build                                             # noqa: E402
 import db_session                                           # noqa: E402
-import db_times                                             # noqa: E402
+from infrastructure.shared import command_times  # noqa: E402
 from db_session import DatabaseRefused                      # noqa: E402
 
 USAGE = 'DB_OPEN.bat <database>'
@@ -96,7 +96,7 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT, shell: Path = SHEL
     print('The SQLite shell starts now on that database. What you change there is changed in the file. Leave it with '
           '.quit\nIt shows how long each statement took, and writes that where the answers go: type .timer off before '
           'you send answers to a file.', flush=True)
-    clock = db_times.Clock()
+    clock = command_times.Clock()
     print(f'Started {clock.started}.', flush=True)
     code = run_shell(shell, path)
     print(f'{clock.words()}\nDB_OPEN - END - the shell has ended (exit code {code}).')

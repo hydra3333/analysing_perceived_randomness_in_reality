@@ -14,10 +14,10 @@ Which part of the design it tests
     S8 v0.5 gathers for S5.
 
 Which of the project's own modules it uses
-    research.method_status   what is tested
-    research.method_flags    reading a retirement file, a method's status
-    research.tree_lock       enter_tree: the settings of an invented tree; the lock's name
-    research_fixtures        invented trees, results and toy methods
+    infrastructure.shared.tree_lock   enter_tree: the settings of an invented tree; the lock's name
+    research.method_flags             reading a retirement file, a method's status
+    research.method_status            what is tested
+    research_fixtures                 invented trees, results and toy methods
 
 What uses it
     The test suite.
@@ -29,9 +29,9 @@ from pathlib import Path
 from unittest import mock
 
 import research_fixtures as fx
+from infrastructure.shared.tree_lock import LOCK_NAME, RECORDS_FOLDER, enter_tree
 from research import method_flags, method_status
 from research.method_status import EXIT_DONE, EXIT_PART_WAY, EXIT_REFUSED
-from research.tree_lock import LOCK_NAME, RECORDS_FOLDER, enter_tree
 
 # The moment the commands are run at, in these tests.
 MOMENT = datetime(2026, 12, 11, 9, 30, 0)

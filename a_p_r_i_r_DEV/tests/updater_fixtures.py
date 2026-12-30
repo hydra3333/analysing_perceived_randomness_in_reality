@@ -2,7 +2,7 @@
 
 What this file is for
     tests/test_research_updater.py runs DEV's results updater on invented results pages, in trees that hold
-    invented results only. The helpers it needs are here. They were in deploy/compare_updater_with_frozen.py, the
+    invented results only. The helpers it needs are here. They were in infrastructure/deploy/compare_updater_with_frozen.py, the
     tool that compared the updater with the first system's reviewed one; that comparison was made and passed
     (decision log entry 357), and the tool was retired at the tidy of 1 December 2026 (RAT-108; read it from the
     tag before_tidy_20261201). The helpers were moved here unchanged. No helper reaches a website: the class that

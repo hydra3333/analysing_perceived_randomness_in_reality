@@ -40,23 +40,24 @@ Which part of the design it carries out
     (decision log entries 460 and 461).
 
 Which of the project's own modules it uses
-    reporting.fair_laws        the game's laws and the answers to every request of a run
-    reporting.hit_rates        MR16's hit-rate CSV and its companion text
-    reporting.method_table     the method table (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11), from the stored lists
-    reporting.method_reports   its CSV, companion text and text reports
-    reporting.inventory        the inventory and the staleness check
-    reporting.measures         the requests of each track
-    reporting.printouts        the next-draw and OV-1 print-outs, the README, the writer, made_times.csv
-    reporting.ranking_reports  the text and CSV ranking reports
-    reporting.report_draws     a draw's ranking files as bytes, made on the workers (slice S5)
-    reporting.report_inputs    load_game: a game's stored science, read and checked
-    reporting.report_settings  REPORT_SETTINGS.ini
-    reporting.track_table      every track's counts through a draw
-    reporting.workbook         the workbook of a draw
-    research.code_identity     the reporting part's fingerprint
-    research.science_identity  what the stored science was made from, as the job wrote it
-    research.tree_lock         enter_tree, tree_lock: the tree's identity and its lock
-    research.work_pool         Workers, Task, PoolFatal: Run_Reports.bat's own workers and the draws' tasks
+    infrastructure.shared.tree_lock   enter_tree, tree_lock: the tree's identity and its lock
+    reporting.fair_laws               the game's laws and the answers to every request of a run
+    reporting.hit_rates               MR16's hit-rate CSV and its companion text
+    reporting.inventory               the inventory and the staleness check
+    reporting.measures                the requests of each track
+    reporting.method_reports          the method table's CSV, companion text and text reports
+    reporting.method_table            the method table (MR5, MR5.FROZEN, MR10, MR10.BOTTOM, MR11), from the stored
+                                      lists
+    reporting.printouts               the next-draw and OV-1 print-outs, the README, the writer, made_times.csv
+    reporting.ranking_reports         the text and CSV ranking reports
+    reporting.report_draws            a draw's ranking files as bytes, made on the workers (slice S5)
+    reporting.report_inputs           load_game: a game's stored science, read and checked
+    reporting.report_settings         REPORT_SETTINGS.ini
+    reporting.track_table             every track's counts through a draw
+    reporting.workbook                the workbook of a draw
+    research.code_identity            the reporting part's fingerprint
+    research.science_identity         what the stored science was made from, as the job wrote it
+    research.work_pool                Workers, Task, PoolFatal: Run_Reports.bat's own workers and the draws' tasks
 
 What uses it
     research/research_job.py (at the end of each game), src/research_command.py (Run_Reports.bat), and the tests.
@@ -73,14 +74,14 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
+from infrastructure.shared.settings import SettingsRefused
+from infrastructure.shared.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
 from reporting import fair_laws, hit_rates, inventory, measures, method_reports, method_table, printouts
 from reporting import ranking_reports, report_settings, workbook
 from reporting.report_inputs import InputsRefused, load_game
 from reporting.report_settings import ReportSettingsRefused
 from reporting.track_table import TrackTable
 from research import code_identity, processor_layout, science_identity
-from research.settings import SettingsRefused
-from research.tree_lock import EXIT_LOCK_KEPT, LaunchRefused, Unproved, enter_tree, tree_lock
 from research.windows_text import say_line
 from research.work_pool import MOST_WORKERS, PoolFatal, Workers, WorkersNotGone
 
@@ -111,7 +112,7 @@ HELD_OPEN_WORDS = ('Is it open in Excel? It is left as it is and listed NOT CURR
 # output is missing or not current, or one game was refused while another was made; nothing was written (the
 # tree, its lock, the command line, or every game asked for was refused before any report was made); the run's
 # worker processes failed; the owner stopped it (Ctrl+C); a worker could not be proved to have ended, so the
-# tree's lock is kept (research.tree_lock.EXIT_LOCK_KEPT). The last three are the research job's own (S5).
+# tree's lock is kept (infrastructure.shared.tree_lock.EXIT_LOCK_KEPT). The last three are the research job's own (S5).
 EXIT_DONE, EXIT_INCOMPLETE, EXIT_REFUSED, EXIT_WORKERS_FAILED, EXIT_STOPPED_BY_OWNER = 0, 1, 2, 3, 4
 # The words of the note (W4) for a game with no record of its reports and no earlier report found. The research job
 # says it as information when the game had no stored work before the job either: a first run is not a loss.

@@ -1,6 +1,6 @@
 # The diagrams and keys of OZLOTTO's results database
 
-Definition version 4. Made by DEV's tool `deploy/db_documents.py` from `system/definition_OZLOTTO.sql`, read back from
+Definition version 4. Made by DEV's tool `db_documents.py` from `system/definition_OZLOTTO.sql`, read back from
 SQLite; never edited by hand. What each field means is in `DB_FIELD_REPORT_OZLOTTO.md`; how to work in a database is
 in `DB_README.md`. GitHub draws the diagrams when this file is opened there; a plain text editor shows their text.
 

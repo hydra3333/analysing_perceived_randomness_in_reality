@@ -1,5 +1,5 @@
 """Tests of the placement step, the suspect ending and the latch with real worker processes (research/work_pool.py,
-research/tree_lock.py, research/research_job.py, reporting/report_job.py): worker spreading, RAT-154
+infrastructure/shared/tree_lock.py, research/research_job.py, reporting/report_job.py): worker spreading, RAT-154
 (doc/Predictive_Randomness_Worker_Spreading_Specification_v0_4.md sections 4.2, 4.3 and 7).
 
 What this file is for
@@ -16,7 +16,7 @@ Which part of the design it tests
     job-log key), 5 (results the same placed and unplaced) and 7.
 
 Which of the project's own modules it uses
-    research.processor_layout, research.work_pool, research.tree_lock, research.research_job,
+    research.processor_layout, research.work_pool, infrastructure.shared.tree_lock, research.research_job,
     reporting.report_job, and the fixtures.
 """
 from __future__ import annotations
@@ -33,10 +33,11 @@ from pathlib import Path
 from unittest import mock
 
 import research_fixtures as fx
+from infrastructure.shared import settings as settings_module
+from infrastructure.shared import tree_lock
 from reporting import report_job
 from research import processor_layout as pl
-from research import research_job, tree_lock, work_pool
-from research import settings as settings_module
+from research import research_job, work_pool
 from research.work_pool import PoolFatal, Task, Workers, WorkersNotGone
 
 HERE = 'test_research_worker_placement'

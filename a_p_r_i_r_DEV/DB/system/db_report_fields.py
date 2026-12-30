@@ -21,8 +21,8 @@ Which of the project's own modules it uses
     reporting.measures          the registry of measures and sorts, for the tall views
 
 What uses it
-    deploy/db_definitions.py (DEV: it makes the wide tables and the tall views of the definitions, and holds the
-    committed definitions equal to them), db_fit.py (the build compares the tree's reporting part with the
+    infrastructure/deploy/db_definitions.py (DEV: it makes the wide tables and the tall views of the definitions, and
+    holds the committed definitions equal to them), db_fit.py (the build compares the tree's reporting part with the
     definition before anything is loaded) and tests/test_research_db_definitions.py.
 """
 from __future__ import annotations

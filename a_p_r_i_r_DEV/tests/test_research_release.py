@@ -27,15 +27,17 @@ from unittest import mock
 import research_fixtures as fx
 
 TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
-for folder in (TREE_OF_THIS_FILE / 'deploy', TREE_OF_THIS_FILE):
+for folder in (TREE_OF_THIS_FILE / 'infrastructure' / 'deploy', TREE_OF_THIS_FILE, TREE_OF_THIS_FILE / 'infrastructure'):
     if str(folder) not in sys.path:
         sys.path.append(str(folder))
 
 import dev_tools                                            # noqa: E402  (after the path lines above)
 import release_tools                                        # noqa: E402
+from infrastructure.backup import backup  # noqa: E402
+from infrastructure.backup.backup_exclude import MEGABYTE  # noqa: E402
+from infrastructure.shared import installed_record, package_list, settings  # noqa: E402
 from installer import copying, layout, planner, receiver, release_check, start_programs, zip_check   # noqa: E402
-from research import backup, installed_record, method_flags, package_list, settings   # noqa: E402
-from research.backup_exclude import MEGABYTE                # noqa: E402
+from research import method_flags  # noqa: E402
 
 GAME = fx.GAME
 MOMENT = datetime(2026, 12, 12, 15, 30, 0)
@@ -86,8 +88,8 @@ class ReleaseCase(fx.JobCase):
                 shutil.copyfile(LIST_SOURCE, dev / root_file)
             else:
                 (dev / root_file).write_bytes(f'an invented {root_file}\r\n'.encode('ascii'))
-        shutil.copytree(TREE_OF_THIS_FILE / 'installer', dev / 'installer',
-                        ignore=shutil.ignore_patterns('__pycache__'))
+        shutil.copytree(TREE_OF_THIS_FILE / 'infrastructure', dev / 'infrastructure',
+                        ignore=shutil.ignore_patterns('__pycache__', 'deploy'))
         for variant in variants:
             fx.add_toy_variant(dev, FAMILY, variant, games=(GAME,))
         fx.make_db_folder(dev)
@@ -228,7 +230,8 @@ class MakingARelease(ReleaseCase):
         self.assertFalse((release.tree / 'src/methods' / FAMILY / 'TOY_B_V1').exists())
 
     def test_an_infrastructure_not_approved_as_it_stands_refuses_and_nothing_is_written(self):
-        for change in ('src/toy_engine.py', 'OPERATIONS_MANUAL.md', 'installer/receiver.py'):
+        for change in ('src/toy_engine.py', 'OPERATIONS_MANUAL.md', 'infrastructure/installer/receiver.py',
+                       'infrastructure/shared/settings.py', 'infrastructure/backup/backup.py'):
             with self.subTest(change=change):
                 dev = self.dev(name=f'work_{change.replace("/", "_")}')
                 with open(dev / change, 'ab') as stream:
@@ -516,24 +519,15 @@ class InstallingARelease(ReleaseCase):
         asked.assert_not_called()
         self.assertEqual(threading.active_count(), threads)
 
-    def test_the_two_start_programs_show_their_times_once_and_do_the_work_without_the_times_program(self):
+    def test_the_two_start_programs_show_their_times_once(self):
         # R-056: stage 2 is inside stage 1's time and says nothing of its own
-        times = self.root / 'a release' / 'tree' / 'DB' / 'system' / 'db_times.py'
-        path_before = list(sys.path)
-        try:
-            for there, words, shown in ((False, ['T'], False), (True, ['T'], True), (True, ['T', '--stage-2'], False)):
-                if there and not times.exists():
-                    times.parent.mkdir(parents=True)
-                    shutil.copyfile(TREE_OF_THIS_FILE / 'DB' / 'system' / 'db_times.py', times)
-                with contextlib.redirect_stderr(io.StringIO()) as said:
-                    self.assertEqual(start_programs.with_times(times.parents[3], 'Install_Release', words, lambda: 6), 6)
-                self.assertEqual(bool(re.fullmatch(r'Install_Release - START\nStarted .+\.\nStarted .+; ended .+; elapsed '
-                                                   r'.+\.\nInstall_Release - END\n', said.getvalue())), shown, said.getvalue())
-        finally:
-            sys.path[:] = path_before
-            sys.modules.pop('db_times', None)
+        for words, shown in ((['T'], True), (['T', '--stage-2'], False)):
+            with contextlib.redirect_stderr(io.StringIO()) as said:
+                self.assertEqual(start_programs.with_times(self.root, 'Install_Release', words, lambda: 6), 6)
+            self.assertEqual(bool(re.fullmatch(r'Install_Release - START\nStarted .+\.\nStarted .+; ended .+; elapsed '
+                                               r'.+\.\nInstall_Release - END\n', said.getvalue())), shown, said.getvalue())
         for name in ('Install_Release', 'Copy_From_Backup'):
-            text = (TREE_OF_THIS_FILE / 'installer' / 'start' / f'{name}.py').read_text(encoding='ascii')
+            text = (TREE_OF_THIS_FILE / 'infrastructure' / 'installer' / 'start' / f'{name}.py').read_text(encoding='ascii')
             self.assertIn(f"with_times(RELEASE, '{name}', sys.argv[1:], ", text)
 
     def test_the_launchers_of_the_commands_that_make_a_backup_say_so_before_they_start(self):
@@ -1153,8 +1147,8 @@ class TheStartProgramsOnThePcsOwnPython(ReleaseCase):
         (dev / 'src' / 'I_AM_INSTALLABLE').unlink(missing_ok=True)
         for root_file in layout.ROOT_FILES:
             shutil.copyfile(TREE_OF_THIS_FILE / root_file, dev / root_file)
-        shutil.copytree(TREE_OF_THIS_FILE / 'installer', dev / 'installer',
-                        ignore=shutil.ignore_patterns('__pycache__'))
+        shutil.copytree(TREE_OF_THIS_FILE / 'infrastructure', dev / 'infrastructure',
+                        ignore=shutil.ignore_patterns('__pycache__', 'deploy'))
         fx.add_toy_variant(dev, FAMILY, 'TOY_A_V1', games=(GAME,))
         fx.make_db_folder(dev)
         self.flag(dev)
@@ -1262,10 +1256,10 @@ class TheStartProgramsOnThePcsOwnPython(ReleaseCase):
 class TheLaunchersOfTheRelease(ReleaseCase):
     """S7 section 1 (RAT-167): the two start programs are thin BATs with the Python program that does their work
     beside them (it checks the Python running and puts the release's code on Python's path); Make_Release is a BAT
-    that starts deploy\\dev_command.py (tested with the other launchers in test_research_tree_commands)."""
+    that starts infrastructure\\deploy\\dev_command.py (tested with the other launchers in test_research_tree_commands)."""
 
     def test_each_start_program_is_a_thin_bat_with_its_python_beside_it(self):
-        pairs = [TREE_OF_THIS_FILE / 'installer' / 'start' / name for name in layout.START_PROGRAMS]
+        pairs = [TREE_OF_THIS_FILE / 'infrastructure' / 'installer' / 'start' / name for name in layout.START_PROGRAMS]
         self.assertFalse((TREE_OF_THIS_FILE / 'Make_Release.py').exists())
         for path in pairs:
             self.assertTrue(path.is_file(), path)

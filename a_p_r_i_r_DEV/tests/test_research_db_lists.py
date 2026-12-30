@@ -21,8 +21,8 @@ from unittest import mock
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 # The reader is imported from deploy/, as the tools that will use it import it.
-if str(REPOSITORY_ROOT / 'deploy') not in sys.path:
-    sys.path.insert(0, str(REPOSITORY_ROOT / 'deploy'))
+if str(REPOSITORY_ROOT / 'infrastructure' / 'deploy') not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT / 'infrastructure' / 'deploy'))
 
 import db_lists                                             # noqa: E402  (after the path line above)
 import file_form                                            # noqa: E402
@@ -420,10 +420,10 @@ class TheTwoListsApart(InventedTree):
 class TheReadersOwnForm(unittest.TestCase):
 
     def test_the_reader_and_these_tests_pass_the_file_form_check_and_the_reader_writes_nothing(self):
-        paths = ['deploy/db_lists.py', 'tests/test_research_db_lists.py']
+        paths = ['infrastructure/deploy/db_lists.py', 'tests/test_research_db_lists.py']
         faults = file_form.faults_of_files(REPOSITORY_ROOT, paths)
         self.assertEqual(faults, [], '\n' + file_form.describe(faults))
-        source = (REPOSITORY_ROOT / 'deploy' / 'db_lists.py').read_bytes().decode('utf-8')
+        source = (REPOSITORY_ROOT / 'infrastructure' / 'deploy' / 'db_lists.py').read_bytes().decode('utf-8')
         self.assertEqual(file_form.writes_without_a_named_line_ending(source), [])
         self.assertNotIn('write', source.replace('written', '').replace('being writ', ''),
                          'the reader changes nothing on disk')

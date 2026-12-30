@@ -23,16 +23,17 @@ Which part of the specification it carries out
     doc/Predictive_Randomness_R052_Delivery_And_Working_Design_v0_8.md (RAT-193), section 4, "The status lines".
 
 Which of the project's own modules it uses
-    db_build                      wrapped: long lines broken at whole words; boxed: the box of the loud notice
-    db_report_state               notice_lines: the notice's words (read when the notice is made)
-    db_software                   fingerprint_as_it_stands: the project's DB files of the tree now
-    research.reader               results_on_file: the accepted results, read by the engine's own reader
-    research.science_identity     identity_path
-    research.code_identity        reporting_fingerprint
-    research.tree_lock            where the tree's lock lies
-    reporting.inventory, reporting.printouts    where the report inventory lies
-    (The research and reporting modules are read as each comparison is made, so that a fault in one of them is that
-    comparison's "not checked" and never keeps the owner from his database.)
+    db_build                                   wrapped: long lines broken at whole words; boxed: the box of the loud
+                                               notice
+    db_report_state                            notice_lines: the notice's words (read when the notice is made)
+    db_software                                fingerprint_as_it_stands: the project's DB files of the tree now
+    infrastructure.shared.tree_lock            where the tree's lock lies
+    reporting.inventory, reporting.printouts   where the report inventory lies
+    research.code_identity                     reporting_fingerprint
+    research.reader                            results_on_file: the accepted results, read by the engine's own reader
+    research.science_identity                  identity_path
+    (The modules outside DB are read as each comparison is made, so that a fault in one of them is that comparison's
+    "not checked" and never keeps the owner from his database.)
 
 What uses it
     db_session.py (every opening) and the tests.
@@ -113,7 +114,7 @@ def compare(settings, facts: dict) -> list:
     ('report inventory', 'not checked', 'the tree is busy: ...')]. Nothing is refused: whatever keeps a comparison
     from being made is that comparison's "not checked", with the reason.
     """
-    from research.tree_lock import LOCK_NAME, RECORDS_FOLDER
+    from infrastructure.shared.tree_lock import LOCK_NAME, RECORDS_FOLDER
     lock = settings.tree_root / RECORDS_FOLDER / LOCK_NAME
     busy = f'the tree is busy: {lock} is there' if os.path.lexists(lock) else None
     found = []

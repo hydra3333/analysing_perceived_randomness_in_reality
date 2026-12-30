@@ -4,12 +4,17 @@ folder (exchange/Claude_R064_Short_Design_v0_2_20261230.md, part A, RAT-200).
 Each test is named for the rule it proves and plants the case that rule must meet. Everything runs in invented trees,
 in this process; what a backup holds is read from the ZIP itself. The installs and copies are those of
 test_research_db_delivery.py, whose case the later classes share. The one table of patterns here is also what holds
-the backup's matching and the install lists' (deploy/db_lists.py) together.
+the backup's matching and the install lists' (infrastructure/deploy/db_lists.py) together.
 
 Which of the project's own modules it uses
-    research.backup_exclude, research.backup, research.settings     what is tested
-    db_lists (deploy/)                                              its matching, against the same table
-    installer.copying, installer.layout, installer.receiver         the installs and copies
+    infrastructure.backup.backup_exclude, infrastructure.backup.backup, infrastructure.shared.settings   what is tested
+                                                                                                         db_lists
+                                                                                                         (deploy/) its
+                                                                                                         matching,
+                                                                                                         against the
+                                                                                                         same table
+    installer.copying, installer.layout, installer.receiver                                              the installs
+                                                                                                         and copies
 
 What uses it
     The project's test suite.
@@ -27,12 +32,14 @@ from test_research_db_delivery import DeliveryCase
 from test_research_release import GAME, LATER, MOMENT, TREE_OF_THIS_FILE
 
 import db_lists                                             # noqa: E402  (deploy/, on the path by the line above)
+from infrastructure.backup import backup, backup_exclude  # noqa: E402
+from infrastructure.shared import db_record, name_patterns, settings  # noqa: E402
 from installer import copying, db_delivery, layout, receiver                      # noqa: E402
-from research import backup, backup_exclude, code_identity, method_status, settings             # noqa: E402
+from research import code_identity, method_status  # noqa: E402
 
 LIST = backup_exclude.LIST_NAME
 REPORTS = f'results/research/{GAME}/reports'
-# The one table of patterns: (pattern, file name, whether it fits). Both programs that match a pattern must agree with it.
+# The one table of patterns: (pattern, file name, whether it fits).
 PATTERNS = (
     ('*.sql', 'a.sql', True), ('*.sql', 'A.SQL', True), ('*.SQL', 'a.sql', True), ('*.sql', '.sql', True),
     ('*.sql', 'a.sql.txt', False), ('*.sql', 'asql', False), ('a*.sql', 'a.sql', True), ('a*b*.sql', 'a_b_c.sql', True),
@@ -50,10 +57,12 @@ def held_in(path: Path) -> dict:
 
 class ThePatterns(unittest.TestCase):
 
-    def test_both_programs_match_by_the_one_table(self):
+    def test_the_one_matcher_goes_by_the_table_and_both_lists_use_it(self):
         for pattern, name, fits in PATTERNS:
             with self.subTest(pattern=pattern, name=name):
-                self.assertEqual((backup_exclude.matches(pattern, name), db_lists.matches(pattern, name)), (fits, fits))
+                self.assertIs(name_patterns.matches(pattern, name), fits)
+        self.assertIs(backup_exclude.matches, name_patterns.matches)
+        self.assertIs(db_lists.matches, name_patterns.matches)
 
     def test_a_companion_file_is_told_by_its_databases_name(self):
         for name, database in (('X.sqlite', 'x.sqlite'), ('x.SQLITE-wal', 'x.sqlite'), ('x.sqlite-shm', 'x.sqlite'),
@@ -63,7 +72,8 @@ class ThePatterns(unittest.TestCase):
         self.assertEqual({backup_exclude.DATABASE_ENDING + ending for ending in ('', *backup_exclude.COMPANION_ENDINGS)},
                          set(db_lists.DATABASE_ENDINGS), 'what a database is, on both sides')
         self.assertEqual(backup_exclude.GAMES, tuple(game.lower() for game in method_status.GAMES))
-        self.assertIs(backup_exclude.read_record, db_delivery.read_record, 'one reader of the installed record')
+        self.assertIs(backup_exclude.read_record, db_record.read_record, 'one reader of the installed record')
+        self.assertIs(db_delivery.read_record, db_record.read_record)
 
 
 class ExcludeCase(fx.JobCase):

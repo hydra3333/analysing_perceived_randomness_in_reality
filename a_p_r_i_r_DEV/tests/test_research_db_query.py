@@ -28,13 +28,13 @@ from pathlib import Path
 from unittest import mock
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-for _folder in ('src', 'src/methods', 'DB/system', 'deploy', 'tests'):
+for _folder in ('src', 'src/methods', '.', 'DB/system', 'infrastructure/deploy', 'tests'):
     if str(REPOSITORY_ROOT / _folder) not in sys.path:
         sys.path.insert(0, str(REPOSITORY_ROOT / _folder))
 
 import db_query                                             # noqa: E402  (after the path lines above)
 import db_session                                           # noqa: E402
-import db_times                                             # noqa: E402
+from infrastructure.shared import command_times  # noqa: E402
 import file_form                                            # noqa: E402
 from db_fixtures import GAME, LAST_DRAW, DatabaseCase, everything_in, printed      # noqa: E402
 
@@ -71,19 +71,19 @@ class TheTimesShown(unittest.TestCase):
     def test_an_elapsed_time_is_days_hours_minutes_seconds_and_thousandths(self):
         for seconds, words in ((0, '000 00:00:00.000'), (0.0006, '000 00:00:00.001'), (431.412, '000 00:07:11.412'),
                                (59.9996, '000 00:01:00.000'), (3 * 86400 + 4 * 3600 + 5 * 60 + 6.789, '003 04:05:06.789')):
-            self.assertEqual(db_times.elapsed(seconds), words)
+            self.assertEqual(command_times.elapsed(seconds), words)
 
     def test_it_is_measured_by_the_clock_that_only_runs_forward_whatever_the_pcs_own_clock_does(self):
-        with mock.patch.object(db_times.time, 'monotonic', side_effect=[100.0, 162.5]), mock.patch.object(
-                db_times, 'date_and_time', side_effect=['2026-12-25 10:00:00.000', '2026-12-25 09:00:00.000']):
-            self.assertEqual(db_times.Clock().words(), 'Started 2026-12-25 10:00:00.000; ended 2026-12-25 '
+        with mock.patch.object(command_times.time, 'monotonic', side_effect=[100.0, 162.5]), mock.patch.object(
+                command_times, 'date_and_time', side_effect=['2026-12-25 10:00:00.000', '2026-12-25 09:00:00.000']):
+            self.assertEqual(command_times.Clock().words(), 'Started 2026-12-25 10:00:00.000; ended 2026-12-25 '
                                                        '09:00:00.000; elapsed 000 00:01:02.500.')
-        self.assertRegex(db_times.date_and_time(), r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}$')
+        self.assertRegex(command_times.date_and_time(), r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}$')
 
     def test_a_launcher_gets_the_start_and_shows_the_times_beside_its_commands_print_out_never_in_it(self):
-        # R-056: the launchers start db_times.py as a program, before and after their command
+        # R-056: the launchers start command_times.py as a program, before and after their command
         def start(*words) -> tuple:
-            done = subprocess.run([sys.executable, '-I', '-B', db_times.__file__, *words], capture_output=True,
+            done = subprocess.run([sys.executable, '-I', '-B', command_times.__file__, *words], capture_output=True,
                                   encoding='utf-8', timeout=60)
             return done.returncode, done.stdout, done.stderr
         code, given, shown = start('START', 'Backup')
@@ -92,9 +92,9 @@ class TheTimesShown(unittest.TestCase):
         code, given, shown = start('END', 'Backup', given.strip())
         self.assertEqual((code, given), (0, ''))
         self.assertRegex(shown, r'^Started .{23}; ended .{23}; elapsed 000 00:00:\d\d\.\d{3}\.\nBackup - END\n$')
-        with mock.patch.object(db_times, 'date_and_time', return_value='2026-12-26 00:01:00.500'), \
+        with mock.patch.object(command_times, 'date_and_time', return_value='2026-12-26 00:01:00.500'), \
                 contextlib.redirect_stderr(io.StringIO()) as said:
-            db_times.main(['END', 'Run_Research', '2026-12-25 22:59:59.750'])
+            command_times.main(['END', 'Run_Research', '2026-12-25 22:59:59.750'])
         self.assertIn('elapsed 000 01:01:00.750.', said.getvalue(), 'over midnight')
 
 
@@ -595,7 +595,7 @@ class TheForm(unittest.TestCase):
 
     def test_started_as_its_launcher_starts_it_the_program_finds_its_own_modules_and_refuses_a_folder_not_a_tree(self):
         with tempfile.TemporaryDirectory() as folder:
-            for name in ('src/research', 'src/methods/_common', 'DB/system'):
+            for name in ('src/research', 'src/methods/_common', 'infrastructure', 'DB/system'):
                 shutil.copytree(REPOSITORY_ROOT / name, Path(folder) / name, ignore=shutil.ignore_patterns('__pycache__'))
             sql = Path(folder) / 'my.sql'
             sql.write_bytes(b'SELECT 1;')

@@ -1,4 +1,4 @@
-"""Tests of deploy/compare_science_with_backup.py: the read-only proof that a rebuild moved no science.
+"""Tests of infrastructure/deploy/compare_science_with_backup.py: the read-only proof that a rebuild moved no science.
 
 Each test is named for the rule it proves and plants the fault that rule must catch. Every allowed difference is
 tested both ways: the change it forgives, and the change it must not. All on invented draws and toy methods; no
@@ -16,10 +16,11 @@ import sys
 
 import research_fixtures as fx
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'deploy')]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'infrastructure' / 'deploy')]
 import compare_science_with_backup as proof                 # noqa: E402  (after the path line above)
-from research import backup, method_flags, research_job, science_identity     # noqa: E402
-from research.settings import read_settings                 # noqa: E402
+from infrastructure.backup import backup  # noqa: E402
+from infrastructure.shared.settings import read_settings  # noqa: E402
+from research import method_flags, research_job, science_identity  # noqa: E402
 
 # The time a backup is made at in these tests.
 MOMENT = datetime(2026, 12, 1, 20, 10, 12)
@@ -248,7 +249,7 @@ class ThePC(unittest.TestCase):
         self.assertEqual(proof.differences(proof.SCORES, old, new, self.HERE)[0], ['envelope.computed_in.pc'])
 
     def test_a_line_computed_in_a_job_records_the_pc_and_old_lines_are_still_read(self):
-        from research.settings import pc_name
+        from infrastructure.shared.settings import pc_name
         from research.variant_lists import variant_list_paths
         with tempfile.TemporaryDirectory() as folder:
             case = fx.JobCase()

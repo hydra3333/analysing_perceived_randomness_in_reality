@@ -22,6 +22,8 @@ from test_research_reporting_measures import a_row, wins_of
 
 POWERBALL, OZLOTTO = fl.laws_of_game('POWERBALL'), fl.laws_of_game('OZLOTTO')
 TREE_ROOT = Path(__file__).resolve().parents[1]
+if str(TREE_ROOT / 'infrastructure' / 'deploy') not in sys.path:
+    sys.path.append(str(TREE_ROOT / 'infrastructure' / 'deploy'))     # for tree_parts below
 # The records a report's first lines need, invented: a DEV tree with no foreign lists.
 RECORDS = SimpleNamespace(game_id='POWERBALL', role='DEV', tree_root='<TREE>', states=[], foreign=[], cutoff=None)
 

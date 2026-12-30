@@ -1,16 +1,19 @@
-"""The infrastructure's fingerprint: one number that changes when any file of the engine changes.
+"""The engine's fingerprint: one number that changes when any file of the engine changes.
 
 What this file is for
-    The infrastructure is every file under src/ outside the method families, the results updater and the
-    reporting part: the engine in src/research, the shared modules in src/methods/_common, the evaluation
-    helpers and the command program. (The updater, src/updater, fetches results and computes none: a change to
-    it cannot change a forecast or a score, so it does not make everything again; the owner, decision log entry
+    The engine, called "the infrastructure" in this file's names since long before there was a folder infrastructure
+    (RAT-202; nothing of that folder is in it), is every file under src/ outside the method families, the results
+    updater and the reporting part: the engine in src/research, the shared modules in src/methods/_common, the
+    evaluation helpers and the command program. (The updater, src/updater, fetches results and computes none: a change
+    to it cannot change a forecast or a score, so it does not make everything again; the owner, decision log entry
     356. The reporting part, src/reporting, only prints what is stored, so a change to it makes reports again
     and nothing else; RAT-74, Part B section 3.) Each of the two has a fingerprint of its own, for installing.
     The research job takes one SHA-256 over all of it and keeps it beside the results it computes. When the
     fingerprint of the software in the tree is not the one kept there, everything is made again. Nothing is
     refused on its account.
     The three small files beside a method and Python's own cache files are never part of it.
+    It also holds the one listing of a folder's files (files_of_folder) that every fingerprint but the engine's own,
+    a release and a copy go by.
 
 Which part of the scheme it carries out
     exchange/Claude_The_Simple_Scheme_v0_2_20261126.md sections 4 and 5 step 4, as amended by RAT-74 Part B
@@ -21,7 +24,7 @@ Which of the project's own modules it uses
     research.variant_lists  RESEARCH_FOLDER
 
 What uses it
-    research/research_job.py, research/science_identity.py, reporting/, deploy/ and the tests.
+    research/research_job.py, research/science_identity.py, reporting/, infrastructure/ and the tests.
 """
 from __future__ import annotations
 
@@ -39,23 +42,35 @@ UPDATER_FOLDER = 'updater'
 REPORTING_FOLDER = 'reporting'
 # Where the tree keeps the fingerprint its results were made with, under the research folder.
 STORED_NAME = 'INFRASTRUCTURE'
-# The root files of every tree that run: each launcher BAT, which starts src\research_command.py with its word, the
-# four environment BATs, plain and alone (S1 sections 1 and 4, S6 section 4, as RAT-171 has them), and
-# requirements.txt, the list of required packages the dependency BAT writes and the other programs read. Their
-# fingerprint is one of the parts the installed record of a QA or a PROD names, so a changed or missing list is seen
-# there too; DEV's own launchers stay in DEV and are not among them. Run_Studies.bat (RAT-188, decision log entry
-# 1304), the one list of the tree's studies, is among them: Run_Research.bat calls it after a clean job.
-LAUNCHER_FILES = ('Run_Research.bat', 'Run_Reports.bat', 'Run_Results_Updater.bat', 'Backup.bat',
-                  'Retire_Method.bat', 'Reinstate_Method.bat', 'Run_Studies.bat',
-                  'create_venv.bat', 'install_upgrade_dependencies_into_venv.bat', 'activate_venv.bat',
-                  'deactivate_venv.bat', 'requirements.txt')
-# What the launchers' fingerprint says of a launcher that is not there.
-MISSING = 'MISSING'
+# Python's own caches, which are never part of a fingerprint, a release or a copy.
+CACHE_FOLDER = '__pycache__'
+CACHE_ENDINGS = ('.pyc', '.pyo')
 
 
 def sha256_of_file(path: Path) -> str:
     """The SHA-256 of a file's bytes, as 64 hexadecimal characters."""
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def cannot_be_listed(fault: OSError) -> None:
+    """What os.walk calls with the fault where a folder cannot be listed. It is raised: a folder that cannot be read is
+    never taken for an empty one, or a file in it could be missed without a word."""
+    raise fault
+
+
+def files_of_folder(folder: Path) -> list:
+    """Every file under a folder, as paths from it with forward slashes, in order, Python's caches left out; for example
+    ['__init__.py', 'settings.py']; [] if there is no such folder. Only names inside the folder are judged, never those
+    of the folders it lies in. Raises OSError if a folder in it cannot be listed."""
+    folder = Path(folder)
+    if not os.path.lexists(folder):
+        return []
+    found = []
+    for current, folders, names in os.walk(folder, onerror=cannot_be_listed):
+        folders[:] = [name for name in folders if name != CACHE_FOLDER]
+        found += [(Path(current) / name).relative_to(folder).as_posix() for name in names
+                  if not name.endswith(CACHE_ENDINGS)]
+    return sorted(found)
 
 
 def infrastructure_files(tree_root: Path) -> list:
@@ -64,13 +79,15 @@ def infrastructure_files(tree_root: Path) -> list:
     'src/research/scoring.py', 'src/research_command.py']."""
     source = Path(tree_root) / 'src'
     found = []
-    for current, folders, names in os.walk(source):
+    if not os.path.lexists(source):
+        return found
+    for current, folders, names in os.walk(source, onerror=cannot_be_listed):
         here = Path(current).relative_to(source).parts
-        folders[:] = sorted(name for name in folders if name != '__pycache__'
+        folders[:] = sorted(name for name in folders if name != CACHE_FOLDER
                             and not (here == ('methods',) and name != COMMON_FOLDER)
                             and not (here == () and name in (UPDATER_FOLDER, REPORTING_FOLDER)))
         for name in names:
-            if name in PASSED_OVER_NAMES or name.endswith(('.pyc', '.pyo')):
+            if name in PASSED_OVER_NAMES or name.endswith(CACHE_ENDINGS):
                 continue
             found.append((Path(current) / name).relative_to(tree_root).as_posix())
     return sorted(found)
@@ -88,9 +105,7 @@ def files_of_part(tree_root: Path, part: str) -> list:
     """Every file of one part of a tree that has a fingerprint of its own (src/updater or src/reporting), as paths
     from the tree root with forward slashes, in order; for example ['src/updater/__init__.py',
     'src/updater/results_updater.py']; [] if the part's folder does not exist."""
-    folder = Path(tree_root) / 'src' / part
-    return sorted(path.relative_to(tree_root).as_posix() for path in folder.rglob('*')
-                  if path.is_file() and '__pycache__' not in path.parts and path.suffix not in ('.pyc', '.pyo'))
+    return [f'src/{part}/{name}' for name in files_of_folder(Path(tree_root) / 'src' / part)]
 
 
 def fingerprint_of_files(tree_root: Path, relatives: list) -> str:
@@ -114,16 +129,6 @@ def updater_fingerprint(tree_root: Path) -> str:
 def reporting_files(tree_root: Path) -> list:
     """Every file of a tree's reporting part (src/reporting), as files_of_part gives them."""
     return files_of_part(tree_root, REPORTING_FOLDER)
-
-
-def launchers_fingerprint(tree_root: Path) -> str:
-    """One SHA-256 over the root files that run (LAUNCHER_FILES), made as the infrastructure's is: over the lines
-    '<name><TAB><sha256><LF>' in name order, a launcher that is not there given as MISSING, so that one missing
-    changes the fingerprint (S1 section 4)."""
-    root = Path(tree_root)
-    text = ''.join(f'{name}\t{sha256_of_file(root / name) if (root / name).is_file() else MISSING}\n'
-                   for name in sorted(LAUNCHER_FILES))
-    return hashlib.sha256(text.encode('utf-8')).hexdigest()
 
 
 def reporting_fingerprint(tree_root: Path) -> str:

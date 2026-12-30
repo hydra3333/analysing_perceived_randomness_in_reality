@@ -19,19 +19,21 @@ from pathlib import Path
 from unittest import mock
 
 TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
-if str(TREE_OF_THIS_FILE / 'deploy') not in sys.path:
-    sys.path.insert(0, str(TREE_OF_THIS_FILE / 'deploy'))
+if str(TREE_OF_THIS_FILE / 'infrastructure' / 'deploy') not in sys.path:
+    sys.path.insert(0, str(TREE_OF_THIS_FILE / 'infrastructure' / 'deploy'))
 
 import dev_command                                          # noqa: E402  (after the path line above)
 import dev_tools                                            # noqa: E402
 import research_command                                     # noqa: E402
 import research_fixtures as fx                              # noqa: E402
-from research import backup, code_identity, method_flags, research_job, settings, tree_lock    # noqa: E402
+from infrastructure.backup import backup  # noqa: E402
+from infrastructure.shared import parts, settings, tree_lock  # noqa: E402
+from research import code_identity, method_flags, research_job  # noqa: E402
 
 GAME = fx.GAME
 MOMENT = datetime(2026, 12, 1, 20, 10, 12)
 # What every launcher holds before and after its command, for the times (the owner's request, R-056).
-TIMES_START = ('set "CLOCK=%ROOT%DB\\system\\db_times.py"\r\nset "BEGAN="\r\nif exist "%CLOCK%" for /f "delims=" %%T in '
+TIMES_START = ('set "CLOCK=%ROOT%infrastructure\\shared\\command_times.py"\r\nset "BEGAN="\r\nif exist "%CLOCK%" for /f "delims=" %%T in '
                '(\'""%PY%" -I -B "%CLOCK%" START %~n0"\') do set "BEGAN=%%T"\r\n')
 TIMES_END = 'if defined BEGAN "%PY%" -I -B "%CLOCK%" END %~n0 "%BEGAN%"\r\n'
 
@@ -40,7 +42,7 @@ def run_program(program, tree: Path, *arguments) -> tuple:
     """Run a command program (research_command or dev_command) as its launcher does, but in this process and as
     if it lay in the given tree and that tree's own Python were running. Returns (exit code, what it printed)."""
     path_before, printed = list(sys.path), io.StringIO()
-    folders = (tree / 'src', tree / 'src' / 'methods') + ((TREE_OF_THIS_FILE / 'deploy',) if program is dev_command
+    folders = (tree / 'src', tree / 'src' / 'methods', tree) + ((TREE_OF_THIS_FILE / 'infrastructure' / 'deploy',) if program is dev_command
                                                            else ())
     try:
         with mock.patch.object(program, 'TREE_ROOT', tree), mock.patch.object(program, 'IMPORT_FOLDERS', folders), \
@@ -267,6 +269,12 @@ class TheBackup(fx.JobCase):
 class MakeInstallableAndWhoUses(fx.JobCase):
     """Scheme sections 4 and 6: DEV's two commands that touch only DEV."""
 
+    def tree(self, *arguments, **words) -> Path:
+        """The usual invented DEV, with the two folders every tree is given, which an approval of INFRA asks for."""
+        tree = super().tree(*arguments, **words)
+        fx.make_infrastructure_folders(tree)
+        return tree
+
     def said_by(self, function, *arguments) -> tuple:
         """(exit code, the lines said) of one of dev_tools' commands."""
         said = []
@@ -413,9 +421,9 @@ class MakeInstallableAndWhoUses(fx.JobCase):
                 ('Backup', 'src', 'research_command.py', research_command.COMMANDS, 'backup'),
                 ('Retire_Method', 'src', 'research_command.py', research_command.COMMANDS, 'retire'),
                 ('Reinstate_Method', 'src', 'research_command.py', research_command.COMMANDS, 'reinstate'),
-                ('Make_Installable', 'deploy', 'dev_command.py', dev_command.COMMANDS, 'make_installable'),
-                ('Who_Uses', 'deploy', 'dev_command.py', dev_command.COMMANDS, 'who_uses'),
-                ('Make_Release', 'deploy', 'dev_command.py', dev_command.COMMANDS, 'make_release')):
+                ('Make_Installable', 'infrastructure\\deploy', 'dev_command.py', dev_command.COMMANDS, 'make_installable'),
+                ('Who_Uses', 'infrastructure\\deploy', 'dev_command.py', dev_command.COMMANDS, 'who_uses'),
+                ('Make_Release', 'infrastructure\\deploy', 'dev_command.py', dev_command.COMMANDS, 'make_release')):
             with self.subTest(name):
                 text = (TREE_OF_THIS_FILE / f'{name}.bat').read_bytes().decode('ascii')
                 self.assertIn(f'set "TOOL=%ROOT%{folder}\\{program}"\r\n', text)
@@ -448,23 +456,23 @@ class MakeInstallableAndWhoUses(fx.JobCase):
 
     def test_the_environment_scripts_stay_plain_and_alone(self):        # RAT-171
         for name in ('create_venv', 'install_upgrade_dependencies_into_venv', 'activate_venv', 'deactivate_venv'):
-            self.assertNotIn('db_times', (TREE_OF_THIS_FILE / f'{name}.bat').read_bytes().decode('ascii'))
+            self.assertNotIn('command_times', (TREE_OF_THIS_FILE / f'{name}.bat').read_bytes().decode('ascii'))
 
     def test_each_root_file_that_runs_is_there(self):
         # The list of root files that run (RAT-171: ten BATs and requirements.txt; RAT-188 added Run_Studies.bat)
         # names exactly the files a tree's
         # root has, so that a release ships them and the installed record covers them; none of the removed Python
         # programs is listed.
-        self.assertEqual(len(code_identity.LAUNCHER_FILES), 12)
-        self.assertIn('Run_Studies.bat', code_identity.LAUNCHER_FILES)
-        self.assertEqual([name for name in code_identity.LAUNCHER_FILES if not name.endswith('.bat')],
+        self.assertEqual(len(parts.LAUNCHER_FILES), 12)
+        self.assertIn('Run_Studies.bat', parts.LAUNCHER_FILES)
+        self.assertEqual([name for name in parts.LAUNCHER_FILES if not name.endswith('.bat')],
                          ['requirements.txt'])
-        for name in code_identity.LAUNCHER_FILES:
+        for name in parts.LAUNCHER_FILES:
             self.assertTrue((TREE_OF_THIS_FILE / name).is_file(), name)
         for removed in ('Run_Research.py', 'Run_Reports.py', 'Run_Results_Updater.py', 'Backup.py', 'Retire_Method.py',
                         'Reinstate_Method.py', 'activate_venv.py', 'deactivate_venv.py', 'create_venv.py',
                         'install_upgrade_dependencies_into_venv.py'):
-            self.assertNotIn(removed, code_identity.LAUNCHER_FILES)
+            self.assertNotIn(removed, parts.LAUNCHER_FILES)
 
 
 if __name__ == '__main__':

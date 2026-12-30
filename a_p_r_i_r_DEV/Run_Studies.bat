@@ -12,8 +12,8 @@ set "ERRORLEVEL="
 set "ROOT=%~dp0"
 set "FAILED=0"
 set "PY=%ROOT%.venv\Scripts\python.exe"
-rem The times (R-056): DB\system\db_times.py says when this starts and ends. Without it this runs all the same.
-set "CLOCK=%ROOT%DB\system\db_times.py"
+rem The times (R-056): infrastructure\shared\command_times.py says when this starts and ends. Without it this runs all the same.
+set "CLOCK=%ROOT%infrastructure\shared\command_times.py"
 set "BEGAN="
 if exist "%PY%" if exist "%CLOCK%" for /f "delims=" %%T in ('""%PY%" -I -B "%CLOCK%" START %~n0"') do set "BEGAN=%%T"
 echo STUDIES - START - the studies of this tree, one after another.

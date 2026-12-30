@@ -16,12 +16,12 @@ What this file is for
     the old one and takes its place only when it is whole, so the page made before stays as it was until then.
 
 Which of the project's own modules it uses
-    db_build                 DB_FOLDER, GAMES, TREE_ROOT, IMPORT_FOLDERS
-    db_find                  built_databases: whether a game has a database; DatabaseRefused
-    db_session               connect: the latest database of a game, read-only
-    db_times                 the start, the end and the elapsed time
-    research.settings        read_settings: the tree
-    research.windows_text    text_of, line_feeds_only, text_bytes, set_up_standard_streams
+    db_build                              DB_FOLDER, GAMES, TREE_ROOT, IMPORT_FOLDERS
+    db_find                               built_databases: whether a game has a database; DatabaseRefused
+    db_session                            connect: the latest database of a game, read-only
+    infrastructure.shared.command_times   the start, the end and the elapsed time
+    infrastructure.shared.settings        read_settings: the tree
+    research.windows_text                 text_of, line_feeds_only, text_bytes, set_up_standard_streams
 
 What uses it
     DB/DB_MOVIE.bat (and through it DB/DB_BUILD.bat), and the tests.
@@ -40,8 +40,8 @@ if str(SYSTEM_FOLDER) not in sys.path:
 import db_build                                                         # noqa: E402  (it sets the import path)
 import db_find                                                          # noqa: E402
 import db_session                                                       # noqa: E402
-import db_times                                                         # noqa: E402
-from research.settings import SettingsRefused, read_settings            # noqa: E402
+from infrastructure.shared import command_times  # noqa: E402
+from infrastructure.shared.settings import SettingsRefused, read_settings  # noqa: E402
 from research.windows_text import (TextRefused, line_feeds_only, set_up_standard_streams,    # noqa: E402
                                    text_bytes, text_of)
 
@@ -138,7 +138,7 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT) -> int:
     if words:
         print(f'REFUSED: usage: {USAGE}')
         return EXIT_NOT_MADE
-    clock = db_times.Clock()
+    clock = command_times.Clock()
     print(f'DB_MOVIE - START - the page that plays the draws as movies. Started {clock.started}.', flush=True)
     try:
         page = make_page(tree_folder)
