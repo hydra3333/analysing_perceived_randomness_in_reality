@@ -1,0 +1,32 @@
+The project's own tests of what the corrections after the review touch, on the corrected code (Linux, 31 December 2026), each file
+started by itself as the manual says. The wider run on the code as first built is tests.out.txt.
+
+research_backup_exclude: Ran 29 tests in 11.954s OK
+research_command_start: Ran 5 tests in 0.125s OK
+research_compare_science: Ran 63 tests in 51.946s OK
+research_db_acceptance: Ran 17 tests in 13.925s OK
+research_db_build: Ran 44 tests in 35.881s OK
+research_db_definitions: Ran 27 tests in 1.000s OK
+research_db_delivery: Ran 44 tests in 23.991s OK
+research_db_documents: Ran 19 tests in 7.071s OK
+research_db_examples: Ran 6 tests in 10.592s OK
+research_db_lists: Ran 33 tests in 0.083s OK
+research_file_form: Ran 13 tests in 4.882s OK
+research_file_form_utf8: Ran 19 tests in 1.186s OK
+research_identity: Ran 25 tests in 0.127s OK
+research_infrastructure_folders: Ran 24 tests in 12.564s OK
+research_installed_record: Ran 5 tests in 0.107s OK
+research_job: Ran 42 tests in 97.664s OK
+research_job_under_lock: Ran 5 tests in 2.276s OK
+research_job_workers: Ran 27 tests in 68.351s OK (skipped=1)
+research_look_first: Ran 10 tests in 14.475s OK
+research_method_status: Ran 23 tests in 0.505s OK (skipped=1)
+research_method_template: Ran 50 tests in 2.588s OK
+research_release: Ran 69 tests in 26.718s OK
+research_report_workers: Ran 14 tests in 90.547s OK (skipped=1)
+research_reporting_job: Ran 49 tests in 87.442s OK
+research_reporting_reports: Ran 33 tests in 31.306s OK
+research_study_E_068: Ran 76 tests in 123.252s OK
+research_tree_commands: Ran 24 tests in 3.614s OK
+
+27 files, 795 tests, 0 files with a failure.

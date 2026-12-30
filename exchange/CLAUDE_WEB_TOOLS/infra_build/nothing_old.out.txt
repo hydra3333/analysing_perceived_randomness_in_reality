@@ -1,6 +1,9 @@
-847 files read; 2 live lines name an old place or name; 22 lines of words do
-  tests/test_research_infrastructure_folders.py:265: a file in its old place: self.assertFalse((qa / 'src/research/settings.py').exists())
-  tests/test_research_infrastructure_folders.py:301: a file in its old place: self.assertTrue((tree / 'src/research/settings.py').is_file())
+847 files read; 5 live lines name an old place or name; 23 lines of words do
+  tests/test_research_infrastructure_folders.py:78: a module by its old name: elif isinstance(node, ast.ImportFrom) and node.level == 0:      # not "from . import x", which names no other folder
+  tests/test_research_infrastructure_folders.py:136: a module by its old name: ('DB/system/good.py', 'from . import beside\r\nfrom infrastructure.shared import settings\r\n')):
+  tests/test_research_infrastructure_folders.py:141: a short name of a folder: (dev / 'DB/system/bad.py').write_bytes(b'from backup import make_backup\r\nimport infrastructure.deploy.db_lists\r\n')
+  tests/test_research_infrastructure_folders.py:369: a file in its old place: self.assertFalse((qa / 'src/research/settings.py').exists())
+  tests/test_research_infrastructure_folders.py:405: a file in its old place: self.assertTrue((tree / 'src/research/settings.py').is_file())
 WORDS
   DB/system/definition_OZLOTTO.sql:16: --   deploy/db_definitions.py makes those from the reporting part's own columns; they are never edited by hand.
   DB/system/definition_OZLOTTO.sql:342: -- GENERATED: BEGIN track_result (made by deploy/db_definitions.py; never edited by hand)
@@ -24,5 +27,6 @@ WORDS
   DB/system/dictionary_POWERBALL.txt:1758: # GENERATED: BEGIN method_result (made by deploy/db_definitions.py; never edited by hand)
   README.md:241: (the plan of an install, formerly `deploy\install_tools.py`), `copying.py` (`Copy_From_Backup`), `zip_check.py` (the
   README.md:323: This engine was compared with the frozen engine by `deploy\compare_with_frozen.py`, each run in its own Python
+  infrastructure/deploy/db_definitions.py:60: # The BEGIN lines and the opening remarks of the four files still say "deploy/db_definitions.py", where this tool lay
 53 programs and tests find their tree by counting the folders above them; 53 find it
 

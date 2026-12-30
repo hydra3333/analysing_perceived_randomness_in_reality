@@ -1,28 +1,79 @@
 noticed      the two folders are not in the fingerprint of the record (J5-1)
+               by test_a_folder_that_cannot_be_asked_about_is_a_stop_and_one_that_is_not_there_is_none, test_a_backup_without_a_folder_or_with_a_file_changed_is_no_source_of_software, test_a_file_changed_missing_or_added_is_a_stop_and_pythons_caches_are_not, test_a_folder_that_cannot_be_listed_is_a_stop_and_never_an_empty_one, test_without_the_folders_it_is_what_an_older_release_made_and_with_them_it_is_not
 noticed      a folder is not in the one list
+               by test_a_folder_that_cannot_be_asked_about_is_a_stop_and_one_that_is_not_there_is_none, test_a_release_holds_the_two_folders_in_its_tree_and_nothing_else_of_infrastructure, test_an_approval_needs_both_folders_and_ends_with_a_change_in_either, test_a_backup_without_a_folder_or_with_a_file_changed_is_no_source_of_software, test_only_names_inside_the_tree_are_judged
 noticed      a launcher is added without a thought for older trees
+               by test_an_install_into_a_tree_from_before_the_folders_moves_it_over_and_leaves_nothing_old, test_software_copied_between_the_two_layouts_is_whole_and_sound_in_each, test_the_plan_of_a_copy_names_the_two_folders_and_says_when_they_go, test_the_root_files_that_run_are_the_twelve_an_older_release_knows, test_without_the_folders_it_is_what_an_older_release_made_and_with_them_it_is_not
 noticed      a missing folder does not stop the approval
+               by test_an_approval_needs_both_folders_and_ends_with_a_change_in_either, test_the_plan_of_a_copy_names_the_two_folders_and_says_when_they_go
 noticed      the approval does not cover the two folders
+               by test_a_release_holds_the_two_folders_in_its_tree_and_nothing_else_of_infrastructure, test_a_release_with_a_file_of_theirs_changed_missing_or_added_is_refused_whole, test_an_approval_needs_both_folders_and_ends_with_a_change_in_either, test_what_cannot_be_read_is_neither_approved_nor_released_nor_passed
 noticed      a folder that cannot be listed is taken for an empty one
-noticed      the same, in the engine's own listing
+               by test_a_folder_that_cannot_be_listed_is_a_stop_and_never_an_empty_one
+noticed      a folder that cannot be asked about is taken for none (B1)
+               by test_what_cannot_be_read_is_neither_approved_nor_released_nor_passed, test_a_folder_that_cannot_be_asked_about_is_a_stop_and_one_that_is_not_there_is_none
+noticed      a link in a folder is passed over (B2)
+               by test_a_link_deeper_in_them_stops_an_install_and_a_copy_never_follows_it, test_a_folder_that_is_a_link_to_another_place_is_an_error_and_is_not_followed
+noticed      only a link is seen, not a junction (B2)
+               by test_a_folder_that_is_a_link_to_another_place_is_an_error_and_is_not_followed
+noticed      the job gives an engine that cannot be read as a fault of its own (B1)
+               by test_a_folder_that_cannot_be_asked_about_is_a_stop_and_one_that_is_not_there_is_none
+noticed      so does the approval (B1)
+               by test_what_cannot_be_read_is_neither_approved_nor_released_nor_passed
+noticed      and a release's own check (B1)
+               by test_what_cannot_be_read_is_neither_approved_nor_released_nor_passed
+noticed      an install does not look where the folders really are (B2)
+               by test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed
+noticed      nor a copy of software (B2)
+               by test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed
+noticed      a file named infrastructure is not seen to be in the way (B2)
+               by test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed
+noticed      nor src itself (B2)
+               by test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed
+noticed      the plan of a copy does not name the two folders (B4)
+               by test_the_plan_of_a_copy_names_the_two_folders_and_says_when_they_go
+noticed      nor say that an old backup takes them away (B4)
+               by test_the_plan_of_a_copy_names_the_two_folders_and_says_when_they_go
+noticed      the test reads the owner's own files in DB (B3)
+               by test_of_db_only_what_the_projects_list_names_is_read
 noticed      the folders above the tree are judged too
+               by test_only_names_inside_the_tree_are_judged
 noticed      Python's caches are counted
+               by test_a_file_changed_missing_or_added_is_a_stop_and_pythons_caches_are_not
 noticed      a release's check does not list the two folders
+               by test_a_release_holds_the_two_folders_in_its_tree_and_nothing_else_of_infrastructure, test_a_release_with_a_file_of_theirs_changed_missing_or_added_is_refused_whole, test_what_cannot_be_read_is_neither_approved_nor_released_nor_passed, test_an_install_and_a_copy_without_db_say_it_and_those_with_db_or_to_a_tree_without_do_not, test_a_backup_without_a_folder_or_with_a_file_changed_is_no_source_of_software, test_a_later_release_that_drops_a_file_of_theirs_removes_it_and_the_engine_is_as_it_was, test_a_link_deeper_in_them_stops_an_install_and_a_copy_never_follows_it, test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed, test_an_install_into_a_tree_from_before_the_folders_moves_it_over_and_leaves_nothing_old, test_software_copied_between_the_two_layouts_is_whole_and_sound_in_each, test_the_plan_of_a_copy_names_the_two_folders_and_says_when_they_go
 noticed      an install leaves a file they no longer have
+               by test_a_later_release_that_drops_a_file_of_theirs_removes_it_and_the_engine_is_as_it_was, test_a_link_deeper_in_them_stops_an_install_and_a_copy_never_follows_it
 noticed      a copy brings src alone
+               by test_a_link_deeper_in_them_stops_an_install_and_a_copy_never_follows_it, test_software_copied_between_the_two_layouts_is_whole_and_sound_in_each
 noticed      a copy leaves the empty folder
+               by test_software_copied_between_the_two_layouts_is_whole_and_sound_in_each
 noticed      a copy takes away what lies beside the two
+               by test_software_copied_between_the_two_layouts_is_whole_and_sound_in_each
 noticed      the plan of an install does not say that DB programs may not start
+               by test_an_install_and_a_copy_without_db_say_it_and_those_with_db_or_to_a_tree_without_do_not
 noticed      nor that of a copy
+               by test_an_install_and_a_copy_without_db_say_it_and_those_with_db_or_to_a_tree_without_do_not
 noticed      it says so where the tree has no DB
+               by test_an_install_and_a_copy_without_db_say_it_and_those_with_db_or_to_a_tree_without_do_not
 noticed      a module that scores needs infrastructure
+               by test_no_module_that_calculates_a_forecast_or_a_score_needs_it
 noticed      a file lies directly in infrastructure
+               by test_it_holds_its_four_folders_and_no_file_of_its_own
 noticed      a module of one user lies in shared
+               by test_a_module_is_in_shared_only_if_two_of_its_users_need_it
 noticed      a module is called by its short name
+               by test_its_modules_are_called_by_their_full_names_everywhere
 noticed      the installer is called by its long name
+               by test_its_modules_are_called_by_their_full_names_everywhere
 noticed      ? stands for any run
+               by test_the_one_matcher_goes_by_the_table_and_both_lists_use_it
 noticed      * does not stand for a line end
+               by test_the_one_matcher_goes_by_the_table_and_both_lists_use_it
 noticed      capitals count
+               by test_the_one_matcher_goes_by_the_table_and_both_lists_use_it
 noticed      a build goes by a record of no files
+               by test_a_record_missing_unreadable_of_another_form_with_no_set_or_a_wrong_fingerprint_refuses
 noticed      a build goes on with a record that cannot be read
-27 of 27 planted faults noticed
+               by test_a_record_missing_unreadable_of_another_form_with_no_set_or_a_wrong_fingerprint_refuses
+39 of 39 planted faults noticed
