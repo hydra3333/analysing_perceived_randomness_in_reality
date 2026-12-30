@@ -34846,3 +34846,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   two holds (no pull of DEV, no helper 1). Ratified as committed (RAT-153). Made by
   `exchange/CLAUDE_WEB_TOOLS/h1v150/make_h1_v150.py`.
 - Next numbers: EX_334 (Claude's); entry 1602; RAT-202; task T056.
+
+## 1602. INFRASTRUCTURE AND RESEARCH: A CONDITIONAL PASS, AND THE PLAN v0.2 FOR THE OWNER (30 December 2026)
+
+- **THE REVIEWER'S REVIEW OF THE PLAN v0.1 (`62271746`),** relayed by the owner at 22:54: a conditional pass, no
+  further redesign; he prefers the one wider fingerprint to his own proposal and accepts the full import names; four
+  matters to put right (the listing of files, other things called `infrastructure`, a weak test, words that said too
+  much) and more lines for the owner's list of differences.
+- **A FAULT OF CLAUDE'S OWN, found by him:** the trial's check that a change in `infrastructure\shared` makes DEV
+  calculate nothing again had watched no file at all, so its PASS said nothing. Done again for both games, by the
+  job's own count and by every forecast and score file: 0 and 0, none written; after a change in the engine all are
+  written, with the same results. The trial was run a second time with this and other checks made stronger: 72 of 72
+  (`exchange/CLAUDE_WEB_TOOLS/infra_trial/`).
+- **THE PLAN v0.2,** `exchange/Claude_Infrastructure_And_Research_Plan_v0_2_20261230.md`, meets his points (its
+  section 11) and lists thirteen differences for the owner (section 3). **IT ASKS THE OWNER TWO THINGS (section 2):**
+  may Claude write it into DEV's code on `main`, R-064 with it; and is DEV pulled before the rehearsal, straight after
+  its backup (recommended), or after it. Nothing is approved.
+- **STILL HELD:** no pull, no helper 1; no proof, approval, release or install.
+- Next numbers: EX_334 (Claude's); entry 1603; RAT-202; task T056.

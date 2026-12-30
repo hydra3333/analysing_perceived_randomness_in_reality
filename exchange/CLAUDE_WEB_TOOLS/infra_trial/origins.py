@@ -12,10 +12,11 @@ ROOT = Path(sys.argv[1]).resolve()
 SHOW = '''import atexit, json, runpy, sys
 def show():
     files = {name: getattr(module, "__file__", None) for name, module in list(sys.modules.items())}
+    parent = sys.modules.get("infrastructure")
     print("\\nORIGINS " + json.dumps({name: file for name, file in files.items() if file}))
+    print("PARENT " + json.dumps([list(parent.__path__), getattr(parent, "__file__", None)] if parent else None))
 atexit.register(show)
 sys.argv = ARGV
-sys.path[0:0] = [str(__import__("pathlib").Path(sys.argv[0]).parent)]
 runpy.run_path(sys.argv[0], run_name="__main__")
 '''
 LIBRARY = tuple(str(Path(path).resolve()) for path in {sysconfig.get_paths()['stdlib'], sysconfig.get_paths()['purelib'],
@@ -38,6 +39,13 @@ def look(title: str, tree: Path, home: Path, *words) -> str:
     found = {name: Path(file).resolve() for name, file in json.loads(line[8:]).items()}
     ours = {name: path for name, path in found.items() if not str(path).startswith(LIBRARY)}
     outside = {name: str(path) for name, path in ours.items() if not path.is_relative_to(home)}
+    # The project's modules may lie in these folders of the tree and nowhere else; the parent is the tree's own folder and no file.
+    places = ('src', 'infrastructure', 'DB', 'installer', 'tree')
+    outside.update({name: str(path) for name, path in ours.items() if path.is_relative_to(home) and path != Path(str(words[0])).resolve()
+                    and path.relative_to(home).parts[0] not in places})
+    parent = json.loads(next(line for line in done.stdout.split('\n') if line.startswith('PARENT '))[7:])
+    if parent and ({Path(path).resolve() for path in parent[0]} != {(home / 'tree' if (home / 'tree').is_dir() else home) / 'infrastructure'} or parent[1]):
+        outside['infrastructure'] = str(parent)
     named = [path for name, path in ours.items() if name not in ('__main__', '__mp_main__')]
     twice = sorted({str(path) for path in named if named.count(path) > 1})
     good = not outside and not twice

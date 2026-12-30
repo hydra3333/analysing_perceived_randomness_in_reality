@@ -140,6 +140,31 @@ def science(tree: Path) -> dict:
     return found
 
 
+def work_of(said: str) -> dict:
+    """What a job says it wrote for each game: {'POWERBALL': (forecasts, scores), 'OZLOTTO': (...)}."""
+    return {game: (int(forecasts), int(scores)) for game, forecasts, scores in
+            re.findall(r'(\w+): finished\..*?written: (\d+) forecasts, (\d+) scores', said)}
+
+
+def written_at(tree: Path) -> dict:
+    """When each forecast and score file of both games was last written. Both games must have some of both, or it says nothing."""
+    found = {path.relative_to(tree).as_posix(): path.stat().st_mtime_ns for name in ('forecasts.jsonl', 'scores.jsonl')
+             for path in (tree / 'results/research').glob(f'*/variants/*/*/{name}')}
+    for game in ('POWERBALL', 'OZLOTTO'):
+        for name in ('forecasts', 'scores'):
+            assert [path for path in found if f'/{game}/' in path and path.endswith(f'{name}.jsonl')], (tree, game, name)
+    return found
+
+
+def contents(tree: Path) -> dict:
+    """Every file of a tree but its .venv, by its bytes."""
+    return {path.relative_to(tree).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest() for path in tree.rglob('*')
+            if path.is_file() and '.venv' not in path.relative_to(tree).parts}
+
+
+NOTHING, BOTH = {'POWERBALL': (0, 0), 'OZLOTTO': (0, 0)}, ('POWERBALL', 'OZLOTTO')
+
+
 def record(tree: Path) -> dict:
     return json.loads((tree / 'records/INSTALLED.json').read_bytes())
 

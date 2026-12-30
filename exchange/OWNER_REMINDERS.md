@@ -2029,7 +2029,8 @@ turns: `exchange/ChatGPT_Infrastructure_And_Research_Joint_Turn_1_20261230.md` a
 grouping); the reviewer's turn 3 (`1a01ba2d`); Claude's turn 4 (entry 1599); the reviewer's turn 5
 (`82befeb6`). **THE TRIAL IN THE CLOUD (your "yes please", 20:23; entry 1600):** the move works, 69 of 69 checks,
 with today's released software against the moved software. **THE ONE PAPER:**
-`exchange/Claude_Infrastructure_And_Research_Plan_v0_1_20261230.md`, with the reviewer first, then yours to decide.
+`exchange/Claude_Infrastructure_And_Research_Plan_v0_2_20261230.md`, amended after the reviewer's conditional pass
+(`62271746`, entry 1602): **YOURS TO DECIDE, two questions in its section 2.**
 **When, after that:** the owner's own steps,
 each with his word: `Backup.bat` in DEV, pull, DEV's job, the SAME proof, the approvals INFRA and DB, a
 release, the installs; then his own `BACKUP_EXCLUDE.ini` files and `experiment_db_root` lines. His

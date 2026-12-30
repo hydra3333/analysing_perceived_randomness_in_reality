@@ -86,7 +86,7 @@ check('every forecast and score is the same, its time of making apart', science(
 good, said = db_starts(old_qa)
 check('its DB programs start', good, tail(said))
 code, said = job(old_qa)
-check('the next job finds nothing to calculate again', code == 0 and 'recalculat' not in said.lower() or 'nothing' in said.lower(), tail(said, 12))
+check('the next job writes no forecast and no score in either game', code == 0 and work_of(said) == NOTHING, tail(said, 12))
 kept = said
 
 print('C: today\'s QA, the new release without DB')
@@ -111,8 +111,9 @@ print('E: a QA of the new layout, the software and data of today\'s PROD, from i
 tree = ROOT / 'e_QA'
 code, said = start(new_release, 'Install_Release.py', tree)
 check('(first it is given the new layout)', code == 0 and new_layout(tree), tail(said))
+whole = contents(tree)
 code, said = start(new_release, 'Copy_From_Backup.py', old_backup, tree, 'both')
-check('without --older it is refused, and nothing changes', code == 2 and new_layout(tree) and 'older' in said, tail(said))
+check('without --older it is refused, and not a file of the tree changed', code == 2 and whole == contents(tree) and 'older' in said, tail(said))
 code, said = start(new_release, 'Copy_From_Backup.py', old_backup, tree, 'both', '--older')
 check('with --older the copy completes and its job runs', code == 0, tail(said))
 check('the tree goes back whole to the old layout', old_layout(tree), str(sorted(p.name for p in tree.iterdir())))
@@ -175,8 +176,20 @@ for name, change in (('without_both_folders', lambda n, d: None if 'infrastructu
                      ('one_file_changed', lambda n, d: d + b'#' if n.endswith('shared/settings.py') else d),
                      ('one_file_missing', lambda n, d: None if n.endswith('shared/tree_lock.py') else d)):
     tree = ROOT / 'f_QA'
+    whole = contents(tree)
     code, said = start(new_release, 'Copy_From_Backup.py', damaged(name, change), tree, 'software', '--older')
-    check(f'{name}: refused, nothing changed', code == 2 and new_layout(tree) and 'infrastructure' in said, tail(said))
+    check(f'{name}: refused, and not a file of the tree changed', code == 2 and whole == contents(tree) and 'infrastructure' in said, tail(said))
+print('   and copies that bring no DB, to trees that have it: does the plan say so?')
+def no_db(source, title):
+    path = source.with_name(source.name.replace('on_demand', title))
+    with zipfile.ZipFile(source) as all_of_it, zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as less:
+        for item in all_of_it.namelist():
+            if '/DB/' not in item and not item.startswith('DB/') and 'INSTALLED_DB' not in item:
+                less.writestr(item, all_of_it.read(item))
+    return path
+for title, source, into in (('a new backup without DB, into today\'s QA', new_backup, 'h_QA'), ('an old backup without DB, into a QA of the new layout', old_backup, 'fb_QA')):
+    code, said = start(new_release, 'Copy_From_Backup.py', no_db(source, 'without_db_' + into[:2].strip('_')), ROOT / into, 'software', '--older', '--show')
+    check(f'{title}: the plan says its DB programs may not start', code == 0 and 'may not start' in said, tail(said, 12))
 
 import hashlib as _h
 from infrastructure.shared import parts as _parts
@@ -278,10 +291,11 @@ check('the new release brings it forward again', code == 0 and new_layout(tree),
 print('THE TWO FINGERPRINTS')
 with open(new_dev / 'infrastructure/shared/settings.py', 'ab') as file:
     file.write(b'# one line more\r\n')
-stamp = {path: path.stat().st_mtime_ns for path in (new_dev / 'results/research').rglob('*.csv*')}
+stamp = written_at(new_dev)
 code, said = job(new_dev)
-check('a change in infrastructure\\shared: DEV calculates nothing again', code == 0 and
-      not [path for path, when in stamp.items() if 'reports' not in path.parts and (not path.exists() or path.stat().st_mtime_ns != when)], tail(said))
+check('a change in infrastructure\\shared: DEV says it wrote 0 forecasts and 0 scores in both games, and no such file was written',
+      code == 0 and work_of(said) == NOTHING and written_at(new_dev) == stamp, tail(said))
+print(f'  ({len(stamp)} forecast and score files watched)')
 with open(fresh / 'infrastructure/shared/settings.py', 'ab') as file:
     file.write(b'# one line more\r\n')
 code, said = job(fresh)
@@ -299,9 +313,16 @@ check('until a release of it is installed', code == 0 and job(fresh)[0] == 0, ta
 with open(new_dev / 'src/research/scoring.py', 'ab') as file:
     file.write(b'# one line more\r\n')
 earlier = (new_dev / 'results/research/INFRASTRUCTURE').read_bytes()
+stamp = written_at(new_dev)
 code, said = job(new_dev)
-check('a change in the engine: DEV calculates everything again, with the same results',
-      code == 0 and (new_dev / 'results/research/INFRASTRUCTURE').read_bytes() != earlier and science(new_dev) == before, tail(said, 12))
+now = written_at(new_dev)
+check('a change in the engine: DEV says it wrote forecasts and scores in both games, every such file was written, and the results are the same',
+      code == 0 and (new_dev / 'results/research/INFRASTRUCTURE').read_bytes() != earlier and science(new_dev) == before
+      and set(work_of(said)) == set(BOTH) and all(min(pair) > 0 for pair in work_of(said).values())
+      and set(now) == set(stamp) and all(now[path] != stamp[path] for path in stamp), str(work_of(said)) + tail(said, 12))
+print(f'  (written: {work_of(said)})')
+code, said = job(new_dev)
+check('and the job after it writes nothing', code == 0 and work_of(said) == NOTHING and written_at(new_dev) == now, tail(said))
 
 print('A LATER RELEASE THAT CHANGES INFRASTRUCTURE ALONE, AND DROPS A FILE OF IT')
 target = ROOT / 'd_QA'
@@ -311,10 +332,17 @@ assert code == 0, said
 code, said = start(release_of(new_dev), 'Install_Release.py', target)
 check('a file more arrives', code == 0 and (target / 'infrastructure/shared/one_more.py').is_file(), tail(said))
 (new_dev / 'infrastructure/shared/one_more.py').unlink()
-stamp = {path: path.stat().st_mtime_ns for path in (target / 'results/research').rglob('*') if path.is_file() and 'reports' not in path.parts and path.name.endswith('.jsonl')}
+stamp = written_at(target)
 code, said = start(release_of(new_dev), 'Install_Release.py', target)
 check('and a file less goes, and nothing is calculated again', code == 0 and not (target / 'infrastructure/shared/one_more.py').exists() and
-      stamp and all(path.stat().st_mtime_ns == when for path, when in stamp.items()), tail(said))
+      work_of(said) == NOTHING and written_at(target) == stamp, tail(said))
+
+print('SOMETHING ELSE CALLED infrastructure IN A TREE (the reviewer\'s P2)')
+for name, text in (('infrastructure/__init__.py', ''), ('infrastructure.py', 'VALUE = 1\n')):
+    (target / name).write_text(text)
+    code, said = job(target)
+    print(f'  SEEN: {name} in a QA: the job ends with {code}: {tail(said, 1)[:200]}')
+    (target / name).unlink()
 
 print('A FILE OF THE OWNER\'S WITH THE NAME OF ONE OF THE FOLDERS')
 for name in ('shared', 'backup'):

@@ -23,7 +23,7 @@ B: today's QA, the new release with DB
   PASS  its record keeps the same form, the same four parts and nothing more
   PASS  every forecast and score is the same, its time of making apart
   PASS  its DB programs start
-  PASS  the next job finds nothing to calculate again
+  PASS  the next job writes no forecast and no score in either game
 C: today's QA, the new release without DB
   PASS  it installs and its job completes
   PASS  the plan said beforehand that its DB programs may not start
@@ -34,7 +34,7 @@ D: an empty folder, the new release
   PASS  its job runs, with the same forecasts and scores as today's software made
 E: a QA of the new layout, the software and data of today's PROD, from its old backup
   PASS  (first it is given the new layout)
-  PASS  without --older it is refused, and nothing changes
+  PASS  without --older it is refused, and not a file of the tree changed
   PASS  with --older the copy completes and its job runs
   PASS  the tree goes back whole to the old layout
   PASS  its results are the PROD's
@@ -54,10 +54,13 @@ J: today's OWN copier (from its unpacked release) given the backup of a PROD of 
   PASS  both --older: refused, and not a file of the tree changed
   PASS  today's copier still takes today's own backup
    and the new copier given a new backup that is damaged
-  PASS  without_both_folders: refused, nothing changed
-  PASS  without_one_folder: refused, nothing changed
-  PASS  one_file_changed: refused, nothing changed
-  PASS  one_file_missing: refused, nothing changed
+  PASS  without_both_folders: refused, and not a file of the tree changed
+  PASS  without_one_folder: refused, and not a file of the tree changed
+  PASS  one_file_changed: refused, and not a file of the tree changed
+  PASS  one_file_missing: refused, and not a file of the tree changed
+   and copies that bring no DB, to trees that have it: does the plan say so?
+  PASS  a new backup without DB, into today's QA: the plan says its DB programs may not start
+  PASS  an old backup without DB, into a QA of the new layout: the plan says its DB programs may not start
   PASS  without the cure (the launchers' fingerprint as it is today) today's copier says COPY COMPLETED and the tree cannot start: J5-1 is real
 G: a DEV of the new layout, the data of today's PROD from its old backup
   PASS  the copy completes and its job runs
@@ -80,22 +83,28 @@ I: an older release on a tree of the new layout
   SEEN: it now has the old software, and the two folders lie there unused
   PASS  the new release brings it forward again
 THE TWO FINGERPRINTS
-  PASS  a change in infrastructure\shared: DEV calculates nothing again
+  PASS  a change in infrastructure\shared: DEV says it wrote 0 forecasts and 0 scores in both games, and no such file was written
+  (8 forecast and score files watched)
   PASS  the same change in a QA stops it
   PASS  so does a file added there
   PASS  so does a file missing there
   SEEN: with a file missing its words are: STOP: THE INSTALLED SOFTWARE DIFFERS FROM ITS RECORD (/tmp/w/rig/d_QA/records/INSTALLED.json): the launchers, or the files of infrastructure\shared or infrastructure\backup, differ from the record. No
   PASS  until a release of it is installed
-  PASS  a change in the engine: DEV calculates everything again, with the same results
+  PASS  a change in the engine: DEV says it wrote forecasts and scores in both games, every such file was written, and the results are the same
+  (written: {'POWERBALL': (30, 28), 'OZLOTTO': (22, 20)})
+  PASS  and the job after it writes nothing
 A LATER RELEASE THAT CHANGES INFRASTRUCTURE ALONE, AND DROPS A FILE OF IT
   PASS  a file more arrives
   PASS  and a file less goes, and nothing is calculated again
+SOMETHING ELSE CALLED infrastructure IN A TREE (the reviewer's P2)
+  SEEN: infrastructure/__init__.py in a QA: the job ends with 0: The job finished.
+  SEEN: infrastructure.py in a QA: the job ends with 1: ModuleNotFoundError: No module named 'infrastructure.shared'; 'infrastructure' is not a package
 A FILE OF THE OWNER'S WITH THE NAME OF ONE OF THE FOLDERS
   PASS  his script beside his own shared.py, run by DB_PYTHON, gets his own and the helper too
   PASS  his script beside his own backup.py, run by DB_PYTHON, gets his own and the helper too
 
-69 of 69 checks PASS
+72 of 72 checks PASS
 
-real	4m2.395s
-user	3m40.953s
-sys	0m8.602s
+real	4m3.726s
+user	3m43.008s
+sys	0m8.191s

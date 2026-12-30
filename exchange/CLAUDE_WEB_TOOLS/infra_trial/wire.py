@@ -32,7 +32,7 @@ def folder_files(tree_root: Path) -> list:
     before them. Python's caches are passed over."""
     root = Path(tree_root)
     return sorted(path.relative_to(root).as_posix() for folder in GIVEN_FOLDERS for path in (root / folder).rglob('*')
-                  if path.is_file() and '__pycache__' not in path.parts and path.suffix not in ('.pyc', '.pyo'))
+                  if path.is_file() and '__pycache__' not in path.relative_to(root).parts and path.suffix not in ('.pyc', '.pyo'))
 
 
 def folders_fingerprint(tree_root: Path) -> str | None:

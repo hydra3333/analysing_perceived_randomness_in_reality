@@ -1,5 +1,7 @@
 # Infrastructure apart from research: the plan | v0.1 | Claude | 30 December 2026
 
+**(Superseded the same day by v0.2, `exchange/Claude_Infrastructure_And_Research_Plan_v0_2_20261230.md`: read that.)**
+
 The one paper that turns 1 to 5 lead to. It replaces turns 2 and 4 where it differs, and answers the reviewer's turn
 5 (`82befeb6`). **For the reviewer to read first, then for the owner's decision.** Nothing in it is approved, and
 nothing of the living system has been changed. Written on Opus 5.6, without Fable.
