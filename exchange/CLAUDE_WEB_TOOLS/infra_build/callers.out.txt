@@ -1,0 +1,10 @@
+research.settings -> infrastructure.shared.settings: 28 files used it, 29 use it now; new: tests/test_research_infrastructure_folders.py
+research.tree_lock -> infrastructure.shared.tree_lock: 26 files used it, 26 use it now
+research.package_list -> infrastructure.shared.package_list: 7 files used it, 7 use it now
+research.installed_record -> infrastructure.shared.installed_record: 11 files used it, 12 use it now; new: tests/test_research_infrastructure_folders.py
+research.db_record -> infrastructure.shared.db_record: 4 files used it, 7 use it now; new: DB/system/db_software.py, tests/test_research_backup_exclude.py, tests/test_research_db_build.py
+research.backup -> infrastructure.backup.backup: 10 files used it, 11 use it now; new: tests/test_research_infrastructure_folders.py
+research.backup_exclude -> infrastructure.backup.backup_exclude: 5 files used it, 5 use it now
+db_times -> infrastructure.shared.command_times: 10 files used it, 10 use it now
+still by the old name: none
+every file that used a moved module uses it by its new name

@@ -1,0 +1,4 @@
+today's copier, a new PROD's backup, into today's QA: exit 0: COPY COMPLETED. The tree's job then ended with exit code 0: clean.
+today's copier, an old PROD's backup, into a QA of the new layout: exit 2: REFUSED: /data_QA cannot run its own job afterwards: THE INSTALLED SOFTWARE DIFFERS FROM ITS RECORD (/data_QA/records/INSTALLED.json): the launchers differ from the record. Nothing has been changed. Put it right with the release's installer again, or a restore of this tree's own 
+the new copier, a new PROD's backup, into today's QA: exit 0: COPY COMPLETED. The tree's job then ended with exit code 0: clean.
+the new copier, an old PROD's backup, into a QA of the new layout: exit 0: COPY COMPLETED. The tree's job then ended with exit code 0: clean.

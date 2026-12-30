@@ -1,0 +1,28 @@
+847 files read; 2 live lines name an old place or name; 22 lines of words do
+  tests/test_research_infrastructure_folders.py:265: a file in its old place: self.assertFalse((qa / 'src/research/settings.py').exists())
+  tests/test_research_infrastructure_folders.py:301: a file in its old place: self.assertTrue((tree / 'src/research/settings.py').is_file())
+WORDS
+  DB/system/definition_OZLOTTO.sql:16: --   deploy/db_definitions.py makes those from the reporting part's own columns; they are never edited by hand.
+  DB/system/definition_OZLOTTO.sql:342: -- GENERATED: BEGIN track_result (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/definition_OZLOTTO.sql:812: -- GENERATED: BEGIN method_result (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/definition_OZLOTTO.sql:1175: -- GENERATED: BEGIN v_track_measure (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/definition_OZLOTTO.sql:1327: -- GENERATED: BEGIN v_track_rank (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/definition_OZLOTTO.sql:1413: -- GENERATED: BEGIN v_method_measure (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/definition_OZLOTTO.sql:1456: -- GENERATED: BEGIN v_method_rank (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/definition_POWERBALL.sql:16: --   deploy/db_definitions.py makes those from the reporting part's own columns; they are never edited by hand.
+  DB/system/definition_POWERBALL.sql:342: -- GENERATED: BEGIN track_result (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/definition_POWERBALL.sql:961: -- GENERATED: BEGIN method_result (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/definition_POWERBALL.sql:1414: -- GENERATED: BEGIN v_track_measure (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/definition_POWERBALL.sql:1615: -- GENERATED: BEGIN v_track_rank (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/definition_POWERBALL.sql:1735: -- GENERATED: BEGIN v_method_measure (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/definition_POWERBALL.sql:1811: -- GENERATED: BEGIN v_method_rank (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/dictionary_OZLOTTO.txt:14: #   entries of the many like fields of the two wide tables. DEV's tool deploy/db_definitions.py makes those from
+  DB/system/dictionary_OZLOTTO.txt:438: # GENERATED: BEGIN track_result (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/dictionary_OZLOTTO.txt:1436: # GENERATED: BEGIN method_result (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/dictionary_POWERBALL.txt:14: #   entries of the many like fields of the two wide tables. DEV's tool deploy/db_definitions.py makes those from
+  DB/system/dictionary_POWERBALL.txt:449: # GENERATED: BEGIN track_result (made by deploy/db_definitions.py; never edited by hand)
+  DB/system/dictionary_POWERBALL.txt:1758: # GENERATED: BEGIN method_result (made by deploy/db_definitions.py; never edited by hand)
+  README.md:241: (the plan of an install, formerly `deploy\install_tools.py`), `copying.py` (`Copy_From_Backup`), `zip_check.py` (the
+  README.md:323: This engine was compared with the frozen engine by `deploy\compare_with_frozen.py`, each run in its own Python
+53 programs and tests find their tree by counting the folders above them; 53 find it
+

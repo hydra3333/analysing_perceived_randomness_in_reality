@@ -1,0 +1,28 @@
+noticed      the two folders are not in the fingerprint of the record (J5-1)
+noticed      a folder is not in the one list
+noticed      a launcher is added without a thought for older trees
+noticed      a missing folder does not stop the approval
+noticed      the approval does not cover the two folders
+noticed      a folder that cannot be listed is taken for an empty one
+noticed      the same, in the engine's own listing
+noticed      the folders above the tree are judged too
+noticed      Python's caches are counted
+noticed      a release's check does not list the two folders
+noticed      an install leaves a file they no longer have
+noticed      a copy brings src alone
+noticed      a copy leaves the empty folder
+noticed      a copy takes away what lies beside the two
+noticed      the plan of an install does not say that DB programs may not start
+noticed      nor that of a copy
+noticed      it says so where the tree has no DB
+noticed      a module that scores needs infrastructure
+noticed      a file lies directly in infrastructure
+noticed      a module of one user lies in shared
+noticed      a module is called by its short name
+noticed      the installer is called by its long name
+noticed      ? stands for any run
+noticed      * does not stand for a line end
+noticed      capitals count
+noticed      a build goes by a record of no files
+noticed      a build goes on with a record that cannot be read
+27 of 27 planted faults noticed
