@@ -34719,3 +34719,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   settles the design's test 8 and the point entry 1592 left open. It is for R-064; DEV's SAME proof on his PC stays.
 - It allows no pull, approval, release, install or run.
 - Next numbers: EX_334 (Claude's); entry 1594; RAT-202; task T056.
+
+## 1594. R-064: THE REVIEWER'S RECHECK, ONE POINT LEFT, TAKEN IN (30 December 2026)
+
+- **`exchange/ChatGPT_R064_Build_Recheck_20261230.md` (`ff468d16`):** everything is accepted but R64-4. The owner
+  relays it at 10:27: hold the pull and the SAME proof until it is corrected.
+- **Taken in, commit `29f75342`:** the record of installed files is trusted only if every section has its own keys and
+  basic types and every path is plain, with no backslash. Otherwise only databases and reports are left out, and the
+  backup says so.
+- **Claude was wrong in the block sent with entry 1592,** that trusting a section without its release "only protects
+  more": the fallback protects every ordinary file of `DB`, which is more.
+- **Tests:** 20 damaged records (13 before), each refused by the installer's reader too, with the warning and the
+  ZIP's own contents checked; 8 test files of backups and what makes them pass; the 20 faults planted in this one file
+  are all noticed.
+- Next numbers: EX_334 (Claude's); entry 1595; RAT-202; task T056.

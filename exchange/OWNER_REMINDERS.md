@@ -2022,7 +2022,7 @@ one recalculation.
 to the recommendation" to each; "plus also do the fast backup change too".
 **THE REVIEWER'S READING (`0109e872`, entry 1589):** part B a pass, part A a pass on conditions, met in v0.2:
 `exchange/Claude_R064_Short_Design_v0_2_20261230.md`. **APPROVED (30 December 2026, 09:23, entry 1590):** "yes approved all": part A is RAT-200, part B is RAT-201.
-**BUILT (30 December, entries 1591 and 1592, commits `21b3e625` and `a4380b62`).** **When:** the reviewer rechecks his corrections; then the owner's own
+**BUILT (30 December, entries 1591 to 1594, commits `21b3e625`, `a4380b62` and `29f75342`).** **When:** the reviewer rechecks his corrections; then the owner's own
 steps, each with his word: `Backup.bat` in DEV, pull, DEV's job, the SAME proof, the approvals INFRA and DB, a
 release, the installs; then his own `BACKUP_EXCLUDE.ini` files and `experiment_db_root` lines. His
 `DB_INSTALL_OWNER.ini` still says "No wildcards": his to change. The runner's rulebook v0.14 comes before the next
