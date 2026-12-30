@@ -2032,7 +2032,8 @@ with today's released software against the moved software. **THE ONE PAPER:**
 `exchange/Claude_Infrastructure_And_Research_Plan_v0_2_20261230.md`, amended after the reviewer's conditional pass
 (`62271746`, entry 1602): **APPROVED (30 December 2026, 23:42, RAT-202,
 entry 1603):** "1. yes 2. per your recommendation." **WRITTEN (31 December 2026, entry 1604, `e13fd2d4` on `main`):**
-what was run is in `exchange/CLAUDE_WEB_TOOLS/infra_build/`. Now the reviewer reads the code. **No pull yet, no helper 1.**
+what was run is in `exchange/CLAUDE_WEB_TOOLS/infra_build/`. **THE REVIEWER'S CONDITIONAL PASS IS ANSWERED (31 December,
+entry 1606, `948be8ae`):** he now reads the corrections. **No pull yet, no helper 1.**
 **When, after that:** the owner's own steps,
 each with his word: `Backup.bat` in DEV, pull, DEV's job, the SAME proof, the approvals INFRA and DB, a
 release, the installs; then his own `BACKUP_EXCLUDE.ini` files and `experiment_db_root` lines. His

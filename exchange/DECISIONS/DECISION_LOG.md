@@ -34914,3 +34914,25 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   lies, and the two holds, which stand. Ratified as committed (RAT-153). Made by
   `exchange/CLAUDE_WEB_TOOLS/h1v151/make_h1_v151.py`.
 - Next numbers: EX_334 (Claude's); entry 1606; RAT-203; task T056.
+
+## 1606. RAT-202: THE REVIEWER'S CONDITIONAL PASS, AND THE CORRECTIONS (31 December 2026)
+
+- **THE REVIEW** (`b53f254a`, `exchange/ChatGPT_RAT202_Infrastructure_Build_Review_20261231.md`): a conditional pass.
+  The three homes, the one fingerprint and the twenty old remarks are accepted; four points before any pull (B1 to B4)
+  and one before the rulebook is ratified (R1).
+- **CLAUDE FOUND ALL FIVE RIGHT, AND ALL ARE MET** (`948be8ae`, `25c494f3`):
+  `exchange/Claude_RAT202_Corrections_After_The_Build_Review_20261231.md`. B1: a folder that cannot be asked about is an
+  error, never "not there". B2: an install or a copy of software can no longer be led out of the tree by a link or a
+  junction. B3: the new test no longer reads the owner's own files in `DB`. B4: the manual has the RAT-202 order. R1:
+  the rulebook v0.14 candidate is now r2, in the same file.
+- **ONE NEW REFUSAL THE OWNER DID NOT ASK FOR (B2):** an install, and a copy of software, stop before changing anything
+  if `src`, `infrastructure` or one of its two folders is a link, a junction or a file.
+- **WHAT WAS RUN,** in the cloud, on Linux, with invented draws: 72 of 72 transition checks; 27 files of tests, 795
+  tests, none failing; 39 faults planted, 39 noticed, each by a named test. NOT SHOWN: Windows, a real junction, the
+  BATs, real results.
+- **FOR THE STEP SHEET:** look in each tree for `infrastructure` AND `infrastructure.py`; keep DEV's backup from before
+  the pull until every tree has the release; the release must say that it carries DB; one real junction in the
+  rehearsal.
+- **NEXT:** the reviewer reads the corrections and r2; then the owner's word on the rulebook, and on the first steps.
+  **STILL HELD: no pull, no helper 1, nothing run.** H-1 v151 stands; this entry is what follows it.
+- Next numbers: EX_334 (Claude's); entry 1607; RAT-203; task T056.
