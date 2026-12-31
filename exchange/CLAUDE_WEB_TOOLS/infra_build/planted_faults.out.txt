@@ -13,9 +13,15 @@ noticed      a folder that cannot be listed is taken for an empty one
 noticed      a folder that cannot be asked about is taken for none (B1)
                by test_what_cannot_be_read_is_neither_approved_nor_released_nor_passed, test_a_folder_that_cannot_be_asked_about_is_a_stop_and_one_that_is_not_there_is_none
 noticed      a link in a folder is passed over (B2)
-               by test_a_link_deeper_in_them_stops_an_install_and_a_copy_never_follows_it, test_a_folder_that_is_a_link_to_another_place_is_an_error_and_is_not_followed
+               by test_a_folder_inside_them_that_lies_elsewhere_is_refused_too_however_deep, test_a_folder_put_elsewhere_after_the_plan_was_shown_is_met_under_the_lock, test_a_folder_that_is_a_link_to_another_place_is_an_error_and_is_not_followed
 noticed      only a link is seen, not a junction (B2)
                by test_a_folder_that_is_a_link_to_another_place_is_an_error_and_is_not_followed
+noticed      a walk does not ask whether its own start is a link (B2, the recheck)
+               by test_a_folder_that_is_a_link_to_another_place_is_an_error_and_is_not_followed
+noticed      only the folders themselves are looked at, not those in them (B2, the recheck)
+               by test_a_folder_inside_them_that_lies_elsewhere_is_refused_too_however_deep, test_a_folder_put_elsewhere_after_the_plan_was_shown_is_met_under_the_lock
+noticed      a folder of a tree that cannot be looked at is taken for none (B2, the recheck)
+               by test_a_folder_that_cannot_be_looked_at_is_refused_and_never_taken_for_none
 noticed      the job gives an engine that cannot be read as a fault of its own (B1)
                by test_a_folder_that_cannot_be_asked_about_is_a_stop_and_one_that_is_not_there_is_none
 noticed      so does the approval (B1)
@@ -23,13 +29,13 @@ noticed      so does the approval (B1)
 noticed      and a release's own check (B1)
                by test_what_cannot_be_read_is_neither_approved_nor_released_nor_passed
 noticed      an install does not look where the folders really are (B2)
-               by test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed
+               by test_a_folder_inside_them_that_lies_elsewhere_is_refused_too_however_deep, test_a_folder_put_elsewhere_after_the_plan_was_shown_is_met_under_the_lock, test_a_folder_that_cannot_be_looked_at_is_refused_and_never_taken_for_none, test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed
 noticed      nor a copy of software (B2)
-               by test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed
+               by test_a_folder_inside_them_that_lies_elsewhere_is_refused_too_however_deep, test_a_folder_put_elsewhere_after_the_plan_was_shown_is_met_under_the_lock, test_a_folder_that_cannot_be_looked_at_is_refused_and_never_taken_for_none, test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed
 noticed      a file named infrastructure is not seen to be in the way (B2)
-               by test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed
+               by test_a_folder_that_cannot_be_looked_at_is_refused_and_never_taken_for_none, test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed
 noticed      nor src itself (B2)
-               by test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed
+               by test_a_folder_that_cannot_be_looked_at_is_refused_and_never_taken_for_none
 noticed      the plan of a copy does not name the two folders (B4)
                by test_the_plan_of_a_copy_names_the_two_folders_and_says_when_they_go
 noticed      nor say that an old backup takes them away (B4)
@@ -41,11 +47,11 @@ noticed      the folders above the tree are judged too
 noticed      Python's caches are counted
                by test_a_file_changed_missing_or_added_is_a_stop_and_pythons_caches_are_not
 noticed      a release's check does not list the two folders
-               by test_a_release_holds_the_two_folders_in_its_tree_and_nothing_else_of_infrastructure, test_a_release_with_a_file_of_theirs_changed_missing_or_added_is_refused_whole, test_what_cannot_be_read_is_neither_approved_nor_released_nor_passed, test_an_install_and_a_copy_without_db_say_it_and_those_with_db_or_to_a_tree_without_do_not, test_a_backup_without_a_folder_or_with_a_file_changed_is_no_source_of_software, test_a_later_release_that_drops_a_file_of_theirs_removes_it_and_the_engine_is_as_it_was, test_a_link_deeper_in_them_stops_an_install_and_a_copy_never_follows_it, test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed, test_an_install_into_a_tree_from_before_the_folders_moves_it_over_and_leaves_nothing_old, test_software_copied_between_the_two_layouts_is_whole_and_sound_in_each, test_the_plan_of_a_copy_names_the_two_folders_and_says_when_they_go
+               by test_a_release_holds_the_two_folders_in_its_tree_and_nothing_else_of_infrastructure, test_a_release_with_a_file_of_theirs_changed_missing_or_added_is_refused_whole, test_what_cannot_be_read_is_neither_approved_nor_released_nor_passed, test_an_install_and_a_copy_without_db_say_it_and_those_with_db_or_to_a_tree_without_do_not, test_a_backup_without_a_folder_or_with_a_file_changed_is_no_source_of_software, test_a_folder_inside_them_that_lies_elsewhere_is_refused_too_however_deep, test_a_folder_put_elsewhere_after_the_plan_was_shown_is_met_under_the_lock, test_a_folder_that_cannot_be_looked_at_is_refused_and_never_taken_for_none, test_a_later_release_that_drops_a_file_of_theirs_removes_it_and_the_engine_is_as_it_was, test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed, test_an_install_into_a_tree_from_before_the_folders_moves_it_over_and_leaves_nothing_old, test_software_copied_between_the_two_layouts_is_whole_and_sound_in_each, test_the_plan_of_a_copy_names_the_two_folders_and_says_when_they_go
 noticed      an install leaves a file they no longer have
-               by test_a_later_release_that_drops_a_file_of_theirs_removes_it_and_the_engine_is_as_it_was, test_a_link_deeper_in_them_stops_an_install_and_a_copy_never_follows_it
+               by test_a_later_release_that_drops_a_file_of_theirs_removes_it_and_the_engine_is_as_it_was
 noticed      a copy brings src alone
-               by test_a_link_deeper_in_them_stops_an_install_and_a_copy_never_follows_it, test_software_copied_between_the_two_layouts_is_whole_and_sound_in_each
+               by test_software_copied_between_the_two_layouts_is_whole_and_sound_in_each
 noticed      a copy leaves the empty folder
                by test_software_copied_between_the_two_layouts_is_whole_and_sound_in_each
 noticed      a copy takes away what lies beside the two
@@ -76,4 +82,6 @@ noticed      a build goes by a record of no files
                by test_a_record_missing_unreadable_of_another_form_with_no_set_or_a_wrong_fingerprint_refuses
 noticed      a build goes on with a record that cannot be read
                by test_a_record_missing_unreadable_of_another_form_with_no_set_or_a_wrong_fingerprint_refuses
-39 of 39 planted faults noticed
+noticed      a remark of the study E_68's program is changed
+               by test_a_changed_file_of_the_identity_is_met_here_before_it_stops_the_study_in_every_tree
+43 of 43 planted faults noticed

@@ -1,0 +1,32 @@
+The project's own tests of what the further correction of B2 and the study E_68's test touch, on the final code (Linux, 31 December
+2026), each file started by itself as the manual says.
+
+research_backup_exclude: Ran 29 tests in 8.265s OK
+research_command_start: Ran 5 tests in 0.078s OK
+research_compare_science: Ran 63 tests in 30.892s OK
+research_db_acceptance: Ran 17 tests in 14.920s OK
+research_db_build: Ran 44 tests in 38.385s OK
+research_db_delivery: Ran 44 tests in 15.606s OK
+research_db_lists: Ran 33 tests in 0.047s OK
+research_file_form: Ran 13 tests in 5.130s OK (run again, last)
+research_file_form_utf8: Ran 19 tests in 1.520s OK
+research_game_definitions: Ran 14 tests in 1.743s OK
+research_identity: Ran 25 tests in 0.070s OK
+research_infrastructure_folders: Ran 26 tests in 11.325s OK (run again: a file renamed as Windows allows; a clean skip)
+research_installed_record: Ran 5 tests in 0.047s OK
+research_job: Ran 42 tests in 56.163s OK
+research_job_under_lock: Ran 5 tests in 1.915s OK
+research_job_workers: Ran 27 tests in 64.196s OK (skipped=1)
+research_look_first: Ran 10 tests in 7.830s OK
+research_method_status: Ran 23 tests in 0.615s OK (skipped=1)
+research_processor_layout: Ran 27 tests in 0.181s OK
+research_release: Ran 69 tests in 16.483s OK
+research_report_workers: Ran 14 tests in 74.816s OK (skipped=1)
+research_reporting_job: Ran 49 tests in 75.743s OK
+research_reporting_measures: Ran 48 tests in 49.864s OK
+research_reporting_reports: Ran 33 tests in 12.848s OK
+research_study_E_068: Ran 77 tests in 63.802s OK (run again: one test more)
+research_tree_commands: Ran 24 tests in 2.360s OK
+research_worker_placement: Ran 29 tests in 30.760s OK (skipped=2)
+
+27 files, 814 tests, 0 files with a failure.

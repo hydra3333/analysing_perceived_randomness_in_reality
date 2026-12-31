@@ -1,0 +1,97 @@
+RAT-202, INFRASTRUCTURE APART FROM RESEARCH. STEP SHEET 1: A LOOK, DEV'S BACKUP, THE PULL, AND THE REHEARSAL.
+31 December 2026. NOTHING HERE IS TO RUN YET. It needs, in this order: ChatGPT's reading of the last correction and of
+TASK_T056; your word on the runner's rulebook v0.14; and your go for parts A to C, then for part D.
+
+Each command stands at the left edge. Type them one at a time. IF ANYTHING SAYS OTHER THAN WRITTEN HERE: do no more, and
+send me what it said.
+
+WHAT THIS DOES, AND DOES NOT. It brings the new software into DEV and tries it on throwaway trees. Nothing is calculated,
+approved, released or installed. QA and both PRODs are not touched and keep today's software: PROD's own job after a draw
+goes on as always.
+
+
+=== PART A. A LOOK. It changes nothing. Two minutes ===
+
+STEP A-1. Is anything called infrastructure there already? Each answer should be: File Not Found.
+
+dir /b /a E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\infrastructure*
+dir /b /a G:\a_p_r_i_r_QA\infrastructure*
+dir /b /a G:\a_p_r_i_r_PROD\infrastructure*
+
+STEP A-2. Is any folder in src a link or a junction to another place? An install refuses one from now on. Each answer
+should be: File Not Found.
+
+dir /s /b /a:l G:\a_p_r_i_r_QA\src
+dir /s /b /a:l G:\a_p_r_i_r_PROD\src
+
+STEP A-3. On the i5, when you are next at it (not needed for the rest of this sheet). The same two answers:
+
+dir /b /a E:\a_p_r_i_r\a_p_r_i_r_PROD\infrastructure*
+dir /s /b /a:l E:\a_p_r_i_r\a_p_r_i_r_PROD\src
+
+
+=== PART B. DEV'S BACKUP. No job running in DEV. A few minutes ===
+
+This is the backup the proof will compare with. Please keep it until every tree has the new release; a later one does not
+take its place. (Yours of 30 December, 10:05, would do if nothing has run in DEV since. A new one saves us the question.)
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+Backup.bat
+
+Note the name it gives, DEV_3900X_2026...._on_demand.zip, and send it to me.
+
+
+=== PART C. THE PULL. A minute ===
+
+STEP C-1. Close VS Code, and any window that shows DEV's folders deploy or installer: Git must take them away.
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality
+git status --short --untracked-files=no
+git pull --ff-only
+
+The first command should print nothing, or only files you know you have changed; if it names any under a_p_r_i_r_DEV,
+stop there and send it to me. If the pull asks "Deletion of directory ... failed. Should I try again? (y/n)", answer n and
+tell me.
+
+STEP C-2. The old folders should be gone (File Not Found, twice), and the new one has four in it: backup, deploy,
+installer, shared.
+
+dir /b a_p_r_i_r_DEV\deploy
+dir /b a_p_r_i_r_DEV\installer
+dir /b a_p_r_i_r_DEV\infrastructure
+
+If one of the two old folders is still there, it holds something that Git does not know. Nothing is harmed: send me what
+it lists.
+
+FROM HERE UNTIL I SAY SO, RUN NOTHING IN DEV: no .bat of its, and not helper 1 (it makes a release of DEV) nor helper 4 (it
+writes into DEV). Send me the screen of parts A to C.
+
+
+=== PART D. THE REHEARSAL, BY THE RUNNER. ITS OWN GO. About 20 to 30 minutes ===
+
+Your go for it also lends the runner DEV's Python, as an interpreter only, as in the tasks before. It works only in
+D:\DELETE_ME\a_p_r_i_r\T056, on invented results, and downloads packages for three throwaway Pythons.
+
+STEP D-1. Open VS Code, start a new Claude Code conversation in the repository, and type:
+
+Do inbox\TASK_T056.md
+
+STEP D-2. When it says "please push":
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality
+git push
+
+Tell me, and ChatGPT and I read the report. Leave D:\DELETE_ME\a_p_r_i_r\T056 as it is until then.
+
+
+=== WHAT COMES AFTER, EACH ON ITS OWN GO (step sheet 2) ===
+
+DEV: the reports of the study E_68 moved aside, by three lines that I give there (why: below); the job for both games
+without the updater, 15 to 30 minutes; the proof against part B's backup, which must say SAME. Then the approvals and the
+release, then QA, and the PRODs.
+
+NEW, AND NOT IN THE PLAN YOU APPROVED. In every tree, once, the study E_68's earlier reports have to be moved out of its
+folder, and kept. Each report names the fingerprint of the study's program, and the move changed the lines at the top of
+that program that say where other programs lie. The study goes on only from a report of the same program: that is its
+ratified rule, and you did the same on 20 December. Its figures come out the same, byte for byte, as I have shown on
+invented draws. If it is forgotten, each job ends with a warning that names E_68, and nothing is harmed.

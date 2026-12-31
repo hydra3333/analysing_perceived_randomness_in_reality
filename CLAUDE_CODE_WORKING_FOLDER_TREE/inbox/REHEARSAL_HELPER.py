@@ -146,7 +146,8 @@ def write_invented(tree: Path, draws: int) -> None:
     """Write invented results (a seeded generator; never a real draw) for both games into a scratch tree: from
     each game's first draw to `draws` draws after it, with their version ledgers. Run with the tree's Python."""
     tree = inside_scratch(tree)
-    sys.path[:0] = [str(tree / 'src'), str(tree / 'src' / 'methods'), str(tree / 'tests')]
+    # The tree itself is on the path for its infrastructure folder (RAT-202).
+    sys.path[:0] = [str(tree), str(tree / 'src'), str(tree / 'src' / 'methods'), str(tree / 'tests')]
     import research_fixtures
     from _common.game_profiles import get_profile
     for game_id in ('POWERBALL', 'OZLOTTO'):
@@ -163,7 +164,8 @@ def run_tests(tree: Path, temporary: Path) -> int:
     temporary.mkdir(parents=True, exist_ok=True)
     os.environ['TMP'] = os.environ['TEMP'] = str(temporary)
     tempfile.tempdir = str(temporary)
-    sys.path[:0] = [str(tree / 'src'), str(tree / 'src' / 'methods'), str(tree / 'tests')]
+    # The tree itself is on the path for its infrastructure folder (RAT-202), as when its tests are typed in it.
+    sys.path[:0] = [str(tree), str(tree / 'src'), str(tree / 'src' / 'methods'), str(tree / 'tests')]
     os.chdir(temporary)
     print(f'Python: {sys.executable}; temporary folder: {tempfile.gettempdir()}')
     tests = str(tree / 'tests')

@@ -2,8 +2,8 @@
   tests/test_research_infrastructure_folders.py:78: a module by its old name: elif isinstance(node, ast.ImportFrom) and node.level == 0:      # not "from . import x", which names no other folder
   tests/test_research_infrastructure_folders.py:136: a module by its old name: ('DB/system/good.py', 'from . import beside\r\nfrom infrastructure.shared import settings\r\n')):
   tests/test_research_infrastructure_folders.py:141: a short name of a folder: (dev / 'DB/system/bad.py').write_bytes(b'from backup import make_backup\r\nimport infrastructure.deploy.db_lists\r\n')
-  tests/test_research_infrastructure_folders.py:369: a file in its old place: self.assertFalse((qa / 'src/research/settings.py').exists())
-  tests/test_research_infrastructure_folders.py:405: a file in its old place: self.assertTrue((tree / 'src/research/settings.py').is_file())
+  tests/test_research_infrastructure_folders.py:370: a file in its old place: self.assertFalse((qa / 'src/research/settings.py').exists())
+  tests/test_research_infrastructure_folders.py:406: a file in its old place: self.assertTrue((tree / 'src/research/settings.py').is_file())
 WORDS
   DB/system/definition_OZLOTTO.sql:16: --   deploy/db_definitions.py makes those from the reporting part's own columns; they are never edited by hand.
   DB/system/definition_OZLOTTO.sql:342: -- GENERATED: BEGIN track_result (made by deploy/db_definitions.py; never edited by hand)

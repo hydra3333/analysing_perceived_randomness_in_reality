@@ -1,0 +1,27 @@
+1. The program of before the move, 110 draws: it makes its reports
+    POWERBALL: DONE (to draw 1253)
+    OZLOTTO: DONE (to draw 1583)
+    exit code 0
+2. The program of now, the same draws: refused, the reports kept
+    POWERBALL: REFUSED (to draw 1253): E68_STUDY_POWERBALL_to_1253.txt exists with other bytes; it is kept and nothing is written
+    OZLOTTO: REFUSED (to draw 1583): E68_STUDY_OZLOTTO_to_1583.txt exists with other bytes; it is kept and nothing is written
+    exit code 3
+3. The program of now, one draw more: it does not go on
+    POWERBALL: CONTINUITY UNCERTAIN (to draw 1254): E68_STUDY_POWERBALL_to_1253.txt records "Study file study_e68.py SHA-256: 18227967fa5b48aee1185b63084a326c96e318448e5e78c5f1929d7fd98efa93", this run "8a209dd2fbdf9ef88a7a349b4db2121
+    OZLOTTO: CONTINUITY UNCERTAIN (to draw 1584): E68_STUDY_OZLOTTO_to_1583.txt records "Study file study_e68.py SHA-256: 18227967fa5b48aee1185b63084a326c96e318448e5e78c5f1929d7fd98efa93", this run "8a209dd2fbdf9ef88a7a349b4db212156d4
+    exit code 3
+4. The earlier reports moved aside, the same draws: it makes them again
+    POWERBALL: DONE (to draw 1253)
+    OZLOTTO: DONE (to draw 1583)
+    exit code 0
+    both CSVs byte for byte the earlier ones: True; the TXTs too, but for the line that names the program: True
+5. Once more: left as they are
+    POWERBALL: LEFT AS IS (to draw 1253)
+    OZLOTTO: LEFT AS IS (to draw 1583)
+    exit code 0
+6. One draw more: it goes on from its own report
+    POWERBALL: DONE (to draw 1254)
+    OZLOTTO: DONE (to draw 1584)
+    exit code 0
+
+PASS

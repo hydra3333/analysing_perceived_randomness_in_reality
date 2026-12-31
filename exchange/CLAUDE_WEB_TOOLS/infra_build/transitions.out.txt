@@ -88,7 +88,7 @@ THE TWO FINGERPRINTS
   PASS  the same change in a QA stops it
   PASS  so does a file added there
   PASS  so does a file missing there
-  SEEN: with a file missing its words are: STOP: THE INSTALLED SOFTWARE DIFFERS FROM ITS RECORD (/tmp/w/rig/d_QA/records/INSTALLED.json): the launchers, infrastructure\shared or infrastructure\backup differ from the record. Nothing has been ch
+  SEEN: with a file missing its words are: STOP: THE INSTALLED SOFTWARE DIFFERS FROM ITS RECORD (/tmp/w/rig4/d_QA/records/INSTALLED.json): the launchers, infrastructure\shared or infrastructure\backup differ from the record. Nothing has been c
   PASS  until a release of it is installed
   PASS  a change in the engine: DEV says it wrote forecasts and scores in both games, every such file was written, and the results are the same
   (written: {'POWERBALL': (30, 28), 'OZLOTTO': (22, 20)})

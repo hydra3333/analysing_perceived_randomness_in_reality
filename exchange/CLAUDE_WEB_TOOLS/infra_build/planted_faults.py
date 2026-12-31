@@ -31,6 +31,12 @@ FAULTS = (
      'if os.path.islink(path) or os.path.isjunction(path):', 'if False:', FOLDERS),
     ('only a link is seen, not a junction (B2)', CODE,
      'if os.path.islink(path) or os.path.isjunction(path):', 'if os.path.islink(path):', FOLDERS),
+    ('a walk does not ask whether its own start is a link (B2, the recheck)', CODE,
+     '    refuse_link(top)\n', '', FOLDERS),
+    ('only the folders themselves are looked at, not those in them (B2, the recheck)', I + 'receiver.py',
+     "for relative in ('src', *parts.GIVEN_FOLDERS):", 'for relative in ():', FOLDERS),
+    ('a folder of a tree that cannot be looked at is taken for none (B2, the recheck)', S + 'tree_lock.py',
+     '    except FileNotFoundError:\n        return folder\n', '    except OSError:\n        return folder\n', FOLDERS),
     ('the job gives an engine that cannot be read as a fault of its own (B1)', 'src/research/research_job.py',
      'except (Unreachable, OSError) as fault:', 'except Unreachable as fault:', FOLDERS),
     ('so does the approval (B1)', D + 'dev_tools.py',
@@ -88,6 +94,7 @@ FAULTS = (
     ('a build goes on with a record that cannot be read', 'DB/system/db_software.py',
      "        raise SoftwareRefused(f'{path}: the record of installed database software cannot be read ({damaged}). {REMEDY}')",
      '        return None', BUILD),
+    ('a remark of the study E_68\'s program is changed', 'src/reporting/studies/E_068/study_e68.py', 'Which part', 'Which  part', 'study_E_068'),
 )
 
 

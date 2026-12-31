@@ -4,9 +4,9 @@
   PASS  Retire_Method (shown its use): 25 of the project's modules, exit 2
   PASS  the times: 0 of the project's modules, exit 0
   PASS  DB_BUILD POWERBALL: 67 of the project's modules, exit 0
-       | Started 2026-12-31 03:30:35.433; ended 2026-12-31 03:30:36.055; elapsed 000 00:00:00.623. | DB_BUILD - END - every database asked for was built.
+       | Started 2026-12-31 10:52:50.844; ended 2026-12-31 10:52:51.235; elapsed 000 00:00:00.391. | DB_BUILD - END - every database asked for was built.
   PASS  DB_QUERY: 58 of the project's modules, exit 0
-      +---------+ | 1 row | statement 1: elapsed 000 00:00:00.000 | 1 statement run; nothing in the database was changed. | Started 2026-12-31 03:30:36.291; ended 2026-12-31 03:30:36.704; elapsed 000 00:00:00.413. | DB_QUERY - END - done.
+      +---------+ | 1 row | statement 1: elapsed 000 00:00:00.000 | 1 statement run; nothing in the database was changed. | Started 2026-12-31 10:52:51.365; ended 2026-12-31 10:52:51.621; elapsed 000 00:00:00.255. | DB_QUERY - END - done.
   PASS  db_save (shown its use): 19 of the project's modules, exit 2
   PASS  db_open (shown its use): 18 of the project's modules, exit 2
   PASS  db_python (shown its use): 10 of the project's modules, exit 2

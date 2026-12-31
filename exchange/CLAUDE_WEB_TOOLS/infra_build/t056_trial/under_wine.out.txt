@@ -1,0 +1,122 @@
+software 0
+  (a settings file or a Python made: EXIT 0)
+  (a settings file or a Python made: EXIT 0)
+before: EXIT 0, 43 seconds
+  (a settings file or a Python made: EXIT 0)
+  (a settings file or a Python made: EXIT 0)
+  (a settings file or a Python made: EXIT 0)
+  (a settings file or a Python made: EXIT 0)
+today: EXIT 0, 48 seconds
+pull: EXIT 0, 94 seconds
+receive: EXIT 0, 357 seconds
+tests: EXIT 1, 187 seconds (one test did not skip cleanly where no link can be made; corrected, and run again: below)
+
+== before
+CASE O1: DEV with the old software: invented results, its job, its backup
+  CASE O1 PASS
+CASE O2: the old software's three approvals and its release
+  CASE O2 PASS
+CASE O3: the old release into two empty folders: each pauses for its settings and Python
+  CASE O3 PASS
+DB CHECK PASS: 3 cases, every one as expected
+EXIT 0
+
+== today
+CASE O4_QA: the QA of today: installed, invented results, its job, its backup
+  CASE O4_QA PASS
+CASE O4_PROD: the PROD of today: installed, invented results, its job, its backup
+  CASE O4_PROD PASS
+DB CHECK PASS: 2 cases, every one as expected
+EXIT 0
+
+== pull
+CASE A1: the new software takes the old one's place; the job makes everything again, once
+  SEEN: of the old folders these are left (with files that Git does not know): []
+  CASE A1 PASS
+CASE A2: the project's own proof, against the backup made before: SAME
+  CASE A2 PASS
+CASE A3: the next job writes nothing; nor does the one after a change in infrastructure\shared
+  CASE A3 PASS
+CASE A4: the approvals and two releases: one before DB is approved, one that carries it
+  CASE A4 PASS
+CASE A5: the study E_68 in DEV: its earlier reports moved aside, it goes on, with the same reports
+  CASE A5 PASS
+DB CHECK PASS: 5 cases, every one as expected
+EXIT 0
+
+== receive
+CASE R1: PROD: an install meets a file held open by another program. It fails, the lock stays, no job runs; the same command, the lock taken away by hand, finishes it
+  CASE R1 PASS
+CASE R2: PROD's own job after it, the study's earlier reports moved aside first: nothing is made again; its backup holds the two folders
+  CASE R2 PASS
+CASE R3: QA, still old: today's copier refuses the new backup's software; the plan of a release without DB says that DB may not start
+  CASE R3 PASS
+CASE R4: helper 2a (a stand-in) brings the new release into the QA
+for Wine only, changed in the stand-in: 1 sorted listings, 1 changes of folder
+  CASE R4 PASS
+CASE R5: the new QA: today's installer, today's copier and an old backup are refused
+  CASE R5 PASS
+CASE R6: with --older the old backup takes the QA back whole; the new release brings it forward
+  CASE R6 PASS
+CASE R7: helper 3 (a stand-in): PROD's software and data into the QA
+for Wine only, changed in the stand-in: 2 sorted listings, 1 changes of folder
+  CASE R7 PASS
+CASE R8: helper 4 (a stand-in): PROD's data into DEV
+for Wine only, changed in the stand-in: 2 sorted listings, 1 changes of folder
+  CASE R8 PASS
+CASE R9: an empty folder: the new release pauses, with nothing of infrastructure in it yet
+  CASE R9 PASS
+CASE R10: the study AV in the PROD, on its own invented histories (about a minute)
+  CASE R10 PASS
+DB CHECK PASS: 10 cases, every one as expected
+EXIT 0
+
+== tests
+#### test_research_infrastructure_folders.py
+Ran 26 tests in 16.340s
+TESTS RUN 26; FAILURES 0; ERRORS 0; SKIPPED 4
+SKIPPED: test_research_infrastructure_folders.InstalledAndCopied.test_a_folder_inside_them_that_lies_elsewhere_is_refused_too_however_deep: this machine allows neither a symbolic link nor a junction
+SKIPPED: test_research_infrastructure_folders.InstalledAndCopied.test_a_folder_put_elsewhere_after_the_plan_was_shown_is_met_under_the_lock: this machine allows neither a symbolic link nor a junction
+SKIPPED: test_research_infrastructure_folders.InstalledAndCopied.test_a_tree_with_one_of_its_folders_elsewhere_or_in_the_way_is_refused_before_anything_is_changed: this machine allows neither a symbolic link nor a junction
+SKIPPED: test_research_infrastructure_folders.TheOneFingerprint.test_a_folder_that_is_a_link_to_another_place_is_an_error_and_is_not_followed: this machine allows neither a symbolic link nor a junction
+#### test_research_installed_record.py
+Ran 5 tests in 0.183s
+TESTS RUN 5; FAILURES 0; ERRORS 0; SKIPPED 0
+#### test_research_identity.py
+Ran 25 tests in 0.164s
+TESTS RUN 25; FAILURES 0; ERRORS 0; SKIPPED 1
+SKIPPED: test_research_identity.SettingsFile.test_a_path_through_a_link_refuses: this machine allows neither a symbolic link nor a junction
+#### test_research_release.py
+Ran 69 tests in 43.196s
+TESTS RUN 69; FAILURES 0; ERRORS 0; SKIPPED 1
+SKIPPED: test_research_release.TheReleasesOwnCheck.test_a_link_inside_the_release_refuses_it: this machine allows neither a symbolic link nor a junction
+#### test_research_db_delivery.py
+Ran 44 tests in 50.139s
+TESTS RUN 44; FAILURES 0; ERRORS 0; SKIPPED 1
+SKIPPED: test_research_db_delivery.InstallingDbFiles.test_a_project_file_no_longer_supplied_is_never_removed_through_a_link: this machine makes no links
+#### test_research_tree_commands.py
+Ran 24 tests in 3.262s
+TESTS RUN 24; FAILURES 0; ERRORS 0; SKIPPED 2
+SKIPPED: test_research_tree_commands.TheFirstStepOfEveryCommand.test_a_working_folder_linked_to_another_place_refuses_the_job_and_the_other_place_is_untouched: this machine allows neither a symbolic link nor a junction
+SKIPPED: test_research_tree_commands.TheFirstStepOfEveryCommand.test_the_updater_and_the_backup_started_by_themselves_make_the_same_first_step: this machine allows neither a symbolic link nor a junction
+#### test_research_command_start.py
+Ran 5 tests in 0.106s
+TESTS RUN 5; FAILURES 0; ERRORS 0; SKIPPED 0
+#### test_research_job_under_lock.py
+Ran 5 tests in 1.917s
+TESTS RUN 5; FAILURES 0; ERRORS 0; SKIPPED 0
+#### test_research_look_first.py
+Ran 10 tests in 8.826s
+TESTS RUN 10; FAILURES 0; ERRORS 0; SKIPPED 0
+#### test_research_backup_exclude.py
+Ran 29 tests in 18.325s
+TESTS RUN 29; FAILURES 0; ERRORS 0; SKIPPED 1
+SKIPPED: test_research_backup_exclude.TheExperimentsFolder.test_a_link_on_the_way_or_in_the_experiments_place_is_refused: this machine makes no link to a folder
+#### test_research_compare_science.py
+Ran 63 tests in 34.528s
+TESTS RUN 63; FAILURES 0; ERRORS 0; SKIPPED 0
+#### test_research_file_form.py
+Ran 13 tests in 2.953s
+TESTS RUN 13; FAILURES 0; ERRORS 0; SKIPPED 0
+TESTS PASS: 12 of 12 test files passed
+EXIT 0

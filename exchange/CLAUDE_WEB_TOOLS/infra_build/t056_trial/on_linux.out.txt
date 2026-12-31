@@ -1,0 +1,602 @@
+
+##### software /tmp/w/still
+old software: 327 files of db9820c4
+files listed: 854; copied and read back: 332; families kept: ['E_001', 'E_002']
+COPY PASS
+the old one has the old layout: True; the new one the new: True
+SOFTWARE PASS
+EXIT 0
+
+##### settings DEV
+; Written by TASK_T053 for a scratch tree. The scratch trees and their backup folders:
+; [DEV] tree_root = /tmp/w/ct7/T056/with spaces/w_DEV
+; [DEV] backup_root = /tmp/w/ct7/T056/with spaces/backups/DEV
+; [QA] tree_root = /tmp/w/ct7/T056/with spaces/w_QA
+; [QA] backup_root = /tmp/w/ct7/T056/with spaces/backups/QA
+; [PROD] tree_root = /tmp/w/ct7/T056/with spaces/w_PROD
+; [PROD] backup_root = /tmp/w/ct7/T056/with spaces/backups/PROD
+[environment]
+role = DEV
+backup_root = /tmp/w/ct7/T056/with spaces/backups/DEV
+pc = 3900X
+workers = 2
+every path above lies under /tmp/w/ct7
+SETTINGS PASS
+EXIT 0
+
+##### environment DEV
+CASE E_DEV: the DEV's own two environment scripts make its Python
+  typed: ".../T056/with spaces/w_DEV/create_venv.bat"
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_DEV/install_upgrade_dependencies_into_venv.bat"
+
+  exit code: 0
+  CASE E_DEV PASS
+DB CHECK PASS: 1 cases, every one as expected
+EXIT 0
+
+##### before 
+CASE O1: DEV with the old software: invented results, its job, its backup
+  typed: ".../T056/with spaces/w_DEV/.venv/Scripts/python.exe" -I -B "/tmp/w/real/CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/REHEARSAL_HELPER.py" invented ".../T056/with spaces/w_DEV" 110
+  | INVENTED RESULTS WRITTEN
+  exit code: 0
+  typed: ".../T056/with spaces/w_DEV/Run_Research.bat" --no-update
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/DEV/DEV_3900X_20261231_112230_after_job.zip
+  | E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/w/ct7/T056/with spaces/w_DEV: POWERBALL, OZLOTTO.
+  | POWERBALL: DONE (to draw 1254)
+  | OZLOTTO: DONE (to draw 1584)
+  | E_68 study finished: every game done or left as it was.
+  exit code: 0
+  typed: ".../T056/with spaces/w_DEV/Backup.bat"
+
+  exit code: 0
+  CASE O1 PASS
+CASE O2: the old software's three approvals and its release
+  typed: ".../T056/with spaces/w_DEV/Make_Installable.bat" ALL INFRA DB
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_DEV/Make_Release.bat" ".../T056/with spaces/transfer"
+  | Release made: /tmp/w/ct7/T056/with spaces/transfer/RELEASE_3900X_20261231_112238.zip
+  exit code: 0
+  CASE O2 PASS
+CASE O3: the old release into two empty folders: each pauses for its settings and Python
+  typed: ".../T056/with spaces/transfer/unpacked_112238/RELEASE_3900X_20261231_112238/Install_Release.bat" ".../T056/with spaces/w_QA"
+
+  exit code: 6
+  typed: ".../T056/with spaces/transfer/unpacked_112238/RELEASE_3900X_20261231_112238/Install_Release.bat" ".../T056/with spaces/w_PROD"
+
+  exit code: 6
+  CASE O3 PASS
+DB CHECK PASS: 3 cases, every one as expected
+EXIT 0
+
+##### settings QA
+; Written by TASK_T053 for a scratch tree. The scratch trees and their backup folders:
+; [DEV] tree_root = /tmp/w/ct7/T056/with spaces/w_DEV
+; [DEV] backup_root = /tmp/w/ct7/T056/with spaces/backups/DEV
+; [QA] tree_root = /tmp/w/ct7/T056/with spaces/w_QA
+; [QA] backup_root = /tmp/w/ct7/T056/with spaces/backups/QA
+; [PROD] tree_root = /tmp/w/ct7/T056/with spaces/w_PROD
+; [PROD] backup_root = /tmp/w/ct7/T056/with spaces/backups/PROD
+[environment]
+role = QA
+backup_root = /tmp/w/ct7/T056/with spaces/backups/QA
+pc = 3900X
+workers = 2
+every path above lies under /tmp/w/ct7
+SETTINGS PASS
+EXIT 0
+
+##### settings PROD
+; Written by TASK_T053 for a scratch tree. The scratch trees and their backup folders:
+; [DEV] tree_root = /tmp/w/ct7/T056/with spaces/w_DEV
+; [DEV] backup_root = /tmp/w/ct7/T056/with spaces/backups/DEV
+; [QA] tree_root = /tmp/w/ct7/T056/with spaces/w_QA
+; [QA] backup_root = /tmp/w/ct7/T056/with spaces/backups/QA
+; [PROD] tree_root = /tmp/w/ct7/T056/with spaces/w_PROD
+; [PROD] backup_root = /tmp/w/ct7/T056/with spaces/backups/PROD
+[environment]
+role = PROD
+backup_root = /tmp/w/ct7/T056/with spaces/backups/PROD
+pc = 3900X
+workers = 2
+every path above lies under /tmp/w/ct7
+SETTINGS PASS
+EXIT 0
+
+##### environment QA
+CASE E_QA: the QA's own two environment scripts make its Python
+  typed: ".../T056/with spaces/w_QA/create_venv.bat"
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_QA/install_upgrade_dependencies_into_venv.bat"
+
+  exit code: 0
+  CASE E_QA PASS
+DB CHECK PASS: 1 cases, every one as expected
+EXIT 0
+
+##### environment PROD
+CASE E_PROD: the PROD's own two environment scripts make its Python
+  typed: ".../T056/with spaces/w_PROD/create_venv.bat"
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_PROD/install_upgrade_dependencies_into_venv.bat"
+
+  exit code: 0
+  CASE E_PROD PASS
+DB CHECK PASS: 1 cases, every one as expected
+EXIT 0
+
+##### today 
+CASE O4_QA: the QA of today: installed, invented results, its job, its backup
+  typed: ".../T056/with spaces/transfer/unpacked_112238/RELEASE_3900X_20261231_112238/Install_Release.bat" ".../T056/with spaces/w_QA"
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_QA/Run_Research.bat" --no-update
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/QA/QA_3900X_20261231_112247_after_job.zip
+  | E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the QA tree /tmp/w/ct7/T056/with spaces/w_QA: POWERBALL, OZLOTTO.
+  | POWERBALL: DONE (to draw 1254)
+  | OZLOTTO: DONE (to draw 1584)
+  | E_68 study finished: every game done or left as it was.
+  exit code: 0
+  CASE O4_QA PASS
+CASE O4_PROD: the PROD of today: installed, invented results, its job, its backup
+  typed: ".../T056/with spaces/transfer/unpacked_112238/RELEASE_3900X_20261231_112238/Install_Release.bat" ".../T056/with spaces/w_PROD"
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_PROD/Run_Research.bat" --no-update
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/PROD/PROD_3900X_20261231_112256_after_job.zip
+  | E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the PROD tree /tmp/w/ct7/T056/with spaces/w_PROD: POWERBALL, OZLOTTO.
+  | POWERBALL: DONE (to draw 1254)
+  | OZLOTTO: DONE (to draw 1584)
+  | E_68 study finished: every game done or left as it was.
+  exit code: 0
+  CASE O4_PROD PASS
+DB CHECK PASS: 2 cases, every one as expected
+EXIT 0
+
+##### pull 
+CASE A1: the new software takes the old one's place; the job makes everything again, once
+  SEEN: of the old folders these are left (with files that Git does not know): []
+  typed: ".../T056/with spaces/w_DEV/Run_Research.bat" --no-update
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/DEV/DEV_3900X_20261231_112305_after_job.zip
+  | E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/w/ct7/T056/with spaces/w_DEV: POWERBALL, OZLOTTO.
+  | POWERBALL: REFUSED (to draw 1254): E68_STUDY_POWERBALL_to_1254.txt exists with other bytes; it is kept and nothing is written
+  | OZLOTTO: REFUSED (to draw 1584): E68_STUDY_OZLOTTO_to_1584.txt exists with other bytes; it is kept and nothing is written
+  | E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/w/ct7/T056/with spaces/w_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+  | E_68 OZLOTTO: REFUSED; no reading this time (the reason is above and in /tmp/w/ct7/T056/with spaces/w_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+  | E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+  | WARNING: study E_68 did not end cleanly (exit code 3); its lines above say why.
+  exit code: 0
+  CASE A1 PASS
+CASE A2: the project's own proof, against the backup made before: SAME
+  typed: ".../T056/with spaces/w_DEV/.venv/Scripts/python.exe" -I -B ".../T056/with spaces/w_DEV/infrastructure/deploy/compare_science_with_backup.py" ".../T056/with spaces/backups/DEV/DEV_3900X_20261231_112234_on_demand.zip"
+  |   RESULTS_FILE: envelope.results_version and envelope.results_sha256 of forecasts and scores: may change from a version the game's version ledger records to the version on file now, never to another. Why: which version of the accepted results file the line was
+  |   MADE_LATER: envelope.target_result_on_file of forecasts: may change from false to true, never back, and only for a draw whose result is on file now. Why: whether the draw's result was on file when the forecast was made: a forecast made again for a draw whose
+  | RESULT: SAME: the methods, each one's establishment and retirement, and every forecast, score and OV-1 line of the tree are the same as in the backup, but for the allowed differences listed above.
+  exit code: 0
+  CASE A2 PASS
+CASE A3: the next job writes nothing; nor does the one after a change in infrastructure\shared
+  typed: ".../T056/with spaces/w_DEV/Run_Research.bat" --no-update
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/DEV/DEV_3900X_20261231_112310_after_job.zip
+  | E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/w/ct7/T056/with spaces/w_DEV: POWERBALL, OZLOTTO.
+  | POWERBALL: REFUSED (to draw 1254): E68_STUDY_POWERBALL_to_1254.txt exists with other bytes; it is kept and nothing is written
+  | OZLOTTO: REFUSED (to draw 1584): E68_STUDY_OZLOTTO_to_1584.txt exists with other bytes; it is kept and nothing is written
+  | E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/w/ct7/T056/with spaces/w_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+  | E_68 OZLOTTO: REFUSED; no reading this time (the reason is above and in /tmp/w/ct7/T056/with spaces/w_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+  | E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+  | WARNING: study E_68 did not end cleanly (exit code 3); its lines above say why.
+  exit code: 0
+  typed: ".../T056/with spaces/w_DEV/Run_Research.bat" --no-update
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/DEV/DEV_3900X_20261231_112316_after_job.zip
+  | E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/w/ct7/T056/with spaces/w_DEV: POWERBALL, OZLOTTO.
+  | POWERBALL: REFUSED (to draw 1254): E68_STUDY_POWERBALL_to_1254.txt exists with other bytes; it is kept and nothing is written
+  | OZLOTTO: REFUSED (to draw 1584): E68_STUDY_OZLOTTO_to_1584.txt exists with other bytes; it is kept and nothing is written
+  | E_68 POWERBALL: REFUSED; no reading this time (the reason is above and in /tmp/w/ct7/T056/with spaces/w_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+  | E_68 OZLOTTO: REFUSED; no reading this time (the reason is above and in /tmp/w/ct7/T056/with spaces/w_DEV/results/studies/E_068/E68_STUDY_LOG.txt).
+  | E_68 study finished: a game was refused or its continuity is uncertain; see above and the log.
+  | WARNING: study E_68 did not end cleanly (exit code 3); its lines above say why.
+  exit code: 0
+  CASE A3 PASS
+CASE A4: the approvals and two releases: one before DB is approved, one that carries it
+  typed: ".../T056/with spaces/w_DEV/Make_Installable.bat" ALL INFRA
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_DEV/Make_Release.bat" ".../T056/with spaces/transfer"
+  | Release made: /tmp/w/ct7/T056/with spaces/transfer/RELEASE_3900X_20261231_112319.zip
+  exit code: 0
+  typed: ".../T056/with spaces/w_DEV/Make_Installable.bat" DB
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_DEV/Make_Release.bat" ".../T056/with spaces/transfer"
+  | Release made: /tmp/w/ct7/T056/with spaces/transfer/RELEASE_3900X_20261231_112321.zip
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112321/RELEASE_3900X_20261231_112321/Install_Release.bat" --check
+
+  exit code: 0
+  CASE A4 PASS
+CASE A5: the study E_68 in DEV: its earlier reports moved aside, it goes on, with the same reports
+  typed: md "\tmp\w\ct7\T056\with spaces\w_DEV\results\studies\E_068_before_RAT_202"
+
+  exit code: 0
+  typed: move "\tmp\w\ct7\T056\with spaces\w_DEV\results\studies\E_068\E68_STUDY_POWERBALL_to_*.*" "\tmp\w\ct7\T056\with spaces\w_DEV\results\studies\E_068_before_RAT_202\"
+
+  exit code: 0
+  typed: move "\tmp\w\ct7\T056\with spaces\w_DEV\results\studies\E_068\E68_STUDY_OZLOTTO_to_*.*" "\tmp\w\ct7\T056\with spaces\w_DEV\results\studies\E_068_before_RAT_202\"
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_DEV/Run_Studies.bat"
+  | E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/w/ct7/T056/with spaces/w_DEV: POWERBALL, OZLOTTO.
+  | POWERBALL: DONE (to draw 1254)
+  | OZLOTTO: DONE (to draw 1584)
+  | E_68 study finished: every game done or left as it was.
+  exit code: 0
+  typed: ".../T056/with spaces/w_DEV/Run_Studies.bat"
+  | E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the DEV tree /tmp/w/ct7/T056/with spaces/w_DEV: POWERBALL, OZLOTTO.
+  | E_68 study finished: every game done or left as it was.
+  exit code: 0
+  CASE A5 PASS
+DB CHECK PASS: 5 cases, every one as expected
+EXIT 0
+
+##### receive /tmp/w/still
+CASE R1: PROD: an install meets a file held open by another program. It fails, the lock stays, no job runs; the same command, the lock taken away by hand, finishes it
+  typed: ".../T056/with spaces/transfer/unpacked_112321/RELEASE_3900X_20261231_112321/Install_Release.bat" ".../T056/with spaces/w_PROD"
+  | FAILED after a change: PermissionError: [Errno 13] The process cannot access the file because it is being used by another process: '/tmp/w/ct7/T056/with spaces/w_PROD/src/research/tree_lock.py'. THE TREE'S LOCK IS KEPT (/tmp/w/ct7/T056/with spaces/w_PROD/recor
+  exit code: 7
+  typed: ".../T056/with spaces/w_PROD/Run_Research.bat" --no-update
+  | Traceback (most recent call last):
+  |   File "/tmp/w/ct7/T056/with spaces/w_PROD/src/research_command.py", line 271, in <module>
+  |     sys.exit(run_command(sys.argv[1:]))
+  |              ~~~~~~~~~~~^^^^^^^^^^^^^^
+  |   File "/tmp/w/ct7/T056/with spaces/w_PROD/src/research_command.py", line 150, in run_command
+  |     from research.settings import SettingsRefused
+  | ModuleNotFoundError: No module named 'research.settings'
+  exit code: 1
+  typed: ".../T056/with spaces/transfer/unpacked_112321/RELEASE_3900X_20261231_112321/Install_Release.bat" ".../T056/with spaces/w_PROD"
+  | Now the tree's own research job (results updater left out: --no-update), under the lock held. At its end it makes a backup of its own, which takes about as long as the one above, and shows nothing until that is made:
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/PROD/PROD_3900X_20261231_112333_after_job.zip
+  exit code: 0
+  CASE R1 PASS
+CASE R2: PROD's own job after it, the study's earlier reports moved aside first: nothing is made again; its backup holds the two folders
+  typed: md "\tmp\w\ct7\T056\with spaces\w_PROD\results\studies\E_068_before_RAT_202"
+
+  exit code: 0
+  typed: move "\tmp\w\ct7\T056\with spaces\w_PROD\results\studies\E_068\E68_STUDY_POWERBALL_to_*.*" "\tmp\w\ct7\T056\with spaces\w_PROD\results\studies\E_068_before_RAT_202\"
+
+  exit code: 0
+  typed: move "\tmp\w\ct7\T056\with spaces\w_PROD\results\studies\E_068\E68_STUDY_OZLOTTO_to_*.*" "\tmp\w\ct7\T056\with spaces\w_PROD\results\studies\E_068_before_RAT_202\"
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_PROD/Run_Studies.bat"
+  | E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the PROD tree /tmp/w/ct7/T056/with spaces/w_PROD: POWERBALL, OZLOTTO.
+  | POWERBALL: DONE (to draw 1254)
+  | OZLOTTO: DONE (to draw 1584)
+  | E_68 study finished: every game done or left as it was.
+  exit code: 0
+  typed: ".../T056/with spaces/w_PROD/Run_Research.bat" --no-update
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip
+  | E_68 study (E68_RING_TOTAL_PHASE_STUDY_V1) in the PROD tree /tmp/w/ct7/T056/with spaces/w_PROD: POWERBALL, OZLOTTO.
+  | E_68 study finished: every game done or left as it was.
+  exit code: 0
+  CASE R2 PASS
+CASE R3: QA, still old: today's copier refuses the new backup's software; the plan of a release without DB says that DB may not start
+  typed: ".../T056/with spaces/transfer/unpacked_112238/RELEASE_3900X_20261231_112238/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software
+  | REFUSED: the backup cannot be the source of this copy: its software: the launchers differ from the record. Nothing was changed. Use another backup.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112238/RELEASE_3900X_20261231_112238/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" both
+  | REFUSED: the backup cannot be the source of this copy: its software: the launchers differ from the record. Nothing was changed. Use another backup.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112238/RELEASE_3900X_20261231_112238/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --older
+  | REFUSED: the backup cannot be the source of this copy: its software: the launchers differ from the record. Nothing was changed. Use another backup.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112319/RELEASE_3900X_20261231_112319/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+
+  exit code: 0
+  CASE R3 PASS
+CASE R4: helper 2a (a stand-in) brings the new release into the QA
+  typed: ".../T056/with spaces/helpers/2a_Update_QA_3900X.bat"
+  | Now the tree's own research job (results updater left out: --no-update), under the lock held. At its end it makes a backup of its own, which takes about as long as the one above, and shows nothing until that is made:
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/QA/QA_3900X_20261231_112351_after_job.zip
+  | DONE:
+  exit code: 0
+  typed: ".../T056/with spaces/w_QA/DB/DB_BUILD.bat" BOTH
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_QA/Backup.bat"
+
+  exit code: 0
+  CASE R4 PASS
+CASE R5: the new QA: today's installer, today's copier and an old backup are refused
+  typed: ".../T056/with spaces/transfer/unpacked_112238/RELEASE_3900X_20261231_112238/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | REFUSED: the tree last applied RELEASE_3900X_20261231_112321, and RELEASE_3900X_20261231_112238 is older. Nothing was changed. If you mean it, run the same command again with --older.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112238/RELEASE_3900X_20261231_112238/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" data
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA cannot run its own job afterwards: THE INSTALLED SOFTWARE DIFFERS FROM ITS RECORD (/tmp/w/ct7/T056/with spaces/w_QA/records/INSTALLED.json): the launchers differ from the record. Nothing has been changed. Put it right 
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112321/RELEASE_3900X_20261231_112321/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112256_after_job.zip" ".../T056/with spaces/w_QA" both
+  | REFUSED: the tree last applied RELEASE_3900X_20261231_112321, and RELEASE_3900X_20261231_112238 is older. Nothing was changed. If you mean it, run the same command again with --older.
+  exit code: 2
+  CASE R5 PASS
+CASE R6: with --older the old backup takes the QA back whole; the new release brings it forward
+  typed: ".../T056/with spaces/transfer/unpacked_112321/RELEASE_3900X_20261231_112321/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112256_after_job.zip" ".../T056/with spaces/w_QA" both --older
+  |   NOTE: this backup is from before the folder infrastructure (RAT-202) and brings none: infrastructure\shared and infrastructure\backup are taken away from this tree, with every file in them. The software of the backup does without them.
+  | Now the tree's own research job (results updater left out: --no-update), under the lock held. At its end it makes a backup of its own, which takes about as long as the one above, and shows nothing until that is made:
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/QA/QA_3900X_20261231_112401_after_job.zip
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112321/RELEASE_3900X_20261231_112321/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | Now the tree's own research job (results updater left out: --no-update), under the lock held. At its end it makes a backup of its own, which takes about as long as the one above, and shows nothing until that is made:
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/QA/QA_3900X_20261231_112411_after_job.zip
+  exit code: 0
+  CASE R6 PASS
+CASE R7: helper 3 (a stand-in): PROD's software and data into the QA
+  typed: ".../T056/with spaces/helpers/3_QA_Copy_From_PROD_SOFTWARE_AND_DATA_3900X.bat"
+  | Now the tree's own research job (results updater left out: --no-update), under the lock held. At its end it makes a backup of its own, which takes about as long as the one above, and shows nothing until that is made:
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/QA/QA_3900X_20261231_112420_after_job.zip
+  | DONE:
+  exit code: 0
+  CASE R7 PASS
+CASE R8: helper 4 (a stand-in): PROD's data into DEV
+  typed: ".../T056/with spaces/helpers/4_DEV_Copy_From_PROD_DATA_3900X.bat"
+  | Now the tree's own research job (results updater left out: --no-update), under the lock held. At its end it makes a backup of its own, which takes about as long as the one above, and shows nothing until that is made:
+  | WARNING W3: POWERBALL: E_001/FULL_HISTORY_RAW_COUNTS_V1: its start differs from the last record (the record: counted from draw 1255, a start draw of 1254; the file now: a start draw of 1591). It is not put back: the files as they now stand govern. If that is n
+  | WARNING W3: POWERBALL: E_002/RECUR_MEAN_ALL_V1: its start differs from the last record (the record: counted from draw 1255, a start draw of 1254; the file now: a start draw of 1591). It is not put back: the files as they now stand govern. If that is not what y
+  | WARNING W3: POWERBALL: E_002/RECUR_MEAN_LAST8_V1: its start differs from the last record (the record: counted from draw 1255, a start draw of 1254; the file now: a start draw of 1591). It is not put back: the files as they now stand govern. If that is not what
+  | WARNING W3: POWERBALL: E_002/RECUR_MEDIAN_ALL_V1: its start differs from the last record (the record: counted from draw 1255, a start draw of 1254; the file now: a start draw of 1591). It is not put back: the files as they now stand govern. If that is not what
+  | WARNING W3: OZLOTTO: E_001/FULL_HISTORY_RAW_COUNTS_V1: its start differs from the last record (the record: counted from draw 1585, a start draw of 1584; the file now: a start draw of 1708). It is not put back: the files as they now stand govern. If that is not
+  | WARNING W3: OZLOTTO: E_002/RECUR_MEAN_ALL_V1: its start differs from the last record (the record: counted from draw 1585, a start draw of 1584; the file now: a start draw of 1708). It is not put back: the files as they now stand govern. If that is not what you
+  | WARNING W3: OZLOTTO: E_002/RECUR_MEAN_LAST8_V1: its start differs from the last record (the record: counted from draw 1585, a start draw of 1584; the file now: a start draw of 1708). It is not put back: the files as they now stand govern. If that is not what y
+  | WARNING W3: OZLOTTO: E_002/RECUR_MEDIAN_ALL_V1: its start differs from the last record (the record: counted from draw 1585, a start draw of 1584; the file now: a start draw of 1708). It is not put back: the files as they now stand govern. If that is not what y
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/DEV/DEV_3900X_20261231_112430_after_job.zip
+  | WARNING (said again): W3: POWERBALL: E_001/FULL_HISTORY_RAW_COUNTS_V1: its start differs from the last record (the record: counted from draw 1255, a start draw of 1254; the file now: a start draw of 1591). It is not put back: the files as they now stand govern
+  | WARNING (said again): W3: POWERBALL: E_002/RECUR_MEAN_ALL_V1: its start differs from the last record (the record: counted from draw 1255, a start draw of 1254; the file now: a start draw of 1591). It is not put back: the files as they now stand govern. If that
+  | WARNING (said again): W3: POWERBALL: E_002/RECUR_MEAN_LAST8_V1: its start differs from the last record (the record: counted from draw 1255, a start draw of 1254; the file now: a start draw of 1591). It is not put back: the files as they now stand govern. If th
+  | WARNING (said again): W3: POWERBALL: E_002/RECUR_MEDIAN_ALL_V1: its start differs from the last record (the record: counted from draw 1255, a start draw of 1254; the file now: a start draw of 1591). It is not put back: the files as they now stand govern. If th
+  | WARNING (said again): W3: OZLOTTO: E_001/FULL_HISTORY_RAW_COUNTS_V1: its start differs from the last record (the record: counted from draw 1585, a start draw of 1584; the file now: a start draw of 1708). It is not put back: the files as they now stand govern. 
+  | WARNING (said again): W3: OZLOTTO: E_002/RECUR_MEAN_ALL_V1: its start differs from the last record (the record: counted from draw 1585, a start draw of 1584; the file now: a start draw of 1708). It is not put back: the files as they now stand govern. If that i
+  | WARNING (said again): W3: OZLOTTO: E_002/RECUR_MEAN_LAST8_V1: its start differs from the last record (the record: counted from draw 1585, a start draw of 1584; the file now: a start draw of 1708). It is not put back: the files as they now stand govern. If that
+  | WARNING (said again): W3: OZLOTTO: E_002/RECUR_MEDIAN_ALL_V1: its start differs from the last record (the record: counted from draw 1585, a start draw of 1584; the file now: a start draw of 1708). It is not put back: the files as they now stand govern. If that
+  | DONE:
+  exit code: 0
+  CASE R8 PASS
+CASE R9: an empty folder: the new release pauses, with nothing of infrastructure in it yet
+  typed: ".../T056/with spaces/transfer/unpacked_112321/RELEASE_3900X_20261231_112321/Install_Release.bat" ".../T056/with spaces/fresh_QA"
+
+  exit code: 6
+  CASE R9 PASS
+CASE R10: the study AV in the PROD, on its own invented histories (about a minute)
+  typed: ".../T056/with spaces/w_PROD/DB/AV/AV_RUN.bat" INVENTED
+  |   made: AV_POWERBALL_INVENTED_1_20261231_112431962.sqlite (91 MB); every check passed
+  |   made: AV_OZLOTTO_INVENTED_1_20261231_112506343.sqlite (60 MB); every check passed
+  |   made: AV_REPORT_INVENTED.html, and in short AV_REPORT_INVENTED.txt (000 00:00:06.243). Open /tmp/w/ct7/T056/with spaces/w_PROD/DB/AV_REPORT_INVENTED.html in your browser.
+  exit code: 0
+  CASE R10 PASS
+DB CHECK PASS: 10 cases, every one as expected
+EXIT 0
+
+##### links 
+CASE L0: a later release, in which a method, the reporting part and the updater are changed
+  typed: ".../T056/with spaces/w_DEV/Make_Installable.bat" ALL INFRA
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_DEV/Make_Release.bat" ".../T056/with spaces/transfer"
+  | Release made: /tmp/w/ct7/T056/with spaces/transfer/RELEASE_3900X_20261231_112534.zip
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+
+  exit code: 0
+  CASE L0 PASS
+CASE L1: src lies elsewhere, a junction in its place, a file of another's in it
+  typed: mklink /J ".../T056/with spaces/w_QA/src" ".../T056/with spaces/elsewhere/src"
+
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  CASE L1 PASS
+CASE L2: infrastructure lies elsewhere, a junction in its place, a file of another's in it
+  typed: mklink /J ".../T056/with spaces/w_QA/infrastructure" ".../T056/with spaces/elsewhere/infrastructure"
+
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  CASE L2 PASS
+CASE L3: infrastructure/shared lies elsewhere, a junction in its place, a file of another's in it
+  typed: mklink /J ".../T056/with spaces/w_QA/infrastructure/shared" ".../T056/with spaces/elsewhere/infrastructure shared"
+
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure/shared is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure/shared is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure/shared is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure/shared is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  CASE L3 PASS
+CASE L4: infrastructure/backup lies elsewhere, a junction in its place, a file of another's in it
+  typed: mklink /J ".../T056/with spaces/w_QA/infrastructure/backup" ".../T056/with spaces/elsewhere/infrastructure backup"
+
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure/backup is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure/backup is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure/backup is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure/backup is a link or a junction to another place, not a real folder of this tree. Nothing was written or deleted. Remove the link (never what it points to) and run the command again.
+  exit code: 2
+  CASE L4 PASS
+CASE L5: src/reporting lies elsewhere, a junction in its place, a file of another's in it
+  typed: mklink /J ".../T056/with spaces/w_QA/src/reporting" ".../T056/with spaces/elsewhere/src reporting"
+
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/reporting is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/reporting is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/reporting is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/reporting is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  CASE L5 PASS
+CASE L6: src/updater lies elsewhere, a junction in its place, a file of another's in it
+  typed: mklink /J ".../T056/with spaces/w_QA/src/updater" ".../T056/with spaces/elsewhere/src updater"
+
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/updater is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/updater is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/updater is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/updater is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  CASE L6 PASS
+CASE L7: src/methods lies elsewhere, a junction in its place, a file of another's in it
+  typed: mklink /J ".../T056/with spaces/w_QA/src/methods" ".../T056/with spaces/elsewhere/src methods"
+
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/methods is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/methods is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/methods is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/methods is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  CASE L7 PASS
+CASE L8: src/methods/E_001 lies elsewhere, a junction in its place, a file of another's in it
+  typed: mklink /J ".../T056/with spaces/w_QA/src/methods/E_001" ".../T056/with spaces/elsewhere/src methods E_001"
+
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/methods/E_001 is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/methods/E_001 is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/methods/E_001 is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/src/methods/E_001 is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  CASE L8 PASS
+CASE L9: infrastructure/shared/of_his_own lies elsewhere, a junction in its place, a file of another's in it
+  typed: mklink /J ".../T056/with spaces/w_QA/infrastructure/shared/of_his_own" ".../T056/with spaces/elsewhere/infrastructure shared of_his_own"
+
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure/shared/of_his_own is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure/shared/of_his_own is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure/shared/of_his_own is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure/shared/of_his_own is a link or a junction to another place, not a folder of its own. Remove the link (never what it points to). Nothing was changed.
+  exit code: 2
+  CASE L9 PASS
+CASE L10: a file where infrastructure must be
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure is not a real folder of this tree (it is a file, or its real place is /tmp/w/ct7/T056/with spaces/w_QA/infrastructure). Nothing was written or deleted. Put it right by hand and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure is not a real folder of this tree (it is a file, or its real place is /tmp/w/ct7/T056/with spaces/w_QA/infrastructure). Nothing was written or deleted. Put it right by hand and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --show
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure is not a real folder of this tree (it is a file, or its real place is /tmp/w/ct7/T056/with spaces/w_QA/infrastructure). Nothing was written or deleted. Put it right by hand and run the command again.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software
+  | REFUSED: /tmp/w/ct7/T056/with spaces/w_QA/infrastructure is not a real folder of this tree (it is a file, or its real place is /tmp/w/ct7/T056/with spaces/w_QA/infrastructure). Nothing was written or deleted. Put it right by hand and run the command again.
+  exit code: 2
+  CASE L10 PASS
+CASE L11: a folder that may not be listed: refused by name, never taken for empty
+  typed: icacls ".../T056/with spaces/w_QA/infrastructure/backup" /deny "*S-1-1-0:(RD)"
+
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA" --show
+  | REFUSED: [Errno 13] Access is denied: '/tmp/w/ct7/T056/with spaces/w_QA/infrastructure/backup'. Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | REFUSED: [Errno 13] Access is denied: '/tmp/w/ct7/T056/with spaces/w_QA/infrastructure/backup'. Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --show
+  | REFUSED: [Errno 13] Access is denied: '/tmp/w/ct7/T056/with spaces/w_QA/infrastructure/backup'. Nothing was changed.
+  exit code: 2
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software
+  | REFUSED: [Errno 13] Access is denied: '/tmp/w/ct7/T056/with spaces/w_QA/infrastructure/backup'. Nothing was changed.
+  exit code: 2
+  typed: icacls ".../T056/with spaces/w_QA/infrastructure/backup" /remove:d "*S-1-1-0"
+
+  exit code: 0
+  CASE L11 PASS
+CASE L12: a fact, and no verdict: what an ordinary backup does at a junction in DB, where the owner may well have one
+  typed: mklink /J ".../T056/with spaces/w_QA/DB/his" ".../T056/with spaces/elsewhere/a folder of his"
+
+  exit code: 0
+  typed: ".../T056/with spaces/w_QA/Backup.bat"
+
+  exit code: 0
+  SEEN: the backup does not hold the file that lies behind the junction
+  CASE L12 PASS
+CASE L13: every folder in its place again: the same two commands do their work
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | Now the tree's own research job (results updater left out: --no-update), under the lock held. At its end it makes a backup of its own, which takes about as long as the one above, and shows nothing until that is made:
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/QA/QA_3900X_20261231_112610_after_job.zip
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Copy_From_Backup.bat" ".../T056/with spaces/backups/PROD/PROD_3900X_20261231_112339_after_job.zip" ".../T056/with spaces/w_QA" software --older
+  | Now the tree's own research job (results updater left out: --no-update), under the lock held. At its end it makes a backup of its own, which takes about as long as the one above, and shows nothing until that is made:
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/QA/QA_3900X_20261231_112619_after_job.zip
+  exit code: 0
+  typed: ".../T056/with spaces/transfer/unpacked_112534/RELEASE_3900X_20261231_112534/Install_Release.bat" ".../T056/with spaces/w_QA"
+  | Now the tree's own research job (results updater left out: --no-update), under the lock held. At its end it makes a backup of its own, which takes about as long as the one above, and shows nothing until that is made:
+  | Backup made: /tmp/w/ct7/T056/with spaces/backups/QA/QA_3900X_20261231_112627_after_job.zip
+  exit code: 0
+  CASE L13 PASS
+DB CHECK PASS: 14 cases, every one as expected
+EXIT 0
