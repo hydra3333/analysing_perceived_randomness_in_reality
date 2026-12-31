@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 31 December 2026, 12:00 (entries 1116 to 1609: seven families released on 14 December; E_73 and
+**Last updated:** 31 December 2026, 13:49 (entries 1116 to 1610: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -110,14 +110,12 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   1600), and THE ONE PAPER, read by the reviewer (a conditional pass, met; entry 1602) and APPROVED BY YOU (RAT-202,
   entry 1603), is `exchange/Claude_Infrastructure_And_Research_Plan_v0_2_20261230.md`; IT IS NOW WRITTEN INTO DEV'S
   CODE ON `main` (`e13fd2d4`, entry 1604), READ BY THE REVIEWER (a conditional pass) AND CORRECTED (`948be8ae`, entry
-  1606) AND ONCE MORE (`f4318bbf`, entry 1607); HE NOW READS THAT, TASK_T056 AND STEP SHEET 1
-  (`exchange/Claude_RAT202_Step_Sheet_1_Pull_And_Rehearsal_20261231.txt`); YOURS: ratify the runner's rulebook v0.14
-  (`exchange/Claude_Runner_Rulebook_v0_14_Candidate_20261231.md`, found fit by him), and say yes to moving E_68's earlier
-  reports aside once in each tree; NO PULL OF DEV MEANWHILE (the design: entry 1589,
+  1606 to 1609), AND HE HAS PASSED IT (entry 1610); YOURS: your go for parts A to C of step sheet 1, then another for its
+  part D, the rehearsal (`exchange/Claude_RAT202_Step_Sheet_1_Pull_And_Rehearsal_20261231.txt`); NO PULL OF DEV, AND NO
+  HELPER 1, BEFORE THAT GO (the design: entry 1589,
   `exchange/Claude_R064_Short_Design_v0_2_20261230.md`); then PCF's design note; then R-058. The incoming leads are settled (entries 1486 to
-  1489 and 1503; the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.13 (RAT-198 and RAT-199, entries 1485
-  and 1487): a task may copy DEV's databases into scratch by reading instead of building them again; pull to put it in
-  force. Then QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the
+  1489 and 1503; the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.14 (RAT-203, entry 1610); the pull puts it
+  in force on your PC. Then QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the
   reviewer to read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;** where each slice stands is in section 5 of
   `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`. You were told before slice 6's installer commit: once it is
   pulled, `Make_Release.bat` refuses until `Make_Installable.bat INFRA` is run again, and running that approves the
@@ -461,4 +459,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1610; RAT-203; task T056. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1611; RAT-204; task T056. The decision log's last entry is the authority.

@@ -34996,3 +34996,20 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** the reviewer's short look; the owner's three words; the rulebook onto `main`; then the go for step sheet
   1. **STILL HELD: no pull, no helper 1.**
 - Next numbers: EX_334 (Claude's); entry 1610; RAT-203; task T056.
+
+## 1610. RAT-203: RULEBOOK v0.14, THE CODING PRACTICES ITEM AND E_68'S STEP RATIFIED (31 December 2026)
+
+- **THE REVIEWER,** relayed by the owner at 13:49: "PASS. All outstanding findings are satisfactorily addressed." E1,
+  T1 and T2 closed; step sheet 1 r1 and the manual's 6.3 accepted; the coding practices item r2 recommended. He lifts
+  his technical hold on DEV's pull once the rulebook is on `main` and the owner gives his GO; part D is authorised
+  separately; no helper 1. A static review: native Windows is still to be shown.
+- **THE OWNER:** "YES if it aligns with reviewer recommendation then I ratify rulebook v0.14 and the coding practices
+  item (r2), and accept the E_68 change with its old reports moved aside once in each tree". It aligns with it, on
+  each of the three.
+- **RAT-203, in force:** (1) the runner's rulebook v0.14, the candidate r2 with its status words alone changed, in
+  `CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md`; (2) the item in section 6 of `doc/CODING_PRACTICES_v0_1.md`, the
+  reviewer's words whole; (3) the change of E_68's program accepted as not scientific, and its earlier reports moved
+  aside, kept, once in each tree.
+- **NOT GIVEN BY THESE WORDS:** the go for step sheet 1. Parts A to C (the look, DEV's backup, the pull) need one, and
+  part D (TASK_T056) another. Until then no pull; no helper 1 until the release.
+- Next numbers: EX_334 (Claude's); entry 1611; RAT-204; task T056.

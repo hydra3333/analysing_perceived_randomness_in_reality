@@ -4,6 +4,8 @@
 specification v0.6 and the deployment design v0.12. It is a one-page checklist, checked by eye. It adds no tool and no
 approval step: every code package says "coding practices met" or lists its exceptions with reasons, and the reviewer
 checks code against it in its ordinary review.
+**One item added** to section 6 on 31 December 2026, owner-ratified that day (RAT-203, decision log entry 1610); the file
+keeps its name.
 **Applies to:** all new code from build step 2 on, and the light tidy-up of the existing method files (section 6).
 **Source:** the project owner's words in the Claude chat of 22 November 2026 (13:26 and 13:33), set out as a list by
 Claude. Items marked (Claude) were added by Claude at his invitation; the owner may strike them.
@@ -54,6 +56,11 @@ Claude. Items marked (Claude) were added by Claude at his invitation; the owner 
 
 - No commented-out code and no leftovers.
 - Each test is named for the rule it proves, and each rule has a test with a planted fault.
+- **Before changing, moving or renaming files, ask which records depend on their contents, names or locations, directly
+  or through a group fingerprint.** Say in the plan what changes, what it costs and what the owner must do. Where
+  existing records can affect a later run, try the new software with records made by the old software. Follow the
+  affected work through to the end, including any studies and other steps after the job. Check the expected results and
+  investigate unexpected warnings or missing output even if the exit code is 0. (RAT-203)
 - **The light tidy-up of the existing method files (owner, 22 November 2026):** after build step 1 is proved and before
   anything is installed into QA or PROD, each existing method file is given its header and dependency list, and
   comments where they are plainly missing. No calculation changes; the equivalence check of step 1 is run again to

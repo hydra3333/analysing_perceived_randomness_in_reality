@@ -1,6 +1,6 @@
 RAT-202, INFRASTRUCTURE APART FROM RESEARCH. STEP SHEET 1: A LOOK, DEV'S BACKUP, THE PULL, AND THE REHEARSAL.
-31 December 2026, r1. NOTHING HERE IS TO RUN YET. It needs, in this order: ChatGPT's reading of the last small corrections;
-your word on the runner's rulebook v0.14, which I then put on main; and your go for parts A to C, then for part D.
+31 December 2026, r2. ChatGPT has passed it, and the rulebook v0.14 is ratified and on main (entry 1610).
+IT STILL NEEDS YOUR GO: one for parts A to C, and another for part D.
 
 Each command stands at the left edge. Type them one at a time. IF ANYTHING SAYS OTHER THAN WRITTEN HERE: do no more, and
 send me what it said.
