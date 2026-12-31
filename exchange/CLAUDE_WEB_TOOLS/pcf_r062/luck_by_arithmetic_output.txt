@@ -1,0 +1,12 @@
+Powerball: the chances add up to 1.000000000000
+  hits    a draw 1.4000; in 200 draws  280.0, give or take 13.6
+  points  a draw 0.5944; in 200 draws  118.9, give or take 11.7
+  points for Divisions 1 to 9: 18 8 7 6 5 4 3 2 1
+  draws in 200 that win something: 86.3; by division: 1: 0.000, 3: 0.006, 5: 0.236, 6: 3.410, 8: 21.314, 9: 61.384
+  divisions that cannot come: 2, 4, 7
+Oz Lotto: the chances add up to 1.000000000000
+  hits    a draw 1.0426; in 200 draws  208.5, give or take 12.4
+  points  a draw 0.0259; in 200 draws    5.2, give or take 2.8
+  points for Divisions 1 to 7: 14 6 5 4 3 2 1
+  draws in 200 that win something: 4.0; by division: 1: 0.000, 2: 0.000, 3: 0.001, 4: 0.008, 5: 0.044, 6: 1.100, 7: 2.821
+  divisions that cannot come: none

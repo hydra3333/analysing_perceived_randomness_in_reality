@@ -1603,6 +1603,14 @@ only on his word or with something new. R-050 is apart. Status: PARKED.
 
 ## R-062  Probabilistic Capture Fields (PCF): seven particles, each caught by a number's field (his, 29 December 2026)
 
+**RESUMED (the owner, 1 January 2027, 00:39, entry 1630): STEP 1 IS UNDER WAY.** "Yes PCF now please ... have a few
+turnsto establish the current baseline and requirements etc and ensure we have a known doc of set of docs with out
+complete up to date stuff (overarching design, requirements, reporting processes and requirements, pending
+investigations/actions, etc and whatever else you think needs to be recorded properly and commonly known)." **What
+stands is now in two living documents:** `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md` (v0.1,
+drafts; joint turn 18 asks the reviewer to read them). This item keeps his words. Waiting for him, after the reviewer's
+answer: D-1 to D-6 of the open items.
+
 **TO READ WHEN IT RESUMES (31 December 2026, the reviewer's papers, entry 1619):**
 `exchange/ChatGPT_R062_PCF_Windows_Acceleration_Discussion_20261231.md`, which records your agreement that the small trial
 on your PC measures both size and speed, with a GO of its own (whether any part is compiled stays open); and
@@ -1973,7 +1981,7 @@ THIS run; with several workers only the main program speaks. Simple arithmetic, 
 Start=MOST_RECENT Vector=OWN Circle=OUTER Radius=60%`. **Claude's first thought on the unit, for the design:** one
 draw of one game and weighting, all its settings, is a piece of even size, so the ETA is fair (settings differ up to
 twentyfold in time), and catching up is the same piece fewer times; the loops inside it can still name their settings.
-**When:** after R-064. Status: OPEN, PAUSED.
+**When:** now, by the seven steps above; each run needs its own GO. Status: OPEN, step 1 under way (entry 1630).
 
 ## R-063  The one lottery: seven numbers drawn by closeness to a path (the two AIs' form of the capture idea)
 

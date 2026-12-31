@@ -1,0 +1,18 @@
+
+POWERBALL: 106 rules, 200 targets, 3000 fair histories, 999 fresh sets of draws for each
+  one rule by luck: 280.0 hits, give or take 13.6
+  best hits    the histories' own best: 311.8 on average; by the short way: 311.9
+    chance at or below    0.01   0.05   0.10   0.25   0.50   0.75   0.90
+    of the histories     0.007  0.042  0.080  0.225  0.473  0.729  0.882   (give or take 0.004 at .05)
+  best points  the histories' own best: 147.2 on average; by the short way: 147.2
+    chance at or below    0.01   0.05   0.10   0.25   0.50   0.75   0.90
+    of the histories     0.009  0.042  0.085  0.223  0.465  0.704  0.882   (give or take 0.004 at .05)
+
+OZLOTTO: 141 rules, 200 targets, 3000 fair histories, 999 fresh sets of draws for each
+  one rule by luck: 208.5 hits, give or take 12.4
+  best hits    the histories' own best: 239.5 on average; by the short way: 239.5
+    chance at or below    0.01   0.05   0.10   0.25   0.50   0.75   0.90
+    of the histories     0.011  0.042  0.090  0.222  0.456  0.717  0.872   (give or take 0.004 at .05)
+  best points  the histories' own best: 9.5 on average; by the short way: 9.5
+    chance at or below    0.01   0.05   0.10   0.25   0.50   0.75   0.90
+    of the histories     0.007  0.042  0.050  0.222  0.445  0.630  0.630   (give or take 0.004 at .05)

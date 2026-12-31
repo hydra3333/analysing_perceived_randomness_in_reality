@@ -1,0 +1,14 @@
+POWERBALL: 120 fair histories; 138 settings, weighting ON; hits of the TOP over 200 targets
+  the best of the 138: 314.3 on average in the histories themselves; by the short way 314.2
+    chance at or below    0.01   0.05   0.10   0.25   0.50   0.75   0.90
+    of the histories     0.017  0.050  0.067  0.233  0.492  0.758  0.875   (give or take 0.020 at .05, 0.046 at .50)
+  the average of the 138: 279.9 on average in the histories themselves; by the short way usual spread 2.76, theirs 2.82
+    chance at or below    0.01   0.05   0.10   0.25   0.50   0.75   0.90
+    of the histories     0.025  0.050  0.083  0.250  0.483  0.717  0.875   (give or take 0.020 at .05, 0.046 at .50)
+OZLOTTO: 120 fair histories; 138 settings, weighting ON; hits of the TOP over 200 targets
+  the best of the 138: 240.5 on average in the histories themselves; by the short way 239.6
+    chance at or below    0.01   0.05   0.10   0.25   0.50   0.75   0.90
+    of the histories     0.017  0.050  0.092  0.267  0.533  0.817  0.917   (give or take 0.020 at .05, 0.046 at .50)
+  the average of the 138: 209.1 on average in the histories themselves; by the short way usual spread 2.88, theirs 2.57
+    chance at or below    0.01   0.05   0.10   0.25   0.50   0.75   0.90
+    of the histories     0.008  0.033  0.108  0.275  0.592  0.850  0.933   (give or take 0.020 at .05, 0.046 at .50)

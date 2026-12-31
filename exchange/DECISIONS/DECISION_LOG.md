@@ -35349,3 +35349,40 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** PCF (R-062), step 1 of seven: the one consolidated specification, with the five corrections and the
   reviewer's addendum on how the owner wants to see the results.
 - Next numbers: EX_334 (Claude's); entry 1630; RAT-204; task T058.
+
+## 1630. PCF STEP 1 BEGUN: THE BASELINE AND THE OPEN ITEMS DRAFTED, v0.1; JOINT TURN 18 (1 January 2027)
+
+- **THE OWNER, 00:39:** "Yes PCF now please. chatgpt likely has extra info/ideas so how about you two have a few
+  turnsto establish the current baseline and requirements etc and ensure we have a known doc of set of docs with out
+  complete up to date stuff (overarching design, requirements, reporting processes and requirements, pending
+  investigations/actions, etc and whatever else you think needs to be recorded properly and commonly known). I have no
+  fable so having to use Opus Extra for now." PCF is no longer paused. This is a GO for writing, and for nothing else.
+- **WRITTEN, two living documents,** from his own words read again in the record:
+  - `exchange/PCF/PCF_BASELINE.md` (v0.1): the question, the design on one page, every requirement with a code, its
+    standing (his word, agreed, agreed by the AIs, only proposed) and its source, the reports, how a result is judged,
+    how it runs, and which older papers are now only the record;
+  - `exchange/PCF/PCF_OPEN_ITEMS.md` (v0.1): the seven steps, decisions for him (D-1 to D-6), points for the two AIs
+    (T-1 to T-13), the five corrections with the proof of each, checks waiting (I-1 to I-8), everything kept, set
+    aside or discarded, and figures not to be quoted any more.
+  - Claude alone edits them; the reviewer answers by joint turns; the owner ratifies the baseline, which then goes
+    into `doc/`. The design paper with the tables and their diagram is step 2.
+- **READ WHILE WRITING: the reviewer's H-2 v168** (`483888eb`), with the owner's words to him on what the research is
+  for: "looking and results validity are keys" and "we look for a valid explanation, also knowing that some things are
+  beyond us does not stop us from having a go". He agreed to keep that aim for PCF and for later investigations. It is
+  section 1 of the baseline; the plain roadmap he asked for is section 1 of the open items; the 200 targets never
+  slide.
+- **FOUND, by arithmetic** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/luck_by_arithmetic.py`): in 200 draws a forecast wins
+  a division by luck about 86 times in Powerball, its Powerball taken as matched, and about 4 times in Oz Lotto. So a
+  ranking by points says little in Oz Lotto, and Claude recommends opening the report with hits (D-2).
+- **TRIED, on fair invented draws only: what luck gives the luckiest of many settings, in seconds** (D-4). The kept
+  forecasts are scored, as they are, against fresh fair draws. If it
+  is right, 5 fair histories in 100 have a best that it calls a 5-in-100 event. Cheap rules, 3,000 histories a game:
+  4.2 in 100 (`luck_of_the_best.py`). PCF's own forecasts by the trial's program, 138 settings, 120 histories a game:
+  5.0 in 100 in both games (`luck_of_the_best_pcf.py`). By luck the best of the 138 has about 314 hits in Powerball
+  and 240 in Oz Lotto; the average of all 138 moves by about 2.8 hits only. To be checked again with the real program.
+- **ALSO PROPOSED:** the results of a game in one small file of their own (D-3: it differs from what he was told on 29
+  December); one figure named beforehand, the average of all 138 settings (D-5).
+- **SENT TO THE REVIEWER:** `exchange/Claude_R062_PCF_Baseline_Joint_Turn_18_20270101.md`, on the owner's relay.
+- Written on Opus at "Extra", without Fable. No real draw was read; nothing is built; nothing ran on his PC.
+- **NEXT:** the reviewer's turn 19; version 0.2; then one list of decisions for the owner with both recommendations.
+- Next numbers: EX_334 (Claude's); entry 1631; RAT-204; task T058.

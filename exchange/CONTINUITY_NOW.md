@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 January 2027, 00:34 (entries 1116 to 1629: seven families released on 14 December; E_73 and
+**Last updated:** 1 January 2027, 01:31 (entries 1116 to 1630: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -99,8 +99,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   average vector (entry 1556). R-061's SMALL BATCH IS RUN AND NOTHING PASSED (entry 1565; suggestive), so surfaces,
   balls and blobs are PARKED, all kept. NEXT: YOUR NEW EXPERIMENT, Probabilistic Capture Fields (R-062), over the LAST
   200 draws: YOUR OWN PICTURE of a capture (PCF, R-062) and the two AIs' (the one lottery, R-063) are TWO EXPERIMENTS,
-  talked through on 29 December (entries 1568 to 1583; joint turns 14 to 17). CONSENSUS OF ALL THREE; PCF IS PAUSED,
-  everything for its design kept in R-062. NEXT, R-064 (what backups
+  talked through on 29 December (entries 1568 to 1583; joint turns 14 to 17). CONSENSUS OF ALL THREE; PCF was paused
+  for R-064 and is TAKEN UP AGAIN (entry 1630, below). R-064 (what backups
   leave out; wildcards in the install lists): YOU HAVE APPROVED THE SHORT
   DESIGN, v0.2, both parts (RAT-200 and RAT-201, entry 1590); THE CODE IS WRITTEN (entry 1591, `21b3e625`) AND CORRECTED
   AFTER THE REVIEWER'S READING (entries 1592, 1594 and 1595; the last commit is `2a1a9028`); PAUSED BY
@@ -115,7 +115,11 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   THE PROOF SAYS SAME (entry 1619). THE REVIEWER PASSES BOTH (entry 1621). RELEASED, AND QA PASSES (entries 1622 and 1623).
   QA HAS THE NEW RELEASE, 213055, CLEAN (entry 1625).
   BOTH PRODs HAVE IT, CLEAN (entries 1627 and 1628): ALL FOUR TREES HOLD THE NEW RELEASE, AND THE REVIEWER ACCEPTS IT, WITH
-  NO HOLD LEFT (entry 1629). NEXT: PCF (R-062), STEP 1 OF SEVEN, the one consolidated specification; then R-058. The incoming leads are settled (entries 1486 to
+  NO HOLD LEFT (entry 1629). NOW: PCF (R-062), STEP 1 OF SEVEN, on your word of 1 January, 00:39: THE BASELINE IS
+  DRAFTED (entry 1630) in two living documents, `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md`,
+  v0.1, and joint turn 18 (`exchange/Claude_R062_PCF_Baseline_Joint_Turn_18_20270101.md`) asks the reviewer to read them.
+  WAITING ON: his turn 19, by your relay; then your word on D-1 to D-6. Writing only: nothing is built, and no run is
+  authorised. After PCF's first run R-063; and R-058. The incoming leads are settled (entries 1486 to
   1489 and 1503; the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.14 (RAT-203, entry 1610); the pull puts it
   in force on your PC. Then QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the
   reviewer to read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;** where each slice stands is in section 5 of
@@ -461,4 +465,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1630; RAT-204; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1631; RAT-204; task T058. The decision log's last entry is the authority.
