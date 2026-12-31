@@ -1,0 +1,22 @@
+POWERBALL, 200 targets. The lowest total that luck gives the best of K no more than 5 times in 100:
+  hits     K 1: 303  K 138: 328  K 276: 330  K 552: 333  K 1380: 336  K 2760: 338
+  points   K 1: 140  K 138: 162  K 276: 164  K 552: 167  K 1380: 170  K 2760: 172
+  Checked on 10000 fair histories, 106 cheap rules that lean on the past. Give or take 0.2 in 100.
+  The luckiest called a 5-in-100 event or rarer, in 100 histories: hits 2.4, points 2.4
+  the average of all     lead in usual spreads: mean +0.007, spread 0.995; above 1.645 in 4.8, below -1.645 in 4.8 of 100
+  one rule less another  lead in usual spreads: mean -0.016, spread 1.002; above 1.645 in 4.7, below -1.645 in 5.3 of 100
+  one rule less LAST     lead in usual spreads: mean +0.005, spread 1.002; above 1.645 in 4.8, below -1.645 in 5.1 of 100
+  the average less LAST  lead in usual spreads: mean +0.003, spread 1.006; above 1.645 in 4.8, below -1.645 in 5.2 of 100
+  PCF's own forecasts, the trial program's 120 fair histories: the best of the 138 called a 5-in-100 event or rarer in 6 of 120 (the short way: 6)
+
+OZLOTTO, 200 targets. The lowest total that luck gives the best of K no more than 5 times in 100:
+  hits     K 1: 230  K 138: 252  K 276: 255  K 552: 257  K 1380: 260  K 2760: 262
+  points   K 1: 11  K 138: 18  K 276: 19  K 552: 20  K 1380: 21  K 2760: 22
+  Checked on 10000 fair histories, 141 cheap rules that lean on the past. Give or take 0.2 in 100.
+  The luckiest called a 5-in-100 event or rarer, in 100 histories: hits 3.2, points 3.0
+  the average of all     lead in usual spreads: mean -0.023, spread 1.002; above 1.645 in 4.9, below -1.645 in 5.3 of 100
+  one rule less another  lead in usual spreads: mean +0.010, spread 0.999; above 1.645 in 5.1, below -1.645 in 4.9 of 100
+  one rule less LAST     lead in usual spreads: mean +0.006, spread 1.005; above 1.645 in 5.1, below -1.645 in 5.3 of 100
+  the average less LAST  lead in usual spreads: mean +0.003, spread 1.008; above 1.645 in 5.2, below -1.645 in 5.3 of 100
+  PCF's own forecasts, the trial program's 120 fair histories: the best of the 138 called a 5-in-100 event or rarer in 5 of 120 (the short way: 6)
+

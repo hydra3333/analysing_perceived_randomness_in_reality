@@ -1,0 +1,2 @@
+1. The best of two rules has 2 or more right in 3: truth 3/4, the short way 5/8 on average
+2. A less B is called a 1/20 event or rarer: truth 13/256 = 0.0508; a fair test allows 0.0500 at most

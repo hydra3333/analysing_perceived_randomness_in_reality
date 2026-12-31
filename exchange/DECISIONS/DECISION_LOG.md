@@ -35386,3 +35386,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - Written on Opus at "Extra", without Fable. No real draw was read; nothing is built; nothing ran on his PC.
 - **NEXT:** the reviewer's turn 19; version 0.2; then one list of decisions for the owner with both recommendations.
 - Next numbers: EX_334 (Claude's); entry 1631; RAT-204; task T058.
+
+## 1631. PCF STEP 1: THE REVIEWER'S TURN 19 ANSWERED; VERSION 0.2; D-2 SETTLED; LUCK BY COUNTING (1 January 2027)
+
+- **THE REVIEWER'S TURN 19** (`597b66b5`, relayed by the owner at 01:46): the baseline is sound in its direction;
+  revise both papers before ratification; a full reconciliation, D-1 to D-6 and T-1 to T-13 answered one by one.
+- **THE OWNER ON D-2,** relayed with it: "D2 as long as [points first, hit second] is an option to choose (and I will
+  look at that)." SETTLED: hits first, then points; points first, then hits as easy to choose, with the same powers.
+- **D-4: THE REVIEWER IS RIGHT, AND CLAUDE'S SHORTCUT IS WITHDRAWN.** His two pencil examples were worked out in full
+  and hold (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/short_way_counterexamples.py`): freezing the forecasts and drawing
+  afresh can mislead where a rule learns as it goes. Entry 1630's "tried" figures stand as what was run, not as proof;
+  its Oz Lotto points left out the supplementaries.
+- **IN ITS PLACE, COUNTING** (`luck_by_counting.py`, the same folder): one forecast's chance exactly; for the luckiest
+  of K, K times that; for averages and differences, the lead in usual spreads by the reviewer's formula. The best of
+  276 settings passes 330 hits in Powerball, or 255 in Oz Lotto, by luck no more than 5 times in 100, over 200 draws.
+  Checked on 10,000 fair invented histories a game: the luckiest so called 2.4 and 3.2 times in 100. On PCF's own
+  trial forecasts it does as well as the shortcut (6 and 5 of 120, against 6 and 6).
+- **VERSION 0.2** of `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md`: every finding answered, and
+  `exchange/Claude_R062_PCF_Baseline_Joint_Turn_20_20270101.md` says where each went. New in it: what lives on and
+  what is made again (LIF-1 to LIF-5); which forecasts were truly made without the outcome (EVD-7); the checklist of
+  the evidence in one place; how the trial programs differ from the rules. Claude differs on three small points.
+- **WAITING FOR THE OWNER:** one list, D-1, D-3 to D-8, with both AIs' views (open items, section 2). WAITING FOR THE
+  REVIEWER: his second reading, above all of the counting. Then ratification, and step 2.
+- Written on Opus at "Extra", without Fable. No real draw was read; nothing is built; nothing ran on his PC.
+- Next numbers: EX_334 (Claude's); entry 1632; RAT-204; task T058.

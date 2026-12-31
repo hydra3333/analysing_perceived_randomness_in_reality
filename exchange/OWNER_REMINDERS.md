@@ -1607,9 +1607,10 @@ only on his word or with something new. R-050 is apart. Status: PARKED.
 turnsto establish the current baseline and requirements etc and ensure we have a known doc of set of docs with out
 complete up to date stuff (overarching design, requirements, reporting processes and requirements, pending
 investigations/actions, etc and whatever else you think needs to be recorded properly and commonly known)." **What
-stands is now in two living documents:** `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md` (v0.1,
-drafts; joint turn 18 asks the reviewer to read them). This item keeps his words. Waiting for him, after the reviewer's
-answer: D-1 to D-6 of the open items.
+stands is now in two living documents:** `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md` (v0.2,
+drafts, the reviewer's turn 19 answered in turn 20, entry 1631). This item keeps his words. **D-2 is settled by him (1
+January 2027, by the reviewer's relay):** "D2 as long as [points first, hit second] is an option to choose (and I will
+look at that)." **Waiting for him:** D-1 and D-3 to D-8, the open items' section 2, one list with both AIs' views.
 
 **TO READ WHEN IT RESUMES (31 December 2026, the reviewer's papers, entry 1619):**
 `exchange/ChatGPT_R062_PCF_Windows_Acceleration_Discussion_20261231.md`, which records your agreement that the small trial
