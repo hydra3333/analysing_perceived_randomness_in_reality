@@ -1,6 +1,6 @@
 # TASK_T056 - RAT-202 on Windows: infrastructure apart from research, from today's release to the new one and back
 
-**Task ID:** T056. **Version:** r0. **Date:** 31 December 2026. **Author:** the Claude web chat (on Opus 5.6).
+**Task ID:** T056. **Version:** r1 (r0 with the reviewer's T1 and T2). **Date:** 31 December 2026. **Author:** the Claude web chat (on Opus 5.6).
 **Rulebook v0.14** (step 1 checks), above all section 2A items 5, 7 and 8. **Section 2A applies to steps 2 to 12, in the
 new folder `D:\DELETE_ME\a_p_r_i_r\T056`.**
 
@@ -71,8 +71,9 @@ Run each command in Git Bash exactly as written, starting from MAIN. A step with
 time, in order, checking each one's expected lines before the next. On anything other than the expected lines and exit
 code: STOP (rulebook rule 10), leave the scratch folder exactly as it is, and go to step 13 (the report). The exit code of a
 command is the one its `EXIT` line prints; a missing `EXIT` line or expected line is a STOP. The commands of step 1 print no
-`EXIT` line. **A command may outlast the ten minutes a command may run in the foreground:** the runner then starts the same
-command, unchanged, in the background and waits for it to end; it never ends it and starts nothing else meanwhile.
+`EXIT` line. **Every command is started once.** Each of steps 5 to 12 whose output goes to a file is started in the background from the
+outset, once, and waited for; it is never ended, and nothing else is started meanwhile. **No command is ever started a second
+time,** not even if the runner loses sight of it: if how it ended cannot be established, that is a STOP, and the report says so.
 
 ## The cases
 
@@ -111,7 +112,7 @@ git log --format=%H -1 -- a_p_r_i_r_DEV
 ```
 Expected: `1`; no output from `git status`; `0d7d1e3460b19a306462c13744e37ffd6542b1f9` (the helper);
 `a87fe9fb8224cfd0bda317b866ece94e5c57f594` (TASK_T053's program); `f4e0eb6dc1ccc446f33920dcd336c11e0c1779bb` (this task's);
-`f4318bbfd4855f53c36b8929f502f261c95c5db2` (DEV's last commit). Anything else: STOP. (Files that Git does not know, the owner's own
+`908a3f99d4711492c30a10e1182656e9a90bb25b` (DEV's last commit). Anything else: STOP. (Files that Git does not know, the owner's own
 in `a_p_r_i_r_DEV\DB` among them, are not asked about: the task copies by Git's list alone.)
 
 **2. The scratch folder is an ordinary folder on D:, and this task's folder is new.**
@@ -211,12 +212,17 @@ characters.
 
 **13. The report.** Write `outbox\REPORT_T056.md` as `outbox\README.md` says: every step's command, exit code and what the
 step's command showed, the result line (`RESULT: PASS` only if every step was as expected; otherwise `RESULT: STOP at step
-<n>`), and the folders this task created. Then, pass or STOP, add to its end the whole of the program's outputs, by this
-command and not by hand:
+<n>`), and the folders this task created.
+
+**If the task stopped at step 1 or 2, or before the first command of step 3 had made the task's folder,** the report is written
+from the console alone: nothing at `D:\DELETE_ME\a_p_r_i_r\T056` is this run's, so it is not looked into, and the command below
+is not run. **Otherwise,** pass or STOP, add to the report's end the whole of this run's outputs, by this command and not by
+hand:
 ```
-cd "E:/SOFTWARE-Win11/powerball/analysing_perceived_randomness_in_reality" && for f in env_DEV before env_QA env_PROD today pull receive links; do if [ -f "D:/DELETE_ME/a_p_r_i_r/T056/$f.txt" ]; then printf '\n## Copied from D:\\DELETE_ME\\a_p_r_i_r\\T056\\%s.txt\n\n```text\n' "$f"; tr -d '\r' < "D:/DELETE_ME/a_p_r_i_r/T056/$f.txt"; printf '```\n'; fi; done >> CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T056.md; echo "EXIT $?"
+cd "E:/SOFTWARE-Win11/powerball/analysing_perceived_randomness_in_reality" && ( for f in env_DEV before env_QA env_PROD today pull receive links; do if [ -f "D:/DELETE_ME/a_p_r_i_r/T056/$f.txt" ]; then printf '\n## Copied from D:\\DELETE_ME\\a_p_r_i_r\\T056\\%s.txt\n\n```text\n' "$f" || exit 1; tr -d '\r' < "D:/DELETE_ME/a_p_r_i_r/T056/$f.txt" || exit 1; printf '```\n' || exit 1; fi; done ) >> CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T056.md; echo "EXIT $?"
 ```
-Expected: `EXIT 0`. (Section 2A items 4 and 8: these files hold only what the scratch trees' commands printed, on invented
+Expected: `EXIT 0`; any other code means that a file could not be read or added whole: say so in the report, and do not run
+it again. (Section 2A items 4 and 8: these files hold only what the scratch trees' commands printed, on invented
 results; the program writes the Windows user's own folder as `%USERPROFILE%`. If any other line of the report would show that
 folder, write it the same way.) Commit the report with `tools\cc_clone.py commit-report`; do not push. **Nothing is cleaned
 up:** the owner deletes `D:\DELETE_ME\a_p_r_i_r\T056` himself when the reviewer has read the report. Then tell the owner, in two

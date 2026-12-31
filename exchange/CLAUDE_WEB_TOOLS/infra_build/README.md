@@ -1,7 +1,7 @@
 # The build of RAT-202: infrastructure apart from research (31 December 2026)
 
 The plan: `exchange/Claude_Infrastructure_And_Research_Plan_v0_2_20261230.md`. What was run, and what each printed, **on
-the code as it stands after both corrections** (`f4318bbf`; `exchange/Claude_RAT202_Corrections_After_The_Build_Review_20261231.md`
+the code as it stands after both corrections** (`f4318bbf`, and E_68 `908a3f99`; `exchange/Claude_RAT202_Corrections_After_The_Build_Review_20261231.md`
 and `exchange/Claude_RAT202_Second_Correction_E68_And_T056_20261231.md`); only `tests.out.txt` is of the code as first built,
 `e13fd2d4`, and `tests_corrections.out.txt` of that after the first correction, `948be8ae`. All in the cloud, on Linux, on invented draws and invented
 trees; the results updater was replaced by a stub before anything of the transitions started.

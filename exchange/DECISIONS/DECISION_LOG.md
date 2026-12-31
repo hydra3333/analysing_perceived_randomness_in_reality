@@ -34973,3 +34973,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **STILL WAITING FOR THE OWNER'S WORD:** the runner's rulebook v0.14, and E_68's step. **STILL HELD: no pull, no
   helper 1.**
 - Next numbers: EX_334 (Claude's); entry 1609; RAT-203; task T056.
+
+## 1609. RAT-202: B2 CLOSED; E1, T1 AND T2 MET; THE CODING PRACTICES ITEM r2 (31 December 2026)
+
+- **THE REVIEWER** (`ce54918b`, `c51ae0d9`): B2 is closed; the standing rule for E_68 is right; short corrections
+  before the owner is asked for the pull. All are taken: `exchange/Claude_RAT202_Focused_Reply_E1_T1_T2_20261231.md`.
+- **E1** (`908a3f99`): E_68's program looks in its own folder first, so that no file of the same name elsewhere in the
+  tree can take the place of its law. A test shows it.
+- **T1 AND T2:** TASK_T056 is r1. A stop before the task's folder is made is reported from the console alone; every
+  command is started once.
+- **STEP SHEET 1 IS r1:** it looks for links in DEV as well, and in `results`.
+- **CLAUDE WITHDRAWS A RECOMMENDATION:** a game folder under `results\research` that leads elsewhere may lead into
+  another tree, and a copy of data deletes there. The owner's step sheet looks for one. Whether a copy of data should
+  refuse it is a small matter for the owner after this rollout.
+- **THE CODING PRACTICES ITEM IS r2,** the reviewer's wording whole; the owner's word is awaited, as for the rulebook
+  v0.14 and E_68's step.
+- **FOR STEP SHEET 2, E_68:** a new archive folder or stop; both games' report pairs, whole; the log left; the newest
+  CSVs compared byte for byte where both end at the same draw, and the shared part and the earlier NEXT law where they
+  do not.
+- **RUN, ONLY WHAT THIS TOUCHES:** 117 tests in three files, none failing; two planted faults, both noticed; E_68's
+  trial again, PASS.
+- **NEXT:** the reviewer's short look; the owner's three words; the rulebook onto `main`; then the go for step sheet
+  1. **STILL HELD: no pull, no helper 1.**
+- Next numbers: EX_334 (Claude's); entry 1610; RAT-203; task T056.

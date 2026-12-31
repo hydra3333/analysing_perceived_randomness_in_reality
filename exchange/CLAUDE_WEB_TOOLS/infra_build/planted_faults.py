@@ -95,6 +95,9 @@ FAULTS = (
      "        raise SoftwareRefused(f'{path}: the record of installed database software cannot be read ({damaged}). {REMEDY}')",
      '        return None', BUILD),
     ('a remark of the study E_68\'s program is changed', 'src/reporting/studies/E_068/study_e68.py', 'Which part', 'Which  part', 'study_E_068'),
+    ('the study E_68 looks for its law in the tree before its own folder', 'src/reporting/studies/E_068/study_e68.py',
+     "(STUDY_FOLDER, TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT)",
+     "(TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT, STUDY_FOLDER)", 'study_E_068'),
 )
 
 
@@ -109,6 +112,8 @@ def tests_notice(test: str) -> str:
     return 'the file does not load'
 
 
+if len(sys.argv) > 2:                               # only the faults planted in files whose names hold this word
+    FAULTS = [fault for fault in FAULTS if sys.argv[2] in fault[1]]
 noticed = 0
 for test in dict.fromkeys(fault[4] for fault in FAULTS):
     assert not tests_notice(test), f'test_research_{test}.py must pass before anything is planted'

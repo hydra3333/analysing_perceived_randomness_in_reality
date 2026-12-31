@@ -1,13 +1,16 @@
-# Coding practices: one item to add (CANDIDATE, for the reviewer to read and the owner to ratify)
+# Coding practices: one item to add (CANDIDATE r2, for the owner to ratify)
 
 31 December 2026, by the Claude web chat (Opus 5.6), at the owner's word ("i think please draft it"). Not in force.
+**r2 has the reviewer's wording whole** (`exchange/ChatGPT_RAT202_Coding_Practices_Addendum_20261231.md`, `c51ae0d9`): names and
+places as well as contents; only the work that is affected; missing output as well as warnings.
 
 **To add to `doc/CODING_PRACTICES_v0_1.md`, section 6 (Housekeeping), after its second item:**
 
-> - **Before a file is changed, moved or renamed, ask what keeps a record of its exact contents** (a fingerprint, a SHA-256,
->   an identity), and what will then happen to that record. If something depends on it, the plan says so, and what it costs.
->   Then try the new software on records that the old software made, with everything that follows a job, the studies
->   included. A warning on the screen is a finding, even where the exit code is 0.
+> - **Before changing, moving or renaming files, ask which records depend on their contents, names or locations, directly or
+>   through a group fingerprint.** Say in the plan what changes, what it costs and what the owner must do. Where existing
+>   records can affect a later run, try the new software with records made by the old software. Follow the affected work
+>   through to the end, including any studies and other steps after the job. Check the expected results and investigate
+>   unexpected warnings or missing output even if the exit code is 0.
 
 **Why.** RAT-202 changed the import lines of E_68's program, whose SHA-256 is part of the study's identity. The study would have
 stopped in every tree. The plan, the tests, the trials and two reviews did not meet it: the plan asked the question of the

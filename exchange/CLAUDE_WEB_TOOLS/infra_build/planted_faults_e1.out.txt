@@ -1,0 +1,5 @@
+noticed      a remark of the study E_68's program is changed
+               by test_a_changed_file_of_the_identity_is_met_here_before_it_stops_the_study_in_every_tree
+noticed      the study E_68 looks for its law in the tree before its own folder
+               by test_a_changed_file_of_the_identity_is_met_here_before_it_stops_the_study_in_every_tree, test_the_law_it_calculates_with_is_the_file_it_names_whatever_lies_elsewhere_in_the_tree
+2 of 2 planted faults noticed

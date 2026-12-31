@@ -1,16 +1,17 @@
 RAT-202, INFRASTRUCTURE APART FROM RESEARCH. STEP SHEET 1: A LOOK, DEV'S BACKUP, THE PULL, AND THE REHEARSAL.
-31 December 2026. NOTHING HERE IS TO RUN YET. It needs, in this order: ChatGPT's reading of the last correction and of
-TASK_T056; your word on the runner's rulebook v0.14; and your go for parts A to C, then for part D.
+31 December 2026, r1. NOTHING HERE IS TO RUN YET. It needs, in this order: ChatGPT's reading of the last small corrections;
+your word on the runner's rulebook v0.14, which I then put on main; and your go for parts A to C, then for part D.
 
 Each command stands at the left edge. Type them one at a time. IF ANYTHING SAYS OTHER THAN WRITTEN HERE: do no more, and
 send me what it said.
 
-WHAT THIS DOES, AND DOES NOT. It brings the new software into DEV and tries it on throwaway trees. Nothing is calculated,
-approved, released or installed. QA and both PRODs are not touched and keep today's software: PROD's own job after a draw
-goes on as always.
+WHAT THIS DOES, AND DOES NOT. Parts A to C are in your real trees: a look, DEV's backup, and the pull, which changes DEV's
+software. Part D is in throwaway trees only: what it calculates, approves, releases and installs there counts for nothing
+elsewhere. In your real trees nothing is calculated, approved, released or installed. QA and both
+PRODs are not touched and keep today's software: PROD's own job after a draw goes on as always.
 
 
-=== PART A. A LOOK. It changes nothing. Two minutes ===
+=== PART A. A LOOK. It changes nothing. Three minutes ===
 
 STEP A-1. Is anything called infrastructure there already? Each answer should be: File Not Found.
 
@@ -18,16 +19,27 @@ dir /b /a E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\
 dir /b /a G:\a_p_r_i_r_QA\infrastructure*
 dir /b /a G:\a_p_r_i_r_PROD\infrastructure*
 
-STEP A-2. Is any folder in src a link or a junction to another place? An install refuses one from now on. Each answer
-should be: File Not Found.
+STEP A-2. Is anything a link or a junction to another place: directly in the tree, or anywhere in src or results? An install
+now refuses one in src, and a copy of data through one in results could reach into another tree. Each answer should be: File
+Not Found. If one is named, send it to me: nothing goes on in that tree until we know what it is.
 
+dir /b /a:l E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+dir /s /b /a:l E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\src
+dir /s /b /a:l E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\results
+dir /b /a:l G:\a_p_r_i_r_QA
 dir /s /b /a:l G:\a_p_r_i_r_QA\src
+dir /s /b /a:l G:\a_p_r_i_r_QA\results
+dir /b /a:l G:\a_p_r_i_r_PROD
 dir /s /b /a:l G:\a_p_r_i_r_PROD\src
+dir /s /b /a:l G:\a_p_r_i_r_PROD\results
 
-STEP A-3. On the i5, when you are next at it (not needed for the rest of this sheet). The same two answers:
+STEP A-3. On the i5, when you are next at it: needed before the i5 gets the new release, not for the rest of this sheet. File
+Not Found, four times:
 
 dir /b /a E:\a_p_r_i_r\a_p_r_i_r_PROD\infrastructure*
+dir /b /a:l E:\a_p_r_i_r\a_p_r_i_r_PROD
 dir /s /b /a:l E:\a_p_r_i_r\a_p_r_i_r_PROD\src
+dir /s /b /a:l E:\a_p_r_i_r\a_p_r_i_r_PROD\results
 
 
 === PART B. DEV'S BACKUP. No job running in DEV. A few minutes ===
@@ -47,11 +59,13 @@ STEP C-1. Close VS Code, and any window that shows DEV's folders deploy or insta
 
 cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality
 git status --short --untracked-files=no
+
+It should print nothing, or only files you know you have changed. IF IT NAMES ANY UNDER a_p_r_i_r_DEV, STOP HERE and send it
+to me. Otherwise:
+
 git pull --ff-only
 
-The first command should print nothing, or only files you know you have changed; if it names any under a_p_r_i_r_DEV,
-stop there and send it to me. If the pull asks "Deletion of directory ... failed. Should I try again? (y/n)", answer n and
-tell me.
+If the pull asks "Deletion of directory ... failed. Should I try again? (y/n)", answer n and tell me.
 
 STEP C-2. The old folders should be gone (File Not Found, twice), and the new one has four in it: backup, deploy,
 installer, shared.
@@ -72,9 +86,12 @@ writes into DEV). Send me the screen of parts A to C.
 Your go for it also lends the runner DEV's Python, as an interpreter only, as in the tasks before. It works only in
 D:\DELETE_ME\a_p_r_i_r\T056, on invented results, and downloads packages for three throwaway Pythons.
 
-STEP D-1. Open VS Code, start a new Claude Code conversation in the repository, and type:
+STEP D-1. Open VS Code on the folder below, as for the tasks before, start a new Claude Code conversation and type the line
+under it:
 
-Do inbox\TASK_T056.md
+E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality
+
+Do CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T056.md
 
 STEP D-2. When it says "please push":
 
@@ -93,5 +110,7 @@ release, then QA, and the PRODs.
 NEW, AND NOT IN THE PLAN YOU APPROVED. In every tree, once, the study E_68's earlier reports have to be moved out of its
 folder, and kept. Each report names the fingerprint of the study's program, and the move changed the lines at the top of
 that program that say where other programs lie. The study goes on only from a report of the same program: that is its
-ratified rule, and you did the same on 20 December. Its figures come out the same, byte for byte, as I have shown on
-invented draws. If it is forgotten, each job ends with a warning that names E_68, and nothing is harmed.
+ratified rule, and you did the same on 20 December. It then makes a new report to the last draw, which must equal the moved
+one line for line (step sheet 2 compares them), and goes on. The earlier reports are not made again: they stay where you put
+them. If it is forgotten, each job ends with a warning that names E_68, the study makes no new report, and nothing
+is harmed.
