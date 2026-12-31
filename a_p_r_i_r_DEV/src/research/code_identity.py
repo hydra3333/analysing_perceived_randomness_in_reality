@@ -59,22 +59,27 @@ def cannot_be_listed(fault: OSError) -> None:
     raise fault
 
 
+def refuse_link(path) -> None:
+    """Raise OSError if a folder is a link or a junction: a name for another place, whose files are not its own."""
+    if os.path.islink(path) or os.path.isjunction(path):
+        raise OSError(f'{path} is a link or a junction to another place, not a folder of its own. Remove the link '
+                      f'(never what it points to)')
+
+
 def walk_whole(top: Path):
     """os.walk over a folder from which nothing may be missed: gives (folder, the folders in it, the files in it) for
     each, and nothing where there is no such folder. The folders in it may be cut down by the caller, as with os.walk.
     Raises OSError where that cannot be said: the folder cannot be asked about (access denied is never taken for "not
-    there"), one in it cannot be listed, or one in it is a link or a junction to another place, whose files are not
-    this folder's."""
+    there"), one in it cannot be listed, or it or one in it is a link or a junction (refuse_link)."""
     try:
         os.lstat(top)
     except FileNotFoundError:
         return
+    refuse_link(top)
     for current, folders, names in os.walk(top, onerror=cannot_be_listed):
         yield current, folders, names
-        for path in [os.path.join(current, name) for name in folders]:
-            if os.path.islink(path) or os.path.isjunction(path):
-                raise OSError(f'{path} is a link or a junction to another place, not a folder of its own. Remove the '
-                              f'link (never what it points to)')
+        for name in folders:
+            refuse_link(os.path.join(current, name))
 
 
 def files_of_folder(folder: Path) -> list:

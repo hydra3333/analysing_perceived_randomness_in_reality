@@ -27,7 +27,7 @@ from unittest import mock
 
 import research_fixtures as fx
 from test_research_db_delivery import DeliveryCase
-from test_research_release import LATER, MOMENT, TREE_OF_THIS_FILE, ReleaseCase
+from test_research_release import FAMILY, LATER, MOMENT, TREE_OF_THIS_FILE, ReleaseCase, environment_as_listed
 
 import db_lists  # noqa: E402  (infrastructure/deploy/, on the path by the line above)
 import dev_tools  # noqa: E402
@@ -258,14 +258,15 @@ class TheOneFingerprint(fx.JobCase):
         elsewhere.mkdir()
         (elsewhere / 'his.py').write_bytes(b'# not of this tree\r\n')
         for place, listing in (('infrastructure/shared/deeper', parts.folder_files),
-                               ('src/research/deeper', code_identity.infrastructure_files)):
+                               ('src/research/deeper', code_identity.infrastructure_files),
+                               ('src/reporting', code_identity.reporting_files), ('src/updater', code_identity.updater_files)):
             (tree / place).parent.mkdir(parents=True, exist_ok=True)
             link_to(self, tree / place, elsewhere)
-            with self.subTest(place), self.assertRaisesRegex(OSError, 'deeper is a link or a junction'):
+            with self.subTest(place), self.assertRaisesRegex(OSError, f'{Path(place).name} is a link or a junction'):
                 listing(tree)
             take_away(tree / place)
             (tree / place).mkdir()
-            with self.subTest(place, kind='a junction'), self.assertRaisesRegex(OSError, 'deeper is a link or a junction'), \
+            with self.subTest(place, kind='a junction'), self.assertRaisesRegex(OSError, 'is a link or a junction'), \
                     mock.patch.object(os.path, 'isjunction', lambda path, place=place: Path(path) == tree / place):
                 listing(tree)
             listing(tree)
@@ -343,7 +344,7 @@ class InstalledAndCopied(ReleaseCase):
         for name in parts.folder_files(tree):
             old = tree / 'src/research' / Path(name).name
             old.parent.mkdir(exist_ok=True)
-            (tree / name).rename(old)
+            os.replace(tree / name, old)                # both have an __init__.py, and Windows renames over nothing
         for folder in (*parts.GIVEN_FOLDERS, parts.HOME):
             (tree / folder).rmdir()
         record = installed_record.read_record(tree)
@@ -435,22 +436,96 @@ class InstalledAndCopied(ReleaseCase):
         code, said = self.receive(release, qa)
         self.assertEqual(code, 0, said)
 
-    def test_a_link_deeper_in_them_stops_an_install_and_a_copy_never_follows_it(self):
-        release = self.release(self.dev())
-        _, zip_path = self.prod_with_work(release)
-        qa = self.fresh_tree(release)
-        elsewhere = self.root / 'elsewhere'
-        elsewhere.mkdir()
-        (elsewhere / 'his.py').write_bytes(b'# in another place\r\n')
-        link_to(self, qa / 'infrastructure/shared/deeper', elsewhere)
-        code, said = self.receive_stage_two(release, qa)
-        self.assertEqual(code, receiver.EXIT_REFUSED, said)
-        self.assertIn('deeper is a link or a junction', '\n'.join(said))
-        code, said = self.copy(release, zip_path, qa, copying.SOFTWARE)
-        self.assertEqual(sorted(path.name for path in elsewhere.iterdir()), ['his.py'], said)
+    # Every folder inside those, where a link would lead an install or a copy out of the tree: a part with a fingerprint of its own, the
+    # methods, a family and a variant whose next version arrives, and folders that no release has.
+    INSIDE = ('src/reporting', 'src/updater', 'src/methods', f'src/methods/{FAMILY}', f'src/methods/{FAMILY}/TOY_A_V1',
+              'src/of_his_own', 'infrastructure/shared/of_his_own')
+
+    def two_releases(self) -> tuple:
+        """A QA of a first release, a second release that changes a method, the reporting part and the updater, and a backup with work."""
+        dev = self.dev()
+        first = self.release(dev)
+        _, zip_path = self.prod_with_work(first)
+        qa = self.fresh_tree(first)
+        for name in ('src/reporting/__init__.py', 'src/updater/__init__.py', f'src/methods/{FAMILY}/TOY_A_V1/method.py'):
+            (dev / name).write_bytes((dev / name).read_bytes() + b'# the next version\r\n')
+        self.flag(dev)
+        return qa, self.release(dev, LATER), zip_path
+
+    def put_elsewhere(self, qa: Path, place: str) -> Path:
+        """Put one folder of a tree in another place, with a file of the owner's in it, and a link where it lay. Returns the other place."""
+        outside = self.root / 'elsewhere' / place.replace('/', '_')
+        if (qa / place).is_dir():
+            outside.parent.mkdir(exist_ok=True)
+            (qa / place).rename(outside)
+        outside.mkdir(parents=True, exist_ok=True)
+        (outside / 'only_here.txt').write_bytes(b'a file of the owner\'s, in another place\r\n')
+        link_to(self, qa / place, outside)
+        return outside
+
+    def all_places(self, qa: Path) -> list:
+        """Every file, with what it holds, of a tree, of the other place and of the tree's backups."""
+        return [fx.files_under(folder, folder='.', leave_out=()) for folder in (qa, self.root / 'elsewhere', fx.backup_place(qa, 'QA'))]
+
+    def put_back(self, qa: Path, place: str, outside: Path) -> None:
+        """Take the link away and put the folder back as it was (none, for a folder that no release has)."""
+        take_away(qa / place)
+        (outside / 'only_here.txt').unlink()
+        if not place.endswith('of_his_own'):
+            outside.rename(qa / place)
+
+    def test_a_folder_inside_them_that_lies_elsewhere_is_refused_too_however_deep(self):
+        qa, release, zip_path = self.two_releases()
+        for place in self.INSIDE:
+            outside = self.put_elsewhere(qa, place)
+            before = fx.files_under(self.root, folder='.', leave_out=())
+            for act in (lambda *words: self.receive_stage_two(release, qa, *words),
+                        lambda *words: self.copy(release, zip_path, qa, copying.SOFTWARE, *words),
+                        lambda *words: self.copy(release, zip_path, qa, copying.BOTH, *words)):
+                for words in (('--show',), ()):
+                    with self.subTest(place=place, words=words):
+                        code, said = act(*words)
+                        self.assertEqual(code, receiver.EXIT_REFUSED, said)
+                        self.assertIn(f'{qa / place} is a link or a junction', '\n'.join(said))
+                        self.assertEqual(fx.files_under(self.root, folder='.', leave_out=()), before)
+            self.put_back(qa, place, outside)
+        code, said = self.receive(release, qa)
         self.assertEqual(code, 0, said)
-        self.assertFalse(os.path.lexists(qa / 'infrastructure/shared/deeper'))
         installed_record.check(qa)
+
+    def test_a_folder_that_cannot_be_looked_at_is_refused_and_never_taken_for_none(self):
+        qa, release, zip_path = self.two_releases()
+        before = self.all_places(qa)
+        for place in ('src', parts.HOME, *parts.GIVEN_FOLDERS):
+            for act in (lambda: self.receive_stage_two(release, qa), lambda: self.copy(release, zip_path, qa, copying.SOFTWARE)):
+                with self.subTest(place=place), closed_to_questions(qa / place):
+                    code, said = act()
+                    self.assertEqual(code, receiver.EXIT_REFUSED, said)
+                    self.assertIn('cannot be looked at (PermissionError', '\n'.join(said))
+        self.assertEqual(self.all_places(qa), before)
+
+    def test_a_folder_put_elsewhere_after_the_plan_was_shown_is_met_under_the_lock(self):
+        link_to(self, self.root / 'a_link', self.root)      # asked first: where none can be made, the whole test is skipped
+        take_away(self.root / 'a_link')
+        qa, release, zip_path = self.two_releases()
+        for place in self.INSIDE:
+            for act, asked_before in ((lambda ask: self.receive_stage_two(release, qa, ask=ask), 1),
+                                      (lambda ask: self.copy(release, zip_path, qa, copying.SOFTWARE, ask=ask), 2)):
+                asked, outside, before = [], [], []
+
+                def ask(python, place=place, asked=asked, outside=outside, before=before, asked_before=asked_before):
+                    """Answers as the environment does; while the plan to be shown is made, its folders looked at, one goes elsewhere."""
+                    asked.append(python)
+                    if len(asked) == asked_before:
+                        outside.append(self.put_elsewhere(qa, place))
+                        before.append(self.all_places(qa))
+                    return environment_as_listed(python)
+                with self.subTest(place=place, asked_before=asked_before):
+                    code, said = act(ask)
+                    self.assertEqual(code, receiver.EXIT_REFUSED, said)
+                    self.assertIn(f'{qa / place} is a link or a junction', '\n'.join(said))
+                    self.assertEqual(self.all_places(qa), before[0], 'nothing changed, there or elsewhere, and no backup was made')
+                self.put_back(qa, place, outside[0])
 
     def test_the_plan_of_a_copy_names_the_two_folders_and_says_when_they_go(self):
         release = self.release(self.dev())

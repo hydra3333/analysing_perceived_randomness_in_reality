@@ -39,6 +39,7 @@ Which of the project's own modules it uses
     infrastructure.shared.settings           the target's settings
     infrastructure.shared.tree_lock          the target's lock, in the same form as every command's; the check that a
                                              folder is a real one of its tree
+    research.code_identity                   walk_whole: a walk that stops at a link, and at a folder it cannot list
     installer.db_delivery                    what a release brings into the DB folder, its plan and the DB folder's own
                                              record
     installer.layout                         the environment files, the example settings files, the root files
@@ -67,6 +68,7 @@ from infrastructure.shared.tree_lock import (EXIT_LOCK_KEPT, LOCK_NAME, RECORDS_
                                              check_real_folder, tree_lock)
 from installer import db_delivery, layout, planner
 from installer.release_check import RETIRED, Release
+from research.code_identity import walk_whole
 from research.method_flags import RETIRED_NAME
 from research.windows_text import say_line
 
@@ -81,8 +83,9 @@ GAMES = ('POWERBALL', 'OZLOTTO')
 EMPTY, PAUSED, ESTABLISHED = 'an empty folder', 'a fresh folder paused for its environment', 'an established tree'
 # The roles an install or a copy may be made into (DEV takes its software from Git).
 RECEIVING_ROLES = ('QA', 'PROD')
-# The folders of a tree whose files an install or a copy of software replaces, each after the folder it lies in: they
-# must be real folders of that tree. Not DB, whose files are placed one by one by name (installer/db_delivery.py).
+# The folders of a tree whose files an install or a copy of software replaces, each after the folder it lies in: they,
+# and every folder in them, must be real folders of that tree. Not DB, whose files are placed and removed one by one,
+# by name, never through a link (installer/db_delivery.py, what_lies_at).
 REPLACED_FOLDERS = ('src', parts.HOME, *parts.GIVEN_FOLDERS)
 # The Python environment's folder and its program, on Windows and (for the tests) elsewhere.
 ENVIRONMENT_FOLDER = '.venv'
@@ -202,13 +205,20 @@ def find_target(folder: Path, holding_lock: bool = False) -> Target:
 
 def check_replaced_folders(folder: Path) -> None:
     """Refuse (Refused) unless each folder of a tree whose files an install or a copy of software replaces
-    (REPLACED_FOLDERS) is a real folder inside that tree, or does not exist yet: through a link or a junction, files of
-    another place would be written over or deleted. Changes nothing, and looks at nothing else in the tree."""
+    (REPLACED_FOLDERS), and every folder in them however deep, is a real folder inside that tree, or does not exist yet:
+    through a link or a junction, files of another place would be written over or deleted. Made before anything is read
+    through them, so that no later listing, of a part or of a method, has to ask it again. Changes nothing, and looks
+    at nothing else in the tree."""
     try:
         for relative in REPLACED_FOLDERS:
             check_real_folder(folder, relative)
+        for relative in ('src', *parts.GIVEN_FOLDERS):
+            for _ in walk_whole(folder / relative):         # it raises at a link, and at a folder it cannot list
+                pass
     except LaunchRefused as fault:
         raise Refused(str(fault)) from None
+    except OSError as fault:
+        raise Refused(f'{fault}. Nothing was changed.') from None
 
 
 def settings_if_any(folder: Path):

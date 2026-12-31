@@ -60,6 +60,11 @@ from updater.results_updater import ledger_line             # noqa: E402
 
 # The pinned SHA-256 of the frozen table (section 2.3).
 TABLE_SHA256 = '8f4425a979028a1030991445770e04b1d342f714e7ccbc3f2ba3f161c58ba3f0'
+# The files of the study's identity as they stand. A changed byte in one, even in a remark, stops the study in every tree
+# until the owner moves its earlier reports aside (its README, CONTINUITY UNCERTAIN). If a change is meant: tell him so, put
+# that step in his step sheet, and only then write the new SHA-256 here.
+IDENTITY_NOW = {'collective_law_v1.py': 'dc2bc0398528bd6ddd31fdfe66a22668d4a622c5a8b39508dd0307a0b8a978f5',
+                'study_e68.py': '8a209dd2fbdf9ef88a7a349b4db212156d48ac80e98f04c7668d55bd81d9d8dc'}     # RAT-202
 # The real barrels (low, high, drawn).
 REAL_BARRELS = {'POWERBALL': (1, 35, 7), 'OZLOTTO': (1, 47, 7)}
 # The fixture trees' game and draws: invented Powerball draws from 1144; the first target is 1248.
@@ -1269,6 +1274,10 @@ class PlantedFaultsInTheProgram(TreeCase):
 class TheIdentityAndTheRelease(unittest.TestCase):
     """RAT-188 items 3, 4 and 9: the identity covers the two scientific files while all four must be present; a
     release carries the study in the reporting part and Run_Studies.bat in the root part."""
+
+    def test_a_changed_file_of_the_identity_is_met_here_before_it_stops_the_study_in_every_tree(self):
+        self.assertEqual({name: study_e68.file_sha256(STUDY / name) for name in study_e68.IDENTITY_FILES}, IDENTITY_NOW,
+                         'read the remark at IDENTITY_NOW before changing it')
 
     def test_the_identity_names_the_two_scientific_files_and_not_the_readme_or_the_bat(self):
         self.assertEqual(study_e68.IDENTITY_FILES, ('collective_law_v1.py', 'study_e68.py'))

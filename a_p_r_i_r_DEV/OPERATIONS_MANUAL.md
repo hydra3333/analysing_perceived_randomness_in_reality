@@ -692,9 +692,22 @@ will have a step sheet; it goes by section 10 of `exchange\Claude_Infrastructure
 1. Look, in each tree, whether anything called `infrastructure` or `infrastructure.py` is there already.
 2. `Backup.bat` in DEV, then the pull. **After the pull run nothing in DEV, nor helper 1,** until step 3 has passed.
 3. The rehearsal on throwaway trees under `D:\DELETE_ME`, by the runner.
-4. In DEV: `Run_Research.bat --no-update`, then the comparison (step 5 below) with the backup of step 2: SAME.
+4. In DEV: the study E_68's reports aside (below); `Run_Research.bat --no-update`; then the comparison (step 5 below)
+   with the backup of step 2: SAME.
 5. Only then the approvals, `Make_Installable.bat INFRA` and `Make_Installable.bat DB`, and the release; then QA, the
    PRODs.
+
+**The study E_68, once in every tree:** in DEV after the pull, in the others after the install, and before that tree's next
+job, move its earlier reports aside. They are kept, in a folder beside it. Each report names the SHA-256 of the study's
+program, whose import lines the move changed, and the study goes on only from a report of the same program (its README,
+"CONTINUITY UNCERTAIN"). It then makes them again from the same draws, with the same figures. In the tree's own folder:
+
+       md results\studies\E_068_before_RAT_202
+       move results\studies\E_068\E68_STUDY_POWERBALL_to_*.* results\studies\E_068_before_RAT_202\
+       move results\studies\E_068\E68_STUDY_OZLOTTO_to_*.* results\studies\E_068_before_RAT_202\
+
+If it is forgotten, every job ends with a WARNING that names E_68, and nothing is harmed. If a tree ever goes back to a
+release of before RAT-202, move the new reports out and these back.
 
 **Keep the backup of step 2** until every tree has the release: a backup made later, of a tree that is part way, does
 not take its place. (This part goes when RAT-202 is in every tree.)
@@ -1210,9 +1223,10 @@ commands.
   files out of those two folders in the tree the backup was made of, and make a new backup: never change a backup. For
   the second, install the newest release again, then make a new backup. The way back from a release is the backup made
   before it.
-- **`src\`, `infrastructure\`, `infrastructure\shared\` and `infrastructure\backup\` must be real folders of the tree.**
-  An install, and a copy of software, replaces what is in them. If one of them is a link or a junction to another
-  place, or a file is in its way, both refuse before anything is changed, and name it.
+- **`src\` and `infrastructure\`, and every folder in `src\`, `infrastructure\shared\` and `infrastructure\backup\`,
+  must be real folders of the tree.** An install, and a copy of software, replaces what is in them. If one is a link or
+  a junction to another place, or a file is where one of the four must be, both refuse before anything is changed or
+  backed up, and name it. Remove the link itself, never what it points to.
 - **The environment:** a copy of `software` or `both` pauses for the environment as an install does (11.2), the
   environment files taken from the checked backup. A copy of `data` alone never pauses: if the target's `.venv` is
   not at the tree's own list, it is refused with instructions (rebuild the `.venv` with the tree's own environment

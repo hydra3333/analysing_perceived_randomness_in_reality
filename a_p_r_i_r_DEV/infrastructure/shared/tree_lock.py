@@ -45,7 +45,8 @@ Which of the project's own modules it uses
     research.work_pool               WorkersNotGone: a worker not proved to have ended keeps the lock
 
 What uses it
-    src/research_command.py, research/research_job.py, the tools of deploy/, and the tests.
+    src/research_command.py, research/research_job.py, infrastructure/installer/, the tools of infrastructure/deploy/, and
+    the tests.
 """
 from __future__ import annotations
 
@@ -88,8 +89,8 @@ def check_real_folder(tree_root: Path, relative: str) -> Path:
     relative: the folder, from the tree root, with forward slashes, for example 'results/research'.
     Returns the folder's path, for example <tree>/results/research.
     Refuses (LaunchRefused), having written and deleted nothing: the folder or a folder above it inside the tree
-    is a link or a junction; the name exists and is not a folder; or the folder's real place is not that path
-    inside the tree.
+    is a link or a junction; it cannot be asked about (access denied is never taken for "not there"); the name exists
+    and is not a folder; or the folder's real place is not that path inside the tree.
     """
     tree = Path(tree_root)
     parts = relative.split('/')
@@ -101,13 +102,20 @@ def check_real_folder(tree_root: Path, relative: str) -> Path:
             raise LaunchRefused(f'{step} is a link or a junction to another place, not a real folder of this tree. '
                                 f'Nothing was written or deleted. Remove the link (never what it points to) and '
                                 f'run the command again.')
-    if os.path.lexists(folder):
-        real_place = os.path.normcase(os.path.realpath(folder))
-        expected = os.path.normcase(os.path.join(os.path.realpath(tree), *parts))
-        if not folder.is_dir() or real_place != expected:
-            raise LaunchRefused(f'{folder} is not a real folder of this tree (it is a file, or its real place is '
-                                f'{os.path.realpath(folder)}). Nothing was written or deleted. Put it right by '
-                                f'hand and run the command again.')
+    try:
+        os.lstat(folder)
+    except FileNotFoundError:
+        return folder
+    except OSError as fault:
+        raise LaunchRefused(f'{folder} cannot be looked at ({type(fault).__name__}: {fault}), so it is not known to be '
+                            f'a real folder of this tree. Nothing was written or deleted. Put it right by hand and '
+                            f'run the command again.') from None
+    real_place = os.path.normcase(os.path.realpath(folder))
+    expected = os.path.normcase(os.path.join(os.path.realpath(tree), *parts))
+    if not folder.is_dir() or real_place != expected:
+        raise LaunchRefused(f'{folder} is not a real folder of this tree (it is a file, or its real place is '
+                            f'{os.path.realpath(folder)}). Nothing was written or deleted. Put it right by '
+                            f'hand and run the command again.')
     return folder
 
 

@@ -83,8 +83,8 @@ def put_in_place(unfinished: Path, path: Path) -> Path:
 
 def files_to_back_up(tree_root: Path, before_change: bool = False) -> Selection:
     """What a backup of a tree holds and what the owner's list leaves out of it
-    (infrastructure/backup/backup_exclude.py). Never
-    in question at all: the Python environment, the lock file and Python's caches.
+    (infrastructure/backup/backup_exclude.py). Never in question at all: the Python environment, the lock file and
+    Python's caches.
 
     before_change: True for the backup before an install or a copy, which leaves out only databases and reports.
     Returns the Selection, its paths from the tree root with forward slashes, in order.
