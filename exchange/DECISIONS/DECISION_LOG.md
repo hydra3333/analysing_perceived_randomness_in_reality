@@ -35204,3 +35204,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** E_68's reports aside in QA, QA's own job, E_68 compared; both AIs read the screens; then the sheet for the
   PRODs, each on its own go.
 - Next numbers: EX_334 (Claude's); entry 1623; RAT-204; task T058.
+
+## 1623. QA PASSES; STEP SHEET 4, BOTH PRODS, IS WRITTEN (31 December 2026)
+
+- **QA PASSES.** His screens, whole: `exchange/Owner_RAT202_QA_Console_20261231.txt`. E_68's eight earlier reports
+  moved aside and kept. QA's own job, 19:43 to 19:54, without the updater: 0 forecasts and 0 scores written, no
+  REBUILD, no WARNING; the studies ended cleanly; both databases built by the release's software (72 files,
+  `0af1d4bfc628`, "checked against its record"), all five conditions of acceptance passed in each; the movie page
+  made; AV "Nothing was run", rightly.
+- **E_68 COMPARED:** the new CSV and the moved one hold the same bytes in both games (draws 1597 and 1714).
+- **QA AGAINST QA:** the OV-1 scores after the full recalculation and after this job are those of 28 December to the
+  last digit. QA has no SAME proof of its own, that program being DEV's; the rows of its databases agree with DEV's in
+  every table but the OV-1 series' own (QA's prevailing series begin later), and the count of results versions, which
+  is each tree's own.
+- **STEP SHEET 4 IS WRITTEN,** both PRODs, each on a go of its own:
+  `exchange/Claude_RAT202_Step_Sheet_4_Both_PRODs_20261231.txt`. The reviewer reads QA's screens and that sheet first.
+  Each part ends with that tree's `BACKUP_EXCLUDE.ini`. QA's and DEV's are made now, by hand, with the owner.
+- **HELD:** no PROD, no helper 2b, 3 or 4, and not the i5's, before the owner's go.
+- Next numbers: EX_334 (Claude's); entry 1624; RAT-204; task T058.

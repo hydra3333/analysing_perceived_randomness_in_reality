@@ -1,0 +1,146 @@
+RAT-202, INFRASTRUCTURE APART FROM RESEARCH. STEP SHEET 4: BOTH PRODs.
+31 December 2026. FOR CHATGPT TO READ FIRST. THEN PART A AND PART B EACH NEED A GO OF THEIR OWN.
+
+Each command stands at the left edge. Type them one at a time. IF ANYTHING SAYS OTHER THAN WRITTEN HERE: do no more, and
+send me what it said.
+
+WHAT THIS DOES. It installs in each PROD the release that QA now has, RELEASE_3900X_20261231_180242. Each PROD then calculates
+everything again, once. QA's was clean, and its scores are those it had before (entry 1623).
+
+WHEN. A new draw does not matter. The install uses the draws that are in the tree. If you want a new draw's results first, run
+PROD's ordinary Run_Research.bat before you begin, let it end, and send me its last screen with the rest. Do not begin
+while a job runs or one is about to start: switch that tree's Scheduled Tasks off for the while, if it has any.
+
+
+=== PART A. PROD ON THE 3900X. ITS OWN GO. ABOUT AN HOUR AND A HALF ===
+
+STEP A-1. Your helper against the project's copy of it. This only looks, and should say "FC: no differences encountered":
+
+fc /b D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\OWNER_SCRIPTS\2b_Update_PROD_3900X.bat
+
+STEP A-2. The install. Read the plan before the second Y:
+
+D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat
+
+At its first question it should name RELEASE_3900X_20261231_180242.zip and the target G:\a_p_r_i_r_PROD. The plan should say:
+
+  it last applied RELEASE_3900X_20261228_182022
+  infrastructure: 30 files added or replaced, 5 removed. The engine differs: the tree's job makes everything again
+  DB, the project's files: 73 files: 0 new, 22 replaced, 51 already in place
+  DB, the owner's files: none in this release
+  remove: system/db_times.py (the project no longer supplies it)
+  Calculated again: everything, in both games (the engine differs)
+
+Anything else: answer N and send it to me. If it is right, Y. It makes a backup of PROD first
+(QA's took 20 minutes: let it), then installs, then the job: half an hour or so, with a backup of its own. At the end:
+"INSTALL COMPLETED. The tree's job then ended with exit code 0: clean."
+
+STEP A-3. E_68's earlier reports moved aside and kept, BEFORE the next job:
+
+cd /d G:\a_p_r_i_r_PROD
+md results\studies\E_068_before_RAT_202
+
+If that says that the folder exists already, stop there. Otherwise:
+
+move results\studies\E_068\E68_STUDY_POWERBALL_to_*.* results\studies\E_068_before_RAT_202\
+move results\studies\E_068\E68_STUDY_OZLOTTO_to_*.* results\studies\E_068_before_RAT_202\
+dir /b results\studies\E_068
+dir /b results\studies\E_068_before_RAT_202
+
+The first list should be E68_STUDY_LOG.txt alone; the second a .csv and a .txt of each report. If not, stop there.
+
+STEP A-4. PROD's own job, without the updater this once. It should calculate nothing again (no line that begins REBUILD); then
+the studies, both databases, and AV, which may rightly say "Nothing was run":
+
+Run_Research.bat --no-update
+
+STEP A-5. E_68 compared. It should say "FC: no differences encountered" twice:
+
+for %F in (results\studies\E_068\E68_STUDY_*_to_*.csv) do fc /b "results\studies\E_068_before_RAT_202\%~nxF" "%F"
+
+STEP A-6. The list of what its backups leave out, which leaves nothing out yet. If it asks whether to overwrite, answer N:
+
+copy BACKUP_EXCLUDE.example.ini BACKUP_EXCLUDE.ini
+fc /b BACKUP_EXCLUDE.example.ini BACKUP_EXCLUDE.ini
+
+It should say "FC: no differences encountered".
+
+Send me the screens. If the plan named the last draws 1597 and 1714, the job's two scores should be QA's to the last digit:
+0.994185673545 (Powerball) and 1.007615489835 (Oz Lotto). With a later draw they are others, and I compare them with
+your last ordinary job's.
+
+
+=== PART B. PROD ON THE i5. ITS OWN GO, AFTER PART A HAS BEEN READ. ===
+
+ON THE 3900X: copy the ZIP alone, RELEASE_3900X_20261231_180242.zip, from D:\DELETE_ME\a_p_r_i_r_transfer into the i5's
+E:\a_p_r_i_r\a_p_r_i_r_transfer.
+
+ON THE i5, all that follows. It calculates everything again with 4 workers, on an older PC: LET IT HAVE SOME HOURS. I have no
+measurement of the whole on that PC; tell me how long it took.
+
+STEP B-1. Your helper is the project's copy of it if this prints the number below. This only looks:
+
+certutil -hashfile E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat SHA256
+
+  dc213c0d6af32f28fc5ed72ef2b91e5dcc20822d1dbde7672245f10341c4279c
+
+STEP B-2. The install. Read the plan before the second Y:
+
+E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat
+
+At its first question it should name RELEASE_3900X_20261231_180242.zip and the target E:\a_p_r_i_r\a_p_r_i_r_PROD. The plan should say:
+
+  it last applied RELEASE_3900X_20261228_182022
+  infrastructure: 30 files added or replaced, 5 removed. The engine differs: the tree's job makes everything again
+  DB, the project's files: 73 files: 0 new, 22 replaced, 51 already in place
+  DB, the owner's files: none in this release
+  remove: system/db_times.py (the project no longer supplies it)
+  Calculated again: everything, in both games (the engine differs)
+
+Anything else: answer N and send it to me. If it is right, Y. It makes a backup first, then
+installs, then the job. At the end:
+"INSTALL COMPLETED. The tree's job then ended with exit code 0: clean."
+
+STEP B-3. E_68's earlier reports moved aside and kept, BEFORE the next job:
+
+cd /d E:\a_p_r_i_r\a_p_r_i_r_PROD
+md results\studies\E_068_before_RAT_202
+
+If that says that the folder exists already, stop there. Otherwise:
+
+move results\studies\E_068\E68_STUDY_POWERBALL_to_*.* results\studies\E_068_before_RAT_202\
+move results\studies\E_068\E68_STUDY_OZLOTTO_to_*.* results\studies\E_068_before_RAT_202\
+dir /b results\studies\E_068
+dir /b results\studies\E_068_before_RAT_202
+
+The first list should be E68_STUDY_LOG.txt alone; the second a .csv and a .txt of each report. If not, stop there.
+
+STEP B-4. The i5's own job, without the updater this once. It should calculate nothing again (no line that begins REBUILD); then
+the studies, both databases, and AV, which may rightly say "Nothing was run":
+
+Run_Research.bat --no-update
+
+STEP B-5. E_68 compared. It should say "FC: no differences encountered" twice:
+
+for %F in (results\studies\E_068\E68_STUDY_*_to_*.csv) do fc /b "results\studies\E_068_before_RAT_202\%~nxF" "%F"
+
+STEP B-6. The list of what its backups leave out, which leaves nothing out yet. If it asks whether to overwrite, answer N:
+
+copy BACKUP_EXCLUDE.example.ini BACKUP_EXCLUDE.ini
+fc /b BACKUP_EXCLUDE.example.ini BACKUP_EXCLUDE.ini
+
+It should say "FC: no differences encountered".
+
+Send me the screens.
+
+
+=== THEN ===
+
+Your ordinary Run_Research.bat is yours again in each tree, and its Scheduled Tasks, as soon as that tree's part is done. Not
+yet: helpers 3 (the 3900X's: QA from PROD) and 4 (DEV from PROD), until I have read part A's screens.
+AFTER BOTH: the experiment_db_root line in each tree's ENVIRONMENT.ini, its folder, and the text that explains it (R-064 in the
+reminders). Claude goes through it with you.
+
+IF A PROD MUST GO BACK: its backup made by the install (its name ends in _before_install.zip) is the way, not an older
+release. Do not start that yourself: send me the screen first.
+KEEP DEV_3900X_20261231_141404_on_demand.zip until both PRODs have this release.
