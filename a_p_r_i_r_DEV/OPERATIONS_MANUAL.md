@@ -539,8 +539,9 @@ A variant's folder, `src\methods\<family>\<variant>\`:
 
 ## 5. Settings, Python and worker processes
 
-**The settings file, `ENVIRONMENT.ini`** (one in every tree; written by you from `ENVIRONMENT.example.ini`; never
-copied, installed over or rewritten by a program):
+**The settings file, `ENVIRONMENT.ini`** (one in every tree; written by you from `ENVIRONMENT.example.ini`, in which every
+setting is switched off by a `;` until you take it away and write the tree's own value; never copied, installed over or
+rewritten by a program):
 
     [environment]
     role = PROD

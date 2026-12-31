@@ -7,6 +7,7 @@ Each test is named for the rule it proves and plants the fault that rule must ca
 import configparser
 import hashlib
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -17,6 +18,8 @@ from infrastructure.shared import settings
 from research import code_identity, method_flags, variant_folders
 
 TREE_OF_THIS_FILE = Path(__file__).resolve().parents[1]
+# How the supplied example switches a setting off: a ; with no space after it, at the start of the setting's line.
+SWITCHED_OFF = re.compile(r'^;(?=[a-z_]+ = )', re.MULTILINE)
 
 
 class SettingsFile(unittest.TestCase):
@@ -48,13 +51,20 @@ class SettingsFile(unittest.TestCase):
                          ('QA', self.tree, self.backups, None, None, settings.pc_name()))
         self.assertIsNone(read.other_pc())
 
-    def test_the_tracked_example_has_the_same_form(self):
+    def test_the_tracked_example_has_every_setting_switched_off_and_is_right_once_switched_on(self):
         text = (TREE_OF_THIS_FILE / settings.EXAMPLE_FILE_NAME).read_bytes().decode('ascii')
-        parser = configparser.ConfigParser(interpolation=None, delimiters=('=',), strict=True)
-        parser.read_string(text)
-        self.assertEqual(parser.sections(), ['environment'])
-        self.assertEqual(sorted(parser['environment']), ['backup_root', 'pc', 'role'])
-        self.assertEqual(settings.role_of_text(text, 'example'), 'DEV')
+        for switched_on, keys in ((False, []), (True, ['backup_root', 'experiment_db_root', 'instance', 'pc', 'role',
+                                                       'spread', 'transfer_root', 'workers'])):
+            with self.subTest(switched_on):
+                parser = configparser.ConfigParser(interpolation=None, delimiters=('=',), strict=True)
+                parser.read_string(SWITCHED_OFF.sub('', text) if switched_on else text)
+                self.assertEqual((parser.sections(), sorted(parser['environment'])), (['environment'], keys))
+        self.assertEqual(settings.role_of_text(SWITCHED_OFF.sub('', text), 'example'), 'DEV')
+
+    def test_the_example_copied_unchanged_is_refused(self):
+        example = (TREE_OF_THIS_FILE / settings.EXAMPLE_FILE_NAME).read_bytes()
+        (self.tree / 'ENVIRONMENT.ini').write_bytes(example)
+        self.refused(r'\[environment\] role: this setting is missing')
 
     def test_a_folder_without_a_settings_file_is_not_a_tree(self):
         (self.tree / 'ENVIRONMENT.ini').unlink()
