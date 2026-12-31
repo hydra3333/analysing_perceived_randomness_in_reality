@@ -35013,3 +35013,11 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NOT GIVEN BY THESE WORDS:** the go for step sheet 1. Parts A to C (the look, DEV's backup, the pull) need one, and
   part D (TASK_T056) another. Until then no pull; no helper 1 until the release.
 - Next numbers: EX_334 (Claude's); entry 1611; RAT-204; task T056.
+
+## 1611. THE OWNER'S GO FOR STEP SHEET 1, PARTS A TO C (31 December 2026)
+
+- **THE OWNER, 14:08:** "go", to Claude's question whether he gives his GO for parts A to C of step sheet 1: the look,
+  DEV's backup, and the pull. He runs them; nothing of them is run by an AI or by the runner.
+- **NOT GIVEN:** part D, the rehearsal (TASK_T056), which has a go of its own once his screens of A to C are read.
+  After the pull nothing runs in DEV until then, and neither helper 1 nor helper 4.
+- Next numbers: EX_334 (Claude's); entry 1612; RAT-204; task T056.
