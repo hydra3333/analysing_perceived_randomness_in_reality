@@ -35166,3 +35166,18 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **WAITING:** the reviewer's reading of DEV's screens (entry 1619) and of step sheet 3; then the owner's go. No
   approval, release or install before that, and no helper.
 - Next numbers: EX_334 (Claude's); entry 1621; RAT-204; task T058.
+
+## 1621. THE REVIEWER PASSES THE PROOF AND STEP SHEET 3 (31 December 2026)
+
+- **THE REVIEWER,** relayed by the owner at 17:49, on `20f1c12a`: **PASS on the proof:** every criterion of 6.3 is
+  met, and he found no allowance widened in the proof's program since `db9820c4`. Nothing in DEV's screens is
+  outstanding. **PASS on step sheet 3,** on the owner's go, as far as QA only. A static reading.
+- **HIS POINTS ARE IN THE SHEET, r1:** the two helpers it uses are compared by name with `fc /b` (a loop cannot notice
+  one that is missing); a pull that brings anything of DEV, or another fingerprint, stops at the helper's pause; e.py,
+  if chosen, must be named by the release; E_68's lists are looked at before QA's job, and that job must not REBUILD.
+  QA is compared with QA's own figures of 28 December, not with DEV's.
+- **THE OWNER, 17:47,** on a name that is on both lists: he likes the stop, "so no silent issue arises". So it stays a
+  stop, and is not made a warning.
+- **WAITING:** the owner's own list put right (part A), then his go for parts B and C. Each PROD has a go of its own
+  after QA.
+- Next numbers: EX_334 (Claude's); entry 1622; RAT-204; task T058.

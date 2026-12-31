@@ -1,5 +1,6 @@
 RAT-202, INFRASTRUCTURE APART FROM RESEARCH. STEP SHEET 3: YOUR LIST, THE APPROVALS, THE RELEASE, AND QA.
-31 December 2026. FOR CHATGPT TO READ FIRST. THEN IT NEEDS YOUR GO. (Part A alone needs no go: it is your own file.)
+31 December 2026, r1. ChatGPT has read it and passes it (entry 1621). IT NEEDS YOUR GO. (Part A alone needs no go: it is your
+own file.)
 
 Each command stands at the left edge. Type them one at a time. IF ANYTHING SAYS OTHER THAN WRITTEN HERE: do no more, and
 send me what it said.
@@ -27,17 +28,18 @@ STEP A-2. Look at what is left of your change:
 cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
 git diff -- DB\DB_INSTALL_OWNER.ini
 
-It should show the line about wildcards changed, perhaps a blank line, e.py if you chose it, and nothing more.
+It should show the line about wildcards changed, perhaps a blank line, e.py if you chose it, and nothing more. (If you chose
+e.py: it replaces any e.py that is in the DB folder of the tree it is installed in.)
 
 
 === PART B. THE APPROVALS AND THE RELEASE, IN DEV. A few minutes ===
 
-STEP B-1. Your helpers against the project's copies of them. This only looks:
+STEP B-1. The two helpers this sheet uses, against the project's copies of them. This only looks:
 
-for %F in (D:\DELETE_ME\a_p_r_i_r_transfer\*.bat) do fc "%F" "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\OWNER_SCRIPTS\%~nxF"
+fc /b D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\OWNER_SCRIPTS\1_Flag_And_Release_3900X.bat
+fc /b D:\DELETE_ME\a_p_r_i_r_transfer\2a_Update_QA_3900X.bat E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\OWNER_SCRIPTS\2a_Update_QA_3900X.bat
 
-It should say "FC: no differences encountered" for each. If a .bat there is not one of the project's copies, or differs: tell
-me before you go on.
+It should say "FC: no differences encountered" twice. If either is missing or differs: tell me before you go on.
 
 STEP B-2. Start helper 1 and answer Y. It pulls, then flags.
 
@@ -48,6 +50,9 @@ I expect "already flagged, unchanged" for all 106 methods, and two lines "flagge
       shared and backup 31ab8b37d4ea, installer e73224012d30
   the database software: 72 files, fingerprint 0af1d4bfc628
 and "the owner's own list would send now: none" (or e.py).
+
+The pull's own list of files should name nothing under a_p_r_i_r_DEV. If it does, or a fingerprint is another: leave the helper at
+its PAUSE box, commit nothing, and send me the screen.
 
 STEP B-3. At its PAUSE box, in a second window. Stage the two flags and your list, as here, not the box's git add -A:
 
@@ -63,6 +68,8 @@ git push
 STEP B-4. Close that window and answer Y in the first. The release must say the same fingerprints, 106 methods, and
 
   DB, the project's software: 73 files, fingerprint 0af1d4bfc628...
+
+(72 approved files and the approval itself.) If you chose e.py, the line under it must name e.py.
 
 IF IT DOES NOT CARRY DB, STOP: the old database software cannot work beside the new infrastructure.
 
@@ -87,7 +94,8 @@ I worked those counts out from today's release. If the plan says anything else, 
 It makes a backup of QA first (a few minutes), then installs, then QA's own job: about half an hour. At the end:
 "INSTALL COMPLETED. The tree's job then ended with exit code 0: clean."
 
-Two numbers to look for in it, the same as before to the last digit if QA is as it was on 28 December:
+Two numbers to look for in it, the same as before to the last digit if QA is as it was on 28 December (they are QA's own, and
+rightly not DEV's: QA's series begin at later draws):
   POWERBALL ... score (numerical lower bound) 0.994185673545
   OZLOTTO ... score (numerical lower bound) 1.007615489835
 
@@ -103,7 +111,9 @@ move results\studies\E_068\E68_STUDY_OZLOTTO_to_*.* results\studies\E_068_before
 dir /b results\studies\E_068
 dir /b results\studies\E_068_before_RAT_202
 
-STEP C-3. QA's own job, about 15 minutes. It should calculate nothing again; then the studies, both databases, and AV, which
+The first list should be E68_STUDY_LOG.txt alone; the second a .csv and a .txt of each report. If not, stop there.
+
+STEP C-3. QA's own job, about 15 minutes. It should calculate nothing again (no line that begins REBUILD); then the studies, both databases, and AV, which
 may rightly say "Nothing was run":
 
 Run_Research.bat --no-update
