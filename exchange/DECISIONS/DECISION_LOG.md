@@ -35021,3 +35021,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NOT GIVEN:** part D, the rehearsal (TASK_T056), which has a go of its own once his screens of A to C are read.
   After the pull nothing runs in DEV until then, and neither helper 1 nor helper 4.
 - Next numbers: EX_334 (Claude's); entry 1612; RAT-204; task T056.
+
+## 1612. STEP SHEET 1: PARTS A AND B DONE, DEV PULLED (31 December 2026)
+
+- **PART A,** 3900X and i5: all sixteen answers are "File Not Found": nothing called infrastructure, and no link, in
+  DEV, QA or either PROD. Step A-3, for the i5, is done with it.
+- **PART B, THE BACKUP FOR DEV'S SAME PROOF,** made before the pull, by the old software, 14:14 to 14:18:
+  `T:\a_p_r_i_r_backups\DEV\DEV_3900X_20261231_141404_on_demand.zip`. To be kept until every tree has the new release.
+  The owner also backed up the i5: `T:\a_p_r_i_r_backups\PROD\PROD_I4670_20261231_141408_on_demand.zip`.
+- **PART C, THE PULL,** `0e91d850` to `bf1526be`, fast-forward, no question asked. The `git status` before it was passed
+  over, and the three looks after it were typed one folder too deep, so they say nothing: they are asked for again.
+- **STILL HELD:** nothing runs in DEV; no helper 1, no helper 4. Part D (TASK_T056) needs its own go.
+- Next numbers: EX_334 (Claude's); entry 1613; RAT-204; task T056.
