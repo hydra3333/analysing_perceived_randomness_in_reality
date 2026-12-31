@@ -35070,3 +35070,24 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   a changed file; he put the installed file back in both, checked by its SHA-256. The i5's still holds the line.
 - **WAITING:** his go for TASK_T057. **STILL HELD:** nothing runs in DEV; no helper 1, no helper 4.
 - Next numbers: EX_334 (Claude's); entry 1615; RAT-204; task T058.
+
+## 1615. THE REHEARSAL ON WINDOWS PASSES (TASK_T057); STEP SHEET 2 WRITTEN (31 December 2026)
+
+- **THE OWNER, 16:20:** "go", for TASK_T057. **THE RUNNER: PASS**
+  (`CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T057.md`, `2e345266`), 16:22 to 16:38.
+- **SHOWN ON WINDOWS, BY THE REAL BATs, ON INVENTED RESULTS:** 37 of 37 cases: today's release to the new software in
+  DEV, QA and PROD, back and forward again; the project's proof SAME; the stand-ins of helpers 2a, 3 and 4; nine real
+  junctions refused by name with nothing changed; a file in the way; a folder that may not be listed. Then 318 tests
+  in twelve files, none failing, none skipped, so the tests with real junctions ran.
+- **EVERY WARNING IN THE OUTPUT WAS READ,** not the PASS lines alone. All are meant: AV's NOT DONE (no table of chance
+  for the invented draws), E_68's warning until its reports are moved, R1's planted failure and its half-installed
+  tree that will not run, L11's refusal. R8's sixteen lines W3 (starts that differ) were not on the task's list: the
+  copy's own plan says to expect them, and both cloud trials had the same sixteen.
+- **A FACT, NO FAULT:** an ordinary backup goes through a junction in `DB` and takes what lies behind it (L12). None
+  of his trees has one (entry 1612).
+- **NOT SHOWN YET:** real results. That is DEV's own job and its proof, step 4 of the manual's 6.3.
+- **STEP SHEET 2:** `exchange/Claude_RAT202_Step_Sheet_2_DEV_Job_And_Proof_20261231.txt`: E_68's reports aside, the
+  job without the updater, E_68 compared, the proof against the backup of 14:14. The reviewer reads the report and the
+  sheet; then the owner's go.
+- **STILL HELD:** nothing runs in DEV before that go; no helper 1, no helper 4.
+- Next numbers: EX_334 (Claude's); entry 1616; RAT-204; task T058.

@@ -2034,9 +2034,11 @@ with today's released software against the moved software. **THE ONE PAPER:**
 entry 1603):** "1. yes 2. per your recommendation." **WRITTEN (31 December 2026, entry 1604, `e13fd2d4` on `main`):**
 what was run is in `exchange/CLAUDE_WEB_TOOLS/infra_build/`. **THE REVIEWER'S CONDITIONAL PASS IS ANSWERED (31 December,
 entry 1606, `948be8ae`), AND SO IS HIS RECHECK (entry 1607, `f4318bbf`):** he has passed it all
-(entry 1610), and you have ratified the rulebook v0.14 (RAT-203). **YOURS: your go for step sheet 1**, parts A to C, then part D
-(`exchange/Claude_RAT202_Step_Sheet_1_Pull_And_Rehearsal_20261231.txt`). The reports of the study E_68 are to be moved aside
-once in every tree, before its next job (the manual, 6.3). **No pull before that go, and no helper 1.**
+(entry 1610), and you have ratified the rulebook v0.14 (RAT-203). DEV is pulled and
+the rehearsal on Windows passes (entries 1612 and 1615). **YOURS: your go for step sheet 2**, DEV's job and the proof
+(`exchange/Claude_RAT202_Step_Sheet_2_DEV_Job_And_Proof_20261231.txt`), once the reviewer has read the report. The reports of
+the study E_68 are to be moved aside once in every tree, before its next job (the manual, 6.3). **Nothing runs in DEV before
+that go, and no helper 1 or 4.**
 **When, after that:** the owner's own steps,
 each with his word: `Backup.bat` in DEV, pull, DEV's job, the SAME proof, the approvals INFRA and DB, a
 release, the installs; then his own `BACKUP_EXCLUDE.ini` files and `experiment_db_root` lines. His

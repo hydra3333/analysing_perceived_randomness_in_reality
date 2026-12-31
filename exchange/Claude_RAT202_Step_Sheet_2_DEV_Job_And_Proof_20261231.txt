@@ -1,0 +1,65 @@
+RAT-202, INFRASTRUCTURE APART FROM RESEARCH. STEP SHEET 2: DEV MAKES EVERYTHING AGAIN, AND THE PROOF.
+31 December 2026. NOT TO RUN BEFORE: ChatGPT has read the rehearsal's report (REPORT_T057) and this sheet; and your go.
+
+Each command stands at the left edge. Type them one at a time. IF ANYTHING SAYS OTHER THAN WRITTEN HERE: do no more, and
+send me what it said.
+
+WHAT THIS DOES. DEV, with its new software, calculates every method again for both games, once. Then a program compares
+all of it with the backup you made just before the pull: it must be the same. Nothing is approved, released or installed.
+QA and both PRODs are not touched. ABOUT 30 TO 45 MINUTES IN ALL, nearly all of it step 2.
+
+UNTIL STEP 4 HAS SAID SAME: no job in DEV without --no-update (a new draw in DEV would spoil the comparison), and neither
+helper 1 nor helper 4. PROD's own job after a draw goes on as always.
+
+
+=== STEP 1. The study E_68's earlier reports, moved aside and kept. A minute ===
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+md results\studies\E_068_before_RAT_202
+
+If that says that the folder exists already, stop there. Otherwise:
+
+move results\studies\E_068\E68_STUDY_POWERBALL_to_*.* results\studies\E_068_before_RAT_202\
+move results\studies\E_068\E68_STUDY_OZLOTTO_to_*.* results\studies\E_068_before_RAT_202\
+dir /b results\studies\E_068
+dir /b results\studies\E_068_before_RAT_202
+
+The first list should now be E68_STUDY_LOG.txt alone. The second should hold the reports of both games, a .csv and a .txt of
+each. (If a game had no report, its move says that it cannot find the file: tell me.)
+
+
+=== STEP 2. DEV's job, without the updater. About 15 to 30 minutes, then the databases and the study AV ===
+
+Run_Research.bat --no-update
+
+What it should say, among much else:
+  - for both games, that everything is calculated again because the engine changed (a line that begins REBUILD);
+  - "POWERBALL: finished" and "OZLOTTO: finished", with many thousands of forecasts and scores written;
+  - a backup made at the end;
+  - "E_68 study finished: every game done or left as it was.", and NO warning that names E_68;
+  - then the two databases built, and AV_RUN.
+
+If it ends with an error or says that the run is not clean, stop there. Do not start it again.
+
+
+=== STEP 3. The study E_68: its new report against the moved one. Seconds ===
+
+for %F in (results\studies\E_068\E68_STUDY_*_to_*.csv) do fc /b "results\studies\E_068_before_RAT_202\%~nxF" "%F"
+
+It should say "FC: no differences encountered" twice, once for each game. If it says that it cannot open a file, the new
+report ends at a draw that no earlier one did: nothing is wrong by that alone, but tell me, and it is compared another way.
+
+
+=== STEP 4. The proof. A minute or a few ===
+
+.venv\Scripts\python.exe -I -B infrastructure\deploy\compare_science_with_backup.py T:\a_p_r_i_r_backups\DEV\DEV_3900X_20261231_141404_on_demand.zip
+
+Its last line must begin: RESULT: SAME
+
+DIFFERENT or NOT COMPARED is a stop: keep everything as it is, and send me the whole output.
+
+
+=== THEN ===
+
+Send me the screens of all four steps, the whole of step 4's above all. ChatGPT and I read them before anything else. Keep
+the backup of 14:14. The approvals and the release are step sheet 3, with a go of their own, and still no helper 1.
