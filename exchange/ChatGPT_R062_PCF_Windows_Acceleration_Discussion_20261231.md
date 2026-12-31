@@ -1,9 +1,43 @@
 # R-062 PCF | Faster simulation on Windows | Discussion paper, 31 December 2026
 
-For the owner and Claude, when PCF resumes. No decision on language, no build request and no
-permission to install anything, use the runner, compile, score or access real data. No change
-to RAT-202. At the time of writing T057 has passed and the reviewer has accepted sheet 2.
-Resume there on the owner's separate GO. Keep helpers 1 and 4 on hold.
+Revision 2, discussion only. No language choice, new run, compilation or installation authorised.
+RAT-202 is separate. Entry 1618 covers the owner's DEV job and proofs. This paper is for PCF's return.
+
+## Proposed design step | Decide how to run the simulation before committing to an implementation
+
+**What is settled.** Entry 1583 and joint turns 16-17 settle what the two experiments are.
+R-062 follows a particle from encounter to encounter. R-063 is the separate one-lottery
+experiment, later. The outstanding implementation design includes the five corrections in
+turn 17 section 3. The trial code is not the reference for those five cases.
+
+**Where this fits.** Include acceleration explicitly in the short PCF design. Agree the
+calculation and evidence rules first. Use the already proposed disposable sizing trial on
+invented inputs, subject to the owner's GO, to test the implementation options. Return measured
+trade-offs to the owner before fixing the implementation language, work allocation, physical
+storage layout and delivery arrangements. No extra scientific experiment or permanent tool.
+
+1. Specify a batch in terms of its inputs, random stream, outputs and error behaviour. Keep
+   simulation work independent of worker assignment. Decide how large a batch fits in memory
+   and where to resume after interruption. No requirement to design a general plugin system.
+2. Establish a corrected Python/NumPy reference. Time it first. If computation is material,
+   the leading candidate is a native x64 C DLL called in batches through Python's ctypes for
+   the expensive inner loops only. Keep Cython and plain NumPy open. Stop if the simpler route
+   already meets the owner's needs. Compare end-to-end initial build and catch-up separately.
+3. Preserve full ANY paths up to the 1,000-box limit for unsuccessful launches, zero-radius
+   exclusion, shuffled simultaneous encounters, every launch including empty ones, and stable
+   path references across catch-up. Keep forecast timing labels. Check ordered encounters and
+   SQL replay against the rules as well as comparing implementations. No changes to the five
+   seeds, capture probabilities, rankings or evidence to improve speed.
+4. Keep Python in charge of the prevailing read-only results source, experiment databases under
+   experiment_db_root, and the agreed single-line progress at outer loops (entry 1587).
+   Test one worker and scaling on the 3900X, including the familiar ten-worker configuration
+   if appropriate. Measure contention, temperature and memory. Do not promise linear scaling.
+5. Bring back one recommendation with evidence, costs and any differences for the owner.
+   If native code wins, cover binary portability, file rules, identity, rebuild and delivery
+   before adoption. Keep the SQL Server question parked unless database timings warrant it.
+
+See ChatGPT_R062_R063_Closing_Joint_Turn_17_20261229.md and the R-062 reminder.
+The sections below give the alternatives and what a useful trial would measure.
 
 ## 1. The question
 
@@ -24,7 +58,8 @@ circles or need relaunches. At 50 seeds the corresponding figure would be 386,40
 This is a sizing illustration. No increase in seeds is proposed for the first scientific run.
 
 Turn 16 estimated about seven hours on one cloud core and about 46 GB for four initial files.
-Those are extrapolations from a trial, not 3900X measurements. Catching up after one draw
+The space estimate covers flight and aim data only. Add paths, relaunches, indexes and results.
+Both estimates are extrapolations from a cloud trial. Catching up after one draw
 is a different workload. More seeds also cost storage. Measure both workloads separately.
 
 The existing complete_evidence.py in exchange/CLAUDE_WEB_TOOLS/pcf_r062 already uses NumPy.
