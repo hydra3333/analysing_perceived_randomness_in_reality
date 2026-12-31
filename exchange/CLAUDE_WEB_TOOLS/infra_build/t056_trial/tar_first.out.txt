@@ -1,0 +1,3 @@
+As Git Bash gives it: exit code 128, tar: Cannot connect to D: resolve failed; nothing unpacked.
+Windows' own first: exit code 0; unpacked: a.txt.
+(Under Wine, 31 December 2026; the wrong tar is a planted D:\bad_first\tar.bat.)

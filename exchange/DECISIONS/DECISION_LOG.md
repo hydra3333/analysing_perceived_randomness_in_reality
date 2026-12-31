@@ -35047,3 +35047,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **LATER, BEFORE THE RELEASE:** a real release reads his list, so what he has put there is looked at with him first.
 - **WAITING:** his go for part D, after one more pull. **STILL HELD:** nothing runs in DEV; no helper 1, no helper 4.
 - Next numbers: EX_334 (Claude's); entry 1614; RAT-204; task T056.
+
+## 1614. TASK_T056 ON WINDOWS: STOP AT STEP 10, THE REHEARSAL'S OWN FAULT; TASK_T057 RUNS IT AGAIN (31 December 2026)
+
+- **THE OWNER STARTED PART D** himself after the second pull, and relayed the runner's result at 16:17. The report:
+  `CLAUDE_CODE_WORKING_FOLDER_TREE/outbox/REPORT_T056.md` (`2f3eadb4`).
+- **PASSED ON WINDOWS, BY THE REAL BATs, ON INVENTED RESULTS:** the three Pythons; O1 to O4; A1 to A5, with the new
+  software in DEV, the project's proof SAME, the approvals and both releases, and E_68 going on once its reports were
+  moved aside; R1 to R3, with an install that met a file held open and was then finished; R9 and R10.
+- **NOT AS EXPECTED: R4 TO R8, ONE CAUSE.** The stand-ins of helpers 2a, 3 and 4 call `tar`. The runner's Git Bash
+  puts Git's own tar before Windows' own, and Git's cannot unpack a ZIP on `D:`. So R4 left the old release in the
+  scratch QA, and R5 and R6 met that. No fault of the new software is shown. The owner's helpers, started from
+  Windows, find Windows' own.
+- **THE FAULT IS CLAUDE'S:** the program handed on the runner's own search path. The trials (Linux; Wine with a
+  stand-in tar) could not show it.
+- **PUT RIGHT:** the program puts Windows' own programs first for what it starts. Tried with a wrong tar planted
+  first: the same failure without the line, and unpacked with it.
+- **TASK_T057** is T056 again with that line, in a new folder. All of it, since each case needs the trees as the
+  earlier ones leave them; T056's ten steps took some twelve minutes. Not yet shown: R4 to R8, the junctions (L0 to
+  L13), the tests on Windows.
+- **ALSO TODAY:** the owner had removed a remark from `DB_INSTALL_PROJECT.ini` in QA and PROD, where DB_BUILD refuses
+  a changed file; he put the installed file back in both, checked by its SHA-256. The i5's still holds the line.
+- **WAITING:** his go for TASK_T057. **STILL HELD:** nothing runs in DEV; no helper 1, no helper 4.
+- Next numbers: EX_334 (Claude's); entry 1615; RAT-204; task T058.

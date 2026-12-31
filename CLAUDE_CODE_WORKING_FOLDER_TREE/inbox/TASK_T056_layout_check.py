@@ -521,6 +521,15 @@ def run_test_files(folder: Path) -> int:
     return 1 if failed else 0
 
 
+def windows_programs_first() -> None:
+    """Put Windows' own programs first for the commands this program starts, as they are in the owner's Command Prompt. The
+    runner starts it from Git Bash, which puts Git's own before them: a tar that cannot unpack a ZIP on D: (TASK_T056 stopped
+    at that), a find, a sort."""
+    if os.name == 'nt':
+        windows = os.environ['SystemRoot']
+        os.environ['PATH'] = os.pathsep.join([rf'{windows}\System32', windows, os.environ['PATH']])
+
+
 def main(arguments) -> int:
     """Run one command. Returns the exit code."""
     parser = argparse.ArgumentParser(description='TASK_T056: the regrouping on Windows, in scratch trees.')
@@ -532,6 +541,7 @@ def main(arguments) -> int:
     for name in ('software', 'receive'):
         commands.choices[name].add_argument('repository', type=Path)
     asked = parser.parse_args(arguments)
+    windows_programs_first()
     try:
         if asked.command == 'software':
             return make_software(asked.folder, asked.repository)
