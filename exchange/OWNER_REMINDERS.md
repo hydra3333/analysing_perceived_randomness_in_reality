@@ -2060,12 +2060,11 @@ the rehearsal on Windows passes (entries 1612 and 1615). **DEV'S JOB AND THE PRO
 (entry 1619). The reviewer passes it, and step sheet 3 (entry 1621).
 **STEP SHEET 3 IS DONE, ON YOUR GO** (18:00; `exchange/Claude_RAT202_Step_Sheet_3_Approvals_Release_QA_20261231.txt`;
 entries 1622 and 1623): approved, released (`RELEASE_3900X_20261231_180242`), and QA passes. QA has the later release too,
-`RELEASE_3900X_20261231_213055`, with the settings example in your layout (entries 1624 and 1625), and so has the 3900X's PROD
-(entry 1627). **NEXT:** the reviewer reads PROD's screens; then your go for the i5's PROD, part B of
-`exchange/Claude_RAT202_Step_Sheet_4_Both_PRODs_20261231.txt`. The
-reports of the study E_68 are to be moved aside once in every tree, before its next job (the manual, 6.3; the i5's remain).
+`RELEASE_3900X_20261231_213055`, with the settings example in your layout (entries 1624 and 1625), and so have both PRODs
+(entries 1627 and 1628): **ALL FOUR TREES HOLD THE NEW RELEASE.** **NEXT:** the reviewer reads the PRODs' screens. The
+reports of the study E_68 are to be moved aside once in every tree, before its next job (the manual, 6.3: done in every tree).
 Keep `DEV_3900X_20261231_141404_on_demand.zip`
-until every tree has the new release.
+until the reviewer has read them.
 **When, after that:** the owner's own steps,
 each with his word: `Backup.bat` in DEV, pull, DEV's job, the SAME proof, the approvals INFRA and DB, a
 release, the installs; then the two things below. His
@@ -2074,8 +2073,9 @@ runner task: a candidate for his ratification, `exchange/Claude_Runner_Rulebook_
 **YOUR TWO SETTINGS IN EVERY TREE, ONCE THE TREE HAS THE NEW RELEASE** (your words of 31 December, 18:12 to 19:45; entry 1622).
 Claude helps with both. Never while a job runs in that tree.
 1. **`BACKUP_EXCLUDE.ini`**, one in each of the four trees: a copy of that tree's `BACKUP_EXCLUDE.example.ini`, which has its
-heading text and leaves nothing out until you take a `;` away. DEV and QA after QA's last step; each PROD after its install.
-2. (DEV, QA and the 3900X's PROD: DONE, 31 December, 20:55; the i5 remains.) **`experiment_db_root`** in each tree's `ENVIRONMENT.ini`, "after all including i5 done": "check the ENVIRONMENT.ini in DEV QA
+heading text and leaves nothing out until you take a `;` away. DEV and QA after QA's last step; each PROD after its install. (QA: done. Left: the
+i5; the 3900X's PROD and DEV not seen yet.)
+2. (DEV, QA and the 3900X's PROD: DONE, 31 December, 20:55; the i5: its folder made, its line not seen yet.) **`experiment_db_root`** in each tree's `ENVIRONMENT.ini`, "after all including i5 done": "check the ENVIRONMENT.ini in DEV QA
 PROD i5 for the optional `experiment_db_root` line", "create the right folders and entries and some text explaining what it
 is and how to use it". The folders: on the 3900X `D:\a_p_r_i_r\EXPERIMENT_DB\DEV`, `\QA` and `\PROD`; on the i5
 `E:\a_p_r_i_r\EXPERIMENT_DB\PROD`. The text for the file, under `[environment]`, with the tree's own folder in its last line:

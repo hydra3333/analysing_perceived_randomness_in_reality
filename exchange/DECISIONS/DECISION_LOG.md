@@ -35307,3 +35307,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   PCF's results; it takes up the documents and the two additions of entry 1626. Noted under R-062. His handover is now
   H-2 v167.
 - Next numbers: EX_334 (Claude's); entry 1628; RAT-204; task T058.
+
+## 1628. THE i5'S PROD HAS IT TOO: THE NEW RELEASE IS IN ALL FOUR TREES (1 January 2027)
+
+- **THE OWNER HAS DONE THE i5's PROD TOO,** on the evening of 31 December. His screens:
+  `exchange/Owner_RAT202_PROD_I5_Console_20261231.txt`. The install's own screen is not in them. That it is in: the
+  new files carry 22:51, `infrastructure` is there and the old top-level folders are not, and the database build says
+  "installed from the release RELEASE_3900X_20261231_213055, and checked against its record".
+- **ITS ORDINARY JOB, WITH THE UPDATER,** 23:41 to 23:57: clean, no WARNING, no REBUILD (so the install's own job had
+  filled it); Powerball draw 1598 and Oz Lotto draw 1715 accepted, every overlapping draw matched; 106 forecasts and
+  106 scores in each game; both databases built, all five conditions passed (40,192 and 17,614 forecasts, one draw
+  more than the other trees); the studies ended cleanly; AV ran on the new draws, every check passed. In all 15 min 46
+  s.
+- **OTHER THAN THE SHEET:** E_68's earlier reports were deleted on the i5 and not moved aside, and the comparison was
+  not made there. Nothing needs doing: the same program with the same fingerprint gave the same bytes in DEV, QA and
+  the 3900X's PROD; the i5's readings of the past (-12.684 and -4.472 bits) are theirs; and its earlier reports lie in
+  its backups, `PROD_I4670_20261231_141408_on_demand.zip` among them.
+- **A CHECK THAT COSTS NOTHING:** when the 3900X's PROD next runs its ordinary job and has the same two draws, its
+  OV-1 scores should be the i5's to the last digit, 0.989797861376 and 0.986955321394, and E_68's forward test -0.269
+  and -0.186 bits.
+- **SO ALL FOUR TREES HOLD THE NEW RELEASE.** Left of RAT-202: the reviewer's reading of both PRODs' screens;
+  `BACKUP_EXCLUDE.ini` on the i5 (its listing shows none) and in the 3900X's PROD (not seen); a look at the i5's
+  `ENVIRONMENT.ini` (changed 22:45; its folder `E:\a_p_r_i_r\EXPERIMENT_DB\PROD` is made). Then
+  `DEV_3900X_20261231_141404_on_demand.zip` need no longer be kept for this, and Claude's handover is made afresh.
+- Next numbers: EX_334 (Claude's); entry 1629; RAT-204; task T058.
