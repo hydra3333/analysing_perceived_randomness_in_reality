@@ -1608,6 +1608,10 @@ only on his word or with something new. R-050 is apart. Status: PARKED.
 on your PC measures both size and speed, with a GO of its own (whether any part is compiled stays open); and
 `exchange/ChatGPT_R062_SQL_Server_Express_Parked_20261231.md`, SQL Server, parked, low priority.
 
+**HOW HE WANTS TO SEE ITS RESULTS** (his talk with the reviewer, 31 December 2026): the ranking by levels in any order he
+chooses, a separate Top 100, TOP and WORST, loops he can set, reports made again without simulating again:
+`exchange/ChatGPT_R062_PCF_Reporting_And_Parameter_Sweep_Addendum_20261231.md`; it goes into step 1 below.
+
 **THE STEPS WHEN IT RESUMES** (the reviewer's seven, which the owner put to Claude on 31 December 2026, 22:58, entry 1626; only
 the first of the two papers needs considering then): 1. the agreed specification and the five prototype corrections in one
 paper; 2. a preliminary architecture, with the expensive parts named; 3. the small proving experiment, size and speed
@@ -2056,10 +2060,11 @@ the rehearsal on Windows passes (entries 1612 and 1615). **DEV'S JOB AND THE PRO
 (entry 1619). The reviewer passes it, and step sheet 3 (entry 1621).
 **STEP SHEET 3 IS DONE, ON YOUR GO** (18:00; `exchange/Claude_RAT202_Step_Sheet_3_Approvals_Release_QA_20261231.txt`;
 entries 1622 and 1623): approved, released (`RELEASE_3900X_20261231_180242`), and QA passes. QA has the later release too,
-`RELEASE_3900X_20261231_213055`, with the settings example in your layout (entries 1624 and 1625). **NEXT:** the reviewer reads QA's
-screens and step sheet 4 (`exchange/Claude_RAT202_Step_Sheet_4_Both_PRODs_20261231.txt`), then your go for each PROD. The
-reports of the study E_68 are to be moved aside once in every tree, before its next job (the manual, 6.3; DEV's are done).
-**No PROD before its own go, and no helper 2b, 3 or 4.** Keep `DEV_3900X_20261231_141404_on_demand.zip`
+`RELEASE_3900X_20261231_213055`, with the settings example in your layout (entries 1624 and 1625), and so has the 3900X's PROD
+(entry 1627). **NEXT:** the reviewer reads PROD's screens; then your go for the i5's PROD, part B of
+`exchange/Claude_RAT202_Step_Sheet_4_Both_PRODs_20261231.txt`. The
+reports of the study E_68 are to be moved aside once in every tree, before its next job (the manual, 6.3; the i5's remain).
+Keep `DEV_3900X_20261231_141404_on_demand.zip`
 until every tree has the new release.
 **When, after that:** the owner's own steps,
 each with his word: `Backup.bat` in DEV, pull, DEV's job, the SAME proof, the approvals INFRA and DB, a

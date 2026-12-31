@@ -35283,3 +35283,27 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   matters then.
 - **NOTHING OF PCF STARTS NOW:** the PRODs come first.
 - Next numbers: EX_334 (Claude's); entry 1627; RAT-204; task T058.
+
+## 1627. PROD ON THE 3900X HAS THE NEW RELEASE, CLEAN (1 January 2027)
+
+- **PROD ON THE 3900X PASSES.** His screens, whole: `exchange/Owner_RAT202_PROD_3900X_Console_20261231.txt`. Helper 2b
+  is the project's copy. The install, 22:36 to 23:09, of `RELEASE_3900X_20261231_213055` over
+  `RELEASE_3900X_20261228_182022`: the plan was the sheet's (30 files, 5 removed; DB 0 new, 22 replaced, 51 in place,
+  one removed), a backup first (305 s), REBUILD of both games (40,086 and 39,980; 17,508 and 17,402), exit code 0. The
+  draws stayed at 1597 and 1714, so PROD's OV-1 scores should be QA's, and are, to the last digit: 0.994185673545 and
+  1.007615489835.
+- **E_68:** eight earlier reports moved aside and kept; after PROD's own job (23:40 to 23:49: nothing calculated
+  again, studies clean, both databases built with all five conditions passed, AV "Nothing was run") the new CSV and
+  the moved one hold the same bytes in both games. The row counts of PROD's two databases equal QA's in every table.
+  No WARNING in any of it.
+- **NOT SEEN YET:** step A-6, PROD's `BACKUP_EXCLUDE.ini` (the backups made that evening say there was none). Asked of
+  him.
+- **PROD ON THE 3900X IS HIS AGAIN,** ordinary jobs and Scheduled Tasks, the draw of 31 December with them; helpers 3
+  and 4 too, since PROD has the new release.
+- **NEXT:** the reviewer reads these screens; then the i5's PROD (part B), on a go of its own. After that Claude's
+  handover, H-1, is made afresh.
+- **FROM THE REVIEWER, FOR PCF:**
+  `exchange/ChatGPT_R062_PCF_Reporting_And_Parameter_Sweep_Addendum_20261231.md`: how the owner wants to see and rank
+  PCF's results; it takes up the documents and the two additions of entry 1626. Noted under R-062. His handover is now
+  H-2 v167.
+- Next numbers: EX_334 (Claude's); entry 1628; RAT-204; task T058.
