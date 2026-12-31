@@ -54,8 +54,9 @@ from pathlib import Path
 # This study's folder (<tree>/src/reporting/studies/E_068) and the tree it lies in, four folders up.
 STUDY_FOLDER = Path(__file__).resolve().parent
 TREE_ROOT = STUDY_FOLDER.parents[3]
-# The folders Python imports from: the engine and the methods' common code of the tree, and this study's folder.
-IMPORT_FOLDERS = (TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT, STUDY_FOLDER)
+# The folders Python imports from: this study's own first, so that the law it calculates with is the file whose SHA-256 its
+# reports name, whatever else lies in the tree; then the engine, the methods' common code, and the tree (infrastructure).
+IMPORT_FOLDERS = (STUDY_FOLDER, TREE_ROOT / 'src', TREE_ROOT / 'src' / 'methods', TREE_ROOT)
 for _folder in reversed(IMPORT_FOLDERS):
     if str(_folder) not in sys.path:
         sys.path.insert(0, str(_folder))

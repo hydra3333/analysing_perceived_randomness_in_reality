@@ -700,14 +700,18 @@ will have a step sheet; it goes by section 10 of `exchange\Claude_Infrastructure
 **The study E_68, once in every tree:** in DEV after the pull, in the others after the install, and before that tree's next
 job, move its earlier reports aside. They are kept, in a folder beside it. Each report names the SHA-256 of the study's
 program, whose import lines the move changed, and the study goes on only from a report of the same program (its README,
-"CONTINUITY UNCERTAIN"). It then makes them again from the same draws, with the same figures. In the tree's own folder:
+"CONTINUITY UNCERTAIN"). At its next run it makes a new report to the last draw on file, and goes on from that; the earlier
+reports are not made again, so keep them. In the tree's own folder (if the first line says that the folder is there
+already, stop):
 
        md results\studies\E_068_before_RAT_202
        move results\studies\E_068\E68_STUDY_POWERBALL_to_*.* results\studies\E_068_before_RAT_202\
        move results\studies\E_068\E68_STUDY_OZLOTTO_to_*.* results\studies\E_068_before_RAT_202\
 
-If it is forgotten, every job ends with a WARNING that names E_68, and nothing is harmed. If a tree ever goes back to a
-release of before RAT-202, move the new reports out and these back.
+Then `Run_Studies.bat`, and compare each game's newest CSV, moved and new, when both end at the same draw: `fc /b <the
+moved one> <the new one>` must find no differences. (The proof, SAME, does not look at this study.) If the step is
+forgotten, every job ends with a WARNING that names E_68, the study makes no new report, and nothing is harmed. If a
+tree ever goes back to a release of before RAT-202, move the new reports out and these back.
 
 **Keep the backup of step 2** until every tree has the release: a backup made later, of a tree that is part way, does
 not take its place. (This part goes when RAT-202 is in every tree.)

@@ -28,6 +28,7 @@ import hashlib
 import os
 import random
 import shutil
+import subprocess
 import sys
 import tempfile
 import types
@@ -64,7 +65,7 @@ TABLE_SHA256 = '8f4425a979028a1030991445770e04b1d342f714e7ccbc3f2ba3f161c58ba3f0
 # until the owner moves its earlier reports aside (its README, CONTINUITY UNCERTAIN). If a change is meant: tell him so, put
 # that step in his step sheet, and only then write the new SHA-256 here.
 IDENTITY_NOW = {'collective_law_v1.py': 'dc2bc0398528bd6ddd31fdfe66a22668d4a622c5a8b39508dd0307a0b8a978f5',
-                'study_e68.py': '8a209dd2fbdf9ef88a7a349b4db212156d48ac80e98f04c7668d55bd81d9d8dc'}     # RAT-202
+                'study_e68.py': 'abaee5b19edf71bb4a89a0da8c711316a99047feb8d38fa0985b0447e245d2ab'}     # RAT-202
 # The real barrels (low, high, drawn).
 REAL_BARRELS = {'POWERBALL': (1, 35, 7), 'OZLOTTO': (1, 47, 7)}
 # The fixture trees' game and draws: invented Powerball draws from 1144; the first target is 1248.
@@ -1278,6 +1279,21 @@ class TheIdentityAndTheRelease(unittest.TestCase):
     def test_a_changed_file_of_the_identity_is_met_here_before_it_stops_the_study_in_every_tree(self):
         self.assertEqual({name: study_e68.file_sha256(STUDY / name) for name in study_e68.IDENTITY_FILES}, IDENTITY_NOW,
                          'read the remark at IDENTITY_NOW before changing it')
+
+    def test_the_law_it_calculates_with_is_the_file_it_names_whatever_lies_elsewhere_in_the_tree(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tree = Path(folder).resolve() / 'x_DEV'
+            for part in ('src', 'infrastructure/shared'):
+                shutil.copytree(DEV_ROOT / part, tree / part, ignore=shutil.ignore_patterns('__pycache__'))
+            for place in (tree, tree / 'src', tree / 'src/methods'):
+                (place / 'collective_law_v1.py').write_bytes(b"raise RuntimeError('another file of the same name')\r\n")
+            program = tree / 'src/reporting/studies/E_068/study_e68.py'
+            load = ('import importlib.util, sys; found = importlib.util.spec_from_file_location("study_e68", sys.argv[1]); '
+                    'study = importlib.util.module_from_spec(found); found.loader.exec_module(study); print(study.law.__file__)')
+            done = subprocess.run([sys.executable, '-I', '-B', '-c', load, str(program)], capture_output=True, text=True,
+                                  cwd=tree)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertEqual(Path(done.stdout.strip()), program.with_name('collective_law_v1.py'))
 
     def test_the_identity_names_the_two_scientific_files_and_not_the_readme_or_the_bat(self):
         self.assertEqual(study_e68.IDENTITY_FILES, ('collective_law_v1.py', 'study_e68.py'))
