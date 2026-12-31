@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 31 December 2026, 16:44 (entries 1116 to 1615: seven families released on 14 December; E_73 and
+**Last updated:** 31 December 2026, 16:45 (entries 1116 to 1616: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -245,7 +245,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   answered by Claude's turn 3 (1351 to 1355); its position v0.2 concurred with (1356); R-051 and R-052 kept
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
-  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v151 is in
+  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v152 is in
   force (entry 1605).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
   **R-052 is RESUMED (entries 1362 to 1370), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
@@ -413,8 +413,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v151** (H-1 v150 with a new section 6ZW, entries 1601 to 1604; ratified under RAT-153 as committed,
-  entry 1605): `doc/HANDOVER/Claude_Primary_Handover_H1_v151.md`
+- **For Claude: H-1 v152** (H-1 v151 with a new section 6ZX, entries 1605 to 1615; ratified under RAT-153 as committed,
+  entry 1616): `doc/HANDOVER/Claude_Primary_Handover_H1_v152.md`
   (SHA-256 `e4e09ec572aeea253947d43690c249004fbac7c542312bf307ca3ea816ab7958`) and its blurb beside it
   (SHA-256 `790f7d55a49d3ee969d829f33b1c0965a8733e569aca6b3cc8bea5ed04c54523`).
   H-1 v150 (entry 1601) and earlier are history.
@@ -460,4 +460,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1616; RAT-204; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1617; RAT-204; task T058. The decision log's last entry is the authority.

@@ -35091,3 +35091,10 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   sheet; then the owner's go.
 - **STILL HELD:** nothing runs in DEV before that go; no helper 1, no helper 4.
 - Next numbers: EX_334 (Claude's); entry 1616; RAT-204; task T058.
+
+## 1616. H-1 v152 IN FORCE (31 December 2026)
+
+- **H-1 v152** (`doc/HANDOVER/Claude_Primary_Handover_H1_v152.md` and its blurb) is H-1 v151 with a new section 6ZX,
+  entries 1605 to 1615: RAT-202 passed by the reviewer, pulled into DEV and rehearsed on Windows; next DEV's job and the
+  proof, on the owner's go. Ratified as committed (RAT-153). Made by `exchange/CLAUDE_WEB_TOOLS/h1v152/make_h1_v152.py`.
+- Next numbers: EX_334 (Claude's); entry 1617; RAT-204; task T058.
