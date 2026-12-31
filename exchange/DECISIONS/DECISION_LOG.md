@@ -35112,3 +35112,9 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **WAITING:** the owner's go for step sheet 2. A refusal of a redirected game folder in a copy of data stays a matter
   for after the rollout.
 - Next numbers: EX_334 (Claude's); entry 1618; RAT-204; task T058.
+
+## 1618. THE OWNER'S GO FOR STEP SHEET 2 (31 December 2026)
+
+- **THE OWNER, 16:52:** "go", to: E_68's reports moved aside, DEV's job without the updater, and the two comparisons.
+  He runs them. Both AIs read the screens before anything more. No approval, release or install, and no helper 1 or 4.
+- Next numbers: EX_334 (Claude's); entry 1619; RAT-204; task T058.
