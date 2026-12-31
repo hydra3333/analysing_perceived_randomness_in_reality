@@ -35118,3 +35118,32 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **THE OWNER, 16:52:** "go", to: E_68's reports moved aside, DEV's job without the updater, and the two comparisons.
   He runs them. Both AIs read the screens before anything more. No approval, release or install, and no helper 1 or 4.
 - Next numbers: EX_334 (Claude's); entry 1619; RAT-204; task T058.
+
+## 1619. DEV'S OWN JOB AND THE PROOF: SAME (31 December 2026)
+
+- **THE OWNER RAN STEP SHEET 2,** 16:53 to 17:36, on the 3900X, under his go of entry 1618. His screens, whole:
+  `exchange/Owner_RAT202_DEV_Job_And_Proof_Console_20261231.txt`.
+- **E_68:** eight earlier reports moved aside and kept (four of each game); the log alone left. After the job, its new
+  CSV and the moved one hold the same bytes in both games (to draws 1597 and 1714; `fc /b`, no differences).
+- **DEV'S JOB, without the updater:** REBUILD of both games (212 stored method results), 10 of 10 workers VERIFIED, no
+  WARNING line of any kind. Powerball 40,086 forecasts, 39,980 scores, 13,142 report files; Oz Lotto 17,508, 17,402
+  and 5,285. Its backup: `DEV_3900X_20261231_172448_after_job.zip`, 3,791 MB of files in 162 s. The studies ended
+  cleanly; both databases built, all five conditions of acceptance passed in each; the movie page made; AV rightly
+  said "Nothing was run". In all 40 min 56 s.
+- **THE PROOF: RESULT: SAME,** against `DEV_3900X_20261231_141404_on_demand.zip`, made before the pull. Every
+  criterion of the manual's 6.3 is met: engine `821891e4459b` in the backup, `ea1f36c533b7` in the tree; 106 methods
+  in both, missing 0, unexpected 0, changed 0; the same three noughts in all eight lines of records; TIME used on
+  every forecast and every score line of both games; the same Python and packages in both; no allowance widened.
+- **THE TREE'S ENGINE IS THE COMMITTED ONE:** the fingerprint worked out by Claude from the clone of `main` is
+  `ea1f36c533b7a3041f3c81b21914402a8b3dd738d62d7e7fb5609e54ea46a2be`.
+- **SO:** the move of the infrastructure changed no science. Step 4 of the manual's order for RAT-202 is done. A line
+  of the job that may puzzle: "2 report files that the records no longer give were removed", once for each game, is
+  the ordinary tidying of reports, seen at earlier full recalculations too.
+- **KEEP** the backup of 14:14 until every tree has the new release.
+- **NEXT:** the reviewer reads the screens. Then step sheet 3 (the approvals INFRA and DB, the release, QA), on the
+  owner's own go. Until then no approval, release, install, helper 1 or helper 4.
+- **FROM THE REVIEWER, FOR PCF (R-062), NOT FOR NOW:**
+  `exchange/ChatGPT_R062_PCF_Windows_Acceleration_Discussion_20261231.md` (revision 3; it records the owner's
+  agreement to one combined trial of size and speed on his PC, with a GO of its own) and
+  `exchange/ChatGPT_R062_SQL_Server_Express_Parked_20261231.md` (parked). Noted under R-062 in the reminders.
+- Next numbers: EX_334 (Claude's); entry 1620; RAT-204; task T058.

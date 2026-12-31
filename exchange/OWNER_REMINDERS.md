@@ -1603,6 +1603,11 @@ only on his word or with something new. R-050 is apart. Status: PARKED.
 
 ## R-062  Probabilistic Capture Fields (PCF): seven particles, each caught by a number's field (his, 29 December 2026)
 
+**TO READ WHEN IT RESUMES (31 December 2026, the reviewer's papers, entry 1619):**
+`exchange/ChatGPT_R062_PCF_Windows_Acceleration_Discussion_20261231.md`, which records your agreement that the small trial
+on your PC measures both size and speed, with a GO of its own (whether any part is compiled stays open); and
+`exchange/ChatGPT_R062_SQL_Server_Express_Parked_20261231.md`, SQL Server, parked, low priority.
+
 **What the owner wants** (to the reviewer; kept whole in the reviewer's four papers of 29 December, below): every
 numbered place has a probability field round its centre; a projected particle may be captured by it; a place that has
 captured is taken for the rest of that simulated draw; seven particles go one after another in exit order; starts and
@@ -2035,10 +2040,11 @@ entry 1603):** "1. yes 2. per your recommendation." **WRITTEN (31 December 2026,
 what was run is in `exchange/CLAUDE_WEB_TOOLS/infra_build/`. **THE REVIEWER'S CONDITIONAL PASS IS ANSWERED (31 December,
 entry 1606, `948be8ae`), AND SO IS HIS RECHECK (entry 1607, `f4318bbf`):** he has passed it all
 (entry 1610), and you have ratified the rulebook v0.14 (RAT-203). DEV is pulled and
-the rehearsal on Windows passes (entries 1612 and 1615). **YOURS: your go for step sheet 2**, DEV's job and the proof
-(`exchange/Claude_RAT202_Step_Sheet_2_DEV_Job_And_Proof_20261231.txt`), once the reviewer has read the report. The reports of
-the study E_68 are to be moved aside once in every tree, before its next job (the manual, 6.3). **Nothing runs in DEV before
-that go, and no helper 1 or 4.**
+the rehearsal on Windows passes (entries 1612 and 1615). **DEV'S JOB AND THE PROOF ARE DONE: SAME**
+(entry 1619). Next: the reviewer reads the screens, then step sheet 3 (the approvals, the release, QA) on your go. The
+reports of the study E_68 are to be moved aside once in every tree, before its next job (the manual, 6.3; DEV's are done).
+**No approval, release or install before that go, and no helper 1 or 4.** Keep `DEV_3900X_20261231_141404_on_demand.zip`
+until every tree has the new release.
 **When, after that:** the owner's own steps,
 each with his word: `Backup.bat` in DEV, pull, DEV's job, the SAME proof, the approvals INFRA and DB, a
 release, the installs; then his own `BACKUP_EXCLUDE.ini` files and `experiment_db_root` lines. His
