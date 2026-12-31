@@ -1,20 +1,31 @@
 # R-062 PCF | Faster simulation on Windows | Discussion paper, 31 December 2026
 
-Revision 2, discussion only. No language choice, new run, compilation or installation authorised.
+Revision 3, planning decision recorded. No language choice, new run, compilation or installation authorised.
 RAT-202 is separate. Entry 1618 covers the owner's DEV job and proofs. This paper is for PCF's return.
 
-## Proposed design step | Decide how to run the simulation before committing to an implementation
+## Owner's decision | One combined sizing and acceleration trial
+
+On 31 December 2026 the owner agreed to include the acceleration investigation in the small,
+disposable PCF sizing trial on his PC. Use the same representative workload for both purposes.
+The trial still needs a separate GO. The choice of implementation technology remains open.
+
+## Reviewer's recommended sequence when PCF resumes
+
+1. Consolidate the agreed experimental specification and five prototype corrections.
+2. Sketch the implementation, identifying the expensive loops and the data they consume and return.
+3. Run the combined trial on invented inputs on the 3900X with the owner's GO. Measure both
+   computational cost and the cost of storing and retrieving the full evidence.
+4. Claude and the reviewer assess the measurements and recommend a technology for the owner to decide.
+5. Complete the detailed implementation design in light of that choice.
+6. Submit the design for independent review and the owner's ratification.
+7. Build, test and trial on the owner's authority.
+
+## Scope of the combined trial
 
 **What is settled.** Entry 1583 and joint turns 16-17 settle what the two experiments are.
 R-062 follows a particle from encounter to encounter. R-063 is the separate one-lottery
 experiment, later. The outstanding implementation design includes the five corrections in
 turn 17 section 3. The trial code is not the reference for those five cases.
-
-**Where this fits.** Include acceleration explicitly in the short PCF design. Agree the
-calculation and evidence rules first. Use the already proposed disposable sizing trial on
-invented inputs, subject to the owner's GO, to test the implementation options. Return measured
-trade-offs to the owner before fixing the implementation language, work allocation, physical
-storage layout and delivery arrangements. No extra scientific experiment or permanent tool.
 
 1. Specify a batch in terms of its inputs, random stream, outputs and error behaviour. Keep
    simulation work independent of worker assignment. Decide how large a batch fits in memory
