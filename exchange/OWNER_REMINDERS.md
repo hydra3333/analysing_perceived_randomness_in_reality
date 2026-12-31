@@ -2042,14 +2042,32 @@ entry 1606, `948be8ae`), AND SO IS HIS RECHECK (entry 1607, `f4318bbf`):** he ha
 (entry 1610), and you have ratified the rulebook v0.14 (RAT-203). DEV is pulled and
 the rehearsal on Windows passes (entries 1612 and 1615). **DEV'S JOB AND THE PROOF ARE DONE: SAME**
 (entry 1619). The reviewer passes it, and step sheet 3 (entry 1621).
-**YOURS NOW: your go for step sheet 3** (`exchange/Claude_RAT202_Step_Sheet_3_Approvals_Release_QA_20261231.txt`), its part A first: the
-project's own names taken out of your `DB_INSTALL_OWNER.ini`, which would stop the release (entry 1620). The
+**STEP SHEET 3 IS UNDER WAY ON YOUR GO** (18:00; `exchange/Claude_RAT202_Step_Sheet_3_Approvals_Release_QA_20261231.txt`;
+entry 1622): approved, released (`RELEASE_3900X_20261231_180242`) and installed in QA. **YOURS NOW:** QA's steps C-2 to C-4. The
 reports of the study E_68 are to be moved aside once in every tree, before its next job (the manual, 6.3; DEV's are done).
-**No approval, release or install before that go, and no helper 1 or 4.** Keep `DEV_3900X_20261231_141404_on_demand.zip`
+**No PROD before its own go, and no helper 2b, 3 or 4.** Keep `DEV_3900X_20261231_141404_on_demand.zip`
 until every tree has the new release.
 **When, after that:** the owner's own steps,
 each with his word: `Backup.bat` in DEV, pull, DEV's job, the SAME proof, the approvals INFRA and DB, a
-release, the installs; then his own `BACKUP_EXCLUDE.ini` files and `experiment_db_root` lines. His
+release, the installs; then the two things below. His
 `DB_INSTALL_OWNER.ini` still says "No wildcards": his to change. The runner's rulebook v0.14 comes before the next
 runner task: a candidate for his ratification, `exchange/Claude_Runner_Rulebook_v0_14_Candidate_20261231.md`.
-Status: OPEN; with the reviewer.
+**YOUR TWO SETTINGS IN EVERY TREE, ONCE THE TREE HAS THE NEW RELEASE** (your words of 31 December, 18:12 to 19:45; entry 1622).
+Claude helps with both. Never while a job runs in that tree.
+1. **`BACKUP_EXCLUDE.ini`**, one in each of the four trees: a copy of that tree's `BACKUP_EXCLUDE.example.ini`, which has its
+heading text and leaves nothing out until you take a `;` away. DEV and QA after QA's last step; each PROD after its install.
+2. **`experiment_db_root`** in each tree's `ENVIRONMENT.ini`, "after all including i5 done": "check the ENVIRONMENT.ini in DEV QA
+PROD i5 for the optional `experiment_db_root` line", "create the right folders and entries and some text explaining what it
+is and how to use it". The folders: on the 3900X `D:\a_p_r_i_r\EXPERIMENT_DB\DEV`, `\QA` and `\PROD`; on the i5
+`E:\a_p_r_i_r\EXPERIMENT_DB\PROD`. The text for the file, under `[environment]`, with the tree's own folder in its last line:
+
+    ; experiment_db_root (optional): where the experiments, such as R-062 PCF, keep their databases and reports.
+    ;   What it is: a folder of this tree's own, outside the tree and outside its backup folder. Each experiment makes a
+    ;     folder of its own in it, by itself, when it first needs one.
+    ;   How to use it: write the full path once, below. Nothing else is needed. Give each tree a different folder.
+    ;   Who reads it: only an experiment. If the line is left out or wrong, that experiment refuses and says so; the
+    ;     research job, the reports, DB and the backups are not affected, and nothing is calculated again.
+    ;   NO BACKUP OF THE TREE HOLDS WHAT LIES THERE. Keep a copy yourself of anything you could not make again.
+    experiment_db_root = D:\a_p_r_i_r\EXPERIMENT_DB\DEV
+
+Status: OPEN; the rollout, then the two settings.

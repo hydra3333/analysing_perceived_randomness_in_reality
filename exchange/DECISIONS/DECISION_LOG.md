@@ -35181,3 +35181,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **WAITING:** the owner's own list put right (part A), then his go for parts B and C. Each PROD has a go of its own
   after QA.
 - Next numbers: EX_334 (Claude's); entry 1622; RAT-204; task T058.
+
+## 1622. THE RELEASE IS MADE AND INSTALLED IN QA; TWO SETTINGS HE WANTS IN EVERY TREE (31 December 2026)
+
+- **HIS GO FOR STEP SHEET 3,** 18:00 ("lets continuie", in answer to the question whether it had his go; taken as the
+  go, and said to him so), through QA only.
+- **THE APPROVALS** are his commit `45cd1a83`, 18:02: the infrastructure (engine `ea1f36c533b7`) and the database
+  software (`0af1d4bfc628`), each as expected. Two files of his AV report of 28 December went with it (`git add -A`):
+  harmless. His `DB_INSTALL_OWNER.ini` is again the committed one, which sends nothing. Claude made a release from
+  that commit on a throwaway copy: 106 methods, DB carried.
+- **THE RELEASE** `RELEASE_3900X_20261231_180242`, **INSTALLED IN QA,** 18:04 to 18:57 (screen relayed 19:42; to be
+  saved whole with the rest of QA's). The plan was the sheet's: 30 files added or replaced, 5 removed; DB 0 new, 22
+  replaced, 51 in place, one removed. REBUILD of both games: 40,086 and 39,980 for Powerball, 17,508 and 17,402 for Oz
+  Lotto. QA's two OV-1 scores are those of 28 December to the last digit: 0.994185673545 and 1.007615489835. "INSTALL
+  COMPLETED ... exit code 0: clean." No WARNING.
+- **A LOOK, NOT A FAULT:** the backup before the install took 1,187 s and the one after the job 308 s, for the same
+  5,431 MB. Likely the first had to read thousands of small files from the disk; not measured.
+- **HE ASKS FOR TWO THINGS IN EVERY TREE,** once it has the release: a `BACKUP_EXCLUDE.ini` that leaves nothing out
+  yet but explains itself (the supplied example, copied under that name; no other install is needed), and, after the
+  i5, the `experiment_db_root` line, its folder and a text that explains it. Both are in the reminders under R-064,
+  the text ready to paste.
+- **NEXT:** E_68's reports aside in QA, QA's own job, E_68 compared; both AIs read the screens; then the sheet for the
+  PRODs, each on its own go.
+- Next numbers: EX_334 (Claude's); entry 1623; RAT-204; task T058.
