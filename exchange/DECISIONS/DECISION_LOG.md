@@ -35098,3 +35098,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   entries 1605 to 1615: RAT-202 passed by the reviewer, pulled into DEV and rehearsed on Windows; next DEV's job and the
   proof, on the owner's go. Ratified as committed (RAT-153). Made by `exchange/CLAUDE_WEB_TOOLS/h1v152/make_h1_v152.py`.
 - Next numbers: EX_334 (Claude's); entry 1617; RAT-204; task T058.
+
+## 1617. THE REVIEWER ACCEPTS THE REHEARSAL AND STEP SHEET 2; A CORRECTION OF ENTRY 1615 (31 December 2026)
+
+- **THE REVIEWER,** relayed by the owner at 16:51: TASK_T057 is accepted as the Windows rehearsal of RAT-202, and step
+  sheet 2 is accepted. His technical hold on DEV's own job is lifted. The job and both comparisons are read by both
+  AIs before anything more; no helper 1 or 4, approval, release or install. A static review.
+- **CORRECTION OF ENTRY 1615, L12:** it says that none of the owner's trees has a junction in `DB`. That is more than
+  was looked at: he looked at each tree's top level, `src` and `results` (entry 1612), not inside `DB`. No new check
+  or restriction follows, and nothing waits for it.
+- **STEP SHEET 2 IS r1,** with the reviewer's two remarks: AV may rightly say "Nothing was run"; and the job's exit
+  code does not speak for the studies, the databases and AV after it.
+- **WAITING:** the owner's go for step sheet 2. A refusal of a redirected game folder in a copy of data stays a matter
+  for after the rollout.
+- Next numbers: EX_334 (Claude's); entry 1618; RAT-204; task T058.

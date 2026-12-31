@@ -1,5 +1,5 @@
 RAT-202, INFRASTRUCTURE APART FROM RESEARCH. STEP SHEET 2: DEV MAKES EVERYTHING AGAIN, AND THE PROOF.
-31 December 2026. NOT TO RUN BEFORE: ChatGPT has read the rehearsal's report (REPORT_T057) and this sheet; and your go.
+31 December 2026, r1. ChatGPT has read the rehearsal's report and this sheet, and passes both (entry 1617). IT NEEDS YOUR GO.
 
 Each command stands at the left edge. Type them one at a time. IF ANYTHING SAYS OTHER THAN WRITTEN HERE: do no more, and
 send me what it said.
@@ -37,7 +37,11 @@ What it should say, among much else:
   - "POWERBALL: finished" and "OZLOTTO: finished", with many thousands of forecasts and scores written;
   - a backup made at the end;
   - "E_68 study finished: every game done or left as it was.", and NO warning that names E_68;
-  - then the two databases built, and AV_RUN.
+  - then the two databases built, and AV_RUN. AV may say "Nothing was run": it means that a finished report of the same draws
+    is there already, and is a good ending.
+
+The job's own ending does not speak for what follows it. So look at the last lines of each: the studies, the databases and
+AV. Any WARNING or NOT DONE there: carry on with steps 3 and 4, and send it to me.
 
 If it ends with an error or says that the run is not clean, stop there. Do not start it again.
 

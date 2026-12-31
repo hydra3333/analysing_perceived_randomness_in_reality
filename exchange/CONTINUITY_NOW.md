@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 31 December 2026, 16:45 (entries 1116 to 1616: seven families released on 14 December; E_73 and
+**Last updated:** 31 December 2026, 16:51 (entries 1116 to 1617: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -111,7 +111,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   entry 1603), is `exchange/Claude_Infrastructure_And_Research_Plan_v0_2_20261230.md`; IT IS NOW WRITTEN INTO DEV'S
   CODE ON `main` (`e13fd2d4`, entry 1604), READ BY THE REVIEWER (a conditional pass) AND CORRECTED (`948be8ae`, entry
   1606 to 1609), AND HE HAS PASSED IT (entry 1610). DEV IS PULLED (entry 1612) AND THE REHEARSAL ON WINDOWS PASSES
-  (TASK_T057, entry 1615); HE NOW READS ITS REPORT AND STEP SHEET 2; YOURS: your go for that sheet, DEV's job and the proof
+  (TASK_T057, entry 1615); HE ACCEPTS IT AND STEP SHEET 2 (entry 1617); YOURS: your go for that sheet, DEV's job and the proof
   (`exchange/Claude_RAT202_Step_Sheet_2_DEV_Job_And_Proof_20261231.txt`); UNTIL THEN NOTHING RUNS IN DEV, AND NO HELPER 1 OR
   4 (the design: entry 1589,
   `exchange/Claude_R064_Short_Design_v0_2_20261230.md`); then PCF's design note; then R-058. The incoming leads are settled (entries 1486 to
@@ -460,4 +460,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1617; RAT-204; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1618; RAT-204; task T058. The decision log's last entry is the authority.
