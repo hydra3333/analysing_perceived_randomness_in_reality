@@ -34961,3 +34961,15 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** the reviewer reads the correction, E_68's step, T056 and the step sheet; the owner's word on the rulebook
   v0.14 and on E_68's step; then his go for the pull. **STILL HELD: no pull, no helper 1.**
 - Next numbers: EX_334 (Claude's); entry 1608; RAT-203; task T056.
+
+## 1608. THE CODING PRACTICES: ONE ITEM DRAFTED, AT THE OWNER'S WORD (31 December 2026)
+
+- **THE OWNER** asked what kind of error had let E_68's fault (entry 1607) past several reviews. Claude's answer: an
+  error of planning, Claude's own. The question "what records this file's exact contents?" was asked of the engine
+  alone; the tests and trials did not give the new program an old report; the reviews read the same plan and list.
+- **THE OWNER, 11:51:** "i think please draft it". Drafted, not in force:
+  `exchange/Claude_Coding_Practices_One_Item_Candidate_20261231.md`, one item for section 6 of the coding practices.
+  The reviewer reads it with the rest; then the owner's word.
+- **STILL WAITING FOR THE OWNER'S WORD:** the runner's rulebook v0.14, and E_68's step. **STILL HELD: no pull, no
+  helper 1.**
+- Next numbers: EX_334 (Claude's); entry 1609; RAT-203; task T056.
