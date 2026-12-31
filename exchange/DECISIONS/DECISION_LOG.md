@@ -35033,3 +35033,17 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   over, and the three looks after it were typed one folder too deep, so they say nothing: they are asked for again.
 - **STILL HELD:** nothing runs in DEV; no helper 1, no helper 4. Part D (TASK_T056) needs its own go.
 - Next numbers: EX_334 (Claude's); entry 1613; RAT-204; task T056.
+
+## 1613. THE PULL IS AS IT SHOULD BE; TASK_T056 r2 LEAVES THE OWNER'S LIST ALONE (31 December 2026)
+
+- **THE LOOKS OF STEP C-2, TYPED AGAIN:** the old folders `deploy` and `installer` are gone, and `infrastructure`
+  holds backup, deploy, installer and shared. Part C is done.
+- **`git status` NAMES ONE FILE,** `a_p_r_i_r_DEV/DB/DB_INSTALL_OWNER.ini`: the owner's own list, changed on his PC.
+  It is his to change. Step 1 of TASK_T056 would have stopped at it, and his entries could have gone into the scratch
+  trees.
+- **TASK_T056 IS r2:** that file is neither asked about, read nor copied; the scratch copies get it as committed, with
+  no entries, which is what every trial had. Tried in the cloud on a copy in which the list was changed: steps 1 and 3
+  as the task says. The cases are not touched, so they were not run again.
+- **LATER, BEFORE THE RELEASE:** a real release reads his list, so what he has put there is looked at with him first.
+- **WAITING:** his go for part D, after one more pull. **STILL HELD:** nothing runs in DEV; no helper 1, no helper 4.
+- Next numbers: EX_334 (Claude's); entry 1614; RAT-204; task T056.
