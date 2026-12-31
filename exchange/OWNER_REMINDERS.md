@@ -2043,9 +2043,8 @@ entry 1606, `948be8ae`), AND SO IS HIS RECHECK (entry 1607, `f4318bbf`):** he ha
 the rehearsal on Windows passes (entries 1612 and 1615). **DEV'S JOB AND THE PROOF ARE DONE: SAME**
 (entry 1619). The reviewer passes it, and step sheet 3 (entry 1621).
 **STEP SHEET 3 IS DONE, ON YOUR GO** (18:00; `exchange/Claude_RAT202_Step_Sheet_3_Approvals_Release_QA_20261231.txt`;
-entries 1622 and 1623): approved, released (`RELEASE_3900X_20261231_180242`), and QA passes. **NEXT:** a new release and QA again,
-for the settings example in your layout (entry 1624, `exchange/Claude_RAT202_Step_Sheet_5_New_Release_And_QA_Again_20261231.txt`);
-the reviewer reads QA's
+entries 1622 and 1623): approved, released (`RELEASE_3900X_20261231_180242`), and QA passes. QA has the later release too,
+`RELEASE_3900X_20261231_213055`, with the settings example in your layout (entries 1624 and 1625). **NEXT:** the reviewer reads QA's
 screens and step sheet 4 (`exchange/Claude_RAT202_Step_Sheet_4_Both_PRODs_20261231.txt`), then your go for each PROD. The
 reports of the study E_68 are to be moved aside once in every tree, before its next job (the manual, 6.3; DEV's are done).
 **No PROD before its own go, and no helper 2b, 3 or 4.** Keep `DEV_3900X_20261231_141404_on_demand.zip`

@@ -35247,3 +35247,26 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   step sheet 4 (r1), the PRODs, with the new release, each on its own go, once the reviewer has read QA's screens,
   this change and that sheet.
 - Next numbers: EX_334 (Claude's); entry 1625; RAT-204; task T058.
+
+## 1625. QA HAS THE NEW RELEASE, CLEAN; THE FIRST REAL RUN'S REPORTS KEPT IN EXCHANGE (31 December 2026)
+
+- **THE REVIEWER,** relayed 21:43: PASS on QA's first screens, on the settings example, the manual's line and its test
+  (`4b72c22a`), and on step sheet 5; DEV's SAME proof stands; step sheet 4 passes, pending QA's second screens. Both
+  PRODs held until he has read those.
+- **THE SECOND RELEASE AND QA AGAIN.** His screens: `exchange/Owner_RAT202_QA_Second_Console_20261231.txt`. He made
+  two releases of the same content: `RELEASE_3900X_20261231_211020` (approval `50d92449`, 21:10), installed in QA at
+  about 21:11, that screen not sent; and `RELEASE_3900X_20261231_213055`, installed at 21:31. The second's plan says
+  "software: nothing to install; the tree already holds every approved part the release brings", DB 0 new, 0 replaced,
+  73 in place: so the two changed files went in with the first. INSTALL COMPLETED, exit code 0; 0 forecasts, 0 scores,
+  0 report files.
+- **THEN QA'S OWN JOB,** 21:34 to 21:43: clean, nothing calculated again; E_68 "LEFT AS IS" in both games; both
+  databases built (he had cleared the older ones away) and all five conditions passed; AV "Nothing was run". The two
+  OV-1 scores are the same again. `BACKUP_EXCLUDE.ini` is in QA and read: "left out by BACKUP_EXCLUDE.ini: 0 file(s),
+  0 MB". With the old databases gone a backup takes 35 s.
+- **THE FIRST REAL RUN'S REPORT PAIR** (AV, 28 December, 132947793), which is to be kept, went out of DEV's `DB` in a
+  tidy-up, and `git add -A` committed that (`f5b52034`). Nothing is lost: Claude has put the pair, byte for byte, in
+  `exchange/AV_FIRST_REAL_RUN_20261228/`, where no tidy-up of a tree reaches it. It need not go back into DEV.
+- **HIS "go" OF 21:25** is taken as the go for the 3900X's PROD (step sheet 4, part A; r2 names the release), and said
+  to him so; it is to begin once the reviewer has read QA's second screens. The i5 has a go of its own, after part A
+  has been read.
+- Next numbers: EX_334 (Claude's); entry 1626; RAT-204; task T058.
