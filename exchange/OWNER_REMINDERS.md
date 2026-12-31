@@ -1608,6 +1608,18 @@ only on his word or with something new. R-050 is apart. Status: PARKED.
 on your PC measures both size and speed, with a GO of its own (whether any part is compiled stays open); and
 `exchange/ChatGPT_R062_SQL_Server_Express_Parked_20261231.md`, SQL Server, parked, low priority.
 
+**THE STEPS WHEN IT RESUMES** (the reviewer's seven, which the owner put to Claude on 31 December 2026, 22:58, entry 1626; only
+the first of the two papers needs considering then): 1. the agreed specification and the five prototype corrections in one
+paper; 2. a preliminary architecture, with the expensive parts named; 3. the small proving experiment, size and speed
+together (its own GO); 4. both AIs assess it and recommend a technology, he decides; 5. the detailed design; 6. review
+and his ratification; 7. build, test and trial. **Claude agrees, with two additions:** the database's tables are drafted
+in step 2, because step 3 must measure what storing all the evidence costs and cannot without them; and in step 3 plain
+NumPy is timed first, C or Cython only if it is too slow.
+**DOCUMENTS FOR ITS DATABASE (the owner, the same hour):** "good db documentation (ERD with crows feet, table/view/field
+descriptions etc) which I reckon should also be done here and updated as it evolves". As in R-052: made by a program from
+the database's own definitions, with a test that they agree. A draft diagram in step 2, whole in step 5, made afresh at
+every change from step 7 on.
+
 **What the owner wants** (to the reviewer; kept whole in the reviewer's four papers of 29 December, below): every
 numbered place has a probability field round its centre; a projected particle may be captured by it; a place that has
 captured is taken for the rest of that simulated draw; seven particles go one after another in exit order; starts and

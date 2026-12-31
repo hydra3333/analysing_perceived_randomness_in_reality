@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 31 December 2026, 21:44 (entries 1116 to 1625: seven families released on 14 December; E_73 and
+**Last updated:** 31 December 2026, 22:59 (entries 1116 to 1626: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -114,7 +114,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   (TASK_T057, entry 1615); HE ACCEPTS IT AND STEP SHEET 2 (entry 1617); YOU HAVE RUN IT: DEV'S JOB IS CLEAN AND
   THE PROOF SAYS SAME (entry 1619). THE REVIEWER PASSES BOTH (entry 1621). RELEASED, AND QA PASSES (entries 1622 and 1623).
   QA HAS THE NEW RELEASE, 213055, CLEAN (entry 1625).
-  NEXT: the reviewer reads QA's second screens; then the 3900X's PROD, on your go of 21:25, by step sheet 4
+  THE REVIEWER PASSES IT (entry 1626). NEXT: the 3900X's PROD, on your go of 21:25, by step sheet 4
   (`exchange/Claude_RAT202_Step_Sheet_4_Both_PRODs_20261231.txt`), and the i5's on a go of its own; NO PROD BEFORE ITS OWN GO, AND NO HELPER 2b, 3 OR 4 (the design: entry 1589,
   `exchange/Claude_R064_Short_Design_v0_2_20261230.md`); then PCF's design note; then R-058. The incoming leads are settled (entries 1486 to
   1489 and 1503; the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.14 (RAT-203, entry 1610); the pull puts it
@@ -462,4 +462,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1626; RAT-204; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1627; RAT-204; task T058. The decision log's last entry is the authority.

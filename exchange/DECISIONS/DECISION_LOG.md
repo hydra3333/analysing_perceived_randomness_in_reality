@@ -35270,3 +35270,16 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   to him so; it is to begin once the reviewer has read QA's second screens. The i5 has a go of its own, after part A
   has been read.
 - Next numbers: EX_334 (Claude's); entry 1626; RAT-204; task T058.
+
+## 1626. THE 3900X'S PROD MAY GO AHEAD; PCF'S STEPS AND ITS DOCUMENTS, FOR LATER (31 December 2026)
+
+- **THE REVIEWER,** relayed 22:50: PASS on QA's second screens; his hold on the 3900X's PROD is lifted. Part A of step
+  sheet 4 may run on the go the owner gave. The i5 stays held.
+- **A DIVERSION, FOR WHEN R-062 (PCF) RESUMES** (the owner, 22:58): he put the reviewer's seven steps to Claude, and
+  asks that PCF's database have documents as good as R-052's (diagrams with crow's feet, every table, view and field
+  described), kept up to date as it evolves. Both are in R-062 in the reminders. Claude agrees with the steps and adds
+  two things: the tables are drafted before the proving experiment, which has to measure what storing the evidence
+  costs; and NumPy is timed first, a compiler only if it is too slow. Of the reviewer's two papers only the first
+  matters then.
+- **NOTHING OF PCF STARTS NOW:** the PRODs come first.
+- Next numbers: EX_334 (Claude's); entry 1627; RAT-204; task T058.
