@@ -34936,3 +34936,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **NEXT:** the reviewer reads the corrections and r2; then the owner's word on the rulebook, and on the first steps.
   **STILL HELD: no pull, no helper 1, nothing run.** H-1 v151 stands; this entry is what follows it.
 - Next numbers: EX_334 (Claude's); entry 1607; RAT-203; task T056.
+
+## 1607. RAT-202: THE FURTHER CORRECTION, A FAULT THE REHEARSAL FOUND (E_68), AND TASK_T056 (31 December 2026)
+
+- **THE REVIEWER'S RECHECK** (`da0a477c`): B1, B3, B4 and R1 pass; the runner's rulebook v0.14 candidate r2 is fit for
+  the owner to ratify; B2 needed one further correction before a pull. The counterexample was right.
+- **B2 IS NOW ONE RULE** (`f4318bbf`): `src`, `infrastructure`, and every folder in `src`, `infrastructure\shared` and
+  `infrastructure\backup`, must be a real folder of the tree. An install, and a copy of software, refuses before
+  anything is changed or backed up. The note:
+  `exchange/Claude_RAT202_Second_Correction_E68_And_T056_20261231.md`.
+- **A FAULT THAT NEITHER AI HAD SEEN, FOUND BY REHEARSING T056 ON INVENTED DRAWS:** RAT-202 changed the import lines of
+  E_68's program, whose fingerprint is part of the study's identity, so the study would have stopped in every tree. The
+  answer proposed is the study's own standing rule, as on 20 December: its earlier reports are moved aside, kept, once
+  in each tree, before that tree's next job. The figures come out the same. It was not in the plan the owner approved,
+  and is put to him. A test now holds the two fingerprints.
+- **TASK_T056** (37 cases by the real BATs, today's release against the new one, nine real junctions; 318 tests) and
+  **STEP SHEET 1** (`exchange/Claude_RAT202_Step_Sheet_1_Pull_And_Rehearsal_20261231.txt`) are written, for reading.
+  T056 needs rulebook v0.14 in force.
+- **WHAT WAS RUN,** in the cloud, on invented draws (`exchange/CLAUDE_WEB_TOOLS/infra_build/`): 72 of 72 transition
+  checks; 27 files of tests, 814 tests, none failing; 43 of 43 planted faults noticed; T056's program on Linux, and
+  under Wine with the real BATs, every case but the junctions. NOT SHOWN: Windows itself, a real junction, real results.
+- **THE OWNER, 11:48:** "do you really need to rerun the whole thing ?" No: the planted faults needed only the new one
+  run. Claude's rule from here: after a change of a test or a document, only what it touches is run again.
+- **NEXT:** the reviewer reads the correction, E_68's step, T056 and the step sheet; the owner's word on the rulebook
+  v0.14 and on E_68's step; then his go for the pull. **STILL HELD: no pull, no helper 1.**
+- Next numbers: EX_334 (Claude's); entry 1608; RAT-203; task T056.
