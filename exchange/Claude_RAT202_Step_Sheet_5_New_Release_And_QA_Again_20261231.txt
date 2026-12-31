@@ -1,0 +1,56 @@
+RAT-202. STEP SHEET 5: THE SUPPLIED ENVIRONMENT.example.ini IN YOUR LAYOUT; A NEW RELEASE; QA AGAIN. BEFORE THE PRODs.
+31 December 2026. By your words of 20:59: "we need to make_installable again ... then we'll install to QA again. then prod will be
+ready for an install".
+
+Each command stands at the left edge. IF ANYTHING SAYS OTHER THAN WRITTEN HERE: do no more, and send me what it said.
+
+WHAT CHANGED (commit 4b72c22a): the example, one line of the manual, and one test. No engine file, so nothing is calculated again, and
+DEV needs no job and no new proof. About 25 minutes in all, nearly all of it QA's backups.
+
+
+=== PART A. DEV ===
+
+STEP A-1. Start helper 1 and answer Y. It pulls, then flags:
+
+D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat
+
+I expect "already flagged, unchanged" for the 106 methods and for the database software, and one line "flagged":
+  the infrastructure: engine ea1f36c533b7, updater ea004e48e522, reporting 889e42ed1512, root files 04c0346402be,
+      shared and backup 31ab8b37d4ea, installer e73224012d30
+Only the root files differ from this afternoon's. "The owner's own list would send now: none."
+
+STEP A-2. At its PAUSE box, in a second window:
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+git add -u -- src/I_AM_INSTALLABLE
+git diff --cached --name-only
+
+It should name that one file. If so:
+
+git commit -m "commit installable flags"
+git push
+
+STEP A-3. Answer Y in the first window. The release must say the same fingerprints, 106 methods, and
+  DB, the project's software: 73 files, fingerprint 0af1d4bfc628...
+
+
+=== PART B. QA ===
+
+No job running in QA.
+
+STEP B-1. Read the plan before the second Y:
+
+D:\DELETE_ME\a_p_r_i_r_transfer\2a_Update_QA_3900X.bat
+
+It should name the release just made and G:\a_p_r_i_r_QA, and the plan should say:
+  it last applied RELEASE_3900X_20261231_180242
+  infrastructure: 2 files added or replaced, 0 removed. The engine is the same
+  DB, the project's files: 73 files: 0 new, 0 replaced, 73 already in place
+  Calculated again: nothing, unless the job finds owed work
+
+Anything else: answer N and send it to me. If it is right, Y. At the end: "INSTALL COMPLETED. The tree's job then ended with exit
+code 0: clean.", with 0 forecasts, 0 scores and 0 report files written in both games.
+
+Nothing more in QA: E_68, the databases and AV are not touched by this change.
+
+STOP, and send me the screens of both parts. Then step sheet 4, the PRODs, with this new release, each on its own go.

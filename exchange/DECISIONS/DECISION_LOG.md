@@ -35222,3 +35222,28 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   Each part ends with that tree's `BACKUP_EXCLUDE.ini`. QA's and DEV's are made now, by hand, with the owner.
 - **HELD:** no PROD, no helper 2b, 3 or 4, and not the i5's, before the owner's go.
 - Next numbers: EX_334 (Claude's); entry 1624; RAT-204; task T058.
+
+## 1624. THE SUPPLIED SETTINGS EXAMPLE IN THE OWNER'S LAYOUT; A NEW RELEASE, AND QA AGAIN (31 December 2026)
+
+- **HIS SETTINGS FILES** (sent 20:53 and 20:55): DEV's, QA's and the 3900X's PROD's `ENVIRONMENT.ini` now have
+  `experiment_db_root` (`D:\a_p_r_i_r\EXPERIMENT_DB\DEV`, `\QA`, `\PROD`), each with its own role and backup folder,
+  and are right. PROD's present software passes over a line it does not know (read in its code). The i5's comes after
+  its install.
+- **THE SUPPLIED EXAMPLE IN HIS LAYOUT.** He had also edited `ENVIRONMENT.example.ini` and pushed it (`83a43e48`): a
+  `;` between the settings, and every setting switched off. It was built on an older text, which brought back the 90 C
+  stop that entry 1008 took out, and a wrong section of the manual. His words, 20:59: "yes we need to make_installable
+  again. if you use it as a basis and fix the comments then we'll install to QA again. then prod will be ready for an
+  install". Done, `4b72c22a`: his layout, the current wording, three lines on how to use it; `instance` in the same
+  form; one line of the manual; its test changed to match, and a new one that an unchanged copy is refused.
+- **WHAT IT COSTS:** no engine, updater, reporting, installer or database file is touched, so nothing is calculated
+  again, and DEV's SAME proof stands (the engine is still `ea1f36c533b7`). The root files' fingerprint becomes
+  `04c0346402be`: INFRA is approved again, and a new release is made.
+- **CHECKED:** the four test files that read the example, 129 tests, none failing; two planted faults caught. The new
+  release's plans, by the project's own commands on throwaway copies
+  (`exchange/CLAUDE_WEB_TOOLS/infra_build/step_sheet_5/`; the script is `../step_sheet_3/plan.py`): QA 2 files, engine
+  the same, DB 73 already in place, nothing calculated again; a PROD as before, 30 and 5 (29 in the trial, its updater
+  being a stub), DB 22 replaced and 51 in place.
+- **THE STEPS:** `exchange/Claude_RAT202_Step_Sheet_5_New_Release_And_QA_Again_20261231.txt`, on his words above; then
+  step sheet 4 (r1), the PRODs, with the new release, each on its own go, once the reviewer has read QA's screens,
+  this change and that sheet.
+- Next numbers: EX_334 (Claude's); entry 1625; RAT-204; task T058.

@@ -1,11 +1,12 @@
 RAT-202, INFRASTRUCTURE APART FROM RESEARCH. STEP SHEET 4: BOTH PRODs.
-31 December 2026. FOR CHATGPT TO READ FIRST. THEN PART A AND PART B EACH NEED A GO OF THEIR OWN.
+31 December 2026, r1. FOR CHATGPT TO READ FIRST. AFTER STEP SHEET 5 (a new release, in QA). THEN PART A AND PART B EACH NEED A GO OF THEIR OWN.
 
 Each command stands at the left edge. Type them one at a time. IF ANYTHING SAYS OTHER THAN WRITTEN HERE: do no more, and
 send me what it said.
 
-WHAT THIS DOES. It installs in each PROD the release that QA now has, RELEASE_3900X_20261231_180242. Each PROD then calculates
-everything again, once. QA's was clean, and its scores are those it had before (entry 1623).
+WHAT THIS DOES. It installs in each PROD the release that QA then has, THE NEW ONE, made by step sheet 5: its name is later than
+RELEASE_3900X_20261231_180242. It differs from that one in two files only, the supplied ENVIRONMENT.example.ini and one line of the
+manual. Each PROD then calculates everything again, once. QA's was clean, and its scores are those it had before (entry 1623).
 
 WHEN. A new draw does not matter. The install uses the draws that are in the tree. If you want a new draw's results first, run
 PROD's ordinary Run_Research.bat before you begin, let it end, and send me its last screen with the rest. Do not begin
@@ -22,7 +23,7 @@ STEP A-2. The install. Read the plan before the second Y:
 
 D:\DELETE_ME\a_p_r_i_r_transfer\2b_Update_PROD_3900X.bat
 
-At its first question it should name RELEASE_3900X_20261231_180242.zip and the target G:\a_p_r_i_r_PROD. The plan should say:
+At its first question it should name THE NEW RELEASE (step sheet 5) and the target G:\a_p_r_i_r_PROD. The plan should say:
 
   it last applied RELEASE_3900X_20261228_182022
   infrastructure: 30 files added or replaced, 5 removed. The engine differs: the tree's job makes everything again
@@ -72,7 +73,7 @@ your last ordinary job's.
 
 === PART B. PROD ON THE i5. ITS OWN GO, AFTER PART A HAS BEEN READ. ===
 
-ON THE 3900X: copy the ZIP alone, RELEASE_3900X_20261231_180242.zip, from D:\DELETE_ME\a_p_r_i_r_transfer into the i5's
+ON THE 3900X: copy the ZIP alone, THE NEW RELEASE's, from D:\DELETE_ME\a_p_r_i_r_transfer into the i5's
 E:\a_p_r_i_r\a_p_r_i_r_transfer.
 
 ON THE i5, all that follows. It calculates everything again with 4 workers, on an older PC: LET IT HAVE SOME HOURS. I have no
@@ -88,7 +89,7 @@ STEP B-2. The install. Read the plan before the second Y:
 
 E:\a_p_r_i_r\a_p_r_i_r_transfer\3_Update_PROD_I4670.bat
 
-At its first question it should name RELEASE_3900X_20261231_180242.zip and the target E:\a_p_r_i_r\a_p_r_i_r_PROD. The plan should say:
+At its first question it should name THE NEW RELEASE (step sheet 5) and the target E:\a_p_r_i_r\a_p_r_i_r_PROD. The plan should say:
 
   it last applied RELEASE_3900X_20261228_182022
   infrastructure: 30 files added or replaced, 5 removed. The engine differs: the tree's job makes everything again
@@ -138,8 +139,8 @@ Send me the screens.
 
 Your ordinary Run_Research.bat is yours again in each tree, and its Scheduled Tasks, as soon as that tree's part is done. Not
 yet: helpers 3 (the 3900X's: QA from PROD) and 4 (DEV from PROD), until I have read part A's screens.
-AFTER BOTH: the experiment_db_root line in each tree's ENVIRONMENT.ini, its folder, and the text that explains it (R-064 in the
-reminders). Claude goes through it with you.
+AFTER BOTH: the i5's ENVIRONMENT.ini: experiment_db_root = E:\a_p_r_i_r\EXPERIMENT_DB\PROD, and its folder. Those of DEV, QA and the
+3900X's PROD are written already (31 December, 20:55), and are right.
 
 IF A PROD MUST GO BACK: its backup made by the install (its name ends in _before_install.zip) is the way, not an older
 release. Do not start that yourself: send me the screen first.

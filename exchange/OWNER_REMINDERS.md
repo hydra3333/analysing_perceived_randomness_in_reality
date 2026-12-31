@@ -2043,7 +2043,9 @@ entry 1606, `948be8ae`), AND SO IS HIS RECHECK (entry 1607, `f4318bbf`):** he ha
 the rehearsal on Windows passes (entries 1612 and 1615). **DEV'S JOB AND THE PROOF ARE DONE: SAME**
 (entry 1619). The reviewer passes it, and step sheet 3 (entry 1621).
 **STEP SHEET 3 IS DONE, ON YOUR GO** (18:00; `exchange/Claude_RAT202_Step_Sheet_3_Approvals_Release_QA_20261231.txt`;
-entries 1622 and 1623): approved, released (`RELEASE_3900X_20261231_180242`), and QA passes. **NEXT:** the reviewer reads QA's
+entries 1622 and 1623): approved, released (`RELEASE_3900X_20261231_180242`), and QA passes. **NEXT:** a new release and QA again,
+for the settings example in your layout (entry 1624, `exchange/Claude_RAT202_Step_Sheet_5_New_Release_And_QA_Again_20261231.txt`);
+the reviewer reads QA's
 screens and step sheet 4 (`exchange/Claude_RAT202_Step_Sheet_4_Both_PRODs_20261231.txt`), then your go for each PROD. The
 reports of the study E_68 are to be moved aside once in every tree, before its next job (the manual, 6.3; DEV's are done).
 **No PROD before its own go, and no helper 2b, 3 or 4.** Keep `DEV_3900X_20261231_141404_on_demand.zip`
@@ -2057,7 +2059,7 @@ runner task: a candidate for his ratification, `exchange/Claude_Runner_Rulebook_
 Claude helps with both. Never while a job runs in that tree.
 1. **`BACKUP_EXCLUDE.ini`**, one in each of the four trees: a copy of that tree's `BACKUP_EXCLUDE.example.ini`, which has its
 heading text and leaves nothing out until you take a `;` away. DEV and QA after QA's last step; each PROD after its install.
-2. **`experiment_db_root`** in each tree's `ENVIRONMENT.ini`, "after all including i5 done": "check the ENVIRONMENT.ini in DEV QA
+2. (DEV, QA and the 3900X's PROD: DONE, 31 December, 20:55; the i5 remains.) **`experiment_db_root`** in each tree's `ENVIRONMENT.ini`, "after all including i5 done": "check the ENVIRONMENT.ini in DEV QA
 PROD i5 for the optional `experiment_db_root` line", "create the right folders and entries and some text explaining what it
 is and how to use it". The folders: on the 3900X `D:\a_p_r_i_r\EXPERIMENT_DB\DEV`, `\QA` and `\PROD`; on the i5
 `E:\a_p_r_i_r\EXPERIMENT_DB\PROD`. The text for the file, under `[environment]`, with the tree's own folder in its last line:

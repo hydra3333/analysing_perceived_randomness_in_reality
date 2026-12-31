@@ -1,0 +1,39 @@
+make_installable 0
+flagged: the infrastructure (engine ea1f36c533b7..., updater ea004e48e522..., reporting 889e42ed1512..., root files 04c0346402be..., shared and backup 31ab8b37d4ea..., installer e73224012d30...)
+  For information, nothing of it approved: the owner's own list would send now: none.
+Done.
+
+already flagged: 107
+make_release 0
+MAKE RELEASE - START - 2026-12-31 21:00 - the DEV tree at /tmp/w/s6/run_qa/real_DEV
+Release made: /tmp/w/s6/run_qa/real_out/RELEASE_vm_20261231_210051.zip
+  parts: engine ea1f36c533b7..., updater ea004e48e522..., reporting 889e42ed1512..., infrastructure_folders 31ab8b37d4ea..., root 04c0346402be..., installer e73224012d30...
+  methods: 106 named, 106 with their software, 0 retired in DEV
+  DB, the project's software: 73 files, fingerprint 0af1d4bfc628...
+  DB, the owner's files: none selected
+Next: unpack it whole into a new short folder outside every tree (in that folder: tar -xf "/tmp/w/s6/run_qa/real_out/RELEASE_vm_20261231_210051.zip"), then run Install_Release.bat from the unpacked folder.
+MAKE RELEASE - END - 2026-12-31 21:00
+
+old job 0
+show 0
+The release RELEASE_vm_20261231_210058 passed its own check. This checks the unpacked release against its own list and DEV's approval only: the original ZIP's SHA-256, its paths and its CRCs were not checked by this program.
+INSTALL - START - 2026-12-31 21:00 - the release RELEASE_vm_20261231_210058 into /tmp/w/s6/run_qa/plan_QA (stage 1, this PC's own Python)
+  the tree last applied RELEASE_vm_20261231_210053; this release is later.
+The target's environment is ready: stage 2 runs on its own Python (/tmp/w/s6/run_qa/plan_QA/.venv/bin/python).
+The release RELEASE_vm_20261231_210058 passed its own check. This checks the unpacked release against its own list and DEV's approval only: the original ZIP's SHA-256, its paths and its CRCs were not checked by this program.
+INSTALL - stage 2 - 2026-12-31 21:00 - the release RELEASE_vm_20261231_210058 into /tmp/w/s6/run_qa/plan_QA
+  the tree last applied RELEASE_vm_20261231_210053; this release is later.
+THE PLAN:
+  source: the release RELEASE_vm_20261231_210058 (made on vm at 2026-12-31 21:00:58)
+  target: /tmp/w/s6/run_qa/plan_QA: an established tree; it last applied RELEASE_vm_20261231_210053
+  last draws in the target: POWERBALL 1160, OZLOTTO 1486
+  infrastructure: 2 files added or replaced, 0 removed. The engine is the same (only the updater, the reporting part, infrastructure\shared, infrastructure\backup or the root files differ): no forecast or score is made again on its account.
+  DB, the project's files: 73 files from RELEASE_vm_20261231_210058: 0 new, 0 replaced, 73 already in place
+  DB, the owner's files: none in this release (a selection of none)
+  then: the tree's own research job, without fetching. Calculated again: nothing, unless the job finds owed work.
+Shown only (--show): nothing was written.
+Install_Release - START
+Started 2026-12-31 21:00:58.900.
+Started 2026-12-31 21:00:58.900; ended 2026-12-31 21:00:59.478; elapsed 000 00:00:00.578.
+Install_Release - END
+
