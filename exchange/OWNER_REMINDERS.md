@@ -2061,10 +2061,11 @@ the rehearsal on Windows passes (entries 1612 and 1615). **DEV'S JOB AND THE PRO
 **STEP SHEET 3 IS DONE, ON YOUR GO** (18:00; `exchange/Claude_RAT202_Step_Sheet_3_Approvals_Release_QA_20261231.txt`;
 entries 1622 and 1623): approved, released (`RELEASE_3900X_20261231_180242`), and QA passes. QA has the later release too,
 `RELEASE_3900X_20261231_213055`, with the settings example in your layout (entries 1624 and 1625), and so have both PRODs
-(entries 1627 and 1628): **ALL FOUR TREES HOLD THE NEW RELEASE.** **NEXT:** the reviewer reads the PRODs' screens. The
+(entries 1627 and 1628): **ALL FOUR TREES HOLD THE NEW RELEASE, AND THE REVIEWER ACCEPTS IT (entry 1629).**
+Left: the two things below. The
 reports of the study E_68 are to be moved aside once in every tree, before its next job (the manual, 6.3: done in every tree).
-Keep `DEV_3900X_20261231_141404_on_demand.zip`
-until the reviewer has read them.
+`DEV_3900X_20261231_141404_on_demand.zip`
+need no longer be kept for this.
 **When, after that:** the owner's own steps,
 each with his word: `Backup.bat` in DEV, pull, DEV's job, the SAME proof, the approvals INFRA and DB, a
 release, the installs; then the two things below. His
@@ -2089,4 +2090,4 @@ is and how to use it". The folders: on the 3900X `D:\a_p_r_i_r\EXPERIMENT_DB\DEV
     ;   NO BACKUP OF THE TREE HOLDS WHAT LIES THERE. Keep a copy yourself of anything you could not make again.
     experiment_db_root = D:\a_p_r_i_r\EXPERIMENT_DB\DEV
 
-Status: OPEN; the rollout, then the two settings.
+Status: OPEN only for the two settings; the rollout is complete.

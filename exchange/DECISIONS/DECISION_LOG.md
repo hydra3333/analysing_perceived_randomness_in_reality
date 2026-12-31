@@ -35331,3 +35331,21 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   `ENVIRONMENT.ini` (changed 22:45; its folder `E:\a_p_r_i_r\EXPERIMENT_DB\PROD` is made). Then
   `DEV_3900X_20261231_141404_on_demand.zip` need no longer be kept for this, and Claude's handover is made afresh.
 - Next numbers: EX_334 (Claude's); entry 1629; RAT-204; task T058.
+
+## 1629. RAT-202 IS COMPLETE IN ALL FOUR TREES; H-1 v153 (1 January 2027)
+
+- **THE REVIEWER'S FINAL PASS,** relayed by the owner on 1 January 2027 at 00:33, on `756f3f81`: both PRODs accepted;
+  "The infrastructure rollout is complete across all four trees"; "I have no remaining technical hold on RAT-202". The
+  missing screen of the i5's install limits the evidence and does not hold anything; the i5's E_68 is left as it is,
+  which does not establish equality byte for byte there. **RAT-202 AND R-064 ARE CLOSED,** but for the small things
+  below.
+- **THE BACKUP `DEV_3900X_20261231_141404_on_demand.zip`** need no longer be kept for this: the owner's ordinary
+  keeping of backups applies.
+- **SMALL THINGS LEFT, none of them a hold:** `BACKUP_EXCLUDE.ini` in both PRODs, and in DEV (not seen); the i5's
+  `experiment_db_root` line; the comparison of the two PCs at draws 1598 and 1715, when the 3900X's PROD has them
+  (entry 1628 has the figures).
+- **CLAUDE'S HANDOVER IS H-1 v153** (section 6ZY, entries 1616 to 1628), made by
+  `exchange/CLAUDE_WEB_TOOLS/h1v153/make_h1_v153.py`; ratified under RAT-153 as committed. The reviewer's is H-2 v167.
+- **NEXT:** PCF (R-062), step 1 of seven: the one consolidated specification, with the five corrections and the
+  reviewer's addendum on how the owner wants to see the results.
+- Next numbers: EX_334 (Claude's); entry 1630; RAT-204; task T058.

@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 January 2027, 00:31 (entries 1116 to 1628: seven families released on 14 December; E_73 and
+**Last updated:** 1 January 2027, 00:34 (entries 1116 to 1629: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -114,9 +114,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   (TASK_T057, entry 1615); HE ACCEPTS IT AND STEP SHEET 2 (entry 1617); YOU HAVE RUN IT: DEV'S JOB IS CLEAN AND
   THE PROOF SAYS SAME (entry 1619). THE REVIEWER PASSES BOTH (entry 1621). RELEASED, AND QA PASSES (entries 1622 and 1623).
   QA HAS THE NEW RELEASE, 213055, CLEAN (entry 1625).
-  BOTH PRODs HAVE IT, CLEAN (entries 1627 and 1628): ALL FOUR TREES HOLD THE NEW RELEASE. NEXT: the reviewer reads the PRODs'
-  screens; the two `BACKUP_EXCLUDE.ini` files left; then Claude's handover (the design: entry 1589,
-  `exchange/Claude_R064_Short_Design_v0_2_20261230.md`); then PCF's design note; then R-058. The incoming leads are settled (entries 1486 to
+  BOTH PRODs HAVE IT, CLEAN (entries 1627 and 1628): ALL FOUR TREES HOLD THE NEW RELEASE, AND THE REVIEWER ACCEPTS IT, WITH
+  NO HOLD LEFT (entry 1629). NEXT: PCF (R-062), STEP 1 OF SEVEN, the one consolidated specification; then R-058. The incoming leads are settled (entries 1486 to
   1489 and 1503; the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.14 (RAT-203, entry 1610); the pull puts it
   in force on your PC. Then QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the
   reviewer to read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;** where each slice stands is in section 5 of
@@ -247,8 +246,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   answered by Claude's turn 3 (1351 to 1355); its position v0.2 concurred with (1356); R-051 and R-052 kept
   separate (1357). **R-052 is PAUSED (entry 1358)** at the reviewer's position v0.4, which you agreed in concept
   (a `DB` folder in each tree where you work; your own files free of any control; supplied files named `DB_...`);
-  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v152 is in
-  force (entry 1616).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
+  its notes `exchange/R052_Results_Database_Notes.md`, section 0.8, say where it resumes. **H-1 v153 is in
+  force (entry 1629).** **R-051 is CLOSED (entry 1361): no longer needed; nothing was built.**
   **R-052 is RESUMED (entries 1362 to 1370), in stage 1 of its
   roadmap** (its notes, section 0.9; jointly agreed by the two AIs for you). **Your rule of inclusion is decided
   (entry 1367): active, unretired variants only;** reported ranks kept as reported, gaps and all; a separate database
@@ -415,11 +414,11 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 ## Installed handovers (authoritative)
 
-- **For Claude: H-1 v152** (H-1 v151 with a new section 6ZX, entries 1605 to 1615; ratified under RAT-153 as committed,
-  entry 1616): `doc/HANDOVER/Claude_Primary_Handover_H1_v152.md`
-  (SHA-256 `bfb6c99c57d776f0725b5fc04f57a5c02ec4d05af13a6063f1bbf008272d5b12`) and its blurb beside it
-  (SHA-256 `790f7d55a49d3ee969d829f33b1c0965a8733e569aca6b3cc8bea5ed04c54523`).
-  H-1 v150 (entry 1601) and earlier are history.
+- **For Claude: H-1 v153** (H-1 v152 with a new section 6ZY, entries 1616 to 1628; ratified under RAT-153 as committed,
+  entry 1629): `doc/HANDOVER/Claude_Primary_Handover_H1_v153.md`
+  (SHA-256 `05ee297ef2a88ad34aaec78b154becdc47c6773cb474df840f47a85794a002c6`) and its blurb beside it
+  (SHA-256 `43179e0ee13c57589426b45df96a11eeac86b50f7617ab80bb59d81e1d56ffbb`).
+  H-1 v152 (entry 1616) and earlier are history.
 - **For the reviewer: H-2 v165, or its later one when published** (ratified as committed under RAT-153; recorded
   by Claude in entry 1566; commits `b21e62d6`, `7a6bb373`):
   `doc/HANDOVER/ChatGPT_Reviewer_Handover_H2_v165_20261229.md`
@@ -462,4 +461,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1629; RAT-204; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1630; RAT-204; task T058. The decision log's last entry is the authority.
