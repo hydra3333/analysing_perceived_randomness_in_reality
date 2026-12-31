@@ -1,6 +1,6 @@
 # TASK_T056 - RAT-202 on Windows: infrastructure apart from research, from today's release to the new one and back
 
-**Task ID:** T056. **Version:** r1 (r0 with the reviewer's T1 and T2). **Date:** 31 December 2026. **Author:** the Claude web chat (on Opus 5.6).
+**Task ID:** T056. **Version:** r2 (r1, and the owner's own install list left alone). **Date:** 31 December 2026. **Author:** the Claude web chat (on Opus 5.6).
 **Rulebook v0.14** (step 1 checks), above all section 2A items 5, 7 and 8. **Section 2A applies to steps 2 to 12, in the
 new folder `D:\DELETE_ME\a_p_r_i_r\T056`.**
 
@@ -104,16 +104,18 @@ time,** not even if the runner loses sight of it: if how it ended cannot be esta
 **1. The rulebook in force, the repository's state, and the programs as committed.**
 ```
 grep -c "^\*\*Version:\*\* v0.14, " CLAUDE_CODE_WORKING_FOLDER_TREE/CLAUDE.md
-git status --short --untracked-files=no -- a_p_r_i_r_DEV CLAUDE_CODE_WORKING_FOLDER_TREE/inbox exchange/OWNER_SCRIPTS
+git status --short --untracked-files=no -- a_p_r_i_r_DEV ':!a_p_r_i_r_DEV/DB/DB_INSTALL_OWNER.ini' CLAUDE_CODE_WORKING_FOLDER_TREE/inbox exchange/OWNER_SCRIPTS
 git rev-parse HEAD:CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/REHEARSAL_HELPER.py
 git rev-parse HEAD:CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T053_db_check.py
 git rev-parse HEAD:CLAUDE_CODE_WORKING_FOLDER_TREE/inbox/TASK_T056_layout_check.py
 git log --format=%H -1 -- a_p_r_i_r_DEV
 ```
 Expected: `1`; no output from `git status`; `0d7d1e3460b19a306462c13744e37ffd6542b1f9` (the helper);
-`a87fe9fb8224cfd0bda317b866ece94e5c57f594` (TASK_T053's program); `f4e0eb6dc1ccc446f33920dcd336c11e0c1779bb` (this task's);
+`a87fe9fb8224cfd0bda317b866ece94e5c57f594` (TASK_T053's program); `00f320cc24797c7b6418a3df7baf0dc008d644cc` (this task's);
 `908a3f99d4711492c30a10e1182656e9a90bb25b` (DEV's last commit). Anything else: STOP. (Files that Git does not know, the owner's own
-in `a_p_r_i_r_DEV\DB` among them, are not asked about: the task copies by Git's list alone.)
+in `a_p_r_i_r_DEV\DB` among them, are not asked about: the task copies by Git's list alone.
+Nor is `DB\DB_INSTALL_OWNER.ini`: it is the owner's own list, he may have changed it, and it is neither read nor copied. The
+scratch copies get it as committed, from Git, with no entries.)
 
 **2. The scratch folder is an ordinary folder on D:, and this task's folder is new.**
 ```
@@ -128,14 +130,14 @@ mkdir -p "D:/DELETE_ME/a_p_r_i_r/T056/tmp" "D:/DELETE_ME/a_p_r_i_r/T056/pip_cach
 ```
 Expected: `Python 3.15.<n>` or later (no version is prescribed, RAT-170); `EXIT 0`.
 ```
-cd "E:/SOFTWARE-Win11/powerball/analysing_perceived_randomness_in_reality" && git ls-files a_p_r_i_r_DEV > "D:/DELETE_ME/a_p_r_i_r/T056/files.txt" && cd "D:/DELETE_ME/a_p_r_i_r/T056" && TMP='D:\DELETE_ME\a_p_r_i_r\T056\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T056\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\REHEARSAL_HELPER.py" copy-dev "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality" "D:\DELETE_ME\a_p_r_i_r\T056\files.txt" "D:\DELETE_ME\a_p_r_i_r\T056\s_DEV"; echo "EXIT $?"
+cd "E:/SOFTWARE-Win11/powerball/analysing_perceived_randomness_in_reality" && git ls-files a_p_r_i_r_DEV ':!a_p_r_i_r_DEV/DB/DB_INSTALL_OWNER.ini' > "D:/DELETE_ME/a_p_r_i_r/T056/files.txt" && cd "D:/DELETE_ME/a_p_r_i_r/T056" && TMP='D:\DELETE_ME\a_p_r_i_r\T056\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T056\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\REHEARSAL_HELPER.py" copy-dev "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality" "D:\DELETE_ME\a_p_r_i_r\T056\files.txt" "D:\DELETE_ME\a_p_r_i_r\T056\s_DEV"; echo "EXIT $?"
 ```
-Expected: `files listed: 854; copied and read back: 854; families kept: all`; `COPY PASS`; `EXIT 0`.
+Expected: `files listed: 853; copied and read back: 853; families kept: all`; `COPY PASS`; `EXIT 0`.
 ```
 cd "D:/DELETE_ME/a_p_r_i_r/T056" && TMP='D:\DELETE_ME\a_p_r_i_r\T056\tmp' TEMP='D:\DELETE_ME\a_p_r_i_r\T056\tmp' "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV\.venv\Scripts\python.exe" -I -B "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\CLAUDE_CODE_WORKING_FOLDER_TREE\inbox\TASK_T056_layout_check.py" software "D:\DELETE_ME\a_p_r_i_r\T056" "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality"; echo "EXIT $?"
 ```
-Expected: `old software: 327 files of db9820c4`; `files listed: 854; copied and read back: 332; families kept: ['E_001',
-'E_002']`; `COPY PASS`; `the old one has the old layout: True; the new one the new: True`; **`SOFTWARE PASS`**; `EXIT 0`.
+Expected: `old software: 327 files of db9820c4`; `files listed: 853; copied and read back: 331; families kept: ['E_001',
+'E_002']`; `COPY PASS`; `DB/DB_INSTALL_OWNER.ini: as committed, in both copies`; `the old one has the old layout: True; the new one the new: True`; **`SOFTWARE PASS`**; `EXIT 0`.
 
 **4. The scratch DEV's settings file,** written in full.
 ```

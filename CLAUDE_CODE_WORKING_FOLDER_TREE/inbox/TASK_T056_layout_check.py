@@ -63,6 +63,9 @@ expect, sha256, newest = before.expect, before.sha256, before.newest
 
 # The software of the release that QA, PROD and the i5 have today, RELEASE_3900X_20261228_182022.
 OLD_COMMIT = 'db9820c4'
+# The owner's own install list. He may have changed it on his PC, and it is his: the task's list of files leaves it out, and the
+# scratch copies get it as committed.
+HIS_LIST = 'DB/DB_INSTALL_OWNER.ini'
 DEV_PREFIX = 'a_p_r_i_r_DEV/'
 # The method families kept in the scratch trees: enough for every kind of file, and quick.
 FAMILIES = ('E_001', 'E_002')
@@ -130,6 +133,9 @@ def make_software(folder: Path, repository: Path) -> int:
         path.write_bytes(git_show(repository, f'{OLD_COMMIT}:{name}'))
     print(f'old software: {len(names)} files of {OLD_COMMIT}')
     helper.copy_dev(repository, task / 'files.txt', task / NEW, ','.join(FAMILIES))
+    for copy in ('s_DEV', NEW):
+        (task / copy / HIS_LIST).write_bytes(git_show(repository, f'HEAD:{DEV_PREFIX}{HIS_LIST}'))
+    print(f'{HIS_LIST}: as committed, in both copies')
     old, new = (all((task / name / place).is_file() for place in there) for name, there in
                 ((OLD, OLD_PLACES), (NEW, ('infrastructure/shared/settings.py', 'infrastructure/backup/backup.py'))))
     print(f'the old one has the old layout: {old}; the new one the new: {new}')
