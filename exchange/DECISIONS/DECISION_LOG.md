@@ -35147,3 +35147,22 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   agreement to one combined trial of size and speed on his PC, with a GO of its own) and
   `exchange/ChatGPT_R062_SQL_Server_Express_Parked_20261231.md` (parked). Noted under R-062 in the reminders.
 - Next numbers: EX_334 (Claude's); entry 1620; RAT-204; task T058.
+
+## 1620. THE OWNER'S LIST WOULD STOP THE RELEASE; STEP SHEET 3 IS WRITTEN (31 December 2026)
+
+- **HIS LIST, `DB_INSTALL_OWNER.ini`:** his diff (relayed 17:41) shows that it now names the project's own three
+  folders and thirteen files. Read by the release's own reader on a scratch copy, that is 16 faults ("one path cannot
+  be on both lists"), so Make_Release would refuse. Nothing is harmed. He is asked to take those lines out: the two
+  lists are added together, and his is only for what is his. Without them, no fault.
+- **STEP SHEET 3 IS WRITTEN:** `exchange/Claude_RAT202_Step_Sheet_3_Approvals_Release_QA_20261231.txt`: his list; his
+  helpers compared with their masters; helper 1 (approvals INFRA and DB, and the release); helper 2a, QA; E_68's
+  reports aside in QA; QA's job; E_68 compared. The PRODs are not in it.
+- **WHAT HIS SCREENS SHOULD SAY WAS WORKED OUT, NOT GUESSED,** with the project's own commands on throwaway copies
+  (`exchange/CLAUDE_WEB_TOOLS/infra_build/step_sheet_3/`): engine `ea1f36c533b7`, updater `ea004e48e522`, reporting
+  `889e42ed1512`, root files `3ab37fe16b5b`, shared and backup `31ab8b37d4ea`, installer `e73224012d30`; the database
+  software 72 files, `0af1d4bfc628`, which is also what DEV's build printed at 17:32. For QA: 30 files of
+  infrastructure and 5 removed (the trial counts 29, its updater being a stub), DB 22 replaced, 51 in place, one
+  removed.
+- **WAITING:** the reviewer's reading of DEV's screens (entry 1619) and of step sheet 3; then the owner's go. No
+  approval, release or install before that, and no helper.
+- Next numbers: EX_334 (Claude's); entry 1621; RAT-204; task T058.

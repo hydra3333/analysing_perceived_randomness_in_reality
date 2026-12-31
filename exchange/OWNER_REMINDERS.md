@@ -2041,7 +2041,9 @@ what was run is in `exchange/CLAUDE_WEB_TOOLS/infra_build/`. **THE REVIEWER'S CO
 entry 1606, `948be8ae`), AND SO IS HIS RECHECK (entry 1607, `f4318bbf`):** he has passed it all
 (entry 1610), and you have ratified the rulebook v0.14 (RAT-203). DEV is pulled and
 the rehearsal on Windows passes (entries 1612 and 1615). **DEV'S JOB AND THE PROOF ARE DONE: SAME**
-(entry 1619). Next: the reviewer reads the screens, then step sheet 3 (the approvals, the release, QA) on your go. The
+(entry 1619). Next: the reviewer reads the screens and step sheet 3
+(`exchange/Claude_RAT202_Step_Sheet_3_Approvals_Release_QA_20261231.txt`), then your go. **YOURS NOW: its part A,** the
+project's own names taken out of your `DB_INSTALL_OWNER.ini`, which would stop the release (entry 1620). The
 reports of the study E_68 are to be moved aside once in every tree, before its next job (the manual, 6.3; DEV's are done).
 **No approval, release or install before that go, and no helper 1 or 4.** Keep `DEV_3900X_20261231_141404_on_demand.zip`
 until every tree has the new release.

@@ -1,0 +1,123 @@
+RAT-202, INFRASTRUCTURE APART FROM RESEARCH. STEP SHEET 3: YOUR LIST, THE APPROVALS, THE RELEASE, AND QA.
+31 December 2026. FOR CHATGPT TO READ FIRST. THEN IT NEEDS YOUR GO. (Part A alone needs no go: it is your own file.)
+
+Each command stands at the left edge. Type them one at a time. IF ANYTHING SAYS OTHER THAN WRITTEN HERE: do no more, and
+send me what it said.
+
+WHAT THIS DOES. It approves the infrastructure and the database software as they are in DEV, makes one release of them, and
+installs it in QA. QA then calculates everything again, once, as DEV did. Neither PROD is touched: each has a go of its
+own, after QA. ABOUT AN HOUR AND A QUARTER IN ALL, nearly all of it QA's.
+
+QA stays at its present draws (--no-update). PROD's own job after a draw goes on as always, with its present software.
+
+
+=== PART A. YOUR LIST, DB_INSTALL_OWNER.ini IN DEV. Two minutes ===
+
+Your list now names the project's own three folders and thirteen files. The release reads both lists together and refuses a
+path that is on both, so it would stop. The project's files travel without being on yours: your list is only for what is
+YOURS, on top of them.
+
+STEP A-1. In your editor open DB\DB_INSTALL_OWNER.ini in DEV. Take out every line under [Folders] (AV, examples, system) and
+every line under [Files] (DB_BUILD.bat to DB_SAVE.bat). Keep the two headings and the lines at the top, and save it. An
+empty list is right: it means that you send nothing of your own. If you want your e.py in the other trees, write e.py under
+[Files]; that is yours to choose.
+
+STEP A-2. Look at what is left of your change:
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+git diff -- DB\DB_INSTALL_OWNER.ini
+
+It should show the line about wildcards changed, perhaps a blank line, e.py if you chose it, and nothing more.
+
+
+=== PART B. THE APPROVALS AND THE RELEASE, IN DEV. A few minutes ===
+
+STEP B-1. Your helpers against the project's copies of them. This only looks:
+
+for %F in (D:\DELETE_ME\a_p_r_i_r_transfer\*.bat) do fc "%F" "E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\exchange\OWNER_SCRIPTS\%~nxF"
+
+It should say "FC: no differences encountered" for each. If a .bat there is not one of the project's copies, or differs: tell
+me before you go on.
+
+STEP B-2. Start helper 1 and answer Y. It pulls, then flags.
+
+D:\DELETE_ME\a_p_r_i_r_transfer\1_Flag_And_Release_3900X.bat
+
+I expect "already flagged, unchanged" for all 106 methods, and two lines "flagged":
+  the infrastructure: engine ea1f36c533b7, updater ea004e48e522, reporting 889e42ed1512, root files 3ab37fe16b5b,
+      shared and backup 31ab8b37d4ea, installer e73224012d30
+  the database software: 72 files, fingerprint 0af1d4bfc628
+and "the owner's own list would send now: none" (or e.py).
+
+STEP B-3. At its PAUSE box, in a second window. Stage the two flags and your list, as here, not the box's git add -A:
+
+cd /d E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV
+git add -u -- DB/system/I_AM_INSTALLABLE src/I_AM_INSTALLABLE DB/DB_INSTALL_OWNER.ini
+git diff --cached --name-only
+
+It should name those three files and nothing else. (DB_INSTALL_OWNER.ini is not named if you left it as it was in Git.) If so:
+
+git commit -m "commit installable flags"
+git push
+
+STEP B-4. Close that window and answer Y in the first. The release must say the same fingerprints, 106 methods, and
+
+  DB, the project's software: 73 files, fingerprint 0af1d4bfc628...
+
+IF IT DOES NOT CARRY DB, STOP: the old database software cannot work beside the new infrastructure.
+
+
+=== PART C. QA. ABOUT AN HOUR ===
+
+No job running in QA, and no scheduled task about to start one.
+
+STEP C-1. The install. Read the plan before the second Y:
+
+D:\DELETE_ME\a_p_r_i_r_transfer\2a_Update_QA_3900X.bat
+
+At its first question it should name the release you have just made, and the target G:\a_p_r_i_r_QA. The plan should say:
+
+  infrastructure: 30 files added or replaced, 5 removed. The engine differs: the tree's job makes everything again
+  DB, the project's files: 73 files: 0 new, 22 replaced, 51 already in place
+  DB, the owner's files: none in this release (or e.py)
+  remove: system/db_times.py (the project no longer supplies it)
+  Calculated again: everything, in both games (the engine differs)
+
+I worked those counts out from today's release. If the plan says anything else, answer N and send it to me. If it is right, Y.
+It makes a backup of QA first (a few minutes), then installs, then QA's own job: about half an hour. At the end:
+"INSTALL COMPLETED. The tree's job then ended with exit code 0: clean."
+
+Two numbers to look for in it, the same as before to the last digit if QA is as it was on 28 December:
+  POWERBALL ... score (numerical lower bound) 0.994185673545
+  OZLOTTO ... score (numerical lower bound) 1.007615489835
+
+STEP C-2. E_68's earlier reports in QA, moved aside and kept, BEFORE the next job:
+
+cd /d G:\a_p_r_i_r_QA
+md results\studies\E_068_before_RAT_202
+
+If that says that the folder exists already, stop there. Otherwise:
+
+move results\studies\E_068\E68_STUDY_POWERBALL_to_*.* results\studies\E_068_before_RAT_202\
+move results\studies\E_068\E68_STUDY_OZLOTTO_to_*.* results\studies\E_068_before_RAT_202\
+dir /b results\studies\E_068
+dir /b results\studies\E_068_before_RAT_202
+
+STEP C-3. QA's own job, about 15 minutes. It should calculate nothing again; then the studies, both databases, and AV, which
+may rightly say "Nothing was run":
+
+Run_Research.bat --no-update
+
+STEP C-4. E_68 compared. It should say "FC: no differences encountered" twice:
+
+for %F in (results\studies\E_068\E68_STUDY_*_to_*.csv) do fc /b "results\studies\E_068_before_RAT_202\%~nxF" "%F"
+
+
+=== THEN ===
+
+STOP, and send me the screens of parts B and C. ChatGPT and I read them before either PROD. Not yet: helpers 2b, 3 and 4, and
+the i5's helper. Helpers 3 and 4 wait until PROD has this release.
+
+IF QA MUST GO BACK: its backup made by step C-1 (its name ends in _before_install.zip) is the way, not an older release. Do
+not start that yourself: send me the screen first.
+KEEP DEV_3900X_20261231_141404_on_demand.zip until every tree has this release.

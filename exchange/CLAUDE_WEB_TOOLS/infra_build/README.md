@@ -20,6 +20,8 @@ trees; the results updater was replaced by a stub before anything of the transit
 | `e68_after_the_move.py`, `e68_after_the_move.out.txt` | what the move does to the study E_68, and that moving its earlier reports aside puts it right |
 | `t056_trial/on_linux.py`, `on_linux.out.txt` | the program of TASK_T056 on Linux, each BAT line put as what it starts, a link for a junction: every case |
 | `t056_trial/under_wine.sh`, `t056.sh`, `t056_r.sh`, `wine_receive.py`, `under_wine.out.txt`, `under_wine_whole.out.txt` | the same under Wine, with the real BATs (the set-up: `../windows_rehearsal_under_wine/`): every case but the junctions, then the twelve test files. What Wine does wrong and the wrapper puts right for the trial is said in `wine_receive.py`; Python's calendar module was changed there as well, for month names that Wine cannot give |
+| `step_sheet_3/plan.py`, `plan.out.txt` | what the owner's screens of step sheet 3 should say: the approvals' fingerprints, the release and QA's plan |
+| `step_sheet_3/owner_list.py`, `owner_list.out.txt` | his `DB_INSTALL_OWNER.ini` as his diff of 31 December shows it: 16 faults; without those lines, none |
 | `planted_faults.py`, `planted_faults.out.txt` | each rule's fault put in, one at a time, and which tests notice |
 
 **The 5 live lines** are in the new test file, on purpose: it builds a tree of the old layout, and writes an import by a

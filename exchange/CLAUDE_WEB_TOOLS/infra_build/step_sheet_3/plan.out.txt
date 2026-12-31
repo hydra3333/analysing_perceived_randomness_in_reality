@@ -1,0 +1,63 @@
+make_installable 0
+flagged: the infrastructure (engine ea1f36c533b7..., updater ea004e48e522..., reporting 889e42ed1512..., root files 3ab37fe16b5b..., shared and backup 31ab8b37d4ea..., installer e73224012d30...)
+flagged: the database software (72 files, fingerprint 0af1d4bfc628...)
+  For information, nothing of it approved: the owner's own list would send now: none.
+Done.
+
+already flagged: 106
+make_release 0
+MAKE RELEASE - START - 2026-12-31 17:43 - the DEV tree at /tmp/w/s3/run2/real_DEV
+Release made: /tmp/w/s3/run2/real_out/RELEASE_vm_20261231_174323.zip
+  parts: engine ea1f36c533b7..., updater ea004e48e522..., reporting 889e42ed1512..., infrastructure_folders 31ab8b37d4ea..., root 3ab37fe16b5b..., installer e73224012d30...
+  methods: 106 named, 106 with their software, 0 retired in DEV
+  DB, the project's software: 73 files, fingerprint 0af1d4bfc628...
+  DB, the owner's files: none selected
+Next: unpack it whole into a new short folder outside every tree (in that folder: tar -xf "/tmp/w/s3/run2/real_out/RELEASE_vm_20261231_174323.zip"), then run Install_Release.bat from the unpacked folder.
+MAKE RELEASE - END - 2026-12-31 17:43
+
+old job 0
+show 0
+The release RELEASE_vm_20261231_174330 passed its own check. This checks the unpacked release against its own list and DEV's approval only: the original ZIP's SHA-256, its paths and its CRCs were not checked by this program.
+INSTALL - START - 2026-12-31 17:43 - the release RELEASE_vm_20261231_174330 into /tmp/w/s3/run2/plan_QA (stage 1, this PC's own Python)
+  the tree last applied RELEASE_vm_20261231_174325; this release is later.
+The target's environment is ready: stage 2 runs on its own Python (/tmp/w/s3/run2/plan_QA/.venv/bin/python).
+The release RELEASE_vm_20261231_174330 passed its own check. This checks the unpacked release against its own list and DEV's approval only: the original ZIP's SHA-256, its paths and its CRCs were not checked by this program.
+INSTALL - stage 2 - 2026-12-31 17:43 - the release RELEASE_vm_20261231_174330 into /tmp/w/s3/run2/plan_QA
+  the tree last applied RELEASE_vm_20261231_174325; this release is later.
+THE PLAN:
+  source: the release RELEASE_vm_20261231_174330 (made on vm at 2026-12-31 17:43:30)
+  target: /tmp/w/s3/run2/plan_QA: an established tree; it last applied RELEASE_vm_20261231_174325
+  last draws in the target: POWERBALL 1160, OZLOTTO 1486
+  infrastructure: 29 files added or replaced, 5 removed. The engine differs: the tree's job makes everything again, in both games.
+  DB, the project's files: 73 files from RELEASE_vm_20261231_174330: 0 new, 22 replaced, 51 already in place
+  DB, the owner's files: none in this release (a selection of none)
+    replace: AV/AV_README.md
+    replace: AV/av_run.py
+    replace: DB_DIAGRAMS_OZLOTTO.md
+    replace: DB_DIAGRAMS_POWERBALL.md
+    replace: DB_FIELD_REPORT_OZLOTTO.md
+    replace: DB_FIELD_REPORT_POWERBALL.md
+    replace: DB_INSTALL_PROJECT.ini
+    replace: DB_README.md
+    replace: system/db_acceptance.py
+    replace: system/db_build.py
+    replace: system/db_dictionary.py
+    replace: system/db_fit.py
+    replace: system/db_movie.py
+    replace: system/db_open.py
+    replace: system/db_python.py
+    replace: system/db_query.py
+    replace: system/db_report_fields.py
+    replace: system/db_save.py
+    replace: system/db_session.py
+    replace: system/db_software.py
+    replace: system/db_status.py
+    replace: system/I_AM_INSTALLABLE
+    remove: system/db_times.py (the project no longer supplies it)
+  then: the tree's own research job, without fetching. Calculated again: everything, in both games (the engine differs).
+Shown only (--show): nothing was written.
+Install_Release - START
+Started 2026-12-31 17:43:31.325.
+Started 2026-12-31 17:43:31.325; ended 2026-12-31 17:43:31.899; elapsed 000 00:00:00.574.
+Install_Release - END
+
