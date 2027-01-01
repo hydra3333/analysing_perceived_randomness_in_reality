@@ -35648,7 +35648,7 @@ vector methods are settled; until then this entry holds.
 - PCF is paused at v0.6 meanwhile; the reviewer's turn 25 (`d77b268c`) is to be read and answered.
 - Next numbers: EX_334 (Claude's); entry 1645; RAT-204; task T058.
 
-## 1645. QA COPIED FROM PROD, CLEAN; PCF RESUMED: TURN 25 MET, THE LIVING PAIR AT v0.7 (2 January 2027)
+## 1645. QA COPIED FROM PROD, CLEAN; PCF RESUMED: TURN 25 MET, THE LIVING PAIR AT v0.7 (1 January 2027)
 
 - **HELPER 3 WORKS ON HIS PC** (23:01 to 23:18, 1 January): it offered the newest backup,
   `PROD_3900X_20270101_225216_on_demand.zip`. Both pairs accepted, through draws 1598 and 1715; software and DB files

@@ -1,9 +1,9 @@
 # PCF (R-062): the baseline. What it is, what it must do, and how its results are read
 
-**Version 0.7, 2 January 2027. DRAFT, ready for the owner to ratify if the reviewer finds his turn 25 met.** One of
-two living documents. The other, `PCF_OPEN_ITEMS.md`, holds the roadmap and what is still to be decided, done, looked
-into or kept for later. Between them they are meant to be all that anyone needs; section 13 says which older papers
-are now only the record. Nothing here builds or runs anything. Written on Opus, Fable not being available.
+**Version 0.7, 1 January 2027, 23:25. DRAFT, ready for the owner to ratify if the reviewer finds his turn 25 met.**
+One of two living documents. The other, `PCF_OPEN_ITEMS.md`, holds the roadmap and what is still to be decided, done,
+looked into or kept for later. Between them they are meant to be all that anyone needs; section 13 says which older
+papers are now only the record. Nothing here builds or runs anything. Written on Opus, Fable not being available.
 
 **Since 0.5 PCF is two experiments.** **A, R-062A, single prediction:** each combination of the loops makes ONE
 prediction for a draw. **B, R-062B, aggregated prediction:** each makes 10,000, and their counts are added up into one
@@ -800,4 +800,4 @@ of the talks and not the reference for the rules (section 7 of the open items sa
 | 0.4, 1 January 2027, 19:54 | the Powerball itself forecast (PBL-1 to PBL-7); real divisions (e1636) |
 | 0.5, 1 January 2027, late evening | two experiments, A and B; ANY in both; WORST in A (turns 21 to 23; e1638-1642) |
 | 0.6, 1 January 2027, 22:45 | his answers to D-4, D-5 and D-7 to D-10; the rough trial on his PC kept (e1643) |
-| 0.7, 2 January 2027 | the reviewer's turn 25: the evidence contract, one order along a path, B's wording |
+| 0.7, 1 January 2027, 23:25 | the reviewer's turn 25: the evidence contract, one order along a path, B's wording |

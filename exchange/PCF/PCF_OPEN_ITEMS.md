@@ -1,8 +1,8 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 0.7, 2 January 2027. DRAFT, ready for the owner to ratify if the reviewer finds his turn 25 met.** The
-companion of `PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single prediction; B is R-062B, 10,000 added up.
-When an item is settled, it moves into the baseline with its source and stays here as one line under "Settled".
+**Version 0.7, 1 January 2027, 23:25. DRAFT, ready for the owner to ratify if the reviewer finds his turn 25 met.**
+The companion of `PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single prediction; B is R-062B, 10,000 added
+up. When an item is settled, it moves into the baseline with its source and stays here as one line under "Settled".
 Nothing is dropped without a word.
 
 ## 1. The roadmap, and where we are

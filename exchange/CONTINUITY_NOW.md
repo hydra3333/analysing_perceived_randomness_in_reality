@@ -120,8 +120,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   PCF is TWO EXPERIMENTS: A (R-062A), one prediction for each combination of the loops, TOP and WORST, all evidence
   kept, made first, in the weekly job once you have tried it; B (R-062B), 10,000 added up, very infrequent. One program
   with two commands, four databases; 276 settings, 1,380 combinations with the seed; ANY in both; R-063 parked. The
-  talks are joint turns 18 to 24; your decisions are entries 1631 to 1642. YOU HAVE
-  ANSWERED D-4, D-5 AND D-7 TO D-10 (entry 1643): both are now v0.6, and the rough trial on your own PC STAYS (step 3).
+  talks are joint turns 18 to 26; your decisions are entries 1631 to 1643. YOU HAVE
+  ANSWERED D-4, D-5 AND D-7 TO D-10 (entry 1643), and the rough trial on your own PC STAYS (step 3).
   The block for the reviewer was given at your request; no further one until you ask. HIS TURN 25 IS A
   CONDITIONAL PASS, with a yes to D-5 and to D-9; its conditions are met in v0.7 (entry 1645; Claude's turn 26,
   `exchange/Claude_R062_PCF_Joint_Turn_26_20270102.md`). WAITING ON: his word that v0.7 is ready. Then you
