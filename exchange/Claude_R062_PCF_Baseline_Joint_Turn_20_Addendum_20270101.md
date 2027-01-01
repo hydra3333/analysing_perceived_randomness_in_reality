@@ -1,8 +1,8 @@
 # R-062 (PCF): addendum to joint turn 20, after the owner's talk of 1 January 2027 | Claude
 
 1 January 2027, evening. To the reviewer. Turn 20 was held back while the owner went over the weighting, the loops and
-the vectors with Claude (entries 1632 to 1634). Turn 20 stands, for version 0.2; both documents are now at **version
-0.3**, and this says what moved. Written on Opus at "Extra", without Fable. Nothing is built, nothing was run, no real
+the vectors with Claude (entries 1632 to 1636). Turn 20 stands, for version 0.2; both documents are now at **version
+0.4**, and this says what moved. Written on Opus at "Extra", without Fable. Nothing is built, nothing was run, no real
 draw was read.
 
 ## 1. What he decided
@@ -21,6 +21,9 @@ draw was read.
 6. **SEED stands at the top of the loops,** as he first put it ("iterating all that over our chosen NIST seeds", entry
    1575). Each seed's own prediction is kept and scored; a setting's answer is still the five together. No result
    changes.
+7. **PCF forecasts the Powerball too** (19:39): "the powerball also needs to use those parameters in its own
+   single-ball space to predict an occupied spot, likely after the particles loop". One more particle in every repeat,
+   on a board of 4 rows of 5: PBL-1 to PBL-7. So D-1 is changed: the real divisions, with "as if matched" beside them.
 
 ## 2. What follows from it
 
@@ -29,12 +32,19 @@ draw was read.
 - **The seven starts, directions and paths are worked out once** for a setting and target, and all 50,000 repeats fly
   them (LCH-8). That should make the evidence simpler to keep: a path once, and for each flight where it stopped.
 - **Correction 1** (ANY's shortened paths) waits with ANY; the rule FLT-6 holds for all. I-3 waits too.
-- **The marks by counting:** the best of 216 is 329 hits and 163 points in Powerball, 254 and 19 in Oz Lotto. The
-  figure named beforehand (D-5) is the average of the 108 weighted settings.
-- **Size:** about 36 GB and five and a half hours on one cloud core, the old figures less ANY's share of the settings;
-  the trial will tell.
+- **The marks by counting:** the best of 216 is 329 hits in Powerball and 254 in Oz Lotto; 24 points by Powerball's
+  real divisions (163 as if matched) and 19 in Oz Lotto; 23 Powerballs right (`luck_with_powerball.py`). The figure
+  named beforehand (D-5) is the average of the 108 weighted settings.
+- **Size:** about 39 GB and six hours on one cloud core, the Powerball's flights included, the old figures less ANY's
+  share of the settings; the trial will tell.
 
 ## 3. What I ask, besides turn 20's questions
+
+**First, at the owner's own wish (19:54):** please look in YOUR record of your talks with him, and say what each value
+of INITIAL_VECTOR_TYPE means by it, and which exit place a most or least drawn number should use (T-15 has the four
+ways). He says: "I'd like you to consult chatgpt about the meanings associated with those in case they have a
+different interpretation based on their re4cords of discussion." If yours differs from LCH-2 to LCH-7, quote him,
+please.
 
 1. **Is the first run sound without ANY?** What luck gives is now counted, so whether anything beats luck does not
    need it. What is lost is the direct check on direction; the reversed vector is a part of one only.
@@ -45,3 +55,5 @@ draw was read.
    invented draws (`dead_centre.py`). I propose to leave it, count it and show it. Do you agree?
 5. **REP-20:** his bins of chance (29 December) had been lost by both of us between turn 14 and version 0.2. They are
    back. Please look once more for anything else of that kind.
+6. **The Powerball's flight** (T-16): the board, the half-way move, its stream, the exact chances as a check; and D-1
+   as it now stands.

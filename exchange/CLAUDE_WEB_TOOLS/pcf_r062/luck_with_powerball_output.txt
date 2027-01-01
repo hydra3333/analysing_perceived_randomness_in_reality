@@ -1,0 +1,4 @@
+200 targets, seven main numbers and a Powerball forecast; the chances add up to 1.000000000000
+  Powerballs right         10.0, spread 3.1; 5 in 100: K 1: 16, K 216: 23, K 1080: 25
+  points, real divisions    6.7, spread 3.5; 5 in 100: K 1: 14, K 216: 24, K 1080: 27
+  draws that win a division: 4.5; by division: 1: 0.000, 2: 0.000, 3: 0.000, 4: 0.006, 5: 0.012, 6: 0.171, 7: 0.224, 8: 1.066, 9: 3.069

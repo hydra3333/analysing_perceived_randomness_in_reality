@@ -1,6 +1,6 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 0.3, 1 January 2027. DRAFT, for the owner's decisions and the reviewer's second reading.** The companion of
+**Version 0.4, 1 January 2027. DRAFT, for the owner's decisions and the reviewer's second reading.** The companion of
 `PCF_BASELINE.md`, whose codes it uses. When an item is settled, it moves into the baseline with its source and stays
 here as one line under "Settled". Nothing is dropped without a word.
 
@@ -38,7 +38,7 @@ One list, with both AIs' views. D-2 is settled. "Yes to all" is a full answer.
 
 | No | The question | Claude recommends | The reviewer |
 | :-- | :-- | :-- | :-- |
-| D-1 | Count divisions and points as AV does? | **Yes (recommended)** | yes |
+| D-1 | Real divisions for Powerball, "as if matched" beside them? | **Yes (recommended)** | changed; to read it |
 | D-3 | Results in files of their own: six files, not four? | **Yes (recommended)** | yes, if the trial agrees |
 | D-4 | Judge "the luckiest of so many" by counting? | **Yes (recommended)** | to read it; he named it as an option |
 | D-5 | Name one figure for each game beforehand? | **Yes (recommended)** | yes |
@@ -46,8 +46,10 @@ One list, with both AIs' views. D-2 is settled. "Yes to all" is a full answer.
 | D-7 | Let PCF stop by itself in two cases that should never come? | **Yes (recommended)** | yes, once he is told |
 | D-8 | Commit the first real run's report to GitHub, as AV's was? | **Yes (recommended)** | his choice |
 
-- **D-1.** Seven main numbers are forecast. The Powerball is taken as matched, and every table says so; Oz Lotto's
-  supplementaries count for divisions only. The other way: no divisions for Powerball at all.
+- **D-1.** Changed on 1 January, 19:39: PCF now forecasts the Powerball too. So its divisions can be the real ones,
+  and the points "as if the Powerball were matched" stand beside them, to compare with AV. Real wins are rare: 4 or 5
+  draws in 200 by luck, against 86. Oz Lotto's supplementaries count for divisions only. The other way: one of the two
+  alone.
 - **D-3.** His rankings mix ON and OFF, which lie in two large files, and he may delete the flights of one of them
   later. With the results apart, every report reads one file, and no result goes with the flights. The other way: the
   results inside the files of flights, as he was told on 29 December.
@@ -115,6 +117,15 @@ reviewer's.
   EXIT_PLACE_AVERAGE, and 14 and 23 with SAME_NUMBER_AVERAGE; within 10 boxes for 23 to 67 in 100. RECENT has none.
   *Claude proposes: leave it, since a certain catch at the centre is his rule, show how often it happens (REP-20, the
   100% by itself), and compare ALL with RECENT with that in mind.*
+- **T-15. What the vectors mean, and which exit place MOST_DRAWN and LEAST_DRAWN use.** The owner's yes is tentative
+  until the reviewer has looked in his own record of their talks (1 January, 19:54). EXIT_PLACE_AVERAGE needs an exit
+  place, whose moves it averages. For LAST_DRAW it is the place where each number came out. For a most or least drawn
+  number there are four ways: (1) the place where it LAST came out, as now; (2) its rank, so that the most drawn uses
+  the 1st place and each place is used once; (3) the place where it has come out most often; (4) all seven places
+  together, one direction for all. *Claude: (1), a real position of that number; two particles may then share a place,
+  and fly alike.* SAME_NUMBER_AVERAGE needs no exit place to be chosen, and the Powerball has only one.
+- **T-16. The Powerball's own flight** (PBL-1 to PBL-7), new to the reviewer: the board of 4 rows of 5, the move of
+  exactly half way round, a stream of its own, the exact chances as a check of the program.
 
 ## 4. The five corrections, and what will prove each
 
@@ -219,3 +230,6 @@ first report), R-058, R-057, AV-EDGE, the design note for S1, and the small left
   radii kept; 216 settings a game.
 - **The vectors** (1 January 2027, e1634): averages and not single moves; direction only, not length; the reversed one
   stays.
+- **The Powerball is forecast too,** by a particle of its own after the seven, on a board of 4 rows of 5 (1 January
+  2027, e1636): PBL-1 to PBL-7.
+- **The five seeds:** each by itself, and added up into one answer, both kept (1 January 2027, e1636).

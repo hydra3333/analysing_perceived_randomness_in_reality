@@ -35487,3 +35487,24 @@ vector methods are settled; until then this entry holds.
 - **THE REST AGREES** with his words; the addendum to turn 20 asks the reviewer about both.
 - No real draw was read; nothing is built; nothing ran on his PC.
 - Next numbers: EX_334 (Claude's); entry 1636; RAT-204; task T058.
+
+## 1636. PCF FORECASTS THE POWERBALL TOO; THE FIVE SEEDS; THE VECTORS' MEANING TO THE REVIEWER (1 January 2027)
+
+- **THE OWNER, 19:39:** "For game powerball the powerball also needs to use those parameters in its own single-ball
+  space to predict an occupied spot, likely after the particles loop." So one more particle in every repeat, on a
+  board of its own: PBL-1 to PBL-7 of the baseline. Put to him and not objected to ("nearly there", 19:43): 4 rows of
+  5; the real divisions of Powerball with "as if matched" beside them (D-1 is changed); Powerballs right in a column of
+  their own. By luck 10 in 200; the real divisions win in 4 or 5 draws of 200 (`luck_with_powerball.py`).
+- **THE FIVE SEEDS:** "ok" (19:48) to keeping both each seed by itself and the five added up. Seeds, as he says, only
+  set the random number generator; the adding up is a sum made afterwards.
+- **THE EXIT PLACE of a most or least drawn number** (where it last came out): "tentatively yes" (19:54), but "I'd like
+  you to consult chatgpt about the meanings associated with those in case they have a different interpretation based on
+  their re4cords of discussion." T-15 of the open items, with the four ways; the first question of the addendum.
+- **THE OTHER POINTS put to him at 19:38 stand,** read from "nearly there" and told him so: the start's own circle
+  passed over at launch only; taken numbers passed through; the weighting over every earlier draw; dead centres left
+  as they are and counted (T-14).
+- **VERSION 0.4** of `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md`; the addendum to turn 20
+  brought up to it. The reviewer's block is given to the owner now.
+- **WAITING FOR THE OWNER:** D-1 (changed) and D-3 to D-8. WAITING FOR THE REVIEWER: turn 21.
+- No real draw was read; nothing is built; nothing ran on his PC. Written on Opus, without Fable.
+- Next numbers: EX_334 (Claude's); entry 1637; RAT-204; task T058.

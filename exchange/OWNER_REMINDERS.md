@@ -1607,9 +1607,9 @@ only on his word or with something new. R-050 is apart. Status: PARKED.
 turnsto establish the current baseline and requirements etc and ensure we have a known doc of set of docs with out
 complete up to date stuff (overarching design, requirements, reporting processes and requirements, pending
 investigations/actions, etc and whatever else you think needs to be recorded properly and commonly known)." **What
-stands is now in two living documents:** `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md` (v0.3,
+stands is now in two living documents:** `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md` (v0.4,
 drafts; the reviewer's turn 19 answered in turn 20 and its addendum; your loops, names and reserve of 1 January written
-in, entries 1631 to 1634). This item keeps his words. **D-2 is settled by him (1
+in, entries 1631 to 1636). This item keeps his words. **D-2 is settled by him (1
 January 2027, by the reviewer's relay):** "D2 as long as [points first, hit second] is an option to choose (and I will
 look at that)." **Waiting for him:** D-1 and D-3 to D-8, the open items' section 2, one list with both AIs' views.
 

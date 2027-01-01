@@ -1,6 +1,6 @@
 # PCF (R-062): the baseline. What it is, what it must do, and how its results are read
 
-**Version 0.3, 1 January 2027. DRAFT, for the owner's decisions and the reviewer's second reading. Not yet ratified.**
+**Version 0.4, 1 January 2027. DRAFT, for the owner's decisions and the reviewer's second reading. Not yet ratified.**
 One of two living documents. The other, `PCF_OPEN_ITEMS.md`, holds the roadmap and what is still to be decided, done,
 looked into or kept for later. Between them they are meant to be all that anyone needs; section 11 says which older
 papers are now only the record. Nothing here builds or runs anything. Written on Opus at "Extra", Fable not being
@@ -103,6 +103,7 @@ FOR GAME                                    POWERBALL, OZ_LOTTO                 
                 -- one setting is fixed: its seven starts, directions and paths, the same for every seed --
                 FOR REPEAT                  1 to 10,000                                    10,000
                   FOR PARTICLE              1 to 7: follow its path, chance by chance, to a catch
+                  IF POWERBALL              one more particle, on the Powerball's own board
                 -- this seed's own prediction: add up its 10,000 repeats, rank, score --
 -- each setting's answer: add up its five seeds (50,000 repeats), rank once, score once --
 ```
@@ -151,11 +152,11 @@ every three; the weighting over every earlier draw at its whole percentage; 1,00
   helped to make the later forecasts. PCF holds back no other draws; the reserves of other studies stand as they are.
   (e1578, T15)
 - **DRW-6 [B]** The draws come from a finished, checked R-052 results database of each game, read only: main numbers
-  in drawn order (`dnm_drawn_order`). Which database, and exactly which draws, is written into the recipe and can be
-  read again even when that database is gone. **[P, D-7]** If a draw is missing in the middle, PCF stops and says
-  which: a move across a gap would be wrong.
-- **DRW-7 [P, D-1]** PCF forecasts the seven MAIN numbers only. It has nothing to say about the Powerball itself. (So
-  from the start, but never said outright.)
+  in drawn order (`dnm_drawn_order`), and the Powerball. Which database, and exactly which draws, is written into the
+  recipe and can be read again even when that database is gone. **[P, D-7]** If a draw is missing in the middle, PCF
+  stops and says which: a move across a gap would be wrong.
+- **DRW-7 [O]** PCF forecasts the seven main numbers of each game and, for the game Powerball, the Powerball itself
+  (PBL-1 to PBL-7; 1 January 2027, 19:39). Oz Lotto's supplementaries are not forecast; they count in the scoring.
 
 ### The board
 
@@ -168,7 +169,8 @@ every three; the weighting over every earlier draw at its whole percentage; 1,00
 ### Where the particles start, and which way they fly
 
 - **LCH-1 [O]** Seven particles, each from the CENTRE of its start number's box, in launch order. (e1571)
-- **LCH-2 [A]** **STARTING_NUMBERS_TYPE**, three values (e1574; names e1633):
+- **LCH-2 [A]** **STARTING_NUMBERS_TYPE**, three values (e1574; names e1633): **The exit place of the last two:** his
+  "tentatively yes", to be set beside the reviewer's record of their talks (1 January 2027, 19:54; T-15).
 
 | Value | The seven | Launch order | Exit place used for the vector |
 | :-- | :-- | :-- | :-- |
@@ -262,6 +264,24 @@ every three; the weighting over every earlier draw at its whole percentage; 1,00
   D-7]** A particle not caught in 1,000 launches stops the run, which says which one. It is never awarded a number and
   never left out. This should never happen.
 
+### The Powerball itself
+
+- **PBL-1 [O]** In the game Powerball one more particle flies in every repeat, after the seven, on a board of its own:
+  "the powerball also needs to use those parameters in its own single-ball space to predict an occupied spot, likely
+  after the particles loop" (1 January 2027, 19:39). What section 4 says holds for it too, unless it is said otherwise
+  here.
+- **PBL-2 [A]** Its board: 4 rows of 5, number 1 at the top left, wrapped round. A move of exactly two rows is as
+  short up as down, and counts as none up or down.
+- **PBL-3 [A]** It goes by the history of the Powerball alone: it starts from the last, the most or the least drawn
+  Powerball; there is one exit place, so EXIT_PLACE_AVERAGE is the average of the moves from each Powerball to the
+  next; its weight is times drawn / times expected, one in 20.
+- **PBL-4 [P, T-16]** It has its board to itself: nothing on it is ever taken. Its random numbers come from each seed
+  by a stream of their own, so the main numbers' flights are the same with it or without it.
+- **PBL-5 [A]** The Powerball caught most often is TOP, the one caught least often WORST.
+- **PBL-6 [A]** "Powerballs right" is a column of its own, and never added to the main numbers' hits.
+- **PBL-7 [P, T-16]** Since nothing is taken, each Powerball's chance along the path can be worked out exactly. The
+  counts are checked against it: a test of the program that costs nothing.
+
 ### Chance
 
 - **SED-1 [O]** Five seeds: NIST Randomness Beacon pulses of 31 October 2026, 10:30 UTC, and the same minute on 1, 2,
@@ -283,8 +303,8 @@ every three; the weighting over every earlier draw at its whole percentage; 1,00
 
 - **RNK-1 [A]** 10,000 simulated predicted draws for each seed. The counts of the five are added, for each target, and
   ranked ONCE: that is the setting's answer. (Averaging five separate scores answers another question.)
-- **RNK-2 [A]** TOP is the first seven and WORST the last seven of ONE order. WORST is a ticket like any other and is
-  scored the same way.
+- **RNK-2 [A]** TOP is the first seven and WORST the last seven of ONE order; for the Powerball the first one and the
+  last one of its own order. WORST is a ticket like any other and is scored the same way.
 - **RNK-3 [A]** One shuffled order of the numbers for each game and target, from a stream apart from the five seeds,
   settles every tie: starts, ranks, frequency, circles met at once. The same order whichever seeds are looked at.
   **[B]** Equal counts are still SHOWN as equal. (REM, 21:06; T15)
@@ -298,8 +318,8 @@ every three; the weighting over every earlier draw at its whole percentage; 1,00
   finer without touching code. New settings are added beside the old. The lists are kept with every run. (e1581)
 - **GRD-3 [A]** Every setting ever tried is counted.
 - **GRD-4 [A]** Beside every result, not as loops: LAST (the last draw's seven again; not the same as starting from
-  LAST_DRAW); plain frequency so far, TOP and WORST, which is the order his weighting gives with no geometry; and
-  blind luck (section 6).
+  LAST_DRAW); plain frequency so far, TOP and WORST (for the Powerball likewise the last one and plain frequency),
+  which is the order his weighting gives with no geometry; and blind luck (section 6).
 
 ## 5. Requirements: what is kept, and where
 
@@ -405,8 +425,10 @@ a catch-up.
   settings and in both games (REM, 21:34).
 - **REP-13 [B]** Divisions in the study AV's short form, 3x1 5x2 6x12, noughts told, with a legend of what each is
   worth.
-- **REP-14 [P, D-1]** Points as in AV: each draw once, at the highest division reached. The Powerball is taken as
-  matched, and every table or export that uses it says so. Points are the owner's weights, not money.
+- **REP-14 [P, D-1]** Points: each draw once, at the highest division reached, by the owner's weights, which are not
+  money. For Powerball the divisions are the REAL ones, TOP's seven with TOP's Powerball as one ticket and WORST's
+  with WORST's. Beside them, and to be chosen in their place, the points "as if the Powerball were matched", as in AV,
+  labelled so wherever they stand. Oz Lotto's supplementaries count for divisions only.
 - **REP-15 [O]** One, some or all values of each parameter may be reported or run. **[B]** What was never run is shown
   as missing and not as nought. An impossible pairing is a third thing. A value left out of the levels because there
   is only one is still in the recipe.
@@ -426,21 +448,25 @@ a catch-up.
 - **REP-19 [B]** The report begins with the question, what was compared, how much of it is there, and any fault or
   limit. Then how PCF behaves, and the controls. Then the rankings.
 
-**Blind luck, by arithmetic** (exact; no draw read; `luck_by_arithmetic.py` and `luck_by_counting.py`):
+**Blind luck, by arithmetic** (exact; no draw read; `luck_by_arithmetic.py`, `luck_by_counting.py`,
+`luck_with_powerball.py`):
 
 | In 200 draws | Powerball | Oz Lotto |
 | :-- | --: | --: |
 | One forecast: hits | 280.0, spread 13.6 | 208.5, spread 12.4 |
-| One forecast: points | 118.9, spread 11.7 | 5.2, spread 2.8 |
-| One forecast: draws that win any division | 86.3 | 4.0 |
+| One forecast: Powerballs right | 10.0, spread 3.1 | |
+| One forecast: points, real divisions | 6.7, spread 3.5 | 5.2, spread 2.8 |
+| The same, as if the Powerball were matched | 118.9, spread 11.7 | |
+| One forecast: draws that win any division | 4.5 (as if matched 86.3) | 4.0 |
 | Best of 216 settings: hits that luck reaches 5 times in 100 at most | 329 | 254 |
-| The same, points | 163 | 19 |
+| The same, points | 24 (as if matched 163) | 19 |
+| The same, Powerballs right | 23 | |
 | Best of 1,080 settings with a seed: hits, likewise | 335 | 259 |
 | Points for Division 1, 2, 3 ... | 18 8 7 6 5 4 3 2 1 | 14 6 5 4 3 2 1 |
-| Divisions that cannot come | 2, 4, 7 (Powerball taken as matched) | none |
+| Divisions that cannot come | none (as if matched: 2, 4, 7) | none |
 
-**Oz Lotto's points rest on about four draws in 200.** A ranking by points there is mostly a ranking of who had one
-lucky draw; its hits say much more.
+**Real points rest on four or five draws in 200 in either game.** A ranking by them is mostly a ranking of who had one
+lucky draw; hits say much more.
 
 ## 7. How a result is judged
 
@@ -462,10 +488,10 @@ lucky draw; its hits say much more.
   and not exactly on one, and no test.
 - **JDG-6 [B]** Beyond that nothing is claimed for a chosen winner. A claim needs the whole selection made again on
   fair histories, or new draws with the list fixed first. (T15, T16 section 4, T19)
-- **JDG-7 [P, D-5]** One figure for each game is named beforehand and so not chosen by looking: the average hits of
-  the 108 settings with the weighting ON, TOP, five seeds together, over the marked 200. Those 108 stay the 108. It
-  has no pass mark and stops nobody from looking elsewhere. It would show a small gain shared by all; it can hide one
-  setting's gain, or gains and losses that cancel.
+- **JDG-7 [P, D-5]** One figure for each game is named beforehand and so not chosen by looking: the average
+  main-number hits of the 108 settings with the weighting ON, TOP, five seeds together, over the marked 200. Those 108
+  stay the 108. It has no pass mark and stops nobody from looking elsewhere. It would show a small gain shared by all;
+  it can hide one setting's gain, or gains and losses that cancel.
 - **JDG-8 [B]** Hits less LAST's hits are split in two: did the forecast take the right number of the last draw's
   seven, and did it take the right ones? If r of them came again and it had taken k, luck gives k x r / 7 among them
   and (7 - k) x (7 - r) / (N - 7) among the others. (T19)
@@ -505,11 +531,11 @@ luck? And for each: why?
   `D:\DELETE_ME\` by a task file, as its rulebook allows.
 
 **How large the first run is.** 2 games x 200 targets x 216 settings x 5 seeds x 10,000 repeats x 7 particles =
-30,240,000,000 flights for the marked 200, relaunches and later draws apart. About 36 GB before paths and indexes;
-about five and a half hours on one cloud core, not tuned, and never timed on his PC. Both are the earlier 46 GB and
-seven hours less ANY's share of the settings. Afterwards between 2 and 3 GB a year for each file of flights that is
-carried on. His `D:` had 494 GB free on 31 December. All of these are reckoned from a trial and not measured whole:
-that is what step 3 is for.
+30,240,000,000 flights for the marked 200, and 2,160,000,000 of the Powerball: 32,400,000,000, relaunches and later
+draws apart. About 39 GB before paths and indexes; about six hours on one cloud core, not tuned, and never timed on
+his PC. Both are the earlier 46 GB and seven hours less ANY's share of the settings. Afterwards between 2 and 3 GB a
+year for each file of flights that is carried on. His `D:` had 494 GB free on 31 December. All of these are reckoned
+from a trial and not measured whole: that is what step 3 is for.
 
 **Who does what with the results.** He runs and holds the databases, which are too large for Git, and shares what he
 wants of the reports. **[P, D-8]** The first real run's report is committed under `exchange/PCF/`, as AV's was, so
@@ -540,12 +566,13 @@ One line each. He approves this list, not only the paper.
 6. The flights of the weighting not kept are deleted by him, not by the program (LIF-3). He was told "are deleted".
 7. The unit of progress is one draw of one game and weighting; the reviewer had shown him one line a setting.
 8. His weekly job never sets PCF off (D-6). Not said before.
-9. Points and the Powerball taken as matched, as in AV; PCF never forecasts the Powerball (D-1). Not said outright
-   before.
+9. Points by the real divisions of Powerball, since the Powerball is now forecast; "as if matched" beside them (D-1).
+   He had been shown "as if matched" alone.
 
 **His own changes of 1 January 2027 are no differences and need no approval again** (e1632 to e1634): ANY and the
 weighted curve in reserve; the circle and its weighting in one loop; 216 settings and not 276; the names of the loops
-and of the vectors; averages kept, direction only, the reverse kept.
+and of the vectors; averages kept, direction only, the reverse kept; the Powerball forecast on a board of its own
+(e1636).
 
 ## 11. The papers
 
@@ -583,3 +610,4 @@ of the talks and not the reference for the rules (section 7 of the open items sa
 | 0.2, 14:22 the same day | WGT-1, CIR-2, CIR-3 made plainer; the weighted curve defined, in reserve (e1632) |
 | 0.3, 1 January 2027, evening | his loops and names; ANY in reserve; 216 settings (e1633, e1634) |
 | 0.3, later that evening | checked against his words: his bins restored (REP-20); SED-6; T-14 (e1635) |
+| 0.4, 1 January 2027, 19:54 | the Powerball itself forecast (PBL-1 to PBL-7); real divisions (e1636) |
