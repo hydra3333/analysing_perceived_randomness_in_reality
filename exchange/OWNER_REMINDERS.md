@@ -1855,6 +1855,10 @@ knowing all prior draws."
   GRADIENT, the circle's size left alone: a number drawn more often keeps its circle but its chance falls away more
   gently, so that it is still above nothing at the edge (his (a)); one drawn less often falls away faster. Different
   from a wider circle, which reaches further. A second form to try, after the first.
+  **PUT RIGHT BY HIM, 1 January 2027 (entry 1632):** with a straight line a steeper fall is only a smaller circle, so
+  that was no second form. What he had in mind is a CURVE, the circle's size left alone: chance = 1 - (distance /
+  radius) ^ (times drawn / times expected). "I think we continue to do weight the radius (change its size) and keep the
+  NOW-DEFINED (upper) curve approach in reserve."
 - **Early Oz Lotto draws:** with 41 draws to count, a typical circle is 33% wider or narrower (0.34 to 1.79 of the
   plain size) and by the end 15%; Powerball 13% to 10% (`weighting_early_and_late.py`, invented draws). His answer
   (19:29): "that's ok it'll be bumpy at the start but even out as more draws are predicted/measured". So the whole

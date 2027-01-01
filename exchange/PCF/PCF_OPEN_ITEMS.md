@@ -144,11 +144,17 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
 
 ## 6. Kept for later, set aside, and discarded
 
-- **For later, his:** 10% steps of the circle; the weighting on the GRADIENT ("let's not lose (c) gradiant as an idea
-  though"); a chance raised from nothing at the edge; only a part of the weighting's percentage; often-drawn numbers
-  placed nearer the MIDDLE of the board, which is another thing than wider circles; walking backwards from a draw to
-  its likelier launches; 5 to 10 variables in a factorial design, whole or in part (a part cannot tell every joint
-  effect), grid or sweep; honing the loops to a smallest good set, tried on draws that did not choose it.
+- **In reserve, his: the weighted CURVE,** another place for the weighting to act. The circle stays the same size for
+  every number, 100% at the centre and 0% at the edge, and the line between them bends: chance = 1 - (distance /
+  radius) ^ (times drawn / times expected). Drawn more often than expected: it holds up further out, then drops
+  sharply near the edge. Less often: it falls fast, then tails off. Exactly as expected: the straight line. About half
+  as strong as weighting the radius, by arithmetic; not tried. This is what the weighted "gradient" now means ("let's
+  not lose (c) gradiant as an idea though"): with a straight line a steeper fall is only a smaller circle. (e1632)
+- **For later, his:** 10% steps of the circle; a chance raised from nothing at the edge; only a part of the
+  weighting's percentage; often-drawn numbers placed nearer the MIDDLE of the board, which is another thing than wider
+  circles; walking backwards from a draw to its likelier launches; 5 to 10 variables in a factorial design, whole or
+  in part (a part cannot tell every joint effect), grid or sweep; honing the loops to a smallest good set, tried on
+  draws that did not choose it.
 - **For later, from the talks:** bounced edges; starting anywhere inside the box; starts from the longest absent, or
   from an exit place's average place; geometry learned from the draws (R-050); more seeds; on the page, two-variable
   colour tables, medians, spreads, and how alike the forecasts are.

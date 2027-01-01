@@ -35410,3 +35410,19 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
   REVIEWER: his second reading, above all of the counting. Then ratification, and step 2.
 - Written on Opus at "Extra", without Fable. No real draw was read; nothing is built; nothing ran on his PC.
 - Next numbers: EX_334 (Claude's); entry 1632; RAT-204; task T058.
+
+## 1632. PCF: THE WEIGHTING STAYS ON THE RADIUS; WHAT "GRADIENT" MEANS, DEFINED AND KEPT IN RESERVE (1 January 2027)
+
+- **THE OWNER, 13:22 to 14:03,** reconsidering the weighting and the initial vectors before turn 20 is passed on:
+  "I think we continue to do weight the radius (change its size) and keep the NOW-DEFINED (upper) curve approach in
+  reserve." So the weighting is as settled in entry 1576: on the radius, a switch, ON unless turned off.
+- **FOUND BY HIM:** with a straight line from 100% at the centre to 0% at the edge, a steeper line IS a smaller circle.
+  So the "weighted gradient" of entry 1576 was the radius weighting again, for a number drawn less often, and the same
+  with its rim cut off for one drawn more often: no second form.
+- **THE CURVE, as he had it in mind** (13:56): the circle's size left alone, both ends kept, and the line between them
+  bent: a higher weight holds up further out and drops sharply near the edge, a lower one falls fast and tails off.
+  Claude's formula: chance = 1 - (distance / radius) ^ (times drawn / times expected); 1 gives the straight line. By
+  arithmetic it is about half as strong as weighting the radius. No earlier record of it was found. KEPT IN RESERVE.
+- **WRITTEN IN:** the baseline, WGT-1 (the whole rule for a circle's radius) and the open items, section 6. Nothing is
+  built and nothing was run. The initial vectors are still being talked over; turn 20 has not been passed on.
+- Next numbers: EX_334 (Claude's); entry 1633; RAT-204; task T058.
