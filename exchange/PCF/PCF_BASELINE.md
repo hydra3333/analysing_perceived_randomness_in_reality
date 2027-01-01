@@ -266,6 +266,10 @@ every three; the weighting over every earlier draw at its whole percentage; 1,00
 - **SED-1 [O]** Five seeds: NIST Randomness Beacon pulses of 31 October 2026, 10:30 UTC, and the same minute on 1, 2,
   3 and 4 November, fixed by that rule before the values were read (e1575).
   `exchange/CLAUDE_WEB_TOOLS/pcf_r062/nist_seeds/`.
+- **SED-6 [O]** What a seed is for: it starts a run of random numbers, and each time a particle meets a free circle
+  the next number, between 0 and 1, decides. Below the chance at that point: caught. Otherwise: missed, and it flies
+  on. The same seed gives the same numbers, so every capture can be played again. In the first run nothing else uses
+  the five seeds. (1 January 2027, 19:36)
 - **SED-2 [A]** The five are REPEATS and not choices. A setting's answer comes from all five together.
 - **SED-3 [O]** FRESH seeds, which nobody can know beforehand, are allowed for looking. **[B]** Each is written down
   before it is used, and its results are kept apart from the five.
