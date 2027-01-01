@@ -1,135 +1,140 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 0.4, 1 January 2027. DRAFT, for the owner's decisions and the reviewer's second reading.** The companion of
-`PCF_BASELINE.md`, whose codes it uses. When an item is settled, it moves into the baseline with its source and stays
-here as one line under "Settled". Nothing is dropped without a word.
+**Version 0.5, 1 January 2027, late evening. DRAFT, for the owner's decisions and the reviewer's reading.** The
+companion of `PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single prediction; B is R-062B, 10,000 added up.
+When an item is settled, it moves into the baseline with its source and stays here as one line under "Settled".
+Nothing is dropped without a word.
 
 ## 1. The roadmap, and where we are
 
-He asked for a plain one (to the reviewer, 1 January 2027). This is the only one; both AIs have agreed its steps.
-**NOW: step 1, waiting for his decisions.**
+He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **NOW: step 1, waiting for his
+decisions (section 2) and the reviewer's reading.** A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
-| 1 | The baseline and these open items, agreed | the reviewer's second reading | decides section 2; ratifies |
-| 2 | A preview: tables, diagram, a flight told, sample reports, trial plan | step 1 | looks; says how fast is enough |
-| 3 | A small trial on his 3900X: how long, how large; thrown away after | step 2 | his GO; some of his PC's time |
-| 4 | One page: plain NumPy, C or Cython; how many workers | step 3's figures | decides |
-| 5 | The whole design, the database's documents with it | step 4 | |
+| 1 | The baseline and these open items, agreed | the reviewer's reading | decides section 2; ratifies |
+| 2 | A preview: tables, diagram, one prediction told, sample reports | step 1 | looks; says what to change |
+| 3 | A small trial on his 3900X: **only if D-10 asks for it** | step 2 | his GO; some of his PC's time |
+| 4 | (the choice of NumPy, C or Cython: falls away, plain NumPy is enough) | | |
+| 5 | The whole design, A and B on the same tables, the database's documents with it | step 2 | |
 | 6 | The review, with every difference in plain words | step 5 | ratifies |
-| 7a | The programs, tested in the cloud on invented draws | step 6 | his GO to build |
-| 7b | The same tried on his PC, on invented draws | 7a, read by the reviewer | his GO |
-| 7c | **The first real run:** 200 draws, 216 settings, both games | 7b passed; what is searched, fixed | his GO |
+| 7a | A's programs, tested in the cloud on invented draws | step 6 | his GO to build |
+| 7b | The same tried on his PC, on invented draws, timed and measured | 7a, read by the reviewer | his GO |
+| 7c | **A's first real run:** 200 draws, 1,380 combinations, both games | 7b passed; what is searched, fixed | his GO |
 | 7d | The report read by all three: what is unexpected or missing, and why | 7c | weighting ON or OFF; what next |
+| 7e | A joins the weekly job | he has kicked its wheels | his GO |
+| 8 | B: built, tried and run in the same way | A's report; his wish | his GO at each |
 
-**After it:** each new draw caught up; the 154 earlier Powerball draws for a short list written down first (I-7);
-finer or other values in the loops; then R-063. None of it follows by itself.
+**After it:** the 154 earlier Powerball draws for a short list written down first (I-7); finer or other values in the
+loops. None of it follows by itself. R-063 is parked.
 
-**What hangs on what.** The tables must come before the trial, because the trial has to measure what keeping all the
-evidence costs. The way of building is chosen only on the trial's figures. How the reports look can be talked over
-from step 2 on, without waiting for anything. How long it all takes on his PC is not known before step 3.
-
-**What can wait, and is not to grow into a stage:** a large replay on fair histories, anything automatic each week,
-every panel a page could have, a compiler, and sending PCF to QA and PROD.
+**What can wait, and is not to grow into a stage:** a large replay on fair histories, every panel a page could have, a
+compiler, and sending PCF to QA and PROD.
 
 ## 2. For the owner to decide
 
-D-1 and D-2 are settled. For D-3 to D-8 he wishes to see JOINT recommendations, in the light of the positions as
-changed on 1 January (19:59). The reviewer's column is from turn 19 and waits for his turn 21.
+Both AIs recommend the same on all but D-10. D-1, D-2, D-3 and D-6 are settled (section 9).
 
 | No | The question | Claude recommends | The reviewer |
 | :-- | :-- | :-- | :-- |
-| D-3 | Results in files of their own: six files, not four? | **Yes (recommended)** | yes, if the trial agrees |
-| D-4 | Judge "the luckiest of so many" by counting? | **Yes (recommended)** | to read it; he named it as an option |
-| D-5 | Name one figure for each game beforehand? | **Yes (recommended)** | yes |
-| D-6 | PCF runs only when he starts it, never from the weekly job? | **Yes (recommended)** | yes |
-| D-7 | Let PCF stop by itself in two cases that should never come? | **Yes (recommended)** | yes, once he is told |
-| D-8 | Commit the first real run's report to GitHub, as AV's was? | **Yes (recommended)** | his choice |
+| D-4 | Judge "the luckiest of so many" by counting? | **Yes (recommended)** | yes, as an upper bound |
+| D-5 | Name one figure beforehand for each game and experiment? | **Yes (recommended)** | yes, matched with ANY |
+| D-7 | Let PCF stop by itself in two cases that should never come? | **Yes (recommended)** | yes |
+| D-8 | Commit the first real report of each to GitHub, as AV's was? | **Yes (recommended)** | yes |
+| D-9 | A's WORST: the seven left when the same run goes on? | **Yes (recommended)** | yes, as amended |
+| D-10 | Leave out the small early trial on his PC? | **Yes (recommended)** | no: keep it, small (turn 23) |
 
-- **D-3.** His rankings mix ON and OFF, which lie in two large files, and he may delete the flights of one of them
-  later. With the results apart, every report reads one file, and no result goes with the flights. The other way: the
-  results inside the files of flights, as he was told on 29 December.
-- **D-4.** The report will show the best of 216 settings. A lead means nothing until we know what luck gives the BEST
-  OF THAT MANY. For one setting that can be counted exactly: 303 hits or more in 200 Powerball draws come 5 times in
-  100. For the best of 216 the chance is at most 216 times one setting's, which puts the mark at 329; in Oz Lotto 230
-       and 254. No simulation, and it holds whatever a setting has learned from the past. Checked on 10,000 fair
-       invented histories a game with cheap rules: the luckiest was called a 5-in-100 event 2.4 and 3.2 times in 100,
-       so it is on the careful side. With PCF's own forecasts, 120 histories a game: 6 and 5 times, as good as the
-       shortcut (6 and 6). **It takes the place of the shortcut of version 0.1,** which froze the forecasts and tried
-       them on fresh draws. The reviewer showed by two small examples that this can mislead where a rule learns as it
-       goes; Claude worked both out in full, and he is right. The other way: only the figure for a single setting,
-       which says nothing about the best of many.
-- **D-5.** The average hits of all 108 settings with the weighting ON, TOP, over the 200. Nobody picked it by looking,
-  and luck moves it by about 3 hits, against 13 for one setting. It decides nothing and stops nobody from looking
-  elsewhere. The other way: none.
-- **D-6.** One command makes and catches up; another makes reports only. To be looked at again if he wishes, once he
-  has lived with it. The other way: the weekly job sets it off, as with AV.
-- **D-7.** (a) A draw is missing in the middle of the database. (b) A particle has not been caught in 1,000 launches
-  of 1,000 boxes each. Going on would give wrong results without a word in the first case, and might never end in the
-  second. The other way: a loud warning, and that draw left out.
+- **D-4.** A's report will show the best of 1,380 predictions. A lead means nothing until we know what luck gives the
+  BEST OF THAT MANY. For one ticket that can be counted exactly: 303 hits or more in 200 Powerball draws come 5 times
+  in 100. For the best of 1,380 the chance is at most 1,380 times one ticket's, which puts the mark at 336; in Oz
+  Lotto 230 and 260. No simulation, and it holds whatever a setting has learned from the past. Checked on 10,000 fair
+  invented histories a game with cheap rules: the luckiest was called a 5-in-100 event 2.4 and 3.2 times in 100, so it
+  is on the careful side. With PCF's own forecasts as B makes them, 120 histories a game: 6 and 5 times. The other
+  way: only the figure for a single ticket, which says nothing about the best of many.
+- **D-5.** The average hits of all weighted settings whose direction comes from history, TOP, over the 200; and beside
+  it the same from ANY. Nobody picked it by looking. It decides nothing and stops nobody from looking elsewhere. The
+  other way: none.
+- **D-7.** (a) A draw is missing in the database. (b) A particle has not been caught in 1,000 launches of 1,000 boxes
+  each. Going on would give wrong results without a word in the first case, and might never end in the second. The
+  other way: a loud warning, and that draw left out.
 - **D-8.** The databases are too large for Git; the report is how both AIs see the same results. Later reports only as
   he likes. The other way: he shares each by hand.
+- **D-9.** He asked the two AIs for "a reasonably valid way". TOP is the seven caught first; then the same particles
+  go on, and the seven left last are WORST: two ends of one order, no second rule, nothing added. Two seeds agree on
+  WORST as much as on TOP (about 4 of 7). Other ways looked at: the seven least likely by exact chance (that is B's
+  question); the seven farthest from the paths (leaves the dice out); seven new particles that avoid the circles (a
+  second mechanism).
+- **D-10.** On 29 December he thought of small trials on his PC before big ones, "more of a thought to consider each
+  time". The reviewer would keep one here, to know the size of A's whole evidence before the tables are designed.
+  Claude has since measured just that in the cloud, WORST, ANY and everything in it: 0.9 GB and under 6 minutes for
+  all 200 draws of both games (EVD-9). Size does not depend on the PC. What his PC adds is its own speed, and 7b gives
+  that before any real draw. The reviewer has not yet seen these figures. The other way: one value of each loop on his
+  PC at step 3.
 
 ## 3. Points for the design
 
-Both AIs agree on these, after turn 19. The words in italics are where Claude's answer differs a little from the
-reviewer's.
+Both AIs agree on these, after turns 19, 21 and 23, but for T-17 and T-18, which are new.
 
-- **T-1. Circles reached "at the same instant".** Take the nearest one still to come; all within one part in a
-  thousand million of a box beyond IT are asked together, in the tie order. The order flown is stored. *No rule is
-  needed for two images of ONE number: they lie at least 5 boxes apart, and no circle comes near to reaching both.*
-- **T-2. From a pulse to a stream.** SHA-256 of a line of text naming the pulse, the experiment, the use, the game,
-  the target and the seed. The generator's raw numbers are used, not NumPy's conveniences, which may change with a
-  version; generator, version and wording are kept in the recipe. The tie order comes from one source only, under a
-  name of its own.
-- **T-3. A stop at 1,000 launches of one particle:** D-7.
+- **T-1. Circles reached "at the same instant".** Settled by both AIs: of the circles that count (nearer than their
+  radius) take the nearest one still to come; all within one part in a thousand million of a box beyond IT are asked
+  together, in the tie order; two images of one number in a fixed order of their boxes; the first catch ends it. The
+  order flown is stored. Claude's argument that two images of one number can never be met at once was wrong: a
+  Powerball drawn three times as often as expected has a circle of more than two boxes (T21).
+- **T-2. From a pulse to a run of random numbers.** SHA-256 of a line of text naming the pulse, the use, the game, the
+  barrel, the target and the seed, the same for A and B. The generator's raw numbers are used, not NumPy's
+  conveniences, which may change with a version; generator, version and wording are kept in the recipe. The numbers
+  come in blocks with a row for each repeat, and A uses the first row; tried in `b_streams.py`. The tie order comes
+  from one source only, under a name of its own.
+- **T-3. A stop at 1,000 launches of one particle:** D-7. A further check that seven free numbers exist is not needed:
+  the draw before always gives seven numbers and a Powerball that can be caught (T21). For WORST: SNG-3.
 - **T-4. Invented worlds.** First fair ones. Then one named beforehand in which direction matters: at each exit place,
   with chance 1 in 5, the next number is the first free one met along the average move (LAST_DRAW, RECENT,
-  EXIT_PLACE_AVERAGE, a middle circle), and otherwise any free one. Then one in which only frequency matters: with
-  chance 1 in 5 the next number is the most drawn one still free. Strong first; weaker ones only if they teach
-  something. A rate of detection needs many such worlds and a mark set beforehand; otherwise it is an illustration.
-  *The reversed vector, from the same starts, is already the check that it is the direction that counts; no others are
-  made for it.*
+  EXIT_PLACE_AVERAGE, a middle circle), and otherwise any free one; if none lies on that line, any free one too, so
+  that a history always exists (T21). Then one in which only frequency matters: with chance 1 in 5 the next number is
+  the most drawn one still free. Strong first; weaker ones only if they teach something. A rate of detection needs
+  many such worlds and a mark set beforehand; otherwise it is an illustration. The reversed vector and ANY, from the
+  same starts, are already the checks that it is the direction that counts.
 - **T-5. Groups made up unlike each other:** REP-8.
 - **T-6. The unit of progress:** RUN-3. If the lines come too fast, one for several draws.
-- **T-7. How his commands open these databases:** by the file's own name, with the commands he has. For step 2.
-- **T-8. File names.** Game, weighting and a stamp of the moment it was begun. A FRESH seed has files of its own. An
-  ordinary update makes no new file.
+- **T-7. How his commands open these databases:** by the file's own name, with the commands he has. For step 2, with
+  what each says of the experiment it has opened (DBS-2).
+- **T-8. File names:** DBS-2. The stamp is the moment it was begun. A FRESH seed has files of its own. An ordinary
+  update makes no new file.
 - **T-9. Versions.** Of what can change a forecast or a flight; apart from it, of scoring and of reports. A corrected
   scoring rule scores the saved tickets again and says so. A changed view of the flights is tried on known flights.
-- **T-10. The trial of step 3.** Section 5 of the acceleration paper, with the draft tables: both games, ON and OFF, a
-  narrow and a wide circle, a slice of the whole grid, one draw added afterwards, writing, reopening, one ranking and
-  one flight told, memory, disk and heat. The corrections come BEFORE the timing, and two ways of building must agree
-  on every flight before their speed is compared. How fast is fast enough is asked of him in step 2; Claude suggests
-  the first run in one night and a week's catch-up in minutes.
+- **T-10. The trial of step 3,** if D-10 asks for it: both games, one value of each loop and then a narrow weighted
+  circle, ANY, A whole with WORST; one draw added afterwards, writing, reopening, one prediction told and one ranking,
+  memory and disk. Plain NumPy. Claude suggests that fast enough is a few minutes for A's 200 draws and seconds for a
+  new one; B may take a night.
 - **T-11. WORST as a ticket:** RNK-2.
 - **T-12. PCF against LAST:** JDG-5 and JDG-8. AV's yardstick stays with AV.
 - **T-13. QA and PROD:** not yet. Neither install list names `DB\PCF` or a folder above it (looked at on 1 January),
   so no release carries it.
-- **T-14. Dead centres, with ALL.** Found on 1 January, when the baseline was checked against his words; new to the
-  reviewer. A move is a whole number of boxes, so an average in which all moves count alike points exactly at the
-  centre of some box, and a free number there catches for certain. On fair invented draws (`dead_centre.py`, LAST_DRAW
-  starts) such a centre lies within 3 boxes of the start for 7 in 100 particles in Powerball and 10 in Oz Lotto with
-  EXIT_PLACE_AVERAGE, and 14 and 23 with SAME_NUMBER_AVERAGE; within 10 boxes for 23 to 67 in 100. RECENT has none.
-  *Claude proposes: leave it, since a certain catch at the centre is his rule, show how often it happens (REP-20, the
-  100% by itself), and compare ALL with RECENT with that in mind.*
-- **T-15. What the vectors mean, and which exit place MOST_DRAWN and LEAST_DRAWN use.** The owner's yes is tentative
-  until the reviewer has looked in his own record of their talks (1 January, 19:54). EXIT_PLACE_AVERAGE needs an exit
-  place, whose moves it averages. For LAST_DRAW it is the place where each number came out. For a most or least drawn
-  number there are four ways: (1) the place where it LAST came out, as now; (2) its rank, so that the most drawn uses
-  the 1st place and each place is used once; (3) the place where it has come out most often; (4) all seven places
-  together, one direction for all. *Claude: (1), a real position of that number; two particles may then share a place,
-  and fly alike.* SAME_NUMBER_AVERAGE needs no exit place to be chosen, and the Powerball has only one.
-- **T-16. The Powerball's own flight** (PBL-1 to PBL-7), new to the reviewer: the board of 4 rows of 5, the move of
-  exactly half way round, a stream of its own, the exact chances as a check of the program.
+- **T-14. Dead centres.** An average in which all moves count alike points exactly at the centre of some box, and a
+  free number there catches for certain. On fair invented draws (`dead_centre.py`, LAST_DRAW starts, ALL) such a
+  centre lies within 3 boxes of the start for 7 in 100 particles in Powerball and 10 in Oz Lotto with
+  EXIT_PLACE_AVERAGE, and 14 and 23 with SAME_NUMBER_AVERAGE; within 10 boxes for 23 to 67 in 100. That is geometry
+  alone: the box may be empty, taken, or never reached. "RECENT has none" was wrong: two moves the same way still
+  point straight (T21). Settled by both AIs: leave it, a certain catch at the centre being his rule; REP-20 shows how
+  often it happens; compare ALL with RECENT with that in mind.
+- **T-15. The exit place of MOST_DRAWN and LEAST_DRAWN.** Settled by the owner: where the number last came out
+  (LCH-2). The other three ways stay on record: its rank as the place, each place used once; the place where it has
+  come out most often; all seven places together.
+- **T-16. The Powerball's own flight** (PBL-1 to PBL-7): accepted by the reviewer in turn 21.
+- **T-17. How paths and stopping places are stored** (EVD-9). Where a flight ended must be told in a way that stays
+  true when a wider circle is added to the lists later: by the distance flown and the box, not by a running number
+  alone. New circles may need boxes that were not stored: those are added, and nothing old is moved.
+- **T-18. ANY in B.** Every particle of every repeat has a path of its own, so one table of the 360 directions serves
+  all starts of a board. The trial left out flights not caught within 60 boxes (100 to 200 in a million); the program
+  follows each to 1,000 boxes and turns it.
 
-## 4. The five corrections, and what will prove each
+## 4. The corrections, and what will prove each
 
-From joint turn 17, section 3; all accepted. Each proof is made with the fault planted, to show that it is noticed.
+The first five from joint turn 17, section 3, the others from turns 21 and 23; all accepted. Each proof is made with
+the fault planted, to show that it is noticed.
 
-1. ANY's paths were cut to the shortest of the 360, so a flight could turn early and lose evidence. Now FLT-6; it
-   matters again only when ANY is run (LCH-9), but the rule holds for all. Proof: a long path with a late catch; a
-   full miss to 1,000 boxes.
+1. ANY's paths were cut to the shortest of the 360, so a flight could turn early and lose evidence. Now FLT-6. ANY is
+   in the first run, so it matters at once. Proof: a long path with a late catch; a full miss to 1,000 boxes.
 2. A circle of nought could catch at its exact centre. Now WGT-3. Proof: a number never drawn, straight ahead.
 3. Circles met at once went by their place in a list. Now FLT-4, RNK-3. Proof: a tie that the shuffled order turns
    round; a catch in the middle of a tie; three circles in a chain (T-1).
@@ -137,26 +142,36 @@ From joint turn 17, section 3; all accepted. Each proof is made with the fault p
    launch, then two relaunches.
 5. A wider circle later on could move an old stopping place. Now EVD-5. Proof: a draw with a wider circle added, a
    setting put in before an old one.
+6. ANY's headings and the catches used one run of random numbers in a trial, so a change of circles moved the headings
+   of later particles. Now LCH-9 and SED-4. Proof: the headings are the same whatever circles are asked for. (T23)
+7. A run that goes on for WORST could never end when more numbers than it may leave have a circle of nought. Now
+   SNG-3. Tried in `a_whole.py`: none, one, two and five Powerballs never drawn. (T23)
+8. A corrected Powerball was said only to score again. Now LIF-5. Proof: a correction at the last draw, and one draw
+   earlier. (T21)
 
 Besides these, the three cases without a direction (LCH-7), each by itself.
 
 ## 5. Checks and investigations waiting
 
-- **I-1.** Counting (D-4), once more on fair histories with PCF's real program, hits and points. *When:* step 7, on
-  invented draws.
-- **I-2.** How many flights are relaunched under the agreed rules? *When:* step 7. (The 4,412 of 386 million were
-  timeouts at 2,000 boxes in the trial program.)
-- **I-3.** How much do ANY's results move from seed to seed when each seed makes its own directions? In the trial all
-  five shared one list. *When:* step 7. Only when ANY is run.
-- **I-4.** Speed with the corrections in; is C or Cython needed? *When:* step 3.
+- **I-1.** Counting (D-4), once more on fair histories with the real program, hits and points, for A and later for B.
+  *When:* 7a.
+- **I-2.** How many flights are launched again under the agreed rules? In the trial of A 32 of TOP's 4.1 million
+  flights, and 424,000 of the 19.9 million that went on for WORST; none needed more than three launches. *When:* 7a,
+  and on his draws by the report.
+- **I-3.** How much do ANY's results move from seed to seed, each seed making its own directions? *When:* 7a.
+- **I-4.** How long does B take with ANY whole, each repeat having its own run of random numbers? One to two hours is
+  a rough reckoning. *When:* step 8.
 - **I-5.** Exact chances in place of counts. Along one path, with what is taken known, they can be reckoned; for all
-  seven together, where each depends on the ones before, they cannot so simply. *When:* after the first run, if the
-  ranking is unsteady.
+  seven together, where each depends on the ones before, they cannot so simply. For the Powerball in B they can, and
+  they would end its ties (RNK-5) without bringing in another question: they are what the counts estimate. *When:*
+  after B's first run, if he wants a WORST Powerball that means something.
 - **I-6.** Does the BOARD matter? The same run with the numbers shuffled over the places. Does matching by exit place
   matter? The same with the exit places shuffled. *When:* whenever something needs explaining, and before any claim
   about geometry.
 - **I-7.** The 154 earlier Powerball draws, for a short list written down first. *When:* after the first run, his GO.
-- **I-8.** PCF against the one lottery on the same board and settings; no like comparison exists. *When:* with R-063.
+- **I-8.** PCF against the one lottery on the same board and settings; no like comparison exists. *When:* only if
+  R-063 is taken up.
+- **I-9.** Are 10,000 repeats the right number, with ANY in it? Two seeds' TOP at 1,000 and at 10,000. *When:* step 8.
 
 ## 6. Kept for later, set aside, and discarded
 
@@ -165,10 +180,8 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   radius) ^ (times drawn / times expected). Drawn more often than expected: it holds up further out, then drops
   sharply near the edge. Less often: it falls fast, then tails off. Exactly as expected: the straight line. About half
   as strong as weighting the radius, by arithmetic; not tried. This is what the weighted "gradient" now means ("let's
-  not lose (c) gradiant as an idea though"): with a straight line a steeper fall is only a smaller circle. (e1632)
-- **In reserve, his: ANY,** the random direction. The condition for bringing it in, and how it works, are in LCH-9. It
-  adds 5 combinations of start, history and vector (one with LAST_DRAW, where no history is needed, two each with
-  MOST_DRAWN and LEAST_DRAWN): 60 settings a game.
+  not lose (c) gradiant as an idea though"): with a straight line a steeper fall is only a smaller circle. If it is
+  ever run, a number never drawn needs a rule of its own at the centre. (e1632)
 - **For later, his:** 10% steps of the circle; a chance raised from nothing at the edge; only a part of the
   weighting's percentage; often-drawn numbers placed nearer the MIDDLE of the board, which is another thing than wider
   circles; walking backwards from a draw to its likelier launches; 5 to 10 variables in a factorial design, whole or
@@ -178,12 +191,19 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   from an exit place's average place; geometry learned from the draws (R-050); more seeds; how a forecast settles
   after 10, 100 and 1,000 repeats (his checkpoints; the evidence holds it); on the page, two-variable colour tables,
   medians, spreads, and how alike the forecasts are.
-- **Set aside, kept on record:** paths from centre to centre (HABIT, and the last two moves alone; R-063 has the two
-  moves), which leave nothing to chance in small circles; curved surfaces (R-061, parked); SQL Server (parked).
+- **Kept for B, from turns 22 and 23:** to carry some of B's repeats on until seven numbers are left, and use how late
+  each number goes, as a second measure beside the counts. Claude had proposed it to end the ties of WORST; the
+  reviewer showed that it measures something else (who is left when the board fills up, and not who is seldom caught),
+  and Claude agrees. Also more than one worker, C and Cython:
+  `ChatGPT_R062_PCF_Windows_Acceleration_Discussion_20261231.md`.
+- **Set aside, kept on record:** R-063 (baseline, section 11); paths from centre to centre (HABIT, and the last two
+  moves alone; R-063 has the two moves), which leave nothing to chance in small circles; curved surfaces (R-061,
+  parked); SQL Server (parked).
 - **Discarded:** a weighting from the last 25 draws alone (circles from 0.2 to 2 times: not slight); the best seed as
   a setting's answer; launching a trapped flight again in a random or the opposite direction (his one radian took
   their place); keeping only ten, or 1,000, simulated predicted draws a seed; judging luck by freezing the forecasts
-  and drawing afresh (D-4).
+  and drawing afresh (D-4); the average of five seeds as a setting's answer in A (e1639); files for each weighting,
+  and files of results apart (D-3 of v0.4).
 
 ## 7. The trial programs: where they differ from the rules, and figures not to be quoted
 
@@ -196,26 +216,44 @@ caught a number by chance; sent a particle with no direction off by chance; sett
 used exit place 1 for a start never drawn; and took ANY's directions from one list of 360 made for each target and
 particle, the same for every seed. How much that moves their figures is not known. They stay as they are, as history.
 
+**The newer ones** (`single_and_aggregated.py`, `any_in_b.py`, `worst_in_a.py`, `worst_ties_in_b.py`, `a_whole.py`,
+`b_streams.py`) follow the rules of v0.4 and later, but for this, most of it from the reviewer's turn 23:
+
+- circles at the same instant are sorted by rounded distance and not by T-1;
+- in `single_and_aggregated.py` all repeats share one run of random numbers, and a taken circle uses one up when many
+  fly at once; `b_streams.py` does it as SED-5 says. Its bins put the exact 100% with the last tenth, and its count of
+  "certain catches" has circles already taken in it;
+- `any_in_b.py` takes headings and catches from one run, and leaves out flights longer than 60 boxes;
+- `worst_in_a.py` has no way out for numbers of a circle of nought; `a_whole.py` has. It settles B's ties afresh each
+  time and not by the one tie order, so its "0.07 of 1" for the Powerball is that;
+- `worst_ties_in_b.py` counts ties between equal counts, not how often settings end with the same Powerball; its
+  "100%" and "0%" are rounded;
+- "by luck" beside what two seeds share means two tickets with nothing in common. Two seeds have the history and the
+  board in common, so more than that is no sign of a pattern;
+- their seeds are 0 to 4 and not the five pulses, and their histories are invented: one for each game.
+
 - "No particle is lost": wrong. A flight can be trapped; hence FLT-5.
 - "2.6, 2.3 and 1.3 usual spreads" for the luckiest: these took the settings as unrelated and an effect as large as
   the extreme.
 - "316 and 241 hits", and "314 and 240", for the best of 138: averages of what luck gives in the trials, and no mark
-  for judging. The marks are in the baseline, section 6.
+  for judging. The marks are in the baseline, section 8.
 - "The shortcut is right, or a little careful" (turn 18): withdrawn. And its Oz Lotto points left out the
   supplementaries, so they showed nothing about D-1.
 - "Two seeds agree on 6.8 of the TOP seven": the trial's, with ANY's one list. Not a general figure.
 - "The two pictures share 2.0 to 2.3 of 7": a wrapped flight against a flat lottery.
 - "The weighting changes under one of the TOP seven": true of the last 40 draws; early in Oz Lotto it is 1.85.
-- "80 minutes" was the C program, and "3.5 hours" came before all the evidence was kept. Now: about 7 hours on one
-  cloud core, not tuned and not timed on his PC.
-- "11.4 GB a file" leaves out paths, indexes and results, and comes from a sample of two targets.
+- "80 minutes", "3.5 hours", "seven hours", "46 GB", "39 GB" and "22 GB" all belong to B with every flight kept, which
+  is not done any more. Now: baseline, section 10.
+- "15 minutes" and "45 minutes" for B: before each repeat had a run of random numbers of its own.
+- "20 seconds and 0.4 GB" for A: without WORST and without ANY.
+- "336" and the other marks for 1,380: one score, one period, one side. More is searched, more is needed (JDG-4).
 - "15 GB a game", "0.2 GB a game": earlier ways of keeping the evidence.
 - "14% to 10%" for the swing of luck is TWO usual spreads.
 
 ## 8. Outside PCF
 
-The project's other open matters stay in `exchange/OWNER_REMINDERS.md` and are not copied here: R-063 (after PCF's
-first report), R-058, R-057, AV-EDGE, the design note for S1, and the small leftovers of RAT-202.
+The project's other open matters stay in `exchange/OWNER_REMINDERS.md` and are not copied here: R-063 (parked), R-058,
+R-057, AV-EDGE, the design note for S1, and the small leftovers of RAT-202.
 
 ## 9. Settled
 
@@ -225,10 +263,22 @@ first report), R-058, R-057, AV-EDGE, the design note for S1, and the small left
 - **D-2** (the owner, 1 January 2027, relayed in turn 19): the report opens with hits first, then points; points
   first, then hits is as easy to choose and does all that the other does. Now REP-6.
 - **The weighting stays on the radius;** the weighted curve is defined and in reserve (1 January 2027, e1632).
-- **The loops, their names and values** (1 January 2027, e1633 and e1634): baseline, section 2. ANY in reserve; six
-  radii kept; 216 settings a game.
+- **The loops, their names and values** (1 January 2027, e1633 and e1634): baseline, section 2. Six radii kept.
 - **The vectors** (1 January 2027, e1634): averages and not single moves; direction only, not length; the reversed one
   stays.
 - **The Powerball is forecast too,** by a particle of its own after the seven, on a board of 4 rows of 5 (1 January
   2027, e1636): PBL-1 to PBL-7.
-- **The five seeds:** each by itself, and added up into one answer, both kept (1 January 2027, e1636).
+- **The five seeds:** each by itself and, in B, added up into one answer, both kept (1 January 2027, e1636, e1639).
+- **Two experiments, A and B** (1 January 2027, e1638): databases, folders, commands and reports apart; A first. R-063
+  parked.
+- **Every combination of the loops is one prediction,** the seed a parameter like the others; **ANY in both;** 276
+  settings, 1,380 combinations (1 January 2027, e1639). This takes back the reserve for ANY.
+- **A has a WORST** (e1641); the way is D-9.
+- **D-3** (1 January 2027, e1642, his yes to turn 22's question): one program with a command for A and one for B; one
+  database for each game and experiment, four in all; reports apart.
+- **D-6** (1 January 2027, e1639 and e1641): B very infrequently, by his command; A by his command until he has tried
+  it, then in the weekly job. It is an experiment, not a method.
+- **T-15** (1 January 2027, e1642, his yes): MOST_DRAWN and LEAST_DRAWN use the exit place where the number last came
+  out, looking through all earlier draws.
+- **Ties in B's WORST** (both AIs, T23): the tie order stays; what it decided is shown (RNK-5).
+- **A's evidence for WORST is kept whole** (T23, EVD-9): Claude had proposed less, and it is not needed.

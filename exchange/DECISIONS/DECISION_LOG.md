@@ -35587,3 +35587,24 @@ vector methods are settled; until then this entry holds.
 - Turn 22 is at revision 3 (sections 0, 2A, 5 and 8). Two questions are left for the owner: one program with two
   commands; the exit place for most and least drawn numbers. The living documents stay at v0.4; nothing is built.
 - Next numbers: EX_334 (Claude's); entry 1642; RAT-204; task T058.
+
+## 1642. PCF: HIS YES TO ONE PROGRAM AND TO THE LAST EXIT PLACE; THE LIVING PAIR AT v0.5 (1 January 2027)
+
+- **THE OWNER'S TWO ANSWERS,** relayed by him with the reviewer's turn 23 (21:46): **yes** to one program under `DB\PCF`
+  with a command for A and one for B, a database for each game and experiment, and reports apart; **yes** to the exit
+  place of MOST_DRAWN and LEAST_DRAWN being the one where the number last came out, looking through all earlier draws.
+- **THE REVIEWER'S TURN 23** (`01811985`): nearly all of it taken. His main finding: a number never drawn has a circle
+  of nought when weighted, so Claude's way for A's WORST might never have ended; the rule is mended (SNG-3).
+- **MEASURED,** fair invented draws, one cloud core: A whole, 276 settings, five seeds, 200 draws of both games, WORST
+  and ANY in it and ALL its evidence: 0.9 GB, about 5 minutes (`a_whole.py`). 1,983 orders of capture told by plain SQL
+  give back 1,150,263 circles met just as the run met them. So nothing of WORST's evidence has to be left out.
+- **B:** a run of random numbers for each repeat makes B's first repeat A's prediction (12,960 cases, all the same;
+  `b_streams.py`) and about doubles its time: 20 minutes without ANY, one to two hours with it by reckoning. The owner
+  had been told 45 minutes. In B the tie order goes on deciding many seats of WORST, and is shown.
+- `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md` are at **v0.5**: two experiments, one list of
+  differences (baseline, section 12), one roadmap. Joint turn 24 answers turn 23:
+  `exchange/Claude_R062_PCF_Joint_Turn_24_20270101.md`.
+- **FOR THE OWNER:** D-4, D-5, D-7, D-8, D-9 (both AIs: yes) and D-10, the small early trial on his PC, where the AIs
+  differ: Claude would leave it out, the reviewer keep it; he had not seen the measurement.
+- Not ratified. Nothing is built; nothing ran on his PC; no real draw was read.
+- Next numbers: EX_334 (Claude's); entry 1643; RAT-204; task T058.

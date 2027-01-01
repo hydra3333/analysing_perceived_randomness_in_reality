@@ -1,0 +1,6 @@
+POWERBALL: 8,640 settings with a seed; B's first repeat is A's TOP, in the same order, in 8,640; the first 1,000 repeats the same in 8,640
+  its own run for each repeat: 10.9 minutes for 200 targets, 216 settings, 10,000 repeats, one core
+  one run for all (the first trial): 5.6 minutes for 200 targets, 216 settings, 10,000 repeats, one core
+OZLOTTO: 4,320 settings with a seed; B's first repeat is A's TOP, in the same order, in 4,320; the first 1,000 repeats the same in 4,320
+  its own run for each repeat: 9.2 minutes for 200 targets, 216 settings, 10,000 repeats, one core
+  one run for all (the first trial): 4.8 minutes for 200 targets, 216 settings, 10,000 repeats, one core

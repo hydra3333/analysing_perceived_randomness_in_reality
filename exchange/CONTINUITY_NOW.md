@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 January 2027, 21:37 (entries 1116 to 1641: seven families released on 14 December; E_73 and
+**Last updated:** 1 January 2027, 22:11 (entries 1116 to 1642: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -115,18 +115,16 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   THE PROOF SAYS SAME (entry 1619). THE REVIEWER PASSES BOTH (entry 1621). RELEASED, AND QA PASSES (entries 1622 and 1623).
   QA HAS THE NEW RELEASE, 213055, CLEAN (entry 1625).
   BOTH PRODs HAVE IT, CLEAN (entries 1627 and 1628): ALL FOUR TREES HOLD THE NEW RELEASE, AND THE REVIEWER ACCEPTS IT, WITH
-  NO HOLD LEFT (entry 1629). NOW: PCF (R-062), STEP 1 OF SEVEN, on your word of 1 January, 00:39: THE BASELINE IS
-  DRAFTED (entry 1630) in two living documents, `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md`,
-  now v0.2: the reviewer's turn 19 is answered in `exchange/Claude_R062_PCF_Baseline_Joint_Turn_20_20270101.md`
-  (entry 1631). YOUR CHANGES OF 1 JANUARY (entries 1632 to 1636: the weighting on the radius, ANY and the curve in
-  reserve, the loops and their names, 216 settings, the Powerball forecast too) ARE IN v0.4 of both, with an
-  addendum to turn 20 beside it. AT YOUR WISH the reviewer is asked what the vectors mean in HIS record (T-15).
-  STEP 1 IS REOPENED AND RATIFICATION PAUSED (entry 1638): R-062A, one prediction, first; R-062B, 10,000 added up,
-  beside it; R-063 parked. Every combination of the loops is one prediction, and ANY is back in both (entry 1639).
-  Turn 22 is at revision 3: A has a WORST, and joins the weekly job after you have tried it (entry 1641); its block
-  was given at your request, no further one until you ask. WAITING ON: your last two answers (turn 22, section 8);
-  the reviewer's reply; then v0.5; then you ratify, and step 2 begins. Writing only: nothing is built, and no run is
-  authorised. After PCF's first run R-063; and R-058. The incoming leads are settled (entries 1486 to
+  NO HOLD LEFT (entry 1629). NOW: PCF (R-062), STEP 1 OF SEVEN, on your word of 1 January, 00:39: THE BASELINE, in two
+  living documents, `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md`, now BOTH AT v0.5 (entry 1642).
+  PCF is TWO EXPERIMENTS: A (R-062A), one prediction for each combination of the loops, TOP and WORST, all evidence
+  kept, made first, in the weekly job once you have tried it; B (R-062B), 10,000 added up, very infrequent. One program
+  with two commands, four databases; 276 settings, 1,380 combinations with the seed; ANY in both; R-063 parked. The
+  talks are joint turns 18 to 24; your decisions are entries 1631 to 1642. NO BLOCK FOR THE REVIEWER UNTIL YOU ASK.
+  WAITING ON: your answers to D-4, D-5, D-7, D-8, D-9 and D-10 (open items, section 2); the reviewer's reading of v0.5
+  (his turn 23 is answered in `exchange/Claude_R062_PCF_Joint_Turn_24_20270101.md`); then you ratify, and step 2 (the
+  preview: tables, diagram, sample reports) begins. Writing only: nothing is built, and no run is
+  authorised. After PCF's A: B when you wish; and R-058. The incoming leads are settled (entries 1486 to
   1489 and 1503; the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.14 (RAT-203, entry 1610); the pull puts it
   in force on your PC. Then QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the
   reviewer to read `260b5c58`, `bf7d52d3` and stage 6's parts B and C;** where each slice stands is in section 5 of
@@ -472,4 +470,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1642; RAT-204; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1643; RAT-204; task T058. The decision log's last entry is the authority.

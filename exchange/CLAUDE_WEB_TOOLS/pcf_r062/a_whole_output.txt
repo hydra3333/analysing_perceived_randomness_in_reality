@@ -1,0 +1,19 @@
+0 Powerballs never drawn: 19 caught, TOP 18, left [4], WORST 4
+1 Powerballs never drawn: 19 caught, TOP 18, left [20], WORST 20
+2 Powerballs never drawn: 18 caught, TOP 18, left [20, 19], WORST 19
+5 Powerballs never drawn: 15 caught, TOP 12, left [17, 20, 16, 19, 18], WORST 18
+circles too small to be met: a particle was not caught in 1,000 launches
+POWERBALL: 200 targets, 276 settings, 5 seeds: 552,000 orders of capture; 12,972,000 flights, 189,884 launched again; at most 41 launches in one; a circle of nought among the last left in 0
+  135 seconds on one core, writing included; 427 MB; 62,568 paths with 5,540,956 boxes
+  1,321 of them told by SQL alone, 607,628 circles met, every one as the run met it; 1.2 thousandths of a second each; in all about 253,906,628
+  main numbers, for TOP: 1,932,000 flights, 32 launched again, at most 2 launches in a flight
+  main numbers, going on for WORST: 5,796,000 flights, 27,984 launched again, at most 3 launches in a flight
+  Powerball, for TOP: 276,000 flights, 0 launched again, at most 1 launches in a flight
+  Powerball, going on for WORST: 4,968,000 flights, 159,940 launched again, at most 3 launches in a flight
+  hits a draw, main numbers: TOP 1.390, WORST 1.407
+OZLOTTO: 200 targets, 276 settings, 5 seeds: 276,000 orders of capture; 11,040,000 flights, 236,432 launched again; at most 59 launches in one; a circle of nought among the last left in 0
+  166 seconds on one core, writing included; 455 MB; 55,746 paths with 7,984,275 boxes
+  662 of them told by SQL alone, 542,635 circles met, every one as the run met it; 2.4 thousandths of a second each; in all about 226,234,532
+  main numbers, for TOP: 1,932,000 flights, 0 launched again, at most 1 launches in a flight
+  main numbers, going on for WORST: 9,108,000 flights, 236,401 launched again, at most 3 launches in a flight
+  hits a draw, main numbers: TOP 1.053, WORST 1.032
