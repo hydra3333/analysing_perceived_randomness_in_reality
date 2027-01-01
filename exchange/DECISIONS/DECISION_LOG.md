@@ -35572,3 +35572,18 @@ vector methods are settled; until then this entry holds.
 - The marks by counting for that grid: of 1,380 tickets, 336 hits in Powerball and 260 in Oz Lotto (`luck_marks.py`).
 - The two living documents stay at v0.4 until he has answered. Nothing is built; no real draw was read.
 - Next numbers: EX_334 (Claude's); entry 1641; RAT-204; task T058.
+
+## 1641. R-062: A HAS A WORST, RUNS WEEKLY ONCE TRIED, AND IS AN EXPERIMENT; TURN 22 AT REVISION 3 (1 January 2027)
+
+- **THE OWNER, 21:32:** "I want a worst in A ... you and chatgpt can figure out a reasonably valid way ?"
+- **THE OWNER, 21:34:** "yes later we add A to run join weekly job after we try it out and kick its wheels. it is
+  feeling like a method." **21:35:** "i err, it is not feeling like a methoid, it is an experiment."
+- **PROPOSED, for the reviewer to assess:** go on with the same run until seven numbers are left; those are WORST, so
+  TOP and WORST are the two ends of one order, the order of capture. Tried on fair invented draws: two seeds share
+  4.0 of 7 and 3.9 of 7, as for TOP; about a second for a new draw (`worst_in_a.py`).
+- **FOUND, a fault of v0.4 in B:** numbers that 10,000 repeats never catch tie at nought, and the shuffled order then
+  picks WORST: in 20 of 100 cases in Powerball, 82 in Oz Lotto and always for the Powerball (`worst_ties_in_b.py`).
+  Proposed, not tried: settle equal counts by carrying some of the repeats on to the end.
+- Turn 22 is at revision 3 (sections 0, 2A, 5 and 8). Two questions are left for the owner: one program with two
+  commands; the exit place for most and least drawn numbers. The living documents stay at v0.4; nothing is built.
+- Next numbers: EX_334 (Claude's); entry 1642; RAT-204; task T058.

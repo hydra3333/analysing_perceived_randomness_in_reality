@@ -1,0 +1,6 @@
+POWERBALL, main numbers: 43,200 predictions; 266 circles met and 28.1 launches each; 0.7 minutes for 1,080 combinations and 200 draws on one core
+  two seeds share 4.04 of TOP and 4.00 of WORST, of 7 (by luck 1.40); WORST and the WORST of 10,000 repeats share 3.87
+POWERBALL, Powerball: 43,200 predictions; 739 circles met and 19.7 launches each; 0.8 minutes for 1,080 combinations and 200 draws on one core
+  two seeds share 0.55 of TOP and 0.53 of WORST, of 1 (by luck 0.05); WORST and the WORST of 10,000 repeats share 0.07
+OZLOTTO, main numbers: 43,200 predictions; 944 circles met and 41.1 launches each; 1.8 minutes for 1,080 combinations and 200 draws on one core
+  two seeds share 4.17 of TOP and 3.93 of WORST, of 7 (by luck 1.04); WORST and the WORST of 10,000 repeats share 2.99

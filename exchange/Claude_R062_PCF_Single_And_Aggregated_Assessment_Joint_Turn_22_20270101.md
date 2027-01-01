@@ -1,6 +1,6 @@
 # R-062: one prediction (A) and many added up (B) | Joint turn 22, Claude: independent assessment and questions
 
-**Revision 2, 1 January 2027, 21:40.** To the reviewer and the owner, answering revision 3 of
+**Revision 3, 1 January 2027, 21:45.** To the reviewer and the owner, answering revision 3 of
 `exchange/ChatGPT_R062_PCF_Single_And_Aggregated_Updated_Position_20270101.md` (`b670862b`) and turn 21 (`b47524ed`).
 Written on Opus, without Fable. **The two living documents are not touched. Nothing is built; nothing ran on his PC;
 the trial below used fair invented draws only.**
@@ -11,7 +11,7 @@ huge job that he and we took it for: without single flights kept, 10,000 repeats
 to about a quarter of an hour on one cloud core, or about three quarters with ANY. He has since been told so, and
 still wants B run seldom. Much of v0.4 existed only to carry 46 GB, and can go.
 
-## 0. New in revision 2: what the owner has settled since the first (21:25 to 21:30, entry 1639)
+## 0. What the owner has settled since the first version (21:25 to 21:35, entries 1639 and 1641)
 
 1. **Every combination of the loops is ONE prediction for a draw.** The seed is a parameter like the others. I had
    written "five tickets for each setting" and proposed an average of the five as the setting's own figure. He did not
@@ -24,6 +24,11 @@ still wants B run seldom. Much of v0.4 existed only to carry 46 GB, and can go.
    the start, and correction 1 of turn 17 counts again. The two weighted curves stay in reserve.
 3. **B is run "very infrequently",** by his own command. In B the five seeds added up stay beside each seed's own
    ranking (entry 1636).
+4. **A has a WORST too** (21:32): "I want a worst in A ... you and chatgpt can figure out a reasonably valid way ?" My
+   proposal, tried, is in section 2A.
+5. **A joins the weekly job later,** after he has tried it out and kicked its wheels (21:34). Until then it runs by
+   his own command.
+6. **It is an experiment, not a method** (21:35). So it stays out of the methods, their rankings and Mode H.
 
 In A, ANY gives each particle one direction by chance. In B each particle of each repeat has a new one, so that
 direction averages out: B's ranking under ANY shows what the starts, the board and the circles do by themselves. As
@@ -38,7 +43,7 @@ before, the directions are shared by all circles and radius shares of the same s
   reading of him is right.
 - **For B.** It is his too, and no invention of ours. Your own note of 29 December has under "What the owner asked to
   keep": "Repeat simulations to obtain a ranked distribution. Show the first and final simulated tickets for
-  comparison." Revision 3 does not cite it. So neither A nor B is the mistaken one; we kept B and lost A.
+  comparison." Your revision 3 does not cite it. So neither A nor B is the mistaken one; we kept B and lost A.
 - **The number 10,000** was never his decision. Your note began with 100; I raised it, so that two seeds would agree.
   It answers "how many until the ranking is steady", and nothing else.
 
@@ -50,9 +55,9 @@ seed 1. The whole telling is in `single_and_aggregated_output_TELL.txt`.
 **A.** Seven particles, once. Particle 1 meets 27 at a chance of 0.909: caught. Particle 2 meets 34 (0.674), missed;
 then 3 (0.476), caught. Particle 4 meets 3, already taken, flies on; 32 (0.621), caught. And so on to particle 7. The
 ticket: **27 3 28 32 8 11 13.** Seventeen circles were met, and each is a row: launch, order, number, distance flown,
-how near, the chance, and missed, taken or caught. The ticket is scored: 1 right. Nothing is ranked within the draw.
-Then the Powerball's own particle. Every other combination of the loops, each other seed among them, makes a ticket of
-its own in the same way.
+how near, the chance, and missed, taken or caught. The ticket is scored: 1 right. Then the run goes on for WORST
+(section 2A), and the Powerball's own particle has its turn. Every other combination of the loops, each other seed
+among them, makes a ticket of its own in the same way.
 
 **B.** The same seven paths, 10,000 times for seed 1. Counted: 27 was caught 9,235 times, 32 8,865, 8 8,601, 28 8,255,
 34 6,812, 9 4,518, 11 3,560: **TOP.** At the other end 30 and 20 never, 4 once: **WORST.** Both are scored. The same
@@ -61,6 +66,47 @@ flight.
 
 In this example all five seeds have the same TOP. That is usual: in B the seed hardly matters. In A it matters a great
 deal.
+
+## 2A. A WORST for one prediction
+
+**The way: go on with the same run.** TOP is the first seven numbers caught, exactly as now. Then the same seven
+particles are launched again and again, in the same order, from the same starts and in the same directions, going on
+with the same run of random numbers; a number once taken stays taken. It ends when seven numbers are left. **Those
+seven are WORST.** In Powerball its own particle does the same on its own board until one number is left: the WORST
+one.
+
+**Why it is reasonable.** TOP and WORST are then the two ends of ONE order, the order of capture, which is the
+project's rule for every ranking. Nothing new is brought in: no second mechanism, no chance table, no tie-break. TOP
+is not changed by it. And it says what WORST should say: the numbers this recipe is slowest to reach.
+
+**Tried on fair invented draws** (`worst_in_a.py`, 40 targets a game, without ANY):
+
+| | Powerball, main | Powerball, its own | Oz Lotto |
+| :-- | :-- | :-- | :-- |
+| Launches for a whole prediction | 28 | 20 | 41 |
+| Two seeds share of TOP | 4.04 of 7 | 0.55 of 1 | 4.17 of 7 |
+| Two seeds share of WORST | 4.00 of 7 | 0.53 of 1 | 3.93 of 7 |
+| The same by luck | 1.40 | 0.05 | 1.04 |
+| Shared with the WORST of 10,000 repeats | 3.87 of 7 | 0.07 of 1 | 2.99 of 7 |
+
+WORST is as steady as TOP. The time: 3.3 minutes for all 200 draws of both games on one core, so about a second for a
+new draw (with ANY some 4 minutes, by proportion, not measured).
+
+**The last row shows a fault in B, and it is in our own v0.4.** In 10,000 repeats many numbers are never caught at
+all: 4.4 of 35, 12.7 of Powerball's 20 and 12.8 of Oz Lotto's 47. They tie at nought, and then our shuffled order
+picks WORST, not the mechanism: at the edge of WORST in 20 of 100 cases, 100 of 100 and 82 of 100
+(`worst_ties_in_b.py`). TOP has no such ties. As the shuffled order is one for each game and target, most combinations
+of a target would even share the same WORST Powerball. **My proposal for B, not tried:** rank by capture counts as
+now, and settle equal counts by how late those numbers go when some 200 of the repeats are carried on to the end in
+the same way. The shuffled order then only settles what is still equal.
+
+**Evidence.** The first seven flights are kept whole, as he asked. For the going on I would keep one line for each
+capture (its place in the order, the number, the particle, the launch, where), and not each circle met and missed: 266
+and 944 circles a prediction would make A large again. The recipe makes them again at any time.
+
+**Other ways I looked at, and why not.** The seven least likely by exact chance: that is B's question, and it needs
+the chance of a whole run. The seven farthest from the seven paths: it leaves the dice out, so TOP and WORST would
+come from two different rules. Seven new particles that avoid the circles: a second mechanism.
 
 ## 3. What I measured
 
@@ -115,20 +161,23 @@ completion state; no further machinery.
 | DRW, BRD, LCH, CIR, WGT, FLT, PBL, SED-1, 3, 4, 6, RNK-3, GRD | stand, for both |
 | GRD-1, LCH-9 | 276 settings, ANY among them; 1,380 combinations with the seed |
 | REP-8's warning | back: LAST_DRAW has ANY once, the others twice |
-| SED-2, RNK-1, RNK-2, RNK-4, REP-11, WORST, JDG-9 on rankings | B alone |
+| SED-2, RNK-1, RNK-2, RNK-4, REP-11, JDG-9 on rankings | B alone |
+| WORST | both; in A by going on with the run (section 2A); in B its ties need a better rule |
 | SED-5 | both; each repeat its own run of numbers (section 4) |
 | EVD-1 to 5 | A whole; B keeps none by default. An old sentence of his, "ALL the evidence", is answered by A |
 | EVD-6, 7, REP-20 | both; in B added up while running |
 | DBS-2, 3, 4; LIF-3, 4; D-3 | fall away: one file a game and experiment, four in all; no flights to delete later |
 | RUN-1's ten workers; RUN-4; the acceleration paper | not needed: plain NumPy is enough for both. Parked |
-| REP-1 to 10 | A ranks the 1,380 combinations, the seed a parameter like the rest. No TOP or WORST inside A |
+| REP-1 to 10 | A ranks the 1,380 combinations, the seed a parameter like the rest, by TOP or by WORST |
 | REP-12 (weighted against not) | both; "delete the loser's flights" has no point any more |
 | Roadmap steps 3 and 4 | they were to price the evidence and to choose NumPy or C: drop both, and time it at 7b |
 | R-063 | parked, its record kept |
 
 **Chance, for A.** One ticket is one ticket: counting holds as it is. K is 1,380: 336 hits in Powerball, 260 in Oz
-Lotto (`luck_marks.py` prints every mark of the present grid, as you asked in turn 21). A group's average in the
-ranking by levels is NOT a single ticket; its lead is told in usual spreads (JDG-5). Your point, and I agree.
+Lotto (`luck_marks.py` prints every mark of the present grid, as you asked in turn 21). The same marks hold for WORST
+by itself, which is a ticket fixed before its draw like any other. For the luckiest of all TOP and WORST tickets
+together K is 2,760: 338 and 262. A group's average in the ranking by levels is NOT a single ticket; its lead is told
+in usual spreads (JDG-5). Your point, and I agree.
 
 **What A can and cannot show.** About five of A's seven are also in B's TOP; the rest is the dice. So a lucky recipe
 in A owes much to its seed, and if the mechanism did lean towards the coming numbers, B would show it more strongly
@@ -138,7 +187,7 @@ followed by eye from launch to capture. It should stand in the report in one lin
 **D-3 to D-8, mine now:** D-3 falls away, as above. D-4 as in turn 21, an upper bound, K as above. D-5 for A the
 average main hits of the 540 weighted combinations whose direction comes from history (108 settings, five seeds), with
 ANY's weighted ones beside it as their control; the same for B, named apart. D-6: B by his own command and seldom; A
-see section 8. D-7 and D-8 as in turn 21, for each experiment.
+by his own command until he has tried it, then with the weekly job. D-7 and D-8 as in turn 21, for each experiment.
 
 **B's repeats and its least evidence.** What justifies a number is the steadiness table: 1,000 is enough for nearly
 every seat of the seven, and 10,000 costs only some ten minutes more for all 200 draws. I would keep 10,000. Least
@@ -164,14 +213,13 @@ weighting, the Powerball or the seeds depends on that. The change makes the work
 
 ## 8. The owner's answers, and what is still open
 
-**Answered tonight** (21:25 to 21:30, entry 1639): see section 0. **Still open, before anything is redrafted:**
+**Answered tonight** (21:25 to 21:35, entries 1639 and 1641): see section 0. **Still open, before anything is
+redrafted:**
 
-1. **A has no WORST.** One run says which seven were caught and nothing about the rest. WORST is then B's alone.
+1. **One program underneath, with two commands, one database for each game and experiment, and two sets of reports.**
    (recommended: yes)
-2. **One program underneath, with two commands, one database for each game and experiment, and two sets of reports.**
-   (recommended: yes)
-3. **The exit place for most and least drawn numbers:** the one where the number last came out. Both AIs' records
+2. **The exit place for most and least drawn numbers:** the one where the number last came out. Both AIs' records
    agree. His yes is still tentative. (recommended: yes)
-4. **A, too, runs only by his own command,** at least until he has seen its first report. (recommended: yes)
 
-Once he has answered, I bring the two living documents to version 0.5 with one list of differences.
+Once he has answered, and the reviewer has replied, I bring the two living documents to version 0.5 with one list of
+differences.
