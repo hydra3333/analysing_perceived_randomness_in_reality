@@ -35426,3 +35426,29 @@ The owner pasted the whole session's output (21:19). It replaces "not confirmed 
 - **WRITTEN IN:** the baseline, WGT-1 (the whole rule for a circle's radius) and the open items, section 6. Nothing is
   built and nothing was run. The initial vectors are still being talked over; turn 20 has not been passed on.
 - Next numbers: EX_334 (Claude's); entry 1633; RAT-204; task T058.
+
+## 1633. PCF: THE LOOPS TALKED THROUGH; ANY TO RESERVE; CIRCLE AND WEIGHTING IN ONE LOOP; NEW NAMES (1 January 2027)
+
+The owner and Claude, 14:19 to 19:30. STILL TO BE WRITTEN INTO the baseline and the open items, in one go, once the
+vector methods are settled; until then this entry holds.
+
+- **SIX RADII KEPT** for the first run: small and large circle, each at 20, 60 and 100%. Runs of their own, no bands.
+- **CIRCLE TYPE AND WEIGHTING BECOME ONE LOOP,** his: small_radius_unweighted, small_radius_weighted,
+  large_radius_unweighted, large_radius_weighted; the radius share (20, 60, 100%) inside it. In reserve, for the same
+  loop: small_curve_weighted, large_curve_weighted. Claude: the database still keeps type and weighting as two fields,
+  and the flights of weighted and unweighted in separate files. No result changes by this.
+- **ANY, the random direction, LEAVES THE FIRST RUN AND GOES INTO RESERVE** (his "ok lets do away with ANY ?", 14:25;
+  "ok", 19:24, to Claude's condition): if something looks interesting, ANY is run for those settings before anyone
+  says that the direction matters. So 3 x 2 x 3 x 4 x 3 = 216 settings a game, 108 weighted and 108 not.
+- **THE LOOPS, outermost first:** game; target draw (the real one to be predicted); starting numbers; history; vector;
+  circle; radius share; then, the setting being fixed, the seven starts, directions and paths ONCE; seed; repeat
+  (10,000); particle (7), following its path and rolling the dice until caught. The 50,000 repeats are added up, ranked
+  and scored against the target draw. A relaunch is part of following a path and no loop.
+- **NAMES,** his: START becomes STARTING_NUMBERS_TYPE (LAST_DRAW, MOST_DRAWN, LEAST_DRAWN); MEMORY becomes
+  PRIOR_HISTORY_LENGTH_CONSIDERED (RECENT, ALL); VECTOR stays. He wrote TYPES; Claude proposes TYPE, since a setting has
+  one. The simulated predicted draw's loop is called REPEAT, so that nobody takes it for the target draw.
+- **NEXT:** the vector methods: an average, or the last one or two moves; whether the length of a move counts; whether
+  BACK stays. Then the two documents, a fresh block for the reviewer in place of the one not passed on, and D-1 and D-3
+  to D-8.
+- Nothing is built and nothing was run.
+- Next numbers: EX_334 (Claude's); entry 1634; RAT-204; task T058.

@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 January 2027, 14:05 (entries 1116 to 1632: seven families released on 14 December; E_73 and
+**Last updated:** 1 January 2027, 19:30 (entries 1116 to 1633: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -118,7 +118,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   NO HOLD LEFT (entry 1629). NOW: PCF (R-062), STEP 1 OF SEVEN, on your word of 1 January, 00:39: THE BASELINE IS
   DRAFTED (entry 1630) in two living documents, `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md`,
   now v0.2: the reviewer's turn 19 is answered in `exchange/Claude_R062_PCF_Baseline_Joint_Turn_20_20270101.md`
-  (entry 1631). YOU ARE RECONSIDERING the weighting (kept on the radius, entry 1632) and the initial vectors BEFORE
+  (entry 1631). YOU ARE RECONSIDERING the weighting (kept on the radius, entry 1632), the loops (entry 1633: ANY to
+  reserve, 216 settings, new names, STILL TO BE WRITTEN INTO THE TWO DOCUMENTS) and the initial vectors BEFORE
   turn 20 is passed on. WAITING ON: that; your word on D-1 and D-3 to D-8 (the open items, section 2; D-2 is settled);
   the reviewer's second reading; then you ratify, and step 2 begins. Writing only: nothing is built, and no run is
   authorised. After PCF's first run R-063; and R-058. The incoming leads are settled (entries 1486 to
@@ -467,4 +468,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1633; RAT-204; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1634; RAT-204; task T058. The decision log's last entry is the authority.
