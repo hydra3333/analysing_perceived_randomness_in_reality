@@ -34,11 +34,11 @@ every panel a page could have, a compiler, and sending PCF to QA and PROD.
 
 ## 2. For the owner to decide
 
-One list, with both AIs' views. D-2 is settled. "Yes to all" is a full answer.
+D-1 and D-2 are settled. For D-3 to D-8 he wishes to see JOINT recommendations, in the light of the positions as
+changed on 1 January (19:59). The reviewer's column is from turn 19 and waits for his turn 21.
 
 | No | The question | Claude recommends | The reviewer |
 | :-- | :-- | :-- | :-- |
-| D-1 | Real divisions for Powerball, "as if matched" beside them? | **Yes (recommended)** | changed; to read it |
 | D-3 | Results in files of their own: six files, not four? | **Yes (recommended)** | yes, if the trial agrees |
 | D-4 | Judge "the luckiest of so many" by counting? | **Yes (recommended)** | to read it; he named it as an option |
 | D-5 | Name one figure for each game beforehand? | **Yes (recommended)** | yes |
@@ -46,10 +46,6 @@ One list, with both AIs' views. D-2 is settled. "Yes to all" is a full answer.
 | D-7 | Let PCF stop by itself in two cases that should never come? | **Yes (recommended)** | yes, once he is told |
 | D-8 | Commit the first real run's report to GitHub, as AV's was? | **Yes (recommended)** | his choice |
 
-- **D-1.** Changed on 1 January, 19:39: PCF now forecasts the Powerball too. So its divisions can be the real ones,
-  and the points "as if the Powerball were matched" stand beside them, to compare with AV. Real wins are rare: 4 or 5
-  draws in 200 by luck, against 86. Oz Lotto's supplementaries count for divisions only. The other way: one of the two
-  alone.
 - **D-3.** His rankings mix ON and OFF, which lie in two large files, and he may delete the flights of one of them
   later. With the results apart, every report reads one file, and no result goes with the flights. The other way: the
   results inside the files of flights, as he was told on 29 December.
@@ -223,6 +219,9 @@ first report), R-058, R-057, AV-EDGE, the design note for S1, and the small left
 
 ## 9. Settled
 
+- **D-1** (the owner, 1 January 2027, 19:59: "D1 yes as changed today"): Powerball is scored by its real divisions,
+  with the forecast Powerball; "as if matched" beside them, to compare with AV. Oz Lotto's supplementaries count for
+  divisions only. Now REP-14.
 - **D-2** (the owner, 1 January 2027, relayed in turn 19): the report opens with hits first, then points; points
   first, then hits is as easy to choose and does all that the other does. Now REP-6.
 - **The weighting stays on the radius;** the weighted curve is defined and in reserve (1 January 2027, e1632).

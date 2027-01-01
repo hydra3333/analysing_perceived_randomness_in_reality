@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 January 2027, 19:56 (entries 1116 to 1636: seven families released on 14 December; E_73 and
+**Last updated:** 1 January 2027, 19:59 (entries 1116 to 1637: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -121,8 +121,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   (entry 1631). YOUR CHANGES OF 1 JANUARY (entries 1632 to 1636: the weighting on the radius, ANY and the curve in
   reserve, the loops and their names, 216 settings, the Powerball forecast too) ARE IN v0.4 of both, with an
   addendum to turn 20 beside it. AT YOUR WISH the reviewer is asked what the vectors mean in HIS record (T-15).
-  WAITING ON: your word on D-1 and D-3 to D-8 (the open items, section 2; D-2 is settled); the reviewer's turn 21, by
-  your relay; then you ratify, and step 2 begins. Writing only: nothing is built, and no run is
+  WAITING ON: the reviewer's turn 21, by your relay, with its view of D-3 to D-8 as they now stand; then the two
+  AIs' JOINT recommendations on them, which you asked for (D-1 and D-2 are settled); then you ratify, and step 2 begins. Writing only: nothing is built, and no run is
   authorised. After PCF's first run R-063; and R-058. The incoming leads are settled (entries 1486 to
   1489 and 1503; the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.14 (RAT-203, entry 1610); the pull puts it
   in force on your PC. Then QA's screen of the release; your answer on plainer descriptions; and "blurb now" when you want the
@@ -469,4 +469,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1637; RAT-204; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1638; RAT-204; task T058. The decision log's last entry is the authority.

@@ -57,3 +57,7 @@ please.
    back. Please look once more for anything else of that kind.
 6. **The Powerball's flight** (T-16): the board, the half-way move, its stream, the exact chances as a check; and D-1
    as it now stands.
+7. **D-3 to D-8, joint recommendations.** The owner said yes to D-1 (19:59), and for the others: "I need to see joint
+   recommendations in light of revised current positions." Please give yours on each as it now stands: D-3 (results in
+   files of their own), D-4 (counting; K is 216, or 1,080 with the seeds), D-5 (the average of the 108 weighted
+   settings, main-number hits), D-6, D-7 (the Powerball's particle stops in the same way) and D-8.

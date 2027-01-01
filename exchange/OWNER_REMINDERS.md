@@ -1611,7 +1611,7 @@ stands is now in two living documents:** `exchange/PCF/PCF_BASELINE.md` and `exc
 drafts; the reviewer's turn 19 answered in turn 20 and its addendum; your loops, names and reserve of 1 January written
 in, entries 1631 to 1636). This item keeps his words. **D-2 is settled by him (1
 January 2027, by the reviewer's relay):** "D2 as long as [points first, hit second] is an option to choose (and I will
-look at that)." **Waiting for him:** D-1 and D-3 to D-8, the open items' section 2, one list with both AIs' views.
+look at that)." **Waiting for him:** nothing now; D-3 to D-8 come back to him as joint recommendations (entry 1637).
 
 **TO READ WHEN IT RESUMES (31 December 2026, the reviewer's papers, entry 1619):**
 `exchange/ChatGPT_R062_PCF_Windows_Acceleration_Discussion_20261231.md`, which records your agreement that the small trial

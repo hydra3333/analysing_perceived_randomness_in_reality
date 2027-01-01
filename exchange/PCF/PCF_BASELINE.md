@@ -425,10 +425,11 @@ a catch-up.
   settings and in both games (REM, 21:34).
 - **REP-13 [B]** Divisions in the study AV's short form, 3x1 5x2 6x12, noughts told, with a legend of what each is
   worth.
-- **REP-14 [P, D-1]** Points: each draw once, at the highest division reached, by the owner's weights, which are not
-  money. For Powerball the divisions are the REAL ones, TOP's seven with TOP's Powerball as one ticket and WORST's
-  with WORST's. Beside them, and to be chosen in their place, the points "as if the Powerball were matched", as in AV,
-  labelled so wherever they stand. Oz Lotto's supplementaries count for divisions only.
+- **REP-14 [O]** Points ("D1 yes as changed today", 1 January 2027, 19:59): each draw once, at the highest division
+  reached, by the owner's weights, which are not money. For Powerball the divisions are the REAL ones, TOP's seven
+  with TOP's Powerball as one ticket and WORST's with WORST's. Beside them, and to be chosen in their place, the
+  points "as if the Powerball were matched", as in AV, labelled so wherever they stand. Oz Lotto's supplementaries
+  count for divisions only.
 - **REP-15 [O]** One, some or all values of each parameter may be reported or run. **[B]** What was never run is shown
   as missing and not as nought. An impossible pairing is a third thing. A value left out of the levels because there
   is only one is still in the recipe.
@@ -566,8 +567,8 @@ One line each. He approves this list, not only the paper.
 6. The flights of the weighting not kept are deleted by him, not by the program (LIF-3). He was told "are deleted".
 7. The unit of progress is one draw of one game and weighting; the reviewer had shown him one line a setting.
 8. His weekly job never sets PCF off (D-6). Not said before.
-9. Points by the real divisions of Powerball, since the Powerball is now forecast; "as if matched" beside them (D-1).
-   He had been shown "as if matched" alone.
+9. Points by the real divisions of Powerball, since the Powerball is now forecast; "as if matched" beside them (D-1):
+   settled by him on 1 January.
 
 **His own changes of 1 January 2027 are no differences and need no approval again** (e1632 to e1634): ANY and the
 weighted curve in reserve; the circle and its weighting in one loop; 216 settings and not 276; the names of the loops

@@ -35508,3 +35508,14 @@ vector methods are settled; until then this entry holds.
 - **WAITING FOR THE OWNER:** D-1 (changed) and D-3 to D-8. WAITING FOR THE REVIEWER: turn 21.
 - No real draw was read; nothing is built; nothing ran on his PC. Written on Opus, without Fable.
 - Next numbers: EX_334 (Claude's); entry 1637; RAT-204; task T058.
+
+## 1637. PCF: D-1 SETTLED; JOINT RECOMMENDATIONS ON D-3 TO D-8 ASKED FOR (1 January 2027)
+
+- **THE OWNER, 19:59:** "D1 yes as changed today. D2 ? the other D3-D8 I need to see joint recommendations in light of
+  revised current positions."
+- **D-1 SETTLED:** Powerball scored by its real divisions with the forecast Powerball, "as if matched" beside them.
+  D-2 was settled by him already (entry 1631): hits first, points first as easy to choose.
+- **D-3 TO D-8 WAIT:** the reviewer is asked in the addendum to turn 20 for its view of each as it now stands; then one
+  joint list goes to the owner.
+- Nothing is built and nothing was run.
+- Next numbers: EX_334 (Claude's); entry 1638; RAT-204; task T058.
