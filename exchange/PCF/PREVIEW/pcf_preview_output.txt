@@ -1,0 +1,4 @@
+Completed=203/203 (100.0%) Elapsed=240s Remaining=0s Game=POWERBALL Target=1600 Size=648MB
+POWERBALL: 111 predictions told by v_met and set beside the run: 190,444 circles met, 0 boards that differ; foreign keys broken: 0; 648 MB
+Completed=203/203 (100.0%) Elapsed=236s Remaining=0s Game=OZLOTTO Target=1717 Size=620MB
+OZLOTTO: 112 predictions told by v_met and set beside the run: 77,615 circles met, 0 boards that differ; foreign keys broken: 0; 620 MB

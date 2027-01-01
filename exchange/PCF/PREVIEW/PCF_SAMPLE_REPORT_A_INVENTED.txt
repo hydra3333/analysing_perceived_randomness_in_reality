@@ -1,0 +1,176 @@
+PCF, R-062A, SINGLE PREDICTION. SAMPLE ON FAIR INVENTED DRAWS: PURE CHANCE, NOTHING HERE MEANS ANYTHING.
+
+One scored ticket is what one run caught: TOP, the seven caught first; or WORST, the seven left last.
+Order of this text: hits, then points, over the marked 200 draws. The page does any other order.
+
+==============================================================================================================
+Powerball: draws 1398 to 1597. Luck gives one ticket 280.0 hits, spread 13.58.
+==============================================================================================================
+
+THE FIGURE NAMED BEFOREHAND: average hits, TOP, of the 540 weighted predictions with a direction from earlier draws:
+  280.42 (+0.19 usual spreads). With ANY: 281.79; the difference is -0.49 usual spreads.
+
+CONTROLS
+  CONTROL LAST         TOP    hits  288  points  16  divisions 6x1 8x4 9x4
+  CONTROL FREQUENCY    TOP    hits  270  points   6  divisions 8x1 9x4
+  CONTROL FREQUENCY    WORST  hits  284  points   2  divisions 9x2
+
+EACH LOOP BY ITSELF: the average of all its predictions
+  starting_numbers
+    LAST_DRAW                      WORST   282.41 hits   6.37 points  +0.91 usual spreads  (420 predictions)
+    LEAST_DRAWN                    TOP     281.69 hits   7.11 points  +0.64 usual spreads  (480 predictions)
+    LEAST_DRAWN                    WORST   281.69 hits   6.72 points  +0.71 usual spreads  (480 predictions)
+    LAST_DRAW                      TOP     280.89 hits   5.58 points  +0.29 usual spreads  (420 predictions)
+    MOST_DRAWN                     TOP     280.02 hits   6.49 points  +0.01 usual spreads  (480 predictions)
+    MOST_DRAWN                     WORST   278.21 hits   7.10 points  -0.76 usual spreads  (480 predictions)
+  history
+    NOT_USED                       WORST   283.48 hits   6.50 points  +0.98 usual spreads  (60 predictions)
+    RECENT                         TOP     281.73 hits   6.40 points  +0.70 usual spreads  (660 predictions)
+    RECENT                         WORST   280.84 hits   6.67 points  +0.38 usual spreads  (660 predictions)
+    ALL                            WORST   280.31 hits   6.85 points  +0.14 usual spreads  (660 predictions)
+    ALL                            TOP     280.23 hits   6.51 points  +0.09 usual spreads  (660 predictions)
+    NOT_USED                       TOP     278.33 hits   5.90 points  -0.41 usual spreads  (60 predictions)
+  vector
+    SAME_NUMBER_AVERAGE            TOP     283.78 hits   6.34 points  +1.02 usual spreads  (360 predictions)
+    EXIT_PLACE_AVERAGE             WORST   282.86 hits   7.10 points  +0.87 usual spreads  (360 predictions)
+    ANY                            TOP     282.18 hits   6.59 points  +1.20 usual spreads  (300 predictions)
+    SAME_NUMBER_AVERAGE            WORST   281.44 hits   7.33 points  +0.44 usual spreads  (360 predictions)
+    ANY                            WORST   279.54 hits   6.59 points  -0.28 usual spreads  (300 predictions)
+    EXIT_PLACE_AVERAGE_REVERSED    TOP     279.03 hits   6.63 points  -0.27 usual spreads  (360 predictions)
+    EXIT_PLACE_AVERAGE_REVERSED    WORST   278.76 hits   5.95 points  -0.38 usual spreads  (360 predictions)
+    EXIT_PLACE_AVERAGE             TOP     278.69 hits   6.18 points  -0.36 usual spreads  (360 predictions)
+  circle
+    large_radius_weighted          TOP     281.52 hits   6.41 points  +0.81 usual spreads  (345 predictions)
+    large_radius_weighted          WORST   281.19 hits   6.49 points  +0.65 usual spreads  (345 predictions)
+    large_radius_unweighted        TOP     280.99 hits   6.28 points  +0.55 usual spreads  (345 predictions)
+    small_radius_unweighted        TOP     280.89 hits   6.48 points  +0.49 usual spreads  (345 predictions)
+    small_radius_weighted          WORST   280.77 hits   6.65 points  +0.42 usual spreads  (345 predictions)
+    small_radius_unweighted        WORST   280.76 hits   6.70 points  +0.48 usual spreads  (345 predictions)
+    large_radius_unweighted        WORST   280.08 hits   7.16 points  +0.05 usual spreads  (345 predictions)
+    small_radius_weighted          TOP     280.07 hits   6.55 points  +0.04 usual spreads  (345 predictions)
+  share
+    100                            TOP     283.42 hits   6.35 points  +1.62 usual spreads  (460 predictions)
+    20                             WORST   282.65 hits   7.22 points  +1.36 usual spreads  (460 predictions)
+    60                             TOP     281.40 hits   6.39 points  +0.68 usual spreads  (460 predictions)
+    60                             WORST   279.85 hits   6.65 points  -0.08 usual spreads  (460 predictions)
+    100                            WORST   279.60 hits   6.37 points  -0.21 usual spreads  (460 predictions)
+    20                             TOP     277.78 hits   6.54 points  -1.06 usual spreads  (460 predictions)
+  seed
+    3                              TOP     282.87 hits   7.10 points  +1.40 usual spreads  (276 predictions)
+    2                              TOP     281.75 hits   5.95 points  +0.87 usual spreads  (276 predictions)
+    3                              WORST   281.67 hits   6.84 points  +0.96 usual spreads  (276 predictions)
+    1                              WORST   281.45 hits   6.59 points  +0.82 usual spreads  (276 predictions)
+    4                              TOP     281.11 hits   6.85 points  +0.55 usual spreads  (276 predictions)
+    2                              WORST   280.24 hits   6.89 points  +0.13 usual spreads  (276 predictions)
+    4                              WORST   280.21 hits   6.83 points  +0.12 usual spreads  (276 predictions)
+    5                              WORST   279.93 hits   6.59 points  -0.04 usual spreads  (276 predictions)
+    5                              TOP     279.88 hits   6.35 points  -0.06 usual spreads  (276 predictions)
+    1                              TOP     278.72 hits   5.90 points  -0.63 usual spreads  (276 predictions)
+
+THE TOP 20 of 2,760 tickets (the page has 100). The figure after the divisions: how often in 100, at most, luck gives the best of so many as much
+    1  WORST  325 hits   8 points  6x1 9x4               100  LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE, large_radius_unweighted, 20%, seed 1
+    2  TOP    322 hits  10 points  7x2 8x1 9x2           100  MOST_DRAWN, ALL, SAME_NUMBER_AVERAGE, large_radius_unweighted, 100%, seed 2
+    3  TOP    320 hits   5 points  8x1 9x3               100  LAST_DRAW, ALL, EXIT_PLACE_AVERAGE, large_radius_unweighted, 100%, seed 4
+    4  TOP    320 hits   4 points  9x4                   100  LAST_DRAW, RECENT, SAME_NUMBER_AVERAGE, large_radius_unweighted, 100%, seed 1
+    5  WORST  318 hits   6 points  7x1 8x1 9x1           100  LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 20%, seed 3
+    6  TOP    318 hits   6 points  8x2 9x2               100  LAST_DRAW, ALL, SAME_NUMBER_AVERAGE, small_radius_weighted, 100%, seed 2
+    7  WORST  316 hits  10 points  6x2 9x2               100  LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE, large_radius_unweighted, 20%, seed 2
+    8  WORST  315 hits  16 points  6x1 8x3 9x6           100  LEAST_DRAWN, RECENT, EXIT_PLACE_AVERAGE, small_radius_unweighted, 60%, seed 2
+    9  WORST  315 hits  10 points  7x1 8x2 9x3           100  LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE, large_radius_weighted, 20%, seed 5
+   10  TOP    315 hits  10 points  7x1 8x2 9x3           100  LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 20%, seed 2
+   11  WORST  315 hits   6 points  8x3                   100  LEAST_DRAWN, RECENT, EXIT_PLACE_AVERAGE_REVERSED, small_radius_weighted, 100%, seed 5
+   12  TOP    315 hits   4 points  9x4                   100  LEAST_DRAWN, RECENT, SAME_NUMBER_AVERAGE, large_radius_unweighted, 100%, seed 2
+   13  WORST  314 hits   8 points  8x3 9x2               100  LAST_DRAW, ALL, EXIT_PLACE_AVERAGE, small_radius_unweighted, 100%, seed 4
+   14  TOP    313 hits  14 points  6x2 8x1 9x4           100  MOST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, small_radius_weighted, 100%, seed 3
+   15  TOP    313 hits  11 points  7x2 8x1 9x3           100  MOST_DRAWN, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 20%, seed 3
+   16  TOP    313 hits   5 points  8x1 9x3               100  LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, small_radius_weighted, 20%, seed 5
+   17  WORST  313 hits   4 points  8x1 9x2               100  LAST_DRAW, ALL, EXIT_PLACE_AVERAGE_REVERSED, small_radius_unweighted, 20%, seed 4
+   18  TOP    313 hits   4 points  9x4                   100  MOST_DRAWN, ALL, SAME_NUMBER_AVERAGE, large_radius_unweighted, 60%, seed 1
+   19  WORST  312 hits  13 points  6x1 7x1 8x1 9x4       100  LEAST_DRAWN, ALL, ANY, small_radius_weighted, 100%, seed 1
+   20  WORST  312 hits  12 points  6x1 7x1 8x1 9x3       100  MOST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 20%, seed 1
+
+==============================================================================================================
+Oz Lotto: draws 1515 to 1714. Luck gives one ticket 208.51 hits, spread 12.42.
+==============================================================================================================
+
+THE FIGURE NAMED BEFOREHAND: average hits, TOP, of the 540 weighted predictions with a direction from earlier draws:
+  206.16 (-1.05 usual spreads). With ANY: 205.92; the difference is +0.10 usual spreads.
+
+CONTROLS
+  CONTROL LAST         TOP    hits  216  points   0  divisions -
+  CONTROL FREQUENCY    TOP    hits  189  points   2  divisions 7x2
+  CONTROL FREQUENCY    WORST  hits  223  points   4  divisions 7x4
+
+EACH LOOP BY ITSELF: the average of all its predictions
+  starting_numbers
+    LEAST_DRAWN                    WORST   214.91 hits   5.43 points  +2.67 usual spreads  (480 predictions)
+    LAST_DRAW                      WORST   212.95 hits   5.56 points  +1.66 usual spreads  (420 predictions)
+    MOST_DRAWN                     TOP     210.26 hits   5.49 points  +0.70 usual spreads  (480 predictions)
+    LEAST_DRAWN                    TOP     208.24 hits   5.11 points  -0.10 usual spreads  (480 predictions)
+    MOST_DRAWN                     WORST   205.94 hits   4.94 points  -1.06 usual spreads  (480 predictions)
+    LAST_DRAW                      TOP     202.08 hits   4.65 points  -2.17 usual spreads  (420 predictions)
+  history
+    NOT_USED                       WORST   212.92 hits   6.22 points  +1.31 usual spreads  (60 predictions)
+    ALL                            WORST   211.44 hits   5.12 points  +1.29 usual spreads  (660 predictions)
+    RECENT                         WORST   210.79 hits   5.40 points  +0.98 usual spreads  (660 predictions)
+    RECENT                         TOP     208.69 hits   5.46 points  +0.08 usual spreads  (660 predictions)
+    ALL                            TOP     206.02 hits   4.81 points  -1.07 usual spreads  (660 predictions)
+    NOT_USED                       TOP     200.78 hits   4.42 points  -2.04 usual spreads  (60 predictions)
+  vector
+    EXIT_PLACE_AVERAGE             WORST   213.73 hits   5.65 points  +1.71 usual spreads  (360 predictions)
+    ANY                            WORST   210.82 hits   5.63 points  +1.14 usual spreads  (300 predictions)
+    EXIT_PLACE_AVERAGE_REVERSED    WORST   210.50 hits   4.91 points  +0.65 usual spreads  (360 predictions)
+    SAME_NUMBER_AVERAGE            WORST   209.67 hits   5.07 points  +0.38 usual spreads  (360 predictions)
+    ANY                            TOP     207.73 hits   5.09 points  -0.45 usual spreads  (300 predictions)
+    EXIT_PLACE_AVERAGE_REVERSED    TOP     207.59 hits   5.08 points  -0.28 usual spreads  (360 predictions)
+    SAME_NUMBER_AVERAGE            TOP     207.17 hits   4.98 points  -0.37 usual spreads  (360 predictions)
+    EXIT_PLACE_AVERAGE             TOP     205.89 hits   5.26 points  -0.81 usual spreads  (360 predictions)
+  circle
+    small_radius_weighted          WORST   212.73 hits   5.35 points  +1.41 usual spreads  (345 predictions)
+    large_radius_weighted          WORST   212.71 hits   5.33 points  +1.37 usual spreads  (345 predictions)
+    large_radius_unweighted        WORST   209.93 hits   5.14 points  +1.02 usual spreads  (345 predictions)
+    small_radius_unweighted        WORST   209.41 hits   5.38 points  +0.65 usual spreads  (345 predictions)
+    small_radius_unweighted        TOP     208.76 hits   5.18 points  +0.15 usual spreads  (345 predictions)
+    small_radius_weighted          TOP     207.21 hits   5.18 points  -0.66 usual spreads  (345 predictions)
+    large_radius_unweighted        TOP     206.76 hits   4.99 points  -1.03 usual spreads  (345 predictions)
+    large_radius_weighted          TOP     205.54 hits   5.07 points  -1.48 usual spreads  (345 predictions)
+  share
+    100                            WORST   211.75 hits   5.43 points  +1.51 usual spreads  (460 predictions)
+    20                             WORST   211.08 hits   5.28 points  +1.25 usual spreads  (460 predictions)
+    60                             WORST   210.75 hits   5.19 points  +1.07 usual spreads  (460 predictions)
+    60                             TOP     207.58 hits   5.03 points  -0.48 usual spreads  (460 predictions)
+    20                             TOP     207.19 hits   5.26 points  -0.69 usual spreads  (460 predictions)
+    100                            TOP     206.44 hits   5.02 points  -1.01 usual spreads  (460 predictions)
+  seed
+    1                              WORST   211.49 hits   5.28 points  +1.50 usual spreads  (276 predictions)
+    3                              WORST   211.40 hits   5.29 points  +1.45 usual spreads  (276 predictions)
+    2                              WORST   211.24 hits   5.13 points  +1.37 usual spreads  (276 predictions)
+    4                              WORST   211.19 hits   5.46 points  +1.35 usual spreads  (276 predictions)
+    5                              WORST   210.64 hits   5.34 points  +1.07 usual spreads  (276 predictions)
+    2                              TOP     208.02 hits   5.26 points  -0.25 usual spreads  (276 predictions)
+    3                              TOP     207.86 hits   5.08 points  -0.34 usual spreads  (276 predictions)
+    1                              TOP     207.34 hits   5.02 points  -0.61 usual spreads  (276 predictions)
+    4                              TOP     206.22 hits   5.22 points  -1.20 usual spreads  (276 predictions)
+    5                              TOP     205.90 hits   4.94 points  -1.34 usual spreads  (276 predictions)
+
+THE TOP 20 of 2,760 tickets (the page has 100). The figure after the divisions: how often in 100, at most, luck gives the best of so many as much
+    1  WORST  253 hits   6 points  6x1 7x4                72  LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 20%, seed 3
+    2  WORST  251 hits  19 points  6x6 7x7               100  LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, small_radius_weighted, 100%, seed 2
+    3  WORST  250 hits  10 points  6x2 7x6               100  LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 20%, seed 5
+    4  WORST  249 hits   3 points  7x3                   100  LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_unweighted, 20%, seed 2
+    5  WORST  246 hits  10 points  5x1 6x2 7x3           100  LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, small_radius_weighted, 60%, seed 3
+    6  WORST  245 hits  11 points  5x1 6x2 7x4           100  LEAST_DRAWN, RECENT, SAME_NUMBER_AVERAGE, small_radius_weighted, 100%, seed 3
+    7  WORST  245 hits   9 points  6x2 7x5               100  LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, small_radius_unweighted, 20%, seed 3
+    8  WORST  244 hits   9 points  6x2 7x5               100  LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 20%, seed 2
+    9  WORST  244 hits   4 points  6x1 7x2               100  LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 20%, seed 4
+   10  TOP    243 hits   4 points  5x1 7x1               100  LEAST_DRAWN, RECENT, EXIT_PLACE_AVERAGE_REVERSED, large_radius_unweighted, 100%, seed 2
+   11  WORST  242 hits  13 points  6x5 7x3               100  LEAST_DRAWN, ALL, SAME_NUMBER_AVERAGE, large_radius_unweighted, 100%, seed 2
+   12  WORST  242 hits   9 points  6x3 7x3               100  LAST_DRAW, NOT_USED, ANY, large_radius_weighted, 20%, seed 1
+   13  TOP    242 hits   6 points  6x1 7x4               100  MOST_DRAWN, RECENT, SAME_NUMBER_AVERAGE, large_radius_unweighted, 20%, seed 4
+   14  WORST  241 hits  10 points  5x1 6x2 7x3           100  LAST_DRAW, NOT_USED, ANY, small_radius_weighted, 100%, seed 2
+   15  TOP    241 hits   9 points  6x3 7x3               100  LAST_DRAW, NOT_USED, ANY, small_radius_weighted, 20%, seed 3
+   16  WORST  241 hits   6 points  6x2 7x2               100  LEAST_DRAWN, RECENT, SAME_NUMBER_AVERAGE, small_radius_unweighted, 100%, seed 3
+   17  TOP    240 hits  11 points  6x2 7x7               100  MOST_DRAWN, RECENT, SAME_NUMBER_AVERAGE, small_radius_unweighted, 60%, seed 2
+   18  TOP    240 hits  11 points  6x2 7x7               100  LEAST_DRAWN, ALL, ANY, small_radius_weighted, 20%, seed 3
+   19  WORST  240 hits   9 points  6x4 7x1               100  LEAST_DRAWN, RECENT, SAME_NUMBER_AVERAGE, small_radius_unweighted, 60%, seed 1
+   20  WORST  240 hits   9 points  6x2 7x5               100  LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, small_radius_unweighted, 20%, seed 2

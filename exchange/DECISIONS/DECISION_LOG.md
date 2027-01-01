@@ -35722,3 +35722,21 @@ vector methods are settled; until then this entry holds.
   prediction told by SQL from launch to capture; sample reports; the plan of the rough trial. It gives no leave to
   build or to run anything on his PC.
 - Next numbers: EX_334 (Claude's); entry 1649; RAT-205; task T058.
+
+## 1649. PCF STEP 2: THE PREVIEW OF A: TABLES, DIAGRAMS, A PREDICTION TOLD, REPORT, TRIAL PLAN (2 January 2027)
+
+- **IN `exchange/PCF/PREVIEW/`,** on fair invented draws, in the cloud; `PCF_PREVIEW.md` leads through it:
+  the draft tables (`pcf_definition.sql`: 24 tables, a dictionary, 12 views, the same for A and B); their diagrams with
+  crow's feet and field report, made from the definition (`PCF_DATABASE.md`); a whole sample of A, 560,280 predictions;
+  the sample report, page and text; two SQL examples; the plan of the rough trial.
+- **THE REPORT:** the loops in any order, each level's limits, hits or points or any division first, the Top 100, one
+  value against another with all else alike, one recipe followed draw by draw, the next draw apart. Hits, points and
+  divisions stand first in every table.
+- **CHECKED:** 223 predictions told by SQL equal the run in all 268,059 circles met; no broken key; every column has its
+  words; the 60 bins of chance lie within 2.2 usual spreads. Every lead in the sample is luck's, as it should be.
+- **LEARNT:** in these tables A takes 1.27 GB and 8 minutes for both games in the cloud, and not 0.9 GB and under 6; a
+  question to `v_met` must name one prediction, or it takes a minute.
+- **FOR THE OWNER,** section 7 of the paper: is the report what he had in mind; the seven numbers of past draws left to
+  SQL; the speed; all three parts of the trial. Differences from v0.8: its section 6, five lines.
+- Nothing is built; nothing ran on his PC; the trial needs his GO.
+- Next numbers: EX_334 (Claude's); entry 1650; RAT-205; task T058.

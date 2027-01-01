@@ -8,7 +8,7 @@ without a word.
 ## 1. The roadmap, and where we are
 
 He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **STEP 1 IS DONE. NOW: step 2, the
-preview.** A goes first; B follows on its own merits.
+preview: made, in `PREVIEW/`, and to be looked at.** A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |

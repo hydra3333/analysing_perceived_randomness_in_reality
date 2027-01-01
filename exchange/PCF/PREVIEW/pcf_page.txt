@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- The sample report of PCF's A (R-062A, single prediction). pcf_report.py puts the facts in and writes the page. It holds everything it
+     needs and asks nothing of the network. It adds up scores that the databases hold; it forecasts nothing and simulates nothing. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>PCF single prediction (sample)</title>
+<style>
+body { font-family: "Segoe UI", Arial, sans-serif; margin: 0 auto; padding: 18px 24px 80px; background: #FFFFFF; color: #222222;
+       font-size: 15px; line-height: 1.45; max-width: 1400px }
+h1 { font-size: 24px; margin: 8px 0 }
+h2 { scroll-margin-top: 100px; font-size: 19px; margin: 34px 0 8px; border-top: 1px solid #CCCCCC; padding-top: 16px }
+h3 { font-size: 16px; margin: 18px 0 6px }
+p { margin: 6px 0; max-width: 940px }
+table { border-collapse: collapse; margin: 8px 0; font-variant-numeric: tabular-nums }
+th, td { border: 1px solid #D5D5D5; padding: 3px 8px; text-align: right; white-space: nowrap }
+th { background: #F3F3F3; font-weight: 600 }
+td.words, th.words { text-align: left }
+select, button { font: inherit; padding: 3px 6px }
+button { cursor: pointer }
+button.open { border: 0; background: none; padding: 0 4px; color: #0F4C81; width: 24px }
+code { font: 13px Consolas, monospace }
+#top { position: sticky; top: 0; background: #FFFFFF; padding: 8px 0; border-bottom: 1px solid #CCCCCC; z-index: 2; display: flex;
+       flex-wrap: wrap; gap: 6px 16px; align-items: center }
+#top a { color: #0F4C81; text-decoration: none; white-space: nowrap }
+.banner { padding: 5px 12px; border-radius: 6px; font-weight: bold; background: #E6F1FB; color: #042C53 }
+.row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0 }
+.box { border: 1px solid #B9C6D3; border-radius: 8px; padding: 10px 16px; margin: 12px 0; max-width: 940px }
+.small { color: #555555; font-size: 13px }
+.scroll { max-height: 560px; overflow: auto; max-width: 100% }
+.scroll th { position: sticky; top: 0 }
+#levels th, #levels td, #hundred th, #hundred td { font-size: 13px; padding: 2px 6px }
+.pick { cursor: pointer }
+.pick:hover td { background: #EEF4FA }
+.pick:focus-visible { outline: 2px solid #0F4C81 }
+.chosen td { background: #DCE9F5 }
+.control td { color: #555555; font-style: italic }
+details { margin: 8px 0 }
+summary { cursor: pointer; color: #0F4C81 }
+#order { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+#order span { border: 1px solid #B9C6D3; border-radius: 6px; padding: 2px 4px; display: inline-flex; gap: 2px; align-items: center }
+#order button { padding: 0 6px }
+#tip { position: fixed; background: #FFFFFF; border: 1px solid #999999; border-radius: 6px; padding: 4px 8px; font-size: 13px;
+       pointer-events: none; display: none; box-shadow: 0 2px 6px rgba(0,0,0,.15) }
+</style>
+</head>
+<body>
+<div id="top"><span class="banner">SAMPLE: INVENTED DRAWS, PURE CHANCE</span><label>Game <select id="game"></select></label>
+<a href="#s1">1 What this is</a><a href="#s2">2 How it behaves</a><a href="#s3">3 Ranking by levels</a><a href="#s4">4 Top 100</a>
+<a href="#s5">5 One against the other</a><a href="#s6">6 One recipe</a><a href="#s7">7 The next draw</a><a href="#s8">8 What was run</a></div>
+<h1>PCF, R-062A: single prediction</h1>
+
+<h2 id="s1">1. What this is</h2>
+<p><b>One scored ticket is what one run caught.</b> Seven particles fly over the board of numbers, by rules taken from the earlier draws, each
+until a number's circle catches it. The seven caught first are <b>TOP</b>. The same particles then go on until seven numbers are left: those
+are <b>WORST</b>. In Powerball one more particle does the same for the Powerball.</p>
+<p><b>The question:</b> do these numbers come up in the next draw more often than luck allows? <b>What we expect: no.</b></p>
+<p id="cover"></p>
+<div class="box" id="named"></div>
+<h3>The controls, and blind luck</h3>
+<div id="controls"></div>
+
+<h2 id="s2">2. How it behaves</h2>
+<p>This says what the machine does, whether or not it gains anything.</p>
+<div id="behaviour"></div>
+<h3>The circles met, by their chance</h3>
+<p>A free circle is asked once as the particle passes: caught or missed. In each bin the number caught should be near what the chances add up
+to: a gap between -2 and +2 usual spreads is ordinary. It checks the program, not the lottery. "Taken" are circles whose number had already been
+caught: nothing is asked there.</p>
+<div id="bins"></div>
+<p class="small" id="flights"></p>
+
+<h2 id="s3">3. Ranking by levels</h2>
+<p>Put the loops in any order with the arrows; the first one alone is a plain ranking of it. All values of the first are shown, the best 5 of
+the second, and the best 2 of each deeper one; the limits can be changed. Each figure is the average of ALL the predictions behind it, also of
+those not shown. Press + to open a branch.</p>
+<div class="row"><label>Show <select class="end"></select></label><label>Ranked by <select class="by"></select></label>
+<label>Draws <select class="window"></select></label><label>Second level: best <select id="second"></select></label>
+<label>Deeper: best <select id="deeper"></select></label></div>
+<div id="order"></div>
+<div class="scroll"><table id="levels"></table></div>
+<p class="small">The lead tells how far a group's average hits lie from luck, in usual spreads; it is worked out for a loop by itself, over the
+marked 200 draws. Between -2 and +2 is usual. It describes, and is no test.</p>
+
+<h2 id="s4">4. The Top 100</h2>
+<p>The best whole recipes out of all of them, whatever the levels show or hide, in the order chosen in part 3. Press a row to see that recipe in
+part 6.</p>
+<p id="searched"></p>
+<div class="row"><label>Show <select class="end"></select></label><label>Ranked by <select class="by"></select></label>
+<label>Draws <select class="window"></select></label></div>
+<div class="scroll"><table id="hundred"></table></div>
+<p class="small" id="edge"></p>
+
+<h2 id="s5">5. One against the other, all else alike</h2>
+<p>Only predictions that are alike in everything else are set against each other. "In common" is how many of the seven the two share.</p>
+<div id="pairs"></div>
+
+<h2 id="s6">6. One recipe, draw by draw</h2>
+<p id="recipe"></p>
+<div id="chart"></div>
+<details><summary>The draws where it won a division</summary><div id="wins"></div></details>
+
+<h2 id="s7">7. The next draw</h2>
+<p id="nextwords"></p>
+<div class="scroll"><table id="next"></table></div>
+
+<h2 id="s8">8. What was run</h2>
+<div id="ran"></div>
+<div id="tip"></div>
+
+<script>
+const GAMES = @FACTS@;
+const CODE = '0123456789ABCDEFGHIJKLMNOPQRSTUV';
+const NAMES = ['Starting numbers', 'History', 'Vector', 'Circle', 'Radius share', 'Seed'], KEYS = ['starting_numbers', 'history', 'vector', 'circle', 'share', 'seed'];
+const $ = id => document.getElementById(id), fix = (x, n) => x.toFixed(n), many = x => x.toLocaleString('en-AU');
+const state = {game: 0, end: 'BOTH', by: 'hits', window: 'marked', second: 5, deeper: 2, order: [0, 1, 2, 3, 4, 5], open: new Set(), chosen: null};
+let G, rows, controls;
+
+function table(heads, lines, words) {
+  return '<table><tr>' + heads.map((h, i) => `<th${words.includes(i) ? ' class="words"' : ''}>${h}</th>`).join('') + '</tr>' + lines.map(l =>
+    `<tr${l.cls ? ` class="${l.cls}"` : ''}>` + (l.cells || l).map((c, i) => `<td${words.includes(i) ? ' class="words"' : ''}>${c}</td>`).join('') + '</tr>').join('') + '</table>';
+}
+function shown(loop, value) { return value === null ? '' : loop === 4 ? value + '%' : loop === 5 ? 'seed ' + value : value; }
+function span() {
+  const m = G.marked;
+  return state.window === 'marked' ? [0, m] : state.window === 'half' ? [m / 2, m] : [m, G.scored];
+}
+function luck() { return G.luck[state.window === 'half' ? G.marked / 2 : G.marked]; }
+function adding(recipe, end, from, to) {
+  const code = G.codes[recipe][end], won = new Array(10).fill(0);
+  let hits = 0, points = 0, asif = 0, more = 0, draws = 0;
+  for (let i = from; i < to; i++) {
+    if (code[i] === '.') continue;
+    const c = CODE.indexOf(code[i]), h = c >> 2, m = c & 3, p = G.prize[h + ',' + m];
+    hits += h; more += m; points += p[1]; won[p[0]]++; draws++;
+    asif += G.game === 'POWERBALL' ? G.prize[h + ',1'][1] : p[1];
+  }
+  return {recipe, end, its: G.recipes[recipe], hits, points, asif, more, won, draws};
+}
+function divisions(won, n) {
+  const parts = [];
+  for (let d = 1; d < 10; d++) if (won[d] / (n || 1) >= (n ? .05 : 1)) parts.push(d + 'x' + (n ? fix(won[d] / n, 1) : won[d]));
+  return parts.join(' ') || '-';
+}
+function gather() {
+  const [from, to] = span();
+  rows = []; controls = [];
+  G.recipes.forEach((its, r) => [0, 1].forEach(end => {
+    const one = adding(r, end, from, to);
+    if (one.draws) (its[0].startsWith('CONTROL') ? controls : rows).push(one);
+  }));
+}
+function value(one) {
+  const d = state.by.startsWith('division') ? +state.by.slice(8) : 0;
+  return state.by === 'points' ? [one.points, one.hits] : state.by === 'asif' ? [one.asif, one.hits] : d ? [one.won[d], one.hits] : [one.hits, one.points];
+}
+function better(a, b) { const x = value(a), y = value(b); return y[0] - x[0] || y[1] - x[1]; }
+function average(list) {
+  const n = list.length, sum = {hits: 0, points: 0, asif: 0, more: 0, won: new Array(10).fill(0), n};
+  for (const one of list) { sum.hits += one.hits; sum.points += one.points; sum.asif += one.asif; sum.more += one.more; one.won.forEach((w, d) => sum.won[d] += w); }
+  return {n, hits: sum.hits / n, points: sum.points / n, asif: sum.asif / n, more: sum.more / n, won: sum.won.map(w => w / n)};
+}
+function wanted() { return rows.filter(one => state.end === 'BOTH' || one.end === (state.end === 'WORST' ? 1 : 0)); }
+function moreName() { return G.game === 'POWERBALL' ? 'Powerballs right' : 'Supplementaries'; }
+
+function levels() {
+  const lines = [];
+  const walk = (list, depth, path) => {
+    const loop = state.order[depth], groups = new Map();
+    for (const one of list) {
+      const key = one.its[loop] + (depth === 0 && state.end === 'BOTH' ? '|' + one.end : '');
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(one);
+    }
+    const ranked = [...groups.entries()].map(([key, its]) => ({key, its, ...average(its)})).sort(better);
+    const limit = depth === 0 ? 1e9 : depth === 1 ? state.second : state.deeper;
+    ranked.slice(0, limit).forEach((g, i) => {
+      const id = path + '/' + g.key, open = state.open.has(id), last = depth === state.order.length - 1, one = g.its[0];
+      const lead = depth === 0 && state.window === 'marked' ? G.levels[KEYS[loop] + '|' + one.its[loop]] : null;
+      const leads = lead ? (lead[one.end] > 0 ? '+' : '') + fix(lead[one.end], 2) : '';
+      const end = ['TOP', 'WORST'][one.end];
+      lines.push(`<tr${last ? ` class="pick" tabindex="0" data-row="${one.recipe},${one.end}"` : ''}><td>${i + 1}</td><td class="words" style="padding-left:${8 + 22 * depth}px">` +
+        (last ? '' : `<button class="open" data-open="${id}" aria-expanded="${open}" aria-label="${open ? 'Close' : 'Open'} ${shown(loop, one.its[loop])}">${open ? '&minus;' : '+'}</button>`) +
+        `${shown(loop, one.its[loop])}</td><td class="words">${end}</td><td>${g.n}</td><td>${fix(g.hits, 2)}</td><td>${fix(g.points, 2)}</td>` +
+        (G.game === 'POWERBALL' ? `<td>${fix(g.asif, 1)}</td>` : '') + `<td>${fix(g.more, 2)}</td><td>${leads}</td><td class="words">${divisions(g.won, 1)}</td></tr>`);
+      if (open && !last) walk(g.its, depth + 1, id);
+    });
+    if (ranked.length > limit) lines.push(`<tr><td></td><td class="words small" style="padding-left:${34 + 22 * depth}px" colspan="9">${ranked.length - limit} more not shown</td></tr>`);
+  };
+  const list = wanted();
+  if (list.length) walk(list, 0, '');
+  $('levels').innerHTML = '<tr><th></th><th class="words">' + state.order.map(l => NAMES[l]).join(' &rsaquo; ') + '</th><th class="words">End</th><th>Predictions</th>' +
+    '<th>Hits</th><th>Points</th>' + (G.game === 'POWERBALL' ? '<th>Points as if<br>matched</th>' : '') + `<th>${moreName()}</th><th>Lead</th><th class="words">Divisions, on average</th></tr>` +
+    (lines.join('') || '<tr><td colspan="10" class="words">No draws yet in this choice.</td></tr>');
+}
+function chance(one) {
+  const t = state.window === 'since' ? null : luck(), by = state.by === 'points' ? 'points' : 'hits';
+  return t ? (t[by][one[by]] ?? 0) : null;
+}
+function hundred() {
+  const list = wanted().sort(better), all = rows.length, lines = list.slice(0, 100);
+  let place = 0, before = null;
+  $('hundred').innerHTML = `<tr><th>Place</th><th class="words">End</th><th>Hits</th><th>Points</th>` + (G.game === 'POWERBALL' ? '<th>Points as if<br>matched</th>' : '') +
+    `<th>${moreName()}</th><th class="words">Divisions</th><th>Luck gives the<br>best of ${many(all)} this</th>` + NAMES.map(n => `<th class="words">${n}</th>`).join('') + '</tr>' +
+    lines.map((one, i) => {
+      const v = value(one).join(), p = chance(one);
+      if (v !== before) place = i + 1;
+      const tied = v === before || (list[i + 1] && value(list[i + 1]).join() === v);
+      before = v;
+      const bound = p === null ? '' : p * all >= 1 ? 'nearly always' : 'at most ' + fix(100 * p * all, p * all < .1 ? 1 : 0) + ' in 100';
+      return `<tr class="pick${state.chosen && state.chosen[0] === one.recipe && state.chosen[1] === one.end ? ' chosen' : ''}" tabindex="0" data-row="${one.recipe},${one.end}"><td>${tied ? '=' : ''}${place}</td>` +
+        `<td class="words">${['TOP', 'WORST'][one.end]}</td><td><b>${one.hits}</b></td><td><b>${one.points}</b></td>` + (G.game === 'POWERBALL' ? `<td>${one.asif}</td>` : '') +
+        `<td>${one.more}</td><td class="words"><b>${divisions(one.won)}</b></td><td>${bound}</td>` + one.its.map((x, l) => `<td class="words">${shown(l, x)}</td>`).join('') + '</tr>';
+    }).join('');
+  const last = lines[99], more = last ? list.slice(100).filter(one => value(one).join() === value(last).join()).length : 0;
+  $('edge').textContent = more ? `${more} more ${more === 1 ? 'is' : 'are'} level with the last one shown.` : '';
+  $('searched').innerHTML = `<b>${many(all)} tickets were searched</b> (every recipe, TOP and WORST), so the best of them looks good by luck alone. The last column says how often, at most, luck gives the ` +
+    `best of that many as much as this, for ${state.by === 'points' ? 'points' : 'hits'}, this game and these draws. It is an aid; the hits, points and divisions are there for your own view.`;
+}
+function chart() {
+  const [r, end] = state.chosen, its = G.recipes[r], code = G.codes[r][end], m = G.marked, [mean, spread] = G.luck[m].mean, each = mean / m;
+  const W = 900, H = 300, L = 52, B = 34, T = 14, run = [0];
+  for (let i = 0; i < m; i++) run.push(run[i] + (CODE.indexOf(code[i]) >> 2) - each);
+  const wide = i => 2 * spread * Math.sqrt(i / m), top = Math.ceil(Math.max(wide(m), ...run.map(Math.abs)) / 10) * 10;
+  const x = i => L + (W - L - 12) * i / m, y = v => T + (H - T - B) * (top - v) / (2 * top), ids = [...Array(m + 1).keys()];
+  const band = ids.map(i => `${x(i)},${y(wide(i))}`).join(' ') + ' ' + ids.slice().reverse().map(i => `${x(i)},${y(-wide(i))}`).join(' ');
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="Running hits less what luck gives">`;
+  for (const v of [-top, -top / 2, 0, top / 2, top]) svg += `<line x1="${L}" x2="${W - 12}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#E4E4E4' : '#999999'}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="#555555">${v > 0 ? '+' : ''}${v}</text>`;
+  for (let i = 0; i <= m; i += 50) svg += `<text x="${x(i)}" y="${H - 12}" text-anchor="${i ? i === m ? 'end' : 'middle' : 'start'}" font-size="12" fill="#555555">draw ${i ? G.first + i - 1 : G.first}</text>`;
+  svg += `<polygon points="${band}" fill="#0F4C81" opacity=".09"/><polyline points="${run.map((v, i) => x(i) + ',' + y(v)).join(' ')}" fill="none" stroke="#0F4C81" stroke-width="2" stroke-linejoin="round"/>` +
+    `<circle cx="${x(m)}" cy="${y(run[m])}" r="4" fill="#0F4C81"/><line id="hair" y1="${T}" y2="${H - B}" stroke="#777777" visibility="hidden"/><rect id="over" x="${L}" y="${T}" width="${W - L - 12}" height="${H - T - B}" fill="transparent"/></svg>`;
+  const one = adding(r, end, 0, m);
+  $('recipe').innerHTML = `<b>${['TOP', 'WORST'][end]}</b> of ${its.map((v, l) => shown(l, v)).filter(v => v).join(', ')}: <b>${one.hits} hits, ${one.points} points</b>, divisions ${divisions(one.won)}, over draws ${G.first} to ${G.last}. ` +
+    `Luck gives ${fix(mean, 1)} hits, with a usual spread of ${fix(spread, 1)}. For the next draw: <b>${G.next[r][end] || 'none'}</b>.`;
+  $('chart').innerHTML = '<p><b>Running hits, less what luck gives.</b> The shaded band is twice the usual spread for ONE ticket that nobody picked by looking.</p>' + svg;
+  const over = $('over'), hair = $('hair'), tip = $('tip');
+  over.onpointermove = e => {
+    const box = over.getBoundingClientRect(), i = Math.max(1, Math.min(m, Math.round(m * (e.clientX - box.left) / box.width)));
+    hair.setAttribute('x1', x(i)); hair.setAttribute('x2', x(i)); hair.setAttribute('visibility', 'visible');
+    tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 230) + 'px'; tip.style.top = e.clientY + 14 + 'px';
+    tip.textContent = `Draw ${G.first + i - 1}: ${CODE.indexOf(code[i - 1]) >> 2} right; ${run[i] > 0 ? '+' : ''}${fix(run[i], 1)} so far`;
+  };
+  over.onpointerleave = () => { tip.style.display = 'none'; hair.setAttribute('visibility', 'hidden'); };
+  const won = [];
+  for (let i = 0; i < G.scored; i++) { const c = CODE.indexOf(code[i]); if (c < 0) continue; const p = G.prize[(c >> 2) + ',' + (c & 3)]; if (p[0]) won.push([G.targets[i], c >> 2, c & 3, p[0], p[1]]); }
+  $('wins').innerHTML = won.length ? table(['Draw', 'Main numbers right', moreName(), 'Division', 'Points'], won, []) : '<p>None.</p>';
+}
+function still() {
+  const gone = G.codes.slice(0, -2).reduce((s, c) => s + c.join('').split('.').length - 1, 0);
+  const m = G.marked, L = G.luck[m], n = G.named, sign = v => (v > 0 ? '+' : '') + fix(v, 2);
+  $('cover').innerHTML = `<b>${G.shown}:</b> the marked ${m} draws, ${G.first} to ${G.last}, each forecast from the draws before it alone; ${G.scored - m} draws since, kept apart; and the next one, ${G.targets[G.targets.length - 1]}, not drawn yet. ` +
+    `${many(G.recipes.length - 2)} predictions for every draw: 276 settings with five seeds. ` + (gone ? `<b>${many(gone)} scores are missing.</b>` : 'None is missing.');
+  $('named').innerHTML = `<b>The one figure named beforehand.</b> The average hits of TOP over the ${n[0]} weighted predictions whose direction comes from earlier draws: <b>${fix(n[1], 2)}</b>, where luck gives ${fix(L.mean[0], 1)} (${sign(n[2])} usual spreads). ` +
+    `The same with ANY, a direction by pure chance, matched one to one: ${fix(n[4], 2)}; the difference is ${sign(n[5])} usual spreads. Nobody picked it by looking. It has no pass mark.`;
+  const lines = controls.map(one => ({cells: [one.its[0].replace('CONTROL ', '') + (one.its[0].endsWith('LAST') ? ', the last draw again' : ', most and least drawn so far'), ['TOP', 'WORST'][one.end], one.hits, one.points, G.game === 'POWERBALL' ? one.asif : '', one.more, divisions(one.won)]}));
+  lines.push(['Blind luck, one ticket', '', `${fix(L.mean[0], 1)}, spread ${fix(L.mean[1], 1)}`, `${fix(L.mean_points[0], 1)}, spread ${fix(L.mean_points[1], 1)}`, '', '', '']);
+  $('controls').innerHTML = table(['Control', 'End', 'Hits', 'Points', G.game === 'POWERBALL' ? 'As if matched' : '', moreName(), 'Divisions'], lines, [0, 1, 6]);
+  $('behaviour').innerHTML = table(['Starting numbers', 'End', "Of the last draw's seven it takes", 'of those, come again', 'Changes from draw to draw', 'Two seeds share'], G.behaviour.map(b => [...b.slice(0, 2), ...b.slice(2).map(v => fix(v, 2))]), [0, 1]) +
+    '<p class="small">All are averages out of seven. Two tickets with nothing in common would share ' + fix(49 / G.numbers, 2) + '.</p>';
+  $('bins').innerHTML = table(['Board', 'For', 'Chance', 'Asked', 'Missed', 'Caught', 'Chances add up to', 'Gap, in usual spreads', 'Taken'], G.bins.map(b => [b[0] === 'MAIN' ? 'Main numbers' : 'Powerball', b[1], b[2], ...b.slice(3, 6).map(many), many(Math.round(b[6])), b[2] === 'exactly 100%' ? 'none' : sign(b[8]), many(b[7])]), [0, 1, 2]);
+  $('flights').textContent = G.flights.map(f => `${f[0] === 'MAIN' ? 'Main numbers' : 'Powerball'}, ${f[1] ? 'for TOP' : 'going on for WORST'}: ${many(f[2])} flights, ${many(f[3])} of them launched again after 1,000 boxes, none more than ${f[4]} times in all.`).join(' ') +
+    (G.flags.length ? ' Starts out of the ordinary: ' + G.flags.map(f => `${f[0]} ${many(f[1])}`).join(', ') + ` of ${many(G.starts)}.` : ` No start was out of the ordinary, of ${many(G.starts)}.`);
+  $('pairs').innerHTML = table(['The one, and the other', 'End', 'Pairs', 'Hits, the one', 'Hits, the other', 'Lead, in usual spreads', 'In common'], G.pairs.map(p => [p[0], p[1], many(p[2]), fix(p[3], 2), fix(p[4], 2), sign(p[5]), fix(p[6], 2)]), [0, 1]);
+  $('ran').innerHTML = `<p>${G.run[0]}, through draw ${G.run[1]}. Made ${G.run[3]} to ${G.run[4]} with ${G.run[2]}. Database: ${many(G.megabytes)} MB, every flight kept. ` +
+    'To follow one prediction from launch to capture, ask the views <code>v_start</code>, <code>v_flight</code> and <code>v_met</code> for its number.</p>' +
+    '<p>Points: each draw once, at the highest division reached; the lowest division is worth 1, the next 2, and so on, Division 1 double. They are not money. "3x1 5x2" is Division 3 once and Division 5 twice.</p>';
+}
+function nextDraw() {
+  $('nextwords').innerHTML = `Draw <b>${G.targets[G.targets.length - 1]}</b>, not drawn yet and in none of the figures above: the tickets of the first 20 in part 4, as they stand there. They are forecasts of an experiment that we expect to gain nothing.`;
+  $('next').innerHTML = '<tr><th>Place</th><th class="words">End</th><th class="words">Numbers</th><th class="words">Recipe</th></tr>' + wanted().sort(better).slice(0, 20).map((one, i) =>
+    `<tr><td>${i + 1}</td><td class="words">${['TOP', 'WORST'][one.end]}</td><td class="words">${G.next[one.recipe][one.end]}</td><td class="words">${one.its.map((v, l) => shown(l, v)).join(', ')}</td></tr>`).join('');
+}
+function order() {
+  $('order').innerHTML = 'Order of the loops: ' + state.order.map((l, i) => `<span><button data-move="${i},-1" ${i ? '' : 'disabled'} aria-label="${NAMES[l]} earlier">&lsaquo;</button>${NAMES[l]}<button data-move="${i},1" ${i < 5 ? '' : 'disabled'} aria-label="${NAMES[l]} later">&rsaquo;</button></span>`).join('');
+}
+function draw(fresh) {
+  if (fresh) gather();
+  if (!state.chosen) { const best = wanted().sort(better)[0]; state.chosen = [best.recipe, best.end]; }
+  order(); levels(); hundred(); nextDraw(); chart();
+}
+function choose(game) {
+  G = GAMES[game]; state.game = game; state.chosen = null; state.open.clear();
+  G.prize = {}; G.prizes.forEach(p => G.prize[p[0] + ',' + p[1]] = [p[2], p[3]]);
+  const top = G.game === 'POWERBALL' ? 9 : 7;
+  document.querySelectorAll('.by').forEach(s => s.innerHTML = '<option value="hits">hits, then points</option><option value="points">points, then hits</option>' +
+    (G.game === 'POWERBALL' ? '<option value="asif">points as if matched, then hits</option>' : '') + [...Array(top).keys()].map(d => `<option value="division${d + 1}">wins in Division ${d + 1}</option>`).join(''));
+  state.by = 'hits'; state.window = 'marked'; settle(); gather(); still(); draw();
+}
+function settle() {
+  document.querySelectorAll('.end').forEach(s => s.value = state.end); document.querySelectorAll('.by').forEach(s => s.value = state.by);
+  document.querySelectorAll('.window').forEach(s => s.value = state.window);
+}
+$('game').innerHTML = GAMES.map((g, i) => `<option value="${i}">${g.shown}</option>`).join('');
+document.querySelectorAll('.end').forEach(s => s.innerHTML = '<option value="BOTH">TOP and WORST</option><option value="TOP">TOP alone</option><option value="WORST">WORST alone</option>');
+document.querySelectorAll('.window').forEach(s => s.innerHTML = '<option value="marked">the marked 200</option><option value="half">the last 100 of them</option><option value="since">the draws since</option>');
+$('second').innerHTML = [5, 1, 2, 3, 10, 99].map(n => `<option value="${n}">${n === 99 ? 'all' : n}</option>`).join('');
+$('deeper').innerHTML = [2, 1, 3, 5, 99].map(n => `<option value="${n}">${n === 99 ? 'all' : n}</option>`).join('');
+$('game').onchange = e => choose(+e.target.value);
+for (const what of ['end', 'by', 'window']) document.querySelectorAll('.' + what).forEach(s => s.onchange = e => { state[what] = e.target.value; state.open.clear(); settle(); draw(what === 'window'); });
+$('second').onchange = e => { state.second = +e.target.value; levels(); };
+$('deeper').onchange = e => { state.deeper = +e.target.value; levels(); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-open],[data-move],[data-row]');
+  if (!b) return;
+  if (b.dataset.open) { state.open.has(b.dataset.open) ? state.open.delete(b.dataset.open) : state.open.add(b.dataset.open); levels(); }
+  else if (b.dataset.move) { const [i, by] = b.dataset.move.split(',').map(Number), o = state.order; [o[i], o[i + by]] = [o[i + by], o[i]]; state.open.clear(); order(); levels(); }
+  else { state.chosen = b.dataset.row.split(',').map(Number); chart(); hundred(); $('s6').scrollIntoView({behavior: 'smooth'}); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.row) e.target.click(); });
+choose(0);
+</script>
+</body>
+</html>
