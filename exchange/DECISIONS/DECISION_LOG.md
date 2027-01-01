@@ -35562,3 +35562,13 @@ vector methods are settled; until then this entry holds.
   place of the most and least drawn; whether A too runs by his command alone. The two living documents wait at v0.4.
 - Nothing is built; nothing ran on his PC; no real draw was read.
 - Next numbers: EX_334 (Claude's); entry 1640; RAT-204; task T058.
+
+## 1640. R-062: JOINT TURN 22 AT REVISION 2, WITH THE OWNER'S ANSWERS OF THE EVENING; ITS BLOCK GIVEN (1 January 2027)
+
+- **THE OWNER, 21:31:** "pls update your blurb and associated doc, show blurb here please."
+- `exchange/Claude_R062_PCF_Single_And_Aggregated_Assessment_Joint_Turn_22_20270101.md`, revision 2: its section 0 has
+  what he settled (entry 1639): each combination of the loops is one prediction; ANY in A and in B, 1,380 combinations
+  for a game and draw; B run very infrequently. Section 8 has the four questions that are left.
+- The marks by counting for that grid: of 1,380 tickets, 336 hits in Powerball and 260 in Oz Lotto (`luck_marks.py`).
+- The two living documents stay at v0.4 until he has answered. Nothing is built; no real draw was read.
+- Next numbers: EX_334 (Claude's); entry 1641; RAT-204; task T058.

@@ -1,5 +1,5 @@
-K:                                                    1    108    216    432  1,080  2,160  2,592
-POWERBALL main hits                                 303    327    329    332    335    337    338
-POWERBALL points, as if matched                     140    161    163    166    169    171    172
-OZLOTTO   main hits                                 230    251    254    256    259    261    262
-OZLOTTO   points, real divisions                     11     18     19     20     21     21     22
+K:                                                    1    108    276    552  1,080  1,380  2,760  3,312
+POWERBALL main hits                                 303    327    330    333    335    336    338    339
+POWERBALL points, as if matched                     140    161    164    167    169    170    172    173
+OZLOTTO   main hits                                 230    251    255    257    259    260    262    263
+OZLOTTO   points, real divisions                     11     18     19     20     21     21     22     22

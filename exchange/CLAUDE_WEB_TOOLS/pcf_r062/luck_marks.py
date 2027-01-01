@@ -8,7 +8,7 @@ import numpy as np
 import av_games
 from luck_by_counting import TARGETS, at_least, one_draw
 
-SEARCHED = (1, 108, 216, 432, 1080, 2160, 2592)
+SEARCHED = (1, 108, 276, 552, 1080, 1380, 2760, 3312)
 
 print(f'K:{"":<46}' + ''.join(f'{k:>7,}' for k in SEARCHED))
 for name, game in av_games.GAMES.items():
