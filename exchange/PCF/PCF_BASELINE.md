@@ -187,7 +187,8 @@ every three; the weighting over every earlier draw at its whole percentage; 1,00
 
 - **LCH-4 [A]** In SAME_NUMBER_AVERAGE every earlier appearance counts, in whatever exit place; each move goes from
   that number to the next draw's number at the exit place where it had come out. All three are averages and not single
-  moves: a single move runs from centre to centre, and would leave nothing to chance. (e1634)
+  moves: a single move runs from centre to centre, and would leave nothing to chance. (e1634) With ALL that is still
+  partly so: T-14.
 - **LCH-5 [A]** **PRIOR_HISTORY_LENGTH_CONSIDERED**, two values, with two jobs (names e1633):
 
 | Value | Picking the most and least drawn | Averaging the moves |
@@ -268,8 +269,8 @@ every three; the weighting over every earlier draw at its whole percentage; 1,00
   `exchange/CLAUDE_WEB_TOOLS/pcf_r062/nist_seeds/`.
 - **SED-6 [O]** What a seed is for: it starts a run of random numbers, and each time a particle meets a free circle
   the next number, between 0 and 1, decides. Below the chance at that point: caught. Otherwise: missed, and it flies
-  on. The same seed gives the same numbers, so every capture can be played again. In the first run nothing else uses
-  the five seeds. (1 January 2027, 19:36)
+  on. The same seed gives the same numbers, so every capture can be played again. Nothing else in the first run uses
+  them, but for the tie order, which has a stream of its own (RNK-3). (1 January 2027, 19:36)
 - **SED-2 [A]** The five are REPEATS and not choices. A setting's answer comes from all five together.
 - **SED-3 [O]** FRESH seeds, which nobody can know beforehand, are allowed for looking. **[B]** Each is written down
   before it is used, and its results are kept apart from the five.
@@ -417,6 +418,11 @@ a catch-up.
   asked for.
 - **REP-18 [B]** True ties are shown as ties, and what falls at the edge of a limit is said. Choices made after
   looking (a new filter, a finer grid) are marked apart from the first grid.
+- **REP-20 [O]** His bins (REM, 29 December, 19:46): the circles met, sorted by their chance into bins, with how many
+  in each bin were asked and how many caught; the exact 100% by itself. "for bins of them how many in each bin
+  occurred how eg yes it was captured or not it was not captured". **[B]** It is a check as well: in each bin the
+  share caught must be near the chance. With it, how often a particle ends on one of the seven numbers they started
+  from.
 - **REP-19 [B]** The report begins with the question, what was compared, how much of it is there, and any fault or
   limit. Then how PCF behaves, and the controls. Then the rankings.
 
@@ -429,6 +435,7 @@ a catch-up.
 | One forecast: draws that win any division | 86.3 | 4.0 |
 | Best of 216 settings: hits that luck reaches 5 times in 100 at most | 329 | 254 |
 | The same, points | 163 | 19 |
+| Best of 1,080 settings with a seed: hits, likewise | 335 | 259 |
 | Points for Division 1, 2, 3 ... | 18 8 7 6 5 4 3 2 1 | 14 6 5 4 3 2 1 |
 | Divisions that cannot come | 2, 4, 7 (Powerball taken as matched) | none |
 
@@ -575,3 +582,4 @@ of the talks and not the reference for the rules (section 7 of the open items sa
 | 0.2, 1 January 2027 | the reviewer's turn 19 answered (turn 20 says where each finding went); D-2 settled |
 | 0.2, 14:22 the same day | WGT-1, CIR-2, CIR-3 made plainer; the weighted curve defined, in reserve (e1632) |
 | 0.3, 1 January 2027, evening | his loops and names; ANY in reserve; 216 settings (e1633, e1634) |
+| 0.3, later that evening | checked against his words: his bins restored (REP-20); SED-6; T-14 (e1635) |

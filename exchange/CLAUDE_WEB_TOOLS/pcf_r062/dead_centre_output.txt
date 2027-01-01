@@ -1,0 +1,10 @@
+POWERBALL: LAST_DRAW starts, 200 fair histories, 200 targets, 7 particles
+  EXIT_PLACE  RECENT  dead centre within 3 boxes:   0.0 in 100; within 10:   0.0; only one move to go by: 0.00; none: 0.00
+  EXIT_PLACE  ALL     dead centre within 3 boxes:   6.6 in 100; within 10:  22.9; only one move to go by: 0.00; none: 0.00
+  SAME_NUMBER RECENT  dead centre within 3 boxes:   0.0 in 100; within 10:   0.0; only one move to go by: 0.00; none: 0.00
+  SAME_NUMBER ALL     dead centre within 3 boxes:  14.1 in 100; within 10:  46.2; only one move to go by: 0.00; none: 0.00
+OZLOTTO: LAST_DRAW starts, 200 fair histories, 200 targets, 7 particles
+  EXIT_PLACE  RECENT  dead centre within 3 boxes:   0.0 in 100; within 10:   0.0; only one move to go by: 0.00; none: 0.00
+  EXIT_PLACE  ALL     dead centre within 3 boxes:   9.5 in 100; within 10:  32.1; only one move to go by: 0.00; none: 0.00
+  SAME_NUMBER RECENT  dead centre within 3 boxes:   0.0 in 100; within 10:   0.0; only one move to go by: 0.04; none: 0.01
+  SAME_NUMBER ALL     dead centre within 3 boxes:  22.9 in 100; within 10:  67.2; only one move to go by: 0.04; none: 0.01

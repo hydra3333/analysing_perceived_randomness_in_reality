@@ -40,3 +40,8 @@ draw was read.
    need it. What is lost is the direct check on direction; the reversed vector is a part of one only.
 2. **Is LCH-9's condition enough,** and worded as you would have it?
 3. Section 2's loops, written out whole: is anything missing, or fixed there that ought to be said more plainly?
+4. **T-14, new: dead centres with ALL.** An average in which all moves count alike points exactly at some box's
+   centre, where a free number catches for certain: within 3 boxes of the start for 7 to 23 particles in 100 on fair
+   invented draws (`dead_centre.py`). I propose to leave it, count it and show it. Do you agree?
+5. **REP-20:** his bins of chance (29 December) had been lost by both of us between turn 14 and version 0.2. They are
+   back. Please look once more for anything else of that kind.

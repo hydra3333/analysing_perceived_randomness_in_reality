@@ -35469,3 +35469,21 @@ vector methods are settled; until then this entry holds.
 - **WAITING FOR THE OWNER:** D-1 and D-3 to D-8. WAITING FOR THE REVIEWER: turn 21. Then ratification, and step 2.
 - Written on Opus at "Extra", without Fable. Nothing is built, nothing was run, no real draw was read.
 - Next numbers: EX_334 (Claude's); entry 1635; RAT-204; task T058.
+
+## 1635. PCF: THE BASELINE CHECKED AGAINST THE OWNER'S WORDS: HIS BINS RESTORED, DEAD CENTRES FOUND (1 January 2027)
+
+- **THE OWNER, 19:36 and 19:37:** what a seed is for, in his words: an each-time random number that decides whether a
+  capture occurs, by the chance at that point. Written in as SED-6. Then: "I need to try to see iof anything else is
+  broken." Claude read all his words in R-062 again beside the baseline v0.3.
+- **LOST, AND PUT BACK:** his bins of 29 December, 19:46: the circles met, by their chance, how many asked and how many
+  caught (REP-20). Also put back, for later: how a forecast settles after 10, 100 and 1,000 repeats.
+- **FOUND, new to all** (T-14; `exchange/CLAUDE_WEB_TOOLS/pcf_r062/dead_centre.py`, fair invented draws): with ALL an
+  average of whole-box moves points exactly at the centre of some box, where a free number catches for certain. Within
+  3 boxes of the start for 7 to 23 particles in 100, by game and vector; RECENT has none. So "an average leaves
+  something to chance", as Claude told him at 14:24 and 19:30, holds for RECENT and only partly for ALL. Claude
+  proposes to leave it, count it and show it; for his word and the reviewer's.
+- **PUT RIGHT:** the tie order too comes from the seeds' source, by a stream of its own; Claude had told him that the
+  seeds do nothing but decide captures.
+- **THE REST AGREES** with his words; the addendum to turn 20 asks the reviewer about both.
+- No real draw was read; nothing is built; nothing ran on his PC.
+- Next numbers: EX_334 (Claude's); entry 1636; RAT-204; task T058.

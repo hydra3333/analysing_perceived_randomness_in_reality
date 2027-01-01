@@ -108,6 +108,13 @@ reviewer's.
 - **T-12. PCF against LAST:** JDG-5 and JDG-8. AV's yardstick stays with AV.
 - **T-13. QA and PROD:** not yet. Neither install list names `DB\PCF` or a folder above it (looked at on 1 January),
   so no release carries it.
+- **T-14. Dead centres, with ALL.** Found on 1 January, when the baseline was checked against his words; new to the
+  reviewer. A move is a whole number of boxes, so an average in which all moves count alike points exactly at the
+  centre of some box, and a free number there catches for certain. On fair invented draws (`dead_centre.py`, LAST_DRAW
+  starts) such a centre lies within 3 boxes of the start for 7 in 100 particles in Powerball and 10 in Oz Lotto with
+  EXIT_PLACE_AVERAGE, and 14 and 23 with SAME_NUMBER_AVERAGE; within 10 boxes for 23 to 67 in 100. RECENT has none.
+  *Claude proposes: leave it, since a certain catch at the centre is his rule, show how often it happens (REP-20, the
+  100% by itself), and compare ALL with RECENT with that in mind.*
 
 ## 4. The five corrections, and what will prove each
 
@@ -161,8 +168,9 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   in part (a part cannot tell every joint effect), grid or sweep; honing the loops to a smallest good set, tried on
   draws that did not choose it.
 - **For later, from the talks:** bounced edges; starting anywhere inside the box; starts from the longest absent, or
-  from an exit place's average place; geometry learned from the draws (R-050); more seeds; on the page, two-variable
-  colour tables, medians, spreads, and how alike the forecasts are.
+  from an exit place's average place; geometry learned from the draws (R-050); more seeds; how a forecast settles
+  after 10, 100 and 1,000 repeats (his checkpoints; the evidence holds it); on the page, two-variable colour tables,
+  medians, spreads, and how alike the forecasts are.
 - **Set aside, kept on record:** paths from centre to centre (HABIT, and the last two moves alone; R-063 has the two
   moves), which leave nothing to chance in small circles; curved surfaces (R-061, parked); SQL Server (parked).
 - **Discarded:** a weighting from the last 25 draws alone (circles from 0.2 to 2 times: not slight); the best seed as
