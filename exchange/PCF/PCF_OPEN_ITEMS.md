@@ -1,14 +1,13 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 0.7, 1 January 2027, 23:25. DRAFT, ready for the owner to ratify if the reviewer finds his turn 25 met.**
-The companion of `PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single prediction; B is R-062B, 10,000 added
-up. When an item is settled, it moves into the baseline with its source and stays here as one line under "Settled".
-Nothing is dropped without a word.
+**Version 0.8, 2 January 2027, 00:10. DRAFT, ready for the owner to ratify.** The companion of `PCF_BASELINE.md`,
+whose codes it uses. A is R-062A, the single prediction; B is R-062B, 10,000 added up. When an item is settled, it
+moves into the baseline with its source and stays here as one line under "Settled". Nothing is dropped without a word.
 
 ## 1. The roadmap, and where we are
 
-He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **NOW: step 1, waiting for the
-reviewer's word on version 0.7, and then for the owner to ratify.** A goes first; B follows on its own merits.
+He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **NOW: step 1, waiting for the owner
+to ratify version 0.8.** A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -33,8 +32,7 @@ compiler, and sending PCF to QA and PROD.
 
 ## 2. For the owner to decide
 
-**Nothing at the moment but to ratify,** when the reviewer has read version 0.7. D-1 to D-10 are all settled: section
-9.
+**Nothing at the moment but to ratify.** D-1 to D-10 are all settled: section 9.
 
 ## 3. Points for the design
 
@@ -48,7 +46,9 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
   distance is rounded to a millionth of a box; equal ones go by the tie order, then by the row and the column of the
   unrolled box.** That is one fixed order, whatever circles are asked for, and a wider circle added later moves
   nothing. Looked at on the paths of the trial, 13.4 million neighbours (`same_instant.py`): 174,487 true ties, none
-  parted by it; no other two joined by it; the nearest that were not tied lay more than 0.0001 of a box apart.
+  parted by it; no other two joined by it; the nearest that were not tied lay more than 0.0001 of a box apart. The
+  reviewer agrees (T27). For step 2: the rounded distance is kept as a whole number of millionths, a half going up,
+  and the same number orders in the program and in SQL; a tie that falls across two pieces of a path is one more test.
 - **T-2. From a pulse to a run of random numbers.** SHA-256 of a line of text naming the pulse, the use, the game, the
   barrel, the target and the seed, the same for A and B. The generator's raw numbers are used, not NumPy's
   conveniences, which may change with a version; generator, version and wording are kept in the recipe. The numbers
@@ -122,7 +122,8 @@ the fault planted, to show that it is noticed.
 
 1. ANY's paths were cut to the shortest of the 360, so a flight could turn early and lose evidence. Now FLT-6. ANY is
    in the first run, so it matters at once. Proof: a long path with a late catch; a full miss to 1,000 boxes.
-2. A circle of nought could catch at its exact centre. Now WGT-3. Proof: a number never drawn, straight ahead.
+2. A circle of nought could catch at its exact centre. There is none any more (WGT-3). Proof: a number never drawn has
+   the circle of one drawn once.
 3. Circles met at once went by their place in a list. Now FLT-4, RNK-3. Proof: a tie that the shuffled order turns
    round; a catch in the middle of a tie; three circles in a chain (T-1).
 4. A launch that met nothing left no row, and a relaunched flight showed its first heading. Now EVD-3. Proof: an empty
@@ -131,8 +132,8 @@ the fault planted, to show that it is noticed.
    setting put in before an old one.
 6. ANY's headings and the catches used one run of random numbers in a trial, so a change of circles moved the headings
    of later particles. Now LCH-9 and SED-4. Proof: the headings are the same whatever circles are asked for. (T23)
-7. A run that goes on for WORST could never end when more numbers than it may leave have a circle of nought. Now
-   SNG-3. Tried in `a_whole.py`: none, one, two and five Powerballs never drawn. (T23)
+7. A run that goes on for WORST could never end when more numbers than it may leave had a circle of nought. There is
+   none any more (WGT-3, SNG-3). Tried in `drawn_once.py`. (T23)
 8. A corrected Powerball was said only to score again. Now LIF-5. Proof: a correction at the last draw, and one draw
    earlier. (T21)
 
@@ -170,7 +171,7 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   sharply near the edge. Less often: it falls fast, then tails off. Exactly as expected: the straight line. About half
   as strong as weighting the radius, by arithmetic; not tried. This is what the weighted "gradient" now means ("let's
   not lose (c) gradiant as an idea though"): with a straight line a steeper fall is only a smaller circle. If it is
-  ever run, a number never drawn needs a rule of its own at the centre. (e1632)
+  ever run, a number never drawn counts as drawn once there too (WGT-3). (e1632)
 - **For later, his:** 10% steps of the circle; a chance raised from nothing at the edge; only a part of the
   weighting's percentage; often-drawn numbers placed nearer the MIDDLE of the board, which is another thing than wider
   circles; walking backwards from a draw to its likelier launches; 5 to 10 variables in a factorial design, whole or
@@ -206,7 +207,8 @@ used exit place 1 for a start never drawn; and took ANY's directions from one li
 particle, the same for every seed. How much that moves their figures is not known. They stay as they are, as history.
 
 **The newer ones** (`single_and_aggregated.py`, `any_in_b.py`, `worst_in_a.py`, `worst_ties_in_b.py`, `a_whole.py`,
-`b_streams.py`) follow the rules of v0.4 and later, but for this, most of it from the reviewer's turn 23:
+`b_streams.py`; all but `drawn_once.py` give a number never drawn no circle) follow the rules of v0.4 and later, but
+for this, most of it from the reviewer's turn 23:
 
 - circles at the same instant are sorted by distance rounded to 9 places, not 6, and two images of one number by row
   and column; that comes to the same on all the paths looked at (`same_instant.py`);
@@ -294,3 +296,6 @@ R-057, AV-EDGE, the design note for S1, and the small leftovers of RAT-202.
     (that is B's question); the seven farthest from the paths (leaves the dice out); seven new particles that avoid
     the circles (a second mechanism).
   - **D-10,** the rough trial on his own PC is KEPT: T-10. Claude had proposed to leave it out.
+- **No number without a circle** (the owner, 1 January 2027, 23:54 and 23:59, e1647): "for weighting purposes yes to A
+  number never drawn counts as drawn once". Not taken: a smallest size for every circle; one added to both counts of
+  every number. Now WGT-3.

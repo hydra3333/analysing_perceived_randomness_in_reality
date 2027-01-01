@@ -35690,3 +35690,20 @@ vector methods are settled; until then this entry holds.
   A, as a check of the program. The line is to be worded so that this is plain.
 - Not ratified; nothing built.
 - Next numbers: EX_334 (Claude's); entry 1647; RAT-204; task T058.
+
+## 1647. PCF: A NUMBER NEVER DRAWN COUNTS AS DRAWN ONCE; A AND B TOLD PLAINLY; v0.8 (2 January 2027)
+
+- **THE OWNER, 1 January, 23:59:** "for weighting purposes yes to A number never drawn counts as drawn once
+  (recommended). line 5 close enough."
+- **SO** every number always has a circle (WGT-3, now his). For the weighting alone: in picking the most and the least
+  drawn such a number still counts as never drawn. SNG-3's rule for numbers that could not be caught is gone.
+- **TRIED** on invented histories with up to nine numbers never drawn (`drawn_once.py`): the run goes on to the last
+  seven (one) every time, 40 runs each; the most launches for one flight was nine.
+- **LINE 5:** A and B are independent, and both use the real draws; B's first prediction uses the same random numbers as
+  A's, only to check the program. It stands in the opening, in the table of the two, in SED-5 and in the list.
+- **FROM THE REVIEWER'S TURN 27:** B's first repeat is A's TOP only; 10,000 called provisional at its first mention; the
+  rounded distance kept as a whole number of millionths, for step 2.
+- `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md` are at **v0.8**; the list of differences has 11
+  lines. A short block for the reviewer was given with the reply, as promised to the owner.
+- Not ratified; nothing built.
+- Next numbers: EX_334 (Claude's); entry 1648; RAT-204; task T058.

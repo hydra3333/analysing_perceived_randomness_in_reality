@@ -1,15 +1,18 @@
 # PCF (R-062): the baseline. What it is, what it must do, and how its results are read
 
-**Version 0.7, 1 January 2027, 23:25. DRAFT, ready for the owner to ratify if the reviewer finds his turn 25 met.**
-One of two living documents. The other, `PCF_OPEN_ITEMS.md`, holds the roadmap and what is still to be decided, done,
-looked into or kept for later. Between them they are meant to be all that anyone needs; section 13 says which older
-papers are now only the record. Nothing here builds or runs anything. Written on Opus, Fable not being available.
+**Version 0.8, 2 January 2027, 00:10. DRAFT, ready for the owner to ratify.** The reviewer found 0.7 ready (T27); what
+has changed since is the owner's own (WGT-3) and wording. One of two living documents. The other, `PCF_OPEN_ITEMS.md`,
+holds the roadmap and what is still to be decided, done, looked into or kept for later. Between them they are meant to
+be all that anyone needs; section 13 says which older papers are now only the record. Nothing here builds or runs
+anything. Written on Opus, Fable not being available.
 
 **Since 0.5 PCF is two experiments.** **A, R-062A, single prediction:** each combination of the loops makes ONE
-prediction for a draw. **B, R-062B, aggregated prediction:** each makes 10,000, and their counts are added up into one
-forecast. A is made first. They share the rules of section 4 and one program; each has its own command, databases,
-folder, reports and name, and neither ever starts the other. Section 12 lists every difference from what the owner
-decided or was shown.
+prediction for a draw. **B, R-062B, aggregated prediction:** each makes 10,000 (provisional), and their counts are
+added up into one forecast. **The two are independent, and both use the real draws alone:** the real earlier draws to
+forecast from, the real result to score against. Random numbers decide in both whether a particle is caught, and under
+ANY which way it flies. Invented draws are for testing the programs. A is made first. They share the rules of section
+4 and one program; each has its own command, databases, folder, reports and name, and neither ever starts the other.
+Section 12 lists every difference from what the owner decided or was shown.
 
 **How to read a requirement.** Each has a code, a mark and its source.
 
@@ -138,6 +141,7 @@ whole percentage; 1,000 boxes and one radian; the tie order.
 | All 200 draws of both games (trial, one cloud core) | under 6 minutes, 0.9 GB | one to two hours, size small |
 | When | by his command; weekly once he has tried it | by his command, very infrequently |
 | Made | first | after it, on its own merits |
+| Draws used, to forecast from and to score against | the real ones | the real ones |
 
 ## 3. Words
 
@@ -272,16 +276,20 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   (distance / radius), the distance being that of the path's closest point to the centre, worked out exactly. Beyond
   the radius: none.
 - **WGT-1 [O]** His weighting: a number's radius is multiplied by (times drawn / times expected) over every draw
-  before the target, worked out afresh at each one. Expected: 7 x the draws counted / the numbers in the barrel. Drawn
-  10% more often than expected: a circle 10% wider. The whole percentage, no cap and no softening: "it'll be bumpy at
-  the start but even out". (e1576; kept so on 1 January 2027, e1632) **[B]** So a number's radius is circle x share x
-  weighting. The first two are the same for every number and every draw of a setting; the third is the number's own,
-  new at each draw. The large circle at 60%: 0.424 of a box, 0.467 for a number drawn 10% more often, 0.382 for one
-  drawn 10% less often.
+  before the target, worked out afresh at each one; a number never drawn counts as drawn once (WGT-3). Expected: 7 x
+  the draws counted / the numbers in the barrel. Drawn 10% more often than expected: a circle 10% wider. The whole
+  percentage, no cap and no softening: "it'll be bumpy at the start but even out". (e1576; kept so on 1 January 2027,
+  e1632) **[B]** So a number's radius is circle x share x weighting. The first two are the same for every number and
+  every draw of a setting; the third is the number's own, new at each draw. The large circle at 60%: 0.424 of a box,
+  0.467 for a number drawn 10% more often, 0.382 for one drawn 10% less often.
 - **WGT-2 [O]** ON and OFF are in the values of CIRCLE: weighted, and unweighted (then 1). ON is what he starts from.
   Both are run, then compared at once: REP-12. "If they turn out much the same, I'd keep on". (REM, 21:32 and 21:34)
-- **WGT-3 [B]** A number not yet drawn has a circle of nought under the weighting. Nought never catches, not even at
-  its exact centre. (T17, correction 2) In A such a number is therefore always among those left: SNG-3.
+- **WGT-3 [O]** **For the weighting a number never drawn counts as drawn once** (1 January 2027, 23:59, e1647), so
+  every number always has a circle: no position may have "a 0% capture probability distribution" everywhere in it
+  (23:54). It holds for the main numbers and the Powerball, and for the weighting alone: in counting the most and the
+  least drawn such a number still counts as never drawn. Until then the two AIs had given it no circle, without asking
+  him. In the marked 200 real targets it never comes to that: every number had come at least twice before the first of
+  them (`lightest_weights.py`; suggestive).
 
 ### The flight
 
@@ -352,9 +360,11 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   on a file's name. (T15, T23)
 - **SED-5 [B]** Every combination begins its target's run at the beginning, so settings are compared on the same
   chances until their flights part; after that they need not match. (T14, T19) **Each repeat of B has a run of its
-  own,** and A has the run of B's first repeat. So B's first repeat IS A's prediction, number for number; the first
-  1,000 repeats are the same whether 1,000 or 10,000 are made; and a taken circle uses no random number. Tried on
-  invented draws: the same in all 12,960 cases looked at (`b_streams.py`). It about doubles B's time.
+  own,** and B's first uses the same random numbers as A's one prediction. That is only a check of the program: B's
+  first repeat must give A's TOP, number for number, the forecast Powerball with it (it ends before A goes on for
+  WORST). B works it out by itself and takes nothing from A. And the first 1,000 repeats are the same whether 1,000 or
+  10,000 are made; and a taken circle uses no random number. Tried on invented draws: the same in all 12,960 cases
+  looked at (`b_streams.py`). It about doubles B's time.
 
 ### Ties
 
@@ -387,10 +397,9 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   numbers, numbers once taken staying taken, until seven numbers are left. **Those seven are WORST.** On the
   Powerball's board its particle goes on until one is left. So 28 of 35, 40 of 47 and 19 of 20 are caught. A new round
   for a particle is another thing than a flight's turn by one radian after 1,000 boxes, and is recorded as such.
-- **SNG-3 [B]** A number whose circle is nought (WGT-3) can never be caught, so it is always among those left. If only
-  such numbers are left and they are more than seven (one), the tie order picks WORST among them, and the report says
-  how many seats were given so. TOP is not touched by it. In a trial of 200 invented draws of each game it never came
-  to that. (T23)
+- **SNG-3 [B]** Since every number has a circle (WGT-3), the run can always go on until seven (one) are left. Tried on
+  invented histories with up to nine numbers never drawn: always 19 of 20 and 40 of 47 caught, no flight needing more
+  than nine launches (`drawn_once.py`). The stop at 1,000 launches stays (FLT-7).
 - **SNG-4 [B]** TOP and WORST are the two ends of ONE order, the order of capture. WORST means "the last left by this
   run", and nothing more: not the seven least likely by exact chance. The seven have no order among themselves. In a
   fair draw WORST is a ticket as good as any.
@@ -692,12 +701,12 @@ many has by luck? And for each: why?
   planted fault; changing the target and everything after it changes nothing about its forecast; two flights written
   apart agree step by step; the same evidence whether a draw is made alone, in a catch-up, in a long run, or beside
   fewer settings; one stop in the middle and a new start; the worlds of T-4; and, against direct SQL, that order and
-  limits of display change no figure behind them. Since the split also: B's first repeat is A's prediction, circle for
-  circle, taken ones included; 1,000 repeats are the first 1,000 of 10,000; recorded or not, the result is the same;
-  the Powerball's flight changes nothing of the main numbers; numbers never drawn, fewer than, as many as and more
-  than the seats of WORST; a particle that is never caught; each command refuses the other's file, and runs with the
-  other's folder absent; a corrected Powerball changes the draws after it and not its own. What is compared is the
-  evidence, not the files' bytes, times or paths.
+  limits of display change no figure behind them. Since the split also: B's first repeat is A's TOP, circle for
+  circle, taken ones included, the Powerball's too; 1,000 repeats are the first 1,000 of 10,000; recorded or not, the
+  result is the same; the Powerball's flight changes nothing of the main numbers; numbers never drawn, fewer than, as
+  many as and more than the seats of WORST, each with its circle; a particle that is never caught; each command
+  refuses the other's file, and runs with the other's folder absent; a corrected Powerball changes the draws after it
+  and not its own. What is compared is the evidence, not the files' bytes, times or paths.
 - **RUN-7 [A]** The local runner has no access to the experiments' folder. It may do trials on invented draws under
   `D:\DELETE_ME\` by a task file, as its rulebook allows.
 
@@ -733,31 +742,31 @@ One line each. He approves this list, not only the paper.
 
 1. The radius shares are 20, 60 and 100% before his 10% steps; edges wrapped before bounced. As he agreed in talk.
 2. Four databases, one for each game and experiment. On 29 December he was told four of another kind, and in v0.4 six.
-3. With the weighting on, a number never drawn cannot be caught, so in A it is always among those left (SNG-3).
-4. In B the tie order, and not the particles, gives many seats of WORST, and nearly always the WORST Powerball
+3. In B the tie order, and not the particles, gives many seats of WORST, and nearly always the WORST Powerball
    (RNK-5). Found on 1 January, measured without ANY. It is shown with every result, and not cured.
-5. B will take, by a rough estimate, one to two hours and not the 45 minutes he was first told, because each repeat
-   gets a run of random numbers of its own. That makes A the first repeat of B, and both easy to check. He was told so
-   that night.
-6. B keeps no single flights, only the first and the last simulated predicted ticket of each seed. His "ALL the
+4. B will take, by a rough estimate, one to two hours and not the 45 minutes he was first told, because each repeat
+   gets a run of random numbers of its own. A and B are independent, and both use the real draws. B's first prediction
+   uses the same random numbers as A's, only to check the program.
+5. B keeps no single flights, only the first and the last simulated predicted ticket of each seed. His "ALL the
    evidence" is met by A.
-7. The one figure named beforehand, which he left to both AIs: the average hits of the weighted settings whose
+6. The one figure named beforehand, which he left to both AIs: the average hits of the weighted settings whose
    direction comes from earlier draws, with ANY beside it (JDG-7).
-8. The Powerball's board of 4 rows of 5, and a move of exactly half way round counting as none: the AIs' choice. He
+7. The Powerball's board of 4 rows of 5, and a move of exactly half way round counting as none: the AIs' choice. He
    was told of the board at 19:54.
-9. What counts as the same instant, and that a number reached at two of its images at once is asked at each (FLT-4).
+8. What counts as the same instant, and that a number reached at two of its images at once is asked at each (FLT-4).
    New, and rare.
-10. Plain NumPy with one worker first, and no ten; more only if a trial shows the need. Progress is told by draw and
-    game; the reviewer had shown him one line a setting.
-11. The rough trial on his PC goes further than the one fixed combination he thought of: that first, then the whole of
+9. Plain NumPy with one worker first, and no ten; more only if a trial shows the need. Progress is told by draw and
+   game; the reviewer had shown him one line a setting.
+10. The rough trial on his PC goes further than the one fixed combination he thought of: that first, then the whole of
     A, then a taste of B if he says so (open items, T-10).
-12. Nothing is deleted to save space: "the flights of the weighting not kept are deleted" has no point any more.
+11. Nothing is deleted to save space: "the flights of the weighting not kept are deleted" has no point any more.
 
-**His own changes of 1 January 2027 are no differences and need no approval again** (e1632 to e1643): the weighted
+**His own changes of 1 January 2027 are no differences and need no approval again** (e1632 to e1647): the weighted
 curve in reserve; the circle and its weighting in one loop; the names of the loops and of the vectors; averages kept,
 direction only, the reverse kept; the Powerball forecast on a board of its own; A and B apart; every combination one
 prediction; ANY in both; a WORST in A; B seldom, A weekly later; an experiment and not a method; one program with two
-commands; the exit place where the number last came out; and his answers to D-4, D-5, D-7, D-8, D-9 and D-10.
+commands; the exit place where the number last came out; his answers to D-4, D-5, D-7, D-8, D-9 and D-10; and a number
+never drawn counting as drawn once for the weighting.
 
 ## 13. The papers
 
@@ -783,7 +792,7 @@ and say so.
 | `ChatGPT_R062_SQL_Server_Express_Parked_20261231.md` | SQL Server, parked |
 | joint turns 18 to 21, with the addendum to 20 | this baseline, reconciled |
 | `ChatGPT_R062_PCF_Single_And_Aggregated_Updated_Position_20270101.md` | the split into A and B |
-| joint turns 22 to 26 | the split assessed; WORST in A; ties in B |
+| joint turns 22 to 27 | the split assessed; WORST in A; ties in B |
 
 Trial programs and their outputs: `exchange/CLAUDE_WEB_TOOLS/pcf_r062/`, on invented draws only. They are the history
 of the talks and not the reference for the rules (section 7 of the open items says where they differ).
@@ -801,3 +810,4 @@ of the talks and not the reference for the rules (section 7 of the open items sa
 | 0.5, 1 January 2027, late evening | two experiments, A and B; ANY in both; WORST in A (turns 21 to 23; e1638-1642) |
 | 0.6, 1 January 2027, 22:45 | his answers to D-4, D-5 and D-7 to D-10; the rough trial on his PC kept (e1643) |
 | 0.7, 1 January 2027, 23:25 | the reviewer's turn 25: the evidence contract, one order along a path, B's wording |
+| 0.8, 2 January 2027, 00:10 | no number without a circle (WGT-3, his); A and B independent, told plainly; turn 27 |
