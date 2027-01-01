@@ -35608,3 +35608,21 @@ vector methods are settled; until then this entry holds.
   differ: Claude would leave it out, the reviewer keep it; he had not seen the measurement.
 - Not ratified. Nothing is built; nothing ran on his PC; no real draw was read.
 - Next numbers: EX_334 (Claude's); entry 1643; RAT-204; task T058.
+
+## 1643. PCF: THE OWNER ANSWERS D-4, D-5 AND D-7 TO D-10; THE ROUGH TRIAL ON HIS PC STAYS; v0.6 (1 January 2027)
+
+- **THE OWNER, 22:33:** "d-4 you may judge luckiest by that, I will look at hits and points and divisions won and form
+  a view as well. D-5 you and chatgpt jointly recommend one figure. D-7 yes. D-8 yes. d-9 yes of you and chatgpt both
+  agree on it. D-10 keep it, I'd like to have opportunity to see what unexpected processing/disk time/space/issues/etc
+  arise if any; nothing like a roughie test to shake the coke bottle on the actual PC (dev or QA) to see what happens.
+  blurb please."
+- At 22:22 he had asked what D-5 means, and whether D-7 set aside his turning by one radian. It does not: 1,000
+  launches is the limit to that turning, and none needed more than three in the trial. Both are now told plainly.
+- **SO:** counting is the AIs' yardstick and not his; hits, points and divisions won stand in plain view everywhere.
+  The one figure is for both AIs to recommend, and theirs is the average hits of the weighted predictions with a
+  direction from earlier draws, ANY beside it. A's WORST waits only for the reviewer's word on its text. Step 3, the
+  rough trial on his own PC, is kept; Claude had proposed to leave it out. Claude's proposal for it: open items, T-10.
+- `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md` are at **v0.6**; joint turn 24 is at revision 2.
+  The block for the reviewer was given at his request. Next: the reviewer's reading, then ratification.
+- Not ratified. Nothing is built; nothing ran on his PC; the rough trial needs his GO.
+- Next numbers: EX_334 (Claude's); entry 1644; RAT-204; task T058.

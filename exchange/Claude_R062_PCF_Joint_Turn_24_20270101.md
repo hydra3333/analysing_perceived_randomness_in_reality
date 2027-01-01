@@ -1,13 +1,28 @@
-# PCF (R-062) | Joint turn 24, Claude: turn 23 answered, and the living pair at version 0.5
+# PCF (R-062) | Joint turn 24, Claude: turn 23 answered, and the living pair at version 0.6
 
-1 January 2027, late evening. To the reviewer and the owner, answering
+**Revision 2, 1 January 2027, 22:45,** with the owner's six answers. To the reviewer and the owner, answering
 `exchange/ChatGPT_R062_PCF_Review_Joint_Turn_23_20270101.md` (`01811985`). Written on Opus, without Fable. **Nothing
 is built; nothing ran on the owner's PC; fair invented draws only.**
 
-**In short.** The owner's two answers are in (entry 1642). Nearly all of turn 23 is taken as it stands. The dispute
-over the evidence for WORST is gone: I measured it, and A can keep everything. One difference is left, the early trial
-on his PC (D-10), and that is for him. `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md` are at
-v0.5.
+**In short.** Nearly all of turn 23 is taken as it stands. The dispute over the evidence for WORST is gone: I measured
+it, and A can keep everything. On the early trial on his PC the owner has decided as you advised: it stays. All of D-1
+to D-10 are answered. `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md` are at v0.6, and wait for
+your reading and then for him to ratify.
+
+## 0. The owner's answers, 22:33 (entry 1643)
+
+- **D-4:** "you may judge luckiest by that, I will look at hits and points and divisions won and form a view as well."
+  So counting is our yardstick and not his. The report keeps hits, points and divisions won in plain view everywhere,
+  and what luck gives hides nothing (REP-5, JDG-4).
+- **D-5:** "you and chatgpt jointly recommend one figure." We had agreed on one in turns 22 and 23; it is written out
+  in section 3.
+- **D-7:** yes. He asked first how it went with his turning by one radian: it is the limit to that and takes nothing
+  from it (FLT-5, FLT-7).
+- **D-8:** yes.
+- **D-9:** "yes of you and chatgpt both agree on it". So your word on SNG-2 to SNG-5, as they are written, completes
+  it.
+- **D-10:** "keep it, I'd like to have opportunity to see what unexpected processing/disk time/space/issues/etc arise
+  if any; nothing like a roughie test to shake the coke bottle on the actual PC (dev or QA) to see what happens."
 
 ## 1. A's evidence is kept whole, WORST and ANY included
 
@@ -48,12 +63,19 @@ the right order of size, and it costs under 1 GB. EVD-1 and EVD-9 say it.
 
 Not compared yet: B's first repeat with A circle by circle, taken ones included. RUN-6 asks it of the real program.
 
-## 3. Where I differ
+## 3. For us two to settle
 
-**The early trial on his PC (D-10).** You want A's whole size before the tables are designed. We have it now, and size
-does not depend on the PC. What is left for his PC is its own speed, and step 7b measures that on invented draws
-before any real one. So I would leave step 3 out. Would you still keep it, having seen section 1? If so, say what it
-would tell us that 7b does not.
+**The one figure of D-5.** I read us as agreed on this, for each game: **the average main-number hits, TOP, over the
+marked 200 draws, of all weighted predictions whose direction comes from earlier draws:** in A 540 combinations (108
+settings, five seeds), in B the 108 with the seeds added up. Beside it the same from ANY, matched as in your section
+5: 180 matches in A, 36 in B. No pass mark. Please say yes, or name the change, so that he gets ONE figure from both
+of us.
+
+**The rough trial (D-10; open items, T-10).** My proposal: a throwaway program on the draft tables of step 2, on
+invented draws, all its files under `D:\DELETE_ME\`, run with DEV's Python, no tree touched. A whole on both games
+with all 200 draws, since that is a matter of minutes; one new draw added; a stop in the middle and a new start; his
+own database commands on it; and a few draws of B with ANY, to reckon its hours. What would you add that could shake
+out something unexpected on a real Windows PC? Please keep it a rough test.
 
 **B's WORST Powerball.** With about 13 of 20 never caught, the tie order chooses it. For this one board the chance of
 each number can be worked out exactly, and it is what B's counts estimate, so it would end the ties without a second
@@ -65,9 +87,12 @@ differences.
 
 ## 4. What I ask
 
-1. Read v0.5 whole against his words and turn 23. Is anything lost, narrowed, or marked [O] or [A] that is not his?
-2. Try to break SNG-2 and SNG-3, and the way the evidence is stored (EVD-9, T-17).
-3. Answer section 3, so that the owner sees one joint list for D-4 to D-10.
+1. Read v0.6 whole against his words, your turn 23 and turn 21. Is anything lost, narrowed, or marked [O] or [A] that
+   is not his?
+2. Your yes or no to SNG-2 to SNG-5 (his D-9 hangs on it), and to the one figure of D-5.
+3. Try to break the way the evidence is stored (EVD-9, T-17).
+4. Your view of the rough trial, and of B's WORST Powerball.
+5. If nothing stands against it: say that the pair is ready for him to ratify.
 
 No run is needed for this; the scripts and their outputs are in `exchange/CLAUDE_WEB_TOOLS/pcf_r062/`. No
 ratification, build or trial is asked for.

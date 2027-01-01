@@ -1,22 +1,22 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 0.5, 1 January 2027, late evening. DRAFT, for the owner's decisions and the reviewer's reading.** The
+**Version 0.6, 1 January 2027, 22:45. DRAFT, for the reviewer's reading, and then for the owner to ratify.** The
 companion of `PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single prediction; B is R-062B, 10,000 added up.
 When an item is settled, it moves into the baseline with its source and stays here as one line under "Settled".
 Nothing is dropped without a word.
 
 ## 1. The roadmap, and where we are
 
-He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **NOW: step 1, waiting for his
-decisions (section 2) and the reviewer's reading.** A goes first; B follows on its own merits.
+He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **NOW: step 1, waiting for the
+reviewer's reading, and then for the owner to ratify.** A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
-| 1 | The baseline and these open items, agreed | the reviewer's reading | decides section 2; ratifies |
+| 1 | The baseline and these open items, agreed | the reviewer's reading | ratifies |
 | 2 | A preview: tables, diagram, one prediction told, sample reports | step 1 | looks; says what to change |
-| 3 | A small trial on his 3900X: **only if D-10 asks for it** | step 2 | his GO; some of his PC's time |
-| 4 | (the choice of NumPy, C or Cython: falls away, plain NumPy is enough) | | |
-| 5 | The whole design, A and B on the same tables, the database's documents with it | step 2 | |
+| 3 | **The rough trial on his own PC** (T-10), invented draws; thrown away | step 2 | his GO; watches what happens |
+| 4 | One page: what the trial showed; plain NumPy unless it says otherwise | step 3 | reads it |
+| 5 | The whole design, A and B on the same tables, the database's documents with it | step 4 | |
 | 6 | The review, with every difference in plain words | step 5 | ratifies |
 | 7a | A's programs, tested in the cloud on invented draws | step 6 | his GO to build |
 | 7b | The same tried on his PC, on invented draws, timed and measured | 7a, read by the reviewer | his GO |
@@ -33,43 +33,8 @@ compiler, and sending PCF to QA and PROD.
 
 ## 2. For the owner to decide
 
-Both AIs recommend the same on all but D-10. D-1, D-2, D-3 and D-6 are settled (section 9).
-
-| No | The question | Claude recommends | The reviewer |
-| :-- | :-- | :-- | :-- |
-| D-4 | Judge "the luckiest of so many" by counting? | **Yes (recommended)** | yes, as an upper bound |
-| D-5 | Name one figure beforehand for each game and experiment? | **Yes (recommended)** | yes, matched with ANY |
-| D-7 | Let PCF stop by itself in two cases that should never come? | **Yes (recommended)** | yes |
-| D-8 | Commit the first real report of each to GitHub, as AV's was? | **Yes (recommended)** | yes |
-| D-9 | A's WORST: the seven left when the same run goes on? | **Yes (recommended)** | yes, as amended |
-| D-10 | Leave out the small early trial on his PC? | **Yes (recommended)** | no: keep it, small (turn 23) |
-
-- **D-4.** A's report will show the best of 1,380 predictions. A lead means nothing until we know what luck gives the
-  BEST OF THAT MANY. For one ticket that can be counted exactly: 303 hits or more in 200 Powerball draws come 5 times
-  in 100. For the best of 1,380 the chance is at most 1,380 times one ticket's, which puts the mark at 336; in Oz
-  Lotto 230 and 260. No simulation, and it holds whatever a setting has learned from the past. Checked on 10,000 fair
-  invented histories a game with cheap rules: the luckiest was called a 5-in-100 event 2.4 and 3.2 times in 100, so it
-  is on the careful side. With PCF's own forecasts as B makes them, 120 histories a game: 6 and 5 times. The other
-  way: only the figure for a single ticket, which says nothing about the best of many.
-- **D-5.** The average hits of all weighted settings whose direction comes from history, TOP, over the 200; and beside
-  it the same from ANY. Nobody picked it by looking. It decides nothing and stops nobody from looking elsewhere. The
-  other way: none.
-- **D-7.** (a) A draw is missing in the database. (b) A particle has not been caught in 1,000 launches of 1,000 boxes
-  each. Going on would give wrong results without a word in the first case, and might never end in the second. The
-  other way: a loud warning, and that draw left out.
-- **D-8.** The databases are too large for Git; the report is how both AIs see the same results. Later reports only as
-  he likes. The other way: he shares each by hand.
-- **D-9.** He asked the two AIs for "a reasonably valid way". TOP is the seven caught first; then the same particles
-  go on, and the seven left last are WORST: two ends of one order, no second rule, nothing added. Two seeds agree on
-  WORST as much as on TOP (about 4 of 7). Other ways looked at: the seven least likely by exact chance (that is B's
-  question); the seven farthest from the paths (leaves the dice out); seven new particles that avoid the circles (a
-  second mechanism).
-- **D-10.** On 29 December he thought of small trials on his PC before big ones, "more of a thought to consider each
-  time". The reviewer would keep one here, to know the size of A's whole evidence before the tables are designed.
-  Claude has since measured just that in the cloud, WORST, ANY and everything in it: 0.9 GB and under 6 minutes for
-  all 200 draws of both games (EVD-9). Size does not depend on the PC. What his PC adds is its own speed, and 7b gives
-  that before any real draw. The reviewer has not yet seen these figures. The other way: one value of each loop on his
-  PC at step 3.
+**Nothing at the moment but to ratify,** when the reviewer has read version 0.6. D-1 to D-10 are all settled: section
+9.
 
 ## 3. Points for the design
 
@@ -102,10 +67,16 @@ Both AIs agree on these, after turns 19, 21 and 23, but for T-17 and T-18, which
   update makes no new file.
 - **T-9. Versions.** Of what can change a forecast or a flight; apart from it, of scoring and of reports. A corrected
   scoring rule scores the saved tickets again and says so. A changed view of the flights is tried on known flights.
-- **T-10. The trial of step 3,** if D-10 asks for it: both games, one value of each loop and then a narrow weighted
-  circle, ANY, A whole with WORST; one draw added afterwards, writing, reopening, one prediction told and one ranking,
-  memory and disk. Plain NumPy. Claude suggests that fast enough is a few minutes for A's 200 draws and seconds for a
-  new one; B may take a night.
+- **T-10. The rough trial on his PC (step 3).** The owner keeps it: "nothing like a roughie test to shake the coke
+  bottle on the actual PC (dev or QA) to see what happens" (e1643). What it is for: whatever comes UNEXPECTED on the
+  real machine, in time, disk, space, memory, heat, messages or anything odd. *Claude's proposal, for the reviewer and
+  then for step 2's paper:* a throwaway program on the draft tables; invented draws only; all its files in a folder of
+  its own under `D:\DELETE_ME\`, the same disk as the real databases will use; run with DEV's Python, nothing in any
+  tree touched. (1) A whole, both games, all 200 draws: some 5 minutes in the cloud, so there is no need for less. (2)
+  One new draw added. (3) Stopped in the middle and started again. (4) Opened with his database commands: one
+  prediction told, one ranking. (5) A taste of B, a few draws with ANY, to reckon its hours. It prints times, sizes
+  and memory as it goes, and a short summary for the AIs. DEV rather than QA, since QA is there to try releases. It
+  needs his GO.
 - **T-11. WORST as a ticket:** RNK-2.
 - **T-12. PCF against LAST:** JDG-5 and JDG-8. AV's yardstick stays with AV.
 - **T-13. QA and PROD:** not yet. Neither install list names `DB\PCF` or a folder above it (looked at on 1 January),
@@ -282,3 +253,18 @@ R-057, AV-EDGE, the design note for S1, and the small leftovers of RAT-202.
   out, looking through all earlier draws.
 - **Ties in B's WORST** (both AIs, T23): the tie order stays; what it decided is shown (RNK-5).
 - **A's evidence for WORST is kept whole** (T23, EVD-9): Claude had proposed less, and it is not needed.
+- **The six answers of 1 January 2027, 22:33 (e1643).** In plain words what each was:
+  - **D-4,** how the AIs judge the luckiest of so many: by exact counting. "you may judge luckiest by that, I will
+    look at hits and points and divisions won and form a view as well." Now JDG-4 and REP-5.
+  - **D-5,** one figure chosen before anyone has seen a result, and looked at first whatever it says: he leaves it to
+    both AIs to recommend one. They do: the average hits, TOP, of all weighted predictions whose direction comes from
+    earlier draws, with ANY from the same starts beside it. It adds a line or two to the report, and limits nothing.
+    Now JDG-7.
+  - **D-7,** yes: PCF stops and says so if a draw is missing in the database, or if a particle is still not caught
+    after 1,000 launches. His turning by one radian after every 1,000 boxes is untouched by it.
+  - **D-8,** yes: the first real report of A, and of B, is committed to GitHub.
+  - **D-9,** A's WORST by going on with the same run: "yes of you and chatgpt both agree on it". Turn 23 agrees, with
+    amendments, all of them taken in. Now SNG-2 to SNG-5. Other ways looked at: the seven least likely by exact chance
+    (that is B's question); the seven farthest from the paths (leaves the dice out); seven new particles that avoid
+    the circles (a second mechanism).
+  - **D-10,** the rough trial on his own PC is KEPT: T-10. Claude had proposed to leave it out.
