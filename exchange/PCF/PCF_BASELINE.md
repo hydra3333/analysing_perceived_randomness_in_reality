@@ -182,9 +182,12 @@ In OWN each move goes from that number to the next draw's number at the exit pla
 
 - **CIR-1 [O]** Two circle types: INNER touches the sides of the box (0.5 of a box), OUTER its corners (half the
   square root of 2, about 0.707).
-- **CIR-2 [O]** The field reaches a percentage of that circle: 20, 60 and 100% to begin with, his 10% steps later. So
-  six radii, in boxes: 0.100, 0.300, 0.500 (inner) and about 0.141, 0.424, 0.707 (outer).
-- **CIR-3 [O]** The chance is 100% at the centre and falls in a straight line to 0% at the edge.
+- **CIR-2 [O]** The radius is a share of that circle: 20, 60 and 100% to begin with, his 10% steps later. So six radii
+  to try, in boxes: 0.100, 0.300, 0.500 (inner) and about 0.141, 0.424, 0.707 (outer); all six are kept for the first
+  run. Each is a run of its own. They are not bands or rings inside a circle.
+- **CIR-3 [O]** The chance is 100% at the centre and falls in a straight line to 0% at that radius: chance = 1 -
+  (distance / radius), the distance being that of the path's closest point to the centre, worked out exactly. Beyond
+  the radius: none.
 - **WGT-1 [O]** His weighting: a number's radius is multiplied by (times drawn / times expected) over every draw
   before the target, worked out afresh at each one. Expected: 7 x the draws counted / the numbers in the barrel. Drawn
   10% more often than expected: a circle 10% wider. The whole percentage, no cap and no softening: "it'll be bumpy at
@@ -520,4 +523,4 @@ of the talks and not the reference for the rules (section 7 of the open items sa
 | :-- | :-- |
 | 0.1, 1 January 2027 | first draft, from his words, entries 1563 to 1629, H-2 v168 and the papers above |
 | 0.2, 1 January 2027 | the reviewer's turn 19 answered (turn 20 says where each finding went); D-2 settled |
-| 0.2, 14:03 the same day | WGT-1 made plainer; the weighted curve defined and kept in reserve (e1632) |
+| 0.2, 14:22 the same day | WGT-1, CIR-2, CIR-3 made plainer; the weighted curve defined, in reserve (e1632) |
