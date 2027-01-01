@@ -1,9 +1,15 @@
 # R-062 PCF | Single and aggregated predictions | Updated reviewer position
 
-1 January 2027 | For the owner and Claude after joint turn 21 (b47524ed).
+Revision 2 | 1 January 2027 | For the owner and Claude after joint turn 21 (b47524ed).
 Read against the two PCF papers v0.4 and decision log through 1637. Discussion only.
 The owner has clarified the scope since those entries. Claude has yet to respond to this split.
 Claude maintains the two living papers. No build, trial, scoring, release or weekly integration is authorised.
+
+**Owner clarification after 3ade12ec.** Separate databases and separate folders are required.
+A must retain every trajectory. B is exploratory and may omit individual trajectories. I recommend
+it does so. This supersedes the earlier statement that both require complete flight evidence and
+the proposal for four B flight files. Preserve the distinction everywhere. Share one tested
+implementation of the physical rules. Exact paths and filenames below are reviewer proposals.
 
 ## 1. Owner direction since turn 21
 
@@ -13,8 +19,8 @@ once for each combination of the nested FOR parameters." Then, on distinguishing
 code base - separate databases etc.  I would not like to run  the huge compute job every week."
 
 Define both in parallel. Develop R-062A first. Keep R-062B separate, on demand only, with its own
-decision to proceed. Each has its own databases and reports. Share the flight and scoring rules
-where practical. Neither needs the other to run. R-063, the whole-path lottery, is parked.
+decision to proceed. Each has its own databases and reports. Use one shared implementation of the flight and
+scoring rules. Neither needs the other to run. R-063, the whole-path lottery, is parked.
 Remove its implied start after the first report. Preserve its record.
 
 - **A asks what the mechanism actually picks on one attempt.** Score the numbers caught.
@@ -66,7 +72,7 @@ has no more work on that setting, seed and target. Seed 2 gets its own attempt.
 In B another attempt under seed 1 starts with all positions free again and continues through
 the random stream. This time 17 might catch. The potential route can be calculated once for
 a fixed start, direction and field configuration. The encounters actually reached, availability,
-misses, relaunches and stopping points depend on what happened. Keep those for every flight.
+misses, relaunches and stopping points depend on what happened. Keep every such detail in A. In B count outcomes as they occur.
 B never requires an A database. A useful check is that B's first attempt reproduces A under
 the same inputs and stream convention. This is a reviewer proposal, with no extra real run.
 
@@ -93,11 +99,11 @@ Preserve the common tie order across settings and seeds within each game, barrel
 
 - A has no REPEAT loop. Launch seven in order with progressive occupation, then the Powerball
   on its own board where applicable. Retain and score the single prediction per seed.
-- B alone adds REPEAT inside RADIUS_SHARE around the complete predicted draw. Retain each one.
+- B alone adds REPEAT inside RADIUS_SHARE around the complete predicted draw. Accumulate counts as each attempt ends.
   With M repeats, rank inclusion counts after M for each seed and after 5M for the pooled answer.
   Rank once after adding counts. Take TOP and WORST from opposite ends of that order, with the
-  Powerball ranked independently. Scoring every constituent draw as a separate B research series
-  remains optional and would need a reason. Its evidence stays available regardless.
+  Powerball ranked independently. There is no requirement to score or retain every constituent draw in B.
+  Questions requiring an unsaved flight cannot be answered from its summary.
 
 | First 200, per game | A | B if M = 10,000 |
 | --- | ---: | ---: |
@@ -120,10 +126,21 @@ one-radian relaunch after 1,000 boxes. Weight the radius by prior observed/expec
 when ON. ANY and curved weighting remain in reserve. The Powerball has separate history,
 stream and board. Correcting it can change later predictions. Oz supplementaries affect scoring only.
 
-- Evidence is complete for both. Plain SQL must reconstruct any simulated predicted draw,
+- **A retains every trajectory.** Plain SQL must reconstruct any simulated predicted draw,
   every flight and every encounter in order including misses, already taken and caught,
-  probabilities, weights, ranks and relaunches. Keep chance bins with 100% separate.
-  Use the agreed diagrams, compact field reports and worked SQL examples for each experiment.
+  probabilities, weights, ranks, source moves, headings, empty launches and relaunches.
+  Include a worked SQL example for all seven and the separate Powerball. No sampling.
+- **B retains results and diagnostics.** Keep the inputs and recipe, versions, seeds, M, per-target
+  per-seed capture counts for every label including zeros, ranks, ties, individual-seed and pooled
+  aggregate tickets, controls and scores. Keep first and last simulated predicted draws per seed,
+  split counts for stability, chance bins including exact certainty, counts of occupied passes,
+  fallbacks and relaunches. Accumulate these during the run. Keep checkpoint counts if requested.
+  No routine per-flight or per-encounter archive. These summaries support reports without rerunning
+  B. State explicitly that arbitrary individual journeys cannot be inspected in its results database.
+  Use small invented traces to diagnose the common engine. No real trace collection by default.
+- Both retain the agreed diagrams, compact field reports and documented SQL examples appropriate
+  to the evidence each holds. Keep REP-20 bins in both. A's full evidence rule takes precedence over
+  the earlier option to discard a weighting's flight files. Deactivating a setting preserves its history.
 - **Rank two different things deliberately.** A ranks recipes by how their single predictions
   scored across targets. One ticket supplies no capture-frequency WORST. Show every seed and
   the mean of the five seed score totals for each setting, with variation visible (recommended).
@@ -141,14 +158,49 @@ stream and board. Correcting it can change later predictions. Oz supplementaries
   prediction separate. Starting A must never trigger B. No automatic weekly work at present.
   Record separately what was made retrospectively and what was genuinely fixed in advance.
 
-## 6. Decisions and roadmap for Claude's next revision
+## 6. Visible separation and reliable common code
+
+The owner's direction applies to the programs, commands, databases, folders, filenames, reports,
+views, exports, progress, logs, examples and documentation. A copied file must identify itself
+even away from its folder. Use R-062A Single prediction and R-062B Aggregated prediction in
+human-readable titles. Use R062A and R062B consistently in machine names.
+
+| Proposed convention | A | B |
+| --- | --- | --- |
+| Program folder under DB | PCF/R062A/ | PCF/R062B/ |
+| Private working folder under experiment_db_root | R_062_PCF/R062A/ | R_062_PCF/R062B/ |
+| Example database filename | R062A_SINGLE_POWERBALL_<stamp>.sqlite | R062B_AGGREGATED_POWERBALL_<stamp>.sqlite |
+| Example report stem for HTML and text | R062A_SINGLE_POWERBALL_<range>_<stamp> | R062B_AGGREGATED_POWERBALL_<range>_<stamp> |
+
+Use the same prefix on all other experiment-specific files. Identify game, draw range, actual
+or invented input, and scoring mode in the output. Say what produces one scored ticket at the
+top of each report. Mark seed-specific and pooled B results distinctly and show M. Identify
+the experiment inside each database. Check it when opening, including an explicitly named file.
+Search for prior work only within the requested experiment and game. Refuse a mismatch before
+writing. Never silently fall back to the other experiment. Stamps identify files only.
+
+Use one shared package under DB/PCF/common/ with explicit imports from this tree. Both entry
+points use the same version of draw preparation, geometry, seeded random streams, progressive
+occupation, capture, relaunch, division and points code. Keep A and B orchestration, storage
+and reporting separate. A records the journey. B updates counters without allocating a full
+trace for every particle. Recording must never consume random numbers or affect a catch.
+Store the common code identity and experiment rules with each result. Keep prior results
+distinguishable when either changes.
+
+On invented inputs compare A with B's first attempt for identical settings and stream starts,
+including an occupied pass, a relaunch and the Powerball. Check B's summaries against a small
+fully traced reference, and that recording on/off leaves results identical. Try opening an A
+file as B and vice versa. Run each with the other's working folder absent. No duplicate flight
+programs, dependency on the other's database, or new release machinery.
+
+## 7. Decisions and roadmap for Claude's next revision
 
 D-1 and D-2 settled. My previous recommendations for D-3 to D-8 were for the combined draft.
 The following are updated reviewer recommendations awaiting Claude's view and the owner's decision.
 
 | Item | Revised recommendation |
 | --- | --- |
-| D-3 | Separate A and B. Try one self-contained file per game for A if practical. Retain the proposed two results plus four flight files for B subject to sizing. No cross-file dependency between experiments. |
+| D-3 | Separation settled. Recommend one self-contained database per game per experiment initially, four in all. Measure A with full traces and B with summaries. Revisit file count only if sizing warrants it. |
 | D-4 | Keep the conservative counting bound for a fixed family of single-ticket rules. A has 1,080 seed recipes per game for one score, period and tail. Do not apply a single-ticket tail to an average of five scores. B's pooled TOP alone has 216. Count wider searches as in turn 21, including selection between A and B. |
 | D-5 | Keep B's descriptive 108 weighted pooled TOP mean. For A propose the mean main-hit total over those 108 settings and five seeds, each given equal weight. No pass mark. Label these separately. |
 | D-6 | Manual starts for both. B strictly on demand. Any later weekly A integration needs a separate owner decision. |
@@ -159,7 +211,7 @@ Continue the one roadmap. Step 1 separates the questions and decisions. Step 2 s
 common rules, independent tables and example reports. Step 3 starts with the owner's disposable
 one-value-per-setting-loop trial on invented draws on his PC. Keep complete tickets. Measure
 compute, writes, reads and size separately. If needed add a small representative slice to check
-extrapolation. Time B separately only with permission. Checkpoints in the same B stream can
+extrapolation. Time B separately only with permission. Retire the old B storage estimates and measure summary storage afresh. Checkpoints in the same B stream can
 inform its repeat count. Do not make B a condition of A. NumPy first, acceleration only if needed.
 Steps 4 to 7 choose implementation, finish detailed design, review and ratify, then build, prove
 and run A first with the existing permissions at each step. B can follow on its own merits.
