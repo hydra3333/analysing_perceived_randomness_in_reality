@@ -1,0 +1,2 @@
+POWERBALL: ANY in B, 2 targets, 1,200 settings with a seed, 10,000 repeats: 9 seconds on one core; 200 targets would be 15 minutes, one new draw 4 seconds; not caught within 60 boxes: 196 in a million
+OZLOTTO: ANY in B, 2 targets, 600 settings with a seed, 10,000 repeats: 9 seconds on one core; 200 targets would be 15 minutes, one new draw 4 seconds; not caught within 60 boxes: 102 in a million

@@ -35542,3 +35542,23 @@ vector methods are settled; until then this entry holds.
 - **RATIFICATION PAUSED.** The two living documents stay at v0.4 until he has answered the five questions of turn 22.
 - Nothing is built; nothing ran on his PC; no real draw was read.
 - Next numbers: EX_334 (Claude's); entry 1639; RAT-204; task T058.
+
+## 1639. R-062: EVERY COMBINATION OF THE LOOPS IS ONE PREDICTION; ANY BACK, IN A AND IN B (1 January 2027)
+
+- **THE OWNER, 21:25:** the seed is a parameter like the others. So A has one prediction for each combination and
+  draw, and no "five for each setting", as Claude had put it in turn 22. Claude's average of the five seeds is not
+  needed: the ranking by levels can have the seed at any level, and the Top 100 ranks the combinations.
+- **THE LOOPS OF A** (21:26, put to him whole): game; seed; target draw; starting numbers; history; vector; circle;
+  radius share. Then the seven particles, and in Powerball its own: one prediction, scored once. REPEAT is B's alone.
+- **ANY IS BACK** (21:28, "yes bring it back for A"; 21:30, "for B run very infrequently, that guess is acceptable so
+  ANY in both A and B"): a fourth vector. With LAST_DRAW it uses no history, and stands once. So 276 settings, 1,380
+  combinations with the seed, for each game and draw; the same loops in A and B. This takes back entry 1633's reserve;
+  the two weighted curves stay there.
+- **ANY IN B,** a rough timing on fair invented draws (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/any_in_b.py`): about 30
+  minutes more for 200 draws of both games on one cloud core, so about 45 in all, and about 15 seconds for a new draw.
+- **B IS RUN VERY INFREQUENTLY,** his words, and by his own command.
+- **NO MORE BLOCKS for the reviewer until he asks for one** (21:25).
+- **STILL TO BE ANSWERED,** from turn 22: that A has no WORST; one program underneath with two commands; the exit
+  place of the most and least drawn; whether A too runs by his command alone. The two living documents wait at v0.4.
+- Nothing is built; nothing ran on his PC; no real draw was read.
+- Next numbers: EX_334 (Claude's); entry 1640; RAT-204; task T058.
