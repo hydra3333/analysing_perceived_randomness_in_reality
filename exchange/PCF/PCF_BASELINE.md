@@ -188,7 +188,10 @@ In OWN each move goes from that number to the next draw's number at the exit pla
 - **WGT-1 [O]** His weighting: a number's radius is multiplied by (times drawn / times expected) over every draw
   before the target, worked out afresh at each one. Expected: 7 x the draws counted / the numbers in the barrel. Drawn
   10% more often than expected: a circle 10% wider. The whole percentage, no cap and no softening: "it'll be bumpy at
-  the start but even out". (e1576)
+  the start but even out". (e1576; kept so on 1 January 2027, e1632) **[B]** So a number's radius is circle type x
+  percentage x weighting. The first two are the same for every number and every draw of a setting; the third is the
+  number's own, new at each draw. OUTER at 60%: 0.424 of a box, 0.467 for a number drawn 10% more often, 0.382 for one
+  drawn 10% less often.
 - **WGT-2 [O]** A switch, ON unless turned off. All settings are run with it ON and once more with it OFF (then 1),
   then compared at once: REP-12. "If they turn out much the same, I'd keep on". (REM, 21:32 and 21:34)
 - **WGT-3 [B]** A number not yet drawn has a circle of nought under the weighting. Nought never catches, not even at
@@ -517,3 +520,4 @@ of the talks and not the reference for the rules (section 7 of the open items sa
 | :-- | :-- |
 | 0.1, 1 January 2027 | first draft, from his words, entries 1563 to 1629, H-2 v168 and the papers above |
 | 0.2, 1 January 2027 | the reviewer's turn 19 answered (turn 20 says where each finding went); D-2 settled |
+| 0.2, 14:03 the same day | WGT-1 made plainer; the weighted curve defined and kept in reserve (e1632) |
