@@ -1,18 +1,19 @@
 # PCF (R-062): the baseline. What it is, what it must do, and how its results are read
 
-**Version 0.8, 2 January 2027, 00:10. DRAFT, ready for the owner to ratify.** The reviewer found 0.7 ready (T27); what
-has changed since is the owner's own (WGT-3) and wording. One of two living documents. The other, `PCF_OPEN_ITEMS.md`,
+**Version 0.8, 2 January 2027. RATIFIED BY THE OWNER, 00:03 (RAT-204, e1648):** "subject to you concurring with
+chatgpt latest review and making the changes, "Step 1 v0.8 ratified. Proceed to Step 2."" Claude concurs, and the
+changes, wording only, are in (T27 and its addendum). One of two living documents. The other, `PCF_OPEN_ITEMS.md`,
 holds the roadmap and what is still to be decided, done, looked into or kept for later. Between them they are meant to
 be all that anyone needs; section 13 says which older papers are now only the record. Nothing here builds or runs
 anything. Written on Opus, Fable not being available.
 
 **Since 0.5 PCF is two experiments.** **A, R-062A, single prediction:** each combination of the loops makes ONE
 prediction for a draw. **B, R-062B, aggregated prediction:** each makes 10,000 (provisional), and their counts are
-added up into one forecast. **The two are independent, and both use the real draws alone:** the real earlier draws to
-forecast from, the real result to score against. Random numbers decide in both whether a particle is caught, and under
-ANY which way it flies. Invented draws are for testing the programs. A is made first. They share the rules of section
-4 and one program; each has its own command, databases, folder, reports and name, and neither ever starts the other.
-Section 12 lists every difference from what the owner decided or was shown.
+added up into one forecast. **The two are separate and run independently of each other, and both use the real draws
+alone:** the real earlier draws to forecast from, the real result to score against. Random numbers decide in both
+whether a particle is caught, and under ANY which way it flies. Invented draws are for testing the programs. A is made
+first. They share the rules of section 4 and one program; each has its own command, databases, folder, reports and
+name, and neither ever starts the other. Section 12 lists every difference from what the owner decided or was shown.
 
 **How to read a requirement.** Each has a code, a mark and its source.
 
@@ -61,7 +62,7 @@ probability density is encountered and so on."
 flowchart TD
     A["Earlier draws only, in draw order<br/>(R-052 database, read only)"]
     B["Seven starts, directions and paths<br/>for each start, history and vector"]
-    C["Each number's weighting<br/>times drawn / times expected"]
+    C["Each number's weighting, when ON<br/>max(times drawn, 1) / times expected"]
     S["Random numbers<br/>from five NIST pulses"]
     D["Seven particles, one after another,<br/>then the Powerball's own:<br/>straight on, round the edges, to a catch"]
     X["A: one prediction<br/>TOP = the seven caught first<br/>go on: WORST = the seven left last"]
@@ -276,20 +277,22 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   (distance / radius), the distance being that of the path's closest point to the centre, worked out exactly. Beyond
   the radius: none.
 - **WGT-1 [O]** His weighting: a number's radius is multiplied by (times drawn / times expected) over every draw
-  before the target, worked out afresh at each one; a number never drawn counts as drawn once (WGT-3). Expected: 7 x
-  the draws counted / the numbers in the barrel. Drawn 10% more often than expected: a circle 10% wider. The whole
-  percentage, no cap and no softening: "it'll be bumpy at the start but even out". (e1576; kept so on 1 January 2027,
-  e1632) **[B]** So a number's radius is circle x share x weighting. The first two are the same for every number and
-  every draw of a setting; the third is the number's own, new at each draw. The large circle at 60%: 0.424 of a box,
-  0.467 for a number drawn 10% more often, 0.382 for one drawn 10% less often.
+  before the target, worked out afresh at each one; a number never drawn counts as drawn once (WGT-3). Expected, for
+  the main numbers: 7 x the draws counted / the numbers in the barrel (for the Powerball: PBL-3). Drawn 10% more often
+  than expected: a circle 10% wider. The whole percentage, no cap and no softening: "it'll be bumpy at the start but
+  even out". (e1576; kept so on 1 January 2027, e1632) **[B]** So a number's radius is circle x share x weighting. The
+  first two are the same for every number and every draw of a setting; the third is the number's own, new at each
+  draw. The large circle at 60%: 0.424 of a box, 0.467 for a number drawn 10% more often, 0.382 for one drawn 10% less
+  often.
 - **WGT-2 [O]** ON and OFF are in the values of CIRCLE: weighted, and unweighted (then 1). ON is what he starts from.
   Both are run, then compared at once: REP-12. "If they turn out much the same, I'd keep on". (REM, 21:32 and 21:34)
 - **WGT-3 [O]** **For the weighting a number never drawn counts as drawn once** (1 January 2027, 23:59, e1647), so
   every number always has a circle: no position may have "a 0% capture probability distribution" everywhere in it
   (23:54). It holds for the main numbers and the Powerball, and for the weighting alone: in counting the most and the
-  least drawn such a number still counts as never drawn. Until then the two AIs had given it no circle, without asking
-  him. In the marked 200 real targets it never comes to that: every number had come at least twice before the first of
-  them (`lightest_weights.py`; suggestive).
+  least drawn such a number still counts as never drawn. What is stored is the true count, 0; no appearance, exit
+  place or move is made up for it, and LCH-7 holds. Until then the two AIs had given it no circle, without asking him.
+  In the marked 200 real targets it never comes to that: every number had come at least twice before the first of them
+  (`lightest_weights.py`; suggestive).
 
 ### The flight
 
@@ -330,7 +333,8 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   counted.
 - **PBL-3 [A]** It goes by the history of the Powerball alone: it starts from the last, the most or the least drawn
   Powerball; there is one exit place, so EXIT_PLACE_AVERAGE is the average of the moves from each Powerball to the
-  next; its weight is times drawn / times expected, one in 20. Under ANY it has a heading of its own.
+  next; when weighted, its circles go by max(times drawn, 1) / (earlier draws / 20), as in WGT-3. Under ANY it has a
+  heading of its own.
 - **PBL-4 [B]** It has its board to itself: no main number is taken on it, and it takes none of theirs. Its random
   numbers and its tie order are its own, so the main numbers' flights are the same with it or without it.
 - **PBL-5 [A]** In A the Powerball caught is TOP, and the one left last WORST; in B the one caught most often and the
@@ -397,9 +401,9 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   numbers, numbers once taken staying taken, until seven numbers are left. **Those seven are WORST.** On the
   Powerball's board its particle goes on until one is left. So 28 of 35, 40 of 47 and 19 of 20 are caught. A new round
   for a particle is another thing than a flight's turn by one radian after 1,000 boxes, and is recorded as such.
-- **SNG-3 [B]** Since every number has a circle (WGT-3), the run can always go on until seven (one) are left. Tried on
-  invented histories with up to nine numbers never drawn: always 19 of 20 and 40 of 47 caught, no flight needing more
-  than nine launches (`drawn_once.py`). The stop at 1,000 launches stays (FLT-7).
+- **SNG-3 [B]** Since every number has a circle (WGT-3), the run goes on until seven (one) are left, subject to the
+  stop of FLT-7. Tried on invented histories with up to nine numbers never drawn: always 19 of 20 and 40 of 47 caught,
+  no flight needing more than nine launches (`drawn_once.py`). A circle does not promise a catch: the stop stays.
 - **SNG-4 [B]** TOP and WORST are the two ends of ONE order, the order of capture. WORST means "the last left by this
   run", and nothing more: not the seven least likely by exact chance. The seven have no order among themselves. In a
   fair draw WORST is a ticket as good as any.
@@ -745,8 +749,8 @@ One line each. He approves this list, not only the paper.
 3. In B the tie order, and not the particles, gives many seats of WORST, and nearly always the WORST Powerball
    (RNK-5). Found on 1 January, measured without ANY. It is shown with every result, and not cured.
 4. B will take, by a rough estimate, one to two hours and not the 45 minutes he was first told, because each repeat
-   gets a run of random numbers of its own. A and B are independent, and both use the real draws. B's first prediction
-   uses the same random numbers as A's, only to check the program.
+   gets a run of random numbers of its own. A and B are separate and run independently, and both use the real draws.
+   B's first prediction uses the same random numbers as A's, only to check the program.
 5. B keeps no single flights, only the first and the last simulated predicted ticket of each seed. His "ALL the
    evidence" is met by A.
 6. The one figure named beforehand, which he left to both AIs: the average hits of the weighted settings whose
@@ -810,4 +814,4 @@ of the talks and not the reference for the rules (section 7 of the open items sa
 | 0.5, 1 January 2027, late evening | two experiments, A and B; ANY in both; WORST in A (turns 21 to 23; e1638-1642) |
 | 0.6, 1 January 2027, 22:45 | his answers to D-4, D-5 and D-7 to D-10; the rough trial on his PC kept (e1643) |
 | 0.7, 1 January 2027, 23:25 | the reviewer's turn 25: the evidence contract, one order along a path, B's wording |
-| 0.8, 2 January 2027, 00:10 | no number without a circle (WGT-3, his); A and B independent, told plainly; turn 27 |
+| 0.8, 2 January 2027 | no number without a circle (WGT-3, his); A and B plainly apart; turn 27. RATIFIED (RAT-204) |

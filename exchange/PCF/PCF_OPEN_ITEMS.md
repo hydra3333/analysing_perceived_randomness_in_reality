@@ -1,13 +1,14 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 0.8, 2 January 2027, 00:10. DRAFT, ready for the owner to ratify.** The companion of `PCF_BASELINE.md`,
-whose codes it uses. A is R-062A, the single prediction; B is R-062B, 10,000 added up. When an item is settled, it
-moves into the baseline with its source and stays here as one line under "Settled". Nothing is dropped without a word.
+**Version 0.8, 2 January 2027. RATIFIED BY THE OWNER, 00:03 (RAT-204, e1648), with the baseline.** The companion of
+`PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single prediction; B is R-062B, 10,000 added up. When an item
+is settled, it moves into the baseline with its source and stays here as one line under "Settled". Nothing is dropped
+without a word.
 
 ## 1. The roadmap, and where we are
 
-He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **NOW: step 1, waiting for the owner
-to ratify version 0.8.** A goes first; B follows on its own merits.
+He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **STEP 1 IS DONE. NOW: step 2, the
+preview.** A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -32,7 +33,7 @@ compiler, and sending PCF to QA and PROD.
 
 ## 2. For the owner to decide
 
-**Nothing at the moment but to ratify.** D-1 to D-10 are all settled: section 9.
+**Nothing at the moment.** D-1 to D-10 are all settled: section 9.
 
 ## 3. Points for the design
 

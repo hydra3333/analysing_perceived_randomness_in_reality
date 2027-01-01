@@ -35707,3 +35707,18 @@ vector methods are settled; until then this entry holds.
   lines. A short block for the reviewer was given with the reply, as promised to the owner.
 - Not ratified; nothing built.
 - Next numbers: EX_334 (Claude's); entry 1648; RAT-204; task T058.
+
+## 1648. RAT-204: PCF'S BASELINE v0.8 RATIFIED BY THE OWNER; STEP 2, THE PREVIEW, BEGINS (2 January 2027)
+
+- **THE OWNER, 2 January 2027, 00:03:** "subject to you concurring with chatgpt latest review and making the changes,
+  "Step 1 v0.8 ratified. Proceed to Step 2.""
+- **THE REVIEWER'S ADDENDUM TO TURN 27** (`70aba218`): his pass holds for v0.8. Claude concurs with all of it. Taken in,
+  wording only: the formula with max(times drawn, 1) in the diagram's box and in PBL-3; WGT-1's seven is for the main
+  numbers; SNG-3 is subject to the stop; the true count, 0, is what is stored; "separate and run independently of each
+  other" for A and B, since B's first repeat shares A's random numbers as a check.
+- **RAT-204:** `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md`, v0.8, the list of eleven differences
+  with them. Later changes of substance go to him as a list, as before.
+- **STEP 2, writing and samples on invented draws only:** the draft tables with their diagram and dictionary; one
+  prediction told by SQL from launch to capture; sample reports; the plan of the rough trial. It gives no leave to
+  build or to run anything on his PC.
+- Next numbers: EX_334 (Claude's); entry 1649; RAT-205; task T058.
