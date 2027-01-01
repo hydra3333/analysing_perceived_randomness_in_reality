@@ -35667,3 +35667,26 @@ vector methods are settled; until then this entry holds.
   (`same_instant.py`).
 - Joint turn 26: `exchange/Claude_R062_PCF_Joint_Turn_26_20270102.md`. Not ratified; nothing built; no real draw read.
 - Next numbers: EX_334 (Claude's); entry 1646; RAT-204; task T058.
+
+## 1646. PCF, BEFORE RATIFYING: NO NUMBER IS TO HAVE A CIRCLE OF NOUGHT; A AND B ARE INDEPENDENT (1 January 2027)
+
+- **THE REVIEWER'S TURN 27** (`64df6353`): a pass; v0.7 is ready for him to ratify. Two small wordings for the next
+  edit: B's first repeat is A's TOP only; 10,000 called provisional where it is first named. He accepts `8b5fb18b`.
+- **THE OWNER, 23:54,** wants to look into two lines of the list of differences first. On line 3, that a number never
+  drawn cannot be caught with the weighting on: "Is that true ? I had an impression weighting did not result in all 0%
+  probability ? If it does then we need to revisit the weighting formula to that ensure no position has a 0% capture
+  probability distribution eveywhere in the position circle."
+- **IT IS TRUE of the rule as written,** for a number that has never come and for no other. He was never asked: the
+  AIs agreed it between them (Claude proposed it in turn 14). His own words: "slightly increase the probability of
+  capture of those positions which were observed to have been drawn more often".
+- **LOOKED AT on the real draws, counts only, SUGGESTIVE** (`lightest_weights.py`, in `pcf_r062/`; the
+  results files at the tag `before_tidy_20261201`): at none of the marked 200 targets is any number still never drawn,
+  on any of the three boards. The last target with one: Powerball 1168, the Powerball itself 1227, Oz Lotto 1498. The
+  weights run from 0.33 to 1.80 at the worst (Oz Lotto, before draw 1515).
+- **PUT TO HIM:** a number never drawn counts as drawn once (recommended); a smallest weight for all; or one added to
+  times drawn and to times expected, for all.
+- **ON LINE 5** he had understood A and B to be independent, and asked whether one uses real draws and the other random
+  ones. Both are independent and both use the real draws alone. B's first repeat only uses the same random numbers as
+  A, as a check of the program. The line is to be worded so that this is plain.
+- Not ratified; nothing built.
+- Next numbers: EX_334 (Claude's); entry 1647; RAT-204; task T058.

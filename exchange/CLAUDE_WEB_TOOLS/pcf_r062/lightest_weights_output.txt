@@ -1,0 +1,9 @@
+POWERBALL, main numbers: targets 1398 to 1592 looked at; in 0 of them is some number still never drawn. The last target with one: 1168
+  before draw 1398: weights from 0.79 to 1.28; the least drawn number came 40 times, 50.8 expected
+  before draw 1592: weights from 0.80 to 1.16; the least drawn number came 72 times, 89.6 expected
+POWERBALL, the Powerball: targets 1398 to 1592 looked at; in 0 of them is some number still never drawn. The last target with one: 1227
+  before draw 1398: weights from 0.55 to 1.50; the least drawn number came 7 times, 12.7 expected
+  before draw 1592: weights from 0.58 to 1.43; the least drawn number came 13 times, 22.4 expected
+OZLOTTO, main numbers: targets 1515 to 1709 looked at; in 0 of them is some number still never drawn. The last target with one: 1498
+  before draw 1515: weights from 0.33 to 1.80; the least drawn number came 2 times, 6.1 expected
+  before draw 1709: weights from 0.71 to 1.49; the least drawn number came 25 times, 35.0 expected

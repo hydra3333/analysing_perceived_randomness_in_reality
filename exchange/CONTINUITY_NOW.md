@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 1 January 2027, 23:25 (entries 1116 to 1645: seven families released on 14 December; E_73 and
+**Last updated:** 1 January 2027, 23:55 (entries 1116 to 1646: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -124,7 +124,9 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   ANSWERED D-4, D-5 AND D-7 TO D-10 (entry 1643), and the rough trial on your own PC STAYS (step 3).
   The block for the reviewer was given at your request; no further one until you ask. HIS TURN 25 IS A
   CONDITIONAL PASS, with a yes to D-5 and to D-9; its conditions are met in v0.7 (entry 1645; Claude's turn 26,
-  `exchange/Claude_R062_PCF_Joint_Turn_26_20270102.md`). WAITING ON: his word that v0.7 is ready. Then you
+  `exchange/Claude_R062_PCF_Joint_Turn_26_20270102.md`). HIS TURN 27 SAYS
+  v0.7 IS READY (`64df6353`). BEFORE YOU RATIFY you ask two things (entry 1646): that no number may have a circle of
+  nought, and what "A is the first repeat of B" means. WAITING ON: your choice for a number never drawn. Then v0.8, you
   ratify, and step 2 (the
   preview: tables, diagram, sample reports) begins. Writing only: nothing is built, and no run is
   authorised. After PCF's A: B when you wish; and R-058. The incoming leads are settled (entries 1486 to
@@ -473,4 +475,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1646; RAT-204; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1647; RAT-204; task T058. The decision log's last entry is the authority.
