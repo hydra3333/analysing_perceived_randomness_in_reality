@@ -1,6 +1,6 @@
 # PCF (R-062): the baseline. What it is, what it must do, and how its results are read
 
-**Version 0.2, 1 January 2027. DRAFT, for the owner's decisions and the reviewer's second reading. Not yet ratified.**
+**Version 0.3, 1 January 2027. DRAFT, for the owner's decisions and the reviewer's second reading. Not yet ratified.**
 One of two living documents. The other, `PCF_OPEN_ITEMS.md`, holds the roadmap and what is still to be decided, done,
 looked into or kept for later. Between them they are meant to be all that anyone needs; section 11 says which older
 papers are now only the record. Nothing here builds or runs anything. Written on Opus at "Extra", Fable not being
@@ -50,7 +50,7 @@ probability density is encountered and so on."
 ```mermaid
 flowchart TD
     A["Earlier draws only, in draw order<br/>(R-052 database, read only)"]
-    B["Seven starts and seven directions<br/>23 pairs of start and vector"]
+    B["Seven starts, directions and paths<br/>18 combinations, worked out once"]
     C["Each number's weighting<br/>times drawn / times expected"]
     S["Seed streams<br/>five NIST pulses"]
     D["Seven particles, one after another<br/>straight on, round the edges"]
@@ -82,8 +82,37 @@ For each game by itself, for each target draw, for each setting:
    circle it passes through, chance is asked once, at the point nearest that circle's centre: 100% at the centre, down
    in a straight line to 0% at the edge. Caught: that number is taken, and the next particle goes. Not caught: it
    flies on.
-5. Do that 10,000 times for each of five seeds. Count how often each number was caught. Rank them.
+5. Do that 10,000 times for each of five seeds, along the same seven paths. Count how often each number was caught.
+   Rank them.
 6. The first seven of the ranking are the forecast TOP, the last seven WORST. Score both against the actual draw.
+
+**The loops, outermost first** (talked through with him, e1633 and e1634). The names are the ones to be used in the
+lists, the database and the reports; a report may shorten a heading.
+
+```
+FOR GAME                                    POWERBALL, OZ_LOTTO                                 2
+  FOR SEED                                  the five NIST pulses                                5
+    FOR TARGET_DRAW (the real one)          the marked 200, then each new draw                200
+      FOR STARTING_NUMBERS_TYPE             LAST_DRAW, MOST_DRAWN, LEAST_DRAWN                  3
+        FOR PRIOR_HISTORY_LENGTH_CONSIDERED   RECENT, ALL                                       2
+          FOR INITIAL_VECTOR_TYPE           EXIT_PLACE_AVERAGE, EXIT_PLACE_AVERAGE_REVERSED,
+                                            SAME_NUMBER_AVERAGE                                 3
+            FOR CIRCLE                      small_radius_unweighted, small_radius_weighted,
+                                            large_radius_unweighted, large_radius_weighted      4
+              FOR RADIUS_SHARE              20%, 60%, 100%                                      3
+                -- one setting is fixed: its seven starts, directions and paths, the same for every seed --
+                FOR REPEAT                  1 to 10,000                                    10,000
+                  FOR PARTICLE              1 to 7: follow its path, chance by chance, to a catch
+                -- this seed's own prediction: add up its 10,000 repeats, rank, score --
+-- each setting's answer: add up its five seeds (50,000 repeats), rank once, score once --
+```
+
+SEED is at the top, as he first put it: "iterating all that over our chosen NIST seeds" (e1575). So for each game and
+target draw there are 1,080 predictions, 216 settings for each of five seeds, and from them the 216 answers of the
+five together; over the 200, 216,000 and 43,200 a game. Both are kept and scored, and never mixed in one figure
+(SED-2, REP-9). The order of the loops changes no result, so the program may run them in another (the files of DBS-2,
+the pieces of RUN-3). **Fixed, and no loop in the first run:** the wrapped edge; RECENT's 25 draws and its half for
+every three; the weighting over every earlier draw at its whole percentage; 1,000 boxes and one radian; the tie order.
 
 ## 3. Words
 
@@ -95,7 +124,8 @@ For each game by itself, for each target draw, for each setting:
 | particle flight | one particle's journey from launch to capture, relaunches included |
 | encounter, or circle met | a number's field that the path passes through; empty boxes crossed are not listed |
 | aggregated prediction | the forecast made from all the simulated predicted draws together: TOP, and WORST |
-| setting | one value of every parameter: start, memory, vector, circle, percentage, weighting |
+| setting | one value of each: starting numbers, history, vector, circle, radius share |
+| repeat | one pass of the 10,000: it makes one simulated predicted draw |
 | recipe | the setting with everything needed to play a result again: seeds, inputs, launches, versions |
 | exit place | first to seventh number out of the barrel |
 | box | the unit of length: the side of one place on the board |
@@ -135,68 +165,78 @@ For each game by itself, for each target draw, for each setting:
 - **BRD-2 [A]** The board wraps round: what flies off one side comes in at the other. Bounced edges are for later.
 - **BRD-3 [A]** A move between two draws is measured the shorter way round, down and across each by itself. (e1573)
 
-### Starts and vectors
+### Where the particles start, and which way they fly
 
 - **LCH-1 [O]** Seven particles, each from the CENTRE of its start number's box, in launch order. (e1571)
-- **LCH-2 [A]** Five starts: LAST; MOST and LEAST drawn, each RECENT (counted over the last 25 draws) or WHOLE (over
-  every draw before the target). (e1574)
+- **LCH-2 [A]** **STARTING_NUMBERS_TYPE**, three values (e1574; names e1633):
 
-| Start | The seven | Launch order | Exit place used for the vector |
+| Value | The seven | Launch order | Exit place used for the vector |
 | :-- | :-- | :-- | :-- |
-| LAST | the last draw's | as they came out | its own |
-| MOST | most drawn | most drawn first | where that number last came out, in any earlier draw |
-| LEAST | least drawn | least drawn first | where that number last came out, in any earlier draw |
+| LAST_DRAW | the last draw's | as they came out | its own |
+| MOST_DRAWN | most drawn | most drawn first | where that number last came out, in any earlier draw |
+| LEAST_DRAWN | least drawn | least drawn first | where that number last came out, in any earlier draw |
 
-- **LCH-3 [A]** Four vectors. A move is so many boxes down and so many across, from one draw to the next, at one exit
-  place.
+- **LCH-3 [A]** **INITIAL_VECTOR_TYPE**, three values. It gives the direction at launch. A move is so many boxes down
+  and so many across, from one draw to the next, at one exit place. (Names and values: e1634)
 
-| Vector | The direction |
+| Value | The direction |
 | :-- | :-- |
-| ONWARD | the average of that exit place's moves, carried on |
-| BACK | the same line, reversed |
-| OWN | the average of the moves made after that NUMBER's own earlier appearances, wherever it came out |
-| ANY | by chance, chosen afresh for each particle of each simulated predicted draw: the control |
+| EXIT_PLACE_AVERAGE | the average of that exit place's moves, carried on (was ONWARD) |
+| EXIT_PLACE_AVERAGE_REVERSED | the exact opposite (was BACK) |
+| SAME_NUMBER_AVERAGE | the average of the moves made after that NUMBER's own earlier appearances (was OWN) |
 
-In OWN each move goes from that number to the next draw's number at the exit place where it had come out.
+- **LCH-4 [A]** In SAME_NUMBER_AVERAGE every earlier appearance counts, in whatever exit place; each move goes from
+  that number to the next draw's number at the exit place where it had come out. All three are averages and not single
+  moves: a single move runs from centre to centre, and would leave nothing to chance. (e1634)
+- **LCH-5 [A]** **PRIOR_HISTORY_LENGTH_CONSIDERED**, two values, with two jobs (names e1633):
 
-- **LCH-4 [B]** ANY takes each time one of 360 directions, the middle of each degree, all equally likely. The other
-  vectors are used exactly as worked out. If they do no better than ANY, no gain from direction has been shown; that
-  does not prove that direction does not matter.
-- **LCH-5 [A]** Two memories for the averages. RECENT: every earlier move, each counting half of the one three later;
-  for OWN, three later APPEARANCES of the number, not draws (REM, 21:06). WHOLE: every earlier move alike.
-- **LCH-6 [A]** RECENT starts go with RECENT vectors and WHOLE with WHOLE. LAST is tried with both. So 23 pairs: LAST
-  with three vectors in two memories, and ANY once, without a memory (7); MOST and LEAST, each RECENT and WHOLE, with
-  four vectors (16).
-- **LCH-7 [B]** Only the DIRECTION of an average counts, not its length. Three cases without one, each flagged and
-  counted apart:
-  - a LEAST start that has never been drawn: its exit place is kept empty, and that of its launch order is used for
-    the vector;
-  - OWN for a number with no earlier move to go by, because it never came or came only in the last draw: ONWARD's
-    direction is borrowed, at its real exit place if it has one;
+| Value | Picking the most and least drawn | Averaging the moves |
+| :-- | :-- | :-- |
+| RECENT | counted over the last 25 draws | every earlier move, each counting half of the one three later |
+| ALL | counted over every draw before the target | every earlier move alike |
+
+- **LCH-6 [A]** In SAME_NUMBER_AVERAGE "three later" means three later APPEARANCES of the number, not draws (REM,
+  21:06). With LAST_DRAW there is nothing to pick, and only the second job applies. Every value of each of the three
+  goes with every value of the others: 3 x 2 x 3 = 18 combinations, with no exceptions.
+- **LCH-7 [A]** Only the DIRECTION of an average counts, not its length (e1634). **[B]** Three cases without one, each
+  flagged and counted apart:
+  - a LEAST_DRAWN start that has never been drawn: its exit place is kept empty, and that of its launch order is used
+    for the vector;
+  - SAME_NUMBER_AVERAGE for a number with no earlier move to go by, because it never came or came only in the last
+    draw: the direction of EXIT_PLACE_AVERAGE is borrowed, at its real exit place if it has one;
   - an average that comes to nought: **[O]** the first launch is one radian clockwise from straight right (e1582).
     This comes last, after any borrowing.
-- **LCH-8 [B]** ANY's directions are kept once for each game, target, seed, simulation and particle, and shared by all
-  its settings, so that these are compared on the same launches. (e1582)
+- **LCH-8 [B]** So, at one target and setting, the seven starts, directions and paths are worked out ONCE. All 50,000
+  repeats fly the same seven paths; only what catches differs.
+- **LCH-9 [O]** **IN RESERVE: ANY,** a direction by pure chance, the control for direction. It leaves the first run
+  ("ok lets do away with ANY ?", e1633). **[A]** If something looks interesting, ANY is run for those settings before
+  anyone says that the direction matters. How it works, when it is run: one of 360 directions, the middle of each
+  degree, chosen afresh for each particle of each repeat; kept once for each game, target, seed, repeat and particle,
+  and shared by all settings (e1582). If the others do no better than ANY, no gain from direction has been shown; that
+  does not prove that direction does not matter.
 
 ### The circles and the weighting
 
-- **CIR-1 [O]** Two circle types: INNER touches the sides of the box (0.5 of a box), OUTER its corners (half the
-  square root of 2, about 0.707).
-- **CIR-2 [O]** The radius is a share of that circle: 20, 60 and 100% to begin with, his 10% steps later. So six radii
-  to try, in boxes: 0.100, 0.300, 0.500 (inner) and about 0.141, 0.424, 0.707 (outer); all six are kept for the first
-  run. Each is a run of its own. They are not bands or rings inside a circle.
+- **CIR-1 [O]** Two circles: small touches the sides of the box (0.5 of a box), large its corners (half the square
+  root of 2, about 0.707). **CIRCLE** is one loop of four values, his: small_radius_unweighted, small_radius_weighted,
+  large_radius_unweighted, large_radius_weighted (e1633). In reserve for it: small_curve_weighted and
+  large_curve_weighted (open items, section 6). **[B]** The database keeps the circle and the weighting as two fields,
+  so that either can be ranked by itself.
+- **CIR-2 [O]** **RADIUS_SHARE:** the radius is a share of that circle: 20, 60 and 100% to begin with, his 10% steps
+  later. So six radii to try, in boxes: 0.100, 0.300, 0.500 (small) and about 0.141, 0.424, 0.707 (large); all six are
+  kept for the first run. Each is a run of its own. They are not bands or rings inside a circle.
 - **CIR-3 [O]** The chance is 100% at the centre and falls in a straight line to 0% at that radius: chance = 1 -
   (distance / radius), the distance being that of the path's closest point to the centre, worked out exactly. Beyond
   the radius: none.
 - **WGT-1 [O]** His weighting: a number's radius is multiplied by (times drawn / times expected) over every draw
   before the target, worked out afresh at each one. Expected: 7 x the draws counted / the numbers in the barrel. Drawn
   10% more often than expected: a circle 10% wider. The whole percentage, no cap and no softening: "it'll be bumpy at
-  the start but even out". (e1576; kept so on 1 January 2027, e1632) **[B]** So a number's radius is circle type x
-  percentage x weighting. The first two are the same for every number and every draw of a setting; the third is the
-  number's own, new at each draw. OUTER at 60%: 0.424 of a box, 0.467 for a number drawn 10% more often, 0.382 for one
+  the start but even out". (e1576; kept so on 1 January 2027, e1632) **[B]** So a number's radius is circle x share x
+  weighting. The first two are the same for every number and every draw of a setting; the third is the number's own,
+  new at each draw. The large circle at 60%: 0.424 of a box, 0.467 for a number drawn 10% more often, 0.382 for one
   drawn 10% less often.
-- **WGT-2 [O]** A switch, ON unless turned off. All settings are run with it ON and once more with it OFF (then 1),
-  then compared at once: REP-12. "If they turn out much the same, I'd keep on". (REM, 21:32 and 21:34)
+- **WGT-2 [O]** ON and OFF are in the values of CIRCLE: weighted, and unweighted (then 1). ON is what he starts from.
+  Both are run, then compared at once: REP-12. "If they turn out much the same, I'd keep on". (REM, 21:32 and 21:34)
 - **WGT-3 [B]** A number not yet drawn has a circle of nought under the weighting. Nought never catches, not even at
   its exact centre. (T17, correction 2)
 
@@ -215,8 +255,8 @@ In OWN each move goes from that number to the next draw's number at the exit pla
   the same instant go by the tie order (RNK-3), and the first that catches ends it. (T17, correction 3)
 - **FLT-5 [O]** A flight not caught within 1,000 boxes turns ONE RADIAN clockwise and is launched again from the same
   start, as often as needed; no random number is used. Captures already made stand. (REM, 21:06)
-- **FLT-6 [B]** Every launch, ANY's too, CAN reach its full 1,000 boxes. One that catches ends there, and nothing
-  beyond is recorded; one that fails has flown the whole 1,000. (T17, correction 1; T19)
+- **FLT-6 [B]** Every launch CAN reach its full 1,000 boxes. One that catches ends there, and nothing beyond is
+  recorded; one that fails has flown the whole 1,000. (T17, correction 1; T19)
 - **FLT-7 [B]** Headings are the first heading plus a whole number of radians, never added up step by step. **[P,
   D-7]** A particle not caught in 1,000 launches stops the run, which says which one. It is never awarded a number and
   never left out. This should never happen.
@@ -247,19 +287,20 @@ In OWN each move goes from that number to the next draw's number at the exit pla
 
 ### The grid
 
-- **GRD-1 [A]** 23 pairs x 6 radii = 138 settings, each with the weighting ON and OFF: 276 a game.
+- **GRD-1 [O]** 18 combinations x 4 circles x 3 radius shares = 216 settings a game: 108 weighted and 108 not. (e1633;
+  before that 276, with ANY)
 - **GRD-2 [O]** Each loop reads its values from a list that he can shorten, to one value if he likes, lengthen or make
   finer without touching code. New settings are added beside the old. The lists are kept with every run. (e1581)
 - **GRD-3 [A]** Every setting ever tried is counted.
-- **GRD-4 [A]** Beside every result, not as loops: LAST (the last draw's seven again; not the same as STARTING from
-  LAST); plain frequency so far, TOP and WORST, which is the order his weighting gives with no geometry; and blind
-  luck (section 6).
+- **GRD-4 [A]** Beside every result, not as loops: LAST (the last draw's seven again; not the same as starting from
+  LAST_DRAW); plain frequency so far, TOP and WORST, which is the order his weighting gives with no geometry; and
+  blind luck (section 6).
 
 ## 5. Requirements: what is kept, and where
 
-- **EVD-1 [O]** ALL the evidence is kept: every flight of every simulated predicted draw, ANY's too. "I had discussed
-  with claude the need to have those available in the db in full for analysis." (REM, 21:06). What a report shows
-  never limits what is kept.
+- **EVD-1 [O]** ALL the evidence is kept: every flight of every simulated predicted draw; ANY's too, whenever it is
+  run. "I had discussed with claude the need to have those available in the db in full for analysis." (REM, 21:06).
+  What a report shows never limits what is kept.
 - **EVD-2 [O]** For any flight, by plain SQL, with no other program and no random number (e1579 and the addendum to
   T15):
   - which run, source, game, target, setting, seed, simulation and particle, and its place in the launch order;
@@ -289,8 +330,8 @@ In OWN each move goes from that number to the next draw's number at the exit pla
   is his own. Missing or wrong: the experiment refuses and says what to write. Its programs live in the tree's
   `DB\PCF`.
 - **DBS-2 [A]** The flights are in one file for each game and weighting: four to begin with. **[B]** Each holds what
-  its own views need. About 11.4 GB each is reckoned from a sample, before paths and indexes; whether one fits in
-  memory under his 75% rule is for the trial to show. Everything must work on disk.
+  its own views need. About 9 GB each is reckoned from a sample, before paths and indexes (11.4 with ANY); whether one
+  fits in memory under his 75% rule is for the trial to show. Everything must work on disk.
 - **DBS-3 [P, D-3]** The results of a game, all settings, ON and OFF, are in one file of their own, which every report
   and ranking reads. So six files. The trial measures its size before we call it small.
 - **DBS-4 [B]** No view reads across two files. A draw is written whole to both or counts as not made; stopped in
@@ -341,10 +382,10 @@ a catch-up.
 - **REP-7 [B]** A group's figure is worked out from ALL its settings before any limit of display, and is an average
   for each setting, not a total. The table says how many settings, targets and seeds are behind it, how many are
   hidden, and which filters are on.
-- **REP-8 [B]** Where two groups are not made up alike (LAST has one setting in seven with ANY, MOST two in eight) the
-  table says so. To COMPARE two values, only settings alike in everything else are set against each other, and it says
-  how many pairs there were: ON against OFF, inner against outer, one start against another in the same memory, vector
-  and size.
+- **REP-8 [B]** Since ANY left, all groups of one level are made up alike. Where a shortened list or a later addition
+  changes that, the table says so. To COMPARE two values, only settings alike in everything else are set against each
+  other, and it says how many pairs there were: weighted against not, small against large, one start against another
+  with the same history, vector and size.
 - **REP-9 [O]** The setting's own answer, five seeds together, and the single seeds are two views, never mixed in one
   figure. The luckiest setting-and-seed pairs are shown, best and worst, with their whole recipes, marked as the
   luckiest of so many tried: "we are looking for the unexpected and lucky counts as unexpected !" (REM, 19:11)
@@ -382,8 +423,8 @@ a catch-up.
 | One forecast: hits | 280.0, spread 13.6 | 208.5, spread 12.4 |
 | One forecast: points | 118.9, spread 11.7 | 5.2, spread 2.8 |
 | One forecast: draws that win any division | 86.3 | 4.0 |
-| Best of 276 settings: hits that luck reaches 5 times in 100 at most | 330 | 255 |
-| The same, points | 164 | 19 |
+| Best of 216 settings: hits that luck reaches 5 times in 100 at most | 329 | 254 |
+| The same, points | 163 | 19 |
 | Points for Division 1, 2, 3 ... | 18 8 7 6 5 4 3 2 1 | 14 6 5 4 3 2 1 |
 | Divisions that cannot come | 2, 4, 7 (Powerball taken as matched) | none |
 
@@ -411,7 +452,7 @@ lucky draw; its hits say much more.
 - **JDG-6 [B]** Beyond that nothing is claimed for a chosen winner. A claim needs the whole selection made again on
   fair histories, or new draws with the list fixed first. (T15, T16 section 4, T19)
 - **JDG-7 [P, D-5]** One figure for each game is named beforehand and so not chosen by looking: the average hits of
-  the 138 settings with the weighting ON, TOP, five seeds together, over the marked 200. Those 138 stay the 138. It
+  the 108 settings with the weighting ON, TOP, five seeds together, over the marked 200. Those 108 stay the 108. It
   has no pass mark and stops nobody from looking elsewhere. It would show a small gain shared by all; it can hide one
   setting's gain, or gains and losses that cancel.
 - **JDG-8 [B]** Hits less LAST's hits are split in two: did the forecast take the right number of the last draw's
@@ -420,9 +461,9 @@ lucky draw; its hits say much more.
 - **JDG-9 [B]** "What the look could have detected" is shown on invented worlds with a pattern put in (T-4). Unless
   many such worlds are made it is called an illustration.
 
-**What the first report is read for.** Do the directions from history do better than ANY? Does the weighting change
-much? Does the size of the circle? How much does a forecast repeat the last draw, or stay the same for weeks? How
-often is a flight launched again? Only then: who leads, and is that lead more than the luckiest of so many has by
+**What the first report is read for.** Does a direction do differently from its exact opposite? Does the weighting
+change much? Does the size of the circle? How much does a forecast repeat the last draw, or stay the same for weeks?
+How often is a flight launched again? Only then: who leads, and is that lead more than the luckiest of so many has by
 luck? And for each: why?
 
 ## 8. Requirements: how it runs
@@ -443,20 +484,21 @@ luck? And for each: why?
   the trial shows the need. **[O]** He decides. (e1626)
 - **RUN-5 [A]** Nothing of the installer, the weekly job, the methods or the engine's fingerprint changes for PCF.
   **[B]** The database commands may, for DBS-6: that is the DB part, with its own approval.
-- **RUN-6 [B]** Checked before any real draw, on invented ones: the five corrections, each with a planted fault;
-  changing the target and everything after it changes nothing about its forecast; two flights written apart agree step
-  by step; the same evidence whether a draw is made alone, in a catch-up, in a long run, with one worker or ten, or
-  beside fewer settings; one stop in the middle and a new start; the worlds of T-4; and, against direct SQL, that
-  order and limits of display change no figure behind them. What is compared is the evidence, not the files' bytes,
-  times or paths.
+- **RUN-6 [B]** Checked before any real draw, on invented ones: the corrections (open items, section 4), each with a
+  planted fault; changing the target and everything after it changes nothing about its forecast; two flights written
+  apart agree step by step; the same evidence whether a draw is made alone, in a catch-up, in a long run, with one
+  worker or ten, or beside fewer settings; one stop in the middle and a new start; the worlds of T-4; and, against
+  direct SQL, that order and limits of display change no figure behind them. What is compared is the evidence, not the
+  files' bytes, times or paths.
 - **RUN-7 [A]** The local runner has no access to the experiments' folder. It may do trials on invented draws under
   `D:\DELETE_ME\` by a task file, as its rulebook allows.
 
-**How large the first run is.** 2 games x 2 weightings x 200 targets x 138 settings x 5 seeds x 10,000 simulated
-predicted draws x 7 particles = 38,640,000,000 flights for the marked 200, relaunches and later draws apart. About 46
-GB before paths and indexes; about seven hours on one cloud core, not tuned, and never timed on his PC. Afterwards
-about 3 GB a year for each file of flights that is carried on. His `D:` had 494 GB free on 31 December. All of these
-are reckoned from a trial and not measured whole: that is what step 3 is for.
+**How large the first run is.** 2 games x 200 targets x 216 settings x 5 seeds x 10,000 repeats x 7 particles =
+30,240,000,000 flights for the marked 200, relaunches and later draws apart. About 36 GB before paths and indexes;
+about five and a half hours on one cloud core, not tuned, and never timed on his PC. Both are the earlier 46 GB and
+seven hours less ANY's share of the settings. Afterwards between 2 and 3 GB a year for each file of flights that is
+carried on. His `D:` had 494 GB free on 31 December. All of these are reckoned from a trial and not measured whole:
+that is what step 3 is for.
 
 **Who does what with the results.** He runs and holds the databases, which are too large for Git, and shares what he
 wants of the reports. **[P, D-8]** The first real run's report is committed under `exchange/PCF/`, as AV's was, so
@@ -478,7 +520,7 @@ beside; the first and the last seven of each seed shown. No relaunch rule. (T12 
 
 One line each. He approves this list, not only the paper.
 
-1. The circle's steps are 20, 60 and 100% before his 10% steps; edges wrapped before bounced. As he agreed in talk.
+1. The radius shares are 20, 60 and 100% before his 10% steps; edges wrapped before bounced. As he agreed in talk.
 2. Results in a file of their own: six files. He was told four, with the results inside them (D-3).
 3. What luck gives the luckiest: by counting. Version 0.1, which he was told of, had a shortcut with invented draws;
    the reviewer showed that it can mislead, and counting is simpler and holds (D-4).
@@ -489,6 +531,10 @@ One line each. He approves this list, not only the paper.
 8. His weekly job never sets PCF off (D-6). Not said before.
 9. Points and the Powerball taken as matched, as in AV; PCF never forecasts the Powerball (D-1). Not said outright
    before.
+
+**His own changes of 1 January 2027 are no differences and need no approval again** (e1632 to e1634): ANY and the
+weighted curve in reserve; the circle and its weighting in one loop; 216 settings and not 276; the names of the loops
+and of the vectors; averages kept, direction only, the reverse kept.
 
 ## 11. The papers
 
@@ -512,7 +558,7 @@ and say so.
 | RPT: `ChatGPT_R062_PCF_Reporting_And_Parameter_Sweep_Addendum_20261231.md` | how he wants results shown |
 | `ChatGPT_R062_PCF_Windows_Acceleration_Discussion_20261231.md` | the trial; compilers. The guide for step 3 |
 | `ChatGPT_R062_SQL_Server_Express_Parked_20261231.md` | SQL Server, parked |
-| joint turns 18 (Claude), 19 (reviewer) and 20 (Claude) | this baseline, reconciled |
+| joint turns 18 (Claude), 19 (reviewer) and 20 (Claude), with its addendum | this baseline, reconciled |
 
 Trial programs and their outputs: `exchange/CLAUDE_WEB_TOOLS/pcf_r062/`, on invented draws only. They are the history
 of the talks and not the reference for the rules (section 7 of the open items says where they differ).
@@ -524,3 +570,4 @@ of the talks and not the reference for the rules (section 7 of the open items sa
 | 0.1, 1 January 2027 | first draft, from his words, entries 1563 to 1629, H-2 v168 and the papers above |
 | 0.2, 1 January 2027 | the reviewer's turn 19 answered (turn 20 says where each finding went); D-2 settled |
 | 0.2, 14:22 the same day | WGT-1, CIR-2, CIR-3 made plainer; the weighted curve defined, in reserve (e1632) |
+| 0.3, 1 January 2027, evening | his loops and names; ANY in reserve; 216 settings (e1633, e1634) |

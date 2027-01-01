@@ -1,6 +1,6 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 0.2, 1 January 2027. DRAFT, for the owner's decisions and the reviewer's second reading.** The companion of
+**Version 0.3, 1 January 2027. DRAFT, for the owner's decisions and the reviewer's second reading.** The companion of
 `PCF_BASELINE.md`, whose codes it uses. When an item is settled, it moves into the baseline with its source and stays
 here as one line under "Settled". Nothing is dropped without a word.
 
@@ -19,7 +19,7 @@ He asked for a plain one (to the reviewer, 1 January 2027). This is the only one
 | 6 | The review, with every difference in plain words | step 5 | ratifies |
 | 7a | The programs, tested in the cloud on invented draws | step 6 | his GO to build |
 | 7b | The same tried on his PC, on invented draws | 7a, read by the reviewer | his GO |
-| 7c | **The first real run:** 200 draws, 276 settings, both games | 7b passed; what is searched, fixed | his GO |
+| 7c | **The first real run:** 200 draws, 216 settings, both games | 7b passed; what is searched, fixed | his GO |
 | 7d | The report read by all three: what is unexpected or missing, and why | 7c | weighting ON or OFF; what next |
 
 **After it:** each new draw caught up; the 154 earlier Powerball draws for a short list written down first (I-7);
@@ -51,18 +51,18 @@ One list, with both AIs' views. D-2 is settled. "Yes to all" is a full answer.
 - **D-3.** His rankings mix ON and OFF, which lie in two large files, and he may delete the flights of one of them
   later. With the results apart, every report reads one file, and no result goes with the flights. The other way: the
   results inside the files of flights, as he was told on 29 December.
-- **D-4.** The report will show the best of 276 settings. A lead means nothing until we know what luck gives the BEST
+- **D-4.** The report will show the best of 216 settings. A lead means nothing until we know what luck gives the BEST
   OF THAT MANY. For one setting that can be counted exactly: 303 hits or more in 200 Powerball draws come 5 times in
-  100. For the best of 276 the chance is at most 276 times one setting's, which puts the mark at 330; in Oz Lotto 230
-  and 255. No simulation, and it holds whatever a setting has learned from the past. Checked on 10,000 fair invented
-  histories a game with cheap rules: the luckiest was called a 5-in-100 event 2.4 and 3.2 times in 100, so it is on
-  the careful side. With PCF's own forecasts, 120 histories a game: 6 and 5 times, as good as the shortcut (6 and 6).
-  **It takes the place of the shortcut of version 0.1,** which froze the forecasts and tried them on fresh draws. The
-  reviewer showed by two small examples that this can mislead where a rule learns as it goes; Claude worked both out
-  in full, and he is right. The other way: only the figure for a single setting, which says nothing about the best of
-  many.
-- **D-5.** The average hits of all 138 settings, weighting ON, TOP, over the 200. Nobody picked it by looking, and
-  luck moves it by about 3 hits, against 13 for one setting. It decides nothing and stops nobody from looking
+  100. For the best of 216 the chance is at most 216 times one setting's, which puts the mark at 329; in Oz Lotto 230
+       and 254. No simulation, and it holds whatever a setting has learned from the past. Checked on 10,000 fair
+       invented histories a game with cheap rules: the luckiest was called a 5-in-100 event 2.4 and 3.2 times in 100,
+       so it is on the careful side. With PCF's own forecasts, 120 histories a game: 6 and 5 times, as good as the
+       shortcut (6 and 6). **It takes the place of the shortcut of version 0.1,** which froze the forecasts and tried
+       them on fresh draws. The reviewer showed by two small examples that this can mislead where a rule learns as it
+       goes; Claude worked both out in full, and he is right. The other way: only the figure for a single setting,
+       which says nothing about the best of many.
+- **D-5.** The average hits of all 108 settings with the weighting ON, TOP, over the 200. Nobody picked it by looking,
+  and luck moves it by about 3 hits, against 13 for one setting. It decides nothing and stops nobody from looking
   elsewhere. The other way: none.
 - **D-6.** One command makes and catches up; another makes reports only. To be looked at again if he wishes, once he
   has lived with it. The other way: the weekly job sets it off, as with AV.
@@ -86,11 +86,12 @@ reviewer's.
   name of its own.
 - **T-3. A stop at 1,000 launches of one particle:** D-7.
 - **T-4. Invented worlds.** First fair ones. Then one named beforehand in which direction matters: at each exit place,
-  with chance 1 in 5, the next number is the first free one met ONWARD (LAST, RECENT, a middle circle), and otherwise
-  any free one. Then one in which only frequency matters: with chance 1 in 5 the next number is the most drawn one
-  still free. Strong first; weaker ones only if they teach something. A rate of detection needs many such worlds and a
-  mark set beforehand; otherwise it is an illustration. *BACK and ANY, from the same starts, are already the check
-  that it is the direction that counts; no others are made for it.*
+  with chance 1 in 5, the next number is the first free one met along the average move (LAST_DRAW, RECENT,
+  EXIT_PLACE_AVERAGE, a middle circle), and otherwise any free one. Then one in which only frequency matters: with
+  chance 1 in 5 the next number is the most drawn one still free. Strong first; weaker ones only if they teach
+  something. A rate of detection needs many such worlds and a mark set beforehand; otherwise it is an illustration.
+  *The reversed vector, from the same starts, is already the check that it is the direction that counts; no others are
+  made for it.*
 - **T-5. Groups made up unlike each other:** REP-8.
 - **T-6. The unit of progress:** RUN-3. If the lines come too fast, one for several draws.
 - **T-7. How his commands open these databases:** by the file's own name, with the commands he has. For step 2.
@@ -99,10 +100,10 @@ reviewer's.
 - **T-9. Versions.** Of what can change a forecast or a flight; apart from it, of scoring and of reports. A corrected
   scoring rule scores the saved tickets again and says so. A changed view of the flights is tried on known flights.
 - **T-10. The trial of step 3.** Section 5 of the acceleration paper, with the draft tables: both games, ON and OFF, a
-  narrow and a wide circle, a fixed direction and ANY, a slice of the whole grid, one draw added afterwards, writing,
-  reopening, one ranking and one flight told, memory, disk and heat. The corrections come BEFORE the timing, and two
-  ways of building must agree on every flight before their speed is compared. How fast is fast enough is asked of him
-  in step 2; Claude suggests the first run in one night and a week's catch-up in minutes.
+  narrow and a wide circle, a slice of the whole grid, one draw added afterwards, writing, reopening, one ranking and
+  one flight told, memory, disk and heat. The corrections come BEFORE the timing, and two ways of building must agree
+  on every flight before their speed is compared. How fast is fast enough is asked of him in step 2; Claude suggests
+  the first run in one night and a week's catch-up in minutes.
 - **T-11. WORST as a ticket:** RNK-2.
 - **T-12. PCF against LAST:** JDG-5 and JDG-8. AV's yardstick stays with AV.
 - **T-13. QA and PROD:** not yet. Neither install list names `DB\PCF` or a folder above it (looked at on 1 January),
@@ -112,8 +113,9 @@ reviewer's.
 
 From joint turn 17, section 3; all accepted. Each proof is made with the fault planted, to show that it is noticed.
 
-1. ANY's paths were cut to the shortest of the 360, so a flight could turn early and lose evidence. Now FLT-6. Proof:
-   a long path with a late catch; a full miss to 1,000 boxes.
+1. ANY's paths were cut to the shortest of the 360, so a flight could turn early and lose evidence. Now FLT-6; it
+   matters again only when ANY is run (LCH-9), but the rule holds for all. Proof: a long path with a late catch; a
+   full miss to 1,000 boxes.
 2. A circle of nought could catch at its exact centre. Now WGT-3. Proof: a number never drawn, straight ahead.
 3. Circles met at once went by their place in a list. Now FLT-4, RNK-3. Proof: a tie that the shuffled order turns
    round; a catch in the middle of a tie; three circles in a chain (T-1).
@@ -131,7 +133,7 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
 - **I-2.** How many flights are relaunched under the agreed rules? *When:* step 7. (The 4,412 of 386 million were
   timeouts at 2,000 boxes in the trial program.)
 - **I-3.** How much do ANY's results move from seed to seed when each seed makes its own directions? In the trial all
-  five shared one list. *When:* step 7. It matters: ANY is the control.
+  five shared one list. *When:* step 7. Only when ANY is run.
 - **I-4.** Speed with the corrections in; is C or Cython needed? *When:* step 3.
 - **I-5.** Exact chances in place of counts. Along one path, with what is taken known, they can be reckoned; for all
   seven together, where each depends on the ones before, they cannot so simply. *When:* after the first run, if the
@@ -150,6 +152,9 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   sharply near the edge. Less often: it falls fast, then tails off. Exactly as expected: the straight line. About half
   as strong as weighting the radius, by arithmetic; not tried. This is what the weighted "gradient" now means ("let's
   not lose (c) gradiant as an idea though"): with a straight line a steeper fall is only a smaller circle. (e1632)
+- **In reserve, his: ANY,** the random direction. The condition for bringing it in, and how it works, are in LCH-9. It
+  adds 5 combinations of start, history and vector (one with LAST_DRAW, where no history is needed, two each with
+  MOST_DRAWN and LEAST_DRAWN): 60 settings a game.
 - **For later, his:** 10% steps of the circle; a chance raised from nothing at the edge; only a part of the
   weighting's percentage; often-drawn numbers placed nearer the MIDDLE of the board, which is another thing than wider
   circles; walking backwards from a draw to its likelier launches; 5 to 10 variables in a factorial design, whole or
@@ -166,6 +171,9 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   and drawing afresh (D-4).
 
 ## 7. The trial programs: where they differ from the rules, and figures not to be quoted
+
+(Old names, in these and in every paper before 1 January 2027: ONWARD, BACK, OWN and ANY are the vectors; MEMORY is
+the history, RECENT or WHOLE; INNER and OUTER are the small and the large circle.)
 
 The trial programs in `exchange/CLAUDE_WEB_TOOLS/pcf_r062/` were written while the rules were being talked over.
 Besides the five corrections, some or all of them: turned at 2,000 boxes and not 1,000; gave a flight that was never
@@ -198,3 +206,8 @@ first report), R-058, R-057, AV-EDGE, the design note for S1, and the small left
 
 - **D-2** (the owner, 1 January 2027, relayed in turn 19): the report opens with hits first, then points; points
   first, then hits is as easy to choose and does all that the other does. Now REP-6.
+- **The weighting stays on the radius;** the weighted curve is defined and in reserve (1 January 2027, e1632).
+- **The loops, their names and values** (1 January 2027, e1633 and e1634): baseline, section 2. ANY in reserve; six
+  radii kept; 216 settings a game.
+- **The vectors** (1 January 2027, e1634): averages and not single moves; direction only, not length; the reversed one
+  stays.

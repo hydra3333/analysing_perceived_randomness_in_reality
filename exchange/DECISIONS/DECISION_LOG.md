@@ -35452,3 +35452,20 @@ vector methods are settled; until then this entry holds.
   to D-8.
 - Nothing is built and nothing was run.
 - Next numbers: EX_334 (Claude's); entry 1634; RAT-204; task T058.
+
+## 1634. PCF: THE VECTORS SETTLED; BASELINE AND OPEN ITEMS v0.3; ADDENDUM TO TURN 20 (1 January 2027)
+
+- **THE OWNER, 19:31 and 19:32:** VECTOR becomes INITIAL_VECTOR_TYPE; and "yes" to Claude's names for its values
+  (EXIT_PLACE_AVERAGE, EXIT_PLACE_AVERAGE_REVERSED, SAME_NUMBER_AVERAGE) and to the three recommendations: averages
+  and not the last one or two moves; the direction alone counts and not the length; the reversed vector stays.
+- **THE WHOLE LIST OF LOOPS WAS PUT TO HIM** (19:32 and 19:34, with what is fixed and no loop): baseline, section 2.
+  He missed the SEED at the top level (19:33 and 19:35), and rightly: his own words of 29 December were "iterating all
+  that over our chosen NIST seeds" (entry 1575), and Claude had moved it inside. It is back at the top. Each seed's own
+  prediction is kept and scored (1,080 for each game and draw), and the five together are a setting's answer (216).
+- **WRITTEN IN,** with entries 1632 and 1633: `exchange/PCF/PCF_BASELINE.md` and `exchange/PCF/PCF_OPEN_ITEMS.md` at
+  v0.3. The marks by counting for the best of 216: 329 hits in Powerball, 254 in Oz Lotto.
+- **FOR THE REVIEWER:** `exchange/Claude_R062_PCF_Baseline_Joint_Turn_20_Addendum_20270101.md`, to be read after turn
+  20, which was held back until now. It asks above all whether the first run is sound without ANY.
+- **WAITING FOR THE OWNER:** D-1 and D-3 to D-8. WAITING FOR THE REVIEWER: turn 21. Then ratification, and step 2.
+- Written on Opus at "Extra", without Fable. Nothing is built, nothing was run, no real draw was read.
+- Next numbers: EX_334 (Claude's); entry 1635; RAT-204; task T058.
