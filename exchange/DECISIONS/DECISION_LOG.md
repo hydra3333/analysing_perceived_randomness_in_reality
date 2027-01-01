@@ -35647,3 +35647,23 @@ vector methods are settled; until then this entry holds.
   after-job backup". It is part of INFRA, so changing it now would ask for INFRA's approval before the next release.
 - PCF is paused at v0.6 meanwhile; the reviewer's turn 25 (`d77b268c`) is to be read and answered.
 - Next numbers: EX_334 (Claude's); entry 1645; RAT-204; task T058.
+
+## 1645. QA COPIED FROM PROD, CLEAN; PCF RESUMED: TURN 25 MET, THE LIVING PAIR AT v0.7 (2 January 2027)
+
+- **HELPER 3 WORKS ON HIS PC** (23:01 to 23:18, 1 January): it offered the newest backup,
+  `PROD_3900X_20270101_225216_on_demand.zip`. Both pairs accepted, through draws 1598 and 1715; software and DB files
+  already in place; QA's backup first; QA's own job clean: 0 forecasts and 0 scores made, all ranking reports made
+  again, as they are when the lists are replaced. Exit code 0.
+- **THE CHECK OF ENTRY 1628 HOLDS:** QA's OV-1 scores, from the 3900X's PROD, are the i5's to the last digit:
+  0.989797861376 and 0.986955321394. The 3900X's PROD has no `BACKUP_EXCLUDE.ini` (the copy says so).
+- **THE OWNER: "resume".** The reviewer's turn 25 (`d77b268c`): a conditional pass; yes to D-5 (JDG-7) and to D-9
+  (SNG-2 to SNG-5), so both are closed; no redesign.
+- **MET IN v0.7:** the evidence contract (a flight's end is its launch and the unrolled box); B's wording; what the
+  trials do and do not show; nothing scored before TOP and WORST are both finished. The rough trial is in three parts:
+  his one fixed combination first, then the whole of A, then a taste of B if he says so.
+- **ONE RULE MADE SIMPLER THAN THE REVIEWER'S:** circles are reached at the same instant when their distances are the
+  same to a millionth of a box; then the tie order; then row and column. One order on a path, whatever circles are
+  asked for. On 13.4 million neighbours of the trial's paths it parted no true tie and joined no others
+  (`same_instant.py`).
+- Joint turn 26: `exchange/Claude_R062_PCF_Joint_Turn_26_20270102.md`. Not ratified; nothing built; no real draw read.
+- Next numbers: EX_334 (Claude's); entry 1646; RAT-204; task T058.

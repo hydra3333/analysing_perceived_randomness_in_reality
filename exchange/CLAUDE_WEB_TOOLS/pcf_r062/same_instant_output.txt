@@ -1,0 +1,4 @@
+POWERBALL: 5,476,073 neighbours on a path. Less than 1e-9 of a box apart: 16,596, the widest 0.0e+00; of these 0 are parted by rounding to 9 places and 0 by rounding to 6
+  from 1e-9 to 1e-6 apart: 0; not that near but joined by rounding to 6 places: 0; the nearest true neighbours are 1.3e-04 apart
+OZLOTTO: 7,922,350 neighbours on a path. Less than 1e-9 of a box apart: 157,891, the widest 1.1e-13; of these 0 are parted by rounding to 9 places and 0 by rounding to 6
+  from 1e-9 to 1e-6 apart: 0; not that near but joined by rounding to 6 places: 0; the nearest true neighbours are 2.0e-04 apart

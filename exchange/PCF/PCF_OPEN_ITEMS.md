@@ -1,6 +1,6 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 0.6, 1 January 2027, 22:45. DRAFT, for the reviewer's reading, and then for the owner to ratify.** The
+**Version 0.7, 2 January 2027. DRAFT, ready for the owner to ratify if the reviewer finds his turn 25 met.** The
 companion of `PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single prediction; B is R-062B, 10,000 added up.
 When an item is settled, it moves into the baseline with its source and stays here as one line under "Settled".
 Nothing is dropped without a word.
@@ -8,7 +8,7 @@ Nothing is dropped without a word.
 ## 1. The roadmap, and where we are
 
 He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **NOW: step 1, waiting for the
-reviewer's reading, and then for the owner to ratify.** A goes first; B follows on its own merits.
+reviewer's word on version 0.7, and then for the owner to ratify.** A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -33,18 +33,22 @@ compiler, and sending PCF to QA and PROD.
 
 ## 2. For the owner to decide
 
-**Nothing at the moment but to ratify,** when the reviewer has read version 0.6. D-1 to D-10 are all settled: section
+**Nothing at the moment but to ratify,** when the reviewer has read version 0.7. D-1 to D-10 are all settled: section
 9.
 
 ## 3. Points for the design
 
-Both AIs agree on these, after turns 19, 21 and 23, but for T-17 and T-18, which are new.
+Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T-17, which is Claude's answer in turn
+26.
 
-- **T-1. Circles reached "at the same instant".** Settled by both AIs: of the circles that count (nearer than their
-  radius) take the nearest one still to come; all within one part in a thousand million of a box beyond IT are asked
-  together, in the tie order; two images of one number in a fixed order of their boxes; the first catch ends it. The
-  order flown is stored. Claude's argument that two images of one number can never be met at once was wrong: a
-  Powerball drawn three times as often as expected has a circle of more than two boxes (T21).
+- **T-1. Circles reached "at the same instant".** Agreed: they go in the tie order; each image of a number is asked by
+  itself; the first catch ends it; the order flown is stored. *How to tell the same instant is now simpler (turn 26).*
+  The rule of turn 21 took the nearest circle still to come and all within a hair of it. The reviewer showed in turn
+  25 that the grouping then depends on which circles are asked for, so one stored path could not serve all. So: **the
+  distance is rounded to a millionth of a box; equal ones go by the tie order, then by the row and the column of the
+  unrolled box.** That is one fixed order, whatever circles are asked for, and a wider circle added later moves
+  nothing. Looked at on the paths of the trial, 13.4 million neighbours (`same_instant.py`): 174,487 true ties, none
+  parted by it; no other two joined by it; the nearest that were not tied lay more than 0.0001 of a box apart.
 - **T-2. From a pulse to a run of random numbers.** SHA-256 of a line of text naming the pulse, the use, the game, the
   barrel, the target and the seed, the same for A and B. The generator's raw numbers are used, not NumPy's
   conveniences, which may change with a version; generator, version and wording are kept in the recipe. The numbers
@@ -69,14 +73,23 @@ Both AIs agree on these, after turns 19, 21 and 23, but for T-17 and T-18, which
   scoring rule scores the saved tickets again and says so. A changed view of the flights is tried on known flights.
 - **T-10. The rough trial on his PC (step 3).** The owner keeps it: "nothing like a roughie test to shake the coke
   bottle on the actual PC (dev or QA) to see what happens" (e1643). What it is for: whatever comes UNEXPECTED on the
-  real machine, in time, disk, space, memory, heat, messages or anything odd. *Claude's proposal, for the reviewer and
-  then for step 2's paper:* a throwaway program on the draft tables; invented draws only; all its files in a folder of
-  its own under `D:\DELETE_ME\`, the same disk as the real databases will use; run with DEV's Python, nothing in any
-  tree touched. (1) A whole, both games, all 200 draws: some 5 minutes in the cloud, so there is no need for less. (2)
-  One new draw added. (3) Stopped in the middle and started again. (4) Opened with his database commands: one
-  prediction told, one ranking. (5) A taste of B, a few draws with ANY, to reckon its hours. It prints times, sizes
-  and memory as it goes, and a short summary for the AIs. DEV rather than QA, since QA is there to try releases. It
-  needs his GO.
+  real machine, in time, disk, space, memory, heat, messages or anything odd. To the reviewer he had spoken of one
+  fixed combination of real values; that is its first part. Both AIs propose three, each timed by itself, and the step
+  sheet says which of them his GO covers:
+  - **First, one recipe:** LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 60%, one seed; 200 invented
+    draws a game; TOP, WORST and the Powerball; one prediction told by SQL. If anything is wrong or surprising here,
+    it stops and is looked at.
+  - **Then the whole of A** on the same invented draws, some 5 minutes in the cloud; its tickets for that one recipe
+    must be the first part's. It is stopped once in the middle and started again, and one invented draw is added. That
+    costs nothing extra: the program makes each draw that is missing, and writes it whole.
+  - **Last, if he says so, a taste of B:** two or three draws a game, with and without ANY, to reckon its hours.
+
+  A throwaway program on the draft tables; invented draws only; all its files under `D:\DELETE_ME\`, the same disk as
+  the real databases will use, in a folder with a space in its name; DEV's Python; nothing in DEV or QA touched. DEV's
+  Python rather than QA's, since QA is there to try releases. It prints times, sizes (the largest while it runs, too)
+  and memory, and a short summary for the AIs; at the end it closes, renames and opens its files again, which shows at
+  once whether Windows still holds them. His own database commands do not know such a file yet (they ask for an R-052
+  or an AV one), so the trial uses plain SQL, and DBS-6 is tried at 7b.
 - **T-11. WORST as a ticket:** RNK-2.
 - **T-12. PCF against LAST:** JDG-5 and JDG-8. AV's yardstick stays with AV.
 - **T-13. QA and PROD:** not yet. Neither install list names `DB\PCF` or a folder above it (looked at on 1 January),
@@ -92,9 +105,12 @@ Both AIs agree on these, after turns 19, 21 and 23, but for T-17 and T-18, which
   (LCH-2). The other three ways stay on record: its rank as the place, each place used once; the place where it has
   come out most often; all seven places together.
 - **T-16. The Powerball's own flight** (PBL-1 to PBL-7): accepted by the reviewer in turn 21.
-- **T-17. How paths and stopping places are stored** (EVD-9). Where a flight ended must be told in a way that stays
-  true when a wider circle is added to the lists later: by the distance flown and the box, not by a running number
-  alone. New circles may need boxes that were not stored: those are added, and nothing old is moved.
+- **T-17. How paths and stopping places are stored** (EVD-9), for step 2. The place where a flight ended is its launch
+  and the unrolled row and column of the box, never a running number alone and never a distance. The order along a
+  path is that of T-1. Paths belong to one target and board, since the tie order does. Boxes that a new circle needs
+  are added, and nothing old is moved. To be tried with: two images of one number at the same instant, the first
+  missed and the second caught; a wider circle added afterwards; two targets with the same path and different tie
+  orders; an empty launch.
 - **T-18. ANY in B.** Every particle of every repeat has a path of its own, so one table of the 360 directions serves
   all starts of a board. The trial left out flights not caught within 60 boxes (100 to 200 in a million); the program
   follows each to 1,000 boxes and turns it.
@@ -133,9 +149,11 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
 - **I-4.** How long does B take with ANY whole, each repeat having its own run of random numbers? One to two hours is
   a rough reckoning. *When:* step 8.
 - **I-5.** Exact chances in place of counts. Along one path, with what is taken known, they can be reckoned; for all
-  seven together, where each depends on the ones before, they cannot so simply. For the Powerball in B they can, and
-  they would end its ties (RNK-5) without bringing in another question: they are what the counts estimate. *When:*
-  after B's first run, if he wants a WORST Powerball that means something.
+  seven together, where each depends on the ones before, they cannot so simply. For the Powerball in B they can, with
+  the turns and what is left at the stop counted in, and for ANY as the average over its headings. They are what the
+  counts estimate, so they would end most of its ties (RNK-5) without bringing in another question; not all, since a
+  catch that is certain leaves every later number at exactly nought. *When:* after B's first run, if he wants a WORST
+  Powerball that means something.
 - **I-6.** Does the BOARD matter? The same run with the numbers shuffled over the places. Does matching by exit place
   matter? The same with the exit places shuffled. *When:* whenever something needs explaining, and before any claim
   about geometry.
@@ -159,13 +177,13 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   in part (a part cannot tell every joint effect), grid or sweep; honing the loops to a smallest good set, tried on
   draws that did not choose it.
 - **For later, from the talks:** bounced edges; starting anywhere inside the box; starts from the longest absent, or
-  from an exit place's average place; geometry learned from the draws (R-050); more seeds; how a forecast settles
-  after 10, 100 and 1,000 repeats (his checkpoints; the evidence holds it); on the page, two-variable colour tables,
-  medians, spreads, and how alike the forecasts are.
+  from an exit place's average place; geometry learned from the draws (R-050); more seeds; how B's forecast settles
+  after 10, 100 and 1,000 repeats (his checkpoints: B's totals and halves do not hold it, so it must be counted while
+  B runs, or B run again); on the page, two-variable colour tables, medians, spreads, and how alike the forecasts are.
 - **Kept for B, from turns 22 and 23:** to carry some of B's repeats on until seven numbers are left, and use how late
   each number goes, as a second measure beside the counts. Claude had proposed it to end the ties of WORST; the
   reviewer showed that it measures something else (who is left when the board fills up, and not who is seldom caught),
-  and Claude agrees. Also more than one worker, C and Cython:
+  and Claude agrees. Also, should a trial show the need, more than one worker, C and Cython:
   `ChatGPT_R062_PCF_Windows_Acceleration_Discussion_20261231.md`.
 - **Set aside, kept on record:** R-063 (baseline, section 11); paths from centre to centre (HABIT, and the last two
   moves alone; R-063 has the two moves), which leave nothing to chance in small circles; curved surfaces (R-061,
@@ -190,7 +208,8 @@ particle, the same for every seed. How much that moves their figures is not know
 **The newer ones** (`single_and_aggregated.py`, `any_in_b.py`, `worst_in_a.py`, `worst_ties_in_b.py`, `a_whole.py`,
 `b_streams.py`) follow the rules of v0.4 and later, but for this, most of it from the reviewer's turn 23:
 
-- circles at the same instant are sorted by rounded distance and not by T-1;
+- circles at the same instant are sorted by distance rounded to 9 places, not 6, and two images of one number by row
+  and column; that comes to the same on all the paths looked at (`same_instant.py`);
 - in `single_and_aggregated.py` all repeats share one run of random numbers, and a taken circle uses one up when many
   fly at once; `b_streams.py` does it as SED-5 says. Its bins put the exact 100% with the last tenth, and its count of
   "certain catches" has circles already taken in it;
@@ -201,7 +220,14 @@ particle, the same for every seed. How much that moves their figures is not know
   "100%" and "0%" are rounded;
 - "by luck" beside what two seeds share means two tickets with nothing in common. Two seeds have the history and the
   board in common, so more than that is no sign of a pattern;
-- their seeds are 0 to 4 and not the five pulses, and their histories are invented: one for each game.
+- `a_whole.py` writes one new file in one go and has no way to go on after a stop; it numbers the boxes of a path as
+  they come, has no row for each launch, and its check by SQL looked at the place, number, outcome and chance, not at
+  distances or launches. Its "at most 41" and "59" launches are for a whole order of capture; for one flight it is
+  three;
+- `b_streams.py` leaves ANY out, compares labels caught and not circles, has no stop at 1,000 launches, and its time
+  is reckoned from four targets;
+- their seeds are 0 to 4 and not the five pulses, the game is not part of their random numbers' name, and their
+  histories are invented: one for each game.
 
 - "No particle is lost": wrong. A flight can be trapped; hence FLT-5.
 - "2.6, 2.3 and 1.3 usual spreads" for the luckiest: these took the settings as unrelated and an effect as large as
