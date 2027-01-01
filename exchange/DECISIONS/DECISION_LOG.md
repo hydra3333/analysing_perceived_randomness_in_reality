@@ -35626,3 +35626,24 @@ vector methods are settled; until then this entry holds.
   The block for the reviewer was given at his request. Next: the reviewer's reading, then ratification.
 - Not ratified. Nothing is built; nothing ran on his PC; the rough trial needs his GO.
 - Next numbers: EX_334 (Claude's); entry 1644; RAT-204; task T058.
+
+## 1644. HELPERS 3 AND 4 TAKE THE NEWEST BACKUP OF PROD, ON-DEMAND ONES TOO; PCF PAUSED FOR IT (1 January 2027)
+
+- **THE OWNER, 22:56:** helper 3 (QA from PROD) offered `PROD_3900X_20270101_215029_after_job.zip` and not the newer
+  `PROD_3900X_20270101_225216_on_demand.zip`. He answered N; nothing was changed.
+- **CAUSE:** Claude's limit in the BAT from the start (14 December, entry 1167): only names ending `_after_job.zip`
+  were looked for, and an on-demand backup was refused even when named. `Copy_From_Backup.bat` itself has no such
+  limit.
+- **CHANGED,** in the master copies of helpers 3 and 4 (`exchange/OWNER_SCRIPTS/`): the newest by the date and time in
+  its name, after-job or on-demand; either can be named. Backups made before an install, a copy or a retirement are
+  still never taken. No check, question or stop was added. NOT TRIED: Wine does not start in the cloud. The BAT shows
+  the backup it has chosen before its first question, and N changes nothing.
+- **THE SIZES ARE EXPLAINED** by his listing of PROD's `DB` (22:57). A job's backup is made before its databases, as
+  the manual says (section 13). So that of 21:50 lacks the two databases and AV's files of 21:57 to 22:02, some 1.55
+  GB; the on-demand one has them, and last time's as well (d1597, d1714): 1,026 MB against 734.
+- **FOR A COPY IT MAKES LITTLE DIFFERENCE:** no copy takes databases or reports. Where PROD's science and software did
+  not change between the two backups, QA gets the same from either; the larger one only takes longer to unpack.
+- **LEFT FOR THE NEXT CHANGE OF THE MANUAL:** its guide to the helpers (near the top, steps 3 and 4) says "newest
+  after-job backup". It is part of INFRA, so changing it now would ask for INFRA's approval before the next release.
+- PCF is paused at v0.6 meanwhile; the reviewer's turn 25 (`d77b268c`) is to be read and answered.
+- Next numbers: EX_334 (Claude's); entry 1645; RAT-204; task T058.

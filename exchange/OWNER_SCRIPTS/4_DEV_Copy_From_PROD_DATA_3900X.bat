@@ -1,6 +1,6 @@
 @echo off
 rem 4_DEV_Copy_From_PROD_DATA_3900X.bat - the owner's helper (decision log entry 1293): copy the DATA of PROD's newest
-rem after-job backup (or one named) into DEV. Never software: DEV's software comes from Git. DEV's results\studies
+rem backup, after-job or on-demand (or one named), into DEV. Never software: DEV's software comes from Git. DEV's results\studies
 rem (the E_68 study's reports) are left alone by the copy (manual section 11.3).
 rem Usage: 4_DEV_Copy_From_PROD_DATA_3900X.bat [<backup.zip> [<release.zip>]]  (run from anywhere)
 rem It only calls the project's existing commands, in the order the owner types them; they keep every check, backup
@@ -15,20 +15,20 @@ set "PARENT=D:\DELETE_ME"
 set "TARGET=E:\SOFTWARE-Win11\powerball\analysing_perceived_randomness_in_reality\a_p_r_i_r_DEV"
 set "BACKUPS=T:\a_p_r_i_r_backups\PROD"
 if not exist "%TARGET%\ENVIRONMENT.ini" ( echo STOPPED: "%TARGET%" has no ENVIRONMENT.ini: these helpers are for established trees only. & exit /b 2 )
-rem ---- the backup: an explicit one (first argument), or the newest correctly named PROD after-job backup ---
+rem ---- the backup: an explicit one (first argument), or the newest by the date and time in its name, after-job or on-demand ---
 set "BACKUP="
 if not "%~1"=="" (
     if not exist "%~f1" ( echo STOPPED: no such file: "%~f1" & exit /b 2 )
     set "CAND=%~nx1"
-    call :validbackup || ( echo STOPPED: not a PROD after-job backup name: "%~nx1" & exit /b 2 )
+    call :validbackup || ( echo STOPPED: not a PROD after-job or on-demand backup name: "%~nx1" & exit /b 2 )
     set "BACKUP=%~f1"
     goto :havebackup
 )
-for /f "delims=" %%F in ('dir /b /a-d /o-n "%BACKUPS%\PROD_3900X_*_after_job.zip" 2^>nul') do (
+for /f "delims=" %%F in ('dir /b /a-d /o-n "%BACKUPS%\PROD_3900X_*.zip" 2^>nul') do (
     set "CAND=%%F"
     call :validbackup && ( set "BACKUP=%BACKUPS%\%%F" & goto :havebackup )
 )
-echo STOPPED: no correctly named PROD_3900X_YYYYMMDD_HHMMSS_after_job.zip in "%BACKUPS%".
+echo STOPPED: no correctly named PROD_3900X_YYYYMMDD_HHMMSS_after_job.zip or ..._on_demand.zip in "%BACKUPS%".
 exit /b 2
 :havebackup
 shift
@@ -135,10 +135,11 @@ if defined DIGITS exit /b 1
 exit /b 0
 
 :validbackup
-rem CAND must be PROD_3900X_<8 digits>_<6 digits>_after_job.zip (40 characters); tested as data, never run.
+rem CAND must be PROD_3900X_<8 digits>_<6 digits>_after_job.zip or ..._on_demand.zip (40 characters); tested as data, never run.
+rem A backup made before an install, a copy or a retirement is never taken: it holds what was about to be replaced.
 if /i not "!CAND:~0,11!"=="PROD_3900X_" exit /b 1
 if not "!CAND:~19,1!"=="_" exit /b 1
-if /i not "!CAND:~26!"=="_after_job.zip" exit /b 1
+if /i not "!CAND:~26!"=="_after_job.zip" if /i not "!CAND:~26!"=="_on_demand.zip" exit /b 1
 set "DIGITS=!CAND:~11,8!!CAND:~20,6!"
 if not "!DIGITS:~13,1!"=="" if "!DIGITS:~14!"=="" goto :validbackup_digits
 exit /b 1
