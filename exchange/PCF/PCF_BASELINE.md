@@ -120,10 +120,11 @@ FOR GAME                                    POWERBALL, OZ_LOTTO                 
 ```
 
 **Every combination of the loops is ONE prediction** (the owner, 21:25 to 21:30, e1639). The seed is a parameter like
-the others. So for each game and target draw there are 276 settings and, with the seed, **1,380 predictions**; over
-the 200 draws 276,000 a game. In B each of the 1,380 is a forecast made from 10,000 repeats, and beside them stand the
-276 of the five seeds added up; the two kinds are both kept and scored, and never mixed in one figure. ANY with
-LAST_DRAW uses no history and stands once, hence 276 and not 288.
+the others, and stands at the top, as he first put it: "iterating all that over our chosen NIST seeds" (e1575). So for
+each game and target draw there are 276 settings and, with the seed, **1,380 predictions**; over the 200 draws 276,000
+a game. In B each of the 1,380 is a forecast made from 10,000 repeats, and beside them stand the 276 of the five seeds
+added up; the two kinds are both kept and scored, and never mixed in one figure. ANY with LAST_DRAW uses no history
+and stands once, hence 276 and not 288.
 
 The order of the loops changes no result, so the program may run them in another. **Fixed, and no loop in the first
 run:** the wrapped edge; RECENT's 25 draws and its half for every three; the weighting over every earlier draw at its
