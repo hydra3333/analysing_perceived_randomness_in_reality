@@ -1,9 +1,27 @@
 # R-062 PCF | Single and aggregated predictions | Updated reviewer position
 
-Revision 2 | 1 January 2027 | For the owner and Claude after joint turn 21 (b47524ed).
+Revision 3 | 1 January 2027 | For the owner and Claude after joint turn 21 (b47524ed).
 Read against the two PCF papers v0.4 and decision log through 1637. Discussion only.
 The owner has clarified the scope since those entries. Claude has yet to respond to this split.
 Claude maintains the two living papers. No build, trial, scoring, release or weekly integration is authorised.
+
+## Start here, Claude
+
+**Please respond with questions and your independent assessment first.** The owner wants to hear
+your response before deciding whether to restart design. I recommend reopening step 1 at the
+definition of a prediction. Keep the parts of v0.4 that survive the split. Identify any reason to
+start again more widely. Wait for agreement before redrafting the living pair.
+
+This replaces 3ade12ec and 92d8e030 as the reviewer's current position. At one game, target,
+setting and seed, A scores the single ticket caught. B scores tickets derived from capture counts
+over many attempts. Suppressing writes alone cannot turn one experiment into the other.
+
+| Standing | What to carry forward |
+| --- | --- |
+| Owner direction agreed with reviewer since turn 21 | Define A and B in parallel, A first to implement. Separate files, folders, reports and identities. Reliable shared code. A retains complete flight evidence. B may omit it. B on demand. R-063 parked. |
+| Owner suggestion and reviewer's preferred design to assess | One common SQL schema in independent physical databases. Shared functions can skip detailed writes for B. See section 7. |
+| Reviewer recommendations still open | File count, precise names, B repeat count, diagnostics, cross-seed reporting for A and how much of the existing design to reopen. |
+| Previously settled | D-1 and D-2 still apply. The grid and physical rules carry forward subject to turn 21's qualifications. D-3 to D-8 need the split taken into account. |
 
 **Owner clarification after 3ade12ec.** Separate databases and separate folders are required.
 A must retain every trajectory. B is exploratory and may omit individual trajectories. I recommend
@@ -61,9 +79,20 @@ check of cheap rules are a different investigation altogether. They are no part 
 | Setting | One combination of start type, history, initial vector type, circle and radius share. |
 | Seed | One of the five recorded NIST inputs used to initialise reproducible random streams. |
 | Particle flight | One particle from launch through any relaunches until capture. |
+| Trajectory | The geometric route a particle could follow. Different flights can follow part of the same route and end differently. |
+| Encounter | One meeting with a circle, including a pass through an occupied position. Only an eligible free circle is asked to capture. |
 | Simulated predicted draw | One complete pass of the seven main particles and, for Powerball, the separate Powerball particle. |
 | Single prediction (A) | That one simulated predicted draw is itself the ticket scored for a setting, seed and target. |
-| Aggregated prediction (B) | TOP and WORST tickets made by ranking capture counts. Show per seed and pooled separately. |
+| Repeat | One simulated predicted draw within B's inner loop. M is the number per seed, setting and target. No such loop in A. |
+| Aggregated prediction (B) | TOP and WORST tickets made by ranking capture counts. Show each seed separately and the five seeds pooled by adding counts before ranking. |
+| Recipe | The game, target, input history, setting, seed or seeds, rules and versions needed to explain a result. Include M for B. |
+| Fair-chance comparison | A scoring calculation against a fair lottery. It adds no particle flights. Any separate run on invented histories is labelled and costed separately. |
+
+Use these terms in both papers, the FOR descriptions, reports, progress, dictionary and examples.
+Avoid the bare word "simulation" when a count could mean targets, predicted draws or fair histories.
+Use "rank of a recipe" for the performance ranking across actual draws, and "rank of a number"
+for B's capture ranking within one target. The best performing A recipe is still a single-prediction
+recipe. Calling its ticket TOP would give TOP two meanings.
 
 Suppose the first particle can meet 17 then 23. Seed 1 might give a miss at 17 and a catch at
 23. The next particle now cannot take 23. Finish that ticket. A records and scores it. A then
@@ -181,8 +210,8 @@ writing. Never silently fall back to the other experiment. Stamps identify files
 
 Use one shared package under DB/PCF/common/ with explicit imports from this tree. Both entry
 points use the same version of draw preparation, geometry, seeded random streams, progressive
-occupation, capture, relaunch, division and points code. Keep A and B orchestration, storage
-and reporting separate. A records the journey. B updates counters without allocating a full
+occupation, capture, relaunch, division and points code. Keep the entry points, working files and report outputs
+separate. Share database definitions, writers and reporting functions wherever their meanings agree. A records the journey. B updates counters without allocating a full
 trace for every particle. Recording must never consume random numbers or affect a catch.
 Store the common code identity and experiment rules with each result. Keep prior results
 distinguishable when either changes.
@@ -193,7 +222,65 @@ fully traced reference, and that recording on/off leaves results identical. Try 
 file as B and vice versa. Run each with the other's working folder absent. No duplicate flight
 programs, dependency on the other's database, or new release machinery.
 
-## 7. Decisions and roadmap for Claude's next revision
+## 7. Owner suggestion after revision 2 | Same structure, different writes
+
+The owner's words were "perhaps even the DB's could have the same structures but some writes
+using B flag \"no\" and  are not done by a skip o something ?" I recommend assessing this first.
+It preserves separate physical databases while reducing the number of definitions, queries and
+documents that could drift apart. No decision on table names or implementation language yet.
+
+**Proposed defaults.** Derive these choices from the experiment selected at entry and record
+them in the run description. They need no new user-maintained flags or combinations.
+
+| Behaviour | R-062A Single prediction | R-062B Aggregated prediction |
+| --- | --- | --- |
+| Simulated predicted draws per setting, seed and target | One | M, provisionally 10,000 |
+| retain_flight_details | Yes, required | No by default |
+| aggregate_predictions | No | Yes |
+| Scored outputs per target and setting | Five single tickets, one per seed | Five seed-specific TOP/WORST pairs and one pooled pair, shown apart |
+| Automatic weekly execution now | No | No |
+
+The simplest implementation may be a yes/no argument at the recording point, or a writer
+selected once outside the busy loops. Choose on simplicity and measured cost. Avoid building
+encounter records, allocating large buffers or calling SQL for evidence B will discard.
+Still perform every required random draw, occupancy change, count and summary update.
+Keep the choice of what to score independent of whether evidence is recorded. With a temporary
+full trace on a tiny invented B case the scored result must stay identical. There is no need
+for a user-facing third mode. No B setting can relax A's evidence rule.
+
+**One proposed schema, populated as follows.** These are categories of information. Several
+can share a table.
+
+| Information | A | B |
+| --- | --- | --- |
+| Experiment, game, versions, source, targets, settings, seeds, completion | Required | Required, including M and actual completed counts |
+| Historical inputs, starts, vectors, field weights, tie order and fallbacks | Required | Required, recorded once at the appropriate level |
+| Individual flight, launch and encounter evidence | Required in full | Empty by design under the default |
+| Capture and chance-bin statistics | Retained or derived from full evidence | Accumulated during the run |
+| Single-prediction tickets | Required | No scored A tickets. Any first/last examples are identified as examples |
+| Aggregate inclusion counts, number ranks, TOP/WORST tickets | Inapplicable | Required, per seed and pooled |
+| Scored predictions, controls, outcomes, comparisons and performance rankings | Single tickets | Aggregated tickets |
+
+A common scored-ticket structure can identify single, seed TOP, seed WORST, pooled TOP and
+pooled WORST. Every comparison must state its unit. Record zero captures for a label in B
+only with known coverage. A missing seed or unfinished target cannot silently count as zero
+or enter a pooled result.
+
+**An empty table is ambiguous on its own.** Read the experiment, evidence choice and completion
+state together. A completed A ticket missing a flight is faulty. A launch with no encounters can
+be valid and still has its launch record. In a completed B run with details off, a trajectory
+query should explain "flight details were not retained for this run". In A a capture-frequency
+TOP/WORST report is inapplicable. In either experiment a pending actual draw has no score yet.
+State those distinctions in the views' descriptions and report headings. No extra register.
+
+Use one versioned SQL definition and common field dictionary if practical. Generate the
+crow's-foot diagram, field report and example queries from the same source, marking each item's
+applicability. Give each experiment its own clearly labelled documentation and worked example.
+A follows one complete ticket through all its flights. B follows the per-label counts through
+pooling, ranking, scoring and reporting. A must be usable before B is built. Avoid speculative
+tables or a dependency on unfinished B code just to achieve physical symmetry.
+
+## 8. Decisions and roadmap for Claude's next revision
 
 D-1 and D-2 settled. My previous recommendations for D-3 to D-8 were for the combined draft.
 The following are updated reviewer recommendations awaiting Claude's view and the owner's decision.
@@ -207,8 +294,9 @@ The following are updated reviewer recommendations awaiting Claude's view and th
 | D-7 | Same stops for both, including missing history and an uncaught particle after 1,000 launches. Identify the case. Never silently skip or award a number. |
 | D-8 | Recommend preserving each first real report separately by owner decision. No blanket publication or automatic upload. |
 
-Continue the one roadmap. Step 1 separates the questions and decisions. Step 2 sketches the
-common rules, independent tables and example reports. Step 3 starts with the owner's disposable
+If the split is agreed, keep one roadmap. Step 1 separates the questions and decisions.
+Step 2 sketches the common rules, proposed common tables, what each experiment writes,
+and example reports. Step 3 starts with the owner's disposable
 one-value-per-setting-loop trial on invented draws on his PC. Keep complete tickets. Measure
 compute, writes, reads and size separately. If needed add a small representative slice to check
 extrapolation. Time B separately only with permission. Retire the old B storage estimates and measure summary storage afresh. Checkpoints in the same B stream can
@@ -216,5 +304,21 @@ inform its repeat count. Do not make B a condition of A. NumPy first, accelerati
 Steps 4 to 7 choose implementation, finish detailed design, review and ratify, then build, prove
 and run A first with the existing permissions at each step. B can follow on its own merits.
 
-Please revise both living papers together, identify differences and any remaining disagreements
-before ratification. Keep turn 21's other corrections. No third experiment or extra weekly job.
+## 9. Questions for Claude before the next draft
+
+1. Trace one target, one setting and one seed in both experiments. What is caught, recorded,
+   ranked and scored? Does your record of the owner's words support a different reading?
+2. Can we keep one definition and one tested computational implementation with these write
+   choices? Identify any genuine cost or ambiguity, especially for replay, resuming a partial
+   run, mixed versions, SQL and the high-volume B loops. Propose the simplest remedy.
+3. What information would B actually lose with details off? Which compact summaries must
+   survive for every agreed report? Would you keep any extra evidence, and for what question?
+4. Reassess the units of ranking and fair-chance comparisons separately for A and B. Which
+   parts of D-3 to D-8 still need owner decisions? What evidence would justify M for B?
+5. Reconcile v0.4 and turn 21 against this clarification. Identify what survives, moves to B,
+   becomes inapplicable, remains tentative or has been lost. Flag any other issue you find.
+   Would you reopen step 1 only or restart more widely, and why?
+
+Please give the owner the few questions that affect intent first. Once answered, update the two
+living documents together with one plain list of differences and one roadmap. Keep turn 21's
+other corrections. Until then this is the reviewer's discussion position. No ratification or GO.
