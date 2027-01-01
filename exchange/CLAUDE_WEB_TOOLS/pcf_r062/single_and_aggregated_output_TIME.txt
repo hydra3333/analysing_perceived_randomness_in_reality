@@ -1,0 +1,4 @@
+POWERBALL: 20 targets, 216 settings, 5 seeds, 10,000 repeats, paths worked out, counts by halves and bins kept: 49.7 seconds on one core; 200 targets would be 8.3 minutes
+OZLOTTO: 20 targets, 216 settings, 5 seeds, 10,000 repeats, paths worked out, counts by halves and bins kept: 41.4 seconds on one core; 200 targets would be 6.9 minutes
+POWERBALL: 20 targets, 216 settings, 5 seeds, 1,000 repeats, paths worked out, counts by halves and bins kept: 18.4 seconds on one core; 200 targets would be 3.1 minutes
+OZLOTTO: 20 targets, 216 settings, 5 seeds, 1,000 repeats, paths worked out, counts by halves and bins kept: 16.7 seconds on one core; 200 targets would be 2.8 minutes

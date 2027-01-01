@@ -1613,6 +1613,16 @@ in, entries 1631 to 1636). This item keeps his words. **D-2 is settled by him (1
 January 2027, by the reviewer's relay):** "D2 as long as [points first, hit second] is an option to choose (and I will
 look at that)." **Waiting for him:** nothing now; D-3 to D-8 come back to him as joint recommendations (entry 1637).
 
+**ONE PREDICTION, AND MANY ADDED UP: TWO EXPERIMENTS (the owner, 1 January 2027, evening, entry 1638).** "my position (I
+thought) was that we have a system/approach nearly defined and we use it on a draw (including its prior draws data) once
+to perform calculations and form a single prediction of a draw (x numbers) once for each combination of the nested FOR
+parameters." And: "to me these are separate experiments which can be defined in parallel and likely share a common code
+base - separate databases etc. I would not like to run the huge compute job every week." **R-062A,** one prediction for
+each seed and setting, every flight kept: first. **R-062B,** 10,000 repeats added up, TOP and WORST: beside it, without
+single flights. Ratification is paused until you have answered the five questions of joint turn 22
+(`exchange/Claude_R062_PCF_Single_And_Aggregated_Assessment_Joint_Turn_22_20270101.md`). **R-063 is PARKED,** its record
+kept.
+
 **TO READ WHEN IT RESUMES (31 December 2026, the reviewer's papers, entry 1619):**
 `exchange/ChatGPT_R062_PCF_Windows_Acceleration_Discussion_20261231.md`, which records your agreement that the small trial
 on your PC measures both size and speed, with a GO of its own (whether any part is compiled stays open); and

@@ -35519,3 +35519,26 @@ vector methods are settled; until then this entry holds.
   joint list goes to the owner.
 - Nothing is built and nothing was run.
 - Next numbers: EX_334 (Claude's); entry 1638; RAT-204; task T058.
+
+## 1638. PCF: ONE PREDICTION (R-062A) AND MANY ADDED UP (R-062B); STEP 1 REOPENED; BOTH MEASURED (1 January 2027)
+
+- **THE OWNER, to the reviewer after turn 21** (`b47524ed`, `b670862b`, relayed 21:12): "my position (I thought) was
+  that we have a system/approach nearly defined and we use it on a draw (including its prior draws data) once to
+  perform calculations and form a single prediction of a draw (x numbers) once for each combination of the nested FOR
+  parameters." And: "to me these are separate experiments which can be defined in parallel and likely share a common
+  code base - separate databases etc. I would not like to run the huge compute job every week." So A, one prediction,
+  first; B, 10,000 repeats added up, beside it; databases, folders, commands and reports apart; R-063 PARKED. His
+  thought for the databases: "the same structures but some writes using B flag "no"".
+- **CLAUDE'S FAULT:** he had said twice today (19:24, 19:26) that the repeats "can't be right", and Claude explained
+  them instead of asking. B is his as well: the reviewer's note of 29 December has "Repeat simulations to obtain a
+  ranked distribution" under what he asked to keep.
+- **MEASURED on fair invented draws** (`exchange/CLAUDE_WEB_TOOLS/pcf_r062/single_and_aggregated.py`), one cloud core,
+  200 draws of both games: A 20 seconds and 0.4 GB with every flight kept; B about 15 minutes without single flights,
+  and 5 seconds for a new draw. The seven hours and 46 GB told him before were the price of keeping B's flights. Two
+  seeds of A share about 4 of 7; of B, 6.9 or more.
+- **JOINT TURN 22:** `exchange/Claude_R062_PCF_Single_And_Aggregated_Assessment_Joint_Turn_22_20270101.md`. Claude
+  agrees with the split; would reopen step 1 only; one program, one structure, four databases; the trial on his PC and
+  the choice of a compiler dropped; turn 21's corrections accepted, among them that RECENT too can have dead centres.
+- **RATIFICATION PAUSED.** The two living documents stay at v0.4 until he has answered the five questions of turn 22.
+- Nothing is built; nothing ran on his PC; no real draw was read.
+- Next numbers: EX_334 (Claude's); entry 1639; RAT-204; task T058.

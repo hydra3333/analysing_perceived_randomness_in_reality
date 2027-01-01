@@ -1,0 +1,12 @@
+POWERBALL: 120 settings at targets; 7,035,031 simulated predicted draws a second on one core
+       1 repeats: two seeds share 4.22 of the TOP seven; with the TOP of 200,000 repeats 4.93
+      10 repeats: two seeds share 5.70 of the TOP seven; with the TOP of 200,000 repeats 6.03
+     100 repeats: two seeds share 6.49 of the TOP seven; with the TOP of 200,000 repeats 6.62
+   1,000 repeats: two seeds share 6.86 of the TOP seven; with the TOP of 200,000 repeats 6.90
+  10,000 repeats: two seeds share 6.97 of the TOP seven; with the TOP of 200,000 repeats 6.97
+OZLOTTO: 120 settings at targets; 6,733,328 simulated predicted draws a second on one core
+       1 repeats: two seeds share 4.17 of the TOP seven; with the TOP of 200,000 repeats 4.75
+      10 repeats: two seeds share 5.62 of the TOP seven; with the TOP of 200,000 repeats 6.03
+     100 repeats: two seeds share 6.47 of the TOP seven; with the TOP of 200,000 repeats 6.59
+   1,000 repeats: two seeds share 6.79 of the TOP seven; with the TOP of 200,000 repeats 6.85
+  10,000 repeats: two seeds share 6.90 of the TOP seven; with the TOP of 200,000 repeats 6.94

@@ -1,0 +1,13 @@
+POWERBALL: 432,000 tickets, 1,728,000 flights, 3,670,096 circles met (2.1 a flight), every one stored; 231 MB; 11 seconds on one core, writing included
+  {'CAUGHT': 1728000, 'MISSED': 1662756, 'TAKEN': 279340}; last particle relaunched in 3 tickets; certain catches (chance 1): 189,184
+  main numbers, radius share 0.2: two seeds' tickets of one setting share 4.15 of 7
+  main numbers, radius share 0.6: two seeds' tickets of one setting share 3.97 of 7
+  main numbers, radius share 1.0: two seeds' tickets of one setting share 3.97 of 7
+  Powerball, radius share 0.2: two seeds' tickets of one setting share 0.58 of 1
+  Powerball, radius share 0.6: two seeds' tickets of one setting share 0.52 of 1
+  Powerball, radius share 1.0: two seeds' tickets of one setting share 0.51 of 1
+OZLOTTO: 216,000 tickets, 1,512,000 flights, 3,089,083 circles met (2.0 a flight), every one stored; 183 MB; 9 seconds on one core, writing included
+  {'CAUGHT': 1512000, 'MISSED': 1383550, 'TAKEN': 193533}; last particle relaunched in 0 tickets; certain catches (chance 1): 257,264
+  main numbers, radius share 0.2: two seeds' tickets of one setting share 4.33 of 7
+  main numbers, radius share 0.6: two seeds' tickets of one setting share 4.01 of 7
+  main numbers, radius share 1.0: two seeds' tickets of one setting share 3.93 of 7
