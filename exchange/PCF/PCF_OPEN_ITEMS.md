@@ -10,7 +10,8 @@ its source and stays here as one line under "Settled". Nothing is dropped withou
 He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **STEPS 1 AND 2 ARE DONE** (the
 owner of the sample report, 2 January 2027: "I like that report", e1657). **STEP 5, THE WHOLE DESIGN, IS WRITTEN:**
 `DESIGN/PCF_DESIGN.md` (e1658). **NOW: step 6.** The reviewer gave v0.3 a conditional pass (turn 31); v0.4 answers him
-(turn 32, e1663). He looks at it once more; then the owner ratifies. A goes first; B follows on its own merits.
+(turn 32, e1663), and he recommends that it be ratified (turn 33, e1664). **It waits for the owner.** A goes first; B
+follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -148,6 +149,23 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
     short;
   - for B, settled before it is built, since its flights are not kept: numbers never caught have their row too; the
     bins, launches and borrowed directions for each seed; how many seats the tie order filled.
+  - **For step 7a, from turn 33 (e1664),** each with a small planted case; none of them changes the design:
+    - a run stopped, and then the lists changed: the lists in force are the request (LIF-1), so "is everything there?"
+      is asked of the newest run alone, through its own last draw and the next; what an older unfinished run did make
+      is checked all the same, and the next start after that is quiet. (The reviewer would first finish the old
+      request by its old lists; that would go on making what has just been taken off a list.) The saved lists are
+      compared with what was read when they are written;
+    - `endings` and `v_met` use one and the same rule, nearer than the radius, strictly; no distance below nought;
+      `drawn_rank` ranks by the true counts, so never drawn comes after drawn once;
+    - B's first and last ticket are held to the same seven rules as any ticket, and with one repeat they are the same;
+      the small table of prizes is compared with the scoring rules; the fingerprint of the draws has the Powerballs in
+      it;
+    - the last tie among the leaders goes by the order of the loops' values, the seed last, and not by recipe number,
+      which depends on the order in which lists came; the same database built whole and in steps gives the same
+      favourites;
+    - boxes that are not there get infinity where the table is made, and no real distance is ever changed by its value
+      (9 can be one); tables from two computers are compared by what they say, without times, runs and machine;
+    - REPORT names the file it used, its game, kind, seeds and number of repeats, and refuses an unfinished one.
 - **T-20. The leaders' favourite numbers** (the owner, 2 January 2027, 12:48 and 12:50, e1656; in the sample report's
   section 7). For the next draw: how many of the 100 best on hits, and of the 100 best on points, pick each number and
   each Powerball (the 100 can be changed), the average score of those that do, all entries beside them, how often the

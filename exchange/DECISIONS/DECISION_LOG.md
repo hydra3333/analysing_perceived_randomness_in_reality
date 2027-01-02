@@ -35993,3 +35993,15 @@ vector methods are settled; until then this entry holds.
   difference. More repeats need no more memory.
 - Nothing is built; nothing ran on his PCs. NEXT: the reviewer's second look; then the owner ratifies.
 - Next numbers: EX_334 (Claude's); entry 1664; RAT-206; task T058.
+
+## 1664. PCF, STEP 6: THE REVIEWER RECOMMENDS THAT DESIGN v0.4 BE RATIFIED (2 January 2027)
+
+- **THE REVIEWER'S TURN 33** (`exchange/ChatGPT_R062_PCF_Joint_Turn_33_20270102.md`, `fef002bf`): pass, no must-fix
+  before ratification; section 2 covers the material changes he found; five notes for the build. A static review: his
+  counterexamples are deductions, and he ran nothing.
+- **CLAUDE AGREES,** and has put the notes into PCF's open items, under T-19, for step 7a. One is taken in a simpler
+  form: after a stopped run and a changed list, the lists in force are the request (LIF-1), so the old request is not
+  finished first; what it did make is still checked.
+- **IT WAITS FOR THE OWNER:** design v0.4 with its eleven differences (section 2) and the notes of turn 33. The GO for
+  step 7a is a separate one. Nothing is built.
+- Next numbers: EX_334 (Claude's); entry 1665; RAT-206; task T058.
