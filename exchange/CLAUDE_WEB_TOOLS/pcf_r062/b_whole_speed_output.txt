@@ -1,0 +1,12 @@
+POWERBALL, 10,000 repeats, 1. NumPy, as in the trial: 32.7 s a draw, of which flying 31.6 s; rows the same; checks all sound
+POWERBALL, 10,000 repeats, 2. and the bins at the end of a piece: 24.4 s a draw, of which flying 23.3 s; rows the same; checks all sound
+POWERBALL, 10,000 repeats, 3. and ANY's paths made once: 20.2 s a draw, of which flying 19.2 s; rows the same; checks all sound
+POWERBALL, 10,000 repeats, 4. and the flying in C: 9.5 s a draw, of which flying 8.5 s; rows the same; checks all sound
+OZLOTTO, 10,000 repeats, 1. NumPy, as in the trial: 27.4 s a draw, of which flying 26.6 s; rows the same; checks all sound
+OZLOTTO, 10,000 repeats, 2. and the bins at the end of a piece: 20.8 s a draw, of which flying 19.9 s; rows the same; checks all sound
+OZLOTTO, 10,000 repeats, 3. and ANY's paths made once: 19.0 s a draw, of which flying 18.0 s; rows the same; checks all sound
+OZLOTTO, 10,000 repeats, 4. and the flying in C: 9.6 s a draw, of which flying 8.7 s; rows the same; checks all sound
+BOTH GAMES, 201 draws, one worker, 1. NumPy, as in the trial: 201 minutes; a new draw of each: 60 s
+BOTH GAMES, 201 draws, one worker, 2. and the bins at the end of a piece: 151 minutes; a new draw of each: 45 s
+BOTH GAMES, 201 draws, one worker, 3. and ANY's paths made once: 131 minutes; a new draw of each: 39 s
+BOTH GAMES, 201 draws, one worker, 4. and the flying in C: 64 minutes; a new draw of each: 19 s

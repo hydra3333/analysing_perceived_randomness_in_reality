@@ -7,9 +7,10 @@ its source and stays here as one line under "Settled". Nothing is dropped withou
 
 ## 1. The roadmap, and where we are
 
-He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **STEP 1 IS DONE. NOW: step 2, the
-preview: made, in `PREVIEW/`, read by the reviewer, its report rewritten in plain English; the owner and Claude go
-through it.** A goes first; B follows on its own merits.
+He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **STEPS 1 AND 2 ARE DONE** (the
+owner of the sample report, 2 January 2027: "I like that report", e1657). **STEP 5, THE WHOLE DESIGN, IS WRITTEN:**
+`DESIGN/PCF_DESIGN.md` (e1658). **NOW: step 6,** the reviewer reads it; then the owner ratifies. A goes first; B
+follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -180,11 +181,13 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   flights, and 424,000 of the 19.9 million that went on for WORST; none needed more than three launches. *When:* 7a,
   and on his draws by the report.
 - **I-3.** How much do ANY's results move from seed to seed, each seed making its own directions? *When:* 7a.
-- **I-4.** How long does B take with ANY whole, each repeat having its own run of random numbers? One to two hours was
-  a rough reckoning; its flying, tried on five draws of each game, comes to about 75 minutes on one cloud core
-  (e1650). The first way to shorten it is the project's own worker scheme, as the tree's `ENVIRONMENT.ini` sets it
-  (`workers`, `spread`; `src/research/work_pool.py`): one draw is one task, and the main program alone writes. The
-  owner likes that plan (2 January 2027, e1651). C comes after it, if at all. *When:* step 8.
+- **I-4.** How long does B take with ANY whole, each repeat having its own run of random numbers? ALL of its work,
+  both games, 201 draws, one cloud core (`b_whole_speed.py`, e1658; the 75 minutes of e1650 were the flying alone,
+  without the bins and the tally): 201 minutes written plainly, 131 with two gains in plain Python, 64 with the flying
+  in C; the same rows each time. The project's own worker scheme, as the tree's `ENVIRONMENT.ini` sets it (`workers`,
+  `spread`; `src/research/work_pool.py`), is in the design from the start, for A and B (the owner, e1657): one draw is
+  one task, and the main program alone writes. C comes after it, if B's taste on his PC shows the need. Still to be
+  measured: his PC; and a worker's memory, one seed after another. *When:* step 8.
 - **I-5.** Exact chances in place of counts. Along one path, with what is taken known, they can be reckoned; for all
   seven together, where each depends on the ones before, they cannot so simply. For the Powerball in B they can, with
   the turns and what is left at the stop counted in, and for ANY as the average over its headings. They are what the

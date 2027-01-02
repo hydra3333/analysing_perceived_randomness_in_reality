@@ -35874,3 +35874,30 @@ vector methods are settled; until then this entry holds.
   (`CLAUDE_WEB_TOOLS/h1v154/`). Two small tools kept that had lain only in the workspace: `record_keeping/flow.py` and
   `wrap_entry.py`; and `PCF/PREVIEW/pcf_as_shown.py`.
 - Next numbers: EX_334 (Claude's); entry 1658; RAT-206; task T058.
+
+## 1658. PCF, STEP 5: THE WHOLE DESIGN WRITTEN, WITH THE WORKERS FROM THE START (2 January 2027)
+
+- **BY HIS WORDS** of 13:09 (entry 1657). `exchange/PCF/DESIGN/PCF_DESIGN.md` v0.1: sections 1 to 6 in plain words
+  (what it is; every difference from what he decided or was shown, nine, each recommended; how fast, and what can
+  make it faster; what happens when it is started; what he can change; the report), sections 7 to 15 the exact part,
+  17 the questions for the reviewer. A script holds it to the baseline: all 122 requirements have their place, and
+  none is made up. NOTHING IS BUILT; nothing ran on his PC.
+- **HIS WORKER SCHEME IS IN IT FROM THE START,** for A and B: one draw is one task, the main program alone writes, one
+  worker is the reference. Tried with A's real work (`pcf_r062/a_with_workers.py`, 40 invented draws a game): one
+  worker and two gave all 24 tables the same, row for row; 51 and 54 seconds with one, 29 and 36 with two.
+- **THE FINAL TABLES** (`DESIGN/pcf_definition.sql`, 28 tables and 15 views, documented in `PCF_DATABASE.md`) have the
+  reviewer's corrections of turn 29 in them: keys that say what they are of, who made a ticket and when, no doubles, a
+  missing score called missing, every move behind a direction by SQL, and B's counts, tallies and ties. Filled for a
+  few invented draws of A and B (`pcf_design_trial.py`): A made in three runs, with a longer list and a later draw, is
+  the same as A made at once; 116 predictions told circle by circle in order are what the run did, 68 of them flown
+  before the wider circles were added; twelve checks after each run, each with its planted fault noticed; B's first
+  run is A's TOP in all 2,760 cases of each game.
+- **B's TIME, CORRECTED.** The 75 minutes of entry 1650 were the flying alone. All of B's work, both games, 201 draws,
+  one cloud core (`b_whole_speed.py`): 201 minutes written plainly, 131 with two gains in plain Python (both in the
+  design), 64 with the flying in C; the same rows each time. With ten workers, by reckoning and not measured, 15 to 22
+  minutes without C and 7 to 11 with it. So C is recommended only if B's taste on his PC shows the need; its place is
+  ready. In A it would gain next to nothing. B's files come to about 1.1 GB for both games, not "small".
+- **A fault of Claude's own found on the way:** the view of B's counts would have taken minutes for one ticket in a
+  full database; written again, a thousandth of a second, with the same answers.
+- **NEXT:** the reviewer reads it (step 6); then the owner ratifies by the list of section 2; then his GO for 7a.
+- Next numbers: EX_334 (Claude's); entry 1659; RAT-206; task T058.

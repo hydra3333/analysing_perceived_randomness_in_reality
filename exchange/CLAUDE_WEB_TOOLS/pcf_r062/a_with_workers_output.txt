@@ -1,0 +1,8 @@
+POWERBALL, 40 draws, 1 worker: 51.3 s, 1.28 s a draw; starting 0.0 s; the main program writing 0.15 s a draw; a draw's answer 3.1 MB, 0.04 s to unpack
+  24 tables beside those of 1 worker: all the same, row for row
+POWERBALL, 40 draws, 2 workers: 29.2 s, 0.73 s a draw; starting 0.2 s; the main program writing 0.24 s a draw; a draw's answer 3.1 MB, 0.08 s to unpack
+  24 tables beside those of 1 worker: all the same, row for row
+OZLOTTO, 40 draws, 1 worker: 54.4 s, 1.36 s a draw; starting 0.0 s; the main program writing 0.15 s a draw; a draw's answer 3.2 MB, 0.05 s to unpack
+  24 tables beside those of 1 worker: all the same, row for row
+OZLOTTO, 40 draws, 2 workers: 35.7 s, 0.89 s a draw; starting 0.2 s; the main program writing 0.28 s a draw; a draw's answer 3.2 MB, 0.08 s to unpack
+  24 tables beside those of 1 worker: all the same, row for row
