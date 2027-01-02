@@ -36242,3 +36242,14 @@ vector methods are settled; until then this entry holds.
 - **NEXT:** the reviewer reads joint turns 42 and 43. DBS-6 waits for the owner's own approval. Then how he compiles
   the C file, and his GO for 7b.
 - Next numbers: EX_334 (Claude's); entry 1677; RAT-210; task T058.
+
+## 1677. HANDOVER H-1 v156 (3 January 2027)
+
+- **H-1 v156** and its introductory blurb: a new section 6ZZB for entries 1666 to 1676 (PCF's A built in four parts;
+  RAT-207 to RAT-209; the owner's preferences; what part 4 found, with the two ways to misread the report; what comes
+  next; lessons), the rest by named replacements (`CLAUDE_WEB_TOOLS/h1v156/`).
+- **THE REVIEWER'S H-2 v170** (`a3c58049`, `9e0d60d4`) is his handover in force, ratified as committed under RAT-153;
+  the continuity page now names it.
+- **NEXT:** the reviewer's reading of joint turns 42 and 43; the owner's word on DBS-6; how he compiles the C file;
+  his GO for 7b.
+- Next numbers: EX_334 (Claude's); entry 1678; RAT-210; task T058.
