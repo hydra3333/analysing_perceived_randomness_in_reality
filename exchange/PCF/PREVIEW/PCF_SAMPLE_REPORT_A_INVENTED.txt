@@ -105,6 +105,11 @@ TWO VERY SIMPLE CHOICES, TO COMPARE
    19 WORST  312 hits  13 points  6x1 7x1 8x1 9x4    LEAST_DRAWN, ALL, ANY, small_radius_weighted, 100%, seed 1: 30
    20 WORST  312 hits  12 points  6x1 7x1 8x1 9x3    MOST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 20%, seed 1: 30
 
+7. THE NUMBERS THE LEADERS PICK MOST FOR THE NEXT DRAW, 1600 (the 100 best; how many pick each)
+  the best on hits    1 (27)  10 (26)  12 (30)  13 (26)  15 (28)  24 (26)  29 (39)   Powerball 13 (13)
+  the best on points  5 (32)  13 (32)  14 (26)  17 (36)  19 (25)  23 (30)  30 (27)   Powerball 3 (15)
+  Blind tickets would give a number about 20. Such tickets, tried on the last 150 test draws, got 205 and 210 hits; blind luck averages 210.0.
+
 ======================================================================================================================
 OZ LOTTO: the 200 test draws, 1515 to 1714. Blind luck gives an entry 208.5 hits, commonly within 12 either way.
 ======================================================================================================================
@@ -194,3 +199,8 @@ TWO VERY SIMPLE CHOICES, TO COMPARE
    18 TOP    240 hits  11 points  6x2 7x7            LEAST_DRAWN, ALL, ANY, small_radius_weighted, 20%, seed 3: 19
    19 WORST  240 hits   9 points  6x4 7x1            LEAST_DRAWN, RECENT, SAME_NUMBER_AVERAGE, small_radius_unweighted, 60%, seed 1: 19
    20 WORST  240 hits   9 points  6x2 7x5            LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, small_radius_unweighted, 20%, seed 2: 19
+
+7. THE NUMBERS THE LEADERS PICK MOST FOR THE NEXT DRAW, 1717 (the 100 best; how many pick each)
+  the best on hits    1 (22)  8 (22)  16 (25)  18 (23)  26 (24)  27 (28)  30 (24)
+  the best on points  2 (27)  5 (23)  8 (23)  20 (25)  22 (23)  41 (25)  42 (24)
+  Blind tickets would give a number about 15. Such tickets, tried on the last 150 test draws, got 180 and 162 hits; blind luck averages 156.4.

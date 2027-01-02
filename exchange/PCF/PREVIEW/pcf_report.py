@@ -9,6 +9,7 @@ Run from a_p_r_i_r_DEV with PYTHONPATH=src:DB/AV:
 import json
 import sqlite3
 import sys
+from collections import Counter
 from math import comb
 from pathlib import Path
 
@@ -106,7 +107,33 @@ def facts(base: sqlite3.Connection, game: str, shown: str, size: int) -> dict:
         'flags': [one for one in starts if one[0]], 'starts': sum(one[1] for one in starts),
         'behaviour': behaviour(base, its, inside, first, last),
         'run': ask('SELECT run_source, run_last_draw, run_python, run_started, run_ended FROM run').fetchone(),
-        'megabytes': round(size / 1e6), **pairs(its, inside, drawn, hits)}
+        'megabytes': round(size / 1e6), 'favourites': favourites(inside, drawn, codes, recipes, prizes),
+        'before': [[name, number, recent, times, last_] for name, number, recent, times, last_ in ask(
+            'SELECT brl_name, nbf_number, nbf_times_recent, nbf_times, nbf_last_draw FROM number_before JOIN barrel ON brl_id = nbf_brl_id '
+            'WHERE nbf_tgt_number = ? ORDER BY brl_id, nbf_number', (targets[-1],))], **pairs(its, inside, drawn, hits)}
+
+
+def favourites(inside: np.ndarray, drawn: np.ndarray, codes: dict, recipes: list, prizes: dict, leaders: int = 100,
+               wait: int = 50) -> dict:
+    """Do the leaders' favourite numbers come up? At each marked draw after the first `wait`, take the `leaders` entries that had most hits
+    (or most points) in the marked draws before it, and play the seven main numbers their tickets for it hold most often, the lower number
+    first among equals. {'hits': the hits of those tickets in all, 'points': the same, leaders by points, 'draws': over how many}."""
+    ends, many, draws, numbers = inside.shape
+    picks, found = inside.reshape(ends * many, draws, numbers), {'draws': draws - wait, 'leaders': leaders, 'wait': wait}
+    got = np.zeros((2, ends * many, draws))
+    for end, name in enumerate(('TOP', 'WORST')):
+        for row, (recipe, *_) in enumerate(recipes[:-2]):
+            for at, code in enumerate(codes[recipe, name][:draws]):
+                right, more = divmod(CODE.index(code), 4)
+                got[:, end * many + row, at] = right, prizes[right, more][1]
+    for which, (score_, tie) in {'hits': got, 'points': got[::-1]}.items():
+        total = 0
+        for at in range(wait, draws):
+            order = np.lexsort((-tie[:, :at].sum(axis=1), -score_[:, :at].sum(axis=1)))[:leaders]
+            seven = np.argsort(-picks[order, at].sum(axis=0), kind='stable')[:7]
+            total += int(drawn[at, seven].sum())
+        found[which] = total
+    return found
 
 
 def bins(base: sqlite3.Connection, first: int, last: int) -> list:
@@ -246,6 +273,21 @@ def text(games: list) -> str:
         for place, (recipe, end, hits, points, won) in enumerate(sorted(ours, key=lambda row: (-row[2], -row[3]))[:20], 1):
             out.append(f'  {place:>3} {end:<6}{hits:>4} hits {points:>3} points  {won:<18} {recipe[0]}, {recipe[1]}, {recipe[2]}, '
                        f'{recipe[3]}, {recipe[4]}%, seed {recipe[5]}: {so_many(tail[hits])}')
+        out += ['', f"7. THE NUMBERS THE LEADERS PICK MOST FOR THE NEXT DRAW, {one['targets'][-1]} (the 100 best; how many pick each)"]
+        tickets = {(tuple(recipe), end): ticket for recipe, its in zip(one['recipes'], one['next'])
+                   for end, ticket in zip(('TOP', 'WORST'), its)}
+        for name, order in (('hits', lambda row: (-row[2], -row[3])), ('points', lambda row: (-row[3], -row[2]))):
+            its = [tickets[tuple(row[0]), row[1]].split(' + ') for row in sorted(ours, key=order)[:100]]
+            picked = Counter(int(number) for main, *_ in its for number in main.split())
+            seven = sorted(picked, key=lambda number: (-picked[number], number))[:7]
+            balls = Counter(int(ball) for _, *extra in its for ball in extra)
+            ball = min(balls, key=lambda number: (-balls[number], number)) if balls else None
+            out.append(f'  the best on {name:<7} {"  ".join(f"{number} ({picked[number]})" for number in sorted(seven))}'
+                       + (f'   Powerball {ball} ({balls[ball]})' if balls else ''))
+        luck = one['favourites']['draws'] * mean / draws
+        out.append(f'  Blind tickets would give a number about {700 / one["numbers"]:.0f}. Such tickets, tried on the last '
+                   f'{one["favourites"]["draws"]} test draws, got {one["favourites"]["hits"]} and {one["favourites"]["points"]} hits; '
+                   f'blind luck averages {luck:.1f}.')
     return '\n'.join(out) + '\n'
 
 

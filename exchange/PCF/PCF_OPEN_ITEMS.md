@@ -141,6 +141,12 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
     short;
   - for B, settled before it is built, since its flights are not kept: numbers never caught have their row too; the
     bins, launches and borrowed directions for each seed; how many seats the tie order filled.
+- **T-20. The leaders' favourite numbers** (the owner, 2 January 2027, 12:48 and 12:50, e1656; in the sample report's
+  section 7). For the next draw: how many of the 100 best on hits, and of the 100 best on points, pick each number and
+  each Powerball (the 100 can be changed), the average score of those that do, all entries beside them, how often the
+  number was drawn; and the seven most picked with the most picked Powerball as a ticket, for each of the two. With
+  it, whether such tickets would have done well at past draws, each made from the leaders of that moment alone. It is
+  one more thing that is looked at, and counts as such (JDG-4).
 
 ## 4. The corrections, and what will prove each
 

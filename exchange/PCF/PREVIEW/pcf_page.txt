@@ -117,6 +117,14 @@ its entries stand under NOT_USED, and RECENT and ALL are not made up quite alike
 <h2 id="s7">7. What do the leading entries pick for the next draw?</h2>
 <div class="say" id="say7"></div>
 <div class="scroll"><table id="next"></table></div>
+<h3>Which numbers do the leaders pick most often?</h3>
+<div class="say" id="say7b"></div>
+<div class="row"><label>Count the first <select id="leaders"></select></label>
+<span class="small">TOP or WORST, and which draws, are as chosen in section 4.</span></div>
+<div id="favourites"></div>
+<div class="row"><label>Below, put first the numbers picked most by <select id="first"></select></label></div>
+<div class="scroll"><table id="picked"></table></div>
+<div id="pickedball"></div>
 
 <h2 id="s8">8. How can I check a ticket myself?</h2>
 <div class="say" id="say8"></div>
@@ -135,15 +143,15 @@ const CHOICES = [
   ['Circle', 'how large the circles are', [['small', 'touching the sides of the number\'s box'], ['large', 'reaching its corners'], ['weighted', 'larger for a number drawn more often than expected, smaller for one drawn less'], ['unweighted', 'the same for every number']]],
   ['Radius share', 'how much of that circle is used', [['20%, 60%, 100%', 'part of its radius']]],
   ['Seed', 'which random numbers decide the catches', [['1 to 5', 'five fixed, public ones']]]];
-const $ = id => document.getElementById(id), fix = (x, n) => x.toFixed(n), many = x => x.toLocaleString('en-AU'), signed = (x, n) => (x > 0 ? '+' : '') + fix(x, n);
-const state = {game: 0, end: 'BOTH', by: 'hits', window: 'marked', second: 5, deeper: 2, order: [0, 1, 2, 3, 4, 5], open: new Set(), chosen: null};
+const $ = id => document.getElementById(id), fix = (x, n) => x.toFixed(n), many = x => x.toLocaleString('en-AU'), signed = (x, n) => (x > 0 ? '+' : '') + fix(Math.abs(x) < .5 * 10 ** -n ? 0 : x, n);
+const state = {game: 0, end: 'BOTH', by: 'hits', window: 'marked', second: 5, deeper: 2, order: [0, 1, 2, 3, 4, 5], open: new Set(), chosen: null, leaders: 100, first: 'hits'};
 let G, rows, TIPS = {}, TAILS = {};
 
 /* ---- words ---- */
 function w(key, text) { return `<dfn title="${TIPS[key]}">${text || key}</dfn>`; }
-function say(id, did, found, means, tags) {
-  const t = tags || ['What we did.', 'What we found.', 'What it means.'];
-  $(id).innerHTML = [did, found, means].map((one, i) => one ? `<p><b class="tag">${t[i]}</b> ${one}</p>` : '').join('');
+function say(id, did, found, means, tags, more) {
+  const t = tags || ['What we did.', 'What we found.', 'What it means.', 'Would it have worked?'];
+  $(id).innerHTML = [did, found, means, more].map((one, i) => one ? `<p><b class="tag">${t[i]}</b> ${one}</p>` : '').join('');
 }
 function aLot(spreads) {
   const size = Math.abs(spreads);
@@ -369,6 +377,48 @@ function nextDraw() {
     'Having led so far is no sign of doing well next. We expect these tickets to do no better than blind luck.');
 }
 
+function favourites() {
+  const its = wanted(), draw = G.targets[G.targets.length - 1], pb = G.game === 'POWERBALL';
+  const ranked = {hits: its.slice().sort((a, b) => b.hits - a.hits || b.points - a.points), points: its.slice().sort((a, b) => b.points - a.points || b.hits - a.hits)};
+  const n = Math.min(state.leaders, its.length), lead = {hits: ranked.hits.slice(0, n), points: ranked.points.slice(0, n)};
+  $('picked').innerHTML = $('pickedball').innerHTML = $('favourites').innerHTML = '';
+  if (!n) return say('say7b', 'No draws yet in this choice.');
+  const picks = (one, ball) => { const [main, extra] = (G.next[one.recipe][one.end] || '').split(' + '); return ball ? [+extra] : main.split(' ').map(Number); };
+  const averageOf = (some, what) => some.length ? some.reduce((t, one) => t + one[what], 0) / some.length : null, show = x => x === null ? '' : fix(x, 1);
+  const count = ball => {
+    const facts = G.before.filter(one => (one[0] === 'MAIN') !== ball), numbers = facts.length, each = (ball ? 1 : 7) / numbers;
+    const who = some => { const by = new Map(); some.forEach(one => picks(one, ball).forEach(x => by.has(x) ? by.get(x).push(one) : by.set(x, [one]))); return by; };
+    const hits = who(lead.hits), points = who(lead.points), all = who(its);
+    const lines = facts.map(([, number, recent, times, last]) => ({number, hits: hits.get(number) || [], points: points.get(number) || [], all: (all.get(number) || []).length, recent, times, last}));
+    const key = {hits: one => one.hits.length, points: one => one.points.length, all: one => one.all, number: one => -one.number}[state.first];
+    lines.sort((a, b) => key(b) - key(a) || b.all - a.all || a.number - b.number);
+    return {lines, each, html: `<tr><th>${ball ? 'Powerball' : 'Number'}</th><th>Picked by the ${n}<br>best on hits</th><th>their<br>average hits</th><th>Picked by the ${n}<br>best on points</th><th>their<br>average points</th>` +
+      `<th>Picked by all ${many(its.length)},<br>in each ${n}</th><th>Drawn in the<br>last 25 draws</th><th>Drawn in<br>all so far</th><th>Last drawn</th></tr>` +
+      `<tr class="luckrow"><td>Blind luck</td><td>${fix(n * each, 1)}</td><td></td><td>${fix(n * each, 1)}</td><td></td><td>${fix(n * each, 1)}</td><td>${fix(25 * each, 1)}</td><td>${show(facts.reduce((t, one) => t + one[3], 0) / numbers)}</td><td></td></tr>` +
+      `<tr class="luckrow"><td>All ${n} together</td><td></td><td>${show(averageOf(lead.hits, 'hits'))}</td><td></td><td>${show(averageOf(lead.points, 'points'))}</td><td></td><td></td><td></td><td></td></tr>` +
+      lines.map(one => `<tr><td><b>${one.number}</b></td><td><b>${one.hits.length}</b></td><td>${show(averageOf(one.hits, 'hits'))}</td><td><b>${one.points.length}</b></td><td>${show(averageOf(one.points, 'points'))}</td><td>${fix(n * one.all / its.length, 1)}</td><td>${one.recent}</td><td>${one.times}</td><td>${one.last === null ? 'never' : one.last}</td></tr>`).join('')};
+  };
+  const main = count(false), ball = pb ? count(true) : null;
+  const most = (lines, by, seats) => lines.slice().sort((a, b) => b[by].length - a[by].length || a.number - b.number).slice(0, seats);
+  const told = (lines, by) => list(most(lines, by, 3).map((one, i) => `${i ? one.number : `<b>${one.number}</b>`} (${one[by].length}${i ? '' : ` of the ${n}`})`));
+  const level = (lines, by, seats) => {                            /* who else was picked as often as the last one seated */
+    const last = most(lines, by, seats)[seats - 1], in_ = new Set(most(lines, by, seats)), out = lines.filter(one => !in_.has(one) && one[by].length === last[by].length).map(one => one.number).sort((a, b) => a - b);
+    return out.length ? `${list(out)} as often as ${last.number}` : '';
+  };
+  const row = by => [`the ${n} best on ${by}`, `<b>${most(main.lines, by, 7).map(one => one.number).sort((a, b) => a - b).join(' ')}</b>`, ...(pb ? [`<b>${most(ball.lines, by, 1)[0].number}</b>`] : []),
+    [level(main.lines, by, 7), pb ? level(ball.lines, by, 1).replace(/(.+)/, 'Powerball $1') : ''].filter(x => x).join('; ')];
+  $('favourites').innerHTML = table(['The favourites of', 'Main numbers', ...(pb ? ['Powerball'] : []), 'Left out by a tie'], [row('hits'), row('points')], pb ? [0, 1, 3] : [0, 1, 2]);
+  $('picked').innerHTML = main.html;
+  $('pickedball').innerHTML = ball ? '<h3>The same for the Powerball</h3><div class="scroll"><table>' + ball.html + '</table></div>' : '';
+  const F = G.favourites, luck = F.draws * mean(G.luck.hits), spread = spreadOf(G.luck.hits) * Math.sqrt(F.draws), gap = x => `<b>${x} hits</b>, ${aLot((x - luck) / spread).replace('no, ', '')}`;
+  say('say7b', `We took the ${n} ${w('entry', 'entries')} that lead by hits over ${which()}, and the ${n} that lead by points, and counted how many of them pick each number for draw ${draw}. The seven numbers they pick most${pb ? ', and the Powerball they pick most,' : ''} make a ticket of their own.`,
+    `The best on hits most often pick ${told(main.lines, 'hits')}. The best on points: ${told(main.lines, 'points')}. ${w('blind luck', 'Blind tickets')} would give every number about ${fix(n * main.each, 0)}.` +
+      (ball ? ` For the Powerball the best on hits most often pick ${told(ball.lines, 'hits')}, and the best on points ${told(ball.lines, 'points')}; blind tickets would give every one about ${fix(n * ball.each, 0)}.` : ''),
+    `<b>It shows what the leaders have in common, not what is likely to come.</b> Many of them are near relatives, alike in all but one choice or the seed, so they like the same numbers.`, null,
+    `We tried such tickets on the test draws. At each of the last ${F.draws} of them we took the ${F.leaders} leaders of that moment, TOP and WORST together, and played the seven main numbers they picked most. Blind luck averages ${fix(luck, 1)} hits. ` +
+      `The leaders by hits got ${gap(F.hits)}; the leaders by points ${gap(F.points)}.`);
+}
+
 /* ---- what does not change with the choices ---- */
 function still() {
   const gone = G.codes.slice(0, -2).reduce((s, c) => s + c.join('').split('.').length - 1, 0), m = G.marked, n = G.named, L = luckOf(m), pb = G.game === 'POWERBALL';
@@ -442,7 +492,7 @@ function draw(fresh) {
   if (fresh) gather();
   if (state.chosen && state.end !== 'BOTH' && ENDS[state.chosen[1]] !== state.end) state.chosen = null;
   if (!state.chosen) { const best = wanted().sort(better)[0]; state.chosen = best ? [best.recipe, best.end] : [0, 0]; }
-  order(); levels(); hundred(); nextDraw(); chart();
+  order(); levels(); hundred(); nextDraw(); favourites(); chart();
 }
 function choose(game) {
   G = GAMES[game]; state.game = game; state.chosen = null; state.open.clear();
@@ -461,6 +511,10 @@ $('game').innerHTML = GAMES.map((g, i) => `<option value="${i}">${g.shown}</opti
 document.querySelectorAll('.end').forEach(s => s.innerHTML = '<option value="BOTH">TOP and WORST</option><option value="TOP">TOP alone</option><option value="WORST">WORST alone</option>');
 $('second').innerHTML = [5, 1, 2, 3, 10, 99].map(n => `<option value="${n}">${n === 99 ? 'all' : n}</option>`).join('');
 $('deeper').innerHTML = [2, 1, 3, 5, 99].map(n => `<option value="${n}">${n === 99 ? 'all' : n}</option>`).join('');
+$('leaders').innerHTML = [100, 20, 50, 200, 500, 99999].map(n => `<option value="${n}">${n === 99999 ? 'all' : n}</option>`).join('');
+$('first').innerHTML = '<option value="hits">the best on hits</option><option value="points">the best on points</option><option value="all">all entries</option><option value="number">nobody: in order of number</option>';
+$('leaders').onchange = e => { state.leaders = +e.target.value; favourites(); };
+$('first').onchange = e => { state.first = e.target.value; favourites(); };
 $('game').onchange = e => choose(+e.target.value);
 for (const what of ['end', 'by', 'window']) document.querySelectorAll('.' + what).forEach(s => s.onchange = e => { state[what] = e.target.value; state.open.clear(); settle(); draw(what === 'window'); });
 $('second').onchange = e => { state.second = +e.target.value; levels(); };

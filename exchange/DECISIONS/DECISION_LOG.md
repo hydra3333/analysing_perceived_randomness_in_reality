@@ -35841,3 +35841,22 @@ vector methods are settled; until then this entry holds.
   down here before any real run of PCF, so it can later be looked at as a question named beforehand: section 5 of the
   report sets it against EXIT_PLACE_AVERAGE and against ANY, all else alike.
 - Next numbers: EX_334 (Claude's); entry 1656; RAT-206; task T058.
+
+## 1656. PCF: ADDED TO SECTION 7 BY THE OWNER: THE LEADERS' FAVOURITE NUMBERS, AND THEIR TICKET (2 January 2027)
+
+- **HIS WORDS,** reading section 7 of the sample report, 12:48: "number 5 seems to show up a lot in predictions. do we
+  have a section showing the top (number of times predicted, highest average, showing both and any other stat field
+  you think appropriate) numbers (and powerball) predicted for the next draw using the top 100 (configurable) current
+  best hits methods (and also for top 100 best points methods) ?" 12:50: "so it will also show a prediction having the
+  best of 100 predicted numbers ?"
+- **MADE,** in the page and in short in the text: for each number and Powerball how many of the 100 best on hits and
+  of the 100 best on points pick it, with their average hits or points; all entries; blind luck; drawn in the last 25
+  draws, in all, and last; 20, 50, 100, 200, 500 or all leaders. And the two tickets made of the favourites, with any
+  tie told. T-20 of PCF's open items.
+- **ADDED BY CLAUDE,** because the question follows at once: would such tickets have worked? At each of the last 150
+  test draws the seven favourites of the 100 leaders OF THAT MOMENT are played. In the sample, on invented draws:
+  Powerball 205 and 210 hits where luck averages 210.0; Oz Lotto 180 and 162 where it averages 156.4. Checked on 200
+  fresh fair histories a game (`PCF/PREVIEW/pcf_favourites_fair.py`): the averages are blind luck's to within 1.6
+  hits, and the spreads are one ticket's, so nothing of a draw leaks into the choice made for it.
+- Nothing is built; nothing ran on his PC.
+- Next numbers: EX_334 (Claude's); entry 1657; RAT-206; task T058.

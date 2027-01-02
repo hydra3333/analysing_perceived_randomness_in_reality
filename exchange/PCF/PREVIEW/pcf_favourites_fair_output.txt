@@ -1,0 +1,4 @@
+POWERBALL, leaders by hits, 200 fresh histories: average 209.8, spread 11.7; blind luck 210.0, spread 11.8; the gap of the averages, in its own spreads: -0.3
+POWERBALL, leaders by points, 200 fresh histories: average 208.8, spread 12.2; blind luck 210.0, spread 11.8; the gap of the averages, in its own spreads: -1.4
+OZLOTTO, leaders by hits, 200 fresh histories: average 154.8, spread 10.9; blind luck 156.4, spread 10.8; the gap of the averages, in its own spreads: -2.1
+OZLOTTO, leaders by points, 200 fresh histories: average 156.8, spread 10.8; blind luck 156.4, spread 10.8; the gap of the averages, in its own spreads: +0.6
