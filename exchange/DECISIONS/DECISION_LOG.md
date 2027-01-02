@@ -36144,3 +36144,16 @@ vector methods are settled; until then this entry holds.
   worlds (T-4), one reading of a results database made from the accepted results, and, with the owner's own approval,
   the small change by which his database commands open PCF's files (DBS-6).
 - Next numbers: EX_334 (Claude's); entry 1673; RAT-208; task T058.
+
+## 1673. PCF: A AND B WORK IN THE SAME WAY, THE WORKERS TOO (2 January 2027)
+
+- **THE OWNER,** 21:16, on the question kept for B (one new draw keeps only one worker busy, entry 1671): "not
+  forgetting I prefer a common code base with common operating ... if one does something then perhaps the other should
+  do the same."
+- **HOW IT IS TAKEN:** should the work of a draw ever be divided among workers for B, it is divided in the same way
+  for A, in the code that both use. It is a preference for when B is looked at, and nothing is changed now: today both
+  are to work alike, one draw of one game being one worker's task. It stands beside the question in the open items,
+  T-10, with the small thing to look at first: the new draws of both games in one list.
+- **STILL WITH THE OWNER:** D-11, what "the same" means between two computers; needed before 7b.
+- **NEXT:** the reviewer's reading of turns 39 and 40; part 4.
+- Next numbers: EX_334 (Claude's); entry 1674; RAT-208; task T058.

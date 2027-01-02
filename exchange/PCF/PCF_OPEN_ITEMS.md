@@ -109,7 +109,12 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
     keep for B** (the owner's, by way of the reviewer, 2 January 2027, 19:45, e1671): one draw is one worker's task,
     so a week's one new draw of a game keeps one worker busy, also where ENVIRONMENT.ini allows ten. In the cloud a
     new draw of B took about 15 seconds. Measure it first; if it is quick enough, the simpler way stays. If not, a
-    seed or a batch of repeats could be a task, since each begins at its own row of random numbers.
+    seed or a batch of repeats could be a task, since each begins at its own row of random numbers. **Whatever is
+    done, A and B work in the same way** (the owner, 2 January 2027, 21:16, e1673): "not forgetting I prefer a common
+    code base with common operating ... if one does something then perhaps the other should do the same." So the work
+    is not divided in one way for B and in another for A: there is one way of dividing it, in the code that both use.
+    To look at first, since it is small and serves both alike: the new draws of the two games in one list of tasks,
+    and not one game after the other.
   - **How the tables of two computers are compared at 7b** (turn 38): by key, as in `part2_windows_rehearsal.py`, and
     not by one sum for a table, in which two opposite errors could hide each other. The databases are too large to
     send, so the cloud leaves a small file in Git: for each draw and table a fingerprint of all that is no real
