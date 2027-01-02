@@ -2115,3 +2115,21 @@ is and how to use it". The folders: on the 3900X `D:\a_p_r_i_r\EXPERIMENT_DB\DEV
     experiment_db_root = D:\a_p_r_i_r\EXPERIMENT_DB\DEV
 
 Status: OPEN only for the two settings; the rollout is complete.
+
+## R-065  Old reports in ZIPs, which Windows 11 opens like folders (his thought, 2 January 2027)
+
+His words, 11:29: "WIn11 File Explorer treats a zip file as a compressed folder where I can see and access the files
+without unzipping. We may be able to exploit that fact somehow on non-DB type files."
+
+**Where it would pay:** every draw's reports in `results\research\<GAME>\reports`. Measured in DEV on 29 November
+2026: 10,487 small files, 579 MB for both games, which compress to about 100 MB; there are more methods now. One ZIP
+for, say, 50 draws would leave a few dozen files; the latest draw's reports stay open as now.
+**What to weigh:** what opens out of a ZIP is a copy to read, and changes to it are not kept; a page that needs a
+second file beside it does not find it; `Run_Reports.bat`, which takes away and makes again what is out of date, and
+the backup's exclusions would have to know the ZIPs. That is shared reporting code, so the effect on every method is
+looked at first, and he decides. **Not for** databases, nor for anything in Git: Git compresses already, and neither
+he nor the reviewer could compare or read a zipped file there.
+**Already so today:** every backup and release is a ZIP, so a report in a backup can be opened without a restore.
+**When:** with the next change of the reports, together with R-053. PCF's own reports: PCF open items, section 6.
+
+Status: OPEN, a thought to weigh; nothing decided.

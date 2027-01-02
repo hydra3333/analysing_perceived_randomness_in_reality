@@ -148,8 +148,11 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   flights, and 424,000 of the 19.9 million that went on for WORST; none needed more than three launches. *When:* 7a,
   and on his draws by the report.
 - **I-3.** How much do ANY's results move from seed to seed, each seed making its own directions? *When:* 7a.
-- **I-4.** How long does B take with ANY whole, each repeat having its own run of random numbers? One to two hours is
-  a rough reckoning. *When:* step 8.
+- **I-4.** How long does B take with ANY whole, each repeat having its own run of random numbers? One to two hours was
+  a rough reckoning; its flying, tried on five draws of each game, comes to about 75 minutes on one cloud core
+  (e1650). The first way to shorten it is the project's own worker scheme, as the tree's `ENVIRONMENT.ini` sets it
+  (`workers`, `spread`; `src/research/work_pool.py`): one draw is one task, and the main program alone writes. The
+  owner likes that plan (2 January 2027, e1651). C comes after it, if at all. *When:* step 8.
 - **I-5.** Exact chances in place of counts. Along one path, with what is taken known, they can be reckoned; for all
   seven together, where each depends on the ones before, they cannot so simply. For the Powerball in B they can, with
   the turns and what is left at the stop counted in, and for ANY as the average over its headings. They are what the
@@ -178,6 +181,9 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   circles; walking backwards from a draw to its likelier launches; 5 to 10 variables in a factorial design, whole or
   in part (a part cannot tell every joint effect), grid or sweep; honing the loops to a smallest good set, tried on
   draws that did not choose it.
+- **Files in ZIPs (the owner's thought, 2 January 2027, e1651):** Windows 11 opens a ZIP as a folder, so files other
+  than databases can lie in one and still be looked at. For PCF: the latest report lies open, and each older one in a
+  ZIP of its own. To be weighed at step 5. For the project's other reports: reminder R-065.
 - **For later, from the talks:** bounced edges; starting anywhere inside the box; starts from the longest absent, or
   from an exit place's average place; geometry learned from the draws (R-050); more seeds; how B's forecast settles
   after 10, 100 and 1,000 repeats (his checkpoints: B's totals and halves do not hold it, so it must be counted while

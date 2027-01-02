@@ -35770,3 +35770,14 @@ vector methods are settled; until then this entry holds.
   numbers alone, so a faster one can take its place and be compared; several workers before C; neither before A works.
 - Nothing is built; nothing ran on his PC.
 - Next numbers: EX_334 (Claude's); entry 1651; RAT-205; task T058.
+
+## 1651. THE OWNER: WORKERS BEFORE C FOR PCF'S B; AND A THOUGHT, FILES IN ZIPS (R-065) (2 January 2027)
+
+- **11:29,** to the advice to share B's draws among the cores before trying C: "seems like a good plan and we have a
+  scheme for that (with config options) already, anyway lets see what you two can come up with." Claude looked: the
+  scheme (`src/research/work_pool.py`; `workers` and `spread` in `ENVIRONMENT.ini`) fits B as it is, one draw a task,
+  the main program alone writing; no shared code need change for it. Noted at I-4 of PCF's open items.
+- **HIS THOUGHT:** Windows 11 shows a ZIP as a folder; "We may be able to exploit that fact somehow on non-DB type
+  files." Kept as reminder R-065, for the many small report files, and in PCF's open items, section 6, for PCF's own
+  older reports. Nothing decided.
+- Next numbers: EX_334 (Claude's); entry 1652; RAT-205; task T058.
