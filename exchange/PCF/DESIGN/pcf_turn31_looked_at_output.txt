@@ -1,0 +1,19 @@
+M4, R062A, Powerball, 3 draws; before any fault: all sound
+  the WORST ticket of a prediction not scored yet is missing: NOT NOTICED
+  a whole prediction not scored yet is missing: noticed by bins
+  the start of one particle is missing: NOT NOTICED
+  a prediction is tied to another draw's work: NOT NOTICED
+  all bins of one board and end are missing: NOT NOTICED
+  a catch is moved from one circle to another: NOT NOTICED
+  a number of WORST is not whole: NOT NOTICED
+  how many of the last draw came again is wrong: NOT NOTICED
+  a score stands at a draw that is not known: NOT NOTICED
+M4, R062B, Powerball, 2 draws; before any fault: all sound
+  a count of the first half is negative: NOT NOTICED
+  the first and last example tickets are missing: NOT NOTICED
+  the tally of the flights is missing: NOT NOTICED
+M2, a run stopped between its last draw and its checks, one ticket wrong:
+  the next start: 0 draws to make, 2,763 tickets scored, its checks: all sound; the checks of the stopped run, had they been asked: {'tickets': 1}
+M5, Powerball 1 drawn every time, large circle at 100%, weighted:
+  the largest circle: 14.1 boxes; the numbers caught that differ from the reference in 400 runs: missing boxes marked 9: 0; missing boxes marked infinity: 0
+Keys, a list that begins with seed 5 alone: the trial called it seed 1 and stopped (FOREIGN KEY constraint failed)

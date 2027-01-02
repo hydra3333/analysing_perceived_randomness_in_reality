@@ -35954,3 +35954,21 @@ vector methods are settled; until then this entry holds.
 - It was the reviewer's paper of 31 December, section 4. Kept under T-10 of PCF's open items, to be raised before step
   7b. The design's `PCF_COMPILE.bat` is a proposal until then. Nothing else changes.
 - Next numbers: EX_334 (Claude's); entry 1662; RAT-206; task T058.
+
+## 1662. PCF, STEP 6: THE REVIEWER'S TURN 31, A CONDITIONAL PASS; HIS EXAMPLES TRIED (2 January 2027)
+
+- **THE REVIEWER** read design v0.3 (`exchange/ChatGPT_R062_PCF_Joint_Turn_31_20270102.md`, `c5811909`): conditional
+  pass, seven must-fixes, wait before ratifying. He supports the whole shape: workers from the start, one flight
+  routine in C, a database for each number of repeats.
+- **TRIED BY CLAUDE** on invented draws (`PCF/DESIGN/pcf_turn31_looked_at.py` and its output). M4: of twelve records
+  taken away or changed, eleven pass the twelve checks of v0.3 unnoticed. M2: a run stopped between its last draw and
+  its checks is never checked by the next start. Keys: a list that begins with seed 5 alone makes the trial stop,
+  since it numbers seeds by arrival. M5's boxes marked 9: in the extreme history he names the largest circle is 14.1
+  boxes, and the 400 runs tried catch the same as the reference; a true fault in principle, and free to mend.
+- **CLAUDE'S ANSWER, TO BE TALKED OVER WITH THE OWNER BEFORE v0.4:** M1, M2, M4, M5, M6 and M7 taken, in their simple
+  form. Of M3 the copying forward of old tickets is not taken: the owner settled it on 10 December (entry 959): the
+  same draws always give the same forecasts, official results will not change, and "if they do then we toss prod and
+  start afresh". For him to decide: what a run does when the results database is behind the tree's results; and B's
+  taste at 7b, before B is built.
+- The design is not changed yet. Nothing is built.
+- Next numbers: EX_334 (Claude's); entry 1663; RAT-206; task T058.
