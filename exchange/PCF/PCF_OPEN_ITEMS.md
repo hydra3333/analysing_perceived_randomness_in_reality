@@ -19,12 +19,12 @@ follows on its own merits.
 | 3, 4 | (The rough trial and the page on it: left out, RAT-205; their work is in 7b and 8) | | |
 | 5 | The whole design, A and B on the same tables, the database's documents with it | step 2 | |
 | 6 | The review, with every difference in plain words | step 5 | ratifies |
-| 7a | A's programs, tested in the cloud on invented draws | step 6 | his GO to build |
+| 7a | A's programs, the one flight routine in C among them, tested in the cloud on invented draws | step 6 | his GO to build |
 | 7b | The same on his PC, invented draws: **shaking the bottle** (T-10) | 7a, read by the reviewer | his GO; watches |
 | 7c | **A's first real run:** 200 draws, 1,380 combinations, both games | 7b passed; what is searched, fixed | his GO |
 | 7d | The report read by all three: what is unexpected or missing, and why | 7c | weighting ON or OFF; what next |
 | 7e | A joins the weekly job | he has kicked its wheels | his GO |
-| 8 | B and C: a sample of B's page; the one flight routine in C, for A and B; B built; a taste on his PC (T-10), and on the i5 if it is to run there; run | A's report; his wish | his GO at each |
+| 8 | B: a sample of its page; B built, on A's flight routine; a taste on his PC (T-10), and on the i5 if it is to run there; run | A's report; his wish | his GO at each |
 
 **After it:** the 154 earlier Powerball draws for a short list written down first (I-7); finer or other values in the
 loops. None of it follows by itself. R-063 is parked.
@@ -185,9 +185,9 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   both games, 201 draws, one cloud core (e1658, e1659; the 75 minutes of e1650 were the flying alone): 201 minutes
   written plainly, 110 to 131 with two gains in plain Python, 52 with these and the one flight routine in C that
   serves A and B alike (`one_routine.py`); the same rows each time. The project's own worker scheme (`workers`,
-  `spread` in the tree's `ENVIRONMENT.ini`; `src/research/work_pool.py`) is in the design from the start. **C is taken
-  up at step 8, for both** (the owner, 2 January 2027, 14:34 and 14:43). A worker of B takes about 0.3 GB. Still to be
-  measured: his PCs. *When:* step 8.
+  `spread` in the tree's `ENVIRONMENT.ini`; `src/research/work_pool.py`) is in the design from the start. **C is in
+  for both from the first day** (the owner, 2 January 2027, 14:34, 14:43 and 14:55; e1660). A worker of B takes about
+  0.3 GB. Still to be measured: his PCs. *When:* step 8.
 - **I-10. B left to run by itself on the i5,** with two workers: the owner's leaning, "likely", 2 January 2027, 14:34
   (e1659); until he decides, RUN-5 stands: by his command alone. It would need PCF in a release (the DB part, with its
   own approval; T-13), the line `experiment_db_root` in the i5's `ENVIRONMENT.ini`, about 1.1 GB, and a try of the C

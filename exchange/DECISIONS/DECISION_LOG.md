@@ -35929,3 +35929,19 @@ vector methods are settled; until then this entry holds.
   runtimes.
 - Nothing is built; nothing ran on his PCs. NEXT: the reviewer reads the design v0.2; then the owner ratifies.
 - Next numbers: EX_334 (Claude's); entry 1660; RAT-206; task T058.
+
+## 1660. PCF: THE FLIGHT ROUTINE IN C FOR A AND B FROM THE FIRST DAY (2 January 2027)
+
+- **HE ASKED,** 14:55, of entry 1659's order (A in plain Python first, C for both at step 8): "what i means is that is
+  there any reason to keep one in python and the other not ?" There is none that lasts. The plain Python form has to
+  be written in any case, to check the C against; but nothing says that A must ever run on it, and a change of A's
+  engine after its first real results is better not needed.
+- **SO, IN THE DESIGN v0.3:** the one routine in C flies A and B from step 7a on. The Python form lies with the tests
+  and is used for nothing else. Without the C file both commands say so and stop; neither changes to another way of
+  flying by itself. The DLL is built once on his 3900X with his Visual Studio 2026 at the beginning of step 7b
+  (`PCF_COMPILE.bat`), held there to the Python reference, and kept in Git; the i5 needs no compiler and no runtime.
+- What it costs: Windows and the DLL come into play one step earlier, before A's first run. DEV needs no change for
+  it; a release will need one line for a DLL, with his approval (looked at: `infrastructure/deploy/file_form.py`, used
+  only for what an install list names).
+- Nothing is built. NEXT: the reviewer reads the design v0.3; then the owner ratifies, by its list of ten.
+- Next numbers: EX_334 (Claude's); entry 1661; RAT-206; task T058.

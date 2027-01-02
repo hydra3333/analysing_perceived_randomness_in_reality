@@ -1,10 +1,11 @@
 # PCF (R-062): the whole design, A and B
 
-**Version 0.2, 2 January 2027, for the owner and the reviewer. Step 5 of the roadmap.** (New in 0.2, after the owner's
-questions of 14:34 to 14:43: one flight routine for A and B, in C once B comes; any number of repeats; ready to run by
-itself, on the i5 too.) It says how the baseline (`../PCF_BASELINE.md`, v0.9) is to be built: both experiments on the
-same tables, with the project's worker scheme in it from the start. Nothing in it is built yet, and nothing ran on the
-owner's PC; what was tried ran in the cloud, on fair invented draws. Written on Opus, Fable not being available.
+**Version 0.3, 2 January 2027, for the owner and the reviewer. Step 5 of the roadmap.** (New in 0.2 and 0.3, after the
+owner's questions of 14:34 to 14:55: one flight routine for A and B, in C for both from the first day; any number of
+repeats; ready to run by itself, on the i5 too.) It says how the baseline (`../PCF_BASELINE.md`, v0.9) is to be built:
+both experiments on the same tables, with the project's worker scheme in it from the start. Nothing in it is built
+yet, and nothing ran on the owner's PC; what was tried ran in the cloud, on fair invented draws. Written on Opus,
+Fable not being available.
 
 **Sections 1 to 6 are for everybody, in plain words. Sections 7 to 15 are the exact part,** for the reviewer and for
 whoever writes the programs. What the owner is asked to approve is the list in section 2; the rest carries out what he
@@ -45,7 +46,7 @@ One line of plain words each, with why. Approving the design means approving thi
 | | What is different | Why |
 | --: | :-- | :-- |
 | 1 | **Several workers from the start,** for A and for B. The baseline said one worker first | you asked for it (13:09 today). With one worker no extra process is started, and every result is the same, number for number |
-| 2 | **The flying is in C once B comes,** one routine for A and B alike. It is written in plain Python first, for A, and that form stays as the reference that C is held to. The baseline had C only if a trial showed the need | you are very likely to go for C, and "keeping a common code base is a good thing of itself" (14:43 today). Tried: the same rows; B takes half the time, A about the same. B then has no slow form to fall back on: without the C file it says so and stops. A can go on in Python |
+| 2 | **The flying is in C from the first day, one routine for A and B alike.** A plain Python copy of it is kept for the tests alone, to check the C against. The baseline had plain Python first, and C only if a trial showed the need | your words of this afternoon: you are very likely to go for C, "keeping a common code base is a good thing of itself", and is there any reason to keep one in Python and the other not? There is none that lasts. Tried: the same rows; B takes half the time, A about the same |
 | 3 | **B's databases are larger than you were told:** about 1.1 GB for both games, not "small" | its circles are counted for each seed, as the reviewer asked. Its time is shorter than told: under an hour with one worker, not one to two |
 | 4 | **If an earlier draw is ever corrected, a whole new database is made beside the old one.** The baseline would have kept the old forecasts and made only the later ones again | A takes minutes, so nothing cleverer is worth having. The old file stays and still shows what was forecast in time. A corrected supplementary only scores again |
 | 5 | **"In time" and "afterwards"** take the place of "outcome absent from the source" and "retrospective" | plain words. In time means: the result was not in the database that the ticket was made from |
@@ -98,7 +99,7 @@ draw takes about half a minute on either, since one draw is one worker's task.
 | :-- | :-- | :-- |
 | The project's own workers (`workers`, `spread` in `ENVIRONMENT.ini`) | the most, for A and B | **in from the start** |
 | The two gains in plain Python | B about 35 to 45% less | **in from the start** |
-| One flight routine in C | B half the time again. A gains nothing: flying is only a quarter to a third of its work, and handing over the paths costs as much | **yes, at step 8, for both,** so that there is one code |
+| One flight routine in C | B half the time again. A gains nothing: flying is only a quarter to a third of its work, and handing over the paths costs as much | **yes, for both, from the start,** so that there is one code |
 
 **What the time could buy instead**
 
@@ -137,7 +138,7 @@ lower, and 7b and B's taste both watch for it.
 
 **It stops by itself only when:** the experiments' folder is not named in the settings; a list holds a word it does
 not know; a draw is missing; the database belongs to the other experiment or is open elsewhere; the random numbers are
-not the agreed ones; the C file is missing or does not give the known answer to a small example (B); or a particle is
+not the agreed ones; the C file is missing or does not give the known answer to a small example; or a particle is
 still not caught after 1,000 launches (never yet seen; the most needed so far, in any trial, was 9). Each time it says
 what to do.
 
@@ -226,8 +227,9 @@ Everything lies in `a_p_r_i_r_DEV\DB\PCF`, and on neither install list (T-13).
 | `PCF_A.bat` (step 8: `PCF_B.bat`) | starts `pcf_run.py` with the tree's own Python; no logic |
 | `PCF_LISTS.ini` | section 5 |
 | `pcf_rules.py` | the boards, the values of the loops, what is known before a draw, starts and directions, circles, the named random numbers, and RULES, the version of everything that can change a forecast |
-| `pcf_flight.py` | a path's boxes, piece by piece; the one flight routine, in plain Python |
-| step 8: `pcf_flight.c`, `pcf_flight.dll` | the same routine in C, for A and B, and the file built from it |
+| `pcf_flight.c`, `pcf_flight.dll` | the one flight routine, for A and B, and the file built from it |
+| `pcf_path.py`, `pcf_flight.py` | a path's boxes, piece by piece; the hand-over of the runs to the C file, and back |
+| `PCF_COMPILE.bat` | builds the DLL from its source, with the owner's Visual Studio 2026 |
 | `pcf_draw.py` | ALL the work of one draw, for a worker: in, the draws before it and what is missing; out, the rows to write |
 | `pcf_database.py`, `pcf_definition.sql`, `pcf_checks.sql` | open or begin a database, write a draw whole, score, check |
 | `pcf_source.py` | the draws out of a results database, held to be whole; invented worlds |
@@ -307,21 +309,21 @@ numbers (one) are left. The caller asks for TOP on both boards first, then for t
   goes on from the same place. So no flight is ever cut short. A run asks for more random numbers when fewer are left
   than the next piece has boxes.
 
-**It is written twice, with the same in and out:** in plain Python (`pcf_flight.py`, step 7a) and in C
-(`pcf_flight.c`, step 8). From step 8 on C does the work for A and B, and the Python form is the reference in the
-tests: both fly the same runs of A, to TOP and to WORST, and are compared flight for flight. That is the strongest
-test there is for B's flying too, since B keeps no flights. Without the C file A says so and goes on in Python, with
-the same rows in the same time; B says so and stops, for it would take dozens of times longer. Trials: `pcf_fly.c` and
-`one_routine.py`, 1,440,720 flights of A and two draws of B in each game, every row the same. B's first run was A's
-TOP in every case, 2,760 in each game, the Powerball with it.
+**The C does the work for A and for B, from step 7a on.** The same routine in plain Python, with the same in and out,
+lies with the tests (`tests\test_pcf_flight.py`) and is used for nothing else: it is the reference. Both fly the same
+runs of A, to TOP and to WORST, and are compared flight for flight. That is the strongest test there is for B's flying
+too, since B keeps no flights. Without the C file, or if it fails its small example, A and B say so and stop; they
+never change to another way of flying by themselves. Trials: `pcf_fly.c` and `one_routine.py`, 1,440,720 flights of A
+and two draws of B in each game, every row the same. B's first run was A's TOP in every case, 2,760 in each game, the
+Powerball with it.
 
 **The C file.** 64-bit, ordinary C, exact arithmetic without short cuts, and no instructions of one processor alone,
 so that the 3900X and the i5 give the same numbers. It uses no library: a trial build for Windows is 4 KB and asks for
-no runtime and no other DLL (`fly_for_windows.py`; built in the cloud, not yet loaded on Windows). Its source and the
-built file both lie in Git, with one command that builds it; its fingerprint is part of `run_program`. Before B uses
-it, it flies a small example whose answer is known. How it is built (his Visual Studio 2026 or GitHub) and how a
-release carries it is settled at step 8: the DB part takes text files and two named programs now (`file_form.py`), so
-a DLL needs a line there, with his approval.
+no runtime and no other DLL (`fly_for_windows.py`; built in the cloud, not yet loaded on Windows). `PCF_COMPILE.bat`
+builds it, once, on the 3900X at the beginning of step 7b; he keeps it in Git beside its source, and no other PC needs
+a compiler. Its fingerprint is part of `run_program`. At the start of every run it flies a small example whose answer
+is known. DEV needs no change for it. A release would: the DB part takes text files and two named programs now
+(`file_form.py`), so a DLL needs a line there, with his approval, when PCF is to go to QA and PROD.
 
 **The last digit.** Sines, cosines and divisions may differ in the 16th figure between kinds of computer. In principle
 a flight could then part from another's. Whether it ever does is looked at in step 7b: the same invented history is
@@ -419,28 +421,29 @@ items, section 4) and each line below with its fault planted:
 - every figure on the page against direct SQL, in every order and with every limit;
 - the look back at the leaders' favourites: the leaders for a draw are chosen by earlier draws alone, so changing that
   draw and all after it changes nothing of the ticket made for it;
-- the C form against the Python form, on runs of A to TOP and to WORST, flight for flight, on the 3900X and on the i5;
+- the C against the Python reference, on runs of A to TOP and to WORST, flight for flight, in the cloud, on the 3900X,
+  and on the i5 before PCF runs there;
 - B: its first run is A's TOP; 1,000 repeats are the first 1,000 of 10,000, in batches of any size; the counts against
   exact chances on the Powerball's board; the five seeds' pool is made only when all five are there.
 
 **Step 7a, A, in four parts, each pushed when it is whole and read by the reviewer.** No engine file, no installer
 file.
 
-1. The rules and the flight, with their tests.
+1. The rules, the paths and the flight in C, with the Python reference and their tests.
 2. The database, one draw's work, the workers, the command, the checks.
 3. The page, its text, the ZIP, the documents and the README.
 4. The whole in the cloud: 200 draws of both games with one worker and two; I-1 (counting on fair histories, hits and
    points), I-2, I-3; the worlds of T-4, strong first.
 
-**Then 7b, on his PC, invented draws,** as T-10 says it, with one line added: the fingerprint of all tickets against
-the cloud's. **7c, the first real run.** What is searched is fixed by then: the lists of section 5, TOP and WORST, the
-200 test draws, and the one figure of JDG-7.
+**Then 7b, on his PC, invented draws,** as T-10 says it, with two things added: first the C file is built there,
+loaded, and held to the Python reference; at the end the fingerprint of all tickets is set against the cloud's. **7c,
+the first real run.** What is searched is fixed by then: the lists of section 5, TOP and WORST, the 200 test draws,
+and the one figure of JDG-7.
 
-**Step 8, B and C,** in this order, each on his GO: a sample of B's page; the flight routine in C, held to the Python
-one on A's runs, and A goes over to it; B's program; its taste on his PC (T-10), and on the i5 if B is to run there;
-its first run. C needs no study of its own before that: what it gives and that it gives the same is tried here.
+**Step 8, B,** in this order, each on his GO: a sample of B's page; B's program, which flies with the routine that A
+has used all along; its taste on his PC (T-10), and on the i5 if B is to run there; its first run.
 
-**Not built now:** B and C (step 8); the weekly job (7e); the change to the DB commands, until he approves it; the 154
+**Not built now:** B (step 8); the weekly job (7e); the change to the DB commands, until he approves it; the 154
 earlier Powerball draws (I-7); everything in section 6 of the open items.
 
 ## 15. Every requirement, and where it is met
@@ -511,5 +514,6 @@ reckoned up to 201: A 1.28 GB for both games, B 1.07 GB.
 5. Difference 4: a whole new database after a corrected draw, and the proof of "in time" left in the old file. Is
    anything lost that matters?
 6. The checks after a run: what would pass them and still be wrong?
-7. C taken up at step 8 for both, and not before A's first run; the workers in from the start: do you agree?
+7. C for both from the first day, the Python form kept for the tests alone, and the workers in from the start: do you
+   agree?
 8. What is here that need not be? He wants it simple.
