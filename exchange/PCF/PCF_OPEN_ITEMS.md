@@ -1,6 +1,6 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 1.1, 2 January 2027, with the baseline v1.2 and the design v0.4, RATIFIED (RAT-206, e1665; RAT-207, e1669;
+**Version 1.1, 3 January 2027, with the baseline v1.2 and the design v0.4, RATIFIED (RAT-206, e1665; RAT-207, e1669;
 EVD-11, his words, RAT-209).** The companion of `PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single
 prediction; B is R-062B, 10,000 added up. When an item is settled, it moves into the baseline with its source and
 stays here as one line under "Settled". Nothing is dropped without a word.
@@ -16,8 +16,9 @@ database, the workers and the command, is built (joint turn 37, e1670); he gives
 what he found is put right (joint turn 39, e1671). Part 3, the report with its ZIP, REPORT, the documents and the
 README, is built (joint turn 40, e1672). He passes part 2, and part 3 on conditions (turn 41); what he found is put
 right, with the recipes' IDs, the lists' described parts and the look at the memory that the owner asked for (joint
-turn 42, e1675). Part 4, the whole in the cloud with the counting on fair histories and the invented worlds, is
-next.** A goes first; B follows on its own merits.
+turn 42, e1675). Part 4, the whole in the cloud with the counting on fair histories and two worlds with a pattern put
+in, is done (joint turn 43, e1676): so A is built, and he reads turns 42 and 43.** A goes first; B follows on its own
+merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -74,9 +75,12 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
   with chance 1 in 5, the next number is the first free one met along the average move (LAST_DRAW, RECENT,
   EXIT_PLACE_AVERAGE, a middle circle), and otherwise any free one; if none lies on that line, any free one too, so
   that a history always exists (T21). Then one in which only frequency matters: with chance 1 in 5 the next number is
-  the most drawn one still free. Strong first; weaker ones only if they teach something. A rate of detection needs
-  many such worlds and a mark set beforehand; otherwise it is an illustration. The reversed vector and ANY, from the
-  same starts, are already the checks that it is the direction that counts.
+  the most drawn one still free. Strong first; weaker ones only if they teach something. **Both done, strong (e1676,
+  `BUILD/part4_worlds.py`).** Direction: the recipes that look for it fill the first places, and their vector beats
+  its reverse and ANY by more than three spreads; but the figure named beforehand is ordinary against ANY. Frequency:
+  weighted circles lead by some 90 hits; but one direction beats ANY too, though direction means nothing there. A rate
+  of detection needs many such worlds and a mark set beforehand; otherwise it is an illustration. The reversed vector
+  and ANY, from the same starts, are already the checks that it is the direction that counts.
 - **T-5. Groups made up unlike each other:** REP-8.
 - **T-6. The unit of progress:** RUN-3. If the lines come too fast, one for several draws.
 - **T-7. How his commands open these databases:** by the file's own name, with the commands he has. For step 2, with
@@ -190,9 +194,9 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
     each use and board; TOP on both boards before the going on; a replay meets the same circles in the same order; the
     PCF tests have a pattern of their own (`test_pcf_*.py`), said where test coverage is reported; the directions of a
     path are kept unrounded. No second way of flying and no extra pass of checks.
-  - **For part 4, from part 2 (e1670):** `real()` reads once a results database built in the cloud from the accepted
-    results, and forecasts nothing; B's own three checks (`ranks`, `counts`, `kept`) get their planted faults again
-    with B.
+  - **For part 4, from part 2 (e1670); done (e1676):** `real()` reads once a database made in the cloud of the
+    accepted results' draws, and forecasts nothing (a whole results database is read first at 7c, since `DB_BUILD`
+    needs the stored science); B's own three checks (`ranks`, `counts`, `kept`) get their planted faults again with B.
   - **For part 3, from turn 38 (e1671); done in it (e1672):** the run is finished after the ZIP is written, and one
     that fails is tried: the next start makes it. Both games that were asked for are on the page, also when only one
     has something new. What the lists left out is said. REPORT holds a file to what its name says, as the command
@@ -230,12 +234,18 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
 
 ## 5. Checks and investigations waiting
 
-- **I-1.** Counting (D-4), once more on fair histories with the real program, hits and points, for A and later for B.
-  *When:* 7a.
+- **I-1.** Counting (D-4), once more on fair histories with the real program, hits and points. **Done for A (e1676,
+  `BUILD/part4_fair_histories.py`):** 20 histories a game give as many entries at every mark as the counting says, and
+  the mark of 5 in 100 was reached 4 times in 80. What it does not say is how they clump: of section 3's 44 averages
+  up to 24 were beyond 2 in one history, 3.6 on average; of section 5's 22 pairs up to 5, 1.3 on average; no lead
+  beyond 3.5. The report now says so. *For B:* step 8.
 - **I-2.** How many flights are launched again under the agreed rules? In the trial of A 32 of TOP's 4.1 million
-  flights, and 424,000 of the 19.9 million that went on for WORST; none needed more than three launches. *When:* 7a,
-  and on his draws by the report.
-- **I-3.** How much do ANY's results move from seed to seed, each seed making its own directions? *When:* 7a.
+  flights, and 424,000 of the 19.9 million that went on for WORST; none needed more than three launches. **With the
+  program (e1676):** 686 of TOP's 82.8 million and 10.7 of the 397 million for WORST, 2.7 in 100; five launches at the
+  most. *When:* on his draws by the report.
+- **I-3.** How much do ANY's results move from seed to seed, each seed making its own directions? **Done (e1676):**
+  TOP's hits of one setting lie 13.9 apart in Powerball and 12.6 in Oz Lotto (one usual spread), as two blind tickets
+  do; under the vectors that go by history 9.7 and 8.6.
 - **I-4.** How long does B take with ANY whole, each repeat having its own run of random numbers? ALL of its work,
   both games, 201 draws, one cloud core (e1658, e1659; the 75 minutes of e1650 were the flying alone): 201 minutes
   written plainly, 110 to 131 with two gains in plain Python, 52 with these and the one flight routine in C that
@@ -255,7 +265,8 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   Powerball that means something.
 - **I-6.** Does the BOARD matter? The same run with the numbers shuffled over the places. Does matching by exit place
   matter? The same with the exit places shuffled. *When:* whenever something needs explaining, and before any claim
-  about geometry.
+  about geometry. The frequency world of T-4 shows why: where some numbers come more often, a direction can beat ANY
+  only because it leads to where they lie.
 - **I-7.** The 154 earlier Powerball draws, for a short list written down first. *When:* after the first run, his GO.
 - **I-8.** PCF against the one lottery on the same board and settings; no like comparison exists. *When:* only if
   R-063 is taken up.

@@ -2149,3 +2149,15 @@ compresses already, and neither he nor the reviewer could compare or read a zipp
 start: PCF open items, section 6.
 
 Status: OPEN, a thought to weigh; nothing decided.
+
+## R-066  After PCF: neural nets and machine learning, and sparse matrices (his, 2 January 2027, told to the reviewer)
+
+**As the reviewer wrote it down** (his handover H-2 v170; the owner's own words to him are not in Git): after PCF the
+owner wants to explore neural nets and machine learning, in spite of the danger of fitting too closely to draws
+already seen; and working with sparse matrices, in memory and on disk, perhaps with the sparse files that Windows
+offers. The reviewer's advice: on fair histories and on planted patterns first, and to keep experiments with storage
+apart from tests of the science.
+
+**When:** after PCF, if he takes it up. Nothing is designed, and there is no GO.
+
+Status: OPEN, ideas for later.

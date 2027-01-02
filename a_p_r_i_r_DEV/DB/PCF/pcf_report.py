@@ -66,6 +66,13 @@ CODE = '0123456789ABCDEFGHIJKLMNOPQRSTUV'
 SEVEN = 7
 # A lead of so many usual spreads is ordinary, and of so many unusual; beyond that very unusual.
 ORDINARY, UNUSUAL = 2, 3
+# What luck alone did when the whole of A was made on HISTORIES invented fair histories, 20 for each game: of so many
+# results side by side, how many were more than ordinary on average, the most in one history, and the largest lead in
+# any, in usual spreads. 'levels' are the averages of section 3, each choice by itself, and 'pairs' the differences of
+# section 5. Counted on 3 January 2027 by exchange/PCF/BUILD/part4_fair_histories.py, and true only where as many
+# results stand side by side.
+HISTORIES = 40
+BY_LUCK = {'levels': (44, 3.6, 24, 3.5), 'pairs': (22, 1.3, 5, 3.5)}
 # How many entries the text shows, and how wide it is.
 IN_THE_TEXT, WIDE = 20, 118
 # The ZIP's folder, and the endings of a file that is still being written.
@@ -639,13 +646,13 @@ def named_words(one: dict) -> list:
     found += [] if many == whole else [f'INCOMPLETE: {many:,} of the {whole:,} recipes that it takes are there.']
     found += [f'The {many:,} recipes {"like those " if one["fresh"] else ""}we named beforehand (weighted circles, '
               f'direction from earlier draws) average {hits:.2f} hits with TOP.',
-              f'Against blind luck: {a_lot(ahead)}.']
-    if threes == threes_due:
-        return [*found, f'The same recipes with random directions (ANY) average {other:.2f}. The difference: '
-                        f'{a_lot(gap)}.']
-    return [*found, f'Their match with random directions (ANY) is not whole, so it is not given here: it needs '
-                    f'{threes_due} threes of recipes, and {threes} are there. Section 5 of the page has the pairs '
-                    'there are.']
+              f'Against blind luck: {a_lot(ahead)}.',
+              f'The same recipes with random directions (ANY) average {other:.2f}. The difference: {a_lot(gap)}.'
+              if threes == threes_due else
+              f'Their match with random directions (ANY) is not whole, so it is not given here: it needs {threes_due} '
+              f'threes of recipes, and {threes} are there. Section 5 of the page has the pairs there are.']
+    return [*found, 'The figure puts many kinds of recipe together, so a pattern that only one kind can use may hardly '
+                    'show in it: section 3 has the kinds, and the page more.']
 
 
 def levels_lines(one: dict, ours: list, mean: float) -> list:
@@ -664,7 +671,12 @@ def levels_lines(one: dict, ours: list, mean: float) -> list:
             spreads = one['levels'][f'{loop}|{value}'][ENDS.index(end)]
             out.append(f'    {str(value):<30}{end:<6}{hits:8.2f}{points:8.2f}{hits - mean:+14.2f}   '
                        f'{a_lot(spreads):<23}{many:>8,}')
-    return out
+    there, average, most, largest = BY_LUCK['levels']
+    if len(ENDS) * len(one['levels']) != there:
+        return out
+    return out + wrapped(f'Several can stand out at once by luck, since their tickets are much alike. In {HISTORIES} '
+                         f'invented fair histories {average} of these {there} were more than ordinary on average, and '
+                         f'{most} in one of them; none went beyond {largest}.')
 
 
 def favourites_lines(one: dict, ours: list, limit: int) -> list:
@@ -724,7 +736,8 @@ def page_of(games: list, limits: dict) -> str:
     if template.count(PLACE) != 1:
         raise rules.Stopped(f'{TEMPLATE} does not have the one place the facts go in. Take it from Git.')
     its = {'games': [one | {'cover': cover(one)} for one in games], 'banner': banner_of(games), 'limits': limits,
-           'figures': [list(rules.FIGURES[loop].items()) for loop in rules.FIGURES]}
+           'figures': [list(rules.FIGURES[loop].items()) for loop in rules.FIGURES],
+           'by_luck': BY_LUCK | {'histories': HISTORIES}}
     return template.replace(PLACE, json.dumps(its, separators=(',', ':')).replace('</', '<\\/'))
 
 

@@ -1,0 +1,466 @@
+######## DIRECTION: read from DIRECTION_20270102-R062A_SINGLE_INVENTED_d1599_d1716_20270102_234745314.zip
+POWERBALL: the 200 test draws, 1398 to 1597. Blind luck gives an entry 280.0 hits, commonly within 14 either way.
+
+
+1. DID EARLIER DRAWS HELP?
+  The 540 recipes we named beforehand (weighted circles, direction from earlier draws) average 286.71 hits with TOP.
+  Against blind luck: unusual (+3.00).
+  The same recipes with random directions (ANY) average 284.86. The difference: ordinary (+0.66).
+
+3. WHICH CHOICES DID BEST ON AVERAGE?
+                                            hits  points  against luck   is that a lot?          entries
+  starting numbers
+    LAST_DRAW                     TOP     292.30   10.93        +12.30   very unusual (+3.95)        420
+    MOST_DRAWN                    TOP     288.19    7.21         +8.19   very unusual (+3.06)        480
+    LEAST_DRAWN                   WORST   281.41    7.16         +1.41   ordinary (+0.57)            480
+    MOST_DRAWN                    WORST   278.73    6.21         -1.27   ordinary (-0.54)            480
+    LEAST_DRAWN                   TOP     278.14    5.43         -1.86   ordinary (-0.67)            480
+    LAST_DRAW                     WORST   273.96    7.50         -6.04   unusual (-2.27)             420
+  history
+    RECENT                        TOP     291.81    9.01        +11.81   very unusual (+4.74)        660
+    NOT_USED                      TOP     287.28    7.47         +7.28   ordinary (+1.81)             60
+    ALL                           WORST   280.74    6.73         +0.74   ordinary (+0.33)            660
+    ALL                           TOP     279.97    6.47         -0.03   ordinary (-0.01)            660
+    RECENT                        WORST   275.90    7.12         -4.10   ordinary (-1.84)            660
+    NOT_USED                      WORST   275.85    7.15         -4.15   ordinary (-1.18)             60
+  vector
+    EXIT_PLACE_AVERAGE            TOP     297.69   11.53        +17.69   very unusual (+4.77)        360
+    ANY                           TOP     284.05    6.95         +4.05   unusual (+2.24)             300
+    EXIT_PLACE_AVERAGE_REVERSED   WORST   283.47    7.73         +3.47   ordinary (+1.06)            360
+    SAME_NUMBER_AVERAGE           TOP     283.27    7.13         +3.27   ordinary (+0.87)            360
+    ANY                           WORST   279.04    6.81         -0.96   ordinary (-0.58)            300
+    EXIT_PLACE_AVERAGE_REVERSED   TOP     278.46    5.16         -1.54   ordinary (-0.42)            360
+    SAME_NUMBER_AVERAGE           WORST   276.69    6.67         -3.31   ordinary (-0.98)            360
+    EXIT_PLACE_AVERAGE            WORST   273.79    6.51         -6.21   ordinary (-1.89)            360
+  circle
+    large_radius_weighted         TOP     286.86    8.04         +6.86   very unusual (+3.62)        345
+    large_radius_unweighted       TOP     286.34    7.79         +6.34   very unusual (+3.49)        345
+    small_radius_weighted         TOP     285.57    7.54         +5.57   unusual (+2.95)             345
+    small_radius_unweighted       TOP     285.02    7.53         +5.02   unusual (+2.77)             345
+    small_radius_unweighted       WORST   278.60    6.54         -1.40   ordinary (-0.87)            345
+    large_radius_unweighted       WORST   278.35    6.71         -1.65   ordinary (-1.04)            345
+    large_radius_weighted         WORST   278.08    7.23         -1.92   ordinary (-0.99)            345
+    small_radius_weighted         WORST   277.82    7.26         -2.18   ordinary (-1.12)            345
+  share
+    100                           TOP     289.81    8.52         +9.81   very unusual (+4.64)        460
+    60                            TOP     287.10    8.12         +7.10   very unusual (+3.42)        460
+    20                            TOP     280.93    6.53         +0.93   ordinary (+0.44)            460
+    100                           WORST   278.38    7.21         -1.62   ordinary (-0.84)            460
+    20                            WORST   278.30    6.70         -1.70   ordinary (-0.86)            460
+    60                            WORST   277.95    6.90         -2.05   ordinary (-1.06)            460
+  seed
+    2                             TOP     287.18    8.04         +7.18   very unusual (+3.53)        276
+    1                             TOP     286.34    7.72         +6.34   very unusual (+3.14)        276
+    5                             TOP     285.75    8.13         +5.75   unusual (+2.81)             276
+    3                             TOP     285.58    7.33         +5.58   unusual (+2.71)             276
+    4                             TOP     284.88    7.41         +4.88   unusual (+2.38)             276
+    5                             WORST   279.28    7.34         -0.72   ordinary (-0.40)            276
+    3                             WORST   278.92    6.89         -1.08   ordinary (-0.60)            276
+    4                             WORST   278.11    7.06         -1.89   ordinary (-1.06)            276
+    2                             WORST   277.96    7.09         -2.04   ordinary (-1.13)            276
+    1                             WORST   276.78    6.29         -3.22   ordinary (-1.79)            276
+
+4. WHICH ENTRIES DID BEST OF ALL 2,760, BY HITS?
+  The first 20; the page has more. They look good, but they are the best of so many. The last figure of a line says
+  how many entries with as many hits, or more, luck alone gives among so many, on average. "=" marks equal ones,
+  which share a place.
+    1 TOP    428 hits  47 points  6x2 7x2 8x11 9x11 under 0.01
+      11131002: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 100%, seed 2
+    2 TOP    427 hits  52 points  6x3 7x1 8x10 9x17 under 0.01
+      11131003: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 100%, seed 3
+    3 TOP    426 hits  62 points  6x6 7x2 8x8 9x16 under 0.01
+      11121005: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, small_radius_weighted, 100%, seed 5
+    4 TOP    426 hits  53 points  6x2 7x1 8x12 9x18 under 0.01
+      11141003: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 100%, seed 3
+    5 TOP    426 hits  51 points  6x3 7x3 8x7 9x16 under 0.01
+      11130602: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 60%, seed 2
+
+4. WHICH ENTRIES DID BEST OF ALL 2,760, BY POINTS?
+  The first 20; the page has more. They look good, but they are the best of so many. The last figure of a line says
+  how many entries with as many points, or more, luck alone gives among so many, on average. "=" marks equal ones,
+  which share a place.
+    1 TOP    426 hits  62 points  6x6 7x2 8x8 9x16 under 0.01
+      11121005: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, small_radius_weighted, 100%, seed 5
+    2 TOP    418 hits  62 points  6x5 8x13 9x16    under 0.01
+      11111005: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, small_radius_unweighted, 100%, seed 5
+    3 TOP    414 hits  61 points  6x4 7x3 8x10 9x16 under 0.01
+      11141005: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 100%, seed 5
+    4 TOP    425 hits  58 points  6x4 7x3 8x12 9x9 under 0.01
+      11121001: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, small_radius_weighted, 100%, seed 1
+    5 TOP    419 hits  55 points  5x1 6x3 7x1 8x8 9x19 under 0.01
+      11131004: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 100%, seed 4
+
+OZ LOTTO: the 200 test draws, 1515 to 1714. Blind luck gives an entry 208.5 hits, commonly within 12 either way.
+
+
+1. DID EARLIER DRAWS HELP?
+  The 540 recipes we named beforehand (weighted circles, direction from earlier draws) average 215.11 hits with TOP.
+  Against blind luck: very unusual (+3.02).
+  The same recipes with random directions (ANY) average 210.28. The difference: ordinary (+1.94).
+
+3. WHICH CHOICES DID BEST ON AVERAGE?
+                                            hits  points  against luck   is that a lot?          entries
+  starting numbers
+    LAST_DRAW                     TOP     223.88    7.44        +15.37   very unusual (+5.20)        420
+    MOST_DRAWN                    WORST   215.59    6.14         +7.08   very unusual (+3.13)        480
+    LEAST_DRAWN                   TOP     210.58    5.45         +2.07   ordinary (+0.81)            480
+    LEAST_DRAWN                   WORST   209.62    5.58         +1.11   ordinary (+0.48)            480
+    MOST_DRAWN                    TOP     208.59    5.29         +0.08   ordinary (+0.03)            480
+    LAST_DRAW                     WORST   203.08    4.52         -5.43   unusual (-2.13)             420
+  history
+    RECENT                        TOP     218.44    6.78         +9.93   very unusual (+4.39)        660
+    NOT_USED                      TOP     216.20    5.68         +7.69   unusual (+2.06)              60
+    ALL                           WORST   210.16    5.50         +1.65   ordinary (+0.77)            660
+    RECENT                        WORST   209.34    5.45         +0.83   ordinary (+0.38)            660
+    ALL                           TOP     209.22    5.24         +0.71   ordinary (+0.30)            660
+    NOT_USED                      WORST   208.77    4.88         +0.26   ordinary (+0.08)             60
+  vector
+    EXIT_PLACE_AVERAGE            TOP     225.52    7.72        +17.01   very unusual (+5.30)        360
+    SAME_NUMBER_AVERAGE           WORST   211.86    5.34         +3.35   ordinary (+1.11)            360
+    ANY                           WORST   210.86    5.81         +2.35   ordinary (+1.29)            300
+    SAME_NUMBER_AVERAGE           TOP     210.46    5.93         +1.94   ordinary (+0.53)            360
+    EXIT_PLACE_AVERAGE_REVERSED   TOP     209.88    4.91         +1.37   ordinary (+0.42)            360
+    ANY                           TOP     209.09    5.31         +0.58   ordinary (+0.33)            300
+    EXIT_PLACE_AVERAGE_REVERSED   WORST   208.58    5.33         +0.07   ordinary (+0.02)            360
+    EXIT_PLACE_AVERAGE            WORST   207.72    5.39         -0.79   ordinary (-0.27)            360
+  circle
+    large_radius_unweighted       TOP     215.23    6.26         +6.72   very unusual (+3.88)        345
+    large_radius_weighted         TOP     214.46    6.11         +5.95   very unusual (+3.03)        345
+    small_radius_weighted         TOP     213.19    5.74         +4.67   unusual (+2.44)             345
+    small_radius_unweighted       TOP     212.87    5.88         +4.36   unusual (+2.62)             345
+    small_radius_weighted         WORST   211.27    5.52         +2.76   ordinary (+1.04)            345
+    large_radius_weighted         WORST   210.03    5.24         +1.52   ordinary (+0.56)            345
+    small_radius_unweighted       WORST   209.17    5.30         +0.66   ordinary (+0.48)            345
+    large_radius_unweighted       WORST   208.36    5.75         -0.15   ordinary (-0.11)            345
+  share
+    100                           TOP     216.58    6.67         +8.07   very unusual (+3.87)        460
+    60                            TOP     213.35    5.93         +4.84   unusual (+2.52)             460
+    20                            TOP     211.88    5.40         +3.37   ordinary (+1.76)            460
+    60                            WORST   210.06    5.58         +1.55   ordinary (+0.78)            460
+    20                            WORST   209.87    5.24         +1.35   ordinary (+0.69)            460
+    100                           WORST   209.19    5.54         +0.68   ordinary (+0.34)            460
+  seed
+    5                             TOP     215.08    5.99         +6.57   very unusual (+3.44)        276
+    1                             TOP     215.03    6.34         +6.52   very unusual (+3.42)        276
+    4                             TOP     213.64    6.08         +5.13   unusual (+2.68)             276
+    2                             TOP     213.40    5.86         +4.89   unusual (+2.56)             276
+    3                             TOP     212.54    5.72         +4.03   unusual (+2.11)             276
+    4                             WORST   210.43    5.45         +1.92   ordinary (+1.04)            276
+    1                             WORST   210.16    5.26         +1.65   ordinary (+0.89)            276
+    2                             WORST   209.86    5.56         +1.35   ordinary (+0.73)            276
+    5                             WORST   209.81    5.53         +1.30   ordinary (+0.70)            276
+    3                             WORST   208.27    5.47         -0.24   ordinary (-0.13)            276
+
+4. WHICH ENTRIES DID BEST OF ALL 2,760, BY HITS?
+  The first 20; the page has more. They look good, but they are the best of so many. The last figure of a line says
+  how many entries with as many hits, or more, luck alone gives among so many, on average. "=" marks equal ones,
+  which share a place.
+    1 TOP    356 hits  44 points  5x1 6x17 7x7     under 0.01
+      11141001: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 100%, seed 1
+    2 TOP    356 hits  36 points  6x11 7x14        under 0.01
+      11131001: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 100%, seed 1
+    3 TOP    347 hits  42 points  5x1 6x14 7x11    under 0.01
+      11131004: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 100%, seed 4
+    4 TOP    345 hits  33 points  6x10 7x13        under 0.01
+      11131003: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 100%, seed 3
+    5 TOP    343 hits  29 points  5x2 6x7 7x9      under 0.01
+      11141005: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 100%, seed 5
+
+4. WHICH ENTRIES DID BEST OF ALL 2,760, BY POINTS?
+  The first 20; the page has more. They look good, but they are the best of so many. The last figure of a line says
+  how many entries with as many points, or more, luck alone gives among so many, on average. "=" marks equal ones,
+  which share a place.
+    1 TOP    356 hits  44 points  5x1 6x17 7x7     under 0.01
+      11141001: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 100%, seed 1
+    2 TOP    347 hits  42 points  5x1 6x14 7x11    under 0.01
+      11131004: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 100%, seed 4
+    3 TOP    356 hits  36 points  6x11 7x14        under 0.01
+      11131001: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 100%, seed 1
+    4 TOP    340 hits  36 points  5x1 6x11 7x11    under 0.01
+      11111004: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, small_radius_unweighted, 100%, seed 4
+    5 TOP    345 hits  33 points  6x10 7x13        under 0.01
+      11131003: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 100%, seed 3
+
+5. Powerball: THE SAME RECIPES BUT FOR ONE THING
+   this, against that; how many pairs; the hits of each; the difference in usual spreads
+  weighted circles (small)    unweighted circles (small)    TOP    345  285.57  285.02  +0.72
+  weighted circles (small)    unweighted circles (small)    WORST  345  277.82  278.60  -0.59
+  weighted circles (large)    unweighted circles (large)    TOP    345  286.86  286.34  +0.67
+  weighted circles (large)    unweighted circles (large)    WORST  345  278.08  278.35  -0.20
+  EXIT_PLACE_AVERAGE          EXIT_PLACE_AVERAGE_REVERSED   TOP    360  297.69  278.46  +3.60
+  EXIT_PLACE_AVERAGE          EXIT_PLACE_AVERAGE_REVERSED   WORST  360  273.79  283.47  -2.04
+  EXIT_PLACE_AVERAGE          ANY (a random direction)      TOP    360  297.69  284.59  +3.23
+  EXIT_PLACE_AVERAGE          ANY (a random direction)      WORST  360  273.79  278.51  -1.31
+  EXIT_PLACE_AVERAGE_REVERSED ANY (a random direction)      TOP    360  278.46  284.59  -1.50
+  EXIT_PLACE_AVERAGE_REVERSED ANY (a random direction)      WORST  360  283.47  278.51  +1.36
+  SAME_NUMBER_AVERAGE         ANY (a random direction)      TOP    360  283.27  284.59  -0.32
+  SAME_NUMBER_AVERAGE         ANY (a random direction)      WORST  360  276.69  278.51  -0.49
+  large circles               small circles                 TOP    690  286.60  285.30  +1.77
+  large circles               small circles                 WORST  690  278.21  278.21  +0.00
+  RECENT history              ALL history                   TOP    660  291.81  279.97  +3.39
+  RECENT history              ALL history                   WORST  660  275.90  280.74  -1.59
+  starting from LAST_DRAW     starting from MOST_DRAWN      TOP    360  293.13  288.96  +0.98
+  starting from LAST_DRAW     starting from MOST_DRAWN      WORST  360  273.65  278.57  -1.29
+  starting from LAST_DRAW     starting from LEAST_DRAWN     TOP    360  293.13  277.33  +3.41
+  starting from LAST_DRAW     starting from LEAST_DRAWN     WORST  360  273.65  281.72  -2.00
+  starting from MOST_DRAWN    starting from LEAST_DRAWN     TOP    480  288.19  278.14  +2.58
+  starting from MOST_DRAWN    starting from LEAST_DRAWN     WORST  480  278.73  281.41  -0.81
+
+5. Oz Lotto: THE SAME RECIPES BUT FOR ONE THING
+   this, against that; how many pairs; the hits of each; the difference in usual spreads
+  weighted circles (small)    unweighted circles (small)    TOP    345  213.19  212.87  +0.26
+  weighted circles (small)    unweighted circles (small)    WORST  345  211.27  209.17  +0.87
+  weighted circles (large)    unweighted circles (large)    TOP    345  214.46  215.23  -0.60
+  weighted circles (large)    unweighted circles (large)    WORST  345  210.03  208.36  +0.68
+  EXIT_PLACE_AVERAGE          EXIT_PLACE_AVERAGE_REVERSED   TOP    360  225.52  209.88  +3.35
+  EXIT_PLACE_AVERAGE          EXIT_PLACE_AVERAGE_REVERSED   WORST  360  207.72  208.58  -0.21
+  EXIT_PLACE_AVERAGE          ANY (a random direction)      TOP    360  225.52  210.27  +4.32
+  EXIT_PLACE_AVERAGE          ANY (a random direction)      WORST  360  207.72  210.51  -0.90
+  EXIT_PLACE_AVERAGE_REVERSED ANY (a random direction)      TOP    360  209.88  210.27  -0.11
+  EXIT_PLACE_AVERAGE_REVERSED ANY (a random direction)      WORST  360  208.58  210.51  -0.62
+  SAME_NUMBER_AVERAGE         ANY (a random direction)      TOP    360  210.46  210.27  +0.05
+  SAME_NUMBER_AVERAGE         ANY (a random direction)      WORST  360  211.86  210.51  +0.43
+  large circles               small circles                 TOP    690  214.84  213.03  +2.79
+  large circles               small circles                 WORST  690  209.19  210.22  -1.50
+  RECENT history              ALL history                   TOP    660  218.44  209.22  +2.97
+  RECENT history              ALL history                   WORST  660  209.34  210.16  -0.32
+  starting from LAST_DRAW     starting from MOST_DRAWN      TOP    360  225.16  209.59  +3.84
+  starting from LAST_DRAW     starting from MOST_DRAWN      WORST  360  202.13  216.57  -4.29
+  starting from LAST_DRAW     starting from LEAST_DRAWN     TOP    360  225.16  211.11  +3.20
+  starting from LAST_DRAW     starting from LEAST_DRAWN     WORST  360  202.13  209.46  -2.03
+  starting from MOST_DRAWN    starting from LEAST_DRAWN     TOP    480  208.59  210.58  -0.55
+  starting from MOST_DRAWN    starting from LEAST_DRAWN     WORST  480  215.59  209.62  +2.12
+
+######## FREQUENCY: read from FREQUENCY_20270103-R062A_SINGLE_INVENTED_d1599_d1716_20270103_000352388.zip
+POWERBALL: the 200 test draws, 1398 to 1597. Blind luck gives an entry 280.0 hits, commonly within 14 either way.
+
+
+1. DID EARLIER DRAWS HELP?
+  The 540 recipes we named beforehand (weighted circles, direction from earlier draws) average 374.57 hits with TOP.
+  Against blind luck: very unusual (+23.00).
+  The same recipes with random directions (ANY) average 364.42. The difference: very unusual (+3.58).
+
+3. WHICH CHOICES DID BEST ON AVERAGE?
+                                            hits  points  against luck   is that a lot?          entries
+  starting numbers
+    LEAST_DRAWN                   TOP     330.33   15.75        +50.33   very unusual (+16.05)       480
+    LAST_DRAW                     TOP     326.89   15.19        +46.89   very unusual (+13.39)       420
+    MOST_DRAWN                    TOP     322.34    9.53        +42.34   very unusual (+13.62)       480
+    MOST_DRAWN                    WORST   257.69    8.65        -22.31   very unusual (-8.70)        480
+    LEAST_DRAWN                   WORST   253.94    4.51        -26.06   very unusual (-9.95)        480
+    LAST_DRAW                     WORST   250.65    5.08        -29.35   very unusual (-10.30)       420
+  history
+    RECENT                        TOP     330.41   14.25        +50.41   very unusual (+16.73)       660
+    ALL                           TOP     322.95   12.55        +42.95   very unusual (+13.80)       660
+    NOT_USED                      TOP     322.63   13.67        +42.63   very unusual (+10.16)        60
+    RECENT                        WORST   255.28    6.04        -24.72   very unusual (-10.06)       660
+    NOT_USED                      WORST   254.33    5.92        -25.67   very unusual (-6.94)         60
+    ALL                           WORST   253.20    6.23        -26.80   very unusual (-10.44)       660
+  vector
+    SAME_NUMBER_AVERAGE           TOP     341.54   15.81        +61.54   very unusual (+13.55)       360
+    EXIT_PLACE_AVERAGE_REVERSED   TOP     325.11   13.03        +45.11   very unusual (+11.20)       360
+    ANY                           TOP     320.58   12.02        +40.58   very unusual (+16.90)       300
+    EXIT_PLACE_AVERAGE            TOP     317.80   12.56        +37.80   very unusual (+9.52)        360
+    ANY                           WORST   257.90    6.36        -22.10   very unusual (-11.23)       300
+    EXIT_PLACE_AVERAGE_REVERSED   WORST   255.12    5.99        -24.88   very unusual (-7.11)        360
+    EXIT_PLACE_AVERAGE            WORST   253.96    6.08        -26.04   very unusual (-7.44)        360
+    SAME_NUMBER_AVERAGE           WORST   250.60    6.11        -29.40   very unusual (-7.97)        360
+  circle
+    large_radius_weighted         TOP     373.82   20.64        +93.82   very unusual (+23.78)       345
+    small_radius_weighted         TOP     370.64   20.11        +90.64   very unusual (+23.78)       345
+    large_radius_unweighted       TOP     281.83    6.46         +1.83   ordinary (+0.93)            345
+    small_radius_unweighted       TOP     279.72    6.44         -0.28   ordinary (-0.15)            345
+    small_radius_unweighted       WORST   278.29    8.75         -1.71   ordinary (-1.03)            345
+    large_radius_unweighted       WORST   276.20    8.95         -3.80   unusual (-2.29)             345
+    small_radius_weighted         WORST   231.81    3.37        -48.19   very unusual (-17.09)       345
+    large_radius_weighted         WORST   230.67    3.43        -49.33   very unusual (-17.40)       345
+  share
+    100                           TOP     331.55   13.80        +51.55   very unusual (+17.87)       460
+    60                            TOP     326.39   13.64        +46.39   very unusual (+17.12)       460
+    20                            TOP     321.57   12.80        +41.57   very unusual (+16.02)       460
+    20                            WORST   256.62    6.54        -23.38   very unusual (-10.59)       460
+    60                            WORST   254.06    5.94        -25.94   very unusual (-11.71)       460
+    100                           WORST   252.05    5.89        -27.95   very unusual (-12.44)       460
+  seed
+    5                             TOP     330.01   13.05        +50.01   very unusual (+18.43)       276
+    2                             TOP     326.74   13.61        +46.74   very unusual (+17.46)       276
+    3                             TOP     326.58   13.51        +46.58   very unusual (+17.35)       276
+    4                             TOP     325.03   13.19        +45.03   very unusual (+16.71)       276
+    1                             TOP     324.15   13.70        +44.15   very unusual (+16.55)       276
+    4                             WORST   255.12    6.13        -24.88   very unusual (-11.90)       276
+    1                             WORST   255.04    6.25        -24.96   very unusual (-11.76)       276
+    2                             WORST   254.03    6.08        -25.97   very unusual (-12.34)       276
+    5                             WORST   253.96    6.24        -26.04   very unusual (-12.25)       276
+    3                             WORST   253.07    5.93        -26.93   very unusual (-12.82)       276
+
+4. WHICH ENTRIES DID BEST OF ALL 2,760, BY HITS?
+  The first 20; the page has more. They look good, but they are the best of so many. The last figure of a line says
+  how many entries with as many hits, or more, luck alone gives among so many, on average. "=" marks equal ones,
+  which share a place.
+    1 TOP    453 hits  33 points  6x1 7x1 8x7 9x12 under 0.01
+      32321001: LEAST_DRAWN, ALL, SAME_NUMBER_AVERAGE, small_radius_weighted, 100%, seed 1
+    2 TOP    446 hits  38 points  6x2 7x2 8x7 9x10 under 0.01
+      32321004: LEAST_DRAWN, ALL, SAME_NUMBER_AVERAGE, small_radius_weighted, 100%, seed 4
+    3 TOP    446 hits  25 points  6x1 8x5 9x11     under 0.01
+      32321005: LEAST_DRAWN, ALL, SAME_NUMBER_AVERAGE, small_radius_weighted, 100%, seed 5
+    4 TOP    439 hits  40 points  5x1 6x2 7x1 8x7 9x10 under 0.01
+      32321002: LEAST_DRAWN, ALL, SAME_NUMBER_AVERAGE, small_radius_weighted, 100%, seed 2
+    5 TOP    438 hits  30 points  6x3 8x5 9x8      under 0.01
+      31341004: LEAST_DRAWN, RECENT, SAME_NUMBER_AVERAGE, large_radius_weighted, 100%, seed 4
+
+4. WHICH ENTRIES DID BEST OF ALL 2,760, BY POINTS?
+  The first 20; the page has more. They look good, but they are the best of so many. The last figure of a line says
+  how many entries with as many points, or more, luck alone gives among so many, on average. "=" marks equal ones,
+  which share a place.
+    1 TOP    420 hits  51 points  6x2 7x3 8x9 9x16 under 0.01
+      32320605: LEAST_DRAWN, ALL, SAME_NUMBER_AVERAGE, small_radius_weighted, 60%, seed 5
+    2 TOP    406 hits  49 points  6x4 7x1 8x8 9x14 under 0.01
+      11341001: LAST_DRAW, RECENT, SAME_NUMBER_AVERAGE, large_radius_weighted, 100%, seed 1
+    3 TOP    413 hits  48 points  6x4 7x1 8x8 9x13 under 0.01
+      31321004: LEAST_DRAWN, RECENT, SAME_NUMBER_AVERAGE, small_radius_weighted, 100%, seed 4
+    4 TOP    405 hits  48 points  6x6 8x5 9x14     under 0.01
+      31320603: LEAST_DRAWN, RECENT, SAME_NUMBER_AVERAGE, small_radius_weighted, 60%, seed 3
+    5 TOP    434 hits  47 points  5x1 6x2 7x1 8x10 9x11 under 0.01
+      32320603: LEAST_DRAWN, ALL, SAME_NUMBER_AVERAGE, small_radius_weighted, 60%, seed 3
+
+OZ LOTTO: the 200 test draws, 1515 to 1714. Blind luck gives an entry 208.5 hits, commonly within 12 either way.
+
+
+1. DID EARLIER DRAWS HELP?
+  The 540 recipes we named beforehand (weighted circles, direction from earlier draws) average 300.10 hits with TOP.
+  Against blind luck: very unusual (+24.18).
+  The same recipes with random directions (ANY) average 300.16. The difference: ordinary (-0.02).
+
+3. WHICH CHOICES DID BEST ON AVERAGE?
+                                            hits  points  against luck   is that a lot?          entries
+  starting numbers
+    LEAST_DRAWN                   TOP     264.28   12.26        +55.77   very unusual (+17.71)       480
+    LAST_DRAW                     TOP     251.70   10.26        +43.19   very unusual (+13.26)       420
+    MOST_DRAWN                    TOP     248.19    9.45        +39.68   very unusual (+14.26)       480
+    MOST_DRAWN                    WORST   192.29    4.06        -16.22   very unusual (-6.44)        480
+    LAST_DRAW                     WORST   186.40    3.69        -22.12   very unusual (-8.17)        420
+    LEAST_DRAWN                   WORST   186.33    3.84        -22.18   very unusual (-8.86)        480
+  history
+    RECENT                        TOP     256.68   10.86        +48.17   very unusual (+17.58)       660
+    ALL                           TOP     253.71   10.46        +45.20   very unusual (+15.99)       660
+    NOT_USED                      TOP     247.43   10.95        +38.92   very unusual (+9.98)         60
+    NOT_USED                      WORST   190.63    3.45        -17.88   very unusual (-5.34)         60
+    ALL                           WORST   188.38    4.03        -20.13   very unusual (-8.28)        660
+    RECENT                        WORST   188.27    3.75        -20.24   very unusual (-8.33)        660
+  vector
+    EXIT_PLACE_AVERAGE_REVERSED   TOP     257.08   10.33        +48.57   very unusual (+13.12)       360
+    ANY                           TOP     254.93   11.63        +46.42   very unusual (+19.43)       300
+    SAME_NUMBER_AVERAGE           TOP     254.88   10.81        +46.36   very unusual (+11.55)       360
+    EXIT_PLACE_AVERAGE            TOP     252.56   10.08        +44.05   very unusual (+12.06)       360
+    EXIT_PLACE_AVERAGE            WORST   192.55    4.40        -15.96   very unusual (-5.00)        360
+    ANY                           WORST   192.51    4.05        -16.00   very unusual (-7.50)        300
+    EXIT_PLACE_AVERAGE_REVERSED   WORST   186.80    3.46        -21.71   very unusual (-6.79)        360
+    SAME_NUMBER_AVERAGE           WORST   182.51    3.60        -26.00   very unusual (-8.22)        360
+  circle
+    large_radius_weighted         TOP     301.54   16.21        +93.03   very unusual (+25.05)       345
+    small_radius_weighted         TOP     299.44   16.23        +90.93   very unusual (+25.13)       345
+    small_radius_unweighted       TOP     209.85    5.17         +1.34   ordinary (+0.78)            345
+    large_radius_unweighted       TOP     208.60    5.09         +0.09   ordinary (+0.05)            345
+    large_radius_unweighted       WORST   206.63    5.28         -1.88   ordinary (-1.33)            345
+    small_radius_unweighted       WORST   205.50    5.08         -3.01   unusual (-2.10)             345
+    small_radius_weighted         WORST   171.17    2.50        -37.34   very unusual (-11.24)       345
+    large_radius_weighted         WORST   170.40    2.63        -38.11   very unusual (-11.40)       345
+  share
+    100                           TOP     257.23   11.62        +48.72   very unusual (+18.64)       460
+    60                            TOP     256.25   11.03        +47.74   very unusual (+19.02)       460
+    20                            TOP     251.08    9.38        +42.57   very unusual (+17.85)       460
+    60                            WORST   188.67    3.91        -19.84   very unusual (-9.02)        460
+    100                           WORST   188.34    3.95        -20.17   very unusual (-9.11)        460
+    20                            WORST   188.26    3.75        -20.25   very unusual (-9.22)        460
+  seed
+    5                             TOP     255.88   10.93        +47.37   very unusual (+19.05)       276
+    2                             TOP     255.55   10.72        +47.04   very unusual (+18.99)       276
+    4                             TOP     254.42   10.44        +45.91   very unusual (+18.80)       276
+    1                             TOP     254.37   10.90        +45.86   very unusual (+18.59)       276
+    3                             TOP     254.07   10.38        +45.56   very unusual (+18.57)       276
+    1                             WORST   188.84    3.83        -19.67   very unusual (-9.33)        276
+    3                             WORST   188.73    3.91        -19.78   very unusual (-9.37)        276
+    4                             WORST   188.60    3.79        -19.91   very unusual (-9.35)        276
+    2                             WORST   188.01    3.96        -20.50   very unusual (-9.72)        276
+    5                             WORST   187.94    3.87        -20.57   very unusual (-9.77)        276
+
+4. WHICH ENTRIES DID BEST OF ALL 2,760, BY HITS?
+  The first 20; the page has more. They look good, but they are the best of so many. The last figure of a line says
+  how many entries with as many hits, or more, luck alone gives among so many, on average. "=" marks equal ones,
+  which share a place.
+    1 TOP    375 hits  31 points  6x9 7x13         under 0.01
+      32241005: LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 100%, seed 5
+    2 TOP    373 hits  50 points  5x3 6x12 7x17    under 0.01
+      32241002: LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 100%, seed 2
+    3 TOP    373 hits  30 points  4x1 6x7 7x12     under 0.01
+      32240603: LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 60%, seed 3
+    4 TOP    365 hits  32 points  4x1 6x8 7x12     under 0.01
+      32241001: LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 100%, seed 1
+    5 TOP    365 hits  29 points  6x10 7x9         under 0.01
+      32241004: LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 100%, seed 4
+
+4. WHICH ENTRIES DID BEST OF ALL 2,760, BY POINTS?
+  The first 20; the page has more. They look good, but they are the best of so many. The last figure of a line says
+  how many entries with as many points, or more, luck alone gives among so many, on average. "=" marks equal ones,
+  which share a place.
+    1 TOP    373 hits  50 points  5x3 6x12 7x17    under 0.01
+      32241002: LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 100%, seed 2
+    2 TOP    364 hits  39 points  6x14 7x11        under 0.01
+      32221004: LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, small_radius_weighted, 100%, seed 4
+    3 TOP    352 hits  33 points  6x11 7x11        under 0.01
+      32221001: LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, small_radius_weighted, 100%, seed 1
+    4 TOP    365 hits  32 points  4x1 6x8 7x12     under 0.01
+      32241001: LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 100%, seed 1
+    5 TOP    375 hits  31 points  6x9 7x13         under 0.01
+      32241005: LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE_REVERSED, large_radius_weighted, 100%, seed 5
+
+5. Powerball: THE SAME RECIPES BUT FOR ONE THING
+   this, against that; how many pairs; the hits of each; the difference in usual spreads
+  weighted circles (small)    unweighted circles (small)    TOP    345  370.64  279.72 +26.42
+  weighted circles (small)    unweighted circles (small)    WORST  345  231.81  278.29 -18.99
+  weighted circles (large)    unweighted circles (large)    TOP    345  373.82  281.83 +25.89
+  weighted circles (large)    unweighted circles (large)    WORST  345  230.67  276.20 -18.60
+  EXIT_PLACE_AVERAGE          EXIT_PLACE_AVERAGE_REVERSED   TOP    360  317.80  325.11  -1.38
+  EXIT_PLACE_AVERAGE          EXIT_PLACE_AVERAGE_REVERSED   WORST  360  253.96  255.12  -0.24
+  EXIT_PLACE_AVERAGE          ANY (a random direction)      TOP    360  317.80  320.92  -0.77
+  EXIT_PLACE_AVERAGE          ANY (a random direction)      WORST  360  253.96  257.31  -0.91
+  EXIT_PLACE_AVERAGE_REVERSED ANY (a random direction)      TOP    360  325.11  320.92  +1.03
+  EXIT_PLACE_AVERAGE_REVERSED ANY (a random direction)      WORST  360  255.12  257.31  -0.60
+  SAME_NUMBER_AVERAGE         ANY (a random direction)      TOP    360  341.54  320.92  +4.76
+  SAME_NUMBER_AVERAGE         ANY (a random direction)      WORST  360  250.60  257.31  -1.73
+  large circles               small circles                 TOP    690  327.82  325.18  +3.88
+  large circles               small circles                 WORST  690  253.44  255.05  -2.29
+  RECENT history              ALL history                   TOP    660  330.41  322.95  +2.19
+  RECENT history              ALL history                   WORST  660  255.28  253.20  +0.68
+  starting from LAST_DRAW     starting from MOST_DRAWN      TOP    360  327.60  322.72  +1.30
+  starting from LAST_DRAW     starting from MOST_DRAWN      WORST  360  250.04  256.81  -1.93
+  starting from LAST_DRAW     starting from LEAST_DRAWN     TOP    360  327.60  334.12  -1.49
+  starting from LAST_DRAW     starting from LEAST_DRAWN     WORST  360  250.04  252.84  -0.70
+  starting from MOST_DRAWN    starting from LEAST_DRAWN     TOP    480  322.34  330.33  -2.15
+  starting from MOST_DRAWN    starting from LEAST_DRAWN     WORST  480  257.69  253.94  +1.16
+
+5. Oz Lotto: THE SAME RECIPES BUT FOR ONE THING
+   this, against that; how many pairs; the hits of each; the difference in usual spreads
+  weighted circles (small)    unweighted circles (small)    TOP    345  299.44  209.85 +26.88
+  weighted circles (small)    unweighted circles (small)    WORST  345  171.17  205.50 -10.78
+  weighted circles (large)    unweighted circles (large)    TOP    345  301.54  208.60 +26.90
+  weighted circles (large)    unweighted circles (large)    WORST  345  170.40  206.63 -11.31
+  EXIT_PLACE_AVERAGE          EXIT_PLACE_AVERAGE_REVERSED   TOP    360  252.56  257.08  -0.93
+  EXIT_PLACE_AVERAGE          EXIT_PLACE_AVERAGE_REVERSED   WORST  360  192.55  186.80  +1.43
+  EXIT_PLACE_AVERAGE          ANY (a random direction)      TOP    360  252.56  253.68  -0.31
+  EXIT_PLACE_AVERAGE          ANY (a random direction)      WORST  360  192.55  192.20  +0.11
+  EXIT_PLACE_AVERAGE_REVERSED ANY (a random direction)      TOP    360  257.08  253.68  +0.93
+  EXIT_PLACE_AVERAGE_REVERSED ANY (a random direction)      WORST  360  186.80  192.20  -1.70
+  SAME_NUMBER_AVERAGE         ANY (a random direction)      TOP    360  254.88  253.68  +0.30
+  SAME_NUMBER_AVERAGE         ANY (a random direction)      WORST  360  182.51  192.20  -2.96
+  large circles               small circles                 TOP    690  255.07  254.64  +0.69
+  large circles               small circles                 WORST  690  188.51  188.33  +0.27
+  RECENT history              ALL history                   TOP    660  256.68  253.71  +0.99
+  RECENT history              ALL history                   WORST  660  188.27  188.38  -0.04
+  starting from LAST_DRAW     starting from MOST_DRAWN      TOP    360  252.41  249.40  +0.83
+  starting from LAST_DRAW     starting from MOST_DRAWN      WORST  360  185.69  191.10  -1.70
+  starting from LAST_DRAW     starting from LEAST_DRAWN     TOP    360  252.41  262.70  -2.35
+  starting from LAST_DRAW     starting from LEAST_DRAWN     WORST  360  185.69  185.07  +0.17
+  starting from MOST_DRAWN    starting from LEAST_DRAWN     TOP    480  248.19  264.28  -4.53
+  starting from MOST_DRAWN    starting from LEAST_DRAWN     WORST  480  192.29  186.33  +2.08
+

@@ -2,7 +2,8 @@
 
 As part2_planted_faults.py, whose way of trying one is used, for the report, its place in the command and the documents. The page itself is
 tried in a browser: part3_page_against_sql.py. Nothing is changed in the repository. In the cloud, with gcc.
-Run from anywhere:   python3 -B part3_planted_faults.py"""
+Run from anywhere:   python3 -B part3_planted_faults.py [the number of the first one to plant, from 1; without it all]"""
+import sys
 from concurrent.futures import ThreadPoolExecutor
 
 import part2_planted_faults as part2
@@ -90,17 +91,21 @@ FAULTS = (
     (BASE, "if base.execute('SELECT 1 FROM run WHERE run_ended IS NULL').fetchone() or not", 'if not',
      'a database that is not finished is reported'),
     (WORDS, '    if odd:\n', '    if False:\n', 'a column without words passes'),
+    (REPORT, "if len(ENDS) * len(one['levels']) != there:", 'if False:',
+     'what luck did with 44 averages is told where there are fewer'),
+    (REPORT, "return [*found, 'The figure puts many", "return found if threes != threes_due else [*found, 'The figure puts many",
+     'without the match, the figure named beforehand does not say what it can hide'),
 )
 
 
 def main() -> None:
-    missed = 0
+    missed, faults = 0, FAULTS[int(sys.argv[1]) - 1 if len(sys.argv) > 1 else 0:]
     part2.TESTS.update(TESTS)
     with ThreadPoolExecutor(2) as several:
-        for (file, _, _, what), (passed, test) in zip(FAULTS, several.map(part2.tried, FAULTS)):
+        for (file, _, _, what), (passed, test) in zip(faults, several.map(part2.tried, faults)):
             missed += passed
             print(f'{"NOT NOTICED" if passed else "noticed"}: {file}: {what}' + ('' if passed else f'\n    {test}'), flush=True)
-    print(f'{len(FAULTS)} faults planted, one at a time; {missed} not noticed')
+    print(f'{len(faults)} faults planted, one at a time; {missed} not noticed')
 
 
 if __name__ == '__main__':

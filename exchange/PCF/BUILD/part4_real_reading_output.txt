@@ -1,0 +1,6 @@
+POWERBALL: as PCF_A.bat REAL says it here: DB_POWERBALL_d1591_20261223_025612347.sqlite (accepted results, version 2): its last draw is 1591, and the 200 test draws of POWERBALL end at 1597. Bring this tree's results up to date, run DB_BUILD.bat POWERBALL, then this again.
+POWERBALL: DB_POWERBALL_d1591_20261223_025612347.sqlite (accepted results, version 2): draws 1144 to 1591, 448 of them; every number of every draw, in its order, as in the accepted results: yes
+POWERBALL: without its results database: there is no database of POWERBALL in /tmp/tmph4p885kh/real_DEV/DB: no file there has a name of the form DB_POWERBALL_d<draw>_<date>_<time>.sqlite. DB_BUILD.bat 
+OZLOTTO: as PCF_A.bat REAL says it here: DB_OZLOTTO_d1708_20261223_025612347.sqlite (accepted results, version 2): its last draw is 1708, and the 200 test draws of OZLOTTO end at 1714. Bring this tree's results up to date, run DB_BUILD.bat OZLOTTO, then this again.
+OZLOTTO: DB_OZLOTTO_d1708_20261223_025612347.sqlite (accepted results, version 2): draws 1474 to 1708, 235 of them; every number of every draw, in its order, as in the accepted results: yes
+OZLOTTO: without its results database: there is no database of OZLOTTO in /tmp/tmph4p885kh/real_DEV/DB: no file there has a name of the form DB_OZLOTTO_d<draw>_<date>_<time>.sqlite. DB_BUILD.bat OZLO

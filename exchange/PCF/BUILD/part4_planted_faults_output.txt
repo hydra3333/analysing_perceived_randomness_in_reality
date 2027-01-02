@@ -1,0 +1,5 @@
+noticed: pcf_report.py: what luck did with 44 averages is told where there are fewer
+    test_what_luck_alone_did_is_told_only_where_as_many_results_stand_side_by_side
+noticed: pcf_report.py: without the match, the figure named beforehand does not say what it can hide
+    test_the_figure_named_beforehand_says_that_it_can_hide_one_kinds_gain
+2 faults planted, one at a time; 0 not noticed

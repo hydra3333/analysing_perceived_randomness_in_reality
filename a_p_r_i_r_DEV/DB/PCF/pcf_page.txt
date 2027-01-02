@@ -169,7 +169,8 @@ value="points">points</option></select></label></div>
 <script>
 const ALL = @FACTS@,
   GAMES = ALL.games,
-  LIMITS = ALL.limits;
+  LIMITS = ALL.limits,
+  BY_LUCK = ALL.by_luck;
 const CODE = '0123456789ABCDEFGHIJKLMNOPQRSTUV',
   ENDS = ['TOP', 'WORST'];
 const NAMES = ['Starting numbers', 'History', 'Vector', 'Circle', 'Radius share', 'Seed'],
@@ -277,6 +278,15 @@ function aLot(spreads) {
 /* Whether a lead is more than ordinary. Where there was nothing to measure it is not. */
 function isMore(spreads) {
   return spreads !== null && Math.abs(spreads) > 2;
+}
+/* What luck alone did with so many results side by side, as it was counted on invented fair histories; '' where not as
+   many stand side by side here. */
+function luckAlone(what, there) {
+  const [counted, average, most, largest] = BY_LUCK[what];
+  return there === counted
+    ? `in ${BY_LUCK.histories} invented fair histories ${average} of all ${counted} were more than ordinary on ` +
+        `average, and ${most} in one of them; none went beyond ${largest} usual spreads`
+    : '';
 }
 /* How many entries luck gives on average, as short as it can be said. */
 function soMany(x) {
@@ -600,7 +610,8 @@ function levels() {
     by = value({...luck})[0],
     digits = 2;
   const name = `${shown(loop, first.its[loop])}, ${ENDS[first.end]}`,
-    ahead = best.hits - luck.hits;
+    ahead = best.hits - luck.hits,
+    alone = luckAlone('levels', ENDS.length * Object.keys(G.levels).length);
   say(
     'say3',
     `We put together all ${w('entry', 'entries')} that share one choice, here the ${NAMES[loop].toLowerCase()}, TOP ` +
@@ -625,7 +636,8 @@ function levels() {
               `often does as much.`
             : `${fix(Math.abs(ahead), 2)} hits ${ahead < 0 ? 'behind' : 'ahead of'} luck is ` +
               `${w('ordinary', Math.abs(best.lead) <= 3 ? 'unusual' : 'very unusual')}. Worth a closer look, and no ` +
-              `proof: with ${groupsShown} groups side by side, one may stand out by luck.`
+              `proof: with ${groupsShown} groups side by side several can stand out at once by luck, since their ` +
+              `tickets are much alike${alone ? `. With each choice by itself, ${alone}` : ''}.`
   );
 }
 
@@ -1162,7 +1174,8 @@ function still() {
         `fresh seed: for looking, and not that figure. It is the average ${w('hit', 'hits')} of TOP over `
       : `Before looking at any result we chose one figure to judge by: the average ${w('hit', 'hits')} of TOP over `) +
       `${many(due)} of the ${w('recipe', 'recipes')}, those with weighted circles and a direction taken from earlier ` +
-      `draws.`,
+      `draws. It puts many kinds of recipe together, so a pattern that only one kind can use may hardly show in it: ` +
+      `sections 3 to 5 look at the kinds.`,
     !here
       ? '<b>None of them is there.</b>'
       : (here < due ? `<b>Incomplete: only ${many(here)} of them are there.</b> ` : '') +
@@ -1175,7 +1188,7 @@ function still() {
     !here
       ? ''
       : calm
-        ? `<b>No sign that earlier draws help.</b> The gap to luck: ${plain(ahead)}.` +
+        ? `<b>This figure gives no sign that earlier draws help.</b> The gap to luck: ${plain(ahead)}.` +
           (matched ? ` The gap to the random directions: ${plain(gap)}.` : '')
         : `The gap to luck: ${aLot(ahead).replace('no, ', '')}. ` +
           `${matched ? `The gap to the random directions: ${aLot(gap).replace('no, ', '')}.` : ''} An unusual gap is ` +
@@ -1366,7 +1379,10 @@ function still() {
       'Numbers the<br>two share'
     ],
     p = G.pairs[0],
-    odds = G.pairs.filter(one => isMore(one[6])).length;
+    odds = G.pairs.filter(one => isMore(one[6])).length,
+    alone = luckAlone('pairs', G.pairs.length),
+    [, , most, largest] = BY_LUCK.pairs,
+    usual = odds <= most && G.pairs.every(one => Math.abs(one[6]) <= largest);
   say(
     'say5',
     `We set ${w('entry', 'entries')} side by side in pairs. The two of a pair have the same recipe but for one ` +
@@ -1381,8 +1397,11 @@ function still() {
     !p
       ? ''
       : odds
-        ? `${odds} of the ${G.pairs.length} differences ${odds === 1 ? 'is' : 'are'} more than ordinary. That is ` +
-          `worth a look, and no proof: nobody has worked out how many of so many would be, by luck alone.`
+        ? `${odds} of the ${G.pairs.length} differences ${odds === 1 ? 'is' : 'are'} more than ordinary. ` +
+          (!alone
+            ? 'That is worth a look, and no proof: among many side by side some are, by luck alone.'
+            : `By luck alone, ${alone}. ` +
+              (usual ? 'So luck can do this.' : 'So this is worth a closer look, and no proof.'))
         : `None of the ${G.pairs.length} differences is more than ${w('ordinary')}. <b>None of these changes ` +
           `clearly helps.</b>`
   );
@@ -1407,7 +1426,10 @@ function still() {
     : '';
   $('pairs').innerHTML += p
     ? '<p class="small">Only recipes that have a partner are in a row. ANY from the last draw uses no history: it ' +
-      'is the partner for both histories of LAST_DRAW, and has none among the other starting numbers.</p>'
+      'is the partner for both histories of LAST_DRAW, and has none among the other starting numbers.</p>' +
+      '<p class="small">If some numbers came more often than others, one direction could do better than another, or ' +
+      'than ANY, for that reason alone: it may lead to where those numbers lie. So look first whether weighted ' +
+      'circles do better than unweighted ones.</p>'
     : '';
   const q = G.pull[0];
   say(

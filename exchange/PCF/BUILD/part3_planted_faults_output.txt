@@ -4,18 +4,18 @@ noticed: pcf_report.py: luck has one draw too few
     test_what_luck_gives_is_what_counting_every_draw_gives
 noticed: pcf_report.py: a lead is measured from the wrong middle
     test_a_lead_is_nought_for_a_blind_ticket_on_average_and_one_spread_wide
-noticed: pcf_report.py: equal ones do not go by the order of the loops
-    test_the_recipes_stand_in_the_order_of_the_loops_values_whatever_their_numbers
+noticed: pcf_report.py: the recipes are not in the order of their IDs
+    test_leaders_without_a_ticket_for_the_next_draw_make_room_for_the_ones_after_them
 noticed: pcf_report.py: the next draw's tickets are the last draw's
-    test_the_tickets_for_the_next_draw_are_the_databases
+    test_leaders_without_a_ticket_for_the_next_draw_make_room_for_the_ones_after_them
 noticed: pcf_report.py: a recipe without a ticket for every test draw is compared
-    test_a_recipe_without_a_ticket_for_every_test_draw_is_in_no_comparison_and_is_counted
+    test_the_match_of_the_figure_named_beforehand_needs_every_three_whole
 noticed: pcf_report.py: every flight counts as launched again
     test_weighted_circles_and_the_numbers_drawn_most_bins_flights_and_starts_are_what_sql_counts
 noticed: pcf_report.py: luck's share of the other numbers is wrong
     test_how_the_tickets_behave_is_what_sql_counts
 noticed: pcf_report.py: the numbers drawn most are those of the last draw
-    test_weighted_circles_and_the_numbers_drawn_most_bins_flights_and_starts_are_what_sql_counts
+    setUpClass
 noticed: pcf_report.py: LAST_DRAW's ANY has no match
     test_pairs_are_alike_in_all_else_and_the_figure_named_beforehand_is_the_average_it_says
 noticed: pcf_report.py: the figure named beforehand is of the other circles
@@ -38,6 +38,56 @@ noticed: pcf_report.py: half a ZIP is left
     test_half_a_zip_is_never_left_and_a_page_without_its_place_is_refused
 noticed: pcf_report.py: the text's second list is the first again
     test_the_text_says_what_sql_says
+noticed: pcf_report.py: leaders without a next ticket take the places of others
+    test_leaders_without_a_ticket_for_the_next_draw_make_room_for_the_ones_after_them
+noticed: pcf_report.py: two entries are called a hundred leaders
+    test_with_one_recipe_two_entries_lead_and_the_words_say_two
+noticed: pcf_report.py: the text does not go by the lists' number of leaders
+    test_leaders_without_a_ticket_for_the_next_draw_make_room_for_the_ones_after_them
+noticed: pcf_report.py: a part of the match stands for the whole
+    test_pairs_are_alike_in_all_else_and_the_figure_named_beforehand_is_the_average_it_says
+noticed: pcf_report.py: a three with a vector missing counts as whole
+    test_the_match_of_the_figure_named_beforehand_needs_every_three_whole
+noticed: pcf_report.py: nothing to measure is shown as an ordinary lead
+    test_a_lead_is_nought_for_a_blind_ticket_on_average_and_one_spread_wide
+noticed: pcf_report.py: equal ones do not share a place in the text
+    test_the_text_says_what_sql_says
+noticed: pcf_report.py: equal ones beyond the cut are not told
+    test_the_text_says_what_sql_says
+noticed: pcf_report.py: the starts are compared the wrong way round
+    test_pairs_are_alike_in_all_else_and_the_figure_named_beforehand_is_the_average_it_says
+noticed: pcf_report.py: a letter of a path stops the report
+    test_any_letter_of_a_path_can_stand_in_the_screens_words_and_the_zips_name_goes_by_what_is_recorded
+noticed: pcf_report.py: the ZIP's name goes by the file's name
+    test_any_letter_of_a_path_can_stand_in_the_screens_words_and_the_zips_name_goes_by_what_is_recorded
+noticed: SQL/02_rankings.sql: the ranking has an entry without every test draw
+    test_the_rankings_leave_out_an_entry_without_every_test_draw_and_keep_equal_ones_at_the_cut
+noticed: SQL/02_rankings.sql: a group has an entry without every test draw
+    test_the_rankings_leave_out_an_entry_without_every_test_draw_and_keep_equal_ones_at_the_cut
+noticed: SQL/02_rankings.sql: equal ones at the cut are lost
+    test_the_rankings_leave_out_an_entry_without_every_test_draw_and_keep_equal_ones_at_the_cut
+noticed: SQL/02_rankings.sql: the groups are in another order
+    test_the_rankings_leave_out_an_entry_without_every_test_draw_and_keep_equal_ones_at_the_cut
+noticed: pcf_rules.py: an ID becomes another recipe's
+    test_an_id_never_becomes_another_recipes
+noticed: pcf_rules.py: two shares of the circle have one ID
+    test_every_recipe_that_any_list_can_ask_for_has_an_id_of_its_own_and_its_figures_are_its_settings
+noticed: pcf_rules.py: the words leave the seed out
+    test_what_a_recipe_is_in_english_tells_every_setting_and_no_two_are_alike
+noticed: pcf_report.py: tickets are laid out as another recipe's
+    test_leaders_without_a_ticket_for_the_next_draw_make_room_for_the_ones_after_them
+noticed: pcf_memory.py: the memory is not looked at
+    test_a_worker_that_keeps_more_after_each_task_shows_by_its_last_figure
+noticed: pcf_memory.py: the workers are not told apart
+    test_a_worker_that_keeps_more_after_each_task_shows_by_its_last_figure
+noticed: pcf_memory.py: it looks though he does not want it
+    test_switched_off_it_looks_at_nothing_and_hands_the_work_on_as_it_is
+noticed: pcf_memory.py: the last figure is the first one
+    test_it_says_first_last_and_most_of_each_process_by_the_same_measure
+noticed: pcf_run.py: the main program is not looked at after each draw
+    test_the_memory_is_looked_at_only_if_he_wants_it_and_changes_nothing_that_is_made
+noticed: pcf_run.py: the switch does nothing
+    test_the_memory_is_looked_at_only_if_he_wants_it_and_changes_nothing_that_is_made
 noticed: pcf_run.py: a run is never finished
     test_a_new_draw_in_one_game_alone_still_gives_a_report_of_both
 noticed: pcf_run.py: a run is finished before its report is there
@@ -54,4 +104,4 @@ noticed: pcf_database.py: a database that is not finished is reported
     test_report_refuses_what_is_not_there_not_finished_or_not_what_its_name_says
 noticed: pcf_documents.py: a column without words passes
     test_a_column_without_words_and_a_table_in_no_diagram_are_refused_by_name
-28 faults planted, one at a time; 0 not noticed
+53 faults planted, one at a time; 0 not noticed

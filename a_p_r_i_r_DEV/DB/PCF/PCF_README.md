@@ -107,9 +107,23 @@ Every section begins in the same way: what we did, what we found, what it means.
 are for looking further, in any order you like: by hits, by points, by wins in a division, by how far from luck; TOP,
 WORST or both; the 200 test draws, the last 100, the draws since, or any run of draws.
 
-Two things to remember. The first of thousands of entries always looks good: section 4 says how many as good luck
-gives among so many. And the 200 draws are the same 200 for every recipe, so a thousand recipes that agree are no more
-evidence than one.
+Three things to remember. The first of thousands of entries always looks good: section 4 says how many as good luck
+gives among so many. The 200 draws are the same 200 for every recipe, so a thousand recipes that agree are no more
+evidence than one; and by luck many of them can look unusual at once. And the figure that was named beforehand, in
+section 1, puts 540 recipes together: a gain that only one kind of them has may hardly show in it.
+
+**What would a pattern look like?** We put one into invented draws and ran the whole on them, 200 test draws of each
+game. Each number of a draw came with chance 1 in 5 from the pattern, and else from anywhere:
+
+- **The next number lies along the average move from the last one of its exit place.** The recipes that look for that,
+  LAST_DRAW with RECENT and EXIT_PLACE_AVERAGE, filled the first places with up to 428 hits in Powerball and 356 in Oz
+  Lotto, where luck averages 280 and 209. In section 5 that direction beat its own reverse and ANY by more than three
+  usual spreads. Weighted circles made no difference.
+- **The number drawn most often so far comes again.** TOP with weighted circles was on average some 90 hits ahead of
+  luck, and with unweighted ones no more than ordinary. In Powerball one direction beat ANY too, though direction meant
+  nothing in that world: it led to where the often-drawn numbers lay. So look at the circles first.
+
+These were strong patterns, one history of each, and say nothing about how often a weak one would be seen.
 
 ## Asking the databases yourself
 

@@ -1,0 +1,70 @@
+
+POWERBALL: 20 fair histories, each 2,760 entries over 200 draws
+  hits: luck averages 280.00, usual spread 13.58; the average of all entries of a history: 279.93, from 278.86 to 281.13
+     286 hits or more: luck gives   942.04 entries on average; here   944.00 (give or take 11.05), from 858 to 1034
+     298 hits or more: luck gives   274.05 entries on average; here   272.45 (give or take 6.17), from 213 to 328
+     306 hits or more: luck gives    85.54 entries on average; here    83.35 (give or take 3.58), from 50 to 110
+     312 hits or more: luck gives    29.59 entries on average; here    29.10 (give or take 2.14), from 15 to 46
+     318 hits or more: luck gives     8.68 entries on average; here     8.90 (give or take 1.00), from 2 to 19
+     323 hits or more: luck gives     2.75 entries on average; here     2.90 (give or take 0.56), from 0 to 9
+     328 hits or more: luck gives     0.78 entries on average; here     0.65 (give or take 0.20), from 0 to 2
+     332 hits or more: luck gives     0.26 entries on average; here     0.15 (give or take 0.11), from 0 to 2
+     336 hits or more: luck gives     0.08 entries on average; here     0.05 (give or take 0.05), from 0 to 1
+    the mark that luck reaches at most 5 times in 100: 338 hits; reached in 0 of 20
+  points: luck averages 6.65, usual spread 3.52; the average of all entries of a history: 6.63, from 6.17 to 7.04
+       9 points or more: luck gives   749.82 entries on average; here   746.55 (give or take 13.97), from 616 to 872
+      12 points or more: luck gives   261.20 entries on average; here   263.30 (give or take 8.28), from 215 to 350
+      15 points or more: luck gives    72.05 entries on average; here    73.80 (give or take 4.39), from 51 to 120
+      17 points or more: luck gives    27.38 entries on average; here    28.95 (give or take 1.85), from 19 to 45
+      19 points or more: luck gives     9.65 entries on average; here     9.70 (give or take 0.91), from 3 to 17
+      22 points or more: luck gives     1.78 entries on average; here     2.00 (give or take 0.36), from 0 to 6
+      23 points or more: luck gives     0.99 entries on average; here     1.30 (give or take 0.29), from 0 to 4
+      25 points or more: luck gives     0.29 entries on average; here     0.35 (give or take 0.13), from 0 to 2
+      27 points or more: luck gives     0.08 entries on average; here     0.20 (give or take 0.09), from 0 to 1
+    the mark that luck reaches at most 5 times in 100: 28 points; reached in 2 of 20
+  leads in usual spreads, the figure named beforehand, against luck: 20 of them; average +0.07, spread 1.14; beyond 2: 15.0 in 100, beyond 3: 0.0
+  leads in usual spreads, the same, against ANY: 20 of them; average +0.07, spread 0.71; beyond 2: 0.0 in 100, beyond 3: 0.0
+  leads in usual spreads, the averages of section 3: 880 of them; average -0.04, spread 1.11; beyond 2: 7.4 in 100, beyond 3: 0.2
+    beyond 2 in one history: 3.2 of 44 on average; in each, the most first: 17, 13, 11, 7, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0
+  leads in usual spreads, the pairs of section 5: 440 of them; average +0.04, spread 0.99; beyond 2: 5.9 in 100, beyond 3: 0.5
+    beyond 2 in one history: 1.3 of 22 on average; in each, the most first: 5, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0
+  flights that made TOP: 44,160,000, launched again 686 (0.002 in 100), the most launches of one 2
+  flights that went on for WORST: 215,280,000, launched again 6,119,697 (2.843 in 100), the most launches of one 5
+  TOP's hits of one setting from seed to seed, usual spread: under ANY 13.9, under the vectors that go by history 9.7; two blind tickets 13.6
+
+OZLOTTO: 20 fair histories, each 2,760 entries over 200 draws
+  hits: luck averages 208.51, usual spread 12.42; the average of all entries of a history: 208.85, from 206.56 to 210.30
+     214 hits or more: luck gives   943.50 entries on average; here   981.80 (give or take 18.98), from 808 to 1116
+     225 hits or more: luck gives   275.33 entries on average; here   299.85 (give or take 11.09), from 191 to 380
+     232 hits or more: luck gives    91.79 entries on average; here   101.30 (give or take 6.24), from 49 to 151
+     238 hits or more: luck gives    29.20 entries on average; here    31.10 (give or take 2.41), from 14 to 51
+     243 hits or more: luck gives     9.72 entries on average; here    10.65 (give or take 1.22), from 5 to 23
+     248 hits or more: luck gives     2.83 entries on average; here     2.95 (give or take 0.54), from 0 to 8
+     252 hits or more: luck gives     0.96 entries on average; here     1.00 (give or take 0.21), from 0 to 3
+     256 hits or more: luck gives     0.30 entries on average; here     0.20 (give or take 0.09), from 0 to 1
+     260 hits or more: luck gives     0.08 entries on average; here     0.10 (give or take 0.07), from 0 to 1
+    the mark that luck reaches at most 5 times in 100: 262 hits; reached in 1 of 20
+  points: luck averages 5.19, usual spread 2.76; the average of all entries of a history: 5.20, from 4.98 to 5.42
+       7 points or more: luck gives   802.70 entries on average; here   809.70 (give or take 9.70), from 732 to 876
+      10 points or more: luck gives   198.24 entries on average; here   200.95 (give or take 5.62), from 158 to 265
+      12 points or more: luck gives    61.58 entries on average; here    63.75 (give or take 2.67), from 50 to 101
+      14 points or more: luck gives    16.30 entries on average; here    17.20 (give or take 1.12), from 10 to 28
+      15 points or more: luck gives     7.95 entries on average; here     8.85 (give or take 0.72), from 1 to 16
+      17 points or more: luck gives     1.72 entries on average; here     1.70 (give or take 0.40), from 0 to 6
+      18 points or more: luck gives     0.77 entries on average; here     1.00 (give or take 0.28), from 0 to 4
+      20 points or more: luck gives     0.14 entries on average; here     0.25 (give or take 0.16), from 0 to 3
+      21 points or more: luck gives     0.06 entries on average; here     0.10 (give or take 0.07), from 0 to 1
+    the mark that luck reaches at most 5 times in 100: 22 points; reached in 1 of 20
+  leads in usual spreads, the figure named beforehand, against luck: 20 of them; average +0.05, spread 1.03; beyond 2: 5.0 in 100, beyond 3: 0.0
+  leads in usual spreads, the same, against ANY: 20 of them; average +0.12, spread 0.95; beyond 2: 5.0 in 100, beyond 3: 0.0
+  leads in usual spreads, the averages of section 3: 880 of them; average +0.16, spread 1.13; beyond 2: 8.8 in 100, beyond 3: 0.3
+    beyond 2 in one history: 3.9 of 44 on average; in each, the most first: 24, 11, 11, 8, 5, 5, 4, 3, 2, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0
+  leads in usual spreads, the pairs of section 5: 440 of them; average +0.03, spread 1.06; beyond 2: 5.7 in 100, beyond 3: 0.5
+    beyond 2 in one history: 1.2 of 22 on average; in each, the most first: 4, 4, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0
+  flights that made TOP: 38,640,000, launched again 0 (0.000 in 100), the most launches of one 1
+  flights that went on for WORST: 182,160,000, launched again 4,543,954 (2.494 in 100), the most launches of one 3
+  TOP's hits of one setting from seed to seed, usual spread: under ANY 12.6, under the vectors that go by history 8.6; two blind tickets 12.4
+
+Both games together, results side by side that are beyond 2 usual spreads; the report says the same (pcf_report.BY_LUCK):
+  levels: 40 histories, 3.550 of 44 on average, 24 in one, the largest 3.48 usual spreads: yes
+  pairs: 40 histories, 1.275 of 22 on average, 5 in one, the largest 3.50 usual spreads: yes

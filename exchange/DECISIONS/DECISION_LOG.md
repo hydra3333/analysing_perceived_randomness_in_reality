@@ -36208,3 +36208,37 @@ vector methods are settled; until then this entry holds.
 - **NEXT:** part 4 (fair histories counted; two worlds with a pattern put in). Then, with his own approval, his
   database commands learn PCF's mark (DBS-6).
 - Next numbers: EX_334 (Claude's); entry 1676; RAT-210; task T058.
+
+## 1676. PCF STEP 7a, PART 4: THE WHOLE TRIED ON FAIR HISTORIES AND ON TWO WORLDS WITH A PATTERN PUT IN (3 January 2027)
+
+- **WITH THIS, A IS BUILT** in the cloud, all four parts of step 7a. Nothing ran on his PC and nothing real was
+  forecast. No table, no forecast and no figure of a report has changed since entry 1675; RULES stays PCF-1. Joint
+  turn 43: `exchange/Claude_R062_PCF_Joint_Turn_43_20270103.md`.
+- **LUCK, COUNTED BY THE REAL PROGRAM** (I-1 to I-3 of the open items; `part4_fair_histories.py`): 20 histories of
+  pure chance for each game, the whole of A on each. As many entries reach each mark as the counting of D-4 says; the
+  mark of 5 times in 100 was reached 4 times in 80. But luck comes in heaps: of the 44 averages of section 3, 3.6 were
+  beyond two usual spreads on average and 24 in one history; of the 22 pairs of section 5, 1.3 and 5; the largest lead
+  of all was 3.5. Launched again: 686 of TOP's 82.8 million flights, 2.7 in 100 of those that went on for WORST, five
+  launches at the most. ANY's five seeds are as far apart as blind tickets; those of the other vectors are nearer to
+  each other.
+- **TWO WORLDS WITH A STRONG PATTERN** (T-4; `part4_worlds.py`; one history of each, an illustration): where the next
+  number lies along the average move one time in five, the recipes that look for just that fill the first 20 places
+  (428 hits in Powerball where luck averages 280, 356 in Oz Lotto where it averages 209), and their direction beats
+  its reverse and ANY by more than three usual spreads. Where the most drawn number comes one time in five, weighted
+  circles lead by some 90 hits and unweighted ones do not.
+- **TWO WAYS TO MISREAD THE REPORT, found by it:** (1) the figure named beforehand is ordinary against ANY even in the
+  first world, since it puts 540 recipes of many kinds together (JDG-7 says so; the page did not); (2) in the second
+  world one direction beats ANY in Powerball, although direction means nothing there: it leads to where the
+  often-drawn numbers lie. So look at the circles first.
+- **THE REPORT'S WORDS, CHANGED FOR THAT:** "This figure gives no sign that earlier draws help" in place of "No sign
+  ..."; sections 3 and 5 say what luck alone did in the 40 fair histories; a line under section 5; the README's "What
+  would a pattern look like?".
+- **THE READER ON REAL DRAWS** (`part4_real_reading.py`): every number of the accepted results as they stand in Git
+  (Powerball 1144 to 1591, Oz Lotto 1474 to 1708) comes through in its order; results that end before the 200 test
+  draws, and a missing database, are refused in words. The first whole results database is read at 7c, on his PC.
+- **TRIED:** 158 tests; the page against SQL, 356,840 figures; eight small cases; the planted faults of parts 2 and 3,
+  97 and then 2 more, all noticed. The Windows rehearsal was not run again: only words have changed.
+- **NOTED FOR LATER:** R-066 in the reminders, his ideas for after PCF, as the reviewer wrote them down.
+- **NEXT:** the reviewer reads joint turns 42 and 43. DBS-6 waits for the owner's own approval. Then how he compiles
+  the C file, and his GO for 7b.
+- Next numbers: EX_334 (Claude's); entry 1677; RAT-210; task T058.

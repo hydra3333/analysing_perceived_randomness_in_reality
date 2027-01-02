@@ -81,7 +81,7 @@ noticed: pcf_run.py: a second fresh start goes on with the first seed
 noticed: pcf_run.py: a run is finished though a check found something
     test_a_fault_found_by_a_check_is_told_and_the_run_is_not_finished
 noticed: pcf_run.py: a game is given the other's history
-    test_real_draws_are_gone_on_with_and_a_draw_put_right_begins_a_file_beside_the_old
+    test_a_new_draw_in_one_game_alone_still_gives_a_report_of_both
 noticed: pcf_checks.sql: an ending that only touches its circle passes the check
     test_each_notices_the_fault_that_is_meant_for_it_and_finds_none_in_sound_work
 noticed: pcf_definition.sql: v_met tells touches as meetings

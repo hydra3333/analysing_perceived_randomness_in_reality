@@ -519,6 +519,21 @@ class TheFiles(ReportCase):
         with mock.patch.object(pcf_report, 'TEMPLATE', template), self.assertRaisesRegex(rules.Stopped, 'the one place the facts go in'):
             self.made()
 
+    def test_what_luck_alone_did_is_told_only_where_as_many_results_stand_side_by_side(self):
+        there, average, most, largest = pcf_report.BY_LUCK['levels']
+        one = self.facts[OZ]
+        self.assertLess(2 * len(one['levels']), there)                                          # the lists of these tests are short
+        told = f'{average} of these {there} were more than ordinary on average, and {most} in one of them; none went beyond {largest}.'
+        whole = one | {'levels': one['levels'] | {f'more|{at}': [0, 0] for at in range(there // 2 - len(one['levels']))}}
+        for facts, is_told in ((one, False), (whole, True)):
+            self.assertEqual(told in ' '.join(pcf_report.text_of_report([facts], '', LIMITS).split()), is_told)
+
+    def test_the_figure_named_beforehand_says_that_it_can_hide_one_kinds_gain(self):
+        for due in (self.facts[OZ]['named'][5], 0):                                             # with its match, and without
+            named = [*self.facts[OZ]['named'][:5], due, *self.facts[OZ]['named'][6:]]
+            self.assertIn('a pattern that only one kind can use may hardly show in it',
+                          pcf_report.named_words(self.facts[OZ] | {'named': named})[-1])
+
     def test_the_text_says_what_sql_says(self):
         text = pcf_report.text_of_report([self.facts[OZ]], 'SOME WORDS.', LIMITS)
         self.assertLessEqual(max(map(len, text.split('\n'))), 120)
