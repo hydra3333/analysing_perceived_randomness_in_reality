@@ -1,0 +1,20 @@
+POWERBALL: 17 predictions told by v_met and set beside the run: 9,747 circles met, 0 boards that differ; foreign keys broken: 0; 93 MB
+POWERBALL: 30 draws, 42.3 s, 1.41 s a draw (the first 200 draws and 3 more: 286 s)
+  flying                              14.8 s  35.1%       82,800 calls
+  finding the boxes near a path       10.1 s  24.0%      128,033 calls
+  writing the database                 5.3 s  12.6%        9,823 calls
+  tickets, scores and the rest         5.3 s  12.5%           30 calls
+  making random numbers                3.9 s   9.2%      109,527 calls
+  choosing the boxes to keep           2.7 s   6.3%        9,365 calls
+  reading the history                  0.1 s   0.3%          240 calls
+
+OZLOTTO: 16 predictions told by v_met and set beside the run: 8,801 circles met, 0 boards that differ; foreign keys broken: 0; 86 MB
+OZLOTTO: 30 draws, 39.4 s, 1.31 s a draw (the first 200 draws and 3 more: 267 s)
+  finding the boxes near a path       13.1 s  33.2%      166,521 calls
+  flying                              10.2 s  25.8%       41,400 calls
+  writing the database                 5.0 s  12.7%        8,792 calls
+  tickets, scores and the rest         4.4 s  11.1%           30 calls
+  choosing the boxes to keep           3.7 s   9.4%        8,402 calls
+  making random numbers                3.0 s   7.7%       83,620 calls
+  reading the history                  0.1 s   0.1%          120 calls
+

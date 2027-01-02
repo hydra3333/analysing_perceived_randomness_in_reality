@@ -1,0 +1,21 @@
+POWERBALL, 5 targets, 10,000 repeats. Settings with a seed (each board by itself): fixed 10,800, ANY 3,000.
+  Numbers caught that differ between NumPy and C: fixed 0, ANY 0; repeats of ANY left out, beyond 60 boxes or out of numbers: 24,212 of 30,000,000
+  ANY: the table of 360 paths     0.3 minutes for all 200 targets
+  random numbers                  0.1 minutes for all 200 targets
+  fixed, NumPy                   14.6 minutes for all 200 targets
+  fixed, C                       10.1 minutes for all 200 targets
+  ANY, NumPy                     23.8 minutes for all 200 targets
+  ANY, C                          4.8 minutes for all 200 targets
+  fixed, C, two threads           5.6 minutes for all 200 targets
+  ANY, C, two threads             2.9 minutes for all 200 targets
+OZLOTTO, 5 targets, 10,000 repeats. Settings with a seed (each board by itself): fixed 5,400, ANY 1,500.
+  Numbers caught that differ between NumPy and C: fixed 0, ANY 0; repeats of ANY left out, beyond 60 boxes or out of numbers: 11,943 of 15,000,000
+  ANY: the table of 360 paths     0.1 minutes for all 200 targets
+  random numbers                  0.1 minutes for all 200 targets
+  fixed, NumPy                   12.7 minutes for all 200 targets
+  fixed, C                        7.7 minutes for all 200 targets
+  ANY, NumPy                     24.1 minutes for all 200 targets
+  ANY, C                          4.2 minutes for all 200 targets
+  fixed, C, two threads           3.9 minutes for all 200 targets
+  ANY, C, two threads             2.3 minutes for all 200 targets
+BOTH GAMES, 200 targets, all settings, five seeds, 10,000 repeats: ANY: the table of 360 paths 0.5 min; random numbers 0.2 min; fixed, NumPy 27.3 min; fixed, C 17.8 min; ANY, NumPy 47.9 min; ANY, C 9.0 min; fixed, C, two threads 9.5 min; ANY, C, two threads 5.2 min
