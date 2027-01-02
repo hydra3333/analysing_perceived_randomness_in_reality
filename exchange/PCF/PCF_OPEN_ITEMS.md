@@ -92,6 +92,11 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
     lies under `D:\DELETE_ME\`. It stops at the first surprise.
   - **At the start of step 8, before B is built:** a taste of B, a few draws a game, with ANY and its long flights, to
     reckon its hours; then workers, by the project's own scheme, if it is too slow (I-4).
+  - **How the C file is built on his PC: to be talked over with him before 7b** (the owner, 2 January 2027, 15:02,
+    e1661). He has Visual Studio 2026 and would work from VS Code and compile by a command line, without project or
+    solution files and without starting the Visual Studio window. The reviewer's paper of 31 December describes such a
+    way, section 4 of `ChatGPT_R062_PCF_Windows_Acceleration_Discussion_20261231.md`. The design's `PCF_COMPILE.bat`
+    is a proposal until then.
   - Each has a GO of its own.
 - **T-11. WORST as a ticket:** RNK-2.
 - **T-12. PCF against LAST:** JDG-5 and JDG-8. AV's yardstick stays with AV.

@@ -35945,3 +35945,12 @@ vector methods are settled; until then this entry holds.
   only for what an install list names).
 - Nothing is built. NEXT: the reviewer reads the design v0.3; then the owner ratifies, by its list of ten.
 - Next numbers: EX_334 (Claude's); entry 1661; RAT-206; task T058.
+
+## 1661. PCF: HOW THE C FILE IS BUILT ON HIS PC, TO BE TALKED OVER LATER (2 January 2027)
+
+- **THE OWNER,** 15:02: "we'll come to that item later, i do have vs2026 installed, there had been some discussion
+  (chatgpt?) about me using vscode to do what I need and then something else to compile (a commandline ?) but not use
+  VS project or solution files not stoke up the VS gui - lets discuss that later at the time."
+- It was the reviewer's paper of 31 December, section 4. Kept under T-10 of PCF's open items, to be raised before step
+  7b. The design's `PCF_COMPILE.bat` is a proposal until then. Nothing else changes.
+- Next numbers: EX_334 (Claude's); entry 1662; RAT-206; task T058.
