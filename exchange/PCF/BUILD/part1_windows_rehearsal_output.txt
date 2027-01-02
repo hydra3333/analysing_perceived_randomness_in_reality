@@ -1,0 +1,8 @@
+pcf_flight.dll: 4,096 bytes; 64-bit Windows: True; gives pcf_fly: True; other DLLs it asks for: none
+win32 3.15.0b4 2.5.5
+.............................................................
+----------------------------------------------------------------------
+Ran 61 tests in 24.377s
+
+OK
+EXIT 0

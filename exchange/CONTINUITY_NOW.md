@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 January 2027, 16:03 (entries 1116 to 1666: seven families released on 14 December; E_73 and
+**Last updated:** 2 January 2027, 16:33 (entries 1116 to 1667: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -126,7 +126,9 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   entry 1654): its work goes to steps 7b and 8. STEPS 5 AND 6 ARE DONE: YOU HAVE
   RATIFIED THE WHOLE DESIGN (RAT-206, 2 January 2027, 16:00, entry 1665), `exchange/PCF/DESIGN/PCF_DESIGN.md` v0.4,
   with its eleven differences and the notes of turn 33; the baseline is v1.0. NOW: STEP 7a, ON YOUR GO: A is built in
-  the cloud, in four parts, the reviewer reading each; nothing runs on your PC before your GO for 7b. Before 7b: how
+  the cloud, in four parts, the reviewer reading each; nothing runs on your PC before your GO for 7b. PART 1, the
+  rules, the paths and the flight in C, IS BUILT (joint turn 34, entry 1667): the reviewer reads it; then part 2, the
+  database, the workers and the command. Before 7b: how
   you compile the C file, to be talked over. B by itself on the i5:
   your leaning, to be decided at step 8. Your thought of reports in ZIPs: R-065 (entry 1653). Your
   hunch, REVERSED may do better: written down before any real run (entry 1655).
@@ -477,4 +479,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1667; RAT-207; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1668; RAT-207; task T058. The decision log's last entry is the authority.

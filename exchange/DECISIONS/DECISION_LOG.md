@@ -36030,3 +36030,20 @@ vector methods are settled; until then this entry holds.
   replacements (`CLAUDE_WEB_TOOLS/h1v155/`).
 - **NEXT:** part 1 of step 7a.
 - Next numbers: EX_334 (Claude's); entry 1667; RAT-207; task T058.
+
+## 1667. PCF, STEP 7a, PART 1 BUILT: THE RULES, THE PATHS AND THE FLIGHT IN C (2 January 2027)
+
+- **ON HIS GO** (entry 1665). `a_p_r_i_r_DEV/DB/PCF/`: `pcf_rules.py`, `pcf_path.py`, `pcf_flight.py`, `pcf_flight.c`;
+  tests `tests/test_pcf_rules.py`, `test_pcf_path.py`, `test_pcf_flight.py`, `pcf_fixtures.py`. On no install list; no
+  engine file and no installer file changed; no tree recalculates anything. Coding practices met. Nothing ran on his
+  PC, and no real draw was read.
+- **TRIED,** in the cloud on invented draws, scripts and outputs in `exchange/PCF/BUILD/`: 61 tests passed. The C is
+  the same as a plain Python reference in all that is kept, on A's runs and on B's. Beside the preview he approved,
+  720,360 flights, none differs in who caught it or where; the flying takes half the time. 48 faults planted one at a
+  time, each noticed. Built as a 64-bit Windows DLL in the cloud, it asks for no other DLL, and Windows Python under
+  Wine passes all 61 tests with it: a rehearsal, and no Windows evidence.
+- **SMALL DEPARTURES FROM THE DESIGN'S LETTER,** none of them about what he ratified: joint turn 34, section 3
+  (`exchange/Claude_R062_PCF_Joint_Turn_34_20270102.md`).
+- **NEXT:** the reviewer reads part 1. Then part 2: the database, one draw's work, the workers, the command, the
+  checks.
+- Next numbers: EX_334 (Claude's); entry 1668; RAT-207; task T058.

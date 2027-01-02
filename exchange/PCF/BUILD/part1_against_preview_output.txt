@@ -1,0 +1,7 @@
+POWERBALL: 6 draws, 1,380 recipes each: 389,160 flights; 0 that differ in who caught or where; 0 runs that differ in the order of capture
+OZLOTTO: 6 draws, 1,380 recipes each: 331,200 flights; 0 that differ in who caught or where; 0 runs that differ in the order of capture
+the preview in plain Python: 1.91 s for a draw of both games
+DB/PCF, flying in C: 0.93 s for a draw of both games
+DB/PCF, its answers told: 0.27 s for a draw of both games
+B, 10,000 repeats, one seed, the 12 circles of LAST_DRAW RECENT EXIT_PLACE_AVERAGE: 0.08 s
+B, 10,000 repeats, one seed, the 12 circles of LAST_DRAW NOT_USED ANY: 0.29 s

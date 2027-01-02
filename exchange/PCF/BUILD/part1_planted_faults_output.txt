@@ -1,0 +1,98 @@
+without a fault: OK
+noticed: pcf_rules.py: a move just half way round counts as one
+    test_just_half_way_round_counts_as_none_and_what_goes_across_stays
+noticed: pcf_rules.py: a move does not go round the board
+    test_a_move_goes_the_shorter_way_round
+noticed: pcf_rules.py: RECENT counts 24 draws
+    test_recent_counts_the_last_25_draws_and_all_counts_them_all
+noticed: pcf_rules.py: a move counts half of the one four later
+    test_all_counts_each_move_alike_and_recent_halves_the_one_three_later
+noticed: pcf_rules.py: a number never drawn takes the first exit place
+    test_borrowed_and_no_direction_can_hold_at_once
+noticed: pcf_rules.py: the newest move is left out
+    test_recent_counts_a_numbers_own_appearances_and_not_the_draws_between
+noticed: pcf_rules.py: a number never goes by its own moves
+    test_recent_counts_a_numbers_own_appearances_and_not_the_draws_between
+noticed: pcf_rules.py: nought gets a minus sign when reversed
+    test_an_average_of_nought_flies_one_radian_clockwise_from_straight_right_and_reversed_does_too
+noticed: pcf_rules.py: the limit of no direction is a little too wide
+    test_the_limit_is_a_million_millionth_of_a_box_on_both_sides
+noticed: pcf_rules.py: the limit of no direction is a little too narrow
+    test_the_limit_is_a_million_millionth_of_a_box_on_both_sides
+noticed: pcf_rules.py: a number never drawn has no circle
+    test_a_number_never_drawn_has_the_circle_of_one_drawn_once_and_its_true_count_is_nought
+noticed: pcf_rules.py: one draw too few is counted
+    test_ten_per_cent_more_often_than_expected_is_a_circle_ten_per_cent_wider
+noticed: pcf_rules.py: directions are rounded
+    test_any_flies_in_the_middle_of_a_degree_clockwise_from_straight_right
+noticed: pcf_rules.py: directions at the edge of each degree
+    test_any_flies_in_the_middle_of_a_degree_clockwise_from_straight_right
+noticed: pcf_rules.py: turned anticlockwise
+    test_each_later_launch_turns_one_radian_further_and_is_worked_out_from_the_first
+noticed: pcf_rules.py: a batch begins at the wrong row
+    test_a_repeats_numbers_are_the_same_alone_among_many_and_in_batches
+noticed: pcf_rules.py: one bit fewer of each random number
+    test_the_worked_example_comes_out_in_every_digit_and_one_digit_changed_is_refused
+noticed: pcf_rules.py: equal counts go by the number
+    test_equal_counts_go_by_the_tie_order_and_never_by_the_number
+noticed: pcf_rules.py: RECENT counts all draws
+    test_recent_counts_the_last_25_draws_and_all_counts_them_all
+noticed: pcf_rules.py: LAST_DRAW with ANY is there twice
+    test_any_from_the_last_draw_uses_no_history_and_is_there_once_whichever_histories_are_asked_for
+noticed: pcf_rules.py: a share ten times too wide
+    test_a_list_gives_its_values_and_no_others
+noticed: pcf_rules.py: one character of a seed is another
+    test_the_rows_of_several_seeds_stand_one_under_the_other
+noticed: pcf_rules.py: all seeds have the same random numbers
+    test_every_use_barrel_target_seed_and_block_has_numbers_of_its_own
+noticed: pcf_path.py: the start itself is met at the launch
+    test_a_box_at_the_very_edge_of_the_widest_circle_is_not_near_enough
+noticed: pcf_path.py: a box just at the end of a piece is lost
+    test_a_box_at_the_very_edge_of_the_widest_circle_is_not_near_enough
+noticed: pcf_path.py: a box at a seam is met twice
+    test_a_box_at_the_very_edge_of_the_widest_circle_is_not_near_enough
+noticed: pcf_path.py: a box at the very edge is kept
+    test_a_box_at_the_very_edge_of_the_widest_circle_is_not_near_enough
+noticed: pcf_path.py: the limit of "through the centre" is too narrow
+    test_nearer_than_a_thousand_millionth_of_a_box_is_through_the_centre
+noticed: pcf_path.py: the limit of "through the centre" is too wide
+    test_nearer_than_a_thousand_millionth_of_a_box_is_through_the_centre
+noticed: pcf_path.py: distances are cut off and not rounded
+    test_a_launch_goes_to_1000_boxes_in_whole_millionths
+noticed: pcf_path.py: ties on a path go by the number
+    test_millionths_decide_and_not_the_last_digits_of_the_distance
+noticed: pcf_path.py: two images of a number the wrong way round
+    test_two_images_of_one_number_at_one_instant_go_by_their_row
+noticed: pcf_path.py: the first empty box of Oz Lotto catches
+    test_the_two_empty_boxes_of_oz_lotto_take_up_room_and_hold_nothing
+noticed: pcf_path.py: a launch goes 1,008 boxes
+    test_a_box_at_the_very_edge_of_the_widest_circle_is_not_near_enough
+noticed: pcf_path.py: a later launch is not turned
+    test_joined_they_are_the_whole_launch_box_for_box_in_the_order_asked
+noticed: pcf_path.py: nothing counts as through the centre
+    test_nearer_than_a_thousand_millionth_of_a_box_is_through_the_centre
+noticed: pcf_flight.py: the random numbers begin again after a block
+    test_a_fault_in_either_is_noticed
+noticed: pcf_flight.py: a flight goes on into the launch after the last
+    test_a_particle_that_is_never_caught_stops_the_run_which_says_which
+noticed: pcf_flight.c: the edge is inside
+    test_a_fault_in_either_is_noticed
+noticed: pcf_flight.c: a taken circle uses a random number
+    test_a_fault_in_either_is_noticed
+noticed: pcf_flight.c: a number that has caught is not taken
+    test_a_fault_in_either_is_noticed
+noticed: pcf_flight.c: a centre is counted with the last tenth
+    test_a_fault_in_either_is_noticed
+noticed: pcf_flight.c: the first flight for WORST is counted with TOP
+    test_a_fault_in_either_is_noticed
+noticed: pcf_flight.c: a second launch is not counted
+    test_every_flight_bin_and_tally_of_a_is_the_references
+noticed: pcf_flight.c: every later flight is said to have passed a taken circle
+    test_every_flight_bin_and_tally_of_a_is_the_references
+noticed: pcf_flight.c: a flight begins where the one before it ended
+    test_a_fault_in_either_is_noticed
+noticed: pcf_flight.c: all directions have the numbers of the first
+    test_circles_of_up_to_14_boxes_are_flown_right_also_where_a_table_has_empty_places
+noticed: pcf_flight.c: all repeats use the first row of random numbers
+    test_circles_of_up_to_14_boxes_are_flown_right_also_where_a_table_has_empty_places
+48 faults planted, one at a time; 0 not noticed
