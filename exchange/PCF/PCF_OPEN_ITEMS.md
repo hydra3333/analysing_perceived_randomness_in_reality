@@ -1,17 +1,16 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 0.9, 2 January 2027, 12:25 (RAT-205, e1654: no rough trial of its own). Version 0.8 was ratified by the
-owner, 00:03 (RAT-204, e1648), with the baseline.** The companion of `PCF_BASELINE.md`, whose codes it uses. A is
-R-062A, the single prediction; B is R-062B, 10,000 added up. When an item is settled, it moves into the baseline with
-its source and stays here as one line under "Settled". Nothing is dropped without a word.
+**Version 1.0, 2 January 2027, 16:00, with the baseline v1.0 and the design v0.4, RATIFIED (RAT-206, e1665).** The
+companion of `PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single prediction; B is R-062B, 10,000 added up.
+When an item is settled, it moves into the baseline with its source and stays here as one line under "Settled".
+Nothing is dropped without a word.
 
 ## 1. The roadmap, and where we are
 
-He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **STEPS 1 AND 2 ARE DONE** (the
-owner of the sample report, 2 January 2027: "I like that report", e1657). **STEP 5, THE WHOLE DESIGN, IS WRITTEN:**
-`DESIGN/PCF_DESIGN.md` (e1658). **NOW: step 6.** The reviewer gave v0.3 a conditional pass (turn 31); v0.4 answers him
-(turn 32, e1663), and he recommends that it be ratified (turn 33, e1664). **It waits for the owner.** A goes first; B
-follows on its own merits.
+He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **STEPS 1, 2, 5 AND 6 ARE DONE:**
+the baseline (now v1.0), the preview ("I like that report", e1657) and the whole design, `DESIGN/PCF_DESIGN.md`,
+reviewed twice (turns 31 to 33) and ratified on 2 January 2027, 16:00 (RAT-206). **NOW: step 7a, on his GO of the same
+words:** A is built in the cloud, in four parts, each read by the reviewer. A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -30,8 +29,8 @@ follows on its own merits.
 **After it:** the 154 earlier Powerball draws for a short list written down first (I-7); finer or other values in the
 loops. None of it follows by itself. R-063 is parked.
 
-**What can wait, and is not to grow into a stage:** a large replay on fair histories, every panel a page could have, a
-compiler, and sending PCF to QA and PROD.
+**What can wait, and is not to grow into a stage:** a large replay on fair histories, every panel a page could have,
+and sending PCF to QA and PROD.
 
 ## 2. For the owner to decide
 

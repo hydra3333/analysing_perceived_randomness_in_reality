@@ -36005,3 +36005,20 @@ vector methods are settled; until then this entry holds.
 - **IT WAITS FOR THE OWNER:** design v0.4 with its eleven differences (section 2) and the notes of turn 33. The GO for
   step 7a is a separate one. Nothing is built.
 - Next numbers: EX_334 (Claude's); entry 1665; RAT-206; task T058.
+
+## 1665. PCF: DESIGN v0.4 RATIFIED (RAT-206), AND THE GO FOR STEP 7a (2 January 2027)
+
+- **THE OWNER,** 16:00: "Ratified, and GO for 7a". It answers: "Do you ratify PCF design v0.4, with its eleven
+  differences and ChatGPT's build notes, and do I have your GO to build A in the cloud?"
+- **RAT-206:** the whole design of PCF (R-062), `exchange/PCF/DESIGN/PCF_DESIGN.md` v0.4, with the eleven differences
+  of its section 2 and the notes of the reviewer's turn 33, as kept under T-19 of PCF's open items. The baseline is
+  brought to v1.0 by it: the eleven differences and his decisions of the afternoon are in its requirements, each with
+  its source, and its section 12 lists them.
+- **GO FOR STEP 7a:** A is built in the cloud, in `a_p_r_i_r_DEV/DB/PCF` and `tests/`, in four parts, each pushed when
+  it is whole and read by the reviewer. On no install list; no engine file and no installer file changes. Nothing runs
+  on his PC: 7b has a GO of its own, and before it stands the talk about how he compiles.
+- In the design itself only the status words changed, and one tie-break that turn 33 put right (the order of the
+  loops' values in place of the recipe number).
+- **NEXT:** handover H-1 v155; then part 1, the rules, the paths and the flight in C, with the Python reference and
+  their tests.
+- Next numbers: EX_334 (Claude's); entry 1666; RAT-207; task T058.

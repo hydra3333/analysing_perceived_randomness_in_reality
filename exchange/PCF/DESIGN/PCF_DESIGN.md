@@ -1,16 +1,18 @@
 # PCF (R-062): the whole design, A and B
 
-**Version 0.4, 2 January 2027, for the owner and the reviewer. Steps 5 and 6 of the roadmap.** New in 0.4: the
-reviewer's turn 31 answered (`../../Claude_R062_PCF_Joint_Turn_32_20270102.md` says where each point went), and the
-owner's three answers of 15:25. New in 0.2 and 0.3, after his questions of 14:34 to 14:55: one flight routine in C for
-A and B from the first day; any number of repeats. The paper says how the baseline (`../PCF_BASELINE.md`, v0.9) is to
-be built: both experiments on the same tables, with the project's worker scheme in it from the start. Nothing in it is
-built yet, and nothing ran on the owner's PC; what was tried ran in the cloud, on fair invented draws. Written on
-Opus, Fable not being available.
+**Version 0.4, 2 January 2027. RATIFIED BY THE OWNER, 16:00 (RAT-206, e1665), with its eleven differences and the
+reviewer's notes of turn 33 (open items, T-19): "Ratified, and GO for 7a". Since then only these status words and one
+tie-break (section 6, number 6) have changed.** New in 0.4: the reviewer's turn 31 answered
+(`../../Claude_R062_PCF_Joint_Turn_32_20270102.md` says where each point went), and the owner's three answers of
+15:25. New in 0.2 and 0.3, after his questions of 14:34 to 14:55: one flight routine in C for A and B from the first
+day; any number of repeats. The paper says how the baseline (`../PCF_BASELINE.md`, now v1.0) is to be built: both
+experiments on the same tables, with the project's worker scheme in it from the start. Nothing in it is built yet, and
+nothing ran on the owner's PC; what was tried ran in the cloud, on fair invented draws. Written on Opus, Fable not
+being available.
 
 **Sections 1 to 6 are for everybody, in plain words. Sections 7 to 15 are the exact part,** for the reviewer and for
-whoever writes the programs. What the owner is asked to approve is the list in section 2; the rest carries out what he
-has decided already.
+whoever writes the programs. What the owner approved is the list in section 2; the rest carries out what he had
+decided already.
 
 ## 1. What it is, in one page
 
@@ -61,7 +63,7 @@ One line of plain words each, with why. Approving the design means approving thi
 | 10 | **For the best of so many, the page says how many entries as good luck gives on average,** in place of a chance with a ceiling. The mark that luck reaches 5 times in 100 at most stays beside it | you saw it in the sample. The chance with its ceiling says nothing just where it matters most |
 | 11 | **Your database commands open PCF's files on the disk, but not in memory** | as with the average vectors' file. You decided on 25 December to work on the disk, and these files are up to 0.65 GB |
 
-When you approve, the baseline gets these eleven changes and becomes version 1.0, so that the two papers say the same.
+The baseline has these eleven changes in it since its version 1.0, so that the two papers say the same.
 
 **You have decided these today, and they are in:**
 
@@ -227,9 +229,9 @@ baseline and were not in the sample; the sixth is yours.
 6. In section 7, the leaders' favourites as in the sample: number by number, the two tickets they make, and how such
    tickets would have done on past draws, the Powerball now too. That look back is always done in one way: it begins
    at the 51st test draw, and for each draw takes the 100 entries that lead over the test draws before it (by hits,
-   then points; and by points, then hits; then TOP before WORST, then the lower recipe number), and the seven numbers
-   and the Powerball they pick most, the lower number first among equals. It is a look back and no new test, and the
-   page says so.
+   then points; and by points, then hits; then TOP before WORST, then the order of the loops' values, the seed last),
+   and the seven numbers and the Powerball they pick most, the lower number first among equals. It is a look back and
+   no new test, and the page says so.
 7. At the top, that the run's own checks were sound, what the lists left out, and for how many of the later tickets
    the result was not there yet.
 

@@ -1,12 +1,13 @@
 # PCF (R-062): the baseline. What it is, what it must do, and how its results are read
 
-**Version 0.9, 2 January 2027, 12:25: v0.8 with two decisions of the owner put in, and nothing else:** no rough trial
-of its own (RAT-205, e1654), and the numbers of past draws by SQL (e1650). **VERSION 0.8 WAS RATIFIED BY HIM, 00:03
-(RAT-204, e1648):** "subject to you concurring with chatgpt latest review and making the changes, "Step 1 v0.8
-ratified. Proceed to Step 2."" Claude concurs, and the changes, wording only, are in (T27 and its addendum). One of
-two living documents. The other, `PCF_OPEN_ITEMS.md`, holds the roadmap and what is still to be decided, done, looked
-into or kept for later. Between them they are meant to be all that anyone needs; section 13 says which older papers
-are now only the record. Nothing here builds or runs anything. Written on Opus, Fable not being available.
+**Version 1.0, 2 January 2027, 16:00. RATIFIED BY THE OWNER with the design (RAT-206, e1665):** "Ratified, and GO for
+7a". It is v0.9 with the eleven differences of the design's section 2 and his decisions of that afternoon put in, so
+that the two papers say the same; section 12 lists them. Before it: v0.8 was ratified at 00:03 (RAT-204, e1648), and
+v0.9 took in no rough trial of its own (RAT-205, e1654) and past sevens by SQL (e1650). One of two living documents.
+The other, `PCF_OPEN_ITEMS.md`, holds the roadmap and what is still to be decided, done, looked into or kept for
+later. How it is built: `DESIGN/PCF_DESIGN.md`. Between them they are meant to be all that anyone needs; section 13
+says which older papers are now only the record. Nothing here builds or runs anything. Written on Opus, Fable not
+being available.
 
 **Since 0.5 PCF is two experiments.** **A, R-062A, single prediction:** each combination of the loops makes ONE
 prediction for a draw. **B, R-062B, aggregated prediction:** each makes 10,000 (provisional), and their counts are
@@ -140,8 +141,8 @@ whole percentage; 1,000 boxes and one radian; the tie order.
 | What is scored | the ticket that one run catches | a ticket made from the counts of 10,000 runs |
 | WORST | the seven left last | the seven caught least often |
 | Evidence | every flight, every circle met | counts, bins, first and last ticket of each seed |
-| All 200 draws of both games (trial, one cloud core) | under 6 minutes, 0.9 GB | one to two hours, size small |
-| When | by his command; weekly once he has tried it | by his command, very infrequently |
+| All 200 draws of both games (trials, one cloud core; more workers, less) | about 10 minutes, 1.3 GB | under an hour, 1.1 GB |
+| When | by his command; weekly once he has tried it | by his command, very infrequently; by itself on the i5 is his leaning (open items, I-10) |
 | Made | first | after it, on its own merits |
 | Draws used, to forecast from and to score against | the real ones | the real ones |
 
@@ -186,11 +187,13 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   beforehand, may be put to them later. That tests how robust they are; it confirms nothing, because those draws
   helped to make the later forecasts. PCF holds back no other draws; the reserves of other studies stand as they are.
   (e1578, T15)
-- **DRW-6 [B]** The draws come from a finished, checked R-052 results database of each game, read only: main numbers
-  in drawn order (`dnm_drawn_order`), the Powerball, and Oz Lotto's three supplementaries, these for scoring alone.
-  Which database, and exactly which draws, is written into the recipe and can be read again even when that database is
-  gone. **[A]** (D-7, e1643) If a draw is missing, at the beginning or in the middle, PCF stops and says which: a move
-  across a gap would be wrong.
+- **DRW-6 [B]** The draws come from the finished, checked R-052 results database of each game that goes furthest, read
+  only, held to the tree's own accepted results as the study AV does it: main numbers in drawn order
+  (`dnm_drawn_order`), the Powerball, and Oz Lotto's three supplementaries, these for scoring alone. Which database,
+  and exactly which draws, is written into the recipe and can be read again even when that database is gone. **[O]**
+  (2 January 2027, 15:25, e1663) If that database is behind the tree's results, or was built from others, PCF stops
+  and names `DB_BUILD.bat`. **[A]** (D-7, e1643) If a draw is missing, at the beginning or in the middle, PCF stops
+  and says which: a move across a gap would be wrong.
 - **DRW-7 [O]** PCF forecasts the seven main numbers of each game and, for the game Powerball, the Powerball itself
   (PBL-1 to PBL-7; 1 January 2027, 19:39). Oz Lotto's supplementaries are not forecast; they count in the scoring.
 
@@ -253,7 +256,8 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   - SAME_NUMBER_AVERAGE for a number with no earlier move to go by, because it never came or came only in the last
     draw: the direction of EXIT_PLACE_AVERAGE is borrowed, at its real exit place if it has one;
   - an average that comes to nought: **[O]** the first launch is one radian clockwise from straight right (e1582).
-    This comes last, after any borrowing. **[B]** REVERSED then takes that same heading, not its opposite.
+    Nought means shorter than a million-millionth of a box (RAT-206). This comes last, after any borrowing. **[B]**
+    REVERSED then takes that same heading, not its opposite.
 - **LCH-8 [B]** So, at one target, a start, history and vector give one set of seven starts, directions and paths, the
   same for every seed, circle and radius share, and in B for every repeat; only what catches differs. Under ANY the
   directions come from the seed, and in B are new in each repeat.
@@ -304,7 +308,9 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   later way round. The other six start numbers are ordinary places. Without this PCF repeats the last draw (6.9 of 7).
   (T14, T15)
 - **FLT-3 [B]** A circle is met if the path's nearest point to its centre is strictly nearer than its radius, ahead of
-  the launch, and no more than 1,000 boxes on. Touching the edge exactly is not a meeting. (T15, T19)
+  the launch, and no more than 1,000 boxes on. Touching the edge exactly is not a meeting. (T15, T19) The 1,000 boxes
+  are measured in whole millionths of a box, as in FLT-4; a path that comes nearer to a centre than a
+  thousand-millionth of a box goes through it. (RAT-206)
 - **FLT-4 [B]** Circles are asked in the order of those NEAREST POINTS, not of where the path enters them. Each time a
   free one is met there is one fresh chance; a circle missed may be met again on a later way round. Circles reached at
   the same instant go by the tie order (RNK-3), and the first that catches ends it. (T17, correction 3) The same
@@ -357,8 +363,9 @@ whole percentage; 1,000 boxes and one radian; the tie order.
 - **SED-2 [O]** In the loops the seed is a parameter like any other, and each seed's prediction is ranked and scored
   (e1639). **[B]** Five seeds are not five times the evidence: they play the same draws again. In B the counts of the
   five are added up as well, and that answer stands beside the single ones (e1636).
-- **SED-3 [O]** FRESH seeds, which nobody can know beforehand, are allowed for looking. **[B]** Each is written down
-  before it is used, and its results are kept apart from the five.
+- **SED-3 [O]** FRESH seeds, which nobody can know beforehand, are allowed for looking. **[B]** Each is made by the
+  PC's own source of chance, written down before it is used, and has files of its own; its results are never mixed
+  with the five. (RAT-206)
 - **SED-4 [B]** Separate runs of random numbers, by name, for each use (catching, ANY's headings, the tie order),
   game, barrel, target and seed. The tie order alone is the same for all seeds (RNK-3). None depends on later draws,
   on the order of the work, on how many workers there are, on which settings are run beside it, on what is recorded or
@@ -416,8 +423,10 @@ whole percentage; 1,000 boxes and one radian; the tie order.
 ## 6. Requirements: B, the aggregated prediction (R-062B)
 
 - **RNK-1 [B]** 10,000 repeats for each seed, PROVISIONAL. That the simulation be repeated and the numbers ranked is
-  his idea, as the reviewer noted it on 29 December in the reviewer's words. The number is the AIs', and a value in a
-  list. It is settled when ANY has been measured too: without ANY two seeds share 6.9 to 7.0 of the TOP seven at
+  his idea, as the reviewer noted it on 29 December in the reviewer's words. The number is the AIs'. **[O]** It is a
+  line in the lists, any whole number, and 10,000 if the line is missing (2 January 2027, 14:34, e1659); each number
+  has a database of its own, with the number in its name. **[B]** The first 10,000 are the same ones whatever the
+  number. It is settled when ANY has been measured too: without ANY two seeds share 6.9 to 7.0 of the TOP seven at
   10,000, and 6.8 to 6.9 at 1,000.
 - **RNK-2 [A]** The counts are ranked once for each seed, and once for the five added up. TOP is the first seven and
   WORST the last seven of ONE order; for the Powerball the first one and the last one of its own order. WORST is a
@@ -460,10 +469,11 @@ whole percentage; 1,000 boxes and one radian; the tie order.
 - **EVD-6 [B]** Kept ready as tables, so that ordinary questions answer at once: for each prediction TOP and WORST,
   hits, repeaters and newcomers, divisions and points; in B the count and rank of every number, by seed and together;
   and, by chance in bins, how many circles were asked, missed, caught and passed because taken (REP-20).
-- **EVD-7 [B]** Each forecast keeps the day and time it was made and the last draw its database held. It is called
-  RETROSPECTIVE if the outcome was already in that database, and otherwise OUTCOME ABSENT FROM THE SOURCE. That and
-  the time say where it came from, and do not prove that it was ahead of its draw: a tree that is weeks behind makes
-  no real forecasts. A saved forecast is scored as saved, and never made again for scoring. (T21)
+- **EVD-7 [B]** Each forecast keeps the day and time it was made and the last draw its database held. It is marked
+  "result already there" if the outcome was in that database, and otherwise "result not there yet" (RAT-206; until
+  then RETROSPECTIVE and OUTCOME ABSENT FROM THE SOURCE). That and the time say where it came from, and do not prove
+  that it was ahead of its draw: a tree that is weeks behind makes no real forecasts. A saved forecast is scored as
+  saved, and never made again for scoring. (T21)
 - **EVD-8 [A]** Only the random numbers themselves are not kept; what each of them decided is, in A.
 - **EVD-9 [B]** **How A's evidence is kept whole and still small.** Many flights share a path. So each path is stored
   once, with the boxes on it that some flight met; for each target and circle each number's radius, or what it is made
@@ -490,8 +500,8 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   says what to write. Its programs live in the tree's `DB\PCF`.
 - **DBS-2 [O]** **Separate databases for A and B** (e1638), **one for each game: four files in all** (e1642). Each is
   whole in itself: results, recipes and what evidence the experiment keeps. **[B]** Their names say what they are even
-  away from their folder: `R062A_SINGLE_POWERBALL_<stamp>.sqlite`, `R062B_AGGREGATED_POWERBALL_<stamp>.sqlite`, and so
-  for Oz Lotto; reports likewise. Each says inside which experiment and game it is; a command that is given the
+  away from their folder: `R062A_SINGLE_POWERBALL_<stamp>.sqlite`, `R062B_AGGREGATED_10000_POWERBALL_<stamp>.sqlite`,
+  and so for Oz Lotto; reports likewise. Each says inside which experiment and game it is; a command that is given the
   other's file refuses before it writes anything, and never goes over to the other experiment by itself.
 - **DBS-3 [O]** **The same tables for both:** his thought of 1 January (e1638). **[B]** One definition, one
   dictionary, one diagram, one set of views. The run's own row says which experiment it is, how many repeats, and
@@ -508,7 +518,8 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   follows B's counts to a score; each table and field marked with the experiment it is for; third normal form unless a
   packed table is explained.
 - **DBS-6 [B]** The commands he has for the R-052 database (query, open, Python) must be able to open these too, by
-  name, on disk and in memory. They go on opening the R-052 database when nothing else is asked for.
+  the file's path, on the disk; not in memory (RAT-206, as for the study AV; he works on the disk). They go on opening
+  the R-052 database when nothing else is asked for.
 
 ### What lives on, and what is made again
 
@@ -519,12 +530,15 @@ whole percentage; 1,000 boxes and one radian; the tie order.
 - **LIF-3 [B]** The program never deletes anything. Nor is there anything left that would have to go to save space:
   the flights of the weighting not chosen would have been some 22 GB, and A whole is now under one.
 - **LIF-4 [B]** A database that he has moved or deleted is for the program one that is not there: the next run says so
-  and begins a new one (RUN-2). All of it can be made again from the same draws and recipes.
+  and begins a new one (RUN-2). All of it can be made again from the same draws and recipes. A report he has deleted
+  is made again only when he asks.
 - **LIF-5 [B]** A new database is begun beside the old one, which is left alone, only for: a change that can alter a
-  forecast or a flight; another seed in the five; another number, or another order of drawing, among the earlier
-  mains, or **an earlier Powerball,** which since 1 January also shapes later forecasts (T21). The draw that was
-  corrected is scored again with the forecast saved for it; the forecasts after it are made again beside the old ones.
-  A corrected supplementary of Oz Lotto only scores again. A mended report, view or scoring rule makes nothing again.
+  forecast or a flight; another seed in the five; another number of repeats; another number, or another order of
+  drawing, among the earlier mains, or **an earlier Powerball,** which since 1 January also shapes later forecasts
+  (T21). **[O]** After a corrected draw the new one is made whole, and no old ticket is copied into it (2 January
+  2027, 15:25, e1663; his words of 10 December, e959: the same draws always give the same forecasts, and if official
+  results ever changed "we toss prod and start afresh"). **[B]** A corrected supplementary of Oz Lotto, or a mended
+  scoring rule, only scores again, also when there is no new draw. A mended report or view makes nothing again.
 
 ## 8. Requirements: the reports
 
@@ -542,9 +556,10 @@ scored ticket. What follows holds for both unless it is said otherwise.
   first alone gives a plain ranking of that one variable. The limits (all, 5, 2, 100) can be changed. Branches begin
   closed.
 - **REP-5 [O]** Both tables by each of four criteria: hits, then points; points, then hits; wins in a division he
-  chooses, with all the divisions in view; and how far from luck, with the comparison and its unit shown. Hits, points
-  and divisions won stand in plain view in every one of them, for him to form his own view (e1643); what luck gives
-  stands beside them, and hides or leaves out nothing.
+  chooses, with all the divisions in view; and how far from luck, with the comparison and its unit shown: "furthest
+  from luck", above or below, measured in main numbers right against what luck gives on average over the same draws
+  (RAT-206). Hits, points and divisions won stand in plain view in every one of them, for him to form his own view
+  (e1643); what luck gives stands beside them, and hides or leaves out nothing.
 - **REP-6 [O]** The report opens with **hits first, then points**; **points first, then hits** is as easy to choose
   and does everything the other does, levels and Top 100 alike: "D2 as long as [points first, hit second] is an option
   to choose (and I will look at that)." (1 January 2027, T19; this settles D-2)
@@ -644,11 +659,13 @@ lucky draw; hits say much more.
   points and divisions won and form a view as well"). It is the AIs' yardstick and puts no limit on his. For one
   ticket the chance of its total of hits, points or wins is counted exactly; that holds whatever the forecast has
   learned from earlier draws. For the luckiest of K, that chance times K, and never more than 1, is an UPPER BOUND:
-  luck does no better than that, however alike the tickets are. It is not the chance of the winner, nor the chance
-  that the draw is fair, and when it is large it says nothing. K is everything searched: TOP and WORST, ON and OFF,
-  seeds, both experiments if both were looked through, each criterion, each run of draws, and each side (too good, too
-  bad). The report says what K was. If the search grows because of what was seen, no counting puts that right: then
-  new draws. (T21)
+  luck does no better than that, however alike the tickets are. **What the page shows** (RAT-206): that chance times K
+  without the ceiling, which is how many entries as good luck gives among so many, on average; and beside it the mark
+  that luck reaches 5 times in 100 at most, which comes from the bound. It is not the chance of the winner, nor the
+  chance that the draw is fair, and when it is large it says nothing. K is everything searched: TOP and WORST, ON and
+  OFF, seeds, both experiments if both were looked through, each criterion, each run of draws, and each side (too
+  good, too bad). The report says what K was. If the search grows because of what was seen, no counting puts that
+  right: then new draws. (T21)
 - **JDG-5 [B]** For an average of main hits, one setting less another, ON less OFF, or hits less LAST's hits: the lead
   over luck in usual spreads, by one formula that also holds whatever was learned. It is a description and no test: it
   need not follow a bell curve, and where the spread is nought it tells nothing. It does not hold for points or
@@ -681,22 +698,28 @@ many has by luck? And for each: why?
 
 - **RUN-1 [O]** Nothing runs on his PC without his GO: the finished program's trial (step 7b) and the first real run
   of A, and later B's taste, trial and run, each need their own. **[A]** It runs in DEV on the 3900X. **[O]** **One
-  program under `DB\PCF`, with a command for A and a command for B** (e1642); neither starts the other. **[B]** One
-  flight routine for both: the recorder on or off, one repeat or many.
+  program under `DB\PCF`, with a command for A and a command for B** (e1642); neither starts the other. **[O]** One
+  flight routine for both, in C from the first day: "keeping a common code base is a good thing of itself" (2 January
+  2027, 14:43 and 14:55, e1659, e1660). **[B]** The same routine in plain Python is kept for the tests alone, and the
+  C is held to it on A's runs and on B's. Without the C file both commands say so and stop.
 - **RUN-2 [O]** One rule for every run: if there is no database, begin one; otherwise make what is missing of what the
   lists ask for, score what has been drawn since, and make the next forecast. **[B]** Stopped and started again, it
-  goes on from the last whole draw (DBS-4). A command that only makes the reports makes no forecast.
+  goes on from the last whole draw (DBS-4). A run is finished only when it is scored, checked and reported; one that
+  was stopped is finished by the next start, and only then can there be "nothing new", which ends at once without a
+  report. It checks its own work, beginning from what the lists ask for; if anything does not fit, it says what and
+  makes no page. What the screen said lies in each run's ZIP. A command that only makes the reports makes no forecast.
+  (RAT-206)
 - **RUN-3 [O]** Progress (LOC): one common function, called at chosen outer loops, the inner calls there but commented
   out; no clock inside the flights; one line an update, old lines kept, thousands separated, with the values of the
   loops at that level; elapsed, remaining and ETA by simple arithmetic when a line is printed; the total is the work
   of THIS run; if there are ever several workers only the main program speaks. The start with the work intended,
   changes of phase, long writing and checking, warnings at once, the end with time, sizes and places. **[B]** Its unit
   is one draw of one game: 400 for the marked 200 of both, and each new draw due besides.
-- **RUN-4 [B]** Plain Python and NumPy first. By what was measured in the cloud neither C, Cython nor several workers
-  is needed, A being a matter of minutes. If a trial on his PC shows otherwise, they are looked at again (open items,
-  section 6). **[O]** No rough trial of its own (RAT-205, e1654, his "yes brilliant" to both AIs' advice, after the
-  preview had shown the sizes and times). The shaking of the coke bottle "on the actual PC" (e1643) is step 7b, and a
-  taste of B comes at the start of step 8. Open items, T-10.
+- **RUN-4 [O]** The project's own workers from the start, for A and B (`workers` and `spread` of the tree's
+  `ENVIRONMENT.ini`; 2 January 2027, 13:09, e1657), and C for the flight (RUN-1). **[B]** One draw of one game is one
+  task; the main program alone writes; one worker is the reference, and any number gives the same rows. **[O]** No
+  rough trial of its own (RAT-205, e1654). The shaking of the coke bottle "on the actual PC" (e1643) is step 7b, and
+  with it goes a taste of B, before B is built (15:25, e1663). Open items, T-10.
 - **RUN-5 [O]** **When they run** (e1639, e1641). B: very infrequently, by his command alone. A: by his command, until
   he has tried it out and kicked its wheels; then it joins the weekly job, by a change of its own with his approval.
   PCF is an experiment and not a method: it stays out of the methods, their rankings and Mode H. **[A]** Until then
@@ -716,12 +739,10 @@ many has by luck? And for each: why?
   `D:\DELETE_ME\` by a task file, as its rulebook allows.
 
 **How large the first run is.** For the marked 200 of both games A makes 552,000 predictions, in 24 million flights
-with those for WORST: under 6 minutes and 0.9 GB in the trial, and about 2 seconds for a new draw in both games. B
-makes 5,520 million simulated predicted draws, in 41,400 million flights. Without ANY it took 20 minutes in the trial,
-each repeat having a run of random numbers of its own. With ANY it is a rough reckoning: **one to two hours** for the
-200, and under a minute for a new draw; the 45 minutes told to him came before each repeat had its own run. All on one
-cloud core, on invented draws, and never on his PC: a pilot's figures, and no promise for Windows. His `D:` had 494 GB
-free on 31 December.
+with those for WORST: about 10 minutes with one worker, its checks and page in it, and 1.3 GB; a few seconds for a new
+draw in both games. B makes 5,520 million simulated predicted draws, in 41,400 million flights: 52 minutes with one
+worker and 1.1 GB, and about 15 seconds for a new draw. Reckoned up from a few invented draws on one cloud core, and
+never on his PC (design, sections 3 and 16). His `D:` had 494 GB free on 31 December.
 
 **Who does what with the results.** He runs and holds the databases, which are too large for Git, and shares what he
 wants of the reports. **[A]** (D-8, e1643) The first real report of each experiment, page and text together, is
@@ -743,7 +764,8 @@ forecast is PCF's rule and was not talked over for it. (T12 to T17, T19, T21)
 
 ## 12. Where this differs from what he decided or was shown before
 
-One line each. He approves this list, not only the paper.
+One line each. He approves this list, not only the paper. **The first eleven were approved with v0.8 (RAT-204); 4, 5
+and 9 have been overtaken since by what follows.**
 
 1. The radius shares are 20, 60 and 100% before his 10% steps; edges wrapped before bounced. As he agreed in talk.
 2. Four databases, one for each game and experiment. On 29 December he was told four of another kind, and in v0.4 six.
@@ -766,6 +788,25 @@ One line each. He approves this list, not only the paper.
     RAT-205.)
 11. Nothing is deleted to save space: "the flights of the weighting not kept are deleted" has no point any more.
 
+**Approved with the design, 2 January 2027, 16:00 (RAT-206);** the why of each is in the design's section 2:
+
+1. Several workers from the start, for A and B.
+2. The flight in C from the first day, one routine for A and B; plain Python for the tests alone.
+3. B's databases are about 1.1 GB for both games, not "small".
+4. "Result not there yet" and "result already there".
+5. A fresh seed is made by the PC's own source of chance.
+6. The page can put the results furthest from luck first, above or below.
+7. Each run checks its own work, and makes no page if something does not fit; known examples of the random numbers and
+   of the C file are tried at the start.
+8. Three tiny limits written down (FLT-3, LCH-7).
+9. Nothing new: it ends at once. A stopped run is finished first. What the screen said lies in the ZIP.
+10. For the best of so many: how many entries as good luck gives on average, and the mark of 5 in 100.
+11. His database commands open PCF's files on the disk, not in memory.
+
+**His decisions of that afternoon,** in this paper now: 10,000 as a value that can be changed (14:34); one code for A
+and B, in C for both (14:43, 14:55); stop if the results database is behind, no tickets copied after a correction, B's
+taste at 7b (15:25).
+
 **His own changes of 1 January 2027 are no differences and need no approval again** (e1632 to e1647): the weighted
 curve in reserve; the circle and its weighting in one loop; the names of the loops and of the vectors; averages kept,
 direction only, the reverse kept; the Powerball forecast on a board of its own; A and B apart; every combination one
@@ -775,9 +816,9 @@ never drawn counting as drawn once for the weighting.
 
 ## 13. The papers
 
-**Read these:** this one; `PCF_OPEN_ITEMS.md`; and, from step 2 on, the design paper with the tables and their
-diagram. The database's own documents (diagram, every table, view and field) will be made by a program, beside the
-programs in `DB\PCF`.
+**Read these:** this one; `PCF_OPEN_ITEMS.md`; and the design, `DESIGN/PCF_DESIGN.md`, with the tables and their
+diagrams beside it. The database's own documents (diagram, every table, view and field) will be made by a program,
+beside the programs in `DB\PCF`.
 
 **Now the record.** All in `exchange/`; what still holds in them is above. If something seems missing here, look there
 and say so.
@@ -798,6 +839,7 @@ and say so.
 | joint turns 18 to 21, with the addendum to 20 | this baseline, reconciled |
 | `ChatGPT_R062_PCF_Single_And_Aggregated_Updated_Position_20270101.md` | the split into A and B |
 | joint turns 22 to 27 | the split assessed; WORST in A; ties in B |
+| joint turns 28 to 33 | the preview in plain English; the corrections of its tables; the design reviewed twice |
 
 Trial programs and their outputs: `exchange/CLAUDE_WEB_TOOLS/pcf_r062/`, on invented draws only. They are the history
 of the talks and not the reference for the rules (section 7 of the open items says where they differ).
@@ -817,3 +859,4 @@ of the talks and not the reference for the rules (section 7 of the open items sa
 | 0.7, 1 January 2027, 23:25 | the reviewer's turn 25: the evidence contract, one order along a path, B's wording |
 | 0.8, 2 January 2027 | no number without a circle (WGT-3, his); A and B plainly apart; turn 27. RATIFIED (RAT-204) |
 | 0.9, 2 January 2027, 12:25 | no rough trial of its own (RAT-205, e1654); past sevens by SQL (e1650) |
+| 1.0, 2 January 2027, 16:00 | the design's eleven differences and his decisions of the afternoon. RATIFIED (RAT-206) |
