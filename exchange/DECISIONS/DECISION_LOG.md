@@ -36022,3 +36022,11 @@ vector methods are settled; until then this entry holds.
 - **NEXT:** handover H-1 v155; then part 1, the rules, the paths and the flight in C, with the Python reference and
   their tests.
 - Next numbers: EX_334 (Claude's); entry 1666; RAT-207; task T058.
+
+## 1666. HANDOVER H-1 v155 (2 January 2027)
+
+- **H-1 v155** and its introductory blurb: a new section 6ZZA for entries 1657 to 1665 (PCF's whole design written,
+  reviewed twice and ratified; the GO for step 7a; what to read before a line of code; lessons), the rest by named
+  replacements (`CLAUDE_WEB_TOOLS/h1v155/`).
+- **NEXT:** part 1 of step 7a.
+- Next numbers: EX_334 (Claude's); entry 1667; RAT-207; task T058.
