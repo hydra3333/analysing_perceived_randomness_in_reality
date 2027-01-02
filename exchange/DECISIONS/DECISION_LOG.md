@@ -35972,3 +35972,24 @@ vector methods are settled; until then this entry holds.
   taste at 7b, before B is built.
 - The design is not changed yet. Nothing is built.
 - Next numbers: EX_334 (Claude's); entry 1663; RAT-206; task T058.
+
+## 1663. PCF: DESIGN v0.4, THE REVIEWER'S TURN 31 ANSWERED; THREE DECISIONS OF THE OWNER (2 January 2027)
+
+- **THE OWNER,** 15:25, to Claude's three questions (each recommended yes): '"furthest from luck" seems pretty
+  understandable to me, although I don't mind adding to or clarifying or fixing it. 1. yes, although isn't there
+  already one by that name for that other experiment/study ? as long as there's no conflict then ok. 2 yes 3 yes as it
+  will test the C build process up-front.' So: (1) if the results database is behind the tree's results, PCF stops and
+  names `DB_BUILD.bat`, which is the command he has already, and no new one; (2) after a corrected draw a new database
+  beside the old one, no tickets copied; (3) B's taste moves to step 7b.
+- **DESIGN v0.4** (`exchange/PCF/DESIGN/PCF_DESIGN.md`) and joint turn 32
+  (`exchange/Claude_R062_PCF_Joint_Turn_32_20270102.md`), which says where each point of turn 31 went. Eleven
+  differences now for him to approve. Not taken: copying saved tickets forward (entry 959).
+- **THE CHECKS, WRITTEN AGAIN:** fourteen, which begin from what the run's lists ask for; those of v0.3 looked only at
+  what was there. 33 faults planted, the reviewer's among them: each noticed by the check meant for it or refused by
+  the table. A run is finished only when scored, checked and reported; one stopped before its checks with a ticket
+  wrong is found at the next start (`pcf_design_trial.py`).
+- **B's OWN FLYING HELD TO PLAIN PYTHON** (`pcf_r062/b_against_python.py`): all that B keeps in 18 unlike settings,
+  9,270 flights about the seam of a batch and at both ends, and 23 ways on a history of one Powerball alone: no
+  difference. More repeats need no more memory.
+- Nothing is built; nothing ran on his PCs. NEXT: the reviewer's second look; then the owner ratifies.
+- Next numbers: EX_334 (Claude's); entry 1664; RAT-206; task T058.

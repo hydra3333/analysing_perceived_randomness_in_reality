@@ -4,8 +4,11 @@ It fills the tables of pcf_definition.sql the way the real program will, for a f
   A, in three runs: run 1 makes the draws with a shortened list (RADIUS_SHARE 20 and 60%), the last of them not drawn yet; run 2, one
   draw later, scores that saved forecast, makes the next one, and adds 100% to the old draws, where wider circles meet new boxes on old
   paths; run 3 has nothing to do but its checks. Then the same draws made at once with the whole list, to compare.
-  B, for a few draws, in the same tables: every repeat with its own row of random numbers, ANY whole, to 1,000 boxes and on.
-Then flights told by v_met beside the run, circle by circle; the checks of pcf_checks.sql, and each of them again with a fault planted.
+  A run stopped between its last draw and its checks, with a fault in it: the next start must find it.
+  B, for a few draws, in the same tables: every repeat with its own row of random numbers, ANY whole, to 1,000 boxes and on. And B with few
+  repeats in two runs, seed 5 first and the others later, beside B made at once.
+Then flights told by v_met beside the run, circle by circle; the checks of pcf_checks.sql, and each of them again with faults planted: mine
+and those of the reviewer's turn 31.
 The flying is the preview's (exchange/PCF/PREVIEW/pcf_preview.py); B's, many repeats at once, is written here.
 Run from a_p_r_i_r_DEV with PYTHONPATH=src:src/methods:DB/AV:../exchange/PCF/PREVIEW:
     python3 -B ../exchange/PCF/DESIGN/pcf_design_trial.py <folder> <draws of A> <draws of B> [repeats]"""
@@ -30,6 +33,7 @@ from evaluation.divisions import division
 HERE = Path(__file__).resolve().parent
 TEXT, CHECKS = (HERE / 'pcf_definition.sql').read_text('ascii'), (HERE / 'pcf_checks.sql').read_text('ascii')
 THOUSANDS, BLOCK = 100_000, old.BLOCK
+EACH = re.compile(r'-- check (\w+): [^\n]*\n(?:--[^\n]*\n)*((?:WITH|SELECT).*?);', re.S)
 WHOLE = {'STARTING_NUMBERS_TYPE': old.STARTS, 'PRIOR_HISTORY_LENGTH_CONSIDERED': old.LENGTHS,
          'INITIAL_VECTOR_TYPE': (old.AVERAGE, old.REVERSED, old.SAME, old.ANY),
          'CIRCLE': tuple(dict.fromkeys(one[0] for one in old.FIELDS)), 'RADIUS_SHARE': (.2, .6, 1.), 'SEED': (1, 2, 3, 4, 5)}
@@ -90,7 +94,8 @@ class Book:
             key, 'invented', self.numbers[self.known - 1], digest, 'trial', 'trial',
             f'Python {platform.python_version()}, NumPy {np.__version__}, SQLite {sqlite3.sqlite_version}, {platform.system()}', now()))
         base.executemany('INSERT INTO asked VALUES (?,?,?)',
-                         [(key, loop, str(one)) for loop, its in lists.items() for one in its])
+                         [(key, loop, str(round(100 * one) if loop == 'RADIUS_SHARE' else one)) for loop, its in lists.items()
+                          for one in its])
 
         def known(table: str, columns: str, row: tuple) -> int:
             """The key of a row of a list, made if it is new."""
@@ -103,7 +108,7 @@ class Book:
             base.execute(f'INSERT INTO {table} ({first},{columns}) VALUES (?{",?" * len(row)})', (made, *row))
             return made
         for one in lists['SEED']:
-            known('seed', 'sed_pulse_time,sed_pulse', self.pulses[one - 1])
+            base.execute('INSERT INTO seed VALUES (?,?,?) ON CONFLICT DO NOTHING', (one, *self.pulses[one - 1]))
         names, fields = 'way_starting_numbers_type,way_prior_history_length_considered,way_initial_vector_type', {}
         ways = {way: known('way', names, way) for way in old.WAYS if way[0] in lists['STARTING_NUMBERS_TYPE']
                 and way[1] in (*lists['PRIOR_HISTORY_LENGTH_CONSIDERED'], 'NOT_USED') and way[2] in lists['INITIAL_VECTOR_TYPE']}
@@ -128,7 +133,7 @@ class Book:
     def run(self, lists: dict, through: int, first: int) -> dict:
         """One start of the command, when the source holds the draws up to `through`: what is missing from target `first` on,
         and the next."""
-        begun, base = perf_counter(), self.base
+        begun, base, self.first = perf_counter(), self.base, first
         self.learn(through)
         key, made = self.begin_run(lists), 0
         for target in range(first, through + 1):
@@ -141,14 +146,17 @@ class Book:
                 base.commit()
                 made += 1
         scored = self.score(key)
-        base.execute('UPDATE run SET run_ended = ? WHERE run_id = ?', (now(), key))
+        unfinished = [one for one, in base.execute('SELECT run_id FROM run WHERE run_ended IS NULL ORDER BY 1')]
+        faults = {name: many for one in unfinished for name, many in self.faults(one).items()}
+        if not faults:                                              # the real program writes the report before this line
+            base.executemany('UPDATE run SET run_ended = ? WHERE run_id = ?', [(now(), one) for one in unfinished])
         base.commit()
-        return {'run': key, 'draws': made, 'scored': scored, 'seconds': perf_counter() - begun, 'faults': self.faults(key)}
+        return {'run': key, 'draws': made, 'scored': scored, 'seconds': perf_counter() - begun, 'faults': faults}
 
     def faults(self, key: int) -> dict:
         """{check: how many faults} of those that find any; the keys too."""
-        found = {name: len(self.base.execute(words, {'run': key}).fetchall())
-                 for name, words in re.findall(r'-- check (\w+): [^\n]*\n(SELECT.*?);', CHECKS, re.S)}
+        its = {'run': key, 'first': self.numbers[0] + self.first}
+        found = {name: len(self.base.execute(words, its).fetchall()) for name, words in EACH.findall(CHECKS)}
         found['keys'] = len(self.base.execute('PRAGMA foreign_key_check').fetchall())
         return {name: many for name, many in found.items() if many}
 
@@ -261,6 +269,7 @@ class Book:
                     again if name in ('launch_set', 'start', 'path_box') else ' ON CONFLICT DO UPDATE SET bin_asked = bin_asked + '
                     'excluded.bin_asked, bin_caught = bin_caught + excluded.bin_caught, bin_expected = bin_expected + '
                     'excluded.bin_expected, bin_taken = bin_taken + excluded.bin_taken' if name == 'chance_bin' else ''), rows)
+        self.pool(key, target)
 
     def tickets(self, key: int, target: int, missing: dict, fresh: bool, results: dict, put: dict) -> None:
         """The predictions, and TOP and WORST of each."""
@@ -275,7 +284,6 @@ class Book:
         def words(seven) -> str:
             return ' '.join(str(one + 1) for one in sorted(int(one) for one in seven))
         ranks = [board.before(target, number)['rank'] for board in self.boards]
-        counts = {}
         for recipe, (way, way_id, _, field_id, seed) in missing.items():
             lcs = top + way_id * 1000 + (seed if way[2] == old.ANY else 0)
             if self.experiment == 'R062A':
@@ -289,20 +297,37 @@ class Book:
                 caught = results[recipe, board.id]
                 whole, half = (np.bincount(its.ravel(), minlength=board.numbers) for its in (caught, caught[:len(caught) // 2]))
                 put['capture_count'] += [(top + recipe, board.id, i + 1, int(a), int(b)) for i, (a, b) in enumerate(zip(whole, half))]
-                counts.setdefault((way_id, field_id, board.id), np.zeros(board.numbers, dtype=int))
-                counts[way_id, field_id, board.id] += whole
                 orders.append(np.lexsort((rank, -whole)))
             for which, at in (('FIRST', 0), ('LAST', -1)):
                 put['example_ticket'].append((top + recipe, which, words(results[recipe, 1][at]),
                                               int(results[recipe, 2][at, 0]) + 1 if pb else None))
             one(recipe, None if way[2] == old.ANY else lcs, both(orders, pb))
-        for (way_id, field_id), recipe in self.pools.items() if fresh else ():
-            one(recipe, None, both([np.lexsort((rank, -counts[way_id, field_id, board.id]))
-                                    for board, rank in zip(self.boards, ranks)], pb))
         if fresh:
             orders = [np.lexsort((rank, -board.marks[:target].sum(axis=0))) for board, rank in zip(self.boards, ranks)]
             one(self.controls['LAST'], None, {'TOP': (self.mains[target - 1], self.balls[target - 1])})
             one(self.controls['FREQUENCY'], None, both(orders, pb))
+
+
+    def pool(self, key: int, target: int) -> None:
+        """B's five seeds added up, wherever all five are there and their sum is not."""
+        base, number, pb = self.base, self.numbers[0] + target, len(self.boards) > 1
+        top, ranks = number * THOUSANDS, [board.before(target, number)['rank'] for board in self.boards]
+        singles = {}
+        for recipe, (_, way_id, _, field_id, _) in self.recipes.items():
+            singles.setdefault((way_id, field_id), []).append(top + recipe)
+        for name, recipe in self.pools.items():
+            if base.execute('SELECT 1 FROM prediction WHERE prd_id = ?', (top + recipe,)).fetchone():
+                continue
+            orders = []
+            for board, rank in zip(self.boards, ranks):
+                counted = np.array([many_ for many_, in base.execute(
+                    f"SELECT SUM(cnt_times) FROM capture_count WHERE cnt_prd_id IN ({','.join(map(str, singles[name]))}) AND "
+                    'cnt_brl_id = ? GROUP BY cnt_number ORDER BY cnt_number', (board.id,))])
+                orders.append(np.lexsort((rank, -counted)))
+            base.execute('INSERT INTO prediction VALUES (?,?,?,?,NULL)', (top + recipe, number, recipe, top + key))
+            base.executemany('INSERT INTO ticket VALUES (?,?,?,?)', [
+                (top + recipe, end, ' '.join(str(one + 1) for one in sorted(seven.tolist())), int(ball) + 1 if pb else None)
+                for end, (seven, ball) in both(orders, pb).items()])
 
 
 def both(orders: list, pb: bool) -> dict:
@@ -338,8 +363,8 @@ def fixed(path: old.Path_, at: int) -> tuple:
 
 
 def turned(tables: dict, board: old.Board, number: int, at: int, used: np.ndarray, rank: list, reach: float) -> tuple:
-    """The same for the 360 directions of ANY: 360 x boxes, made for the directions in use; 9 where there is no box."""
-    near, label, made = tables.setdefault((number, at), (np.full((360, 1), 9.), np.zeros((360, 1), dtype=int), set()))
+    """The same for the 360 directions of ANY: 360 x boxes, made for the directions in use; infinity where there is none."""
+    near, label, made = tables.setdefault((number, at), (np.full((360, 1), np.inf), np.zeros((360, 1), dtype=int), set()))
     wanted = set(used.tolist()) - made
     if wanted:
         rows = {}
@@ -347,7 +372,7 @@ def turned(tables: dict, board: old.Board, number: int, at: int, used: np.ndarra
             down, across = heading(turn)
             rows[turn] = old.Path_(0, board, number, old.atan2(down, across), (down, across), [], reach, rank).piece(at)
         width = max(near.shape[1], max(map(len, rows.values())))
-        more = [np.full((360, width), fill) for fill in (9., 0)]
+        more = [np.full((360, width), fill) for fill in (np.inf, 0)]
         more[0][:, :near.shape[1]], more[1][:, :label.shape[1]] = near, label
         near, label = more[0], more[1].astype(int)
         for turn, its in rows.items():
@@ -437,29 +462,79 @@ def told(base: sqlite3.Connection) -> dict:
     return found
 
 
-# A fault for each check: what to change in a sound database, and the check that must notice it.
-FAULTS = {
-    'belongs': "UPDATE prediction SET prd_lcs_id = prd_lcs_id + 1000 WHERE prd_id = (SELECT MIN(prd_id) FROM prediction JOIN made ON "
-               "mad_id = prd_mad_id WHERE mad_run_id = :run AND prd_lcs_id IS NOT NULL)",
-    'paths': 'UPDATE path SET pth_brl_id = 3 - pth_brl_id WHERE pth_id = (SELECT MAX(pth_id) FROM path)',
-    'flights': 'DELETE FROM flight WHERE (flt_prd_id, flt_brl_id, flt_order) = (SELECT MAX(flt_prd_id), 1, 3 FROM flight)',
-    'endings': 'UPDATE flight SET flt_col = flt_col + 1 WHERE (flt_prd_id, flt_brl_id, flt_order) = '
-               '(SELECT MAX(flt_prd_id), 1, 2 FROM flight)',
-    'tickets': "UPDATE ticket SET tkt_numbers = '1 2 3 4 5 6 7' WHERE tkt_end = 'TOP' AND "
-               "tkt_prd_id = (SELECT MAX(flt_prd_id) FROM flight)",
-    'ranks': "UPDATE ticket SET tkt_numbers = '1 2 3 4 5 6 7' WHERE tkt_end = 'TOP' AND tkt_prd_id = (SELECT MAX(prd_id) "
-             "FROM prediction JOIN recipe ON rcp_id = prd_rcp_id WHERE rcp_kind = 'FIVE_SEEDS')",
-    'sevens': "UPDATE ticket SET tkt_numbers = '1 1 3 4 5 6 7' WHERE tkt_end = 'TOP' AND "
-              "tkt_prd_id = (SELECT MAX(tkt_prd_id) FROM ticket)",
-    'ties': 'UPDATE number_before SET nbf_tie_rank = 1 WHERE nbf_tgt_number = (SELECT MAX(tgt_number) FROM target) AND nbf_brl_id = 1 AND '
-            'nbf_number = 7',
-    'bins': 'UPDATE chance_bin SET bin_caught = bin_caught + 1 WHERE (bin_tgt_number, bin_way_id, bin_fld_id, bin_seed, '
-            'bin_brl_id, bin_end, bin_tenth) = (SELECT bin_tgt_number, bin_way_id, bin_fld_id, bin_seed, bin_brl_id, bin_end, bin_tenth '
-            'FROM chance_bin ORDER BY bin_tgt_number DESC LIMIT 1)',
-    'scores': 'UPDATE score SET scr_hits = 7 - scr_hits WHERE (scr_prd_id, scr_end) = (SELECT MAX(scr_prd_id), \'TOP\' FROM score)',
-    'missing': 'DELETE FROM score WHERE (scr_prd_id, scr_end) = (SELECT MAX(scr_prd_id), \'TOP\' FROM score)',
-    'counts': 'UPDATE capture_count SET cnt_times = cnt_times + 1 WHERE cnt_prd_id = (SELECT MAX(cnt_prd_id) FROM capture_count) '
-              'AND cnt_brl_id = 1 AND cnt_number = 5',
+# Faults to plant, one at a time: (what it is, the check that must notice it, or 'the table' where the table itself must refuse it): SQL.
+# {A}, {B}: the last prediction that has flights, or counts. {NEXT}: the last one not scored yet. Most of the second half is the reviewer's,
+# turn 31.
+LAST_BIN = ('(bin_tgt_number, bin_way_id, bin_fld_id, bin_seed, bin_brl_id, bin_end, bin_tenth) = (SELECT bin_tgt_number, bin_way_id, '
+            'bin_fld_id, bin_seed, bin_brl_id, bin_end, bin_tenth FROM chance_bin WHERE bin_asked > bin_caught '
+            'ORDER BY bin_tgt_number DESC LIMIT 1)')
+IN_A = {
+    ('launches of another way', 'belongs'):
+        'UPDATE prediction SET prd_lcs_id = prd_lcs_id + 1000 WHERE prd_id = (SELECT MIN(prd_id) FROM prediction JOIN made ON '
+        'mad_id = prd_mad_id WHERE mad_run_id = :run AND prd_lcs_id IS NOT NULL)',
+    ('a flight is missing', 'flights'): 'DELETE FROM flight WHERE (flt_prd_id, flt_brl_id, flt_order) = ({A}, 1, 3)',
+    ('a flight ended elsewhere', 'endings'): 'UPDATE flight SET flt_col = flt_col + 1 WHERE (flt_prd_id, flt_brl_id, flt_order) = '
+                                             '({A}, 1, 2)',
+    ('TOP is not what was caught', 'tickets'): "UPDATE ticket SET tkt_numbers = '1 2 3 4 5 6 7' WHERE tkt_end = 'TOP' AND tkt_prd_id = {A}",
+    ('a number twice in a ticket', 'sevens'): "UPDATE ticket SET tkt_numbers = '1 1 3 4 5 6 7' WHERE tkt_end = 'TOP' AND tkt_prd_id = {A}",
+    ('a tie place twice', 'ties'): 'UPDATE number_before SET nbf_tie_rank = 1 WHERE nbf_tgt_number = {A} / 100000 AND nbf_brl_id = 1 AND '
+                                   'nbf_number = (SELECT MAX(nbf_number) FROM number_before WHERE nbf_tie_rank = 2 AND nbf_brl_id = 1 AND '
+                                   'nbf_tgt_number = {A} / 100000)',
+    ('a catch too many in the bins', 'bins'): f'UPDATE chance_bin SET bin_caught = bin_caught + 1 WHERE {LAST_BIN}',
+    ('hits counted wrongly', 'scores'): "UPDATE score SET scr_hits = scr_hits + 1 WHERE (scr_prd_id, scr_end) = (SELECT MAX(scr_prd_id), "
+                                        "'TOP' FROM score)",
+    ('a score is missing', 'missing'): "DELETE FROM score WHERE (scr_prd_id, scr_end) = (SELECT MAX(scr_prd_id), 'TOP' FROM score)",
+    ('WORST of a ticket not scored yet is missing', 'sevens'): "DELETE FROM ticket WHERE tkt_end = 'WORST' AND tkt_prd_id = {NEXT}",
+    ('a whole prediction not scored yet is missing', 'complete'): ('DELETE FROM flight WHERE flt_prd_id = {NEXT}',
+                                                                   'DELETE FROM prediction WHERE prd_id = {NEXT}'),
+    ('a recipe that was asked for is missing', 'complete'): 'DELETE FROM recipe WHERE rcp_id = 700',
+    ('a control is missing at the next draw', 'complete'): "DELETE FROM prediction WHERE prd_id = (SELECT MAX(prd_id) FROM prediction JOIN "
+                                                           "recipe ON rcp_id = prd_rcp_id WHERE rcp_kind = 'LAST')",
+    ("a particle's start is missing", 'starts'):
+        'DELETE FROM start WHERE (stt_lcs_id, stt_brl_id, stt_particle) = (SELECT prd_lcs_id, 1, 3 FROM prediction WHERE prd_id = {NEXT})',
+    ('an ending outside its circle', 'endings'):
+        'UPDATE path_box SET pbx_near = 5.5 WHERE (pbx_pth_id, pbx_launch, pbx_millionths, pbx_row, pbx_col) = (SELECT stt_pth_id, '
+        'flt_launch, flt_millionths, flt_row, flt_col FROM flight JOIN prediction ON prd_id = flt_prd_id JOIN start ON stt_lcs_id = '
+        'prd_lcs_id AND stt_brl_id = 1 AND stt_particle = 2 WHERE flt_prd_id = {A} AND flt_brl_id = 1 AND flt_order = 2)',
+    ("a prediction tied to another draw's work", 'the table'): 'UPDATE prediction SET prd_mad_id = (SELECT MIN(mad_id) FROM made) WHERE '
+                                                               'prd_id = {NEXT}',
+    ("ANY's launches without their seed", 'belongs'):
+        'UPDATE launch_set SET lcs_id = lcs_id - lcs_sed_id, lcs_sed_id = NULL WHERE lcs_id = '
+        '(SELECT MAX(lcs_id) FROM launch_set WHERE lcs_sed_id IS NOT NULL)',
+    ('all bins of one board and end are missing', 'bins'): "DELETE FROM chance_bin WHERE bin_tgt_number = {A} / 100000 AND bin_brl_id = 1 "
+                                                           "AND bin_end = 'TOP'",
+    ('a catch moved from one circle to another', 'bins'): (
+        f'UPDATE chance_bin SET bin_caught = bin_caught + 1 WHERE {LAST_BIN}',
+        'UPDATE chance_bin SET bin_caught = bin_caught - 1 WHERE (bin_tgt_number, bin_way_id, bin_fld_id, bin_seed, bin_brl_id, bin_end, '
+        'bin_tenth) = (SELECT bin_tgt_number, bin_way_id, bin_fld_id, bin_seed, bin_brl_id, bin_end, bin_tenth FROM chance_bin WHERE '
+        'bin_caught > 0 AND bin_way_id = 2 ORDER BY bin_tgt_number DESC LIMIT 1)'),
+    ('more catches than tries in a bin', 'the table'): f'UPDATE chance_bin SET bin_caught = bin_asked + 1 WHERE {LAST_BIN}',
+    ('a number of WORST is not whole', 'sevens'): "UPDATE ticket SET tkt_numbers = '1.5 ' || SUBSTR(tkt_numbers, INSTR(tkt_numbers, ' ') "
+                                                  "+ 1) WHERE tkt_end = 'WORST' AND tkt_prd_id = {NEXT}",
+    ('how many of the last draw came again is wrong', 'scores'):
+        'UPDATE score SET scr_hits_from_last = scr_hits_from_last - 1 WHERE (scr_prd_id, scr_end) = (SELECT scr_prd_id, scr_end FROM score '
+        'WHERE scr_hits_from_last > 0 AND scr_run_id = :run LIMIT 1)',
+    ('a score at a draw that is not known', 'scores'): "INSERT INTO score SELECT tkt_prd_id, tkt_end, :run, 0, 0, 0, 0 FROM ticket WHERE "
+                                                       "tkt_prd_id = {NEXT} AND tkt_end = 'TOP'",
+}
+IN_B = {
+    ('a count too many', 'counts'): 'UPDATE capture_count SET cnt_times = cnt_times + 1 WHERE (cnt_prd_id, cnt_brl_id, cnt_number) = '
+                                    '({B}, 1, 5)',
+    ("the five seeds' TOP is not the highest counts", 'ranks'): "UPDATE ticket SET tkt_numbers = '1 2 3 4 5 6 7' WHERE tkt_end = 'TOP' AND "
+                                                                "tkt_prd_id = {POOL}",
+    ('a number twice in a ticket', 'sevens'): "UPDATE ticket SET tkt_numbers = '1 1 3 4 5 6 7' WHERE tkt_end = 'TOP' AND tkt_prd_id = {B}",
+    ('hits counted wrongly', 'scores'): "UPDATE score SET scr_hits = scr_hits + 1 WHERE (scr_prd_id, scr_end) = (SELECT MAX(scr_prd_id), "
+                                        "'TOP' FROM score)",
+    ('a count of the first half is negative', 'the table'): 'UPDATE capture_count SET cnt_times_first_half = -5 WHERE (cnt_prd_id, '
+                                                            'cnt_brl_id, cnt_number) = ({B}, 1, 5)',
+    ('the first half counted wrongly', 'counts'):
+        'UPDATE capture_count SET cnt_times_first_half = cnt_times_first_half - 1 WHERE (cnt_prd_id, cnt_brl_id, cnt_number) = (SELECT '
+        'cnt_prd_id, 1, cnt_number FROM capture_count WHERE cnt_prd_id = {B} AND cnt_brl_id = 1 AND cnt_times_first_half > 0 LIMIT 1)',
+    ('one of the five seeds is missing under their sum', 'ranks'): (
+        'DELETE FROM capture_count WHERE cnt_prd_id = {B}', 'DELETE FROM recipe WHERE rcp_id = {B} % 100000'),
+    ("the five seeds' sum is missing", 'complete'): 'DELETE FROM prediction WHERE prd_id = {POOL}',
+    ('the first and last ticket are missing', 'kept'): 'DELETE FROM example_ticket WHERE ext_prd_id = {B}',
+    ('the tally of the flights is missing', 'kept'): 'DELETE FROM flight_tally WHERE tly_prd_id = {B}',
 }
 # What the tables themselves must refuse.
 REFUSED = {
@@ -477,20 +552,71 @@ REFUSED = {
 }
 
 
-def planted(book: Book, key: int, names: list) -> list:
-    """Each fault planted by itself and taken back: [what was not noticed]."""
-    base, unnoticed = book.base, []
+def planted(book: Book, key: int, faults: dict) -> str:
+    """Each fault planted by itself and taken back; what became of them."""
+    base, missed, refused, noticed = book.base, [], 0, 0
+    places = {'A': 'SELECT MAX(flt_prd_id) FROM flight', 'B': 'SELECT MAX(cnt_prd_id) FROM capture_count',
+              'NEXT': 'SELECT MAX(prd_id) FROM prediction WHERE prd_lcs_id IS NOT NULL',
+              'POOL': "SELECT MAX(prd_id) FROM prediction JOIN recipe ON rcp_id = prd_rcp_id WHERE rcp_kind = 'FIVE_SEEDS'"}
+    where = {name: base.execute(words).fetchone()[0] for name, words in places.items()}
     base.commit()
-    base.execute('PRAGMA foreign_keys = OFF')
-    base.execute('PRAGMA ignore_check_constraints = ON')
-    for name in names:
-        changed = base.execute(FAULTS[name], {'run': key} if ':run' in FAULTS[name] else {}).rowcount
-        if changed < 1 or name not in book.faults(key):
-            unnoticed.append(f'{name} ({changed} changed)')
+    for (what, by), words in faults.items():
+        base.execute('PRAGMA foreign_keys = OFF')                                   # a loose end is for the other checks to see too
+        try:
+            for one in (words,) if isinstance(words, str) else words:
+                changed = base.execute(one.format(**where), {'run': key} if ':run' in one else {}).rowcount
+                if changed < 1:
+                    missed.append(f'{what}: NOTHING WAS CHANGED')
+            found = book.faults(key)
+            noticed += by in found
+            if by not in found:
+                missed.append(f'{what}: {by} did not notice it; noticed by {list(found) or "none"}')
+        except sqlite3.IntegrityError as fault:
+            refused += by == 'the table'
+            if by != 'the table':
+                missed.append(f'{what}: refused by the table ({fault})')
         base.rollback()
-    base.execute('PRAGMA ignore_check_constraints = OFF')
     base.execute('PRAGMA foreign_keys = ON')
-    return unnoticed
+    return f'{len(faults)}: {noticed} noticed by the check meant for it, {refused} refused by the table itself; missed: {missed or "none"}'
+
+
+def stopped(folder: Path, game: str) -> str:
+    """A run stopped after its last draw was written and before it was scored and checked, with one ticket wrong; then started again, and
+    once more when the ticket is right again."""
+    book = Book(folder / 'stopped.sqlite', game, 'R062A', 1)
+    last = len(book.numbers)
+    book.learn(last)
+    book.first, key = last - 1, book.begin_run(WHOLE)
+    for target in (last - 1, last):
+        book.one_draw(key, target, book.recipes, True)
+        book.base.commit()
+    wrong = book.base.execute("SELECT tkt_prd_id, tkt_numbers FROM ticket WHERE tkt_end = 'TOP' AND "
+                              'tkt_prd_id = (SELECT MAX(flt_prd_id) FROM flight)').fetchone()
+    book.base.execute("UPDATE ticket SET tkt_numbers = '1 2 3 4 5 6 7' WHERE tkt_end = 'TOP' AND tkt_prd_id = ?", wrong[:1])
+    after = book.run(WHOLE, last, last - 1)
+    open_ = book.base.execute('SELECT COUNT(*) FROM run WHERE run_ended IS NULL').fetchone()[0]
+    book.base.execute("UPDATE ticket SET tkt_numbers = ? WHERE tkt_end = 'TOP' AND tkt_prd_id = ?", wrong[::-1])
+    again = book.run(WHOLE, last, last - 1)
+    left = book.base.execute('SELECT COUNT(*) FROM run WHERE run_ended IS NULL').fetchone()[0]
+    return (f"the next start made {after['draws']} draws, scored {after['scored']:,} tickets and found {after['faults'] or 'nothing'}, "
+            f"with {open_} runs still unfinished; put right: {again['faults'] or 'all sound'}, {left} unfinished")
+
+
+def in_two(folder: Path, game: str) -> str:
+    """B with few repeats, an odd number of them: seed 5 alone, then all five, beside all five at once."""
+    books = [Book(folder / f'two{one}.sqlite', game, 'R062B', 301) for one in range(2)]
+    last = len(books[0].numbers)
+    lists = {**WHOLE, 'CIRCLE': WHOLE['CIRCLE'][2:], 'RADIUS_SHARE': (.6,)}
+    first = books[0].run({**lists, 'SEED': (5,)}, last, last - 1)
+    second = books[0].run(lists, last, last - 1)
+    at_once = books[1].run(lists, last, last - 1)
+    names = 'starting_numbers, history, vector, circle, share, seed, kind'
+    asks = (f'SELECT {names}, target, "end", numbers, powerball, hits, points FROM v_ticket',
+            f'SELECT {names}, prediction / 100000, barrel, place, number, times, times_first_half FROM v_count JOIN prediction ON '
+            'prd_id = prediction JOIN v_recipe ON recipe = prd_rcp_id')
+    same = all(sorted(map(repr, books[0].base.execute(ask))) == sorted(map(repr, books[1].base.execute(ask))) for ask in asks)
+    return (f"seed 5 first, the others and the sum later: checks {first['faults'] or 'all sound'}, {second['faults'] or 'all sound'}; "
+            f"beside B made at once ({at_once['faults'] or 'all sound'}), its tickets and counts are {'the same' if same else 'DIFFERENT'}")
 
 
 def main(folder: Path, draws_a: int, draws_b: int, repeats: int) -> None:
@@ -510,8 +636,8 @@ def main(folder: Path, draws_a: int, draws_b: int, repeats: int) -> None:
         print(f"  A made at once: {did['seconds']:.1f} s; checks {did['faults'] or 'all sound'}; beside the one made in pieces: "
               + '; '.join(f'{name} {one[name][0]:,} rows, {"the same" if one[name] == two[name] else "DIFFERENT"}'
                           for name in one))
-        print('  When made: ' + '; '.join(f'{part}, {made}: {many:,}' for part, made, many in a.base.execute(
-            'SELECT part, made, COUNT(*) FROM v_ticket GROUP BY 1, 2')))
+        print('  When made: ' + '; '.join(f'{part}, result {then}: {many_:,}' for part, then, many_ in a.base.execute(
+            'SELECT part, result_then, COUNT(*) FROM v_ticket GROUP BY 1, 2')))
         worst = a.base.execute('''SELECT MAX(ABS(d - down)), MAX(ABS(a - across)), COUNT(*) FROM (
             SELECT v_start.down, v_start.across, SUM(move.share * move.down) AS d, SUM(move.share * move.across) AS a
             FROM v_start JOIN v_source_move AS move ON move.prediction = v_start.prediction AND move.barrel = v_start.barrel
@@ -523,8 +649,8 @@ def main(folder: Path, draws_a: int, draws_b: int, repeats: int) -> None:
         print(f'  The moves behind a direction, by SQL (v_source_move), averaged again: {worst[2]:,} particles, the largest '
               f'difference {max(worst[0], worst[1]):.1e} of a box')
         print(f'  {replayed(a)}')
-        names = [name for name in FAULTS if name not in ('counts', 'ranks') and not (name == 'paths' and game == 'OZLOTTO')]
-        print(f'  Faults planted in A, one at a time: {len(names)}; not noticed: {planted(a, 2, names) or "none"}')
+        print(f'  Faults planted in A, one at a time, {planted(a, 2, IN_A)}')
+        print(f'  A run stopped before its checks, with one ticket wrong: {stopped(folder, game)}')
         refused = []
         for name, words in REFUSED.items():
             try:
@@ -538,8 +664,9 @@ def main(folder: Path, draws_a: int, draws_b: int, repeats: int) -> None:
         b = Book(folder / f'R062B_AGGREGATED_{game}_DESIGN_TRIAL.sqlite', game, 'R062B', repeats)
         did = b.run(WHOLE, last - 1, last - draws_b)
         print(f"  B, {repeats:,} repeats: {did['draws']} draws in {did['seconds']:.0f} s, {did['seconds'] / did['draws']:.0f} s a draw; "
-              f"checks {did['faults'] or 'all sound'}; faults planted 4, not noticed: "
-              f"{planted(b, 1, ['counts', 'ranks', 'sevens', 'scores']) or 'none'}")
+              f"checks {did['faults'] or 'all sound'}")
+        print(f'  Faults planted in B, one at a time, {planted(b, 1, IN_B)}')
+        print(f'  B with 301 repeats in two runs: {in_two(folder, game)}')
         whole.base.execute('ATTACH ? AS b', (str(b.file),))
         same = whole.base.execute('''SELECT COUNT(*), SUM(ext_numbers = tkt_numbers AND ext_powerball IS tkt_powerball)
             FROM b.example_ticket JOIN b.prediction AS p ON p.prd_id = ext_prd_id JOIN b.v_recipe AS r ON r.recipe = p.prd_rcp_id

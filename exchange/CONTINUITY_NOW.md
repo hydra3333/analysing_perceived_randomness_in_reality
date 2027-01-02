@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 January 2027, 15:12 (entries 1116 to 1662: seven families released on 14 December; E_73 and
+**Last updated:** 2 January 2027, 15:44 (entries 1116 to 1663: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -123,10 +123,11 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   settings, 1,380 combinations with the seed; ANY in both; R-063 parked. The talks are joint turns 18 to 27; your
   decisions are entries 1631 to 1648. STEP 2, THE PREVIEW, IS DONE, in
   `exchange/PCF/PREVIEW/`: you like the report, and it is the pattern (entry 1657). No rough trial of its own (RAT-205,
-  entry 1654): its work goes to steps 7b and 8. STEP 5, THE WHOLE DESIGN, IS WRITTEN (entries 1658 to 1660):
-  `exchange/PCF/DESIGN/PCF_DESIGN.md` v0.3, sections 1 to 6 in plain words, with your worker scheme in it from the start,
-  one flight routine in C for A and B, and any number of repeats for B. NOW: the reviewer reads it (step
-  6); then YOU ratify, by its list of ten differences (section 2); then your GO to build A (7a). B by itself on the i5:
+  entry 1654): its work goes to steps 7b and 8. STEP 5, THE WHOLE DESIGN, IS WRITTEN:
+  `exchange/PCF/DESIGN/PCF_DESIGN.md` v0.4, sections 1 to 6 in plain words, with your worker scheme in it from the start,
+  one flight routine in C for A and B, and any number of repeats for B. STEP 6: the reviewer gave v0.3 a conditional
+  pass (turn 31); v0.4 answers him (turn 32, entry 1663). NOW: his second look; then YOU ratify, by its list of eleven
+  differences (section 2); then your GO to build A (7a). Before 7b: how you compile the C file, to be talked over. B by itself on the i5:
   your leaning, to be decided at step 8. Your thought of reports in ZIPs: R-065 (entry 1653). Your
   hunch, REVERSED may do better: written down before any real run (entry 1655).
   Nothing is built, and no run is
@@ -476,4 +477,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1663; RAT-206; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1664; RAT-206; task T058. The decision log's last entry is the authority.

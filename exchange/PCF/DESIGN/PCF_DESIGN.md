@@ -1,11 +1,12 @@
 # PCF (R-062): the whole design, A and B
 
-**Version 0.3, 2 January 2027, for the owner and the reviewer. Step 5 of the roadmap.** (New in 0.2 and 0.3, after the
-owner's questions of 14:34 to 14:55: one flight routine for A and B, in C for both from the first day; any number of
-repeats; ready to run by itself, on the i5 too.) It says how the baseline (`../PCF_BASELINE.md`, v0.9) is to be built:
-both experiments on the same tables, with the project's worker scheme in it from the start. Nothing in it is built
-yet, and nothing ran on the owner's PC; what was tried ran in the cloud, on fair invented draws. Written on Opus,
-Fable not being available.
+**Version 0.4, 2 January 2027, for the owner and the reviewer. Steps 5 and 6 of the roadmap.** New in 0.4: the
+reviewer's turn 31 answered (`../../Claude_R062_PCF_Joint_Turn_32_20270102.md` says where each point went), and the
+owner's three answers of 15:25. New in 0.2 and 0.3, after his questions of 14:34 to 14:55: one flight routine in C for
+A and B from the first day; any number of repeats. The paper says how the baseline (`../PCF_BASELINE.md`, v0.9) is to
+be built: both experiments on the same tables, with the project's worker scheme in it from the start. Nothing in it is
+built yet, and nothing ran on the owner's PC; what was tried ran in the cloud, on fair invented draws. Written on
+Opus, Fable not being available.
 
 **Sections 1 to 6 are for everybody, in plain words. Sections 7 to 15 are the exact part,** for the reviewer and for
 whoever writes the programs. What the owner is asked to approve is the list in section 2; the rest carries out what he
@@ -14,17 +15,20 @@ has decided already.
 ## 1. What it is, in one page
 
 Earlier draws give each of seven particles a place to start and a direction. Each flies over the board until a circle
-round some number catches it, by chance. The seven numbers caught are a ticket.
+round some number catches it, by chance. In Powerball one more particle does the same for the Powerball, on a board of
+its own.
 
-- **A makes one ticket for each recipe** (one full set of choices, the seed included): 1,380 recipes a game. It keeps
-  every flight, so any ticket can be followed afterwards.
-- **B does the same 10,000 times for each recipe and counts.** The seven numbers caught most often are its ticket. It
-  keeps the counts, not the flights.
+- **A makes two tickets from one flight of the seven,** for each recipe (one full set of choices, the seed included;
+  1,380 recipes a game). TOP is the seven numbers caught first. The particles then fly on until seven numbers are
+  left: those are WORST. A keeps every flight, so any ticket can be followed afterwards.
+- **B flies the seven 10,000 times for each recipe and counts.** TOP is the seven numbers caught most often, WORST the
+  seven caught least often. The five seeds are also added up into tickets of their own. B keeps the counts, not the
+  flights.
 
 **What you would do.** Start `PCF_A.bat REAL` in the tree's `DB\PCF` folder. It sees for itself what is missing: the
 first time everything, later only the new draws. It scores the tickets whose draws are now known, makes the tickets
 for the next draw, checks its own work, and puts the report into a ZIP of its own. Nothing is asked along the way. The
-first time takes some minutes, a new draw some seconds.
+first time takes some minutes, a new draw some seconds and its page half a minute.
 
 **Where things go.** Into the experiments' folder outside the tree, never into the tree or its backups:
 
@@ -46,27 +50,38 @@ One line of plain words each, with why. Approving the design means approving thi
 | | What is different | Why |
 | --: | :-- | :-- |
 | 1 | **Several workers from the start,** for A and for B. The baseline said one worker first | you asked for it (13:09 today). With one worker no extra process is started, and every result is the same, number for number |
-| 2 | **The flying is in C from the first day, one routine for A and B alike.** A plain Python copy of it is kept for the tests alone, to check the C against. The baseline had plain Python first, and C only if a trial showed the need | your words of this afternoon: you are very likely to go for C, "keeping a common code base is a good thing of itself", and is there any reason to keep one in Python and the other not? There is none that lasts. Tried: the same rows; B takes half the time, A about the same |
-| 3 | **B's databases are larger than you were told:** about 1.1 GB for both games, not "small" | its circles are counted for each seed, as the reviewer asked. Its time is shorter than told: under an hour with one worker, not one to two |
-| 4 | **If an earlier draw is ever corrected, a whole new database is made beside the old one.** The baseline would have kept the old forecasts and made only the later ones again | A takes minutes, so nothing cleverer is worth having. The old file stays and still shows what was forecast in time. A corrected supplementary only scores again |
-| 5 | **"In time" and "afterwards"** take the place of "outcome absent from the source" and "retrospective" | plain words. In time means: the result was not in the database that the ticket was made from |
-| 6 | **A fresh seed is made by your PC's own source of chance,** when you ask for one, and written down before it is used | nobody can know it beforehand, and nothing has to be fetched from the internet. The five agreed seeds stay as they are |
-| 7 | **The page can also put the results furthest from luck first, whether far above or far below** | the baseline asks for the unlucky ones too, and for an order by distance from luck; the sample page had neither |
-| 8 | **Two checks of its own work that you did not ask for** (section 4). Neither asks you anything | one is the reviewer's, agreed by both of us: it finds work that does not fit together. The other notices if a new NumPy ever gave other random numbers, and then stops before anything is written |
-| 9 | **Three tiny limits are written down.** The 1,000 boxes of a flight are measured in whole millionths of a box. A path nearer than a thousand-millionth of a box to a centre goes through it. An average move shorter than a million-millionth of a box counts as none | a computer's sums are not exact to the last digit, and without a written limit two programs could decide differently. The second you saw in the preview; the other two are new |
-| 10 | **A run that finds nothing new ends at once,** without a new report; and what the screen said is kept in each run's ZIP | so that a command can be left to run by itself, with nobody watching |
+| 2 | **The flying is in C from the first day, one routine for A and B alike,** and neither runs without the C file. A plain Python copy of it is kept for the tests alone. The baseline had plain Python first, and C only if a trial showed the need | your words of this afternoon: one code is a good thing of itself. Tried: the same rows; B takes half the time, A about the same |
+| 3 | **B's databases are larger than you were told:** about 1.1 GB for both games, not "small" | its circles are counted for each seed, as the reviewer asked |
+| 4 | **"Result not there yet" and "result already there"** take the place of "outcome absent from the source" and "retrospective" | plain words. They say what the results database held when the ticket was made, and no more: not that the draw had not been drawn |
+| 5 | **A fresh seed is made by your PC's own source of chance,** when you ask for one, and written down before it is used | nobody can know it beforehand, and nothing has to be fetched from the internet. The five agreed seeds stay as they are, and a fresh one has files of its own |
+| 6 | **The page can also put the results furthest from luck first, whether far above or far below** | the baseline asks for the unlucky ones too, and for an order by distance from luck; the sample page had neither |
+| 7 | **It checks its own work after every run, and if anything does not fit it says so and makes no page** (section 4). At the start it also tries one known example of the random numbers and one of the C file | both AIs want it: a wrong page would be worse than none. It asks you nothing |
+| 8 | **Three tiny limits are written down.** The 1,000 boxes of a flight are measured in whole millionths of a box. A path nearer than a thousand-millionth of a box to a centre goes through it. An average move shorter than a million-millionth of a box counts as none | a computer's sums are not exact to the last digit, and without a written limit two programs could decide differently. The second you saw in the preview; the other two are new |
+| 9 | **A run that finds nothing new ends at once,** without a new report. One that was stopped is finished first. What the screen said is kept in each run's ZIP | so that a command can be left to run by itself, with nobody watching |
+| 10 | **For the best of so many, the page says how many entries as good luck gives on average,** in place of a chance with a ceiling. The mark that luck reaches 5 times in 100 at most stays beside it | you saw it in the sample. The chance with its ceiling says nothing just where it matters most |
+| 11 | **Your database commands open PCF's files on the disk, but not in memory** | as with the average vectors' file. You decided on 25 December to work on the disk, and these files are up to 0.65 GB |
 
-When you approve, the baseline gets these ten changes and becomes version 1.0, so that the two papers say the same.
+When you approve, the baseline gets these eleven changes and becomes version 1.0, so that the two papers say the same.
 
-**Your words of this afternoon, and how they are in here**
+**You have decided these today, and they are in:**
+
+- **If the results database is behind the tree's own results, PCF stops** and tells you to run `DB_BUILD.bat`, the
+  command you have already (15:25).
+- **After a corrected draw a new database is begun beside the old one,** and no old tickets are copied into it (15:25;
+  and 10 December: the same draws always give the same forecasts). The old file stays. A corrected supplementary only
+  scores again.
+- **The small taste of B on your PC is part of step 7b,** before B is built, since the C file is tried on B's kind of
+  runs there anyway (15:25).
+
+**Your other words of this afternoon**
 
 - **The 10,000 can be changed.** It is a line in the lists file, and 10,000 if the line is missing. Each number of
   repeats has a database of its own, with the number in its name, so none spoils another (section 5).
 - **B may run by itself on the i5, with two workers.** You said "likely", so it is not taken as decided; until now B
-  was to run by your command alone. The design leaves the way open and asks nothing along the way. You decide at step
-  8. It would then need: PCF in a release, so that the i5's PROD gets it (that is the DB part, with its own approval);
-  the line `experiment_db_root` in that tree's `ENVIRONMENT.ini`; about 1.1 GB. The C file needs nothing installed: no
-  C runtime and no compiler.
+  was to run by your command alone. The design leaves the way open. You decide at step 8. It would then need: PCF in a
+  release, so that the i5's PROD gets it (that is the DB part, with its own approval); the line `experiment_db_root`
+  in that tree's `ENVIRONMENT.ini`; about 1.1 GB. The C file is meant to need nothing installed there; that is tried
+  before it runs there.
 
 **You have said yes to these already, and they are in:** past sevens by SQL and not on the page; no rough trial of its
 own; each run's reports in one ZIP; the leaders' favourite numbers with their tickets; about 1.3 GB and some 8 minutes
@@ -74,12 +89,13 @@ for A with one worker (10 with the checks and the page); the page's words as you
 
 ## 3. How fast is it, and what can make it faster?
 
-Times are from the cloud, both games, 200 draws and the next. Your PC will differ: step 7b measures it.
+Times are from the cloud, for both games, 200 draws and the next, reckoned up from a few draws: 12 of each game for A
+and 2 or 3 for B. Your PC will differ: step 7b measures it.
 
 **A is quick already.** With one worker the first run takes about 10 minutes, its checks and page included. Two
 workers took about 60% of the time over the flying itself. Writing the databases (1 to 2 minutes in all) and the
-checks (a little over a minute) are the main program's own and cannot be shared out. So with ten workers I reckon on 4
-to 5 minutes. A new draw in both games takes a few seconds, and the page half a minute.
+checks (about a minute and a half) are the main program's own and cannot be shared out. So with ten workers I reckon
+on 4 to 5 minutes. A new draw in both games takes a few seconds, and the page half a minute.
 
 **B is where speed counts.** All of its work, counted whole, with 10,000 repeats:
 
@@ -91,9 +107,10 @@ to 5 minutes. A new draw in both games takes a few seconds, and the page half a 
 
 All of them gave the same counts, tickets and bins. The last line is the design.
 
-**With several workers** (a reckoning, not a measurement): on the 3900X with ten, B's first run about 6 to 9 minutes.
-On the i5 with two, perhaps half an hour to an hour; it is an older processor, and nothing was measured on it. A new
-draw takes about half a minute on either, since one draw is one worker's task.
+**With several workers** (a reckoning from these figures, not a measurement; checks and page come on top): on the
+3900X with ten, B's first run about 6 to 9 minutes. On the i5 with two, perhaps half an hour to an hour; it is an
+older processor, and nothing was measured on it. A new draw takes about half a minute on either, since one draw is one
+worker's task.
 
 | Opportunity | What it gives | Recommendation |
 | :-- | :-- | :-- |
@@ -114,40 +131,46 @@ So left to run by itself, B is quick enough with or without C. What C gives is r
 more than for more repeats.
 
 **Heat.** Your 3900X has run hot under long loads. Minutes should not trouble it; hours may. `workers` can be set
-lower, and 7b and B's taste both watch for it.
+lower, and step 7b watches for it.
 
 ## 4. What happens when it is started
 
 1. It reads the tree's settings and the lists (section 5).
-2. It finds the newest results database of each game and reads the draws from it, without changing it. If a draw is
-   missing in the middle it stops and says which. If the tree already holds later results than that database, it says
-   so and goes on with what there is.
-3. It finds its own database, or begins one. If a draw it has used has been corrected since, it begins a new one and
-   says so.
-4. If there is nothing new, it says so and ends. Otherwise it says what it will make: how many draws, how many
-   recipes, how many workers. Then one line for each finished draw, with the time gone, the time left and when it
-   should end.
+2. It finds the results database of each game that goes furthest and reads the draws from it, without changing it. It
+   holds them to the tree's own accepted results, as the average vectors do. If that database is behind, or was built
+   from other results, it stops and tells you to run `DB_BUILD.bat`. If a draw is missing in the middle it stops and
+   says which.
+3. It finds its own database, or begins one, and holds it until the run is over, so that a second start is refused. If
+   a draw it has used has been corrected since, it begins a new one and says so.
+4. If there is nothing new, and no earlier run was stopped half-way, it says so and ends. Otherwise it says what it
+   will make: how many draws, how many recipes, how many workers. Then one line for each finished draw, with the time
+   gone, the time left and when it should end.
 5. Each draw is written whole or not at all. Stopped with Ctrl+C or otherwise, it goes on at the next start from the
    last whole draw.
 6. It scores every saved ticket whose draw is now known. A ticket never changes.
-7. It checks its own work: every ticket against its flights, every score against the draw, and so on, 12 questions in
-   all (section 12). If anything does not fit, the screen and the top of the page say so in plain words. Nothing is
-   deleted.
+7. It checks its own work with 14 questions (section 12): is every ticket there that the lists ask for, does each
+   agree with its flights, does each score agree with the draw, and so on.
 8. It makes the page and its text, puts them into a ZIP with what the screen said, and says where everything is, how
-   large, and how long it took.
+   large, and how long it took. Only now does the run count as finished. If it is stopped anywhere before, the next
+   start finishes it, its checks among the rest.
+
+**If a check finds something,** the screen says what in plain words, no page is made, and the run stays unfinished, so
+the next start says it again. Nothing is deleted. Everything can be made again, A in minutes and B in the time of its
+first run, so the remedy is a simple one: once the cause is known and mended, move that database aside and start
+again.
 
 **It stops by itself only when:** the experiments' folder is not named in the settings; a list holds a word it does
-not know; a draw is missing; the database belongs to the other experiment or is open elsewhere; the random numbers are
-not the agreed ones; the C file is missing or does not give the known answer to a small example; or a particle is
-still not caught after 1,000 launches (never yet seen; the most needed so far, in any trial, was 9). Each time it says
-what to do.
+not know; the results database is behind, or a draw is missing; PCF's own database knows later draws than the results
+do, belongs to the other experiment, or is open elsewhere; a known example does not come out right, of the random
+numbers or of the C file, or the C file is missing; a check finds something; or a particle is still not caught after
+1,000 launches (never yet seen; the most needed so far, in any trial, was 9). Each time it says what to do.
 
 **The commands**
 
 | Command | What it does |
 | :-- | :-- |
 | `PCF_A.bat REAL` | the whole of section 4, on the real draws |
-| `PCF_A.bat REPORT` | the report again, from what is there; makes no tickets |
+| `PCF_A.bat REPORT` | the page again, from the newest finished database of each game, or from a file you name; needs neither the results nor the C file, and makes no tickets |
 | `PCF_A.bat INVENTED 6202` | the same on an invented fair history, in files of its own |
 | `PCF_A.bat FRESH` | the real draws with one fresh seed, in files of its own |
 | `PCF_B.bat ...` | the same four for B, when it is built |
@@ -176,29 +199,39 @@ FAVOURITES_OF_THE_BEST = 100
 ```
 
 - **Shorten a list:** what was made stays, and is reported as far as it went. Put the value back, and it is caught up.
-- **Lengthen one** (RADIUS_SHARE takes any whole percentage): the next run adds the new recipes, to the old draws too.
-  Those tickets are marked "afterwards". Nothing old is moved or made again.
-- **B's part has one line more, `REPEATS = 10000`.** Any whole number may stand there; without the line it is 10,000.
-  Another number of repeats is another forecast, so each has a database of its own with the number in its name, for
-  example `R062B_AGGREGATED_10000_POWERBALL_<stamp>.sqlite`. Put 10,000 back, and the run goes on with the old one.
-  The first 10,000 runs are the same ones, whatever the number.
-- Each run keeps a copy of the lists it was given.
+- **Lengthen one** (RADIUS_SHARE takes any whole percentage from 1 to 100): the next run adds the new recipes, to the
+  old draws too. Those tickets are marked "result already there". Nothing old is moved or made again.
+- **B's part has one line more, `REPEATS = 10000`.** Any whole number from 1 may stand there; without the line it is
+  10,000. (With 1 there is no second half to compare with.) Another number of repeats is another forecast, so each has
+  a database of its own with the number in its name, for example `R062B_AGGREGATED_10000_POWERBALL_<stamp>.sqlite`.
+  Put 10,000 back, and the run goes on with the old one. The first 10,000 runs are the same ones, whatever the number.
+  The page always says the number that was used.
+- Each run keeps a copy of the lists it was given. The `[REPORT]` part changes only the page, and `PCF_A.bat REPORT`
+  is enough to see it.
 
 ## 6. The report
 
 **A's page is the sample you liked,** with real draws in it, and these additions. The first five were asked for in the
 baseline and were not in the sample; the sixth is yours.
 
-1. In sections 3 and 4 one more order: **furthest from luck, either way** (difference 7).
+1. In sections 3 and 4 one more order: **furthest from luck, either way** (difference 6). It is measured in main
+   numbers right: how many more, or fewer, than luck gives on average over the same draws. The largest difference
+   comes first, above or below; equal ones, those above first. For a group it is the average of its entries. Points
+   and division wins stand beside it and do not change the order, since a few lucky draws decide them.
 2. Besides the three choices of draws, **any run of draws,** by its first and last.
 3. In section 2, how often a particle ends on one of the numbers the seven started from; and beside "drawn again" what
    luck would give.
-4. In section 5, whether weighted circles only pull the tickets towards the numbers drawn most.
+4. In section 5, whether weighted circles only pull the tickets towards the numbers drawn most; and at the rows for
+   EXIT_PLACE_AVERAGE_REVERSED, that you had a hunch in its favour before any real result (2 January, entry 1655).
 5. In section 6, the chart for points as well as for hits.
 6. In section 7, the leaders' favourites as in the sample: number by number, the two tickets they make, and how such
-   tickets would have done on past draws.
-7. At the top, what the run's own checks found, what the lists left out, and how many of the later tickets were made
-   in time.
+   tickets would have done on past draws, the Powerball now too. That look back is always done in one way: it begins
+   at the 51st test draw, and for each draw takes the 100 entries that lead over the test draws before it (by hits,
+   then points; and by points, then hits; then TOP before WORST, then the lower recipe number), and the seven numbers
+   and the Powerball they pick most, the lower number first among equals. It is a look back and no new test, and the
+   page says so.
+7. At the top, that the run's own checks were sound, what the lists left out, and for how many of the later tickets
+   the result was not there yet.
 
 **One ZIP for each run,** in `REPORTS`, with the page, the text and what the screen said in it, for example
 `20270110-R062A_SINGLE_REAL_d1599_d1716_<stamp>.zip`. In Windows 11 it opens like a folder.
@@ -229,9 +262,9 @@ Everything lies in `a_p_r_i_r_DEV\DB\PCF`, and on neither install list (T-13).
 | `pcf_rules.py` | the boards, the values of the loops, what is known before a draw, starts and directions, circles, the named random numbers, and RULES, the version of everything that can change a forecast |
 | `pcf_flight.c`, `pcf_flight.dll` | the one flight routine, for A and B, and the file built from it |
 | `pcf_path.py`, `pcf_flight.py` | a path's boxes, piece by piece; the hand-over of the runs to the C file, and back |
-| `PCF_COMPILE.bat` | builds the DLL from its source, with the owner's Visual Studio 2026 |
+| `PCF_COMPILE.bat` | builds the DLL from its source. A proposal: how he compiles is to be talked over with him before step 7b (T-10) |
 | `pcf_draw.py` | ALL the work of one draw, for a worker: in, the draws before it and what is missing; out, the rows to write |
-| `pcf_database.py`, `pcf_definition.sql`, `pcf_checks.sql` | open or begin a database, write a draw whole, score, check |
+| `pcf_database.py`, `pcf_definition.sql`, `pcf_checks.sql` | open or begin a database, write a draw whole, score, check, finish a run |
 | `pcf_source.py` | the draws out of a results database, held to be whole; invented worlds |
 | `pcf_run.py` | the command: section 4, and nothing of the rules |
 | `pcf_report.py`, `pcf_page.txt` | the page, its text, the ZIP |
@@ -241,9 +274,11 @@ Used as they are: `research/work_pool.py` and `research/processor_layout.py` (wo
 `infrastructure/shared/settings.py` (`read_settings`, `worker_count`, `spread_value`, `experiment_folder`),
 `infrastructure/shared/command_times.py`, `evaluation/divisions.py`, `DB/system/db_find.py` and `db_session.py` (read
 only), AV's points for each division and its invented histories. **No file outside `DB\PCF` changes for A (its tests
-go to `tests\`), so no tree recalculates anything.** One small change to the DB part comes later and apart, with its
-own approval: `db_find.py` learns PCF's mark (`application_id` 0x50434631), so that `DB_OPEN`, `DB_QUERY` and
-`DB_PYTHON` open these files by path (DBS-6).
+go to `tests\`), so no tree recalculates anything.** One small change to the DB part comes at the end of step 7a, with
+its own approval, so that it can be tried at 7b (DBS-6): `db_find.py`, `db_session.py` and `db_status.py` learn PCF's
+mark (`application_id` 0x50434631), as they know the average vectors'. `DB_OPEN`, `DB_QUERY` and `DB_PYTHON` then open
+such a file by its path, on the disk, for reading or writing as he asks; working in memory and the save commands are
+refused with a line that says so (difference 11). Without a file's name they go on opening the results database.
 
 ## 8. What is known before a draw
 
@@ -282,6 +317,8 @@ The tie order has `PCF|TIE|<game>|<barrel>|<target>|block|0`.
 - **A worked example over two blocks** stands in `pcf_random_example_output.txt`. The program works it out at every
   start, which takes a few thousandths of a second. If the answer differs in any digit it stops before it writes.
 - Adding recipes, seeds or draws changes no other run's numbers, since each is named by what it is for.
+- A fresh seed is 64 bytes from the PC's own source (`secrets`), written into its database before its first use. It is
+  never mixed with the five.
 
 ## 10. Flying
 
@@ -310,39 +347,53 @@ numbers (one) are left. The caller asks for TOP on both boards first, then for t
   than the next piece has boxes.
 
 **The C does the work for A and for B, from step 7a on.** The same routine in plain Python, with the same in and out,
-lies with the tests (`tests\test_pcf_flight.py`) and is used for nothing else: it is the reference. Both fly the same
-runs of A, to TOP and to WORST, and are compared flight for flight. That is the strongest test there is for B's flying
-too, since B keeps no flights. Without the C file, or if it fails its small example, A and B say so and stop; they
-never change to another way of flying by themselves. Trials: `pcf_fly.c` and `one_routine.py`, 1,440,720 flights of A
-and two draws of B in each game, every row the same. B's first run was A's TOP in every case, 2,760 in each game, the
-Powerball with it.
+lies with the tests (`tests\test_pcf_flight.py`) and is used for nothing else: it is the reference. Without the C
+file, or if it fails its known example, A and B say so and stop; they never change to another way of flying by
+themselves.
 
-**The C file.** 64-bit, ordinary C, exact arithmetic without short cuts, and no instructions of one processor alone,
-so that the 3900X and the i5 give the same numbers. It uses no library: a trial build for Windows is 4 KB and asks for
-no runtime and no other DLL (`fly_for_windows.py`; built in the cloud, not yet loaded on Windows). `PCF_COMPILE.bat`
-builds it, once, on the 3900X at the beginning of step 7b; he keeps it in Git beside its source, and no other PC needs
-a compiler. Its fingerprint is part of `run_program`. At the start of every run it flies a small example whose answer
-is known. DEV needs no change for it. A release would: the DB part takes text files and two named programs now
+**Each of the two is held to the reference on its own kind of runs,** since A tries the going on and the evidence, and
+B the rows of random numbers, the 360 directions, the batches and the adding up. Tried so far, every row and every
+flight the same: A, 1,440,720 flights (`one_routine.py`). B (`b_against_python.py`), 18 settings unlike each other,
+301 repeats in batches of 128, everything that B keeps; 9,270 flights of 10,300 repeats in batches of 10,000, about
+the seam and at both ends, each end by its box; and all 23 ways on a history in which one Powerball comes every time,
+with circles up to 14 boxes. Places in a table where there is no box are marked with infinity, so that no circle,
+however large, can meet them. B's first run was A's TOP in every case, 2,760 in each game, the Powerball with it.
+
+**The C file.** 64-bit, ordinary C, exact arithmetic without short cuts (no fast mathematics, no joined multiply and
+add), and no instructions of one processor alone, so that the 3900X and the i5 give the same numbers. It uses no
+library, and is meant to need no runtime and no other DLL: a trial build in the cloud asked for none
+(`fly_for_windows.py`), but it was not loaded, and the real one is to be looked at on Windows. How he builds it is his
+to talk over before 7b. Whatever the way, the rules of the reviewer's paper of 31 December hold: built only when
+asked; into a place of its own; a build that fails leaves no older file to be taken for it; then it is looked at
+(64-bit, what it gives, what it asks for), loaded by its full path, and held to the reference before anything else
+uses it. Source and built file both lie in Git, with what it was built by; the file's fingerprint is part of
+`run_program`. DEV needs no change for it. A release would: the DB part takes text files and two named programs now
 (`file_form.py`), so a DLL needs a line there, with his approval, when PCF is to go to QA and PROD.
 
 **The last digit.** Sines, cosines and divisions may differ in the 16th figure between kinds of computer. In principle
 a flight could then part from another's. Whether it ever does is looked at in step 7b: the same invented history is
-run in the cloud and on his PC, and one fingerprint of all tickets is compared. The run's row says which kind of
-computer it was.
+run in the cloud and on his PC, and a fingerprint of each table is compared, flights and bins as well as tickets. Any
+difference is explained before a real run. The one figure that may differ is the sum of the chances in a bin, which
+decides nothing. The run's row says which kind of computer it was.
 
 ## 11. The tables
 
 `pcf_definition.sql` holds them, `PCF_DATABASE.md` explains them: diagrams with crow's feet, and every table, view and
-field. 28 tables, the dictionary among them, 15 views and 304 fields, every one with its words. All tables are STRICT
-and in third normal form but for `ticket` (its seven numbers are one text; `v_ticket_number` has them one by one),
-`tgt_draws_before` and the unit vector of a path, which are kept for plain reading. What is new since the preview,
-most of it from the reviewer's turn 29:
+field. 28 tables, the dictionary among them, 15 views and 304 fields, every one with its words. All tables are STRICT.
+They are in third normal form where nothing is gained by leaving it; some facts that could be worked out again are
+stored for speed or for plain reading: a ticket's seven numbers as one text (`v_ticket_number` has them one by one),
+the tie order and the number in `path_box`, `tgt_draws_before`, a path's unit vector, and the bins. What is new since
+the preview, most of it from the reviewer's turn 29:
 
 - **Keys say what they are of.** Everything of a draw has the draw's number x 100,000 in its key: prediction 159701171
   is recipe 1171 at draw 1597. So the keys do not depend on how many workers there were, on a stop in the middle, or
-  on the order in which draws were made.
+  on the order in which draws were made. A recipe's own number does depend on which list brought it in first, so two
+  files are compared by the names of the loops and never by recipe number. A seed keeps its agreed number, 1 to 5,
+  whichever comes first. There is room for draw numbers up to 20,000, 99,999 recipes, 99 ways, 999 seeds and 99,999
+  runs; beyond that the table refuses.
 - **Who made it, and when.** `made` has a row for each run's work on each draw; a prediction points to it. A recipe
-  added later to an old draw has a row of its own and is AFTERWARDS. `score` names the run that scored.
+  added later to an old draw has a row of its own, and `v_ticket.result_then` says ALREADY THERE. `score` names the
+  run that scored.
 - **No doubles where a key may be empty.** A recipe has a kind (COMBINATION, FIVE_SEEDS, LAST, FREQUENCY), and there
   is one rule of uniqueness for each. A control can have no loops.
 - **The start says both things apart:** whether its direction was borrowed, and whether there was none. `v_start`
@@ -359,23 +410,32 @@ most of it from the reviewer's turn 29:
 | What happens | What the program does |
 | :-- | :-- |
 | a new draw | scores the saved tickets, adds the next draw |
-| draws missed for weeks | makes them in order; those already drawn are AFTERWARDS |
+| draws missed for weeks | makes them in order; `result_then` tells which results were there already |
 | a list made longer | new recipes get the next numbers; for each old draw only what is missing is made. Paths already there are used again, and wider circles add boxes to them. No row already there changes but one kind: A's bins, when a seed is added to circles they count already |
 | a list made shorter | nothing is removed; the tickets waiting for a draw are still scored |
 | a supplementary corrected | the scores it touches are replaced, and name the new run |
-| any other number of an earlier draw corrected, the draw order too | a new database beside the old one |
+| any other number of an earlier draw corrected, the draw order too | a new database beside the old one, whole; no ticket is copied (section 2). The same draws give the same tickets again, up to the corrected one and for it; the old file says when its tickets were made. With B this costs its first run again, for each number of repeats in use |
 | RULES, the repeats or the five seeds changed | a new database beside the old one |
+| the scoring rule changed | every saved ticket is scored again, also when there is no new draw |
 | a database deleted or moved | none is found, so a new one is begun |
+| a report deleted | nothing by itself; `REPORT` makes it again |
+| a run stopped half-way | the next start makes the draws that are missing, then scores, checks and reports for both |
 
 RULES is raised by hand whenever a forecast can change. A test holds a set of tickets made once on an invented
 history: if they change and RULES does not, it fails.
 
 ## 12. The checks after each run
 
-`pcf_checks.sql`: 12 questions that must find nothing, and SQLite's own question whether every key leads somewhere.
-They look at the work of this run alone: about a fifth of a second for a new draw of a game, a little over a minute
-for a whole first run of both games. Each was tried with a fault planted for it, and each noticed it. What the tables
-refuse by themselves was tried too (seven cases).
+`pcf_checks.sql`: 14 questions that must find nothing, and SQLite's own question whether every key leads somewhere.
+They begin from what SHOULD be there, by the run's own lists, so that what is missing is found as well as what is
+wrong; those of v0.3 looked only at what was there, and let eleven of the reviewer's twelve examples through
+(`pcf_turn31_looked_at.py`). They look at the work of every run that is not finished: about a quarter of a second for
+a new draw of a game, about a minute and a half for a whole first run of both. Thirty-three faults were planted, one
+at a time, his among them: each was noticed by the check meant for it or refused by the table itself. A run stopped
+before its checks, with a fault in it, was found at the next start.
+
+**They show that the work fits together, and no more.** They cannot show that a rule is right, that nothing of a draw
+leaked into its own forecast, or that a flight met just the circles it should: that is for the tests (section 14).
 
 ## 13. Workers
 
@@ -389,13 +449,15 @@ refuse by themselves was tried too (seven cases).
   for row; 51 and 54 seconds with one, 29 and 36 with two. A draw's answer is about 3 MB and takes under a tenth of a
   second to hand over.
 - **Memory.** In B one seed is done after the other within a draw, and the repeats in batches of 10,000, so that only
-  so many random numbers are held at a time. A worker then takes about 0.3 GB, whatever the number of repeats; with
-  all five seeds held it was 1 GB (`b_memory.py`). Batches give the same rows as all at once: each begins at its own
-  row by PCG64's own way of jumping ahead (`b_repeats.py`).
+  so many random numbers are held at a time. Each batch is counted and then let go, so more repeats need no more
+  memory (`b_against_python.py`: 75 MB for 10,000 and 85 for 50,000, a few settings). A worker then takes about 0.3 GB
+  for a whole draw; with all five seeds held it was 1 GB (`b_memory.py`). Each batch begins at its own row by PCG64's
+  own way of jumping ahead. The first half is the first R // 2 repeats of all R, whatever the batches.
 - Only worker processes that the run itself started are ever ended, and only when one has failed or he has pressed
   Ctrl+C. That is the scheme's own rule (RAT-141) and is not touched.
-- PCF takes no lock of the tree, since it writes nothing in it. Its own database is held for the length of a run, so a
-  second start, or a database open for writing elsewhere, is told and refused.
+- PCF takes no lock of the tree, since it writes nothing in it. Its own database is the first thing a run opens or
+  begins, and it is held until the run ends, between draws too; so a second start, or a database open for writing
+  elsewhere, is told and refused.
 
 ## 14. Tests, and how it is built
 
@@ -418,11 +480,17 @@ items, section 4) and each line below with its fault planted:
   its own;
 - the random numbers' worked example; RULES and its saved tickets; the other experiment's file refused; the other
   folder absent;
+- a results database that is behind, built from other results, or with a hole; PCF's database ahead of it;
+- a run stopped after its last draw, before its checks, and while the ZIP is written: the next start finishes it, and
+  does not take it for "nothing new";
+- lists in another order, beginning with seed 5 alone, a value taken off and put back: the same tickets by the names
+  of the loops;
 - every figure on the page against direct SQL, in every order and with every limit;
-- the look back at the leaders' favourites: the leaders for a draw are chosen by earlier draws alone, so changing that
-  draw and all after it changes nothing of the ticket made for it;
-- the C against the Python reference, on runs of A to TOP and to WORST, flight for flight, in the cloud, on the 3900X,
-  and on the i5 before PCF runs there;
+- the look back at the leaders' favourites: worked out afresh from a history in which a draw and all after it are
+  changed, the leaders, their picks and the ticket for that draw stay the same, also where that draw would have turned
+  the order round;
+- the C against the Python reference, on A's runs and on B's, as in section 10, in the cloud, on the 3900X with the
+  real DLL, and on the i5 before PCF runs there; the worker scheme with the DLL, as Windows starts processes;
 - B: its first run is A's TOP; 1,000 repeats are the first 1,000 of 10,000, in batches of any size; the counts against
   exact chances on the Powerball's board; the five seeds' pool is made only when all five are there.
 
@@ -435,13 +503,15 @@ file.
 4. The whole in the cloud: 200 draws of both games with one worker and two; I-1 (counting on fair histories, hits and
    points), I-2, I-3; the worlds of T-4, strong first.
 
-**Then 7b, on his PC, invented draws,** as T-10 says it, with two things added: first the C file is built there,
-loaded, and held to the Python reference; at the end the fingerprint of all tickets is set against the cloud's. **7c,
-the first real run.** What is searched is fixed by then: the lists of section 5, TOP and WORST, the 200 test draws,
-and the one figure of JDG-7.
+**Then 7b, on his PC, invented draws,** as T-10 says it, in this order: how he compiles, talked over; the C file
+built, looked at, loaded and held to the reference, on A's runs and on B's; the taste of B, a few draws of each game
+with ANY, for its time, memory and heat; then A whole, with all that T-10 lists; at the end each table's fingerprint
+against the cloud's. It stops at the first surprise. **7c, the first real run.** What is searched is fixed by then:
+the lists of section 5, TOP and WORST, the 200 test draws, and the one figure of JDG-7, which is shown as incomplete
+if any part of it is missing.
 
 **Step 8, B,** in this order, each on his GO: a sample of B's page; B's program, which flies with the routine that A
-has used all along; its taste on his PC (T-10), and on the i5 if B is to run there; its first run.
+has used all along; a try on the i5, if B is to run there; its first run.
 
 **Not built now:** B (step 8); the weekly job (7e); the change to the DB commands, until he approves it; the 154
 earlier Powerball draws (I-7); everything in section 6 of the open items.
@@ -466,24 +536,24 @@ A script (`pcf_design_check.py`) holds this table to the baseline: no code is mi
 | GRD-1 GRD-2 GRD-3 GRD-4 | section 5; `asked`, `recipe` with its kinds | a list made longer in the trial |
 | SNG-1 SNG-2 SNG-3 SNG-4 SNG-5 SNG-6 | section 10, one run; `ticket`; the page's section 2 | TOP the same without WORST |
 | EVD-1 EVD-2 EVD-3 EVD-5 EVD-8 EVD-9 | section 11; `v_start`, `v_source_move`, `v_flight`, `v_launch`, `v_met` | replays in order, two circles swapped |
-| EVD-4 EVD-7 | `experiment`, `run`, `made`, `v_ticket.made` and `made_at` | a recipe added later is AFTERWARDS |
+| EVD-4 EVD-7 | `experiment`, `run`, `made`, `v_ticket.result_then` and `made_at` | a recipe added later says ALREADY THERE |
 | EVD-6 EVD-10 | `ticket`, `score`, `chance_bin`, `capture_count`, `flight_tally` | the checks `bins` and `counts` |
 | DBS-1 DBS-2 DBS-3 | sections 1, 7 and 11 | names, marks and refusals tested |
 | DBS-4 | section 13: one draw, one transaction | stopped in the middle |
 | DBS-5 | `PCF_DATABASE.md`, made from the definition | the program fails if a field has no words |
-| DBS-6 | section 7, the small change to `db_find.py` | its own approval; tried at 7b |
-| LIF-1 LIF-2 LIF-3 LIF-4 LIF-5 | section 11, the table of changes | difference 4; tests of each row |
+| DBS-6 | section 7, the small change to the DB part; on the disk alone, difference 11 | its own approval; tried at 7b |
+| LIF-1 LIF-2 LIF-3 LIF-4 LIF-5 | section 11, the table of changes | section 2, decided today; tests of each row |
 | REP-1 REP-2 REP-3 REP-4 REP-5 REP-6 REP-7 REP-8 REP-9 | the page's sections 3, 4 and 5; section 6 here; the limits in `PCF_LISTS.ini` | figures against SQL |
 | REP-10 REP-11 REP-12 REP-13 REP-14 REP-15 REP-16 | the page's sections 1 to 7; `v_ticket`, `v_total`, `prize`; section 6 here | figures against SQL |
 | REP-17 REP-18 REP-19 REP-20 | the page as a whole; its sections 2 and 8; `v_bins` | as above |
 | JDG-1 JDG-2 JDG-3 JDG-4 JDG-5 JDG-6 JDG-7 JDG-8 JDG-9 | the page's sections 1 to 5, in its "What it means"; I-1 and T-4 at 7a | the sample's formulas, already read |
-| RUN-1 RUN-2 RUN-3 RUN-4 RUN-5 | sections 2 to 4 and 13 | differences 1, 2 and 10 |
+| RUN-1 RUN-2 RUN-3 RUN-4 RUN-5 | sections 2 to 4 and 13 | differences 1, 2 and 9 |
 | RUN-6 RUN-7 | section 14 | |
 
 **The points of the open items:** T-1, T-2, T-17: sections 9 to 11. T-3: section 4. T-4, I-1 to I-3: section 14. T-5:
-the page's section 5. T-6: section 4, one line a draw. T-7, T-8, T-9: sections 7, 1 and 11. T-10, T-13: section 14.
-T-11, T-12, T-14, T-15, T-16: as settled. T-18, I-4, I-9, I-10: step 8. T-19: section 11, its corrections all in.
-T-20: section 6. I-5 to I-8: later, as they stand.
+the page's section 5. T-6: section 4, one line a draw. T-7, T-8, T-9: sections 7, 1 and 11. T-10, T-13: section 14;
+B's taste is now in 7b. T-11, T-12, T-14, T-15, T-16: as settled. T-18, I-4, I-9, I-10: step 8. T-19: section 11, its
+corrections all in. T-20: section 6. I-5 to I-8: later, as they stand.
 
 ## 16. What was tried for this paper
 
@@ -494,26 +564,24 @@ All in the cloud on fair invented draws. The programs here are trials, and not t
 | The final tables filled for A and B | `pcf_design_trial.py`, its output beside it | A made in three runs, with a list made longer and a draw scored later, is the same as A made at once: tickets, starts, flights and bins. 116 predictions told by `v_met`, circle by circle in the order met, are what the run did, 68 of them flown before the wider circles were added. Every planted fault noticed, every refusal made |
 | B on A's tables | the same | its first run is A's TOP in every case, 2,760 in each game; every ticket, the five seeds' too, is the top and the bottom of its counts by SQL |
 | The worker scheme with A's work | `a_with_workers.py` | section 13 |
+| B's own flying against plain Python, its batches, its memory | `b_against_python.py` | sections 10 and 13 |
+| The reviewer's examples of turn 31 on v0.3 | `pcf_turn31_looked_at.py` | section 12; and his fear of boxes marked 9: no difference in the 400 runs tried, and infinity now |
 | One flight routine in C for A and B | `one_routine.py`, `pcf_fly.c` | sections 3 and 10: every row the same; with one worker, A 8.4 minutes in Python and 9.1 in C, B 110 and 52 |
 | All of B's work, four ways, before that | `b_whole_speed.py`, `b_whole.c` | section 3, the first two lines |
 | Other numbers of repeats; batches; memory | `b_repeats.py`, `b_memory.py` | sections 3 and 13 |
 | The random numbers' names | `pcf_random_example.py` | section 9 |
 
-`a_with_workers.py`, `one_routine.py`, `pcf_fly.c`, `b_whole_speed.py`, `b_whole.c`, `b_repeats.py`, `b_memory.py` and
-`fly_for_windows.py` lie in `../../CLAUDE_WEB_TOOLS/pcf_r062/`, the rest here. The sizes are of 9 draws (A) and 2 (B),
-reckoned up to 201: A 1.28 GB for both games, B 1.07 GB.
+`a_with_workers.py`, `one_routine.py`, `pcf_fly.c`, `b_whole_speed.py`, `b_whole.c`, `b_against_python.py`,
+`b_repeats.py`, `b_memory.py` and `fly_for_windows.py` lie in `../../CLAUDE_WEB_TOOLS/pcf_r062/`, the rest here. B
+from seed 5 alone and the others later is the same as B at once. No trial yet had batches, one seed at a time, several
+workers and the real DLL all together; that is for steps 7a and 7b. The sizes are of 9 draws (A) and 2 (B), reckoned
+up to 201: A 1.28 GB for both games, B 1.07 GB.
 
 ## 17. For the reviewer
 
-1. Is anything of the baseline, of your turn 29 or of the owner's words lost or narrowed? Section 15 is the map.
-2. The tables: are the keys by formula sound, and the kinds of recipe? Is anything of EVD-2 still out of SQL's reach?
-3. The limits of difference 9. You would take the raw 1,000 boxes; whole millionths keep one order and one limit in
-   the program and in SQL. Do you know a case in which the difference matters?
-4. The one flight routine (section 10): a list of runs in, a run that stops and says what it needs. Is that the FLY
-   you asked for? Is the C form held to the Python one on A's flights enough to trust B's, whose flights are not kept?
-5. Difference 4: a whole new database after a corrected draw, and the proof of "in time" left in the old file. Is
-   anything lost that matters?
-6. The checks after a run: what would pass them and still be wrong?
-7. C for both from the first day, the Python form kept for the tests alone, and the workers in from the start: do you
-   agree?
-8. What is here that need not be? He wants it simple.
+Joint turn 32 says where each point of turn 31 went, and the one that was not taken, with why. What is asked now:
+
+1. Does anything that v0.4 took up lie otherwise than you meant it?
+2. Is section 2 now complete?
+3. The 14 checks: what would still pass them and be wrong, that they could see?
+4. What is here that need not be? He wants it simple.

@@ -9,8 +9,8 @@ its source and stays here as one line under "Settled". Nothing is dropped withou
 
 He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **STEPS 1 AND 2 ARE DONE** (the
 owner of the sample report, 2 January 2027: "I like that report", e1657). **STEP 5, THE WHOLE DESIGN, IS WRITTEN:**
-`DESIGN/PCF_DESIGN.md` (e1658). **NOW: step 6,** the reviewer reads it; then the owner ratifies. A goes first; B
-follows on its own merits.
+`DESIGN/PCF_DESIGN.md` (e1658). **NOW: step 6.** The reviewer gave v0.3 a conditional pass (turn 31); v0.4 answers him
+(turn 32, e1663). He looks at it once more; then the owner ratifies. A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -20,11 +20,11 @@ follows on its own merits.
 | 5 | The whole design, A and B on the same tables, the database's documents with it | step 2 | |
 | 6 | The review, with every difference in plain words | step 5 | ratifies |
 | 7a | A's programs, the one flight routine in C among them, tested in the cloud on invented draws | step 6 | his GO to build |
-| 7b | The same on his PC, invented draws: **shaking the bottle** (T-10) | 7a, read by the reviewer | his GO; watches |
+| 7b | The same on his PC, invented draws: the C file built and tried, a taste of B, and **shaking the bottle** (T-10) | 7a, read by the reviewer | his GO; watches |
 | 7c | **A's first real run:** 200 draws, 1,380 combinations, both games | 7b passed; what is searched, fixed | his GO |
 | 7d | The report read by all three: what is unexpected or missing, and why | 7c | weighting ON or OFF; what next |
 | 7e | A joins the weekly job | he has kicked its wheels | his GO |
-| 8 | B: a sample of its page; B built, on A's flight routine; a taste on his PC (T-10), and on the i5 if it is to run there; run | A's report; his wish | his GO at each |
+| 8 | B: a sample of its page; B built, on A's flight routine; a try on the i5 if it is to run there; run | A's report; his wish | his GO at each |
 
 **After it:** the 154 earlier Powerball draws for a short list written down first (I-7); finer or other values in the
 loops. None of it follows by itself. R-063 is parked.
@@ -90,8 +90,9 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
     largest while it runs, temporary files too) and memory; whether the PC stays usable; a folder with a space in its
     name; the files closed, renamed and opened again; his own database commands (DBS-6) and the report. Everything
     lies under `D:\DELETE_ME\`. It stops at the first surprise.
-  - **At the start of step 8, before B is built:** a taste of B, a few draws a game, with ANY and its long flights, to
-    reckon its hours; then workers, by the project's own scheme, if it is too slow (I-4).
+  - **Also at 7b, and so before B is built** (the owner, 2 January 2027, 15:25, "yes as it will test the C build
+    process up-front"; it had stood at the start of step 8): a taste of B, a few draws a game, with ANY and its long
+    flights, to reckon its hours, its memory and the heat; workers by the project's own scheme (I-4).
   - **How the C file is built on his PC: to be talked over with him before 7b** (the owner, 2 January 2027, 15:02,
     e1661). He has Visual Studio 2026 and would work from VS Code and compile by a command line, without project or
     solution files and without starting the Visual Studio window. The reviewer's paper of 31 December describes such a

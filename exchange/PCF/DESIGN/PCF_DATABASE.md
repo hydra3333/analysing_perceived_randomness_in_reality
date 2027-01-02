@@ -397,7 +397,7 @@ Rows in the trial: 1 in A, 9 draws; 1 in B, 2 draws.
 | `run_versions` | TEXT |  | the versions of Python, NumPy and SQLite, and the kind of computer |
 | `run_workers` | INTEGER |  | how many worker processes. It changes the time it takes and nothing else |
 | `run_started` | TEXT |  | when it began |
-| `run_ended` | TEXT, may be empty |  | when it ended; empty if it was stopped |
+| `run_ended` | TEXT, may be empty |  | when all its work was done: draws made, tickets scored, checks sound, report written. Empty: it is not finished, and the next start finishes it first |
 
 ### asked
 
@@ -481,7 +481,7 @@ Rows in the trial: 5 in A, 9 draws; 5 in B, 2 draws.
 
 | Column | Type | Key | What it means |
 | :-- | :-- | :-- | :-- |
-| `sed_id` | INTEGER | PK | 1 to 5 |
+| `sed_id` | INTEGER | PK | 1 to 5, each pulse's own agreed number, whichever of them the lists ask for first |
 | `sed_pulse_time` | TEXT |  | when the pulse was given out, or the fresh seed made |
 | `sed_pulse` | TEXT |  | its value, 512 bits |
 
@@ -673,7 +673,7 @@ Rows in the trial: 0 in A, 9 draws; 151,800 in B, 2 draws.
 | `cnt_brl_id` | INTEGER | PK, FK to barrel | the board |
 | `cnt_number` | INTEGER | PK | the number, those never caught too |
 | `cnt_times` | INTEGER |  | in how many repeats it was caught |
-| `cnt_times_first_half` | INTEGER |  | in how many of the first half of the repeats |
+| `cnt_times_first_half` | INTEGER |  | in how many of the first half of the repeats; of an odd number, the smaller half |
 
 ### flight_tally
 
@@ -792,7 +792,7 @@ A ticket with its recipe's names, when it was made, and its score.
 | `target` | the draw forecast |
 | `part` | TEST for the marked 200 test draws, LATER for draws after them, NEXT for one not drawn yet; MISSING if the draw is known and the score is not there |
 | `prediction` | the prediction's number: give it to v_start, v_flight and v_met |
-| `made` | IN TIME if the result was not in the results database that it was made from; else AFTERWARDS |
+| `result_then` | NOT THERE YET if the results database that it was made from ended before this draw; else ALREADY THERE. It says what that database held, not whether the draw had been drawn |
 | `made_at` | when it was made, by this PC's clock |
 | `recipe` | the recipe's number |
 | `kind` | as in v_recipe |
@@ -956,7 +956,7 @@ Every circle that a flight met, and what came of it. Give it a prediction. In or
 | `number` | the number whose circle it was |
 | `times` | how often the number had come |
 | `weight` | its weight; 1 where the circles are not weighted |
-| `weight_rank` | 1 for the most drawn number; equal ones share a rank. The same whether or not the circles are weighted |
+| `drawn_rank` | 1 for the number drawn most often before; equal ones share a rank. Where the circles are weighted, it is the weight's rank too |
 | `radius` | its circle's radius, in boxes |
 | `near` | how near the path came to its centre |
 | `chance` | 1 - near / radius |
@@ -998,7 +998,7 @@ How many circles were met and how many caught, by their chance, over the 200 tes
 
 ### v_count
 
-B's counts for one prediction, ranked: the first seven are TOP, the last seven WORST. For the five seeds added up too. Give it a prediction.
+B's counts for one prediction, ranked: the first seven are TOP, the last seven WORST. For the five seeds added up too, where all five are there. Give it a prediction.
 
 | Column | What it means |
 | :-- | :-- |
@@ -1026,19 +1026,21 @@ How far B's tie order, and not the particles, filled TOP or WORST. Give it a pre
 
 ## The checks after every run
 
-In `pcf_checks.sql`. Each is one question that must find nothing; SQLite is also asked whether every key leads somewhere. The trial planted a fault for each, and each was noticed.
+In `pcf_checks.sql`. Each is one question that must find nothing; SQLite is also asked whether every key leads somewhere. They begin from what should be there, by the lists of the run. The trial planted faults for each, and each was noticed.
 
 | Check | What must hold |
 | :-- | :-- |
-| belongs | a prediction, the run's work it is part of, its recipe and its launches are of the same draw, way and seed |
-| paths | a particle's path is of its own draw and board |
+| complete | every recipe that the lists ask for, and every control, has a prediction at every draw due and the next |
+| belongs | a prediction's launches are those of its own recipe: its way, and under ANY its seed |
+| starts | a set of launches has every particle of every board, each on a path of that board |
 | flights | a prediction of A has a flight for every number but the last ones, in order, each caught by another number |
-| endings | each flight ended at a box of its own path that holds the number that caught it |
+| endings | each flight ended at a box of its own path, inside the circle of the number that caught it |
 | tickets | A's TOP is the numbers caught first, and none of its WORST was ever caught (flights, sevens say the rest) |
 | ranks | B's TOP is the numbers with the highest counts and its WORST those with the lowest, the five seeds' too |
-| sevens | a ticket is seven different numbers of the barrel, and has a Powerball in that game alone |
-| ties | the tie order of a draw and barrel has every place once |
-| bins | what the bins say was caught is what the flights say |
-| scores | a score is what counting the ticket against the draw gives again |
+| sevens | every prediction has TOP and WORST (LAST has TOP alone), each of seven different whole numbers of the barrel, lowest first, with a Powerball in that game alone |
+| ties | every number of every barrel stands there as it was before the draw, and the tie order has every place once |
+| bins | for every setting, board and end the bins hold just as many catches as there were flights |
+| scores | a score is of a draw that is known, and is what counting the ticket against the draws gives again |
 | missing | no ticket of a draw that is known is without its score |
-| counts | in B every seed has a count for every number, noughts too, and together they are the repeats x the particles |
+| counts | in B every seed has a count for every number, noughts too, which the repeats and their first half can give |
+| kept | in B every seed has its tally of flights on each board, and its first and last ticket |

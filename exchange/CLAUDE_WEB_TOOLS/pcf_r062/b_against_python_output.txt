@@ -1,0 +1,7 @@
+POWERBALL: 301 repeats in batches of 128, all that B keeps: 12 of 12 settings the same as the reference
+POWERBALL: 10,300 repeats in batches of 10,000, 4,944 flights about the seam and at the ends, each end by piece and box: 0 repeats differ
+OZLOTTO: 301 repeats in batches of 128, all that B keeps: 6 of 6 settings the same as the reference
+OZLOTTO: 10,300 repeats in batches of 10,000, 4,326 flights about the seam and at the ends, each end by piece and box: 0 repeats differ
+Powerball 1 drawn every time, circles up to 14.1 boxes: 23 of 23 ways the same as the reference
+10,000 repeats in batches of 10,000, a few settings, each batch counted and let go: at most 75 MB
+50,000 repeats in batches of 10,000, a few settings, each batch counted and let go: at most 85 MB

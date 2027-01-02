@@ -46,7 +46,8 @@ CREATE TABLE experiment (
 --   run_versions: the versions of Python, NumPy and SQLite, and the kind of computer
 --   run_workers: how many worker processes. It changes the time it takes and nothing else
 --   run_started: when it began
---   run_ended: when it ended; empty if it was stopped
+--   run_ended: when all its work was done: draws made, tickets scored, checks sound, report written. Empty: it is not
+--     finished, and the next start finishes it first
 CREATE TABLE run (
     run_id INTEGER NOT NULL PRIMARY KEY,
     run_source TEXT NOT NULL,
@@ -129,7 +130,7 @@ CREATE TABLE prize (
 ) STRICT, WITHOUT ROWID;
 
 -- seed: one seed: one of the five agreed pulses of the NIST Randomness Beacon; in a FRESH file, the one made for it
---   sed_id: 1 to 5
+--   sed_id: 1 to 5, each pulse's own agreed number, whichever of them the lists ask for first
 --   sed_pulse_time: when the pulse was given out, or the fresh seed made
 --   sed_pulse: its value, 512 bits
 CREATE TABLE seed (
@@ -251,7 +252,7 @@ CREATE TABLE launch_set (
 --   pth_down: its first direction, down: the two together are 1 box long
 --   pth_across: its first direction, across to the right
 CREATE TABLE path (
-    pth_id INTEGER NOT NULL PRIMARY KEY,
+    pth_id INTEGER NOT NULL PRIMARY KEY CHECK (pth_id / 100000 = pth_tgt_number),
     pth_tgt_number INTEGER NOT NULL REFERENCES target,
     pth_brl_id INTEGER NOT NULL REFERENCES barrel,
     pth_number INTEGER NOT NULL,
@@ -278,7 +279,7 @@ CREATE TABLE start (
     stt_across REAL NOT NULL,
     stt_borrowed INTEGER NOT NULL CHECK (stt_borrowed IN (0, 1)),
     stt_no_direction INTEGER NOT NULL CHECK (stt_no_direction IN (0, 1)),
-    stt_pth_id INTEGER NOT NULL REFERENCES path,
+    stt_pth_id INTEGER NOT NULL REFERENCES path CHECK (stt_pth_id / 100000 = stt_lcs_id / 100000),
     PRIMARY KEY (stt_lcs_id, stt_brl_id, stt_particle)
 ) STRICT, WITHOUT ROWID;
 
@@ -313,8 +314,8 @@ CREATE TABLE prediction (
     prd_id INTEGER NOT NULL PRIMARY KEY CHECK (prd_id = prd_tgt_number * 100000 + prd_rcp_id),
     prd_tgt_number INTEGER NOT NULL REFERENCES target,
     prd_rcp_id INTEGER NOT NULL REFERENCES recipe,
-    prd_mad_id INTEGER NOT NULL REFERENCES made,
-    prd_lcs_id INTEGER REFERENCES launch_set
+    prd_mad_id INTEGER NOT NULL REFERENCES made CHECK (prd_mad_id / 100000 = prd_tgt_number),
+    prd_lcs_id INTEGER REFERENCES launch_set CHECK (prd_lcs_id / 100000 = prd_tgt_number)
 ) STRICT;
 CREATE INDEX prediction_by_recipe ON prediction (prd_rcp_id);
 
@@ -346,13 +347,13 @@ CREATE TABLE flight (
 --   cnt_brl_id: the board
 --   cnt_number: the number, those never caught too
 --   cnt_times: in how many repeats it was caught
---   cnt_times_first_half: in how many of the first half of the repeats
+--   cnt_times_first_half: in how many of the first half of the repeats; of an odd number, the smaller half
 CREATE TABLE capture_count (
     cnt_prd_id INTEGER NOT NULL REFERENCES prediction,
     cnt_brl_id INTEGER NOT NULL REFERENCES barrel,
     cnt_number INTEGER NOT NULL,
     cnt_times INTEGER NOT NULL,
-    cnt_times_first_half INTEGER NOT NULL CHECK (cnt_times_first_half <= cnt_times),
+    cnt_times_first_half INTEGER NOT NULL CHECK (cnt_times_first_half BETWEEN 0 AND cnt_times),
     PRIMARY KEY (cnt_prd_id, cnt_brl_id, cnt_number)
 ) STRICT, WITHOUT ROWID;
 
@@ -367,9 +368,9 @@ CREATE TABLE flight_tally (
     tly_prd_id INTEGER NOT NULL REFERENCES prediction,
     tly_brl_id INTEGER NOT NULL REFERENCES barrel,
     tly_flights INTEGER NOT NULL,
-    tly_launched_again INTEGER NOT NULL,
-    tly_most_launches INTEGER NOT NULL,
-    tly_passed_taken INTEGER NOT NULL,
+    tly_launched_again INTEGER NOT NULL CHECK (tly_launched_again BETWEEN 0 AND tly_flights),
+    tly_most_launches INTEGER NOT NULL CHECK (tly_most_launches BETWEEN 1 AND 1000),
+    tly_passed_taken INTEGER NOT NULL CHECK (tly_passed_taken BETWEEN 0 AND tly_flights),
     PRIMARY KEY (tly_prd_id, tly_brl_id)
 ) STRICT, WITHOUT ROWID;
 
@@ -415,7 +416,7 @@ CREATE TABLE score (
     scr_hits INTEGER NOT NULL,
     scr_extra INTEGER NOT NULL,
     scr_from_last INTEGER NOT NULL,
-    scr_hits_from_last INTEGER NOT NULL,
+    scr_hits_from_last INTEGER NOT NULL CHECK (scr_hits_from_last BETWEEN 0 AND MIN(scr_hits, scr_from_last)),
     PRIMARY KEY (scr_prd_id, scr_end),
     FOREIGN KEY (scr_prd_id, scr_end) REFERENCES ticket,
     FOREIGN KEY (scr_hits, scr_extra) REFERENCES prize
@@ -442,9 +443,9 @@ CREATE TABLE chance_bin (
     bin_end TEXT NOT NULL CHECK (bin_end IN ('TOP', 'WORST')),
     bin_tenth INTEGER NOT NULL CHECK (bin_tenth BETWEEN 0 AND 10),
     bin_asked INTEGER NOT NULL,
-    bin_caught INTEGER NOT NULL,
-    bin_expected REAL NOT NULL,
-    bin_taken INTEGER NOT NULL,
+    bin_caught INTEGER NOT NULL CHECK (bin_caught BETWEEN 0 AND bin_asked),
+    bin_expected REAL NOT NULL CHECK (bin_expected BETWEEN 0 AND bin_asked),
+    bin_taken INTEGER NOT NULL CHECK (bin_taken >= 0),
     PRIMARY KEY (bin_tgt_number, bin_way_id, bin_fld_id, bin_seed, bin_brl_id, bin_end, bin_tenth)
 ) STRICT, WITHOUT ROWID;
 
@@ -479,7 +480,8 @@ FROM recipe LEFT JOIN way ON way_id = rcp_way_id LEFT JOIN field ON fld_id = rcp
 --   part: TEST for the marked 200 test draws, LATER for draws after them, NEXT for one not drawn yet; MISSING if the draw is
 --     known and the score is not there
 --   prediction: the prediction's number: give it to v_start, v_flight and v_met
---   made: IN TIME if the result was not in the results database that it was made from; else AFTERWARDS
+--   result_then: NOT THERE YET if the results database that it was made from ended before this draw; else ALREADY THERE. It
+--     says what that database held, not whether the draw had been drawn
 --   made_at: when it was made, by this PC's clock
 --   recipe: the recipe's number
 --   kind: as in v_recipe
@@ -501,7 +503,8 @@ CREATE VIEW v_ticket AS
 SELECT prd_tgt_number AS target,
        CASE WHEN drw_number IS NULL THEN 'NEXT' WHEN scr_hits IS NULL THEN 'MISSING'
             WHEN prd_tgt_number > exp_last_marked THEN 'LATER' ELSE 'TEST' END AS part,
-       prd_id AS prediction, CASE WHEN run_last_draw < prd_tgt_number THEN 'IN TIME' ELSE 'AFTERWARDS' END AS made, mad_at AS made_at,
+       prd_id AS prediction, CASE WHEN run_last_draw < prd_tgt_number THEN 'NOT THERE YET' ELSE 'ALREADY THERE' END AS result_then,
+       mad_at AS made_at,
        recipe, kind, starting_numbers, history, vector, circle, share, seed, tkt_end AS "end",
        tkt_numbers AS numbers, tkt_powerball AS powerball, scr_hits AS hits, scr_extra AS extra,
        won.prz_division AS division, won.prz_points AS points,
@@ -677,7 +680,8 @@ FROM flight JOIN barrel ON brl_id = flt_brl_id JOIN prediction ON prd_id = flt_p
 --   number: the number whose circle it was
 --   times: how often the number had come
 --   weight: its weight; 1 where the circles are not weighted
---   weight_rank: 1 for the most drawn number; equal ones share a rank. The same whether or not the circles are weighted
+--   drawn_rank: 1 for the number drawn most often before; equal ones share a rank. Where the circles are weighted, it is
+--     the weight's rank too
 --   radius: its circle's radius, in boxes
 --   near: how near the path came to its centre
 --   chance: 1 - near / radius
@@ -690,7 +694,7 @@ CREATE VIEW v_met AS
 SELECT prd_id AS prediction, brl_name AS barrel, flt_order AS order_of_capture, pbx_launch AS launch, pbx_millionths / 1e6 AS flown,
        pbx_number AS number, circle.times, circle.weight,
        (SELECT COUNT(*) + 1 FROM number_before AS other WHERE other.nbf_tgt_number = prd_tgt_number AND other.nbf_brl_id = flt_brl_id
-        AND MAX(other.nbf_times, 1) > MAX(circle.times, 1)) AS weight_rank,
+        AND MAX(other.nbf_times, 1) > MAX(circle.times, 1)) AS drawn_rank,
        circle.radius, pbx_near AS near, 1 - pbx_near / circle.radius AS chance,
        CASE WHEN pbx_launch = flt_launch AND pbx_row = flt_row AND pbx_col = flt_col THEN 'CAUGHT'
             WHEN EXISTS (SELECT 1 FROM flight AS earlier WHERE earlier.flt_prd_id = prd_id AND earlier.flt_brl_id = flight.flt_brl_id
@@ -747,7 +751,7 @@ FROM chance_bin JOIN barrel ON brl_id = bin_brl_id JOIN experiment ON bin_tgt_nu
 GROUP BY bin_brl_id, bin_end, bin_tenth;
 
 -- v_count: B's counts for one prediction, ranked: the first seven are TOP, the last seven WORST. For the five seeds added up
--- too. Give it a prediction
+-- too, where all five are there. Give it a prediction
 --   prediction: the prediction
 --   barrel: MAIN or POWERBALL
 --   place: 1 for the number caught most often; equal counts go by the tie order
@@ -764,7 +768,7 @@ WITH counted AS (
     FROM prediction JOIN recipe AS five ON five.rcp_id = prediction.prd_rcp_id AND five.rcp_kind = 'FIVE_SEEDS'
          JOIN recipe AS one ON one.rcp_kind = 'COMBINATION' AND one.rcp_way_id = five.rcp_way_id AND one.rcp_fld_id = five.rcp_fld_id
          JOIN capture_count ON cnt_prd_id = prediction.prd_tgt_number * 100000 + one.rcp_id
-    GROUP BY prediction.prd_id, cnt_brl_id, cnt_number)
+    GROUP BY prediction.prd_id, cnt_brl_id, cnt_number HAVING COUNT(DISTINCT one.rcp_sed_id) = 5)
 SELECT prd_id AS prediction, brl_name AS barrel,
        ROW_NUMBER() OVER (PARTITION BY prd_id, cnt_brl_id ORDER BY cnt_times DESC, nbf_tie_rank) AS place, cnt_number AS number,
        cnt_times AS times, cnt_times_first_half AS times_first_half,

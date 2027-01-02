@@ -78,9 +78,11 @@ def main(samples: list) -> None:
                 out += ['| Column | What it means |', '| :-- | :-- |']
                 out += [f'| `{row[1]}` | {words[name, row[1]]} |' for row in base.execute(f'PRAGMA table_info({name})')]
             out.append('')
-    checks = re.findall(r'-- check (\w+): ([^\n]*)\n', (HERE / 'pcf_checks.sql').read_text('ascii'))
+    checks = [(name, ' '.join(what.replace('\n-- ', ' ').split())) for name, what in re.findall(
+        r'-- check (\w+): (.*?)\n(?=WITH|SELECT)', (HERE / 'pcf_checks.sql').read_text('ascii').replace('\r', ''), re.S)]
     out += ['## The checks after every run', '', 'In `pcf_checks.sql`. Each is one question that must find nothing; SQLite is also '
-            'asked whether every key leads somewhere. The trial planted a fault for each, and each was noticed.', '',
+            'asked whether every key leads somewhere. They begin from what should be there, by the lists of the run. The trial planted '
+            'faults for each, and each was noticed.', '',
             '| Check | What must hold |', '| :-- | :-- |', *(f'| {name} | {what} |' for name, what in checks), '']
     (HERE / 'PCF_DATABASE.md').write_bytes('\r\n'.join(out).encode('ascii'))
     tables = sum(kind == 'table' for _, kind in objects)

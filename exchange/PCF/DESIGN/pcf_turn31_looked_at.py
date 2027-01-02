@@ -5,6 +5,7 @@ through?
   M2: a run is stopped after its last draw and before its checks, with a fault in that draw; does the next start notice it?
   M5: a history in which one Powerball is drawn every time; are the boxes that are not there, marked 9, taken for real circles?
   Keys: a list that begins with seed 5 alone.
+It belongs to design v0.3 and runs with its files, at commit c5e3ca68; v0.4's pcf_design_trial.py plants the same examples itself.
 Run from a_p_r_i_r_DEV as pcf_design_trial.py, with :../exchange/PCF/DESIGN:../exchange/CLAUDE_WEB_TOOLS/pcf_r062 added to PYTHONPATH:
     python3 -B ../exchange/PCF/DESIGN/pcf_turn31_looked_at.py"""
 import sqlite3
