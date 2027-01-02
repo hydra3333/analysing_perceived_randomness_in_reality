@@ -35740,3 +35740,33 @@ vector methods are settled; until then this entry holds.
   SQL; the speed; all three parts of the trial. Differences from v0.8: its section 6, five lines.
 - Nothing is built; nothing ran on his PC; the trial needs his GO.
 - Next numbers: EX_334 (Claude's); entry 1650; RAT-205; task T058.
+
+## 1650. PCF: THE PREVIEW PLEASES; PLAIN ENGLISH WANTED; THE ROUGH TRIAL AND SPEED ASKED ABOUT; TURN 28 (2 January 2027)
+
+- **THE OWNER'S WORDS,** 10:38, to the preview's four questions: "This is looking good. Per 1, I think I'd like us to
+  go through the report section by section to clarify my interpretation of what it is and shows ... perhaps adjust
+  some of the text into "plainer english" for me to more easily understand and remember. 2. yes. 3 yes. 4. with that
+  speed I think i'd be happy to forego a rough trial." On speed: "I'd still like to explore the speedup options at
+  some point through so modular design and/or some other design approach conducive to the speedup options having a
+  good chance of working as hoped may possibly be a good thing."
+- **HIS PLAN:** the reviewer first, on the plain English and on whether the trial is worth it; then Claude's summary
+  and a page brought up to date; then the owner and Claude go through the page bit by bit. 10:47: the reviewer is to
+  say also where a reader may stumble, and which parts, if any, would gain from C. 10:48: "plain english" is to be
+  named as an objective.
+- **DECIDED:** the seven numbers of past draws stay with SQL (yes); the speed is enough (yes). **NOT YET DECIDED:**
+  the trial. Claude leans to leaving it out as a step, its work going to 7b and to step 8; the reviewer is asked; then
+  the owner, since it changes D-10.
+- **`exchange/Claude_R062_PCF_Joint_Turn_28_20270102.md`** asks the reviewer all this: a cold reading first, then
+  where one stumbles, and only then wording. With it `PCF/PREVIEW/PCF_SAMPLE_REPORT_A_AS_SHOWN.txt`, the page's words
+  as text.
+- **MEASURED IN THE CLOUD,** invented draws, one core (scripts and outputs beside each other):
+  - A (`PCF/PREVIEW/pcf_where_time_goes.py`): a quarter is storing and scoring, the rest calculating. A does not need
+    C.
+  - B's flying in NumPy and in C (`CLAUDE_WEB_TOOLS/pcf_r062/b_in_c.py`, `b_fly.c`): every number caught the same. All
+    of B's flights: 75 minutes in NumPy, 27 in C, 15 in C with two threads. C gains five times for ANY, one and a half
+    times for the fixed vectors. So open item I-4 (B's time with ANY) has a firmer answer: about 75 minutes on one
+    core here.
+- **PROPOSED FOR THE DESIGN:** four parts (prepare; fly; keep and score; the main program); FLY takes and gives
+  numbers alone, so a faster one can take its place and be compared; several workers before C; neither before A works.
+- Nothing is built; nothing ran on his PC.
+- Next numbers: EX_334 (Claude's); entry 1651; RAT-205; task T058.
