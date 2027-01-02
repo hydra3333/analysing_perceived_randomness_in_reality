@@ -2119,17 +2119,26 @@ Status: OPEN only for the two settings; the rollout is complete.
 ## R-065  Old reports in ZIPs, which Windows 11 opens like folders (his thought, 2 January 2027)
 
 His words, 11:29: "WIn11 File Explorer treats a zip file as a compressed folder where I can see and access the files
-without unzipping. We may be able to exploit that fact somehow on non-DB type files."
+without unzipping. We may be able to exploit that fact somehow on non-DB type files." And 11:42: "for all draws I was
+wondering more about of all reports for each draw/game in its own zip (which can in turn have trees inside) placed in
+its own a well named subfolder a bit like now somewhat but compressed."
 
-**Where it would pay:** every draw's reports in `results\research\<GAME>\reports`. Measured in DEV on 29 November
-2026: 10,487 small files, 579 MB for both games, which compress to about 100 MB; there are more methods now. One ZIP
-for, say, 50 draws would leave a few dozen files; the latest draw's reports stay open as now.
-**What to weigh:** what opens out of a ZIP is a copy to read, and changes to it are not kept; a page that needs a
-second file beside it does not find it; `Run_Reports.bat`, which takes away and makes again what is out of date, and
-the backup's exclusions would have to know the ZIPs. That is shared reporting code, so the effect on every method is
-looked at first, and he decides. **Not for** databases, nor for anything in Git: Git compresses already, and neither
-he nor the reviewer could compare or read a zipped file there.
+**HIS FORM: one ZIP for each draw of each game,** all that draw's reports in it, with folders inside. Claude agrees
+that it is better than Claude's own first thought, a ZIP for every 50 draws: the reports are already made, checked,
+taken away and made again draw by draw, so a change to one draw touches one ZIP. For example
+`results\research\POWERBALL\reports\draws\POWERBALL_d01593_REPORTS.zip`, and in it `workbook\`, `texts\` and `csv\`.
+The newest draw stays an open folder as now, and becomes a ZIP when the next one comes (recommended; his to say).
+**What it would give:** measured in DEV on 29 November 2026, 10,487 files in 685 draw folders, 579 MB, which compress
+to about 100 MB; so 685 ZIPs in their place. There are more methods now.
+**What to weigh:** what opens out of a ZIP is a copy to read, and changes to it are not kept; Explorer's search does
+not look well inside ZIPs. These programs must learn the new form: the reporting job (`report_job.py`, the inventory
+of what is current) and the database build, which reads three CSV files of every draw (`DB/system/db_report_files.py`;
+Python reads them straight out of a ZIP). The first is shared code of every method, so its effect is looked at first
+and he decides; the second belongs to the part DB. No forecast, score or result changes. **Not for** databases, nor
+for anything in Git: Git compresses already, and neither he nor the reviewer could compare or read a zipped file
+there.
 **Already so today:** every backup and release is a ZIP, so a report in a backup can be opened without a restore.
-**When:** with the next change of the reports, together with R-053. PCF's own reports: PCF open items, section 6.
+**When:** with the next change of the reports, together with R-053. PCF's own reports can take this form from the
+start: PCF open items, section 6.
 
 Status: OPEN, a thought to weigh; nothing decided.

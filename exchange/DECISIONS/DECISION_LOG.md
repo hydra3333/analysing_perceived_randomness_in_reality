@@ -35781,3 +35781,13 @@ vector methods are settled; until then this entry holds.
   files." Kept as reminder R-065, for the many small report files, and in PCF's open items, section 6, for PCF's own
   older reports. Nothing decided.
 - Next numbers: EX_334 (Claude's); entry 1652; RAT-205; task T058.
+
+## 1652. R-065 IN THE OWNER'S FORM: ONE ZIP FOR EACH DRAW OF EACH GAME (2 January 2027)
+
+- **11:42:** "for all draws I was wondering more about of all reports for each draw/game in its own zip (which can in
+  turn have trees inside) placed in its own a well named subfolder a bit like now somewhat but compressed." That is
+  better than Claude's ZIP for every 50 draws, since everything is already made and replaced draw by draw. R-065 says
+  it so now.
+- **FOUND in the code:** the database build reads three CSV files of every draw, so it too would have to read them out
+  of the ZIPs. Nothing decided; to be weighed with the next change of the reports.
+- Next numbers: EX_334 (Claude's); entry 1653; RAT-205; task T058.
