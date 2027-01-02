@@ -39,15 +39,7 @@ and sending PCF to QA and PROD.
 
 ## 2. For the owner to decide
 
-- **D-11. What "the same" means between two computers** (turn 38; it is asked before 7b). The design's section 10 says
-  that only the sum of the chances in a bin may differ. Between Linux and Windows Python the saved directions and the
-  distances to a centre differ too, in the 13th figure or later, since each system works out powers, sines and cosines
-  by its own library. No number caught, no ticket, no order and no whole number differed. *Claude recommends:*
-  whatever is a whole number or a word must be just the same; the saved real numbers (average moves, directions,
-  distances to a centre, sums of chances) may differ by no more than a thousand-millionth, and how much they do is
-  told.
-
-D-1 to D-10 are settled: section 9.
+**Nothing at the moment.** D-1 to D-11 are all settled: section 9.
 
 ## 3. Points for the design
 
@@ -405,6 +397,9 @@ R-057, AV-EDGE, the design note for S1, and the small leftovers of RAT-202.
     the circles (a second mechanism).
   - **D-10,** the rough trial on his own PC was kept (e1643; Claude had proposed to leave it out), and on 2 January
     left out after all as a step of its own, its work going to 7b and 8 (RAT-205, e1654): T-10.
+  - **D-11,** what "the same" means between two computers (2 January 2027, 21:19, RAT-208, e1674): whole numbers and
+    words exactly the same; the other saved figures within a thousand-millionth. His "yes" to Claude's recommendation.
+    In the design, section 10; used at 7b.
 - **No number without a circle** (the owner, 1 January 2027, 23:54 and 23:59, e1647): "for weighting purposes yes to A
   number never drawn counts as drawn once". Not taken: a smallest size for every circle; one added to both counts of
   every number. Now WGT-3.

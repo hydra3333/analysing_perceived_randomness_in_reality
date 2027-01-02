@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 January 2027, 21:17 (entries 1116 to 1673: seven families released on 14 December; E_73 and
+**Last updated:** 2 January 2027, 21:19 (entries 1116 to 1674: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -133,8 +133,8 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   work, the database, the workers and the command, IS BUILT TOO (joint turn 37, entry 1670): in the
   cloud the whole of A takes 6 to 10 minutes and 1.3 GB. The reviewer has passed part 1, and part 2 on conditions
   (turn 38); what he found is put right (joint turn 39, entry 1671). PART 3, the report, IS BUILT (joint turn 40,
-  entry 1672). Part 4, the whole with the counting and the invented worlds, is next. FOR YOU, before 7b:
-  what "the same" is to mean between two computers (D-11 in the open items); and how
+  entry 1672). Part 4, the whole with the counting and the invented worlds, is next. YOU have said
+  what "the same" means between two computers (RAT-208, entry 1674). FOR YOU, before 7b: how
   you compile the C file, to be talked over. B by itself on the i5:
   your leaning, to be decided at step 8. Your thought of reports in ZIPs: R-065 (entry 1653). Your
   hunch, REVERSED may do better: written down before any real run (entry 1655).
@@ -485,4 +485,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1674; RAT-208; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1675; RAT-209; task T058. The decision log's last entry is the authority.

@@ -36157,3 +36157,18 @@ vector methods are settled; until then this entry holds.
 - **STILL WITH THE OWNER:** D-11, what "the same" means between two computers; needed before 7b.
 - **NEXT:** the reviewer's reading of turns 39 and 40; part 4.
 - Next numbers: EX_334 (Claude's); entry 1674; RAT-208; task T058.
+
+## 1674. PCF: WHAT "THE SAME" MEANS BETWEEN TWO COMPUTERS (RAT-208; 2 January 2027)
+
+- **THE OWNER,** 21:19, "yes", to Claude's question: "When your PC's results are compared with the cloud's, do you
+  approve this standard: whole numbers and words must be exactly the same, and the other saved figures may differ by
+  no more than a thousand-millionth (recommended)?"
+- **RAT-208:** so it is. The other saved figures are the average moves, the directions, the distances to a centre and
+  the sums of chances. The largest difference is told, and any beyond that is explained before a real run. It takes
+  the place of the design's words that only the sum of the chances may differ. In the design, sections 10 and 14. D-11
+  is settled; nothing is open with the owner now.
+- **WHY:** Linux and Windows work out powers, sines and cosines by libraries of their own. In 2.8 million rows the
+  largest difference was under a hundred-thousand-millionth, and no number caught, no ticket, no order and no whole
+  number differed (`part2_windows_rehearsal.py`).
+- **NEXT:** the reviewer's reading of turns 39 and 40; part 4.
+- Next numbers: EX_334 (Claude's); entry 1675; RAT-209; task T058.

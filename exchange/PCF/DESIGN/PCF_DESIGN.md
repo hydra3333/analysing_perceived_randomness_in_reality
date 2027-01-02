@@ -377,9 +377,11 @@ uses it. Source and built file both lie in Git, with what it was built by; the f
 
 **The last digit.** Sines, cosines and divisions may differ in the 16th figure between kinds of computer. In principle
 a flight could then part from another's. Whether it ever does is looked at in step 7b: the same invented history is
-run in the cloud and on his PC, and a fingerprint of each table is compared, flights and bins as well as tickets. Any
-difference is explained before a real run. The one figure that may differ is the sum of the chances in a bin, which
-decides nothing. The run's row says which kind of computer it was.
+run in the cloud and on his PC, and every table is compared, flights and bins as well as tickets. **What "the same"
+means (the owner, RAT-208):** whole numbers and words must be exactly the same; the other saved figures (average
+moves, directions, distances to a centre, sums of chances) may differ by no more than a thousand-millionth. The
+largest difference is told, and any beyond that is explained before a real run. The run's row says which kind of
+computer it was.
 
 ## 11. The tables
 
@@ -511,10 +513,10 @@ file.
 
 **Then 7b, on his PC, invented draws,** as T-10 says it, in this order: how he compiles, talked over; the C file
 built, looked at, loaded and held to the reference, on A's runs and on B's; the taste of B, a few draws of each game
-with ANY, for its time, memory and heat; then A whole, with all that T-10 lists; at the end each table's fingerprint
-against the cloud's. It stops at the first surprise. **7c, the first real run.** What is searched is fixed by then:
-the lists of section 5, TOP and WORST, the 200 test draws, and the one figure of JDG-7, which is shown as incomplete
-if any part of it is missing.
+with ANY, for its time, memory and heat; then A whole, with all that T-10 lists; at the end every table against the
+cloud's, as section 10 says (RAT-208). It stops at the first surprise. **7c, the first real run.** What is searched is
+fixed by then: the lists of section 5, TOP and WORST, the 200 test draws, and the one figure of JDG-7, which is shown
+as incomplete if any part of it is missing.
 
 **Step 8, B,** in this order, each on his GO: a sample of B's page; B's program, which flies with the routine that A
 has used all along; a try on the i5, if B is to run there; its first run.
