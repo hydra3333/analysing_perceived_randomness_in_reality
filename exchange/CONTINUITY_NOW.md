@@ -444,7 +444,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
 
 - **For Claude: H-1 v156** (H-1 v155 with a new section 6ZZB, entries 1666 to 1676; ratified under RAT-153 as
   committed, entry 1677): `doc/HANDOVER/Claude_Primary_Handover_H1_v156.md`
-  (SHA-256 `d6773f7c41ec81534c3a5fea567c53efb1548c76c0ac1da272930a09cb750897`) and its blurb beside it
+  (SHA-256 `b642a3a872e8b4c655d1c42b06eb175688b71c741e5c438f5d496c9685fe1aab`) and its blurb beside it
   (SHA-256 `e4bb2f6eeb9cdfaf983e2c1181e4fee9036677febca4a9ce1b901ff30213b86e`).
   H-1 v155 (entry 1666) and earlier are history.
 - **For the reviewer: H-2 v170, or its later one when published** (ratified as committed under RAT-153; recorded

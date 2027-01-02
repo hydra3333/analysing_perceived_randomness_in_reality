@@ -485,7 +485,8 @@ Read, in this order, and check what you read against the repository:
 10. `a_p_r_i_r_DEV/README.md`, then the code in `a_p_r_i_r_DEV/src/research/` and `a_p_r_i_r_DEV/infrastructure/`.
 11. **For where the project stands now, section 6ZZB first, then 6ZZA, 6ZZ, 6ZY, 6ZX, 6ZW, 6ZV, 6ZU, 6ZT, 6ZS, 6ZR,
 6ZQ and 6ZP, and the lists paper it names** (`exchange/Future_Methods_Plan_And_Lists_v0_7_20261227.md`). **For
-R-052, built and released (section 6ZO, then 6ZG to 6ZN):** its guide `a_p_r_i_r_DEV/DB/DB_README.md` and the notes' section 0.9
+R-052, built and released (section 6ZO, then 6ZG to 6ZN):** its guide `a_p_r_i_r_DEV/DB/DB_README.md` and the notes'
+section 0.9
 (stage 7); then, for the code, the build plan, `exchange/Claude_R052_Stage_4_Build_Plan_20261224.md`, whole; the two
 ratified papers of section 6ZE; the reading notes `exchange/Claude_R052_Stage_4_Slice_3_Reading_Notes_20261224.md` and
 the notes for the reviewer `exchange/Claude_R052_Stage_4_Slices_3_And_4_For_Review_20261224.md` and
