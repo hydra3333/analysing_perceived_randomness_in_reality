@@ -36047,3 +36047,21 @@ vector methods are settled; until then this entry holds.
 - **NEXT:** the reviewer reads part 1. Then part 2: the database, one draw's work, the workers, the command, the
   checks.
 - Next numbers: EX_334 (Claude's); entry 1668; RAT-207; task T058.
+
+## 1668. PCF: THE REVIEWER'S TURN 35, A CONDITIONAL PASS; A CIRCLE THAT A PATH ONLY TOUCHES (2 January 2027)
+
+- **THE REVIEWER'S TURN 35** (`exchange/ChatGPT_R062_PCF_Joint_Turn_35_20270102.md`, `fe189980`): conditional pass for
+  part 1; the five departures accepted. The condition: FLT-3 says that touching a circle's edge is no meeting, and in
+  the last digits of a sum a touch can come out just inside; it then uses up a random number, and what follows in that
+  run is moved on. His five invented draws show it. The owner, passing it on, 17:26: "go".
+- **REPRODUCED WITH THE PROGRAM ITSELF,** and commoner than it looked (`exchange/PCF/BUILD/part1_edges.py` and its
+  output): a path at just 45 degrees touches the whole large circle of every box beside it. Over 201 invented draws of
+  each game about one prediction in a hundred takes another course, and 3 to 4 TOPs in a thousand are others. All
+  629,633 boxes that lay within a thousand-millionth of a box of an edge are touches in truth, worked out with 60
+  digits. The preview, the plain Python reference and the C all had it alike.
+- **PUT TO THE OWNER, since it is his rule** (joint turn 36, `exchange/Claude_R062_PCF_Joint_Turn_36_20270102.md`): a
+  circle is met only where the path comes inside it by at least a thousand-millionth of a box, the limit that the
+  centre has already; and "ahead" begins at the first whole millionth of a box. Nothing of it is changed before his
+  yes, and no expected ticket is frozen.
+- **NEXT:** part 2 goes on.
+- Next numbers: EX_334 (Claude's); entry 1669; RAT-207; task T058.

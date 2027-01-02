@@ -11,7 +11,9 @@ He asked for a plain one (to the reviewer, 1 January 2027). This is the only one
 the baseline (now v1.0), the preview ("I like that report", e1657) and the whole design, `DESIGN/PCF_DESIGN.md`,
 reviewed twice (turns 31 to 33) and ratified on 2 January 2027, 16:00 (RAT-206). **NOW: step 7a, on his GO of the same
 words:** A is built in the cloud, in four parts, each read by the reviewer. **Part 1, the rules, the paths and the
-flight, is built (joint turn 34, e1667) and waits for his reading.** A goes first; B follows on its own merits.
+flight, is built (joint turn 34, e1667) and read by him: a conditional pass (turn 35). The condition is a circle that
+a path only touches (turn 36, e1668); the owner is asked for the limit at the edge. Part 2 is in hand.** A goes first;
+B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -167,6 +169,10 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
       (9 can be one; done in part 1, e1667); tables from two computers are compared by what they say, without times,
       runs and machine;
     - REPORT names the file it used, its game, kind, seeds and number of repeats, and refuses an unfinished one.
+  - **For parts 2 to 4, from turn 35 (e1668):** the caller gives only earlier draws; one run of random numbers for
+    each use and board; TOP on both boards before the going on; a replay meets the same circles in the same order; the
+    PCF tests have a pattern of their own (`test_pcf_*.py`), said where test coverage is reported; the directions of a
+    path are kept unrounded. No second way of flying and no extra pass of checks.
 - **T-20. The leaders' favourite numbers** (the owner, 2 January 2027, 12:48 and 12:50, e1656; in the sample report's
   section 7). For the next draw: how many of the 100 best on hits, and of the 100 best on points, pick each number and
   each Powerball (the 100 can be changed), the average score of those that do, all entries beside them, how often the

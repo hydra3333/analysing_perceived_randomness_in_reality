@@ -1,0 +1,24 @@
+Two runs side by side, 2 January 2027, in the cloud: part1_edges.py 201 POWERBALL, and part1_edges.py 201 OZLOTTO (its sections 1 to 3 are
+the same again and left out here).
+
+1. THE REVIEWER'S FIVE DRAWS, small_radius_weighted at 20%, random numbers 0.5, 0.25, 0.75
+   alone, as it is now: caught [20, 24], random numbers used 4, circles asked by tenth [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2]
+   alone, with the limit: caught [20, 12], random numbers used 2, circles asked by tenth [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+   beside wider circles, as it is now: caught [20, 24], random numbers used 4, circles asked by tenth [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2]
+   beside wider circles, with the limit: caught [20, 12], random numbers used 2, circles asked by tenth [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+2. A PATH AT JUST 45 DEGREES, large_radius_unweighted at 100%: it touches the circle of every box beside it
+   an average of 1 down and 1 across: of the 1,398 boxes just beside the first 699, 341 come out inside
+   an average of 3 down and 3 across: of the 1,398 boxes just beside the first 699, 324 come out inside
+   an average of 7 down and 7 across: of the 1,398 boxes just beside the first 699, 324 come out inside
+3. A CENTRE JUST BESIDE THE START: direction 3 down and 4 across, the boxes (-4, 3) and (4, -3), 5 boxes away on either side
+   (-4, 3): ahead by 4.440892098500626e-16, which is nought in truth; taken as ahead: True
+   (4, -3): ahead by -4.440892098500626e-16, which is nought in truth; taken as ahead: False
+4. POWERBALL, 201 invented draws, all 1,380 recipes
+   MAIN: predictions 277,380; used another random number somewhere 2,036; another TOP 767; another WORST 2,211; another order of capture 2,268
+   POWERBALL: predictions 277,380; used another random number somewhere 1,063; another TOP 48; another WORST 137; another order of capture 352
+   boxes on the paths flown that lie within a thousand-millionth of an edge: {'a touch in truth': 37353, 'of the touches, come out inside': 18022}, in 173 draws
+   by circle: {'large_radius_unweighted 100%': 21763, 'large_radius_unweighted 20%': 7666, 'large_radius_unweighted 60%': 7599, 'large_radius_weighted 100%': 207, 'large_radius_weighted 20%': 63, 'large_radius_weighted 60%': 39, 'small_radius_weighted 60%': 11, 'small_radius_weighted 100%': 5}
+4. OZLOTTO, 201 invented draws, all 1,380 recipes
+   MAIN: predictions 277,380; used another random number somewhere 2,820; another TOP 1,003; another WORST 2,906; another order of capture 2,932
+   boxes on the paths flown that lie within a thousand-millionth of an edge: {'a touch in truth': 592280, 'of the touches, come out inside': 163443}, in 175 draws
+   by circle: {'large_radius_unweighted 100%': 536711, 'large_radius_unweighted 20%': 26644, 'large_radius_unweighted 60%': 26433, 'large_radius_weighted 100%': 2261, 'small_radius_weighted 100%': 170, 'large_radius_weighted 20%': 41, 'large_radius_weighted 60%': 20}

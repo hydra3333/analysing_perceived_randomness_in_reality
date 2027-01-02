@@ -33,8 +33,8 @@ enum { FINISHED = 0, WANTS_PATH = 1, WANTS_NUMBERS = 2 };
 enum { BINS = 11, FIGURES = 4, ENDS = 2, ASKED = 0, CAUGHT = 1, EXPECTED = 2, TAKEN = 3 };
 /* What is counted of each setting's flights: launched more than once; the most launches; passed a taken circle. */
 enum { TALLIES = 3, AGAIN = 0, MOST = 1, PASSED = 2 };
-/* Given back instead of a count when the caller's form of Work is not this one: the DLL and pcf_flight.py do not belong
-   together. */
+/* Given back instead of a count when the caller's Work is not as long as this one: the DLL and pcf_flight.py do not
+   belong together. Two fields changed about would not be seen so; that is what the known example is for. */
 enum { ANOTHER_FORM = -1 };
 
 /* All that goes in and comes out. Every field is 8 bytes long. pcf_flight.py has the same list in the same order. */
