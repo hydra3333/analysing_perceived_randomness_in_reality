@@ -30,12 +30,13 @@ have AS MATERIALIZED (
            AS name FROM v_recipe),
 due AS (SELECT drw_number AS number FROM draw WHERE drw_number >= :first UNION ALL SELECT MAX(drw_number) + 1 FROM draw)
 SELECT want.name, number FROM want LEFT JOIN have ON have.name = want.name JOIN due
-     LEFT JOIN prediction ON prd_id = number * 100000 + recipe
+     LEFT JOIN prediction ON prd_id = number * 100000000 + recipe
 WHERE prd_id IS NULL;
 
 -- CHECK belongs
 -- Must return no rows. A prediction's launches are those of its own recipe: its way, and under ANY its seed
-SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000 AND mad_tgt_number * 100000 + 99999
+SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000000
+     AND mad_tgt_number * 100000000 + 99999999
      JOIN recipe ON rcp_id = prd_rcp_id JOIN experiment LEFT JOIN launch_set ON lcs_id = prd_lcs_id LEFT
          JOIN way ON way_id = rcp_way_id
 WHERE mad_run_id = :run AND (lcs_id IS NOT NULL) IS NOT
@@ -55,7 +56,8 @@ HAVING COUNT(pth_id) <> brl_particles OR MIN(stt_particle) <> 1 OR MAX(stt_parti
 -- CHECK flights
 -- Must return no rows. A prediction of A has a flight for every number but the last ones, in order, each caught by
 -- another number
-SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000 AND mad_tgt_number * 100000 + 99999
+SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000000
+     AND mad_tgt_number * 100000000 + 99999999
      AND prd_mad_id = mad_id JOIN recipe ON rcp_id = prd_rcp_id AND rcp_kind = 'COMBINATION' JOIN experiment JOIN barrel
 WHERE mad_run_id = :run AND exp_keeps_flights
       AND (SELECT COUNT(*) || ' ' || MIN(flt_order) || ' ' || MAX(flt_order) || ' ' || COUNT(DISTINCT flt_number)
@@ -66,8 +68,8 @@ WHERE mad_run_id = :run AND exp_keeps_flights
 
 -- CHECK endings
 -- Must return no rows. Each flight ended at a box of its own path, inside the circle of the number that caught it
-SELECT flt_prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000 AND mad_tgt_number * 100000 +
-    99999
+SELECT flt_prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000000
+     AND mad_tgt_number * 100000000 + 99999999
      AND prd_mad_id = mad_id JOIN flight ON flt_prd_id = prd_id JOIN barrel ON brl_id = flt_brl_id
          JOIN recipe ON rcp_id = prd_rcp_id
      JOIN field ON fld_id = rcp_fld_id JOIN target ON tgt_number = prd_tgt_number
@@ -83,7 +85,8 @@ WHERE mad_run_id = :run AND (pbx_number IS NOT flt_number OR NOT pbx_near < fld_
 -- CHECK tickets
 -- Must return no rows. A's TOP is the numbers caught first, and none of its WORST was ever caught (flights, sevens say
 -- the rest)
-SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000 AND mad_tgt_number * 100000 + 99999
+SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000000
+     AND mad_tgt_number * 100000000 + 99999999
      AND prd_mad_id = mad_id JOIN recipe ON rcp_id = prd_rcp_id AND rcp_kind = 'COMBINATION' JOIN experiment
      JOIN ticket AS top ON top.tkt_prd_id = prd_id AND top.tkt_end = 'TOP'
      JOIN ticket AS worst ON worst.tkt_prd_id = prd_id AND worst.tkt_end = 'WORST' CROSS JOIN flight ON flt_prd_id =
@@ -99,7 +102,8 @@ HAVING GROUP_CONCAT(flt_number, ' ' ORDER BY flt_number) FILTER (WHERE flt_brl_i
 -- CHECK ranks
 -- Must return no rows. B's TOP is the numbers with the highest counts and its WORST those with the lowest, the five
 -- seeds' too
-SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000 AND mad_tgt_number * 100000 + 99999
+SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000000
+     AND mad_tgt_number * 100000000 + 99999999
      AND prd_mad_id = mad_id JOIN recipe ON rcp_id = prd_rcp_id AND rcp_kind IN ('COMBINATION', 'FIVE_SEEDS')
          JOIN experiment
      JOIN ticket AS top ON top.tkt_prd_id = prd_id AND top.tkt_end = 'TOP'
@@ -115,7 +119,8 @@ WHERE mad_run_id = :run AND exp_id = 'R062B' AND top.tkt_numbers || '/' || worst
 -- CHECK sevens
 -- Must return no rows. Every prediction has TOP and WORST (LAST has TOP alone), each of seven different whole numbers
 -- of the barrel, lowest first, with a Powerball in that game alone
-SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000 AND mad_tgt_number * 100000 + 99999
+SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000000
+     AND mad_tgt_number * 100000000 + 99999999
      AND prd_mad_id = mad_id JOIN recipe ON rcp_id = prd_rcp_id JOIN experiment JOIN barrel ON brl_id = 1
      JOIN (SELECT 'TOP' AS which UNION ALL SELECT 'WORST') LEFT JOIN ticket ON tkt_prd_id = prd_id AND tkt_end = which
 WHERE mad_run_id = :run AND (tkt_prd_id IS NULL) IS NOT (rcp_kind = 'LAST' AND which = 'WORST')
@@ -141,8 +146,8 @@ HAVING COUNT(nbf_number) <> brl_numbers OR MIN(nbf_number) <> 1 OR MAX(nbf_numbe
 SELECT number FROM (
     SELECT prd_tgt_number AS number, rcp_way_id AS way, rcp_fld_id AS kind, CASE exp_id WHEN 'R062B' THEN rcp_sed_id
         ELSE 0 END AS seed,
-           COUNT(*) * exp_repeats AS runs, exp_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000
-           AND mad_tgt_number * 100000 + 99999 JOIN recipe ON rcp_id = prd_rcp_id AND rcp_kind = 'COMBINATION'
+           COUNT(*) * exp_repeats AS runs, exp_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000000
+     AND mad_tgt_number * 100000000 + 99999999 JOIN recipe ON rcp_id = prd_rcp_id AND rcp_kind = 'COMBINATION'
                JOIN experiment
     WHERE mad_run_id = :run GROUP BY 1, 2, 3, 4)
 JOIN barrel JOIN (SELECT 'TOP' AS which UNION ALL SELECT 'WORST') LEFT JOIN chance_bin ON bin_tgt_number = number
@@ -171,14 +176,16 @@ WHERE scr_run_id = :run AND (drw_number IS NULL
 
 -- CHECK missing
 -- Must return no rows. No ticket of a draw that is known is without its score
-SELECT tkt_prd_id FROM draw JOIN prediction ON prd_id BETWEEN drw_number * 100000 AND drw_number * 100000 + 99999
+SELECT tkt_prd_id FROM draw JOIN prediction ON prd_id BETWEEN drw_number * 100000000
+     AND drw_number * 100000000 + 99999999
      JOIN ticket ON tkt_prd_id = prd_id LEFT JOIN score ON scr_prd_id = tkt_prd_id AND scr_end = tkt_end
 WHERE scr_prd_id IS NULL AND :run IS NOT NULL;
 
 -- CHECK counts
 -- Must return no rows. In B every seed has a count for every number, noughts too, which the repeats and their first
 -- half can give
-SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000 AND mad_tgt_number * 100000 + 99999
+SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000000
+     AND mad_tgt_number * 100000000 + 99999999
      AND prd_mad_id = mad_id JOIN recipe ON rcp_id = prd_rcp_id AND rcp_kind = 'COMBINATION' JOIN experiment JOIN barrel
      LEFT JOIN capture_count ON cnt_prd_id = prd_id AND cnt_brl_id = brl_id
 WHERE mad_run_id = :run AND exp_id = 'R062B'
@@ -190,7 +197,8 @@ HAVING COUNT(cnt_number) <> brl_numbers OR MIN(cnt_number) <> 1 OR MAX(cnt_numbe
 
 -- CHECK kept
 -- Must return no rows. In B every seed has its tally of flights on each board, and its first and last ticket
-SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000 AND mad_tgt_number * 100000 + 99999
+SELECT prd_id FROM made JOIN prediction ON prd_id BETWEEN mad_tgt_number * 100000000
+     AND mad_tgt_number * 100000000 + 99999999
      AND prd_mad_id = mad_id JOIN recipe ON rcp_id = prd_rcp_id AND rcp_kind = 'COMBINATION' JOIN experiment JOIN barrel
      LEFT JOIN flight_tally ON tly_prd_id = prd_id AND tly_brl_id = brl_id
 WHERE mad_run_id = :run AND exp_id = 'R062B' AND (tly_flights IS NOT exp_repeats * brl_particles

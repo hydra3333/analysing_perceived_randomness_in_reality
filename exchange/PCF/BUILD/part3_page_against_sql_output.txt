@@ -1,2 +1,2 @@
-20270102-R062A_SINGLE_INVENTED_6202_d1599_d1716_20270102_210226334.zip: 0.16 MB; 276 choices of order, ticket and draws, 333,288 figures compared with SQL. Errors on the page: none. Not the same: 0
-One score changed in a copy of the page: noticed: [('POWERBALL', 'hits', 'BOTH', 'marked', (['39,1', '99', 'WORST', '274', '4', '111', '6', '9x4'], ['=99', 'WORST', '274', '4', '111', '6', '9x4']))]
+20270102-R062A_SINGLE_INVENTED_6202_d1599_d1716_20270102_231405148.zip: 0.20 MB; 276 choices of order, ticket and draws, 356,840 figures compared with SQL. Errors on the page: none. Not the same: 0
+One score changed in a copy of the page: noticed: [('POWERBALL', 'hits', 'BOTH', 'marked', (['40,0', '55', 'TOP', '21230201', '283', '16', '128', '13', '6x1 8x5 9x2'], ['56', 'TOP', '21230201', '283', '16', '128', '13', '6x1 8x5 9x2']))]

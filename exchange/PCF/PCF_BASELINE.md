@@ -1,14 +1,15 @@
 # PCF (R-062): the baseline. What it is, what it must do, and how its results are read
 
-**Version 1.1, 2 January 2027, 17:42:** v1.0 with two tiny limits in FLT-3 that the owner approved then (RAT-207,
-e1669): "1 yes as recommended ... 2 ok". **Version 1.0, 2 January 2027, 16:00. RATIFIED BY THE OWNER with the design
-(RAT-206, e1665):** "Ratified, and GO for 7a". It is v0.9 with the eleven differences of the design's section 2 and
-his decisions of that afternoon put in, so that the two papers say the same; section 12 lists them. Before it: v0.8
-was ratified at 00:03 (RAT-204, e1648), and v0.9 took in no rough trial of its own (RAT-205, e1654) and past sevens by
-SQL (e1650). One of two living documents. The other, `PCF_OPEN_ITEMS.md`, holds the roadmap and what is still to be
-decided, done, looked into or kept for later. How it is built: `DESIGN/PCF_DESIGN.md`. Between them they are meant to
-be all that anyone needs; section 13 says which older papers are now only the record. Nothing here builds or runs
-anything. Written on Opus, Fable not being available.
+**Version 1.2, 2 January 2027, 21:44:** v1.1 with EVD-11, every recipe's own lasting ID, as the owner asked that
+evening (RAT-209, e1675). **Version 1.1, 2 January 2027, 17:42:** v1.0 with two tiny limits in FLT-3 that the owner
+approved then (RAT-207, e1669): "1 yes as recommended ... 2 ok". **Version 1.0, 2 January 2027, 16:00. RATIFIED BY THE
+OWNER with the design (RAT-206, e1665):** "Ratified, and GO for 7a". It is v0.9 with the eleven differences of the
+design's section 2 and his decisions of that afternoon put in, so that the two papers say the same; section 12 lists
+them. Before it: v0.8 was ratified at 00:03 (RAT-204, e1648), and v0.9 took in no rough trial of its own (RAT-205,
+e1654) and past sevens by SQL (e1650). One of two living documents. The other, `PCF_OPEN_ITEMS.md`, holds the roadmap
+and what is still to be decided, done, looked into or kept for later. How it is built: `DESIGN/PCF_DESIGN.md`. Between
+them they are meant to be all that anyone needs; section 13 says which older papers are now only the record. Nothing
+here builds or runs anything. Written on Opus, Fable not being available.
 
 **Since 0.5 PCF is two experiments.** **A, R-062A, single prediction:** each combination of the loops makes ONE
 prediction for a draw. **B, R-062B, aggregated prediction:** each makes 10,000 (provisional), and their counts are
@@ -499,6 +500,12 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   and the last simulated predicted ticket of each seed; TOP, WORST and their scores. These are added up while it runs.
   A question about a single flight of B cannot be answered from its database, and the database and the report say so;
   it can be made again from the recipe.
+- **EVD-11 [O]** **Every recipe has an ID of its own that never changes.** "I think we are going to need to assign
+  each recipe (unique combination of setting choices) an enduring unique ID and show it in all relevant tables and in
+  DB. Later If I spot something of interest I can use that specific ID to query specifics" (2 January 2027, 21:38,
+  RAT-209, e1675). Every database has a table with a row for each: its ID, the setting and value of each loop, and the
+  whole in plain English (21:44). The seed is one of the settings. The ID is made from the settings alone, so it is
+  the same in both games, in A and B, and in every database; the design, section 11, says how.
 - **DBS-1 [O]** The databases and reports lie outside the tree, on SSD, in the folder `R_062_PCF` under
   `experiment_db_root` of the tree's own `ENVIRONMENT.ini` (e1587). **[B]** There A's in `R062A` and B's in `R062B`.
   **[O]** No backup of a tree holds them: their safe-keeping is his own. Missing or wrong: the experiment refuses and
@@ -811,6 +818,9 @@ and 9 have been overtaken since by what follows.**
 **Approved while A was being built, 17:42 (RAT-207):** a circle is met only if the path comes inside its edge by at
 least a thousand-millionth of a box; "ahead" begins at the first whole millionth of a box.
 
+**Asked for by him that evening, 21:38 and 21:44 (RAT-209):** every recipe's own lasting ID, with its settings and
+plain words in every database (EVD-11).
+
 **His decisions of that afternoon,** in this paper now: 10,000 as a value that can be changed (14:34); one code for A
 and B, in C for both (14:43, 14:55); stop if the results database is behind, no tickets copied after a correction, B's
 taste at 7b (15:25).
@@ -869,3 +879,4 @@ of the talks and not the reference for the rules (section 7 of the open items sa
 | 0.9, 2 January 2027, 12:25 | no rough trial of its own (RAT-205, e1654); past sevens by SQL (e1650) |
 | 1.0, 2 January 2027, 16:00 | the design's eleven differences and his decisions of the afternoon. RATIFIED (RAT-206) |
 | 1.1, 2 January 2027, 17:42 | a limit at a circle's edge, and where "ahead" begins (FLT-3). RATIFIED (RAT-207) |
+| 1.2, 2 January 2027, 21:44 | every recipe's own lasting ID, his words (EVD-11, RAT-209) |

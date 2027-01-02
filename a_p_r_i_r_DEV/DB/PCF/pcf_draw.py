@@ -32,12 +32,19 @@ import pcf_path
 import pcf_rules as rules
 from research import work_pool
 
-# A key says what it is of: everything of a draw has the draw's number times this in it.
+# A key says what it is of. A prediction's number is its draw times this, and its recipe's ID: 159711140601.
+PER_TARGET = 100_000_000
+# What else belongs to a draw (a run's work on it, a set of launches, a path) has the draw times this, and a number.
 PER_DRAW = 100_000
-# A set of launches: its way times this, and its seed under ANY.
-PER_WAY = 1_000
-# The kinds of recipe: one combination of the loops; the last draw again; the most and the least drawn so far.
+# A set of launches: its way's three figures times this, and its seed under ANY.
+PER_WAY = 10
+# The kinds of recipe: one combination of the loops; the last draw again; the most and the least drawn so far. The last
+# two, the controls, have IDs of their own, which never change either.
 COMBINATION, LAST, FREQUENCY = 'COMBINATION', 'LAST', 'FREQUENCY'
+CONTROLS = {LAST: 90_000_001, FREQUENCY: 90_000_002}
+CONTROLS_IN_ENGLISH = {
+    LAST: 'Nothing flies: the last draw\'s numbers are played again.',
+    FREQUENCY: 'Nothing flies: TOP plays the numbers drawn most often so far, and WORST those drawn least often.'}
 TOP, WORST = 'TOP', 'WORST'
 # A place on a path as one number: its piece times this, and its step. More than any piece has boxes.
 PER_PIECE = 1 << 20
@@ -50,14 +57,23 @@ TABLES = ('target', 'number_before', 'launch_set', 'path', 'start', 'path_box', 
 
 @dataclass(frozen=True)
 class Recipe:
-    """Who makes a prediction. kind: one of the three above. For a COMBINATION its way and kind of circle, each with its
-    number in the database, and its seed."""
+    """Who makes a prediction. kind: one of the three above. For a COMBINATION its way, its kind of circle and its
+    seed."""
     kind: str
     way: rules.Way | None = None
-    way_id: int | None = None
     field: rules.Field | None = None
-    field_id: int | None = None
     seed: int | None = None
+
+    @property
+    def id(self) -> int:
+        """Its ID, which never changes: eight figures, the same in every database."""
+        return CONTROLS[self.kind] if self.kind in CONTROLS else rules.recipe_id(self.way, self.field, self.seed)
+
+    @property
+    def words(self) -> str:
+        """What it is, in plain English."""
+        return CONTROLS_IN_ENGLISH[self.kind] if self.kind in CONTROLS else rules.in_english(
+            self.way, self.field, self.seed)
 
 
 @dataclass(frozen=True)
@@ -65,7 +81,7 @@ class Shared:
     """What every draw of a game needs, given to each worker once.
 
     game: POWERBALL or OZLOTTO.  first: the number of the history's first draw.  history: {the barrel's name: its draws,
-    each its numbers from 0 in the order they came out}.  recipes: {its number: Recipe}.  pulses: {seed: its value}."""
+    each its numbers from 0 in the order they came out}.  recipes: {its ID: Recipe}.  pulses: {seed: its value}."""
     game: str
     first: int
     history: dict
@@ -83,16 +99,16 @@ class OnBoard:
 
     def __init__(self, its: Shared, board: rules.Board, target: int, earlier: list, combinations: dict,
                  saved: dict) -> None:
-        """earlier: the draws before the target on this board.  combinations: {recipe's number: Recipe}, in the order in
+        """earlier: the draws before the target on this board.  combinations: {recipe's ID: Recipe}, in the order in
         which they are to be flown.  saved: of an old draw {the number of a set of launches within the draw: {board:
         its headings}}. They are taken as they were saved: another computer, or another Python, may work out a heading
         that differs in the 16th figure, and a path that is there already must stay the same path."""
         self.board, self.recipes = board, list(combinations)
         self.known = known = rules.Before(board, earlier, rules.tie_ranks(its.game, board, target))
         recipes = list(combinations.values())
-        self.fields = {one.field_id: one.field for one in recipes}
-        self.kinds = {field_id: kind for kind, field_id in enumerate(self.fields)}
-        self.radii = np.array([known.radii(field) for field in self.fields.values()])
+        self.fields = list(dict.fromkeys(one.field for one in recipes))
+        self.kinds = {field: kind for kind, field in enumerate(self.fields)}
+        self.radii = np.array([known.radii(field) for field in self.fields])
         self.paths = pcf_path.Paths(board, known.ranks, float(self.radii.max()))
         seeds = sorted({one.seed for one in recipes})
         catch, turned = (rules.RandomRows([rules.run_name(use, its.game, board.name, target, its.pulses[seed])
@@ -106,7 +122,7 @@ class OnBoard:
                 self.launches[name] = [replace(start, heading=heading) for start, heading in zip(
                     starts, saved[name][board.key], strict=True)] if name in saved else starts
             path.append([self.paths.path(start.number, (start.heading,)) for start in self.launches[name]])
-        self.kind = np.array([self.kinds[one.field_id] for one in recipes])
+        self.kind = np.array([self.kinds[one.field] for one in recipes])
         self.runs = pcf_flight.Runs(pcf_flight.Tables(self.paths), path, self.radii[self.kind], range(len(recipes)),
                                     catch, [seeds.index(one.seed) for one in recipes], ends=True)
 
@@ -151,13 +167,14 @@ class OnBoard:
 
 
 def launch_name(recipe: Recipe) -> int:
-    """The number of a recipe's set of launches within its draw: its way x 1,000, and its seed under ANY."""
-    return recipe.way_id * PER_WAY + (recipe.seed if recipe.way.vector == rules.ANY else 0)
+    """The number of a recipe's set of launches within its draw: its way's three figures, and its seed under ANY or 0,
+    for example 1110."""
+    return recipe.way.id * PER_WAY + (recipe.seed if recipe.way.vector == rules.ANY else 0)
 
 
 def ticket(prediction: int, end: str, numbers: list) -> tuple:
     """A row of ticket. numbers: for each board its numbers, from 0. They are stored from 1, the lowest first, for
-    example (159801171, 'TOP', '3 8 12 19 20 31 34', 7); the last is the Powerball, None in Oz Lotto."""
+    example (159811140601, 'TOP', '3 8 12 19 20 31 34', 7); the last is the Powerball, None in Oz Lotto."""
     seven, *ball = numbers
     return prediction, end, ' '.join(str(one + 1) for one in sorted(seven)), ball[0][0] + 1 if ball else None
 
@@ -165,7 +182,7 @@ def ticket(prediction: int, end: str, numbers: list) -> tuple:
 def work(game: str, target: int, missing: list, fresh: bool, paths: dict, sets: dict) -> dict:
     """Forecast one draw with the recipes that are missing there.
 
-    target: the draw's number.  missing: the recipes' numbers.  fresh: whether the draw has nothing at all in the
+    target: the draw's number.  missing: the recipes' IDs.  fresh: whether the draw has nothing at all in the
     database yet.  paths: of an old draw the paths it has, {(board's number, starting number from 1, down, across):
     path's number}.  sets: of an old draw the sets of launches it has, {its number: {the board's number: the heading of
     each particle}}.
@@ -175,10 +192,10 @@ def work(game: str, target: int, missing: list, fresh: bool, paths: dict, sets: 
     its, boards = work_pool.shared(shared_name(game)), rules.BOARDS[game]
     before = target - its.first
     earlier = {name: draws[:before] for name, draws in its.history.items()}         # the one place where it is cut off
-    top, paths = target * PER_DRAW, dict(paths)
+    top, paths = target * PER_TARGET, dict(paths)
     rows = {name: [] for name in TABLES}
     combinations = {one: its.recipes[one] for one in missing if its.recipes[one].kind == COMBINATION}
-    saved = {name - top: headings for name, headings in sets.items()}
+    saved = {name - target * PER_DRAW: headings for name, headings in sets.items()}
     on_boards = [OnBoard(its, board, target, earlier[board.name], combinations, saved) for board in boards
                  if combinations]
     try:
@@ -192,10 +209,10 @@ def work(game: str, target: int, missing: list, fresh: bool, paths: dict, sets: 
     if fresh:
         rows['target'].append((target, before))
     for one in on_boards:
-        add_flights(rows, one, top, paths, sets)
+        add_flights(rows, one, target, paths, sets)
         add_bins(rows, one, combinations, target)
     for recipe, its_recipe in combinations.items():
-        rows['prediction'].append((top + recipe, target, recipe, top + launch_name(its_recipe)))
+        rows['prediction'].append((top + recipe, target, recipe, target * PER_DRAW + launch_name(its_recipe)))
     if on_boards:
         add_tickets(rows, on_boards, top)
     known = [one.known for one in on_boards] or [
@@ -215,22 +232,22 @@ def numbers_before(board: rules.Board, known: rules.Before, target: int, first: 
             for number in range(board.numbers)]
 
 
-def add_flights(rows: dict, its: OnBoard, top: int, paths: dict, sets: dict) -> None:
-    """The rows of one board's launches, paths, boxes, flights and bins. top: the draw's number x 100,000.  paths: those
-    that the draw has already; the new ones are added to it.  sets: the sets of launches that it has already."""
-    board, path_ids = its.board, []
+def add_flights(rows: dict, its: OnBoard, target: int, paths: dict, sets: dict) -> None:
+    """The rows of one board's launches, paths, boxes, flights and bins. target: the draw's number.  paths: those that
+    the draw has already; the new ones are added to it.  sets: the sets of launches that it has already."""
+    board, top, path_ids = its.board, target * PER_DRAW, []
     for number, fan in its.paths.paths:
         name = board.key, number + 1, *fan.headings[0]
         if name not in paths:
             paths[name] = top + len(paths) + 1
-            rows['path'].append((paths[name], top // PER_DRAW, *name))
+            rows['path'].append((paths[name], target, *name))
         path_ids.append(paths[name])
     for name, starts in its.launches.items():
         if top + name in sets:
             continue
         if board.key == 1:
             way, seed = divmod(name, PER_WAY)
-            rows['launch_set'].append((top + name, top // PER_DRAW, way, seed or None))
+            rows['launch_set'].append((top + name, target, way, seed or None))
         rows['start'] += [
             (top + name, board.key, particle, None if one.place is None else one.place + 1, one.down, one.across,
              int(one.borrowed), int(one.no_direction), paths[board.key, one.number + 1, *one.heading])
@@ -238,7 +255,7 @@ def add_flights(rows: dict, its: OnBoard, top: int, paths: dict, sets: dict) -> 
     flights, many = board.numbers - board.particles, len(its.recipes)
     launch, millionths, row, col = its.ended()
     rows['flight'] += zip(
-        np.repeat(top + np.array(its.recipes), flights).tolist(), [board.key] * (many * flights),
+        np.repeat(target * PER_TARGET + np.array(its.recipes), flights).tolist(), [board.key] * (many * flights),
         np.tile(np.arange(1, flights + 1), many).tolist(), *(one.ravel().tolist() for one in (
             launch, millionths, row, col, its.runs.caught[:, :flights] + 1)))
     rows['path_box'] += its.boxes_met(path_ids)
@@ -249,7 +266,7 @@ def add_bins(rows: dict, its: OnBoard, combinations: dict, target: int) -> None:
     apart."""
     settings = {}
     for run, recipe in enumerate(combinations.values()):
-        name = recipe.way_id, recipe.field_id
+        name = recipe.way.id, recipe.field.id
         settings[name] = settings.get(name, 0) + its.runs.bins[run]
     for (way, field), bins in settings.items():
         for end, tenths in zip((TOP, WORST), bins):
@@ -268,10 +285,10 @@ def add_tickets(rows: dict, on_boards: list, top: int) -> None:
 
 def add_controls(rows: dict, known: list, controls: dict, target: int) -> None:
     """The predictions and tickets of the two controls. known: what is known before the draw, on each board.
-    controls: {kind: the recipe's number}, those that are missing. LAST plays the last draw again, and has no WORST.
+    controls: {kind: the recipe's ID}, those that are missing. LAST plays the last draw again, and has no WORST.
     FREQUENCY plays the seven drawn most often so far, and as WORST the last seven of the same order; equal counts go by
     the tie order."""
-    top, orders = target * PER_DRAW, [sorted(range(one.board.numbers), key=lambda number, one=one: (
+    top, orders = target * PER_TARGET, [sorted(range(one.board.numbers), key=lambda number, one=one: (
         -one.times[number], one.ranks[number])) for one in known]
     for kind, recipe in controls.items():
         ends = {TOP: [one.last for one in known]} if kind == LAST else {

@@ -53,6 +53,37 @@ SMALL, LARGE = 0.5, 0.5 ** 0.5
 CIRCLES = {'small_radius_unweighted': (SMALL, False), 'small_radius_weighted': (SMALL, True),
            'large_radius_unweighted': (LARGE, False), 'large_radius_weighted': (LARGE, True)}
 
+# A RECIPE'S ID: a number of eight figures that says its settings, so that it is the same in both games, in A and in B
+# and in every database, and can be looked up years later. In order: a figure for the starting numbers, one for the
+# history, one for the vector, one for the circle, three for the share of it in %, and one for the seed. So 11140601 is
+# LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 60%, seed 1. NO FIGURE MAY EVER BE CHANGED, or given to
+# another value later; a new value gets one that was never used. A 9 in the first place is for what is no combination.
+FIGURES = {START: {LAST_DRAW: 1, MOST_DRAWN: 2, LEAST_DRAWN: 3}, LENGTH: {NOT_USED: 0, RECENT: 1, ALL: 2},
+           VECTOR: {AVERAGE: 1, REVERSED: 2, SAME_NUMBER: 3, ANY: 4},
+           CIRCLE: {'small_radius_unweighted': 1, 'small_radius_weighted': 2, 'large_radius_unweighted': 3,
+                    'large_radius_weighted': 4}}
+# The same settings in plain English, for the database, the page and whoever asks what an ID was.
+ENGLISH = {
+    START: {LAST_DRAW: 'The particles start from the last draw\'s numbers.',
+            MOST_DRAWN: 'The particles start from the numbers drawn most often.',
+            LEAST_DRAWN: 'The particles start from the numbers drawn least often.'},
+    LENGTH: {NOT_USED: 'No other draw is looked at.', RECENT: 'Mostly the latest draws count.',
+             ALL: 'All earlier draws count alike.'},
+    VECTOR: {AVERAGE: 'They fly the way the balls have moved on average at the same exit place.',
+             REVERSED: 'They fly exactly opposite to the way the balls have moved on average at the same exit place.',
+             SAME_NUMBER: 'They fly the way the balls have moved on average after the same number had come.',
+             ANY: 'They fly any way at all, by pure chance.'},
+    CIRCLE: {'small_radius_unweighted': 'Each number has a small circle, all of one size.',
+             'small_radius_weighted':
+                 'Each number has a small circle, larger if it was drawn more often than expected.',
+             'large_radius_unweighted': 'Each number has a large circle, all of one size.',
+             'large_radius_weighted':
+                 'Each number has a large circle, larger if it was drawn more often than expected.'},
+    SHARE: 'The circles are used to {}% of their radius.', SEED: 'Agreed seed {}.'}
+FRESH_IN_ENGLISH = 'A fresh seed, this database\'s own.'
+# The seed's figure: 1 to 5 the agreed ones; a fresh one, of which each database has its own; and B's five together.
+FRESH_SEED, FIVE_TOGETHER = 9, 0
+
 # RECENT: the most and least drawn are counted over this many draws, and a move counts half of the one three later.
 RECENT_DRAWS, HALF_AFTER = 25, 3
 # An average move shorter than this, in boxes, has no direction. The particle then flies one radian clockwise from
@@ -129,6 +160,11 @@ class Way(NamedTuple):
     length: str
     vector: str
 
+    @property
+    def id(self) -> int:
+        """The first three figures of its recipes' IDs, for example 111: LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE."""
+        return (100 * FIGURES[START][self.start] + 10 * FIGURES[LENGTH][self.length] + FIGURES[VECTOR][self.vector])
+
 
 class Field(NamedTuple):
     """One kind of circle: a value of CIRCLE with its size and weighting, and a share of it from 0 to 1."""
@@ -136,6 +172,11 @@ class Field(NamedTuple):
     size: float
     weighted: bool
     share: float
+
+    @property
+    def id(self) -> int:
+        """The next four figures, for example 4060: large_radius_weighted, 60%."""
+        return 1000 * FIGURES[CIRCLE][self.circle] + round(100 * self.share)
 
 
 def ways(starts, lengths, vectors) -> list:
@@ -149,6 +190,19 @@ def fields(circles, percentages) -> list:
     """Every Field that the two lists ask for, in their order: names of CIRCLES, and whole percentages of the circle.
     For example fields(['small_radius_weighted'], [20]) is [Field('small_radius_weighted', 0.5, True, 0.2)]."""
     return [Field(circle, *CIRCLES[circle], percentage / 100) for circle in circles for percentage in percentages]
+
+
+def recipe_id(way: Way, field: Field, seed: int) -> int:
+    """The ID of one combination of the loops: eight figures, see FIGURES. For example 11140601."""
+    return 100_000 * way.id + 10 * field.id + seed
+
+
+def in_english(way: Way, field: Field, seed: int) -> str:
+    """What a recipe is, in plain English, a sentence for each setting: 'The particles start from ... Agreed seed 1.'"""
+    return ' '.join((
+        ENGLISH[START][way.start], ENGLISH[LENGTH][way.length], ENGLISH[VECTOR][way.vector],
+        ENGLISH[CIRCLE][field.circle], ENGLISH[SHARE].format(round(100 * field.share)),
+        FRESH_IN_ENGLISH if seed == FRESH_SEED else ENGLISH[SEED].format(seed)))
 
 
 # ---------------------------------------------------------------------------------------------- the random numbers

@@ -37,13 +37,21 @@ def made(folder: Path, game: str, fresh: bool = False, runs=((FIRST, 1), (SECOND
     """A finished database of a game. runs: for each its lists, and how many of the last draws it does not have yet."""
     source = pcf_source.invented(game, 6330)
     path = folder / f'R062A_SINGLE_INVENTED_6330_{game}_20270102_000000000.sqlite'
-    seeds = {101: ('now', 'AB' * 64)} if fresh else rules.SEEDS
+    seeds = {rules.FRESH_SEED: ('now', 'AB' * 64)} if fresh else rules.SEEDS
     pcf_database.begin(path, source, seeds, fresh)
     book = pcf_database.Book(path, game, 'INVENTED', fresh)
     for lists, short in runs:
         assert do(book, lists, through(source, source.last - short)) == []
     book.close()
     return path
+
+
+@contextlib.contextmanager
+def copied(base: sqlite3.Connection):
+    """A copy of a database in memory, to change."""
+    with contextlib.closing(sqlite3.connect(':memory:')) as copy:
+        base.backup(copy)
+        yield copy
 
 
 class ReportCase(unittest.TestCase):
@@ -90,17 +98,19 @@ class TheFigures(ReportCase):
                 self.assertEqual(found, its)
             self.assertEqual(len(its), 2 * 242 - 1)                                         # LAST has no WORST
 
-    def test_the_recipes_stand_in_the_order_of_the_loops_values_whatever_their_numbers(self):
+    def test_the_recipes_stand_in_the_order_of_their_ids_which_is_that_of_the_loops_values(self):
         for one, ask in self.each():
             names = {recipe: list(its) for recipe, *its in ask(
                 'SELECT recipe, starting_numbers, history, vector, circle, share, seed FROM v_recipe')}
             whole = [[start, history, vector, circle, share, seed] for (start, history, vector), circle, share, seed in product(
                 sorted(rules.ways(FIRST[rules.START], FIRST[rules.LENGTH], FIRST[rules.VECTOR]), key=lambda way: (
-                    way.start != 'LAST_DRAW', ('RECENT', 'ALL', 'NOT_USED').index(way.length), list(rules.INITIAL_VECTOR_TYPES).index(
+                    way.start != 'LAST_DRAW', ('NOT_USED', 'RECENT', 'ALL').index(way.length), list(rules.INITIAL_VECTOR_TYPES).index(
                         way.vector))), rules.CIRCLES, (20, 60), (1, 2))]
             self.assertEqual(one['recipes'][:-2], whole)
             self.assertEqual([names[number] for number in one['ids'][:-2]], whole)
-            self.assertNotEqual(one['ids'], sorted(one['ids']))                             # the share of 60 came later
+            self.assertEqual(one['ids'], sorted(one['ids']))                                # the share of 60 came later all the same
+            self.assertEqual(one['ids'][-2:], [90000001, 90000002])
+            self.assertEqual(dict(zip(one['ids'], one['words'])), dict(ask('SELECT recipe, words FROM v_recipe')))
             self.assertEqual([its[0] for its in one['recipes'][-2:]], ['CONTROL LAST', 'CONTROL FREQUENCY'])
 
     def test_the_tickets_for_the_next_draw_are_the_databases(self):
@@ -168,7 +178,8 @@ class TheFigures(ReportCase):
                     ('weighted circles (large)', 3, 'large_radius_weighted', 'large_radius_unweighted'),
                     ('EXIT_PLACE_AVERAGE|', 2, 'EXIT_PLACE_AVERAGE', 'EXIT_PLACE_AVERAGE_REVERSED'),
                     ('EXIT_PLACE_AVERAGE', 2, 'EXIT_PLACE_AVERAGE', 'ANY'), ('SAME_NUMBER_AVERAGE', 2, 'SAME_NUMBER_AVERAGE', 'ANY'),
-                    ('EXIT_PLACE_AVERAGE_REVERSED', 2, 'EXIT_PLACE_AVERAGE_REVERSED', 'ANY'), ('RECENT history', 1, 'RECENT', 'ALL')):
+                    ('EXIT_PLACE_AVERAGE_REVERSED', 2, 'EXIT_PLACE_AVERAGE_REVERSED', 'ANY'), ('RECENT history', 1, 'RECENT', 'ALL'),
+                    ('starting from LAST_DRAW', 0, 'LAST_DRAW', 'MOST_DRAWN')):
                 for end, left, right in against(*its):
                     wanted.setdefault((name, end), []).append((rows[left], rows[right], np.mean([
                         len(sevens[left][draw] & sevens[right][draw]) for draw in sevens[left]])))
@@ -182,10 +193,49 @@ class TheFigures(ReportCase):
                      if end == 'TOP' and 'unweighted' not in its[3] and its[2] != 'ANY']
             any_ = [hits for (its, end), hits in rows.items() for _ in range(2 if its[0] == 'LAST_DRAW' else 1)
                     if end == 'TOP' and 'unweighted' not in its[3] and its[2] == 'ANY']
-            many, whole, hits, _, threes, other, _ = one['named']
-            self.assertEqual((many, whole, threes), (len(named), 540, len(named) // 3))
+            many, whole, hits, ahead, threes, due, *match = one['named']
+            self.assertEqual((many, whole, threes, due, match), (len(named), 540, len(named) // 3, 180, [None, None]))
             self.assertAlmostEqual(hits, np.mean(named), 2)
+            with mock.patch.object(pcf_report, 'THREES_FOR_EACH_SEED', 32):                 # as if these were all that there should be
+                *same, other, gap = self.named(ask.__self__)
+            self.assertEqual(same, [96, 96, hits, ahead, 32, 32])
             self.assertAlmostEqual(other, np.mean(any_), 2)                                 # LAST_DRAW's one ANY for both histories
+            self.assertIsNotNone(gap)
+
+    def named(self, base) -> list:
+        """The figure named beforehand of a database, as if one seed were asked for."""
+        held = pcf_report.Held(base)
+        total = np.where(held.hits < 0, 0, held.hits)[:, :, :held.marked].sum(axis=2)
+        return pcf_report.named_figure(held, total, held.drawn[:held.marked], 1)
+
+    def test_the_match_of_the_figure_named_beforehand_needs_every_three_whole(self):
+        weighted = "FROM v_recipe WHERE circle LIKE '%radius_weighted' AND share = 20 AND seed = 1 AND "
+        for lost, threes in (
+                ("vector = 'SAME_NUMBER_AVERAGE' AND starting_numbers = 'MOST_DRAWN' AND history = 'ALL'", 30),     # one in each circle
+                ("vector = 'ANY' AND starting_numbers = 'LAST_DRAW'", 28),                  # the match of both histories, in two circles
+                ("vector = 'ANY' AND starting_numbers = 'MOST_DRAWN' AND history = 'RECENT'", 30),
+                ("vector <> 'ANY' AND starting_numbers = 'LAST_DRAW' AND history = 'ALL'", 30)):
+            with copied(self.bases[PB]) as base, mock.patch.object(pcf_report, 'THREES_FOR_EACH_SEED', 32):
+                gone = base.execute(f'SELECT COUNT(*) {weighted} {lost}').fetchone()[0]
+                for table, key in (('score', 'scr_prd_id'), ('ticket', 'tkt_prd_id')):
+                    base.execute(f'DELETE FROM {table} WHERE {key} IN (SELECT 159000000000 + recipe {weighted} {lost})')
+                many, whole, _, _, found, due, *match = self.named(base)
+                self.assertEqual((found, due, whole, match), (threes, 32, 96, [None, None]), lost)
+                self.assertEqual(many, 96 - ('ANY' not in lost or '<>' in lost) * gone)     # the figure itself needs no ANY
+                one = self.facts[PB] | {'named': [many, whole, 280.0, None, found, due, None, None]}
+            said = ' '.join(pcf_report.named_words(one))
+            self.assertIn(f'it needs 32 threes of recipes, and {threes} are there.', said)
+            self.assertIn('Against blind luck: no difference to measure.', said)
+            self.assertNotIn('The difference:', said)
+
+    def test_two_sets_of_the_same_tickets_have_no_difference_to_measure(self):
+        with copied(self.bases[OZ]) as base:
+            base.execute(
+                "UPDATE ticket SET tkt_numbers = (SELECT other.tkt_numbers FROM ticket AS other WHERE other.tkt_end = ticket.tkt_end AND "
+                'other.tkt_prd_id = (SELECT MIN(prd_id) FROM prediction WHERE prd_tgt_number = ticket.tkt_prd_id / 100000000))')
+            one = pcf_report.facts_of(base, 1)
+        self.assertEqual({its[6] for its in one['pairs']}, {None})
+        self.assertIsNotNone(one['levels']['vector|ANY'][0])
 
     def test_weighted_circles_and_the_numbers_drawn_most_bins_flights_and_starts_are_what_sql_counts(self):
         for one, ask in self.each():
@@ -216,7 +266,8 @@ class TheFigures(ReportCase):
         leads = [pcf_report.lead(shares, one) for one in drawn]
         self.assertLess(abs(np.mean(leads)), 0.08)
         self.assertLess(abs(np.std(leads) - 1), 0.06)
-        self.assertEqual(pcf_report.lead(np.full((5, 35), 0.2), drawn[0, :5]), 0.0)         # alike for every number: nothing to measure
+        self.assertIsNone(pcf_report.lead(np.full((5, 35), 0.2), drawn[0, :5]))             # alike for every number: nothing to measure
+        self.assertEqual(pcf_report.a_lot(None), 'no difference to measure')
 
     def test_what_luck_gives_is_what_counting_every_draw_gives(self):
         # a small barrel on which every main seven can be counted; and the figures of the baseline for 200 draws
@@ -276,6 +327,54 @@ class TheFavourites(ReportCase):
                 self.assertEqual(one['favourites'][by], self.plainly(one, ask, by, then), by)
             self.assertEqual([one['favourites'][name] for name in ('draws', 'wait', 'leaders')], [6, 4, 20])
 
+    def test_with_one_recipe_two_entries_lead_and_the_words_say_two(self):
+        one_of_each = {loop: values[:1] for loop, values in FIRST.items()}
+        with tempfile.TemporaryDirectory() as name, mock.patch.multiple(pcf_report, WAIT=4):
+            path = made(Path(name), OZ, False, ((one_of_each, 0),))
+            with contextlib.closing(sqlite3.connect(path)) as base:
+                one = pcf_report.facts_of(base, 1)
+        self.assertEqual(one['favourites']['leaders'], 2)
+        said = ' '.join(pcf_report.text_of_report([one], '', LIMITS).split())
+        self.assertIn('(of the 2 best, how many pick each)', said)
+        self.assertIn('Blind tickets would give a number about 0 picks.', said)
+        self.assertIn('each made from the 2 leaders of that moment', said)
+
+    def test_leaders_without_a_ticket_for_the_next_draw_make_room_for_the_ones_after_them(self):
+        for game in (PB, OZ):
+            best = [(recipe, end) for recipe, end in self.bases[game].execute(
+                "SELECT recipe, \"end\" FROM v_total WHERE kind = 'COMBINATION' "
+                'ORDER BY hits DESC, points DESC LIMIT 3')]
+            with copied(self.bases[game]) as base, mock.patch.multiple(pcf_report, WAIT=4, LEADERS=20):
+                gone = {recipe for recipe, _ in best}
+                base.executemany('DELETE FROM ticket WHERE tkt_prd_id = (SELECT MAX(tgt_number) FROM target) * 100000000 + ?',
+                                 [(one,) for one in gone])
+                one = pcf_report.facts_of(base, 1)
+            place, its = {number: at for at, number in enumerate(one['ids'])}, {}
+            for recipe, end, hits, points in self.bases[game].execute(
+                    "SELECT recipe, \"end\", hits, points FROM v_total WHERE kind = 'COMBINATION'"):
+                its[recipe, end] = hits, points
+            seven = {(recipe, end): numbers.split() for recipe, end, numbers in self.bases[game].execute(
+                "SELECT recipe, \"end\", numbers FROM v_ticket WHERE part = 'NEXT'")}
+            able = sorted((key for key in its if key[0] not in gone), key=lambda key: (
+                -its[key][0], -its[key][1], key[1] == 'WORST', place[key[0]]))[:7]
+            counts = {}
+            for key in able:
+                for number in map(int, seven[key]):
+                    counts[number] = counts.get(number, 0) + 1
+            wanted = sorted(sorted(counts, key=lambda number: (-counts[number], number))[:7])
+            lines = pcf_report.text_of_game(one, LIMITS | {'FAVOURITES_OF_THE_BEST': 7})
+            said = next(line for line in lines if line.startswith('  the best on hits    '))
+            self.assertEqual([tuple(map(int, its)) for its in re.findall(r'(\d+) \((\d+)\)', said.split('Powerball')[0])],
+                             [(number, counts[number]) for number in wanted])
+            self.assertIn('(of the 7 best, how many pick each)', ' '.join(lines))
+            self.assertIn(f'{2 * len(gone)} entries have no ticket for it: a value of theirs was not on the lists then.', ' '.join(lines))
+            with copied(self.bases[game]) as base, mock.patch.multiple(pcf_report, WAIT=4, LEADERS=20):
+                base.execute('DELETE FROM ticket WHERE tkt_prd_id > (SELECT MAX(tgt_number) FROM target) * 100000000')
+                lines = ' '.join(pcf_report.text_of_game(pcf_report.facts_of(base, 1), LIMITS))
+            self.assertNotIn('the best on hits  ', lines)
+            self.assertIn('480 entries have no ticket for it', lines)
+            self.assertIn('each made from the 20 leaders of that moment', ' '.join(lines.split()))      # the look back stands all the same
+
     def test_what_comes_later_changes_nothing_of_the_leaders_pick_for_a_draw(self):
         for game in (PB, OZ):
             with contextlib.closing(sqlite3.connect(':memory:')) as base:
@@ -288,8 +387,8 @@ class TheFavourites(ReportCase):
                         pcf_report.look_back(held)
                         picks.append([pcf_report.leaders_pick.side_effect(*call.args) for call in picked.call_args_list[::3]])
                     # the draw itself and all after it get other scores: 7 right, or none, in the other half of the entries
-                    base.execute('UPDATE score SET scr_hits = 7 * (scr_prd_id % 2), scr_hits_from_last = 0 WHERE scr_prd_id / 100000 >= ?',
-                                 (held.first + 7,))
+                    base.execute('UPDATE score SET scr_hits = 7 * (scr_prd_id % 2), scr_hits_from_last = 0 WHERE '
+                                 'scr_prd_id / 100000000 >= ?', (held.first + 7,))
                 for (seven, ball), (again, ball_again) in zip(*picks):                      # the first draw looked at, by both orders
                     self.assertEqual((seven.tolist(), ball), (again.tolist(), ball_again))
 
@@ -324,14 +423,14 @@ class WhatIsThere(ReportCase):
                           'so chosen after looking (a star marks them on the page): RADIUS_SHARE 60.'):
                 self.assertIn(words, said)
             self.assertNotIn('no ticket for some of the test draws', said)
-            self.assertIn('INCOMPLETE: 96 of the 540 recipes that we named beforehand are there.', pcf_report.named_words(one))
+            self.assertIn('INCOMPLETE: 96 of the 540 recipes that it takes are there.', pcf_report.named_words(one))
 
     def test_a_recipe_without_a_ticket_for_every_test_draw_is_in_no_comparison_and_is_counted(self):
         with contextlib.closing(sqlite3.connect(':memory:')) as base:
             self.bases[PB].backup(base)
             lost, = base.execute("SELECT MIN(recipe) FROM v_recipe WHERE vector = 'ANY' AND circle = 'small_radius_weighted'").fetchone()
             for table, key in (('score', 'scr_prd_id'), ('ticket', 'tkt_prd_id')):
-                base.execute(f'DELETE FROM {table} WHERE {key} = 159000000 + ?', (lost,))
+                base.execute(f'DELETE FROM {table} WHERE {key} = 159000000000 + ?', (lost,))
             one = pcf_report.facts_of(base, 1)
         place = one['ids'].index(lost)
         self.assertEqual((one['apart'], [code[2] for code in one['codes'][place]]), (1, ['.', '.']))
@@ -351,17 +450,20 @@ class WhatIsThere(ReportCase):
         self.assertEqual({its[3] for its in one['pairs'] if its[0] == 'weighted circles (small)'}, {60})       # elsewhere it counts
 
     def test_one_fresh_seed_and_one_value_of_each_loop_still_make_a_report(self):
-        one_of_each = {loop: values[:1] for loop, values in FIRST.items()} | {rules.SEED: [101]}
+        one_of_each = {loop: values[:1] for loop, values in FIRST.items()} | {rules.SEED: [rules.FRESH_SEED]}
         with tempfile.TemporaryDirectory() as name:
             path = made(Path(name), OZ, True, ((one_of_each, 0),))
             with contextlib.closing(sqlite3.connect(path)) as base:
                 one = pcf_report.facts_of(base, 1)
-        self.assertEqual((one['fresh'], one['pairs'], one['pull'], one['named'][:2], one['behaviour'][0][-1]),
-                         (True, [], [], [0, 108], None))
+        self.assertEqual((one['fresh'], one['pairs'], one['pull'], one['named'], one['behaviour'][0][-1]),
+                         (True, [], [], [0, 108, None, None, 0, 36, None, None], None))
+        said = ' '.join(pcf_report.named_words(one | {'named': [108, 108, 280.0, 0.5, 36, 36, 279.0, 0.4]}))
+        self.assertTrue(said.startswith('For the five agreed seeds we named a figure beforehand. Here it is for one fresh seed: for '
+                                        'looking, and not that figure. The 108 recipes like those we named beforehand'), said)
         self.assertNotIn(rules.SEED, [loop for loop, _ in one['left']])
         self.assertEqual(pcf_report.banner_of([one | {'kind': 'REAL'}]), 'ONE FRESH SEED: FOR LOOKING, APART FROM THE FIVE.')
         self.assertEqual(pcf_report.banner_of([one | {'kind': 'REAL', 'fresh': False}]), '')
-        text = pcf_report.text_of_report([one], '')
+        text = pcf_report.text_of_report([one], '', LIMITS)
         self.assertIn('The recipes we named beforehand (weighted circles, direction from earlier draws) are not there.', text)
         self.assertNotIn('INVENTED', text)
 
@@ -380,7 +482,7 @@ class TheFiles(ReportCase):
         path, files = self.made()
         self.assertRegex(path.name, r'^\d{8}-R062A_SINGLE_INVENTED_6330_d1599_d1716_\d{8}_\d{9}\.zip$')
         self.assertEqual((path.parent, set(files), files['screen.txt']), (self.folder / 'REPORTS', {
-            'report.html', 'report.txt', 'screen.txt'}, 'one\r\ntwo\r\n'))
+            'report.html', 'report.txt', 'screen.txt'}, f'one\r\ntwo\r\n{pcf_report.SCREEN_ENDS}\r\n'))
         for text in files.values():
             self.assertEqual(text.count('\n'), text.count('\r\n'))
         page = files['report.html']
@@ -390,6 +492,22 @@ class TheFiles(ReportCase):
         self.assertEqual([one['game'] for one in facts['games']], [PB, OZ])
         self.assertEqual((facts['banner'], facts['limits']), ('INVENTED DRAWS: EVERY LEAD HERE IS LUCK.', LIMITS))
         self.assertEqual(facts['games'][1]['codes'], self.facts[OZ]['codes'])
+
+    def test_any_letter_of_a_path_can_stand_in_the_screens_words_and_the_zips_name_goes_by_what_is_recorded(self):
+        folder = self.folder / 'Ren\u00e9e \u0141 reports'
+        folder.mkdir()
+        file = folder / 'my copy of it.sqlite'
+        with contextlib.closing(sqlite3.connect(file)) as base:
+            self.bases[OZ].backup(base)
+            path = pcf_report.make([(file, base)], folder, LIMITS, lambda: [f'OZLOTTO: {file}'])
+            self.assertRegex(path.name, r'^\d{8}-R062A_SINGLE_INVENTED_6330_d1716_\d{8}_\d{9}\.zip$')
+            base.execute("UPDATE run SET run_source = 'a history of another kind'")
+            other = pcf_report.make([(file, base)], folder, LIMITS, lambda: [])
+            self.assertIn('-R062A_SINGLE_INVENTED_d1716_', other.name)
+            base.execute("UPDATE experiment SET exp_kind = 'REAL'")
+            self.assertIn('-R062A_SINGLE_REAL_d1716_', pcf_report.make([(file, base)], folder, LIMITS, lambda: []).name)
+        with zipfile.ZipFile(path) as its:
+            self.assertIn(f'OZLOTTO: {file}\r\n', its.read(f'{path.stem}_screen.txt').decode('utf-8'))
 
     def test_half_a_zip_is_never_left_and_a_page_without_its_place_is_refused(self):
         before = sorted((self.folder / 'REPORTS').iterdir()) if (self.folder / 'REPORTS').is_dir() else []
@@ -402,7 +520,7 @@ class TheFiles(ReportCase):
             self.made()
 
     def test_the_text_says_what_sql_says(self):
-        text = pcf_report.text_of_report([self.facts[OZ]], 'SOME WORDS.')
+        text = pcf_report.text_of_report([self.facts[OZ]], 'SOME WORDS.', LIMITS)
         self.assertLessEqual(max(map(len, text.split('\n'))), 120)
         asked = "SELECT hits, points FROM v_total WHERE kind = 'COMBINATION' ORDER BY {} DESC, {} DESC LIMIT 20"
         best = self.bases[OZ].execute(asked.format('hits', 'points'))
@@ -411,6 +529,13 @@ class TheFiles(ReportCase):
         best = self.bases[OZ].execute(asked.format('points', 'hits'))
         by_points = text.split('BY POINTS?')[1].split('\n7. ')[0]
         self.assertEqual([tuple(map(int, one)) for one in re.findall(r'(\d+) hits +(\d+) points', by_points)], best.fetchall())
+        for order, lines in (('hits DESC, points DESC', by_hits), ('points DESC, hits DESC', by_points)):       # equal ones share a place
+            ranks = self.bases[OZ].execute(
+                f'SELECT place, COUNT(*) OVER (PARTITION BY place) FROM (SELECT RANK() OVER (ORDER BY {order}) AS place FROM v_total '
+                "WHERE kind = 'COMBINATION') ORDER BY place").fetchall()
+            self.assertEqual(re.findall(r'(?m)^ +(=?\d+) (?:TOP|WORST)', lines), ['=' * (many > 1) + str(one) for one, many in ranks[:20]])
+            more = sum(one == ranks[19] for one in ranks[20:])
+            self.assertEqual(re.findall(r'(\d+) more level with the last one shown', lines), [str(more)] if more else [])
         for loop, value, end, hits in self.bases[OZ].execute(
                 "SELECT 'vector', vector, \"end\", AVG(hits) FROM v_total WHERE kind = 'COMBINATION' GROUP BY vector, \"end\""):
             self.assertRegex(text, rf'(?m)^    {value} +{end} +{hits:.2f} ')
@@ -447,11 +572,30 @@ class TheExamples(ReportCase):
     def test_every_question_in_the_folder_sql_gives_rows(self):
         files = sorted((pcf_documents.DOCUMENT.parent / 'SQL').glob('*.sql'))
         self.assertEqual(len(files), 3)
-        for game, number in ((PB, '159700001'), (OZ, '171400001')):
+        for game, number in ((PB, '1597'), (OZ, '1714')):
             for file in files:
-                text = re.sub(r'(?m)^--.*$', '', pcf_database.text(file)).replace('159700001', number)
-                for question in filter(str.strip, text.replace('large_radius_weighted', 'small_radius_weighted').split(';')):
+                text = re.sub(r'(?m)^--.*$', '', pcf_database.text(file)).replace('159711110201', f'{number}11110201')
+                for question in filter(str.strip, text.split(';')):
                     self.assertTrue(self.bases[game].execute(question).fetchall(), (file.name, question))
+
+    def test_the_rankings_leave_out_an_entry_without_every_test_draw_and_keep_equal_ones_at_the_cut(self):
+        text = pcf_database.text(pcf_documents.DOCUMENT.parent / 'SQL' / '02_rankings.sql')
+        ranking, groups, _ = filter(str.strip, re.sub(r'(?m)^--.*$', '', text).split(';'))
+        with copied(self.bases[PB]) as base:
+            lost, = base.execute("SELECT recipe FROM v_total WHERE kind = 'COMBINATION' ORDER BY hits DESC, points DESC LIMIT 1").fetchone()
+            base.execute('UPDATE score SET scr_hits = 6 WHERE scr_prd_id % 100000000 = ? AND scr_prd_id / 100000000 < 1594', (lost,))
+            base.execute('DELETE FROM score WHERE scr_prd_id % 100000000 = ? AND scr_prd_id / 100000000 >= 1594', (lost,))
+            whole = [tuple(one) for one in base.execute(
+                "SELECT hits, points FROM v_total WHERE kind = 'COMBINATION' AND draws = 10 ORDER BY hits DESC, points DESC")]
+            self.assertEqual(len(whole), 2 * 239)
+            shown = [tuple(one[3:5]) for one in base.execute(ranking)]
+            self.assertEqual(shown, [one for one in whole if one >= whole[99]])
+            self.assertGreater(len(shown), 100)
+            its = base.execute(groups).fetchall()
+            self.assertEqual(sum(one[2] for one in its), 2 * 239)
+            means = base.execute("SELECT vector, \"end\", AVG(hits) AS a, AVG(points) AS b FROM v_total WHERE kind = 'COMBINATION' AND "
+                                 'draws = 10 GROUP BY 1, 2 ORDER BY a DESC, b DESC').fetchall()
+            self.assertEqual([one[:2] for one in its], [one[:2] for one in means])
 
 
 if __name__ == '__main__':

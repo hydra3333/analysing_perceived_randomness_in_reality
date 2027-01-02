@@ -15,7 +15,7 @@ Which part of the specification it carries out
     LIF-1, LIF-2, LIF-4 and RUN-1 to RUN-5 (RAT-206).
 
 Which of the project's own modules it uses
-    pcf_rules, pcf_flight, pcf_draw, pcf_source, pcf_database, pcf_report    PCF itself
+    pcf_rules, pcf_flight, pcf_draw, pcf_source, pcf_database, pcf_memory, pcf_report    PCF itself
     db_build                 TREE_ROOT, stamp_now, wrapped
     infrastructure.shared.settings         read_settings, experiment_folder
     infrastructure.shared.command_times    Clock, date_and_time
@@ -50,11 +50,12 @@ from infrastructure.shared.command_times import Clock, date_and_time    # noqa: 
 from infrastructure.shared.settings import SettingsRefused, experiment_folder, read_settings    # noqa: E402
 from research import processor_layout                                   # noqa: E402
 from research.windows_text import TextRefused, set_up_standard_streams  # noqa: E402
-from research.work_pool import MOST_WORKERS, PoolFatal, Task, Workers   # noqa: E402
+from research.work_pool import MOST_WORKERS, PoolFatal, Workers         # noqa: E402
 
 import pcf_database                                                     # noqa: E402
 import pcf_draw                                                         # noqa: E402
 import pcf_flight                                                       # noqa: E402
+import pcf_memory                                                       # noqa: E402
 import pcf_report                                                       # noqa: E402
 import pcf_rules as rules                                               # noqa: E402
 
@@ -65,14 +66,15 @@ LISTS = HERE / 'PCF_LISTS.ini'
 EXPERIMENT_FOLDER, FOLDER_OF_A, INVENTED_FOLDER = 'R_062_PCF', 'R062A', 'INVENTED'
 REAL, INVENTED, FRESH, REPORT = 'REAL', 'INVENTED', 'FRESH', 'REPORT'
 # The parts of the lists' file, and the names in them. GAME is no loop: each game has a database of its own.
-PART_A, PART_REPORT, GAME = 'A', 'REPORT', 'GAME'
+PART_A, PART_REPORT, PART_DIAGNOSTICS, GAME = 'A_SINGLE_PREDICTION', 'REPORT', 'DIAGNOSTICS', 'GAME'
 LIMITS = ('SECOND_CHOICES', 'DEEPER_CHOICES', 'BEST_ENTRIES', 'FAVOURITES_OF_THE_BEST')
+CHECK_MEMORY, YES_OR_NO = 'CHECK_MEMORY', {'TRUE': True, 'FALSE': False}
 # The words that each list may hold; seeds and shares are whole numbers.
 WORDS = {GAME: tuple(rules.BOARDS), rules.START: rules.STARTING_NUMBERS_TYPES,
          rules.LENGTH: rules.PRIOR_HISTORY_LENGTHS, rules.VECTOR: rules.INITIAL_VECTOR_TYPES,
          rules.CIRCLE: tuple(rules.CIRCLES), rules.SEED: tuple(rules.SEEDS), rules.SHARE: tuple(range(1, 101))}
-# A fresh seed's number: far from the five, so that it is never taken for one of them. It is as long as they are.
-FRESH_SEED, FRESH_BYTES = 101, 64
+# A fresh seed is as long as the five agreed ones.
+FRESH_BYTES = 64
 EXIT_DONE, EXIT_NOT_DONE = 0, 2
 
 
@@ -103,8 +105,9 @@ def asked_of(words: list) -> Asked:
 
 
 def read_lists(path: Path) -> tuple:
-    """The lists' file read: (games, {loop: its values}, {limit of the report: its number}), the values in the file's
-    order. For example (['POWERBALL', 'OZLOTTO'], {'RADIUS_SHARE': [20, 60, 100], ...}, {'SECOND_CHOICES': 5, ...}).
+    """The lists' file read: (games, {loop: its values}, {limit of the report: its number}, whether to look at the
+    memory), the values in the file's order. For example (['POWERBALL', 'OZLOTTO'], {'RADIUS_SHARE': [20, 60, 100],
+    ...}, {'SECOND_CHOICES': 5, ...}, True).
     Refuses (Stopped) a part or a name that is missing or not known, an empty list, a value twice, and a word or number
     that a list may not hold, saying which."""
     reader = configparser.ConfigParser(interpolation=None)
@@ -113,11 +116,12 @@ def read_lists(path: Path) -> tuple:
         reader.read_string(pcf_database.text(path), str(path))
     except (OSError, TextRefused, configparser.Error) as fault:
         raise rules.Stopped(f'{path} cannot be read: {fault}. Put it right, or take it from Git.') from None
+    parts = {PART_A: tuple(WORDS), PART_REPORT: LIMITS, PART_DIAGNOSTICS: (CHECK_MEMORY,)}
     for part in reader.sections():
-        if part not in (PART_A, PART_REPORT):
-            raise rules.Stopped(f'{path} [{part}]: PCF knows no such part. Put its name right, or take it out with its '
-                                f'lines.')
-    for part, names in ((PART_A, tuple(WORDS)), (PART_REPORT, LIMITS)):
+        if part not in parts:
+            raise rules.Stopped(f'{path} [{part}]: PCF knows no such part. Its parts are [{"], [".join(parts)}]. Put '
+                                'its name right, or take it out with its lines.')
+    for part, names in parts.items():
         there = set(reader[part]) if reader.has_section(part) else set()
         for name in sorted(there ^ set(names)):
             raise rules.Stopped(f'{path} [{part}] {name}: ' + (
@@ -140,7 +144,11 @@ def read_lists(path: Path) -> tuple:
         if not value.isdecimal() or int(value) < 1:
             raise rules.Stopped(f'{path} [{PART_REPORT}] {name}: "{value}" is not a whole number from 1.')
         limits[name] = int(value)
-    return lists.pop(GAME), lists, limits
+    value = reader[PART_DIAGNOSTICS][CHECK_MEMORY].strip().upper()
+    if value not in YES_OR_NO:
+        raise rules.Stopped(f'{path} [{PART_DIAGNOSTICS}] {CHECK_MEMORY}: "{value}" is not a value it can have. It can '
+                            f'have: {", ".join(YES_OR_NO)}.')
+    return lists.pop(GAME), lists, limits, YES_OR_NO[value]
 
 
 def program() -> str:
@@ -184,7 +192,7 @@ def open_book(folder: Path, asked: Asked, source: pcf_source.Source, say) -> pcf
     else:
         say(f'{source.game}: there is no database of this kind in {folder} yet. One is begun.')
     if fresh:
-        seeds = {FRESH_SEED: (date_and_time(), secrets.token_hex(FRESH_BYTES).upper())}
+        seeds = {rules.FRESH_SEED: (date_and_time(), secrets.token_hex(FRESH_BYTES).upper())}
     path = folder / f'{pcf_database.SINGLE_NAME}_{asked.mark}{source.game}_{db_build.stamp_now()}.sqlite'
     pcf_database.begin(path, source, seeds, fresh)
     return pcf_database.Book(path, source.game, source.kind, fresh)
@@ -201,9 +209,10 @@ def progress(say, began: float, done: int, whole: int, words: str) -> None:
         f'{words}')
 
 
-def make(books: dict, sources: dict, missing: dict, runs: dict, settings, say) -> None:
+def make(books: dict, sources: dict, missing: dict, runs: dict, settings, memory: pcf_memory.Memory, say) -> None:
     """Forecast every draw that has something missing, one game after the other, and write each as it comes, in order.
     books, sources, missing, runs: for each game its Book, its Source, {draw: recipes missing} and its run's number.
+    memory: looks at the memory after each draw, if he wants it.
     Refuses (Stopped) what the rules refuse; a worker's failure passes through (PoolFatal)."""
     whole, done, began = sum(map(len, missing.values())), 0, time.monotonic()
     count, record = settings.worker_count, []
@@ -213,14 +222,15 @@ def make(books: dict, sources: dict, missing: dict, runs: dict, settings, say) -
         for game, its in missing.items():
             book = books[game]
             workers.share(pcf_draw.shared_name(game), book.shared(sources[game]))
-            tasks = (Task('pcf_draw', 'work', book.task(game, draw, recipes), f'{game} {draw}')
+            tasks = (memory.task('pcf_draw', 'work', book.task(game, draw, recipes), f'{game} {draw}')
                      for draw, recipes in its.items())
             with contextlib.closing(workers.run(tasks, f'PCF {game}', len(its))) as replies:
                 for (draw, recipes), (_, reply) in zip(its.items(), replies, strict=True):
                     if not reply.ok:
                         raise rules.Stopped(reply.error_text if reply.error_type == rules.Stopped.__name__ else (
                             f'{game} {draw} could not be worked out. Tell Claude:\n{reply.error_trace}'))
-                    book.write(runs[game], draw, reply.value)
+                    book.write(runs[game], draw, memory.taken(reply.value))
+                    memory.look()
                     done += 1
                     progress(say, began, done, whole, f'Game={game} Draw={draw} Predictions={len(recipes):,} '
                                                       f'File={book.path.stat().st_size / 1e6:,.0f}MB')
@@ -232,10 +242,11 @@ def run(asked: Asked, tree_folder: Path, say, screen) -> None:
     Refuses (Stopped, and what the project's own readers refuse) with nothing half written."""
     settings = read_settings(Path(tree_folder))
     say(f'The {settings.role} tree at {settings.tree_root}. Nothing is written in it.')
-    games, lists, limits = read_lists(LISTS)
+    games, lists, limits, check_memory = read_lists(LISTS)
+    memory = pcf_memory.Memory(check_memory)
     folder = experiment_folder(settings, EXPERIMENT_FOLDER) / FOLDER_OF_A
     if asked.kind == REPORT:
-        report_again(asked, games, folder, limits, say, screen)
+        report_again(asked, games, folder, limits, memory, say, screen)
         return
     rules.check_random_numbers()
     pcf_flight.check_flight()
@@ -243,7 +254,7 @@ def run(asked: Asked, tree_folder: Path, say, screen) -> None:
         folder /= INVENTED_FOLDER
     folder.mkdir(parents=True, exist_ok=True)
     if asked.kind == FRESH:
-        lists[rules.SEED] = [FRESH_SEED]
+        lists[rules.SEED] = [rules.FRESH_SEED]
     sources = {game: pcf_source.invented(game, asked.number) if asked.kind == INVENTED
                else pcf_source.real(game, settings.tree_root) for game in games}   # all, before anything is made
     books = {}
@@ -252,8 +263,8 @@ def run(asked: Asked, tree_folder: Path, say, screen) -> None:
             say(f'{game}: draws {source.first} to {source.last}, from {source.words}'
                 + ('. INVENTED: pure chance.' if asked.kind == INVENTED else '.'))
             books[game] = open_book(folder, asked, source, say)
-        if go_on(books, sources, lists, settings, say):
-            report([(book.path, book.base) for book in books.values()], folder, limits, say, screen)
+        if go_on(books, sources, lists, settings, memory, say):
+            report([(book.path, book.base) for book in books.values()], folder, limits, memory, say, screen)
             for book in books.values():
                 book.finish()
     finally:
@@ -261,7 +272,7 @@ def run(asked: Asked, tree_folder: Path, say, screen) -> None:
             book.close()
 
 
-def go_on(books: dict, sources: dict, lists: dict, settings, say) -> bool:
+def go_on(books: dict, sources: dict, lists: dict, settings, memory: pcf_memory.Memory, say) -> bool:
     """Make what is new in the databases that are open, score it and check it. Returns whether there was anything new.
     Refuses (Stopped) if a check finds something: the run then stays unfinished, and the next start says it again."""
     new = {game: book.news(lists, sources[game]) for game, book in books.items()}
@@ -277,7 +288,7 @@ def go_on(books: dict, sources: dict, lists: dict, settings, say) -> bool:
     runs = {game: book.begin_run(lists, sources[game], program(), versions(), settings.worker_count)
             for game, book in books.items()}
     if any(missing.values()):
-        make(books, sources, missing, {game: run for game, (run, _) in runs.items()}, settings, say)
+        make(books, sources, missing, {game: run for game, (run, _) in runs.items()}, settings, memory, say)
     for game, book in books.items():
         run, again = runs[game]
         with book.whole():
@@ -298,18 +309,26 @@ def go_on(books: dict, sources: dict, lists: dict, settings, say) -> bool:
     return True
 
 
-def report(databases: list, folder: Path, limits: dict, say, screen) -> None:
+def report(databases: list, folder: Path, limits: dict, memory: pcf_memory.Memory, say, screen) -> None:
     """Make the report of some databases, one for each game, and say where it is. databases: [(path, open database),
-    ...].  folder: where its folder for reports lies."""
+    ...].  folder: where its folder for reports lies.  memory: what was seen of it is said when the page and the text
+    are made, so that the ZIP has it too."""
+    def said() -> list:
+        """All that the screen said, the memory at the end."""
+        for line in memory.lines():
+            say(line)
+        return screen()
     say('Now the report: up to a minute for each game.')
-    path = pcf_report.make(databases, folder, limits, screen)
+    path = pcf_report.make(databases, folder, limits, said, memory.look)
     say(f'REPORT: {path}, {path.stat().st_size / 1e3:,.0f} KB. Open it, and in it the page that ends in .html.')
 
 
-def report_again(asked: Asked, games: list, folder: Path, limits: dict, say, screen) -> None:
-    """REPORT: make the report again from the newest real database of each game on the lists, or from the one he named.
-    Nothing is forecast or scored, and the databases are only read. Refuses (Stopped) where there is none, and one that
-    is not finished."""
+def report_again(asked: Asked, games: list, folder: Path, limits: dict, memory: pcf_memory.Memory, say,
+                 screen) -> None:
+    """REPORT: make the report again from the newest real database of each game on the lists, or from the one he named;
+    of that one it is looked at only that it is A's and finished, since he chose it himself.
+    Nothing is forecast or scored, the databases are only read, and their checks are not made again: a database is
+    finished only when they were sound. Refuses (Stopped) where there is none, and one that is not finished."""
     if asked.file:
         places = Path(asked.file), folder / asked.file, folder / INVENTED_FOLDER / asked.file
         found = {path: None for path in places if path.is_file()}
@@ -331,7 +350,7 @@ def report_again(asked: Asked, games: list, folder: Path, limits: dict, say, scr
             databases.append((path, base))
             say(f'{facts["exp_game"]}: {path}, {facts["exp_kind"]} draws, '
                 + ('the five seeds.' if facts['exp_seeds'] == pcf_database.FIVE else 'one fresh seed.'))
-        report(databases, databases[0][0].parent, limits, say, screen)
+        report(databases, databases[0][0].parent, limits, memory, say, screen)
     finally:
         for _, base in databases:
             base.close()

@@ -38,7 +38,7 @@ import pcf_draw
 import pcf_rules as rules
 from evaluation.divisions import division
 from infrastructure.shared.command_times import date_and_time
-from pcf_draw import COMBINATION, FREQUENCY, LAST, PER_DRAW, Recipe
+from pcf_draw import COMBINATION, CONTROLS, PER_DRAW, PER_TARGET, Recipe
 from research.windows_text import line_feeds_only, text_of
 
 HERE = Path(__file__).resolve().parent
@@ -87,18 +87,13 @@ def prizes(game: str) -> list:
     return rows
 
 
-def named(recipe: Recipe) -> tuple:
-    """What a recipe is, whatever numbers its parts have in a database: (kind, way, field, seed)."""
-    return recipe.kind, recipe.way, recipe.field, recipe.seed
-
-
-def asked_for(lists: dict) -> list:
-    """Every recipe that the lists ask for, as named() gives it, the two controls last. lists: {a loop's name: its
-    values}; the shares are whole percentages."""
+def asked_for(lists: dict) -> dict:
+    """{its ID: Recipe} of every recipe that the lists ask for, in the lists' order, the two controls last. lists: {a
+    loop's name: its values}; the shares are whole percentages."""
     ways = rules.ways(lists[rules.START], lists[rules.LENGTH], lists[rules.VECTOR])
     fields = rules.fields(lists[rules.CIRCLE], lists[rules.SHARE])
-    return [(COMBINATION, way, field, seed) for way in ways for field in fields for seed in lists[rules.SEED]] + [
-        (kind, None, None, None) for kind in (LAST, FREQUENCY)]
+    its = [Recipe(COMBINATION, way, field, seed) for way in ways for field in fields for seed in lists[rules.SEED]]
+    return {one.id: one for one in [*its, *map(Recipe, CONTROLS)]}
 
 
 def begin(path: Path, source: pcf_source.Source, seeds: dict, fresh: bool) -> None:
@@ -170,8 +165,7 @@ def to_read(path: Path, wanted: list | None) -> tuple:
 class Book:
     """One database of A, open and held by this run alone.
 
-    path: the file.  facts: {column: value} of its one row of experiment.  recipes: {number: Recipe}, all it knows.
-    numbers: {named(recipe): its number}.  source: the draws, once take_in() has been called."""
+    path: the file.  facts: {column: value} of its one row of experiment.  recipes: {its ID: Recipe}, all it knows."""
 
     def __init__(self, path: Path, game: str, kind: str, fresh: bool) -> None:
         """Open a database and hold it until close(). game, kind, fresh: what its name says it is: of which game, REAL
@@ -213,15 +207,12 @@ class Book:
         self.base.execute('COMMIT')
 
     def read_recipes(self) -> None:
-        """The ways, kinds of circle and recipes that the database knows, with their numbers."""
-        self.ways = {rules.Way(*its): key for key, *its in self.base.execute('SELECT * FROM way ORDER BY way_id')}
-        self.fields = {rules.Field(circle, size, bool(weighted), share): key for key, circle, size, weighted, share
-                       in self.base.execute('SELECT * FROM field ORDER BY fld_id')}
-        ways, fields = ({key: one for one, key in its.items()} for its in (self.ways, self.fields))
-        self.recipes = {
-            number: Recipe(kind, ways.get(way), way, fields.get(field), field, seed)
-            for number, kind, way, field, seed in self.base.execute('SELECT * FROM recipe ORDER BY rcp_id')}
-        self.numbers = {named(one): number for number, one in self.recipes.items()}
+        """The recipes that the database knows, with their ways and kinds of circle."""
+        ways = {key: rules.Way(*its) for key, *its in self.base.execute('SELECT * FROM way')}
+        fields = {key: rules.Field(circle, size, bool(weighted), share) for key, circle, size, weighted, share
+                  in self.base.execute('SELECT * FROM field')}
+        self.recipes = {number: Recipe(kind, ways.get(way), fields.get(field), seed)
+                        for number, kind, way, field, seed, _ in self.base.execute('SELECT * FROM recipe')}
 
     # ---------------------------------------------------------------------------- what is there, and what is missing
 
@@ -255,15 +246,14 @@ class Book:
         return None
 
     def missing(self, lists: dict, last: int) -> dict:
-        """{draw: [named recipe, ...]} of every prediction that the lists ask for and that is not there, for the draws
+        """{draw: [a recipe's ID, ...]} of every prediction that the lists ask for and that is not there, for the draws
         from the first of the marked 200 to the one after `last`."""
-        there, wanted = {}, asked_for(lists)
+        there, wanted, found = {}, asked_for(lists), {}
         for draw, recipe in self.base.execute('SELECT prd_tgt_number, prd_rcp_id FROM prediction'):
             there.setdefault(draw, set()).add(recipe)
-        numbers, found = [self.numbers.get(one) for one in wanted], {}
         for draw in range(self.facts['exp_first_marked'], last + 2):
             have = there.get(draw, set())
-            its = [one for one, number in zip(wanted, numbers) if number not in have]
+            its = [one for one in wanted if one not in have]
             if its:
                 found[draw] = its
         return found
@@ -317,9 +307,9 @@ class Book:
             self.base.executemany('INSERT INTO asked VALUES (?,?,?)', [
                 (run, loop, str(value)) for loop in rules.LOOPS for value in lists[loop]])
             self.take_in(source)
-            for name in asked_for(lists):
-                if name not in self.numbers:
-                    self.add_recipe(*name)
+            for recipe in asked_for(lists).values():
+                if recipe.id not in self.recipes:
+                    self.add_recipe(recipe)
             if again is None or again:
                 self.base.executemany('INSERT INTO prize VALUES (?,?,?,?) ON CONFLICT DO UPDATE SET prz_division = '
                                       'excluded.prz_division, prz_points = excluded.prz_points', prizes(source.game))
@@ -341,20 +331,17 @@ class Book:
         put('INSERT INTO scoring_only VALUES (?,?)', [
             (draw, number) for draw in others for number in source.extra[draw - source.first]])
 
-    def add_recipe(self, kind: str, way, field, seed) -> None:
-        """A recipe that the database does not know yet, and its way and kind of circle if they are new too. Each gets
-        the next number, which never changes."""
-        put = self.base.execute
-        if way is not None and way not in self.ways:
-            self.ways[way] = len(self.ways) + 1
-            put('INSERT INTO way VALUES (?,?,?,?)', (self.ways[way], *way))
-        if field is not None and field not in self.fields:
-            self.fields[field] = len(self.fields) + 1
-            put('INSERT INTO field VALUES (?,?,?,?,?)', (
-                self.fields[field], field.circle, field.size, int(field.weighted), field.share))
-        number, its = len(self.recipes) + 1, Recipe(kind, way, self.ways.get(way), field, self.fields.get(field), seed)
-        put('INSERT INTO recipe VALUES (?,?,?,?,?)', (number, kind, its.way_id, its.field_id, seed))
-        self.recipes[number], self.numbers[named(its)] = its, number
+    def add_recipe(self, its: Recipe) -> None:
+        """A recipe that the database does not know yet, with its way and kind of circle, which may be there already.
+        Its ID comes from its settings (pcf_rules.FIGURES), not from this database."""
+        put, way, field = self.base.execute, its.way, its.field
+        if its.kind == COMBINATION:
+            put('INSERT INTO way VALUES (?,?,?,?) ON CONFLICT DO NOTHING', (way.id, *way))
+            put('INSERT INTO field VALUES (?,?,?,?,?) ON CONFLICT DO NOTHING', (
+                field.id, field.circle, field.size, int(field.weighted), field.share))
+        put('INSERT INTO recipe VALUES (?,?,?,?,?,?)', (
+            its.id, its.kind, way and way.id, field and field.id, its.seed, its.words))
+        self.recipes[its.id] = its
 
     def shared(self, source: pcf_source.Source) -> pcf_draw.Shared:
         """What the workers need of this game, for every draw."""
@@ -362,7 +349,7 @@ class Book:
         return pcf_draw.Shared(source.game, source.first, source.history, self.recipes, pulses)
 
     def task(self, game: str, draw: int, missing: list) -> tuple:
-        """The arguments of pcf_draw.work() for one draw. missing: its recipes, named; for an old draw with what it has
+        """The arguments of pcf_draw.work() for one draw. missing: its recipes' IDs; for an old draw with what it has
         already."""
         its_keys = draw * PER_DRAW, draw * PER_DRAW + PER_DRAW - 1
         fresh = self.one('SELECT 1 FROM target WHERE tgt_number = ?', draw) is None
@@ -374,7 +361,7 @@ class Book:
                 'SELECT stt_lcs_id, stt_brl_id, pth_down, pth_across FROM start JOIN path ON pth_id = stt_pth_id '
                 'WHERE stt_lcs_id BETWEEN ? AND ? ORDER BY stt_particle', its_keys):
             sets.setdefault(launches, {}).setdefault(board, []).append(rules.Heading(*heading))
-        return game, draw, [self.numbers[one] for one in missing], fresh, paths, sets
+        return game, draw, missing, fresh, paths, sets
 
     def write(self, run: int, draw: int, rows: dict) -> None:
         """Write a draw's work, whole or not at all. rows: as pcf_draw.work() gives them. A box that an old path has
@@ -439,8 +426,8 @@ class Book:
 
 # The tickets of draws that are known: what is asked of them, where they are; and those of them that have no score.
 COLUMNS = 'SELECT tkt_prd_id, tkt_end, tkt_numbers, tkt_powerball, drw_number'
-KNOWN = (f'FROM draw JOIN prediction ON prd_id BETWEEN drw_number * {PER_DRAW} AND drw_number * {PER_DRAW} + '
-         f'{PER_DRAW - 1} JOIN ticket ON tkt_prd_id = prd_id')
+KNOWN = (f'FROM draw JOIN prediction ON prd_id BETWEEN drw_number * {PER_TARGET} AND drw_number * {PER_TARGET} + '
+         f'{PER_TARGET - 1} JOIN ticket ON tkt_prd_id = prd_id')
 UNSCORED = f'{KNOWN} LEFT JOIN score ON scr_prd_id = tkt_prd_id AND scr_end = tkt_end WHERE scr_prd_id IS NULL'
 TICKETS = f'{COLUMNS} {KNOWN}'
 # What happens to a row that is there already, in the two tables where that can be: when circles are added to an old

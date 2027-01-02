@@ -3,13 +3,15 @@
 **Version 0.4, 2 January 2027. RATIFIED BY THE OWNER, 16:00 (RAT-206, e1665), with its eleven differences and the
 reviewer's notes of turn 33 (open items, T-19): "Ratified, and GO for 7a". Since then these have changed: the status
 words, one tie-break (section 6, number 6), and two more tiny limits, which the owner approved at 17:42 (RAT-207,
-e1669; section 2, number 8, and section 10).** New in 0.4: the reviewer's turn 31 answered
-(`../../Claude_R062_PCF_Joint_Turn_32_20270102.md` says where each point went), and the owner's three answers of
-15:25. New in 0.2 and 0.3, after his questions of 14:34 to 14:55: one flight routine in C for A and B from the first
-day; any number of repeats. The paper says how the baseline (`../PCF_BASELINE.md`, now v1.1) is to be built: both
-experiments on the same tables, with the project's worker scheme in it from the start. Nothing in it is built yet, and
-nothing ran on the owner's PC; what was tried ran in the cloud, on fair invented draws. Written on Opus, Fable not
-being available.
+e1669; section 2, number 8, and section 10); what "the same" means between two computers (RAT-208, section 10); and,
+at the owner's word on the evening of 2 January (RAT-209, e1675), every recipe's own lasting ID (section 11), the
+described parts of the lists' file, and the look at the memory (section 5).** New in 0.4: the reviewer's turn 31
+answered (`../../Claude_R062_PCF_Joint_Turn_32_20270102.md` says where each point went), and the owner's three answers
+of 15:25. New in 0.2 and 0.3, after his questions of 14:34 to 14:55: one flight routine in C for A and B from the
+first day; any number of repeats. The paper says how the baseline (`../PCF_BASELINE.md`, now v1.2) is to be built:
+both experiments on the same tables, with the project's worker scheme in it from the start. A is being built in the
+cloud since his GO (step 7a; the open items say how far); nothing has run on the owner's PC, and what was tried ran in
+the cloud, on invented draws. Written on Opus, Fable not being available.
 
 **Sections 1 to 6 are for everybody, in plain words. Sections 7 to 15 are the exact part,** for the reviewer and for
 whoever writes the programs. What the owner approved is the list in section 2; the rest carries out what he had
@@ -182,10 +184,11 @@ numbers or of the C file, or the C file is missing; a check finds something; or 
 
 ## 5. What you can change
 
-One text file, `PCF_LISTS.ini`, with a part for A, a part for B and a part for the report:
+One text file, `PCF_LISTS.ini`, with a part for A, one for the report and one for diagnostics, and a part for B when B
+is built. Each line has its meaning, what it can be set to and how it is delivered written above it:
 
 ```
-[A]
+[A_SINGLE_PREDICTION]
 GAME = POWERBALL, OZLOTTO
 SEED = 1, 2, 3, 4, 5
 STARTING_NUMBERS_TYPE = LAST_DRAW, MOST_DRAWN, LEAST_DRAWN
@@ -199,18 +202,26 @@ SECOND_CHOICES = 5
 DEEPER_CHOICES = 2
 BEST_ENTRIES = 100
 FAVOURITES_OF_THE_BEST = 100
+
+[DIAGNOSTICS]
+CHECK_MEMORY = TRUE
 ```
 
 - **Shorten a list:** what was made stays, and is reported as far as it went. Put the value back, and it is caught up.
 - **Lengthen one** (RADIUS_SHARE takes any whole percentage from 1 to 100): the next run adds the new recipes, to the
   old draws too. Those tickets are marked "result already there". Nothing old is moved or made again.
-- **B's part has one line more, `REPEATS = 10000`.** Any whole number from 1 may stand there; without the line it is
-  10,000. (With 1 there is no second half to compare with.) Another number of repeats is another forecast, so each has
-  a database of its own with the number in its name, for example `R062B_AGGREGATED_10000_POWERBALL_<stamp>.sqlite`.
-  Put 10,000 back, and the run goes on with the old one. The first 10,000 runs are the same ones, whatever the number.
-  The page always says the number that was used.
-- Each run keeps a copy of the lists it was given. The `[REPORT]` part changes only the page, and `PCF_A.bat REPORT`
-  is enough to see it.
+- **B's part, `[B_AGGREGATED_PREDICTION]`, has the same lists and one line more, `REPEATS = 10000`.** Any whole number
+  from 1 may stand there; without the line it is 10,000. (With 1 there is no second half to compare with.) Another
+  number of repeats is another forecast, so each has a database of its own with the number in its name, for example
+  `R062B_AGGREGATED_10000_POWERBALL_<stamp>.sqlite`. Put 10,000 back, and the run goes on with the old one. The first
+  10,000 runs are the same ones, whatever the number. The page always says the number that was used.
+- Each run keeps a copy of the lists it was given. The `[REPORT]` part changes only the page and its text, and
+  `PCF_A.bat REPORT` is enough to see it.
+- **`CHECK_MEMORY`** (TRUE or FALSE): each program looks at its own memory between the pieces of its work, and at the
+  end a line for each says what it had at first, at the last, and the most that was seen, all by one measure: the main
+  program, and every worker by its process number. It looks from Python, outside the flying, in A and B alike; it is
+  no part of what makes a forecast and is in no database. A high figure alone is no fault; one that goes on growing
+  may be.
 
 ## 6. The report
 
@@ -230,11 +241,13 @@ baseline and were not in the sample; the sixth is yours.
 6. In section 7, the leaders' favourites as in the sample: number by number, the two tickets they make, and how such
    tickets would have done on past draws, the Powerball now too. That look back is always done in one way: it begins
    at the 51st test draw, and for each draw takes the 100 entries that lead over the test draws before it (by hits,
-   then points; and by points, then hits; then TOP before WORST, then the order of the loops' values, the seed last),
-   and the seven numbers and the Powerball they pick most, the lower number first among equals. It is a look back and
-   no new test, and the page says so.
-7. At the top, that the run's own checks were sound, what the lists left out, and for how many of the later tickets
-   the result was not there yet.
+   then points; and by points, then hits; then TOP before WORST, then the lowest ID), or all of them if they are
+   fewer, and the seven numbers and the Powerball they pick most, the lower number first among equals. It is a look
+   back and no new test, and the page says so.
+7. Every recipe's ID (section 11) wherever the page shows a recipe; and in section 6 a box to type one in, with what
+   it is in plain English and its ticket for the next draw.
+8. At the top, that the database's own checks were sound, what the lists left out, and for how many of the later
+   tickets the result was not there yet.
 
 **One ZIP for each run,** in `REPORTS`, with the page, the text and what the screen said in it, for example
 `20270110-R062A_SINGLE_REAL_d1599_d1716_<stamp>.zip`. In Windows 11 it opens like a folder.
@@ -262,7 +275,7 @@ Everything lies in `a_p_r_i_r_DEV\DB\PCF`, and on neither install list (T-13).
 | :-- | :-- |
 | `PCF_A.bat` (step 8: `PCF_B.bat`) | starts `pcf_run.py` with the tree's own Python; no logic |
 | `PCF_LISTS.ini` | section 5 |
-| `pcf_rules.py` | the boards, the values of the loops, what is known before a draw, starts and directions, circles, the named random numbers, and RULES, the version of everything that can change a forecast |
+| `pcf_rules.py` | the boards, the values of the loops, the recipes' IDs and their plain words, what is known before a draw, starts and directions, circles, the named random numbers, and RULES, the version of everything that can change a forecast |
 | `pcf_flight.c`, `pcf_flight.dll` | the one flight routine, for A and B, and the file built from it |
 | `pcf_path.py`, `pcf_flight.py` | a path's boxes, piece by piece; the hand-over of the runs to the C file, and back |
 | `PCF_COMPILE.bat` | builds the DLL from its source. A proposal: how he compiles is to be talked over with him before step 7b (T-10) |
@@ -271,6 +284,7 @@ Everything lies in `a_p_r_i_r_DEV\DB\PCF`, and on neither install list (T-13).
 | `pcf_source.py` | the draws out of a results database, held to be whole; invented worlds |
 | `pcf_run.py` | the command: section 4, and nothing of the rules |
 | `pcf_report.py`, `pcf_page.txt` | the page, its text, the ZIP |
+| `pcf_memory.py` | the look at the memory (section 5, CHECK_MEMORY) |
 | `pcf_documents.py`, `PCF_DATABASE.md`, `PCF_README.md`, `SQL\` | the database's documents; how to use it; examples to ask with |
 
 Used as they are: `research/work_pool.py` and `research/processor_layout.py` (workers),
@@ -379,9 +393,13 @@ uses it. Source and built file both lie in Git, with what it was built by; the f
 a flight could then part from another's. Whether it ever does is looked at in step 7b: the same invented history is
 run in the cloud and on his PC, and every table is compared, flights and bins as well as tickets. **What "the same"
 means (the owner, RAT-208):** whole numbers and words must be exactly the same; the other saved figures (average
-moves, directions, distances to a centre, sums of chances) may differ by no more than a thousand-millionth. The
-largest difference is told, and any beyond that is explained before a real run. The run's row says which kind of
-computer it was.
+moves, directions, distances to a centre, sums of chances) may differ by no more than a thousand-millionth. Rows are
+matched by their keys, and none may be missing or too many on either side: every capture, every order, every count in
+the bins, every ticket and every score is a whole number or a word, so none of them has any room. Left out of it is
+only what says who ran it and where: times, paths, versions, the number of workers, the C file's fingerprint; those
+are kept and not compared. The largest difference is told, with its place, and any beyond that is explained before a
+real run. On ONE computer one worker and several must still give the same to the last digit (section 13). The run's
+row says which kind of computer it was.
 
 ## 11. The tables
 
@@ -393,12 +411,23 @@ for plain reading: a ticket's seven numbers as one text (`v_ticket_number` has t
 number in `path_box`, `tgt_draws_before`, a path's unit vector, and the bins. What is new since the preview, most of
 it from the reviewer's turn 29:
 
-- **Keys say what they are of.** Everything of a draw has the draw's number x 100,000 in its key: prediction 159701171
-  is recipe 1171 at draw 1597. So the keys do not depend on how many workers there were, on a stop in the middle, or
-  on the order in which draws were made. A recipe's own number does depend on which list brought it in first, so two
-  files are compared by the names of the loops and never by recipe number. A seed keeps its agreed number, 1 to 5,
-  whichever comes first. There is room for draw numbers up to 20,000, 99,999 recipes, 99 ways, 999 seeds and 99,999
-  runs; beyond that the table refuses.
+- **Every recipe has an ID that never changes** (the owner, 2 January 2027, 21:38 and 21:44, RAT-209; before, a recipe
+  had a number that depended on which list brought it in first). It is eight figures, made from the recipe's settings
+  alone, so it is the same in both games, in A and B and in every database, and there is no list of IDs to keep. In
+  order: the starting numbers (1 LAST_DRAW, 2 MOST_DRAWN, 3 LEAST_DRAWN); the history (0 NOT_USED, 1 RECENT, 2 ALL);
+  the vector (1 EXIT_PLACE_AVERAGE, 2 EXIT_PLACE_AVERAGE_REVERSED, 3 SAME_NUMBER_AVERAGE, 4 ANY); the circle (1 small
+  unweighted, 2 small weighted, 3 large unweighted, 4 large weighted); the share in %, 001 to 100; the seed (1 to 5; 9
+  a fresh one; 0 B's five added up). 11140601 is LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 60%,
+  seed 1. The controls have 90000001 (LAST) and 90000002 (FREQUENCY). No figure is ever changed or used again for
+  another value; a new value gets a new one. `pcf_rules.py` has them in one place. `recipe` and `v_recipe` have a row
+  for each: its ID, every setting with its value, and the whole in plain English, a sentence for each setting. Every
+  FRESH database has a seed of its own, so an ID that ends in 9 is that recipe with that database's seed. An ID says
+  the settings and not the version of the rules, which the database has.
+- **Keys say what they are of.** A prediction's number is its draw and then its recipe's ID: 159711140601. What else
+  belongs to a draw (a run's work on it, a set of launches, a path) has the draw's number x 100,000 and a number
+  within the draw. So the keys do not depend on how many workers there were, on a stop in the middle, on the lists'
+  order, or on the order in which draws were made. There is room for draw numbers up to 20,000 and 99,999 runs; beyond
+  that the table refuses.
 - **Who made it, and when.** `made` has a row for each run's work on each draw; a prediction points to it. A recipe
   added later to an old draw has a row of its own, and `v_ticket.result_then` says ALREADY THERE. `score` names the
   run that scored.
@@ -419,7 +448,7 @@ it from the reviewer's turn 29:
 | :-- | :-- |
 | a new draw | scores the saved tickets, adds the next draw |
 | draws missed for weeks | makes them in order; `result_then` tells which results were there already |
-| a list made longer | new recipes get the next numbers; for each old draw only what is missing is made. Paths already there are used again, and wider circles add boxes to them. No row already there changes but one kind: A's bins, when a seed is added to circles they count already |
+| a list made longer | new recipes come with their own IDs; for each old draw only what is missing is made. Paths already there are used again, and wider circles add boxes to them. No row already there changes but one kind: A's bins, when a seed is added to circles they count already |
 | a list made shorter | nothing is removed; the tickets waiting for a draw are still scored |
 | a supplementary corrected | the scores it touches are replaced, and name the new run |
 | any other number of an earlier draw corrected, the draw order too | a new database beside the old one, whole; no ticket is copied (section 2). The same draws give the same tickets again, up to the corrected one and for it; the old file says when its tickets were made. With B this costs its first run again, for each number of repeats in use |
@@ -491,8 +520,10 @@ items, section 4) and each line below with its fault planted:
 - a results database that is behind, built from other results, or with a hole; PCF's database ahead of it;
 - a run stopped after its last draw, before its checks, and while the ZIP is written: the next start finishes it, and
   does not take it for "nothing new";
-- lists in another order, beginning with seed 5 alone, a value taken off and put back: the same tickets by the names
-  of the loops;
+- lists in another order, beginning with seed 5 alone, a value taken off and put back: the same IDs and the same
+  tickets;
+- every recipe that any list can ask for has an ID of its own, and its figures read back as its settings; some IDs
+  written down by hand, so that none can ever become another recipe's;
 - every figure on the page against direct SQL, in every order and with every limit;
 - the look back at the leaders' favourites: worked out afresh from a history in which a draw and all after it are
   changed, the leaders, their picks and the ticket for that draw stay the same, also where that draw would have turned
@@ -545,6 +576,7 @@ A script (`pcf_design_check.py`) holds this table to the baseline: no code is mi
 | SNG-1 SNG-2 SNG-3 SNG-4 SNG-5 SNG-6 | section 10, one run; `ticket`; the page's section 2 | TOP the same without WORST |
 | EVD-1 EVD-2 EVD-3 EVD-5 EVD-8 EVD-9 | section 11; `v_start`, `v_source_move`, `v_flight`, `v_launch`, `v_met` | replays in order, two circles swapped |
 | EVD-4 EVD-7 | `experiment`, `run`, `made`, `v_ticket.result_then` and `made_at` | a recipe added later says ALREADY THERE |
+| EVD-11 | `recipe`, `v_recipe`; `pcf_rules.py` makes the ID (section 11) | every ID read back as its settings; some held by hand |
 | EVD-6 EVD-10 | `ticket`, `score`, `chance_bin`, `capture_count`, `flight_tally` | the checks `bins` and `counts` |
 | DBS-1 DBS-2 DBS-3 | sections 1, 7 and 11 | names, marks and refusals tested |
 | DBS-4 | section 13: one draw, one transaction | stopped in the middle |

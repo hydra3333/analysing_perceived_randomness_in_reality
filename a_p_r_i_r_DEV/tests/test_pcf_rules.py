@@ -52,6 +52,50 @@ class TheLoops(unittest.TestCase):
         self.assertEqual(rules.ways((LEAST_DRAWN,), (ALL,), (REVERSED,)), [(LEAST_DRAWN, ALL, REVERSED)])
 
 
+class TheIDs(unittest.TestCase):
+
+    # IDs written down once by hand. They are in databases, reports and notes, so none may ever become another recipe's.
+    KEPT = {
+        11140601: (LAST_DRAW, RECENT, AVERAGE, 'large_radius_weighted', 60, 1),
+        10411005: (LAST_DRAW, NOT_USED, ANY, 'small_radius_unweighted', 100, 5),
+        22320203: (MOST_DRAWN, ALL, SAME_NUMBER, 'small_radius_weighted', 20, 3),
+        31230079: (LEAST_DRAWN, RECENT, REVERSED, 'large_radius_unweighted', 7, 9)}
+
+    def test_an_id_never_becomes_another_recipes(self):
+        for its_id, (start, length, vector, circle, share, seed) in self.KEPT.items():
+            self.assertEqual(rules.recipe_id(Way(start, length, vector), rules.fields([circle], [share])[0], seed), its_id)
+        self.assertEqual(rules.FIGURES, {
+            'STARTING_NUMBERS_TYPE': {'LAST_DRAW': 1, 'MOST_DRAWN': 2, 'LEAST_DRAWN': 3},
+            'PRIOR_HISTORY_LENGTH_CONSIDERED': {'NOT_USED': 0, 'RECENT': 1, 'ALL': 2},
+            'INITIAL_VECTOR_TYPE': {'EXIT_PLACE_AVERAGE': 1, 'EXIT_PLACE_AVERAGE_REVERSED': 2, 'SAME_NUMBER_AVERAGE': 3, 'ANY': 4},
+            'CIRCLE': {'small_radius_unweighted': 1, 'small_radius_weighted': 2, 'large_radius_unweighted': 3, 'large_radius_weighted': 4}})
+
+    def test_every_recipe_that_any_list_can_ask_for_has_an_id_of_its_own_and_its_figures_are_its_settings(self):
+        ways = rules.ways(rules.STARTING_NUMBERS_TYPES, rules.PRIOR_HISTORY_LENGTHS, rules.INITIAL_VECTOR_TYPES)
+        found = {}
+        for way in ways:
+            for field in rules.fields(rules.CIRCLES, range(1, 101)):
+                for seed in (*rules.SEEDS, rules.FRESH_SEED):
+                    found[rules.recipe_id(way, field, seed)] = way, field, seed
+        self.assertEqual(len(found), 23 * 400 * 6)
+        places = [{figure: value for value, figure in its.items()} for its in rules.FIGURES.values()]
+        for its_id, (way, field, seed) in found.items():
+            figures = str(its_id)
+            self.assertEqual(len(figures), 8)
+            self.assertEqual([names[int(figure)] for names, figure in zip(places, figures)], [*way, field.circle])
+            self.assertEqual((int(figures[4:7]), int(figures[7])), (round(100 * field.share), seed))
+
+    def test_what_a_recipe_is_in_english_tells_every_setting_and_no_two_are_alike(self):
+        ways = rules.ways(rules.STARTING_NUMBERS_TYPES, rules.PRIOR_HISTORY_LENGTHS, rules.INITIAL_VECTOR_TYPES)
+        said = {rules.in_english(way, field, seed) for way in ways for field in rules.fields(rules.CIRCLES, (1, 20, 100))
+                for seed in (1, 5, 9)}
+        self.assertEqual(len(said), 23 * 12 * 3)
+        self.assertEqual(rules.in_english(Way(LAST_DRAW, RECENT, AVERAGE), rules.fields(['large_radius_weighted'], [60])[0], 1),
+                         "The particles start from the last draw's numbers. Mostly the latest draws count. They fly the way the balls have "
+                         'moved on average at the same exit place. Each number has a large circle, larger if it was drawn more often than '
+                         'expected. The circles are used to 60% of their radius. Agreed seed 1.')
+
+
 class TheRandomNumbers(unittest.TestCase):
 
     def test_the_worked_example_comes_out_in_every_digit_and_one_digit_changed_is_refused(self):

@@ -27,6 +27,7 @@ import sqlite3
 import zipfile
 from collections import Counter
 from datetime import datetime
+from itertools import combinations
 from math import comb
 from pathlib import Path
 
@@ -35,7 +36,7 @@ import numpy as np
 import pcf_source                                           # it sets the import path
 import pcf_database
 import pcf_rules as rules
-from pcf_draw import COMBINATION, FREQUENCY, LAST, PER_DRAW, TOP, WORST
+from pcf_draw import COMBINATION, FREQUENCY, PER_DRAW, PER_TARGET, PER_WAY, TOP, WORST
 from research.windows_text import line_feeds_only, text_of
 
 TEMPLATE = Path(__file__).resolve().parent / 'pcf_page.txt'
@@ -51,9 +52,11 @@ LOOPS = dict(zip(LEVELS, (rules.START, rules.LENGTH, rules.VECTOR, rules.CIRCLE,
 WHOLE = {rules.START: rules.STARTING_NUMBERS_TYPES, rules.LENGTH: rules.PRIOR_HISTORY_LENGTHS,
          rules.VECTOR: rules.INITIAL_VECTOR_TYPES, rules.CIRCLE: tuple(rules.CIRCLES), rules.SHARE: (20, 60, 100),
          rules.SEED: tuple(rules.SEEDS)}
-# The figure named beforehand (JDG-7): so many settings for each seed: 3 starts, 2 histories, the 3 vectors that go by
-# history, the 2 weighted circles and 3 shares.
-NAMED_FOR_EACH_SEED = 108
+# The three vectors that go by history.
+BY_HISTORY = tuple(one for one in rules.INITIAL_VECTOR_TYPES if one != rules.ANY)
+# The figure named beforehand (JDG-7): for each seed so many threes of recipes, one with each of those vectors: 3 starts
+# x 2 histories x the 2 weighted circles x 3 shares.
+THREES_FOR_EACH_SEED = 36
 # The look back at the leaders' favourites is always done in one way (T-20): so many draws before it begins, and so many
 # leaders.
 WAIT, LEADERS = 50, 100
@@ -67,6 +70,8 @@ ORDINARY, UNUSUAL = 2, 3
 IN_THE_TEXT, WIDE = 20, 118
 # The ZIP's folder, and the endings of a file that is still being written.
 REPORTS, WORKING = 'REPORTS', '.being_made'
+# The last line of the screen's words in the ZIP. They hold paths, so they may have any letter, and are in UTF-8.
+SCREEN_ENDS = '(This ZIP was made here. What the screen said after that is not in it.)'
 
 
 # ----------------------------------------------------------------------------------------------- what luck gives
@@ -110,13 +115,16 @@ def mean_and_spread(chances: np.ndarray, draws: int) -> tuple:
     return draws * mean, (draws * (float((chances * steps ** 2).sum()) - mean ** 2)) ** .5
 
 
-def lead(shares: np.ndarray, drawn: np.ndarray) -> float:
+def lead(shares: np.ndarray, drawn: np.ndarray) -> float | None:
     """How far an average of main hits, or a difference of two, is ahead of luck, in usual spreads (JDG-5). It holds
     whatever was learned from earlier draws. shares: for each draw and number, the part of the tickets that hold it.
-    drawn: for each draw and number, 1 if it came. 0.0 where there is no spread to measure by."""
+    drawn: for each draw and number, 1 if it came. To two decimals; None where there is no spread to measure by: every
+    number is held equally often, or two sets that are compared are the same."""
     numbers = drawn.shape[1]
     spread = (SEVEN * (numbers - SEVEN) / (numbers - 1) * shares.var(axis=1).sum()) ** .5
-    return float(((shares * drawn).sum() - SEVEN * shares.mean(axis=1).sum()) / spread) if spread > 1e-9 else 0.0
+    if spread < 1e-9:
+        return None
+    return round(float(((shares * drawn).sum() - SEVEN * shares.mean(axis=1).sum()) / spread), 2)
 
 
 # ----------------------------------------------------------------------------------------------- what the database has
@@ -124,36 +132,36 @@ def lead(shares: np.ndarray, drawn: np.ndarray) -> float:
 class Held:
     """What the tickets and scores of one database are, laid out so that they can be added up quickly.
 
-    base: the database, open.  ids, recipes: every recipe's number and its values, in the order of the loops' values,
-    the seed last; then the two controls.  combinations: how many there are before them.  targets, scored: every draw
+    base: the database, open.  ids, recipes: every recipe's ID and its values, the lowest ID first, which is the order
+    of the loops' values, and the two controls last.  words: each in plain English.  combinations: how many there are
+    before the controls.  targets, scored: every draw
     forecast, and how many of them are known.  marked: how many test draws.  its[end, recipe, draw, number]: whether a
     ticket holds a number.  balls[end, recipe, draw]: its Powerball, 0 for none.  hits, extra [end, recipe, draw]: its
     score, hits -1 where there is no ticket.  drawn[draw, number]: 1 if a main number came, for the known draws.
-    whole: the places of the combinations with a ticket for every test draw."""
+    whole: the places of the combinations with a ticket for every test draw.
+    look: called when all of it is laid out, so that the memory can be looked at."""
 
-    def __init__(self, base: sqlite3.Connection) -> None:
+    def __init__(self, base: sqlite3.Connection, look=lambda: None) -> None:
         self.base, ask = base, base.execute
         self.first, self.last, self.game = ask(
             'SELECT exp_first_marked, exp_last_marked, exp_game FROM experiment').fetchone()
         self.numbers = ask('SELECT brl_numbers FROM barrel WHERE brl_id = 1').fetchone()[0]
         self.prizes = {(hits, extra): its for hits, extra, *its in ask('SELECT * FROM prize')}      # division, points
-        rows = sorted(ask(f'SELECT recipe, kind, {", ".join(LEVELS)} FROM v_recipe').fetchall(), key=in_the_loops_order)
-        self.ids, self.kinds = [row[0] for row in rows], [row[1] for row in rows]
-        self.recipes, self.combinations = [list(row[2:]) for row in rows], self.kinds.count(COMBINATION)
+        rows = ask(f'SELECT recipe, kind, words, {", ".join(LEVELS)} FROM v_recipe ORDER BY recipe').fetchall()
+        self.ids, self.kinds, self.words = ([row[at] for row in rows] for at in range(3))
+        self.recipes, self.combinations = [list(row[3:]) for row in rows], self.kinds.count(COMBINATION)
         self.targets = [one for one, in ask('SELECT tgt_number FROM target ORDER BY 1')]
         known = ask('SELECT MAX(drw_number) FROM draw').fetchone()[0]
         self.scored, self.marked = sum(one <= known for one in self.targets), self.last - self.first + 1
-        place = np.zeros(max(self.ids) + 1, dtype=int)
-        place[self.ids] = range(len(self.ids))
         shape = 2, len(self.ids), len(self.targets)
         self.its, self.balls = np.zeros((*shape, self.numbers), dtype=bool), np.zeros(shape, dtype=np.int16)
         which, ends, seven, balls = zip(*ask('SELECT tkt_prd_id, tkt_end, tkt_numbers, tkt_powerball FROM ticket'))
-        at = self.places(np.array(which), ends, place)
+        at = self.places(np.array(which), ends)
         self.its[(*(one[:, None] for one in at), np.array([one.split() for one in seven], dtype=int) - 1)] = True
         self.balls[at] = [one or 0 for one in balls]
         self.hits, self.extra = np.full(shape, -1, dtype=np.int16), np.zeros(shape, dtype=np.int16)
         which, ends, hits, extra = zip(*ask('SELECT scr_prd_id, scr_end, scr_hits, scr_extra FROM score'))
-        at = self.places(np.array(which), ends, place)
+        at = self.places(np.array(which), ends)
         self.hits[at], self.extra[at] = hits, extra
         self.drawn, self.came = np.zeros((self.scored, self.numbers)), np.zeros(self.scored, dtype=int)
         for draw, _, number in ask('SELECT * FROM drawn WHERE dwn_drw_number >= ?', (self.first,)):
@@ -165,27 +173,19 @@ class Held:
         self.division = np.zeros((SEVEN + 1, 4), dtype=int)
         for (right, extra), (division, points) in self.prizes.items():
             self.points[right, extra], self.division[right, extra] = points, division
+        look()
 
-    def places(self, predictions: np.ndarray, ends: tuple, place: np.ndarray) -> tuple:
+    def places(self, predictions: np.ndarray, ends: tuple) -> tuple:
         """(end, recipe, draw) of some tickets, each as its place here. Every draw from the first test draw to the next
         one has its target, so a draw's place is its distance from the first."""
-        draws, recipes = np.divmod(predictions, PER_DRAW)
-        return (np.array(ends) == WORST).astype(int), place[recipes], draws - self.first
+        draws, recipes = np.divmod(predictions, PER_TARGET)
+        return (np.array(ends) == WORST).astype(int), np.searchsorted(self.ids, recipes), draws - self.first
 
 
-def in_the_loops_order(row: tuple) -> tuple:
-    """Where a recipe stands by the order of the loops' values, whatever order the lists were in: the controls last.
-    row: (number, kind, and its values)."""
-    _, kind, start, history, vector, circle, share, seed = row
-    if kind != COMBINATION:
-        return 1, (LAST, FREQUENCY).index(kind)
-    return (0, rules.STARTING_NUMBERS_TYPES.index(start), (*rules.PRIOR_HISTORY_LENGTHS, rules.NOT_USED).index(history),
-            rules.INITIAL_VECTOR_TYPES.index(vector), tuple(rules.CIRCLES).index(circle), share, seed)
-
-
-def facts_of(base: sqlite3.Connection, size: int) -> dict:
-    """Everything about one game that the page and the text need. base: its database, open.  size: its bytes."""
-    held, ask = Held(base), base.execute
+def facts_of(base: sqlite3.Connection, size: int, look=lambda: None) -> dict:
+    """Everything about one game that the page and the text need. base: its database, open.  size: its bytes.  look: as
+    in Held."""
+    held, ask = Held(base, look), base.execute
     game, marked = held.game, held.marked
     run = ask('SELECT run_id, run_source, run_last_draw, run_versions, run_started, run_program FROM run '
               'ORDER BY run_id DESC LIMIT 1').fetchone()
@@ -204,6 +204,7 @@ def facts_of(base: sqlite3.Connection, size: int) -> dict:
         'game': game, 'shown': SHOWN[game], 'kind': kind, 'fresh': fresh, 'first': held.first, 'last': held.last,
         'marked': marked, 'targets': held.targets, 'scored': held.scored, 'numbers': held.numbers,
         'prizes': [[*key, *one] for key, one in sorted(held.prizes.items())], 'ids': held.ids,
+        'words': held.words,
         'recipes': [[f'CONTROL {its_kind}', *one[1:]] if its_kind != COMBINATION else one
                     for its_kind, one in zip(held.kinds, held.recipes)],
         'codes': codes_of(held), 'next': next_tickets(held), 'apart': held.combinations - len(held.whole),
@@ -216,7 +217,7 @@ def facts_of(base: sqlite3.Connection, size: int) -> dict:
         'later': ask('SELECT prd_tgt_number, SUM(run_last_draw < prd_tgt_number), COUNT(*) FROM prediction '
                      'JOIN made ON mad_id = prd_mad_id JOIN run ON run_id = mad_run_id '
                      'WHERE prd_id BETWEEN ? AND ? GROUP BY 1',
-                     ((held.last + 1) * PER_DRAW, (held.first + held.scored) * PER_DRAW - 1)).fetchall(),
+                     ((held.last + 1) * PER_TARGET, (held.first + held.scored) * PER_TARGET - 1)).fetchall(),
         'run': list(run), 'megabytes': round(size / 1e6),
         'before': ask('SELECT brl_name, nbf_number, nbf_times_recent, nbf_times, nbf_last_draw FROM number_before '
                       'JOIN barrel ON brl_id = nbf_brl_id WHERE nbf_tgt_number = ? ORDER BY brl_id, nbf_number',
@@ -251,8 +252,8 @@ def leads_of_levels(held: Held) -> dict:
         values = [held.recipes[one][level] for one in held.whole]
         for value in dict.fromkeys(values):
             who = held.whole[[one == value for one in values]]
-            found[f'{name}|{value}'] = [round(lead(held.its[end, who, :held.marked].mean(axis=0),
-                                                   held.drawn[:held.marked]), 2) for end in range(2)]
+            found[f'{name}|{value}'] = [lead(held.its[end, who, :held.marked].mean(axis=0), held.drawn[:held.marked])
+                                        for end in range(2)]
     return found
 
 
@@ -284,7 +285,7 @@ def flights(held: Held) -> list:
     return held.base.execute(
         'SELECT brl_name, flt_order <= brl_particles, COUNT(*), SUM(flt_launch > 1), MAX(flt_launch) FROM flight '
         'JOIN barrel ON brl_id = flt_brl_id WHERE flt_prd_id BETWEEN ? AND ? GROUP BY flt_brl_id, 2 '
-        'ORDER BY flt_brl_id, 2 DESC', (held.first * PER_DRAW, (held.last + 1) * PER_DRAW - 1)).fetchall()
+        'ORDER BY flt_brl_id, 2 DESC', (held.first * PER_TARGET, (held.last + 1) * PER_TARGET - 1)).fetchall()
 
 
 def flags_of_starts(held: Held) -> dict:
@@ -312,7 +313,7 @@ def behaviour(held: Held) -> list:
             'SELECT stt_lcs_id, pth_number FROM start JOIN path ON pth_id = stt_pth_id WHERE stt_brl_id = 1 AND '
             'stt_lcs_id BETWEEN ? AND ?', (held.first * PER_DRAW, (held.last + 1) * PER_DRAW - 1)):
         draw, launches = divmod(launches, PER_DRAW)
-        began[draw - held.first, launches // 1000, number - 1] = True
+        began[draw - held.first, launches // PER_WAY, number - 1] = True
     before = np.zeros((held.marked, held.numbers))
     for draw, _, number in base.execute('SELECT * FROM drawn WHERE dwn_drw_number BETWEEN ? AND ?',
                                         (held.first - 1, held.last - 1)):
@@ -375,41 +376,59 @@ def matched(held: Held, level: int, this: str, other: str) -> tuple:
 def pairs(held: Held, fresh: bool) -> dict:
     """{'pairs': two values of one loop against each other, all else alike: [this, other, TOP or WORST, how many pairs,
     hits of each, the difference's lead over luck in usual spreads, how many numbers the two tickets share];
-    'named': the figure named beforehand with its match against ANY (JDG-7): [how many recipes, how many there should
-    be, their hits, their lead, in how many threes, the hits of ANY, the lead of the difference]}. Hits are the average
+    'named': the figure named beforehand with its match against ANY (JDG-7), see named_figure()}. Hits are the average
     total over the test draws."""
     marked, found = slice(0, held.marked), []
     drawn, total = held.drawn[marked], np.where(held.hits < 0, 0, held.hits)[:, :, marked].sum(axis=2)
     sides = [(f'weighted circles ({size})', f'unweighted circles ({size})', CIRCLE, f'{size}_radius_weighted',
               f'{size}_radius_unweighted') for size in ('small', 'large')]
     sides += [(rules.AVERAGE, rules.REVERSED, VECTOR, rules.AVERAGE, rules.REVERSED)]
-    sides += [(one, 'ANY (a random direction)', VECTOR, one, rules.ANY) for one in rules.INITIAL_VECTOR_TYPES
-              if one != rules.ANY]
+    sides += [(one, 'ANY (a random direction)', VECTOR, one, rules.ANY) for one in BY_HISTORY]
     compared = [(this, other, *matched(held, *its)) for this, other, *its in sides]
     large = [matched(held, CIRCLE, f'large_radius_{one}', f'small_radius_{one}') for one in ('weighted', 'unweighted')]
     compared += [('large circles', 'small circles', *(a + b for a, b in zip(*large))),
                  ('RECENT history', 'ALL history', *matched(held, HISTORY, 'RECENT', 'ALL'))]
+    compared += [(f'starting from {this}', f'starting from {other}', *matched(held, START, this, other))
+                 for this, other in combinations(rules.STARTING_NUMBERS_TYPES, 2)]
     for this, other, left, right in compared:
         for end, name in enumerate(ENDS):
             if left:
                 one, two = (held.its[end][who][:, marked] for who in (left, right))
                 found.append([this, other, name, len(left), round(float(total[end, left].mean()), 2),
                               round(float(total[end, right].mean()), 2),
-                              round(lead(one.mean(axis=0) - two.mean(axis=0), drawn), 2),
+                              lead(one.mean(axis=0) - two.mean(axis=0), drawn),
                               round(float((one & two).sum(axis=2).mean()), 2)])
+    return {'pairs': found, 'named': named_figure(held, total, drawn, 1 if fresh else len(rules.SEEDS))}
+
+
+def named_figure(held: Held, total: np.ndarray, drawn: np.ndarray, seeds: int) -> list:
+    """The figure named beforehand: TOP's hits with weighted circles and a vector that goes by history (JDG-7). Returns
+    [how many of its recipes are there, how many there should be, their hits, their lead over luck, how many whole
+    threes are there, how many there should be, the hits of ANY in their place, the lead of the difference].
+    A whole three is the three vectors, all else alike, and the ANY that is their match; LAST_DRAW's one ANY is the
+    match of both histories. The last two are given only with every three there, and are None otherwise: a part of them
+    would not be the same recipes.
+    total[end, recipe]: the hits over the test draws.  drawn: those draws.  seeds: how many there should be."""
+    def average(who: list) -> np.ndarray:
+        """For each test draw and number, the part of some recipes' TOP tickets that hold it."""
+        return held.its[0][who][:, :held.marked].mean(axis=0)
     named = [one for one in held.whole if 'unweighted' not in held.recipes[one][CIRCLE]
              and held.recipes[one][VECTOR] != rules.ANY and held.recipes[one][SHARE] in WHOLE[rules.SHARE]]
-    both = [matched(held, VECTOR, one, rules.ANY) for one in rules.INITIAL_VECTOR_TYPES if one != rules.ANY]
-    match = {one: other for left, right in both for one, other in zip(left, right)}
-    there = [one for one in named if one in match]
-    their = {end: held.its[0][one][:, marked].mean(axis=0) for end, one in (
-        ('named', named), ('there', there), ('any', [match[one] for one in there])) if len(one)}
-    return {'pairs': found, 'named': [
-        len(named), NAMED_FOR_EACH_SEED * (1 if fresh else len(rules.SEEDS)),
-        *((round(float(total[0, named].mean()), 2), round(lead(their['named'], drawn), 2)) if named else (None, None)),
-        len(there) // 3,
-        *((round(float(total[0, [match[one] for one in there]].mean()), 2),
-           round(lead(their['there'] - their['any'], drawn), 2)) if there else (None, None))]}
+    wanted, threes = set(named), {}
+    for vector in BY_HISTORY:
+        for one, other in zip(*matched(held, VECTOR, vector, rules.ANY)):
+            if one in wanted:
+                start, history, _, *rest = held.recipes[one]
+                threes.setdefault((start, history, *rest), []).append((one, other))
+    threes, due = [its for its in threes.values() if len(its) == len(BY_HISTORY)], THREES_FOR_EACH_SEED * seeds
+    found = [len(named), due * len(BY_HISTORY),
+             *((round(float(total[0, named].mean()), 2), lead(average(named), drawn)) if named else (None, None)),
+             len(threes), due]
+    if len(threes) != due:
+        return [*found, None, None]
+    those, any_ = zip(*(pair for its in threes for pair in its))
+    return [*found, round(float(total[0, list(any_)].mean()), 2),
+            lead(average(list(those)) - average(list(any_)), drawn)]
 
 
 # ---------------------------------------------------------------------------------------------- the leaders' favourites
@@ -427,12 +446,13 @@ def leaders_pick(by: np.ndarray, then: np.ndarray, its: np.ndarray, balls: np.nd
 def look_back(held: Held) -> dict:
     """Would the leaders' favourite numbers have done well (T-20)? At each test draw after the first WAIT: the LEADERS
     entries that led over the test draws before it, by hits and then points, and by points and then hits; equal ones TOP
-    before WORST, then in the order of the loops' values, the seed last. Their tickets for that draw pick the seven main
-    numbers, and the Powerball, that they hold most often.
-    Returns {'draws', 'leaders', 'wait', and 'hits' and 'points' (by which they led): {'hits', 'extra', 'points': the
-    totals of those tickets, 'won': [how many draws won no division, Division 1, 2, ...]}}."""
+    before WORST, then the lowest ID. Their tickets for that draw pick the seven main numbers, and the Powerball, that
+    they hold most often.
+    Returns {'draws', 'wait', 'leaders': how many there were, at most LEADERS, and 'hits' and 'points' (by which they
+    led): {'hits', 'extra', 'points': the totals of those tickets, 'won': [how many draws won no division, Division 1,
+    2, ...]}}."""
     draws = held.marked - WAIT
-    found = {'draws': max(draws, 0), 'leaders': LEADERS, 'wait': WAIT}
+    found = {'draws': max(draws, 0), 'leaders': min(LEADERS, 2 * len(held.whole)), 'wait': WAIT}
     if draws <= 0 or not len(held.whole):
         return found | {'draws': 0}
 
@@ -467,9 +487,11 @@ def scored_only(held: Held) -> list:
 
 # ----------------------------------------------------------------------------------------------- the same as plain text
 
-def a_lot(spreads: float) -> str:
+def a_lot(spreads: float | None) -> str:
     """Whether a lead is more than luck commonly gives, in words, for example 'ordinary (-0.31)'. The page says it in
     the same way."""
+    if spreads is None:
+        return 'no difference to measure'
     size = abs(spreads)
     return f'{"ordinary" if size <= ORDINARY else "unusual" if size <= UNUSUAL else "very unusual"} ({spreads:+.2f})'
 
@@ -487,19 +509,19 @@ def won_words(won: list) -> str:
 
 
 def entries_of(one: dict) -> list:
-    """Every entry with a score at all the test draws: [(its values, TOP or WORST, hits, points, its division wins),
-    ...] in the order that settles equal ones: TOP before WORST, then the order of the loops' values. one: what
-    facts_of() gave."""
+    """Every entry with a score at all the test draws: [(its values, TOP or WORST, hits, points, its division wins, its
+    recipe's ID), ...] in the order that settles equal ones: TOP before WORST, then the lowest ID. one: what facts_of()
+    gave."""
     prize = {(hits, extra): (division, points) for hits, extra, division, points in one['prizes']}
     rows, divisions = [], 1 + max(division for division, _ in prize.values())
     for end, name in enumerate(ENDS):
-        for recipe, codes in zip(one['recipes'], one['codes']):
+        for number, recipe, codes in zip(one['ids'], one['recipes'], one['codes']):
             code = codes[end][:one['marked']]
             if '.' in code:
                 continue
             got = [divmod(CODE.index(each), 4) for each in code]
             won = np.bincount([prize[each][0] for each in got], minlength=divisions).tolist()
-            rows.append((recipe, name, sum(each[0] for each in got), sum(prize[each][1] for each in got), won))
+            rows.append((recipe, name, sum(each[0] for each in got), sum(prize[each][1] for each in got), won, number))
     return rows
 
 
@@ -518,31 +540,34 @@ HEAD = """PCF EXPERIMENT A: DO EARLIER DRAWS HELP US PICK? (R-062A, single predi
 
 {banner}
 Seven particles fly over the board of numbers until circles round the numbers catch them. Where they start, and which
-way they fly, comes from earlier draws. The first seven numbers to catch one are a ticket, TOP. The particles fly on
-until seven numbers are left: a second ticket, WORST. We expect neither to do better than blind luck.
+way they fly, comes from earlier draws; only the recipes with ANY fly any way at all, by pure chance, to compare with.
+The first seven numbers to catch one are a ticket, TOP. The particles fly on until seven numbers are left: a second
+ticket, WORST. We expect neither to do better than blind luck.
 
 WORDS
   Hit: one main number right.   Recipe: one full set of choices, the seed included.
   Entry: one recipe's TOP, or its WORST, followed through all the test draws.
+  ID: a recipe's number, the same in both games and in every database: ask the database WHERE recipe = it. Its eight
+  figures are its settings in the order in which they are named here; the page says what each figure means.
   8x4 9x2: Division 8 four times and Division 9 twice.   Points: a score for wins, not money; bigger wins score more.
   Ordinary: luck often gives as much. The figure in brackets counts usual spreads; beyond 2 is unusual, beyond 3 very
-  unusual. Among many results side by side, one or two unusual ones are to be expected.
+  unusual. They are guides and no tests: among many results side by side some pass them by luck.
 
 This text has every order of sections 1, 3, 4 and 7 in short. The page beside it has the whole, explains each part, and
 can put the rest in other orders."""
 
 
-def text_of_report(games: list, banner: str) -> str:
+def text_of_report(games: list, banner: str, limits: dict) -> str:
     """The report in short. games: what facts_of() gave for each.  banner: what kind of draws they are; '' for real
-    ones."""
+    ones.  limits: the [REPORT] part of the lists' file."""
     out = HEAD.format(banner=banner + '\n' if banner else '').split('\n')
     for one in games:
-        out += text_of_game(one)
+        out += text_of_game(one, limits)
     return '\n'.join(out) + '\n'
 
 
-def text_of_game(one: dict) -> list:
-    """The lines of one game."""
+def text_of_game(one: dict, limits: dict) -> list:
+    """The lines of one game. one: what facts_of() gave.  limits: as in text_of_report()."""
     draws, law = one['marked'], np.array(one['luck']['hits'])
     mean, spread = mean_and_spread(law, draws)
     rows = entries_of(one)
@@ -556,27 +581,34 @@ def text_of_game(one: dict) -> list:
     names = {('CONTROL LAST', TOP): 'the last draw again', ('CONTROL FREQUENCY', TOP): 'the most drawn',
              ('CONTROL FREQUENCY', WORST): 'the least drawn'}
     out += [f'  {names[recipe[0], end]:<22}{hits:>4} hits {points:>3} points   {won_words(won)}'
-            for recipe, end, hits, points, won in rows if recipe[0].startswith('CONTROL')]
+            for recipe, end, hits, points, won, _ in rows if recipe[0].startswith('CONTROL')]
     if not ours:
         return [*out, '', *wrapped('No recipe has a ticket for every test draw yet, so there is nothing to rank.')]
     out += ['', '3. WHICH CHOICES DID BEST ON AVERAGE?', *levels_lines(one, ours, mean)]
     tails = {'hits': at_least(law, draws), 'points': at_least(np.array(one['luck']['points']), draws)}
     for words, by, then in (('hits', 2, 3), ('points', 3, 2)):
         out += ['', f'4. WHICH ENTRIES DID BEST OF ALL {len(ours):,}, BY {words.upper()}?', *wrapped(
-            f'The first {IN_THE_TEXT}; the page has more. They look good because they are the best of so many. The '
-            f'last figure of a line says how many entries with as many {words}, or more, luck alone gives among so '
-            'many, on average.')]
-        for place, row in enumerate(sorted(ours, key=lambda its: (-its[by], -its[then]))[:IN_THE_TEXT], 1):
-            (*values, share, seed), end, hits, points, won = row
+            f'The first {IN_THE_TEXT}; the page has more. They look good, but they are the best of so many. The last '
+            f'figure of a line says how many entries with as many {words}, or more, luck alone gives among so many, '
+            'on average. "=" marks equal ones, which share a place.')]
+        ranked = sorted(ours, key=lambda its: (-its[by], -its[then]))
+        keys = [(row[by], row[then]) for row in ranked]
+        level = Counter(keys)
+        for key, row in list(zip(keys, ranked))[:IN_THE_TEXT]:
+            (*values, share, seed), end, hits, points, won, name = row
+            place = '=' * (level[key] > 1) + str(keys.index(key) + 1)
             out.append(f'  {place:>3} {end:<6}{hits:>4} hits {points:>3} points  {won_words(won):<16} '
                        f'{so_many(tails[words][row[by]] * len(ours)):>10}')
-            out.append(f'      {", ".join(values)}, {share}%, seed {seed}')
-    return out + ['', *favourites_lines(one, ours)]
+            out.append(f'      {name}: {", ".join(values)}, {share}%, seed {seed}')
+        if keys[IN_THE_TEXT:].count(keys[:IN_THE_TEXT][-1]):
+            out.append(f'      {keys[IN_THE_TEXT:].count(keys[IN_THE_TEXT - 1]):,} more level with the last one shown')
+    return out + ['', *favourites_lines(one, ours, limits['FAVOURITES_OF_THE_BEST'])]
 
 
 def cover(one: dict) -> list:
     """What the page says at its top of how much is there: a list of sentences."""
-    found = ['Each test draw was predicted from the draws before it alone. This run\'s own checks were all sound.']
+    found = ['Each test draw was predicted from the draws before it alone. The database\'s own checks were all sound '
+             'when it was finished.']
     if one['later']:
         found.append('The draws after the test draws are kept apart. ' + ' '.join(
             f'Draw {draw}: its {many:,} predictions were made '
@@ -593,23 +625,27 @@ def cover(one: dict) -> list:
                      + '; '.join(f'{loop} {", ".join(values)}' for loop, values in one['added']) + '.')
     if one['apart']:
         found.append(f'{one["apart"]:,} recipes have no ticket for some of the test draws, since a run was stopped and '
-                     'the lists were then changed. They are in no comparison.')
+                     'the lists were then changed. They are in no comparison over all the test draws.')
     return found
 
 
 def named_words(one: dict) -> list:
     """The figure that was named beforehand, in sentences."""
-    many, whole, hits, ahead, threes, other, gap = one['named']
+    many, whole, hits, ahead, threes, threes_due, other, gap = one['named']
     if not many:
         return ['The recipes we named beforehand (weighted circles, direction from earlier draws) are not there.']
-    found = [] if many == whole else [f'INCOMPLETE: {many:,} of the {whole:,} recipes that we named beforehand are '
-                                      'there.']
-    found += [f'The {many:,} recipes we named beforehand (weighted circles, direction from earlier draws) average '
-              f'{hits:.2f} hits with TOP.', f'Against blind luck: {a_lot(ahead)}.']
-    if threes:
-        found.append(f'The same recipes with random directions (ANY) average {other:.2f}. The difference: '
-                     f'{a_lot(gap)}.')
-    return found
+    found = ['For the five agreed seeds we named a figure beforehand. Here it is for one fresh seed: for looking, and '
+             'not that figure.'] if one['fresh'] else []
+    found += [] if many == whole else [f'INCOMPLETE: {many:,} of the {whole:,} recipes that it takes are there.']
+    found += [f'The {many:,} recipes {"like those " if one["fresh"] else ""}we named beforehand (weighted circles, '
+              f'direction from earlier draws) average {hits:.2f} hits with TOP.',
+              f'Against blind luck: {a_lot(ahead)}.']
+    if threes == threes_due:
+        return [*found, f'The same recipes with random directions (ANY) average {other:.2f}. The difference: '
+                        f'{a_lot(gap)}.']
+    return [*found, f'Their match with random directions (ANY) is not whole, so it is not given here: it needs '
+                    f'{threes_due} threes of recipes, and {threes} are there. Section 5 of the page has the pairs '
+                    'there are.']
 
 
 def levels_lines(one: dict, ours: list, mean: float) -> list:
@@ -631,32 +667,40 @@ def levels_lines(one: dict, ours: list, mean: float) -> list:
     return out
 
 
-def favourites_lines(one: dict, ours: list) -> list:
-    """The numbers that the leaders pick most for the next draw, and how such tickets would have done."""
+def favourites_lines(one: dict, ours: list, limit: int) -> list:
+    """The numbers that the leaders pick most for the next draw, and how such tickets would have done. one: what
+    facts_of() gave.  ours: its entries, as entries_of() gives them.  limit: how many leaders to take, of those that
+    have a ticket for that draw; the page begins with the same."""
     draw, back = one['targets'][-1], one['favourites']
-    tickets = {(tuple(recipe), end): its[at] for recipe, its in zip(one['recipes'], one['next'])
-               for at, end in enumerate(ENDS)}
-    out = [f'7. THE NUMBERS THE LEADERS PICK MOST FOR THE NEXT DRAW, {draw} (of the {LEADERS} best, how many pick '
-           'each)']
+    tickets = {(name, end): its[at] for name, its in zip(one['ids'], one['next']) for at, end in enumerate(ENDS)}
+    able = [row for row in ours if tickets[row[-1], row[1]]]
+    leaders, gone = min(limit, len(able)), len(ours) - len(able)
+    out = [f'7. THE NUMBERS THE LEADERS PICK MOST FOR THE NEXT DRAW, {draw}' + (
+        f' (of the {leaders} best, how many pick each)' if able else '')]
+    if gone:
+        out += wrapped(f'{gone:,} {"entry has" if gone == 1 else "entries have"} no ticket for it: a value of theirs '
+                       f'was not on the lists then. {"It is" if gone == 1 else "They are"} left out here.')
     for name, by, then in (('hits', 2, 3), ('points', 3, 2)):
-        first = sorted(ours, key=lambda row: (-row[by], -row[then]))[:LEADERS]
-        its = [one_ticket.split(' + ') for row in first if (one_ticket := tickets[tuple(row[0]), row[1]])]
-        if not its:
-            out += wrapped(f'The best on {name} have no ticket for it: they are not on the lists now.')
+        first = sorted(able, key=lambda row: (-row[by], -row[then]))[:leaders]
+        if not first:
             continue
+        its = [tickets[row[-1], row[1]].split(' + ') for row in first]
         picked = Counter(int(number) for main, *_ in its for number in main.split())
         seven = sorted(picked, key=lambda number: (-picked[number], number))[:SEVEN]
         balls = Counter(int(ball) for _, *extra in its for ball in extra)
         ball = min(balls, key=lambda number: (-balls[number], number)) if balls else None
         out.append(f'  the best on {name:<7} {"  ".join(f"{number} ({picked[number]})" for number in sorted(seven))}'
                    + (f'   Powerball {ball} ({balls[ball]})' if balls else ''))
+    if able:
+        out += wrapped(f'Blind tickets would give a number about {leaders * SEVEN / one["numbers"]:.0f} picks. Draw '
+                       f'{draw} was still to come when these tickets were made.')
     if not back['draws']:
         return out
     more = 'Powerballs' if one['game'] == rules.POWERBALL else 'supplementaries'
     luck = {key: mean_and_spread(np.array(one['luck'][key]), back['draws'])[0] for key in ('hits', 'points')}
     return out + wrapped(
-        f'Blind tickets would give a number about {LEADERS * SEVEN / one["numbers"]:.0f} picks. Such tickets, tried on '
-        f'the last {back["draws"]} test draws, each made from the leaders of that moment: ' + '; '.join(
+        f'Such tickets, tried on the last {back["draws"]} test draws, each made from the {back["leaders"]} leaders of '
+        'that moment: ' + '; '.join(
             f'the best on {name} {back[name]["hits"]} hits, {back[name]["extra"]} {more} right and '
             f'{back[name]["points"]} points' + (f' ({won_words(back[name]["won"])})' if back[name]['points'] else '')
             for name in ('hits', 'points'))
@@ -679,31 +723,39 @@ def page_of(games: list, limits: dict) -> str:
     template = line_feeds_only(text_of(TEMPLATE.read_bytes(), str(TEMPLATE)))
     if template.count(PLACE) != 1:
         raise rules.Stopped(f'{TEMPLATE} does not have the one place the facts go in. Take it from Git.')
-    its = {'games': [one | {'cover': cover(one)} for one in games], 'banner': banner_of(games), 'limits': limits}
+    its = {'games': [one | {'cover': cover(one)} for one in games], 'banner': banner_of(games), 'limits': limits,
+           'figures': [list(rules.FIGURES[loop].items()) for loop in rules.FIGURES]}
     return template.replace(PLACE, json.dumps(its, separators=(',', ':')).replace('</', '<\\/'))
 
 
-def make(databases: list, folder: Path, limits: dict, screen) -> Path:
+def mark_of(one: dict) -> str:
+    """What kind of draws a report is of, for its name: REAL or INVENTED_6202, and with _FRESH if the seed is a fresh
+    one. It goes by what the database recorded, not by its name. one: what facts_of() gave for a game."""
+    number = one['run'][1].split()[-1]                                          # 'invented fair history 6202'
+    invented = pcf_source.INVENTED + (f'_{number}' if number.isdecimal() else '')
+    return (invented if one['kind'] == pcf_source.INVENTED else pcf_source.REAL) + '_FRESH' * one['fresh']
+
+
+def make(databases: list, folder: Path, limits: dict, screen, look=lambda: None) -> Path:
     """Make a run's report: one ZIP with the page, the text and what the screen said, in the folder REPORTS. It gets its
     name only when it is whole. Returns its path.
 
     databases: [(its path, its open database), ...], one for each game.  folder: where the databases lie.
-    limits: the [REPORT] part of the lists' file.  screen: gives what the screen has said, as a list of lines."""
-    games = [facts_of(base, path.stat().st_size) for path, base in databases]
+    limits: the [REPORT] part of the lists' file.  screen: gives what the screen has said, as a list of lines; asked for
+    when the page and the text are made.  look: called at the heaviest places, so that the memory can be looked at."""
+    games = [facts_of(base, path.stat().st_size, look) for path, base in databases]
     now = datetime.now()
-    mark = ('REAL' if games[0]['kind'] == pcf_source.REAL else '_'.join(databases[0][0].name.split('_')[2:4])) + (
-        '_FRESH' if games[0]['fresh'] else '')
     last = '_'.join(f'd{one["first"] + one["scored"] - 1}' for one in games)
-    name = f'{now:%Y%m%d}-R062A_SINGLE_{mark}_{last}_{now:%Y%m%d_%H%M%S}{now.microsecond // 1000:03}'
-    files = {'report.html': page_of(games, limits), 'report.txt': text_of_report(games, banner_of(games)),
-             'screen.txt': '\n'.join(screen()) + '\n'}
+    name = f'{now:%Y%m%d}-R062A_SINGLE_{mark_of(games[0])}_{last}_{now:%Y%m%d_%H%M%S}{now.microsecond // 1000:03}'
+    files = {'report.html': page_of(games, limits), 'report.txt': text_of_report(games, banner_of(games), limits),
+             'screen.txt': '\n'.join([*screen(), SCREEN_ENDS]) + '\n'}
     path = folder / REPORTS / f'{name}.zip'
     path.parent.mkdir(exist_ok=True)
     making = path.with_name(path.name + WORKING)
     try:
         with zipfile.ZipFile(making, 'w', zipfile.ZIP_DEFLATED) as its:
             for ending, text in files.items():
-                its.writestr(f'{name}_{ending}', text.replace('\n', '\r\n').encode('ascii'))
+                its.writestr(f'{name}_{ending}', text.replace('\n', '\r\n').encode('utf-8', 'backslashreplace'))
         making.replace(path)
     except BaseException:
         making.unlink(missing_ok=True)                                              # half a ZIP is of no use to anyone

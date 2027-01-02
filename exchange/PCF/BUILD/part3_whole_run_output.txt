@@ -1,53 +1,64 @@
 > PCF_A.bat INVENTED 6202
-PCF_A - START - probabilistic capture fields, the single prediction, INVENTED 6202. Started 2027-01-02 20:53:59.100.
-The DEV tree at /tmp/tmpmpzliiok/whole_DEV. Nothing is written in it.
+PCF_A - START - probabilistic capture fields, the single prediction, INVENTED 6202. Started 2027-01-02 21:56:47.976.
+The DEV tree at /tmp/tmpyb7xfsy6/whole_DEV. Nothing is written in it.
 POWERBALL: draws 1144 to 1599, from invented fair history 6202. INVENTED: pure chance.
-POWERBALL: there is no database of this kind in /tmp/tmpmpzliiok/whole_DEV experiments/R_062_PCF/R062A/INVENTED yet. One is begun.
+POWERBALL: there is no database of this kind in /tmp/tmpyb7xfsy6/whole_DEV experiments/R_062_PCF/R062A/INVENTED yet. One is begun.
 OZLOTTO: draws 1474 to 1716, from invented fair history 6202. INVENTED: pure chance.
-OZLOTTO: there is no database of this kind in /tmp/tmpmpzliiok/whole_DEV experiments/R_062_PCF/R062A/INVENTED yet. One is begun.
-POWERBALL: /tmp/tmpmpzliiok/whole_DEV experiments/R_062_PCF/R062A/INVENTED/R062A_SINGLE_INVENTED_6202_POWERBALL_20270102_205359288.sqlite
+OZLOTTO: there is no database of this kind in /tmp/tmpyb7xfsy6/whole_DEV experiments/R_062_PCF/R062A/INVENTED yet. One is begun.
+POWERBALL: /tmp/tmpyb7xfsy6/whole_DEV experiments/R_062_PCF/R062A/INVENTED/R062A_SINGLE_INVENTED_6202_POWERBALL_20270102_215648281.sqlite
 POWERBALL: draws to take in: 456; draws to forecast: 203, with 280,546 predictions.
-OZLOTTO: /tmp/tmpmpzliiok/whole_DEV experiments/R_062_PCF/R062A/INVENTED/R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_205359306.sqlite
+OZLOTTO: /tmp/tmpyb7xfsy6/whole_DEV experiments/R_062_PCF/R062A/INVENTED/R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_215648296.sqlite
 OZLOTTO: draws to take in: 243; draws to forecast: 203, with 280,546 predictions.
-WORKERS: 2 (from ENVIRONMENT.ini); spread = off (from ENVIRONMENT.ini); job process 15864
+WORKERS: 2 (from ENVIRONMENT.ini); spread = off (from ENVIRONMENT.ini); job process 13431
 AVAILABLE: this Python may use 2 logical processors (the most workers: 2); the processor's layout was not read (spread = off)
 REQUESTED: not placed: spread = off
-APPLIED: not placed (spread = off); 2 of 2 workers started (processes 15874 15875)
-Completed=1/406 (0.25%) Elapsed=00:00:03 Remaining=00:17:32 ETA=21:11:34 Game=POWERBALL Draw=1398 Predictions=1,382 File=4MB
-PCF POWERBALL: 79 calculated, 78 of 203 delivered; in flight: POWERBALL 1477 0 s since handed out; POWERBALL 1478 0 s since handed out; 60 s so far.
-PCF POWERBALL: 163 calculated, 163 of 203 delivered; in flight: POWERBALL 1562 0 s since handed out; POWERBALL 1561 1 s since handed out; 120 s so far.
-PCF OZLOTTO: 86 calculated, 86 of 203 delivered; in flight: OZLOTTO 1602 0 s since handed out; OZLOTTO 1601 1 s since handed out; 60 s so far.
-PCF OZLOTTO: 170 calculated, 170 of 203 delivered; in flight: OZLOTTO 1686 0 s since handed out; OZLOTTO 1685 1 s since handed out; 120 s so far.
-Completed=406/406 (100.00%) Elapsed=00:04:50 Remaining=00:00:00 ETA=20:58:48 Game=OZLOTTO Draw=1717 Predictions=1,382 File=640MB
+APPLIED: not placed (spread = off); 2 of 2 workers started (processes 13433 13434)
+Completed=1/406 (0.25%) Elapsed=00:00:03 Remaining=00:18:15 ETA=22:15:06 Game=POWERBALL Draw=1398 Predictions=1,382 File=4MB
+PCF POWERBALL: 94 calculated, 94 of 203 delivered; in flight: POWERBALL 1492 0 s since handed out; POWERBALL 1493 0 s since handed out; 60 s so far.
+PCF POWERBALL: 179 calculated, 179 of 203 delivered; in flight: POWERBALL 1578 0 s since handed out; POWERBALL 1577 0 s since handed out; 120 s so far.
+PCF OZLOTTO: 77 calculated, 76 of 203 delivered; in flight: OZLOTTO 1592 0 s since handed out; OZLOTTO 1593 0 s since handed out; 60 s so far.
+PCF OZLOTTO: 159 calculated, 158 of 203 delivered; in flight: OZLOTTO 1674 0 s since handed out; OZLOTTO 1675 0 s since handed out; 120 s so far.
+Completed=406/406 (100.00%) Elapsed=00:04:50 Remaining=00:00:00 ETA=22:01:38 Game=OZLOTTO Draw=1717 Predictions=1,382 File=672MB
 POWERBALL: 558,126 tickets scored. Now its work is checked.
 OZLOTTO: 558,126 tickets scored. Now its work is checked.
-POWERBALL: every check is sound. R062A_SINGLE_INVENTED_6202_POWERBALL_20270102_205359288.sqlite: 670 MB, 280,546 predictions.
-OZLOTTO: every check is sound. R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_205359306.sqlite: 652 MB, 280,546 predictions.
+POWERBALL: every check is sound. R062A_SINGLE_INVENTED_6202_POWERBALL_20270102_215648281.sqlite: 709 MB, 280,546 predictions.
+OZLOTTO: every check is sound. R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_215648296.sqlite: 686 MB, 280,546 predictions.
 Now the report: up to a minute for each game.
-REPORT: /tmp/tmpmpzliiok/whole_DEV experiments/R_062_PCF/R062A/INVENTED/REPORTS/20270102-R062A_SINGLE_INVENTED_6202_d1599_d1716_20270102_210131466.zip, 529 KB. Open it, and in it the page that ends in .html.
-Started 2027-01-02 20:53:59.100; ended 2027-01-02 21:01:31.849; elapsed 000 00:07:32.749.
+Memory in MB, looked at between the pieces of work (CHECK_MEMORY in PCF_LISTS.ini):
+  this program, process 13431: 51 at first, 368 at the last, 368 at the most; 409 looks.
+  a worker, process 13433: 92 at first, 137 at the last, 137 at the most; 203 looks.
+  a worker, process 13434: 94 at first, 136 at the last, 137 at the most; 203 looks.
+  A high figure alone is no fault; one that goes on growing from draw to draw may be. Tell Claude.
+REPORT: /tmp/tmpyb7xfsy6/whole_DEV experiments/R_062_PCF/R062A/INVENTED/REPORTS/20270102-R062A_SINGLE_INVENTED_6202_d1599_d1716_20270102_220450382.zip, 547 KB. Open it, and in it the page that ends in .html.
+Started 2027-01-02 21:56:47.976; ended 2027-01-02 22:04:50.836; elapsed 000 00:08:02.860.
 PCF_A - END
 exit code 0
 
-> PCF_A.bat REPORT R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_205359306.sqlite
-PCF_A - START - probabilistic capture fields, the single prediction, REPORT R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_205359306.sqlite. Started 2027-01-02 21:01:32.767.
-The DEV tree at /tmp/tmpmpzliiok/whole_DEV. Nothing is written in it.
-OZLOTTO: /tmp/tmpmpzliiok/whole_DEV experiments/R_062_PCF/R062A/INVENTED/R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_205359306.sqlite, INVENTED draws, the five seeds.
+> PCF_A.bat REPORT R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_215648296.sqlite
+PCF_A - START - probabilistic capture fields, the single prediction, REPORT R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_215648296.sqlite. Started 2027-01-02 22:04:51.704.
+The DEV tree at /tmp/tmpyb7xfsy6/whole_DEV. Nothing is written in it.
+OZLOTTO: /tmp/tmpyb7xfsy6/whole_DEV experiments/R_062_PCF/R062A/INVENTED/R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_215648296.sqlite, INVENTED draws, the five seeds.
 Now the report: up to a minute for each game.
-REPORT: /tmp/tmpmpzliiok/whole_DEV experiments/R_062_PCF/R062A/INVENTED/REPORTS/20270102-R062A_SINGLE_INVENTED_6202_d1716_20270102_210142306.zip, 300 KB. Open it, and in it the page that ends in .html.
-Started 2027-01-02 21:01:32.767; ended 2027-01-02 21:01:42.484; elapsed 000 00:00:09.717.
+Memory in MB, looked at between the pieces of work (CHECK_MEMORY in PCF_LISTS.ini):
+  this program, process 13722: 51 at first, 327 at the last, 327 at the most; 2 looks.
+  A high figure alone is no fault; one that goes on growing from draw to draw may be. Tell Claude.
+REPORT: /tmp/tmpyb7xfsy6/whole_DEV experiments/R_062_PCF/R062A/INVENTED/REPORTS/20270102-R062A_SINGLE_INVENTED_6202_d1716_20270102_220502961.zip, 311 KB. Open it, and in it the page that ends in .html.
+Started 2027-01-02 22:04:51.704; ended 2027-01-02 22:05:03.161; elapsed 000 00:00:11.457.
 PCF_A - END
 exit code 0
 
-> PCF_A.bat REPORT R062A_SINGLE_INVENTED_6202_POWERBALL_20270102_205359288.sqlite
-PCF_A - START - probabilistic capture fields, the single prediction, REPORT R062A_SINGLE_INVENTED_6202_POWERBALL_20270102_205359288.sqlite. Started 2027-01-02 21:01:43.115.
-The DEV tree at /tmp/tmpmpzliiok/whole_DEV. Nothing is written in it.
-POWERBALL: /tmp/tmpmpzliiok/whole_DEV experiments/R_062_PCF/R062A/INVENTED/R062A_SINGLE_INVENTED_6202_POWERBALL_20270102_205359288.sqlite, INVENTED draws, the five seeds.
+> PCF_A.bat REPORT R062A_SINGLE_INVENTED_6202_POWERBALL_20270102_215648281.sqlite
+PCF_A - START - probabilistic capture fields, the single prediction, REPORT R062A_SINGLE_INVENTED_6202_POWERBALL_20270102_215648281.sqlite. Started 2027-01-02 22:05:03.955.
+The DEV tree at /tmp/tmpyb7xfsy6/whole_DEV. Nothing is written in it.
+POWERBALL: /tmp/tmpyb7xfsy6/whole_DEV experiments/R_062_PCF/R062A/INVENTED/R062A_SINGLE_INVENTED_6202_POWERBALL_20270102_215648281.sqlite, INVENTED draws, the five seeds.
 Now the report: up to a minute for each game.
-REPORT: /tmp/tmpmpzliiok/whole_DEV experiments/R_062_PCF/R062A/INVENTED/REPORTS/20270102-R062A_SINGLE_INVENTED_6202_d1599_20270102_210155744.zip, 246 KB. Open it, and in it the page that ends in .html.
-Started 2027-01-02 21:01:43.115; ended 2027-01-02 21:01:55.957; elapsed 000 00:00:12.842.
+Memory in MB, looked at between the pieces of work (CHECK_MEMORY in PCF_LISTS.ini):
+  this program, process 13723: 51 at first, 321 at the last, 321 at the most; 2 looks.
+  A high figure alone is no fault; one that goes on growing from draw to draw may be. Tell Claude.
+REPORT: /tmp/tmpyb7xfsy6/whole_DEV experiments/R_062_PCF/R062A/INVENTED/REPORTS/20270102-R062A_SINGLE_INVENTED_6202_d1599_20270102_220518289.zip, 256 KB. Open it, and in it the page that ends in .html.
+Started 2027-01-02 22:05:03.955; ended 2027-01-02 22:05:18.521; elapsed 000 00:00:14.566.
 PCF_A - END
 exit code 0
-20270102-R062A_SINGLE_INVENTED_6202_d1599_20270102_210155744.zip: 245,945 bytes; report.html 829,038, report.txt 14,126, screen.txt 464
-20270102-R062A_SINGLE_INVENTED_6202_d1599_d1716_20270102_210131466.zip: 528,680 bytes; report.html 1,576,643, report.txt 27,147, screen.txt 54,987
-20270102-R062A_SINGLE_INVENTED_6202_d1716_20270102_210142306.zip: 300,342 bytes; report.html 816,678, report.txt 14,143, screen.txt 458
+20270102-R062A_SINGLE_INVENTED_6202_d1599_20270102_220518289.zip: 255,763 bytes; report.html 1,236,799, report.txt 15,021, screen.txt 810
+20270102-R062A_SINGLE_INVENTED_6202_d1599_d1716_20270102_220450382.zip: 547,155 bytes; report.html 2,385,600, report.txt 28,618, screen.txt 55,510
+20270102-R062A_SINGLE_INVENTED_6202_d1716_20270102_220502961.zip: 310,905 bytes; report.html 1,224,436, report.txt 15,035, screen.txt 804

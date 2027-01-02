@@ -1,9 +1,9 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 1.1, 2 January 2027, with the baseline v1.1 and the design v0.4, RATIFIED (RAT-206, e1665; RAT-207,
-e1669).** The companion of `PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single prediction; B is R-062B,
-10,000 added up. When an item is settled, it moves into the baseline with its source and stays here as one line under
-"Settled". Nothing is dropped without a word.
+**Version 1.1, 2 January 2027, with the baseline v1.2 and the design v0.4, RATIFIED (RAT-206, e1665; RAT-207, e1669;
+EVD-11, his words, RAT-209).** The companion of `PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single
+prediction; B is R-062B, 10,000 added up. When an item is settled, it moves into the baseline with its source and
+stays here as one line under "Settled". Nothing is dropped without a word.
 
 ## 1. The roadmap, and where we are
 
@@ -14,8 +14,10 @@ words:** A is built in the cloud, in four parts, each read by the reviewer. **Pa
 flight, is built and passed (joint turns 34 to 36, e1667 to e1669; RAT-207; turn 38). Part 2, one draw's work, the
 database, the workers and the command, is built (joint turn 37, e1670); he gives it a conditional pass (turn 38), and
 what he found is put right (joint turn 39, e1671). Part 3, the report with its ZIP, REPORT, the documents and the
-README, is built (joint turn 40, e1672). Parts 2 and 3 are for him to read. Part 4, the whole in the cloud with the
-counting on fair histories and the invented worlds, is next.** A goes first; B follows on its own merits.
+README, is built (joint turn 40, e1672). He passes part 2, and part 3 on conditions (turn 41); what he found is put
+right, with the recipes' IDs, the lists' described parts and the look at the memory that the owner asked for (joint
+turn 42, e1675). Part 4, the whole in the cloud with the counting on fair histories and the invented worlds, is
+next.** A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -177,9 +179,9 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
     - B's first and last ticket are held to the same seven rules as any ticket, and with one repeat they are the same;
       the small table of prizes is compared with the scoring rules; the fingerprint of the draws has the Powerballs in
       it;
-    - the last tie among the leaders goes by the order of the loops' values, the seed last, and not by recipe number,
-      which depends on the order in which lists came; the same database built whole and in steps gives the same
-      favourites;
+    - the last tie among the leaders goes by the order of the loops' values, the seed last, and not by the order in
+      which lists came (since e1675 that is the lowest ID, EVD-11); the same database built whole and in steps gives
+      the same favourites;
     - boxes that are not there get infinity where the table is made, and no real distance is ever changed by its value
       (9 can be one; done in part 1, e1667); tables from two computers are compared by what they say, without times,
       runs and machine;
@@ -399,7 +401,7 @@ R-057, AV-EDGE, the design note for S1, and the small leftovers of RAT-202.
     left out after all as a step of its own, its work going to 7b and 8 (RAT-205, e1654): T-10.
   - **D-11,** what "the same" means between two computers (2 January 2027, 21:19, RAT-208, e1674): whole numbers and
     words exactly the same; the other saved figures within a thousand-millionth. His "yes" to Claude's recommendation.
-    In the design, section 10; used at 7b.
+    In the design, section 10, with the reviewer's closer words of turn 41; used at 7b.
 - **No number without a circle** (the owner, 1 January 2027, 23:54 and 23:59, e1647): "for weighting purposes yes to A
   number never drawn counts as drawn once". Not taken: a smallest size for every circle; one added to both counts of
   every number. Now WGT-3.

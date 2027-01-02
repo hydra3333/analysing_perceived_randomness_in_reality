@@ -79,9 +79,9 @@ there: always at the centre, less and less likely towards the rim. The first sev
 ticket, called <b>TOP</b>. The
 particles then fly on until only seven numbers are left. Those are a second ticket, called <b>WORST</b>. <span
 id="ballwords"></span></p>
-<p>Where the particles start, and which way they fly, comes from earlier draws. <b>The question: do such tickets get
-more numbers right than blind
-luck? We expect not.</b></p>
+<p>Where the particles start, and which way they fly, comes from earlier draws. Only the recipes with ANY fly any way at
+all, by pure chance: the others are compared with them. <b>The question: do such tickets get more numbers right than
+blind luck? We expect not.</b></p>
 <div id="cover"></div>
 <details open><summary>The words used on this page</summary><table id="words"></table></details>
 <p class="small">A word with dots under it: point at it to see what it means. Every section begins in the same way: what
@@ -91,7 +91,7 @@ it means. You can stop there; the tables below are for looking further.</p>
 <h2 id="s1">1. Did using earlier draws help?</h2>
 <div class="say" id="say1"></div>
 <h3>How do two very simple choices do?</h3>
-<p>If simply playing the last draw again does as well as our recipes, the recipes have added nothing.</p>
+<p>If simply playing the last draw again does as well as our recipes, we have no sign that the recipes add anything.</p>
 <div id="controls"></div>
 
 <h2 id="s2">2. How do the picks behave?</h2>
@@ -114,9 +114,9 @@ class="to"></label></span><label>Show of the second choice: the best <select id=
 <div id="order"></div>
 <div class="scroll"><table id="levels"></table></div>
 <p class="small">Every figure is the average for one entry. Rows that the limits hide still count in the averages. ANY
-with LAST_DRAW uses no history, so
-its entries stand under NOT_USED, and RECENT and ALL are not made up quite alike; section 5 compares like with like.</p>
-<details><summary>What the choices mean</summary><div id="choices"></div></details>
+from the last draw uses no history: its entries stand under NOT_USED and belong to neither RECENT nor ALL. Section 5
+compares like with like.</p>
+<details><summary>What the choices mean, and how to read an ID</summary><div id="choices"></div></details>
 
 <h2 id="s4">4. Which entries did best of all?</h2>
 <div class="say" id="say4"></div>
@@ -138,6 +138,9 @@ class="to"></label></span>
 <div id="pull"></div>
 
 <h2 id="s6">6. How did one entry get its hits?</h2>
+<div class="row"><label>Show the recipe with the ID <input id="typed" type="text" inputmode="numeric" maxlength="8"
+size="9"></label><label>its <select id="itsend"><option value="0">TOP</option><option value="1">WORST</option></select>
+</label><span class="small" id="unknown"></span></div>
 <p id="recipe"></p>
 <div class="say" id="say6"></div>
 <div class="row"><label>Show <select id="scores"><option value="hits">hits</option><option
@@ -267,8 +270,13 @@ function say(id, did, found, means, tags, more) {
 }
 /* Whether a lead is more than luck commonly gives. spreads: the lead in usual spreads. */
 function aLot(spreads) {
+  if (spreads === null) return 'no difference to measure';
   const size = Math.abs(spreads);
   return `${size <= 2 ? 'no, ordinary' : size <= 3 ? 'unusual' : 'very unusual'} (${signed(spreads, 2)})`;
+}
+/* Whether a lead is more than ordinary. Where there was nothing to measure it is not. */
+function isMore(spreads) {
+  return spreads !== null && Math.abs(spreads) > 2;
 }
 /* How many entries luck gives on average, as short as it can be said. */
 function soMany(x) {
@@ -293,6 +301,13 @@ function measure(n) {
       : state.by === 'asif'
         ? 'points if the Powerball were always right'
         : `${one ? 'win' : 'wins'} in Division ${d}`;
+}
+/* What is said where the order is by wins in a division that nobody won: '' if somebody did. got: the best count. */
+function nobody(got) {
+  return state.by.startsWith('division') && !got
+    ? `<b>No entry${state.end === 'BOTH' ? '' : ` of ${state.end}`} won in Division ${state.by.slice(8)} over these ` +
+        `draws, so the order is by hits alone.</b> `
+    : '';
 }
 /* Which draws are added up, in words. */
 function which() {
@@ -367,11 +382,12 @@ function adding(recipe, end, from, to) {
   }
   return {recipe, end, its: G.recipes[recipe], hits, points, asif, more, won, draws};
 }
-/* Division wins in short: '8x4 9x2'. n: give averages over so many. */
-function divisions(won, n) {
-  const parts = [];
+/* Division wins in short: '8x4 9x2'. n: give averages over so many. least: leave out what is less on average. */
+function divisions(won, n, least = 0) {
+  const parts = [],
+    short_ = x => (x >= 0.05 ? fix(x, 1) : x >= 0.005 ? fix(x, 2) : '&lt;0.01');
   for (let d = 1; d < 10; d++)
-    if (won[d] / (n || 1) >= (n ? 0.05 : 1)) parts.push(d + 'x' + (n ? fix(won[d] / n, 1) : won[d]));
+    if (won[d] > 0 && won[d] / (n || 1) >= least) parts.push(d + 'x' + (n ? short_(won[d] / n) : won[d]));
   return parts.join(' ') || '-';
 }
 /* Every entry over the draws chosen. Only entries with a ticket at all of them may be set against each other. */
@@ -517,7 +533,7 @@ function levels() {
     `<tr class="luckrow"><td></td><td class="words">Blind ` +
     `luck</td><td></td><td></td><td>${fix(luck.hits, 2)}</td><td>${fix(luck.points, 2)}</td>` +
       (pb ? `<td>${fix(luck.asif, 1)}</td>` : '') +
-      `<td>${fix(luck.more, 2)}</td><td class="words">${divisions(luck.won, 1)}</td><td></td><td></td></tr>`
+      `<td>${fix(luck.more, 2)}</td><td class="words">${divisions(luck.won, 1, 0.05)}</td><td></td><td></td></tr>`
   );
   const walk = (its, depth, path) => {
     const loop = state.order[depth],
@@ -532,7 +548,9 @@ function levels() {
       best = ranked[0];
       groupsShown = ranked.length;
     }
-    const limit = depth === 0 ? 1e9 : depth === 1 ? state.second : state.deeper;
+    const limit = depth === 0 ? 1e9 : depth === 1 ? state.second : state.deeper,
+      level = ranked.map(g => value(g).map(x => Math.round(1e9 * x)).join()),
+      place = i => (level.filter(x => x === level[i]).length > 1 ? '=' : '') + (level.indexOf(level[i]) + 1);
     ranked.slice(0, limit).forEach((g, i) => {
       const id = path + '/' + g.key,
         open = state.open.has(id),
@@ -541,14 +559,14 @@ function levels() {
       const lead = depth === 0 && state.window === 'marked' ? G.levels[KEYS[loop] + '|' + one.its[loop]] : null;
       if (!depth && !i) best.lead = lead && lead[one.end];
       lines.push(
-        `<tr${last ? ` class="pick" tabindex="0" data-row="${one.recipe},${one.end}"` : ''}><td>${i + 1}</td><td ` +
+        `<tr${last ? ` class="pick" tabindex="0" data-row="${one.recipe},${one.end}"` : ''}><td>${place(i)}</td><td ` +
         `class="words" style="padding-left:${8 + 22 * depth}px">` +
           (last
             ? ''
             : `<button class="open" data-open="${id}" aria-expanded="${open}" ` +
               `aria-label="${open ? 'Close' : 'Open'} ` +
               `${shown(loop, one.its[loop])}">${open ? '&minus;' : '+'}</button>`) +
-          `${shown(loop, one.its[loop])}</td><td ` +
+          `${shown(loop, one.its[loop])}${last ? ` <span class="small">${G.ids[one.recipe]}</span>` : ''}</td><td ` +
           `class="words">${ENDS[one.end]}</td><td>${g.n}</td><td>${fix(g.hits, 2)}</td><td>${fix(g.points, 2)}</td>` +
           (pb ? `<td>${fix(g.asif, 1)}</td>` : '') +
           `<td>${fix(g.more, 2)}</td><td ` +
@@ -557,11 +575,14 @@ function levels() {
       );
       if (open && !last) walk(g.its, depth + 1, id);
     });
-    if (ranked.length > limit)
+    if (ranked.length > limit) {
+      const same = level.slice(limit).filter(x => x === level[limit - 1]).length;
       lines.push(
         `<tr><td></td><td class="words small" style="padding-left:${34 + 22 * depth}px" ` +
-        `colspan="10">${ranked.length - limit} more not shown</td></tr>`
+          `colspan="10">${ranked.length - limit} more not shown` +
+          `${same ? `, ${same} level with the last one` : ''}</td></tr>`
       );
+    }
   };
   const its = wanted();
   if (its.length) walk(its, 0, '');
@@ -585,7 +606,7 @@ function levels() {
     `We put together all ${w('entry', 'entries')} that share one choice, here the ${NAMES[loop].toLowerCase()}, TOP ` +
     `and WORST apart, and took their average over ${which()}. Press + to split a group by the next choice. The ` +
     `arrows change which choice comes first.`,
-    `First comes <b>${name}</b>: its ${many(best.n)} entries average ` +
+    `${nobody(got)}First comes <b>${name}</b>: its ${many(best.n)} entries average ` +
     `<b>${fix(state.by === 'apart' ? best.hits : got, digits)} ${measure()}</b>. ${w('blind luck', 'Blind luck')} ` +
     `averages ${fix(state.by === 'apart' ? luck.hits : by, digits)}.`,
     state.window === 'since'
@@ -594,8 +615,10 @@ function levels() {
         ? `Somebody has to come first. For averages of points or wins we have no measure of what is ordinary, so ` +
           `compare them with the line for blind luck.`
         : !best.lead && best.lead !== 0
-          ? 'Somebody has to come first. Whether a lead is ordinary is worked out for all the test draws together; ' +
-            'choose those to see it.'
+          ? 'Somebody has to come first. ' +
+            (state.window === 'marked'
+              ? 'These tickets hold every number equally often, so there is no lead to measure.'
+              : 'Whether a lead is ordinary is worked out for all the test draws together; choose those to see it.')
           : Math.abs(best.lead) <= 2
             ? `<b>No reason to prefer it.</b> Somebody has to come first, and ${fix(Math.abs(ahead), 2)} hits ` +
               `${ahead < 0 ? 'behind' : 'ahead of'} luck over ${to - from} draws is ${w('ordinary')}: luck alone ` +
@@ -622,7 +645,7 @@ function hundred() {
   const byLuck = one => K * byLuckAtLeast(value(one)[0], to - from),
     far = state.by === 'apart';
   $('hundred').innerHTML =
-    `<tr><th>Rank</th><th class="words">Ticket</th><th>Hits</th><th>Points</th>` +
+    `<tr><th>Rank</th><th class="words">Ticket</th><th>ID of the<br>recipe</th><th>Hits</th><th>Points</th>` +
     (pb ? '<th>Points if the Powerball<br>were always right</th>' : '') +
     `<th>${moreName()}</th><th class="words">Division wins</th><th>Entries this ${far ? 'far off' : 'good'}<br>` +
     'that luck gives</th>' +
@@ -633,7 +656,8 @@ function hundred() {
         one =>
           `<tr class="pick${isChosen(one) ? ' chosen' : ''}" tabindex="0" ` +
           `data-row="${one.recipe},${one.end}"><td>${one.rank}</td>` +
-          `<td class="words">${ENDS[one.end]}</td><td><b>${one.hits}</b></td><td><b>${one.points}</b></td>` +
+          `<td class="words">${ENDS[one.end]}</td><td>${G.ids[one.recipe]}</td><td><b>${one.hits}</b></td>` +
+          `<td><b>${one.points}</b></td>` +
           (pb ? `<td>${one.asif}</td>` : '') +
           `<td>${one.more}</td><td class="words"><b>${divisions(one.won)}</b></td><td>${soMany(byLuck(one))}</td>` +
           one.its.map((x, l) => `<td class="words">${shown(l, x)}</td>`).join('') +
@@ -680,23 +704,24 @@ function hundred() {
     `We followed all ${many(K)} ${w('entry', 'entries')} through ${which()} and put them in order of ` +
     `${far ? 'how far they are from luck, above or below' : measure()}; ${second}. This table has the first ` +
     `${many(lines.length)}.`,
-    `${level > 1 ? `${level} entries share first place. One of them` : 'First'} is a <b>${ENDS[best.end]}</b> entry ` +
-    `with ${score}. Its ${w('division', 'division wins')}: ${divisions(best.won)}. ` +
+    `${nobody(got)}${level > 1 ? `${level} entries share first place. One of them` : 'First'} is a ` +
+      `<b>${ENDS[best.end]}</b> entry with ${score}. Its ${w('division', 'division wins')}: ${divisions(best.won)}. ` +
       `${w('blind luck', 'Blind luck')} averages ${fix(average, average < 1 ? 2 : 1)} ${measure()}.`,
-    (e >= 0.5
-      ? `<b>It ${far ? 'stands out because it is the furthest' : 'looks good because it is the best'} of so many.` +
-        `</b> Among ${many(K)} entries luck alone gives, on ` +
-        `average, ${soMany(e)} ${as}.`
-      : e > 0.05
-        ? `Luck can do this. Among ${many(K)} entries it gives, on average, ${soMany(e)} ${as}: at most about one ` +
-          `history in ${Math.round(1 / e)} has such an entry.`
-        : `Luck seldom does this. Among ${many(K)} entries it gives, on average, ${soMany(e)} ${as}. Worth a closer ` +
-          `look, and no proof yet.`) +
+    (nobody(got)
+      ? 'With no win to go by, there is nothing to judge in this order. For the hits, choose "hits, then points".'
+      : e >= 0.5
+        ? `<b>It ${far ? 'stands out, but it is the furthest' : 'looks good, but it is the best'} of so many.` +
+          `</b> Among ${many(K)} entries luck alone gives, on average, ${soMany(e)} ${as}.`
+        : e > 0.05
+          ? `Luck can do this. Among ${many(K)} entries it gives, on average, ${soMany(e)} ${as}.`
+          : `Luck seldom does this. Among ${many(K)} entries it gives, on average, ${soMany(e)} ${as}. Worth a ` +
+            `closer look, and no proof yet.`) +
       (mark > 0 && to - from > 20
         ? ` An entry ${far ? `${many(mark)} or more hits away from the average` : `with ${many(mark)} or more`} ` +
-          `would be hard to explain by luck, which gives one like that at most 5 times in 100.`
+          `would be hard to explain by luck, which gives one like that at most 5 times in 100. That mark is for ` +
+          `this comparison alone: this game, this order and these draws, chosen before you looked.`
         : '') +
-      ' Each time you try another order or other draws, luck gets another chance.'
+      ' Each time you try another order or other draws, luck gets another chance, and no mark covers that.'
   );
 }
 
@@ -741,7 +766,8 @@ function chart() {
     svg += `<text x="${x(i)}" y="${H - 30}" text-anchor="${i ? (i === m ? 'end' : 'middle') : 'start'}" ` +
       `font-size="12" fill="#555555">${i ? 'draw ' + (G.first + i - 1) : 'before draw ' + G.first}</text>`;
   svg += `<text x="${L}" y="${H - 8}" font-size="12" fill="#555555">Up and down: ${points ? 'points' : 'hits'} ` +
-    `ahead of (+) or behind (-) blind luck so far. Shaded: where an entry chosen beforehand usually stays.</text>`;
+    `ahead of (+) or behind (-) blind luck so far. ` +
+    `Shaded: two usual spreads either way, for each draw by itself.</text>`;
   svg +=
     `<polygon points="${band}" fill="#0F4C81" opacity=".09"/><polyline ` +
     `points="${run.map((v, i) => x(i) + ',' + y(v)).join(' ')}" fill="none" stroke="#0F4C81" stroke-width="2" ` +
@@ -755,10 +781,28 @@ function chart() {
     up = run[m] >= 0,
     most = parts.indexOf(up ? Math.max(...parts) : Math.min(...parts));
   const words = v => (Math.round(v) === 0 ? 'level' : `${Math.abs(Math.round(v))} ${v > 0 ? 'ahead' : 'behind'}`);
-  $('recipe').innerHTML = `Showing <b>${ENDS[end]}</b> of ${its
-    .map((v, l) => shown(l, v))
-    .filter(v => v)
-    .join(', ')}. To see another, press its row in section 4.`;
+  const next = G.targets[G.targets.length - 1],
+    ticket = G.next[r][end],
+    lost = code.slice(0, m).split('.').length - 1;
+  $('typed').value = G.ids[r];
+  $('itsend').value = end;
+  $('unknown').textContent = 'Or press a row in section 4.';
+  $('recipe').innerHTML =
+    `Showing <b>${ENDS[end]}</b> of <b>${G.ids[r]}</b>: ${its
+      .map((v, l) => shown(l, v))
+      .filter(v => v)
+      .join(', ')}. ${G.words[r]} ` +
+    (ticket ? `For draw ${next} it picks <b>${ticket}</b>.` : `It has no ticket for draw ${next}.`);
+  question(r, code);
+  winsOf(code);
+  if (lost) {
+    $('chart').innerHTML = '';
+    return say(
+      'say6',
+      `This entry has no ticket for ${lost} of the ${m} test draws: a start was stopped, and the lists were then ` +
+        `changed. So it has no story over all of them, and none is drawn.`
+    );
+  }
   say(
     'say6',
     `After each draw we counted the ${points ? 'points' : 'hits'} of this one ${w('entry')} so far and took away ` +
@@ -768,7 +812,7 @@ function chart() {
     `${fix(each * m, 1)}, with ${points ? `${one.hits} hits` : `${one.points} points`} and division wins ` +
     `${divisions(one.won)}. After ${list(quarters.map(String))} draws it was ` +
     `${list(quarters.map(q => words(run[q])))}. ` +
-      `Most of the ${up ? 'gain' : 'loss'} came in draws ${G.first + (most * m) / 4} to ` +
+      `The largest ${up ? 'gain' : 'loss'} of the four quarters came in draws ${G.first + (most * m) / 4} to ` +
       `${G.first + ((most + 1) * m) / 4 - 1}.`,
     `If you chose this entry because it did well, its line had to end high: that is how you found it. The shaded ` +
     `band is fair only to an entry chosen beforehand; such a one is inside it ` +
@@ -796,8 +840,11 @@ function chart() {
     tip.style.display = 'none';
     hair.setAttribute('visibility', 'hidden');
   };
+}
+/* Section 6: the draws in which an entry won something. code: its scores. */
+function winsOf(code) {
   const won = [];
-  for (let i = 0; i < m; i++) {
+  for (let i = 0; i < G.marked; i++) {
     const c = CODE.indexOf(code[i]);
     if (c < 0) continue;
     const p = G.prize[(c >> 2) + ',' + (c & 3)];
@@ -810,13 +857,17 @@ function chart() {
         []
       )
     : '<p>None.</p>';
-  const prediction = G.last * 100000 + G.ids[r];
+}
+/* Section 8: the question that tells an entry's ticket, at the last test draw for which it has one. */
+function question(r, code) {
+  const at = [...code.slice(0, G.marked)].findLastIndex(one => one !== '.'),
+    prediction = (G.first + at) * 100000000 + G.ids[r];
   say(
     'say8',
     `Every flight is kept in a database, so any ticket can be followed from launch to capture, circle by circle.`,
-    `The question below follows the entry of section 6, as it was for draw ${G.last}: prediction ${prediction}, ` +
-    `which is the draw and then the recipe's number. Copy it and ask the ${G.shown} database. Press another row in ` +
-    `section 4, and it changes with it.`,
+    `The question below follows the entry of section 6, as it was for draw ${G.first + at}: prediction ` +
+    `${prediction}, which is the draw and then the recipe's ID. Copy it and ask the ${G.shown} database. Press ` +
+    `another row in section 4, and it changes with it.`,
     'You see how a ticket was made, and can check every step. It cannot show that a recipe works.',
     ['What we kept.', 'Try it.', 'What it tells you.']
   );
@@ -839,13 +890,14 @@ function nextDraw() {
   const split = one => (G.next[one.recipe][one.end] || '').split(' + '),
     first = split(its[0]);
   $('next').innerHTML =
-    '<tr><th>Rank in section 4</th><th class="words">Ticket</th><th class="words">Main numbers</th>' +
+    '<tr><th>Rank in section 4</th><th class="words">Ticket</th><th>ID of the<br>recipe</th><th class="words">Main ' +
+    'numbers</th>' +
     (pb ? '<th>Powerball</th>' : '') +
     '<th class="words">Recipe</th></tr>' +
     its
       .map(
         one =>
-          `<tr><td>${one.rank}</td><td class="words">${ENDS[one.end]}</td><td ` +
+          `<tr><td>${one.rank}</td><td class="words">${ENDS[one.end]}</td><td>${G.ids[one.recipe]}</td><td ` +
           `class="words">${split(one)[0] || 'none: not on the lists now'}</td>` +
           (pb ? `<td>${split(one)[1] || ''}</td>` : '') +
           `<td class="words">${one.its.map((v, l) => shown(l, v)).join(', ')}</td></tr>`
@@ -856,8 +908,8 @@ function nextDraw() {
     : 'The first one has no ticket for it: it is not on the lists now.';
   say(
     'say7',
-    `Draw ${draw} has not been drawn yet. Here is what the first 20 ${w('entry', 'entries')} of section 4 pick for ` +
-    `it, in the same order. Another order there changes this list too.`,
+    `Draw ${draw} was still to come when these tickets were made. Here is what the first 20 ` +
+    `${w('entry', 'entries')} of section 4 pick for it, in the same order. Another order there changes this list too.`,
     `${pick} These tickets were made from the draws up to ${draw - 1}, and nothing in them has been checked yet.`,
     'Having led so far is no sign of doing well next. We expect these tickets to do no better than blind luck.'
   );
@@ -867,15 +919,35 @@ function nextDraw() {
 function favourites() {
   const draw = G.targets[G.targets.length - 1],
     pb = G.game === 'POWERBALL',
-    its = wanted().filter(one => G.next[one.recipe][one.end]);
+    its = wanted().filter(one => G.next[one.recipe][one.end]),
+    gone = wanted().length - its.length;
   const ranked = {
     hits: its.slice().sort((a, b) => b.hits - a.hits || b.points - a.points),
     points: its.slice().sort((a, b) => b.points - a.points || b.hits - a.hits)
   };
   const n = Math.min(state.leaders, its.length),
     lead = {hits: ranked.hits.slice(0, n), points: ranked.points.slice(0, n)};
+  const F = G.favourites,
+    L = luckOf(F.draws),
+    spread = spreadOf(G.luck.hits) * Math.sqrt(F.draws);
+  const did = its =>
+    `<b>${its.hits} hits</b>, ${aLot((its.hits - L.hits) / spread).replace('no, ', '')}, ` +
+    `${pb ? `the Powerball ${its.extra} times, ` : ''}${its.points} points` +
+    (its.points ? ` (${divisions(its.won)})` : '');
+  const past = F.draws
+    ? `We tried such tickets on the test draws. At each of the last ${F.draws} of them we took the ${F.leaders} ` +
+      `leaders of that moment, TOP and WORST together, and played the seven main ` +
+      `numbers${pb ? ' and the Powerball' : ''} they picked most. Blind luck averages ${fix(L.hits, 1)} ` +
+      `hits${pb ? `, the Powerball ${fix(L.more, 1)} times` : ''} and ${fix(L.points, 1)} points. ` +
+      `The leaders by hits got ${did(F.hits)}; the leaders by points ${did(F.points)}. This is a look back and ` +
+      `no new test.`
+    : '';
+  const left = gone
+    ? ` ${many(gone)} ${gone === 1 ? 'entry has' : 'entries have'} no ticket for it: a value of theirs was not on ` +
+      `the lists then. ${gone === 1 ? 'It is' : 'They are'} left out here.`
+    : '';
   $('picked').innerHTML = $('pickedball').innerHTML = $('favourites').innerHTML = '';
-  if (!n) return say('say7b', 'No draws yet in this choice.');
+  if (!n) return say('say7b', `No entry shown has a ticket for draw ${draw}.${left}`, '', '', null, past);
   const picks = (one, ball) => {
     const [main, extra] = (G.next[one.recipe][one.end] || '').split(' + ');
     return ball ? [+extra] : main.split(' ').map(Number);
@@ -980,18 +1052,11 @@ function favourites() {
   $('pickedball').innerHTML = ball
     ? '<h3>The same for the Powerball</h3><div class="scroll"><table>' + ball.html + '</table></div>'
     : '';
-  const F = G.favourites,
-    L = luckOf(F.draws),
-    spread = spreadOf(G.luck.hits) * Math.sqrt(F.draws);
-  const did = its =>
-    `<b>${its.hits} hits</b>, ${aLot((its.hits - L.hits) / spread).replace('no, ', '')}, ` +
-    `${pb ? `the Powerball ${its.extra} times, ` : ''}${its.points} points` +
-    (its.points ? ` (${divisions(its.won)})` : '');
   say(
     'say7b',
     `We took the ${n} ${w('entry', 'entries')} that lead by hits over ${which()}, and the ${n} that lead by points, ` +
     `and counted how many of them pick each number for draw ${draw}. The seven numbers they pick ` +
-    `most${pb ? ', and the Powerball they pick most,' : ''} make a ticket of their own.`,
+    `most${pb ? ', and the Powerball they pick most,' : ''} make a ticket of their own.${left}`,
     `The best on hits most often pick ${told(main.lines, 'hits')}. The best on points: ` +
     `${told(main.lines, 'points')}. ${w('blind luck', 'Blind tickets')} would give every number about ` +
     `${fix(n * main.each, 0)}.` +
@@ -1002,14 +1067,7 @@ function favourites() {
     `<b>It shows what the leaders have in common, not what is likely to come.</b> Many of them are near relatives, ` +
     `alike in all but one choice or the seed, so they like the same numbers.`,
     null,
-    F.draws
-      ? `We tried such tickets on the test draws. At each of the last ${F.draws} of them we took the ${F.leaders} ` +
-        `leaders of that moment, TOP and WORST together, and played the seven main ` +
-        `numbers${pb ? ' and the Powerball' : ''} they picked most. Blind luck averages ${fix(L.hits, 1)} ` +
-        `hits${pb ? `, the Powerball ${fix(L.more, 1)} times` : ''} and ${fix(L.points, 1)} points. ` +
-          `The leaders by hits got ${did(F.hits)}; the leaders by points ${did(F.points)}. This is a look back and ` +
-          `no new test.`
-      : ''
+    past
   );
 }
 
@@ -1017,7 +1075,7 @@ function favourites() {
 /* Everything that does not change with the choices: the top, sections 1, 2 and 5, the words. */
 function still() {
   const m = G.marked,
-    [here, due, hits, ahead, threes, other, gap] = G.named,
+    [here, due, hits, ahead, threes, threesDue, other, gap] = G.named,
     L = luckOf(m),
     pb = G.game === 'POWERBALL';
   const recipes = G.recipes.length - 2,
@@ -1027,6 +1085,7 @@ function still() {
   const first = G.prizes.find(p => p[2] === 1)[3];
   TIPS = {
     hit: 'One main number right.',
+    ID: 'Eight figures that say the settings of a recipe. The same ID is the same recipe in every database, for ever.',
     entry: "One recipe's TOP tickets, or its WORST tickets, followed through all the test draws.",
     recipe: 'One full set of choices: starting numbers, history, vector, circle, radius share and seed.',
     seed: 'Which random numbers decide the catches. The same seed always gives the same tickets.',
@@ -1055,6 +1114,12 @@ function still() {
             : `We use ${seeds}, fixed and public.`)
     ],
     [
+      'ID',
+      `Every recipe has a number of its own, eight figures long, which say its settings: section 3 tells how to read ` +
+      `it. It is the same in both games and in every database, and never changes. If something here catches your ` +
+      `eye, ask the database for it: WHERE recipe = its ID.`
+    ],
+    [
       'Entry',
       `One recipe's TOP tickets, or its WORST tickets, followed through all the test draws: ${many(2 * recipes)} ` +
       `entries.`
@@ -1074,7 +1139,7 @@ function still() {
       `Luck pushes results up and down. One entry is commonly within about ${Math.round(spread)} hits of that ` +
       `average; this distance is one <b>usual spread</b>. Averages and differences have spreads of their own. ` +
         'Up to 2 spreads we call ordinary, beyond 2 unusual, beyond 3 very unusual; the figure in brackets counts ' +
-        'them. Among many results side by side, one or two unusual ones are to be expected.'
+        'them. They are guides and no tests: among many results side by side some pass them by luck.'
     ]
   ]
     .map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`)
@@ -1083,29 +1148,37 @@ function still() {
     ? 'One more particle picks the Powerball in the same way, on a board of its own.'
     : '';
   $('cover').innerHTML =
-    `<p><b>${G.shown}:</b> ${m} test draws, ${G.first} to ${G.last}. Draw ${G.targets[G.targets.length - 1]} has ` +
-    `not been drawn yet.</p>` +
+    `<p><b>${G.shown}:</b> ${m} test draws, ${G.first} to ${G.last}. Draw ` +
+    `${G.targets[G.targets.length - 1]} was still to come when its tickets were made.</p>` +
     G.cover.map(one => `<p>${one}</p>`).join('');
 
-  const calm = Math.abs(ahead) <= 2 && Math.abs(gap) <= 2;
+  const matched = threes === threesDue,
+    calm = !isMore(ahead) && (!matched || !isMore(gap));
+  const plain = x => (x === null ? aLot(x) : `${w('ordinary')} (${signed(x, 2)})`);
   say(
     'say1',
-    `Before looking at any result we chose one figure to judge by: the average ${w('hit', 'hits')} of TOP over ` +
-    `${many(due)} of the ${w('recipe', 'recipes')}, those with weighted circles and a direction taken from earlier ` +
-    `draws.`,
+    (G.fresh
+      ? 'For the five agreed seeds we chose one figure to judge by before looking at any result. Here it is for one ' +
+        `fresh seed: for looking, and not that figure. It is the average ${w('hit', 'hits')} of TOP over `
+      : `Before looking at any result we chose one figure to judge by: the average ${w('hit', 'hits')} of TOP over `) +
+      `${many(due)} of the ${w('recipe', 'recipes')}, those with weighted circles and a direction taken from earlier ` +
+      `draws.`,
     !here
       ? '<b>None of them is there.</b>'
       : (here < due ? `<b>Incomplete: only ${many(here)} of them are there.</b> ` : '') +
           `Over ${m} draws they average <b>${fix(hits, 2)} hits</b>. ${w('blind luck', 'Blind luck')} averages ` +
-          `${fix(L.hits, 1)}.` +
-          (threes ? ` The same recipes with a random direction (ANY) average ${fix(other, 2)}.` : ''),
+          `${fix(L.hits, 1)}. ` +
+          (matched
+            ? `The same recipes with a random direction (ANY) average ${fix(other, 2)}.`
+            : `Their match with random directions (ANY) is not whole, so it is not given here: it needs ` +
+              `${threesDue} threes of recipes, and ${threes} are there. Section 5 has the pairs there are.`),
     !here
       ? ''
       : calm
-        ? `<b>No sign that earlier draws help.</b> The gap to luck is ${w('ordinary')} ` +
-          `(${signed(ahead, 2)})${threes ? `, and so is the gap to the random directions (${signed(gap, 2)})` : ''}.`
+        ? `<b>No sign that earlier draws help.</b> The gap to luck: ${plain(ahead)}.` +
+          (matched ? ` The gap to the random directions: ${plain(gap)}.` : '')
         : `The gap to luck: ${aLot(ahead).replace('no, ', '')}. ` +
-          `${threes ? `The gap to the random directions: ${aLot(gap).replace('no, ', '')}.` : ''} An unusual gap is ` +
+          `${matched ? `The gap to the random directions: ${aLot(gap).replace('no, ', '')}.` : ''} An unusual gap is ` +
           `worth a closer look, and no proof.`
   );
   const simple = {
@@ -1136,7 +1209,7 @@ function still() {
       fix(L.points, 1),
       ...(pb ? [fix(L.asif, 1)] : []),
       fix(L.more, 1),
-      divisions(L.won, 1)
+      divisions(L.won, 1, 0.05)
     ]
   });
   $('controls').innerHTML = table(
@@ -1217,7 +1290,7 @@ function still() {
     board = one => (one[0] === 'MAIN' ? 'Main numbers' : 'Powerball');
   const eg = G.bins.find(one => one[0] === 'MAIN' && one[1] === 'TOP' && one[2] === 4),
     told = G.bins.filter(one => one[7] !== null),
-    odd = told.filter(one => Math.abs(one[7]) > 2).length;
+    odd = told.filter(one => isMore(one[7])).length;
   say(
     'say2b',
     'When a particle passes through a circle that is still free, the program works out its chance of being caught, ' +
@@ -1227,7 +1300,7 @@ function still() {
       `An example: main numbers, finding TOP, chances from 40% to 50%. There were ${many(eg[3])} tries. By their ` +
       `chances ${many(Math.round(eg[5]))} should be caught, and <b>${many(eg[4])}</b> were.`,
     `${odd <= 0.1 * told.length ? '<b>Yes, they do.</b>' : '<b>Look closer.</b>'} In ${told.length - odd} of ` +
-    `${told.length} such groups the gap is ${w('ordinary')}${odd ? '; one in 20 or so stands out by luck' : ''}. ` +
+    `${told.length} such groups the gap is ${w('ordinary')}, and in ${odd} it is more. ` +
     `This checks our program. It says nothing about the lottery.`
   );
   $('bins').innerHTML = table(
@@ -1293,14 +1366,14 @@ function still() {
       'Numbers the<br>two share'
     ],
     p = G.pairs[0],
-    odds = G.pairs.filter(one => Math.abs(one[6]) > 2).length;
+    odds = G.pairs.filter(one => isMore(one[6])).length;
   say(
     'say5',
     `We set ${w('entry', 'entries')} side by side in pairs. The two of a pair have the same recipe but for one ` +
     `thing. So only that one thing, and luck, can make them differ. This is the fair way to ask whether a choice ` +
     `matters.`,
     !p
-      ? 'There are no such pairs: every list has one value alone.'
+      ? 'There are no matching pairs for these comparisons.'
       : `The first row: ${p[0]} against ${p[1]}, ${p[2]}. Over ${many(p[3])} pairs the first average ` +
         `<b>${fix(p[4], 2)}</b> hits in ${m} draws and the second <b>${fix(p[5], 2)}</b>, so ` +
         `${fix(Math.abs(p[4] - p[5]), 2)} ${p[4] < p[5] ? 'fewer' : 'more'}. The two tickets share ${fix(p[7], 2)} ` +
@@ -1308,9 +1381,10 @@ function still() {
     !p
       ? ''
       : odds
-        ? `${odds} of the ${G.pairs.length} differences ${odds === 1 ? 'is' : 'are'} unusual. Among so many, one or ` +
-          `so is to be expected by luck; more would be worth a closer look.`
-        : `All ${G.pairs.length} differences are ${w('ordinary')}. <b>None of these changes clearly helps.</b>`
+        ? `${odds} of the ${G.pairs.length} differences ${odds === 1 ? 'is' : 'are'} more than ordinary. That is ` +
+          `worth a look, and no proof: nobody has worked out how many of so many would be, by luck alone.`
+        : `None of the ${G.pairs.length} differences is more than ${w('ordinary')}. <b>None of these changes ` +
+          `clearly helps.</b>`
   );
   $('pairs').innerHTML = p
     ? table(
@@ -1330,6 +1404,10 @@ function still() {
       ) +
       '<p class="small">&dagger; You had a hunch that the opposite direction may do better, and wrote it down on 2 ' +
       'January 2027, before any real result.</p>'
+    : '';
+  $('pairs').innerHTML += p
+    ? '<p class="small">Only recipes that have a partner are in a row. ANY from the last draw uses no history: it ' +
+      'is the partner for both histories of LAST_DRAW, and has none among the other starting numbers.</p>'
     : '';
   const q = G.pull[0];
   say(
@@ -1363,6 +1441,39 @@ function still() {
     ([name, what, its]) =>
       `<p><b>${name}</b>: ${what}.</p><ul>` + its.map(([a, c]) => `<li><b>${a}</b>: ${c}.</li>`).join('') + '</ul>'
   ).join('');
+  $('choices').innerHTML += figuresTold();
+}
+/* How an ID is read, figure by figure. */
+function figuresTold() {
+  const places = ['1st', '2nd', '3rd', '4th'],
+    lines = ALL.figures.map((its, i) => [
+      places[i],
+      NAMES[i],
+      its
+        .slice()
+        .sort((a, b) => a[1] - b[1])
+        .map(([value, figure]) => `<b>${figure}</b> ${value}`)
+        .join(', ')
+    ]);
+  lines.push(['5th to 7th', NAMES[4], 'in %, <b>001</b> to <b>100</b>']);
+  lines.push(['8th', NAMES[5], '<b>1</b> to <b>5</b> the agreed ones, <b>9</b> a fresh one, of that database alone']);
+  return (
+    "<p><b>A recipe's ID</b> says its settings, a figure for each:</p>" +
+    table(['Figure', 'Setting', 'What it says'], lines, [0, 1, 2]) +
+    '<p>So 11140601 is LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 60%, seed 1. 90000001 is ' +
+    'the last draw again, and 90000002 the numbers drawn most and least.</p>'
+  );
+}
+/* Show the recipe whose ID he typed, its TOP or its WORST. */
+function typed() {
+  const place = G.ids.indexOf(+$('typed').value);
+  if (place < 0) {
+    $('unknown').textContent = `${$('typed').value} is not in this database. An ID has eight figures: see section 3.`;
+    return;
+  }
+  state.chosen = [place, +$('itsend').value];
+  chart();
+  hundred();
 }
 /* The buttons that change the order of the choices. They are left alone while the order is the same: a button that is
    made anew just as it is pressed would not answer. */
@@ -1511,6 +1622,8 @@ $('best').onchange = e => {
   state.best = +e.target.value;
   hundred();
 };
+$('typed').onchange = typed;
+$('itsend').onchange = typed;
 $('scores').onchange = e => {
   state.score = e.target.value;
   chart();

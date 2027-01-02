@@ -107,6 +107,7 @@ erDiagram
         INTEGER rcp_way_id FK
         INTEGER rcp_fld_id FK
         INTEGER rcp_sed_id FK
+        TEXT rcp_words
     }
 ```
 
@@ -153,6 +154,7 @@ erDiagram
         INTEGER rcp_way_id FK
         INTEGER rcp_fld_id FK
         INTEGER rcp_sed_id FK
+        TEXT rcp_words
     }
     prediction {
         INTEGER prd_id PK
@@ -376,7 +378,7 @@ The one row: what this database is. A command that is given the other experiment
 | `exp_id` | TEXT |  | R062A, one prediction for each recipe and draw; or R062B, a forecast added up from many repeats |
 | `exp_game` | TEXT |  | POWERBALL or OZLOTTO |
 | `exp_kind` | TEXT |  | REAL, the drawn history; or INVENTED, a fair history made up, which is pure chance |
-| `exp_seeds` | TEXT |  | FIVE, the five agreed seeds; or FRESH, one that nobody could know beforehand, kept in files of its own |
+| `exp_seeds` | TEXT |  | FIVE, the five agreed seeds; or FRESH, one that nobody could know beforehand, kept in files of its own. The IDs of its recipes end in 9, and are those of this file alone: another FRESH file has another seed |
 | `exp_repeats` | INTEGER |  | how many simulated predicted draws lie behind one prediction: 1 in A, 10,000 in B |
 | `exp_keeps_flights` | INTEGER |  | 1 if every flight is kept (A); 0 if none is (B), and then the tables of flights are empty on purpose |
 | `exp_first_marked` | INTEGER |  | the first of the marked 200 draws, the test draws |
@@ -470,45 +472,45 @@ One seed: one of the five agreed pulses of the NIST Randomness Beacon; in a FRES
 
 | Column | Type | Key | What it means |
 | :-- | :-- | :-- | :-- |
-| `sed_id` | INTEGER | PK | 1 to 5, each pulse's own agreed number, whichever of them the lists ask for first |
+| `sed_id` | INTEGER | PK | 1 to 5, each pulse's own agreed number; 9 for a fresh one |
 | `sed_pulse_time` | TEXT |  | when the pulse was given out, or the fresh seed made |
 | `sed_pulse` | TEXT |  | its value, 512 bits |
 
 ### way
 
-A way of launching: start, history and vector; 23 of them.
+A way of launching: start, history and vector; 23 of them with the lists as delivered.
 
 | Column | Type | Key | What it means |
 | :-- | :-- | :-- | :-- |
-| `way_id` | INTEGER | PK | its number: in the order of the loops; one that a longer list brings in later gets the next |
+| `way_id` | INTEGER | PK | its number, the first three figures of its recipes' IDs: the start (1 LAST_DRAW, 2 MOST_DRAWN, 3 LEAST_DRAWN), the history (0 NOT_USED, 1 RECENT, 2 ALL) and the vector (1 EXIT_PLACE_AVERAGE, 2 EXIT_PLACE_AVERAGE_REVERSED, 3 SAME_NUMBER_AVERAGE, 4 ANY) |
 | `way_starting_numbers_type` | TEXT |  | LAST_DRAW, MOST_DRAWN or LEAST_DRAWN |
 | `way_prior_history_length_considered` | TEXT |  | RECENT or ALL; NOT_USED for ANY from LAST_DRAW, which looks at no history |
 | `way_initial_vector_type` | TEXT |  | EXIT_PLACE_AVERAGE, EXIT_PLACE_AVERAGE_REVERSED, SAME_NUMBER_AVERAGE or ANY |
 
 ### field
 
-A kind of circle: CIRCLE and RADIUS_SHARE; 12 of them.
+A kind of circle: CIRCLE and RADIUS_SHARE; 12 of them with the lists as delivered.
 
 | Column | Type | Key | What it means |
 | :-- | :-- | :-- | :-- |
-| `fld_id` | INTEGER | PK | its number: as in way |
+| `fld_id` | INTEGER | PK | its number, the next four figures: the circle (1 small_radius_unweighted, 2 small_radius_weighted, 3 large_radius_unweighted, 4 large_radius_weighted) and the share in %, 001 to 100 |
 | `fld_circle` | TEXT |  | small_radius_unweighted, small_radius_weighted, large_radius_unweighted or large_radius_weighted |
 | `fld_size` | REAL |  | the whole circle's radius in boxes: 0.5 small, half the square root of 2 large |
 | `fld_weighted` | INTEGER |  | 1 if each number's radius is multiplied by its weight |
-| `fld_share` | REAL |  | the share of the circle used: 0.2, 0.6 or 1 |
+| `fld_share` | REAL |  | the share of the circle used, any whole percentage: as delivered 0.2, 0.6 and 1 |
 
 ### recipe
 
-Who makes a prediction: one combination of the loops, or something beside them. Its number never changes, and one
-added later gets the next number.
+Who makes a prediction: one combination of the loops, or something beside them.
 
 | Column | Type | Key | What it means |
 | :-- | :-- | :-- | :-- |
-| `rcp_id` | INTEGER | PK | its number |
+| `rcp_id` | INTEGER | PK | its ID, eight figures that never change: the way's three, the circle's four and the seed's. 11140601 is LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 60%, seed 1. The last figure is 0 for FIVE_SEEDS. 90000001 is LAST and 90000002 FREQUENCY |
 | `rcp_kind` | TEXT |  | COMBINATION, one of each loop; FIVE_SEEDS, B's five seeds added up; LAST, the control that plays the last draw again; FREQUENCY, the control that plays the most drawn so far (TOP) and the least drawn (WORST) |
 | `rcp_way_id` | INTEGER, may be empty | FK to way | the way of launching; empty for a control |
 | `rcp_fld_id` | INTEGER, may be empty | FK to field | the kind of circle; empty for a control |
 | `rcp_sed_id` | INTEGER, may be empty | FK to seed | the seed, for a COMBINATION alone |
+| `rcp_words` | TEXT |  | what it is in plain English, a sentence for each setting |
 
 ### target
 
@@ -553,7 +555,7 @@ none.
 
 | Column | Type | Key | What it means |
 | :-- | :-- | :-- | :-- |
-| `lcs_id` | INTEGER | PK | the draw x 100,000 + the way x 1,000 + the seed under ANY, or 0 |
+| `lcs_id` | INTEGER | PK | the draw x 100,000 + the way x 10 + the seed under ANY, or 0 |
 | `lcs_tgt_number` | INTEGER | FK to target | the target |
 | `lcs_way_id` | INTEGER | FK to way | the way of launching |
 | `lcs_sed_id` | INTEGER, may be empty | FK to seed | the seed that gave the directions, under ANY; else empty, as they come from earlier draws |
@@ -608,9 +610,9 @@ One recipe's prediction of one target.
 
 | Column | Type | Key | What it means |
 | :-- | :-- | :-- | :-- |
-| `prd_id` | INTEGER | PK | the draw x 100,000 + the recipe |
+| `prd_id` | INTEGER | PK | the draw, and then the recipe's ID: 159711140601 |
 | `prd_tgt_number` | INTEGER | FK to target | the target |
-| `prd_rcp_id` | INTEGER | FK to recipe | the recipe |
+| `prd_rcp_id` | INTEGER | FK to recipe | the recipe's ID |
 | `prd_mad_id` | INTEGER | FK to made | when and by which run it was made |
 | `prd_lcs_id` | INTEGER, may be empty | FK to launch_set | the set of launches; empty for a control, and for B's five seeds added up |
 
@@ -729,7 +731,7 @@ A recipe by its names, as he put the loops.
 
 | Column | What it means |
 | :-- | :-- |
-| `recipe` | its number |
+| `recipe` | its ID, which never changes: see the table recipe |
 | `kind` | COMBINATION, FIVE_SEEDS (B), or the control's name |
 | `starting_numbers` | STARTING_NUMBERS_TYPE |
 | `history` | PRIOR_HISTORY_LENGTH_CONSIDERED |
@@ -737,6 +739,7 @@ A recipe by its names, as he put the loops.
 | `circle` | CIRCLE |
 | `share` | RADIUS_SHARE, in % |
 | `seed` | the seed; empty for a control, and for B's five added up |
+| `words` | the same in plain English, a sentence for each setting |
 
 ### v_ticket
 
@@ -749,7 +752,7 @@ A ticket with its recipe's names, when it was made, and its score.
 | `prediction` | the prediction's number: give it to v_start, v_flight and v_met |
 | `result_then` | NOT THERE YET if the results database that it was made from ended before this draw; else ALREADY THERE. It says what that database held, not whether the draw had been drawn |
 | `made_at` | when it was made, by this PC's clock |
-| `recipe` | the recipe's number |
+| `recipe` | the recipe's ID |
 | `kind` | as in v_recipe |
 | `starting_numbers` | as in v_recipe |
 | `history` | as in v_recipe |
@@ -782,7 +785,7 @@ A recipe's TOP or WORST over the 200 test draws, an entry: what the rankings are
 
 | Column | What it means |
 | :-- | :-- |
-| `recipe` | the recipe's number |
+| `recipe` | the recipe's ID |
 | `kind` | as in v_recipe |
 | `starting_numbers` | as in v_recipe |
 | `history` | as in v_recipe |
@@ -834,6 +837,8 @@ How each particle of a prediction sets out, and from what.
 | Column | What it means |
 | :-- | :-- |
 | `prediction` | the prediction |
+| `target` | its draw |
+| `recipe` | its recipe's ID |
 | `barrel` | MAIN or POWERBALL |
 | `particle` | its place in the launch order |
 | `start_number` | the number whose box it starts from |
@@ -887,6 +892,8 @@ A flight: who flew, from where, how far, and who caught it.
 | Column | What it means |
 | :-- | :-- |
 | `prediction` | the prediction |
+| `target` | its draw |
+| `recipe` | its recipe's ID |
 | `barrel` | MAIN or POWERBALL |
 | `order_of_capture` | 1 to 7 made TOP; the later ones went on for WORST |
 | `end` | TOP or WORST, accordingly |
@@ -905,6 +912,8 @@ order_of_capture, launch, millionths, tie_rank, box_row, box_col.
 | Column | What it means |
 | :-- | :-- |
 | `prediction` | the prediction |
+| `target` | its draw |
+| `recipe` | its recipe's ID |
 | `barrel` | MAIN or POWERBALL |
 | `order_of_capture` | the flight |
 | `launch` | the launch |

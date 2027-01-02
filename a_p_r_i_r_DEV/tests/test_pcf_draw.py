@@ -9,7 +9,7 @@ import pcf_fixtures
 import pcf_draw
 import pcf_path
 import pcf_rules as rules
-from pcf_draw import COMBINATION, FREQUENCY, LAST, PER_DRAW, Recipe, Shared
+from pcf_draw import COMBINATION, CONTROLS, FREQUENCY, LAST, PER_DRAW, PER_TARGET, Recipe, Shared
 from pcf_fixtures import needs_flight
 from research import work_pool
 
@@ -22,10 +22,9 @@ TICKETS = {'PCF-1': '5edee67990dc54e31867ad9b1813e5b39b6704367f26fd08cdcda8648b9
 
 
 def recipes_of(ways, fields, seeds) -> dict:
-    """{number: Recipe}: every combination, its parts numbered by their place in WAYS and FIELDS, and the controls as 9001 and 9002."""
-    found = [Recipe(COMBINATION, way, WAYS.index(way) + 1, field, FIELDS.index(field) + 1, seed)
-             for way in ways for field in fields for seed in seeds]
-    return dict(enumerate(found, 1)) | {9001: Recipe(LAST), 9002: Recipe(FREQUENCY)}
+    """{its ID: Recipe}: every combination, and the two controls."""
+    found = [Recipe(COMBINATION, way, field, seed) for way in ways for field in fields for seed in seeds]
+    return {one.id: one for one in (*found, Recipe(LAST), Recipe(FREQUENCY))}
 
 
 def worked(game: str, history: dict, target: int, recipes: dict, fresh: bool = True, paths=(), sets=(), missing=None) -> dict:
@@ -46,7 +45,7 @@ SOME = recipes_of(WAYS[::4], FIELDS[1::5], (1, 4))
 
 def tickets(rows: dict) -> dict:
     """{(recipe, end): (numbers, Powerball)}."""
-    return {(prediction % PER_DRAW, end): (seven, ball) for prediction, end, seven, ball in rows['ticket']}
+    return {(prediction % PER_TARGET, end): (seven, ball) for prediction, end, seven, ball in rows['ticket']}
 
 
 @needs_flight
@@ -84,10 +83,11 @@ class TheDrawItself(unittest.TestCase):
 class TheRows(unittest.TestCase):
 
     def test_a_recipe_gives_the_same_alone_and_beside_any_others(self):
-        alone = {number: SOME[number] for number in (5,)}
+        one_id = list(SOME)[4]
+        alone = {one_id: SOME[one_id]}
         its, kept = worked(rules.POWERBALL, pcf_fixtures.draws(rules.POWERBALL, 6310), 1500, alone), a_draw(rules.POWERBALL, 1500)
-        self.assertEqual(tickets(its), {name: one for name, one in tickets(kept).items() if name[0] == 5})
-        self.assertEqual(its['flight'], [one for one in kept['flight'] if one[0] % PER_DRAW == 5])
+        self.assertEqual(tickets(its), {name: one for name, one in tickets(kept).items() if name[0] == one_id})
+        self.assertEqual(its['flight'], [one for one in kept['flight'] if one[0] % PER_TARGET == one_id])
 
     def test_circles_added_to_an_old_draw_leave_what_is_there_and_bring_only_what_is_new(self):
         game, target = rules.OZLOTTO, 1620
@@ -111,9 +111,9 @@ class TheRows(unittest.TestCase):
     def test_top_is_what_was_caught_first_and_worst_what_was_left(self):
         for game, target, mains in ((rules.POWERBALL, 1500, 35), (rules.OZLOTTO, 1620, 47)):
             rows = a_draw(game, target)
-            for recipe in (1, 7, 12):
-                caught = [one[7] for one in rows['flight'] if one[:2] == (target * PER_DRAW + recipe, 1)]
-                balls = [one[7] for one in rows['flight'] if one[:2] == (target * PER_DRAW + recipe, 2)]
+            for recipe in list(SOME)[:12:5]:
+                caught = [one[7] for one in rows['flight'] if one[:2] == (target * PER_TARGET + recipe, 1)]
+                balls = [one[7] for one in rows['flight'] if one[:2] == (target * PER_TARGET + recipe, 2)]
                 self.assertEqual((len(caught), len(balls)), (mains - 7, 19 if game == rules.POWERBALL else 0))
                 top, worst = (tickets(rows)[recipe, end] for end in ('TOP', 'WORST'))
                 self.assertEqual(top, (' '.join(map(str, sorted(caught[:7]))), balls[0] if balls else None))
@@ -123,7 +123,7 @@ class TheRows(unittest.TestCase):
     def test_the_controls_are_the_last_draw_again_and_the_most_and_least_drawn_so_far(self):
         draws = [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13, 14], [1, 2, 3, 15, 16, 17, 18], [30, 1, 19, 20, 21, 2, 22]]
         history = {rules.MAIN: [[one - 1 for one in draw] for draw in draws], rules.POWERBALL_BARREL: [[4], [8], [4], [11]]}
-        its = worked(rules.POWERBALL, history, FIRST[rules.POWERBALL] + 4, {9001: Recipe(LAST), 9002: Recipe(FREQUENCY)})
+        its = worked(rules.POWERBALL, history, FIRST[rules.POWERBALL] + 4, {one.id: one for one in (Recipe(LAST), Recipe(FREQUENCY))})
         ranks = rules.tie_ranks(rules.POWERBALL, rules.BOARDS[rules.POWERBALL][0], FIRST[rules.POWERBALL] + 4)
         balls = rules.tie_ranks(rules.POWERBALL, rules.BOARDS[rules.POWERBALL][1], FIRST[rules.POWERBALL] + 4)
         once = sorted((one for one in range(4, 23)), key=lambda one: ranks[one - 1])
@@ -131,9 +131,9 @@ class TheRows(unittest.TestCase):
         never = sorted((one for one in range(23, 36) if one != 30), key=lambda one: ranks[one - 1])
         last_ball = max((one for one in range(1, 21) if one not in (5, 9, 12)), key=lambda one: balls[one - 1])
         self.assertEqual(tickets(its), {
-            (9001, 'TOP'): ('1 2 19 20 21 22 30', 12),
-            (9002, 'TOP'): (' '.join(map(str, sorted([1, 2, 3] + once[:4]))), 5),
-            (9002, 'WORST'): (' '.join(map(str, sorted(never[-7:]))), last_ball)})
+            (90000001, 'TOP'): ('1 2 19 20 21 22 30', 12),
+            (90000002, 'TOP'): (' '.join(map(str, sorted([1, 2, 3] + once[:4]))), 5),
+            (90000002, 'WORST'): (' '.join(map(str, sorted(never[-7:]))), last_ball)})
         self.assertEqual([one[3] for one in its['prediction']], [None, None])
         self.assertEqual((its['flight'], its['launch_set'], len(its['number_before'])), ([], [], 55))
 
@@ -147,7 +147,7 @@ class TheRows(unittest.TestCase):
             boxes.setdefault(box[0], []).append(box)
         for prediction, board, order, launch, millionths, row, col, number in rows['flight']:
             if board == 1:
-                recipe = SOME[prediction % PER_DRAW]
+                recipe = SOME[prediction % PER_TARGET]
                 path, radii = path_of[target * PER_DRAW + pcf_draw.launch_name(recipe), 1, (order - 1) % 7 + 1], known.radii(recipe.field)
                 its = [box for box in sorted(boxes[path], key=lambda box: box[1:6]) if pcf_path.meets(box[7], radii[box[6] - 1])]
                 end = [box[1:3] + box[4:7] for box in its].index((launch, millionths, row, col, number))     # it is there, and is met
@@ -168,8 +168,12 @@ class TheVersionOfTheRules(unittest.TestCase):
     def test_the_tickets_of_an_invented_history_are_those_of_this_version(self):
         said = hashlib.sha256()
         for game, target in ((rules.POWERBALL, 1160), (rules.POWERBALL, 1598), (rules.OZLOTTO, 1515), (rules.OZLOTTO, 1715)):
-            rows = worked(game, pcf_fixtures.draws(game, 6313), target, recipes_of(WAYS, FIELDS, (1, 5)))
-            said.update(repr((game, target, sorted(tickets(rows).items()))).encode('ascii'))
+            recipes = recipes_of(WAYS, FIELDS, (1, 5))
+            rows = worked(game, pcf_fixtures.draws(game, 6313), target, recipes)
+            # the fingerprint was taken when recipes were numbered from 1 in the order of the loops, and the controls 9001 and 9002
+            number = {its_id: place for place, its_id in enumerate(recipes, 1)} | dict(zip(CONTROLS.values(), (9001, 9002)))
+            its = sorted(((number[its_id], end), ticket) for (its_id, end), ticket in tickets(rows).items())
+            said.update(repr((game, target, its)).encode('ascii'))
         self.assertEqual(said.hexdigest(), TICKETS.get(rules.RULES),
                          'the forecasts are not those of this version of the rules: if that is meant, raise RULES and add its line')
 

@@ -14,6 +14,8 @@ import pcf_fixtures
 import av_games
 import pcf_database
 import pcf_flight
+import pcf_memory
+import pcf_report
 import pcf_rules as rules
 import pcf_run
 import pcf_source
@@ -105,8 +107,10 @@ class TheCommand(TreeCase):
         self.assertRegex(report, r'^\d{8}-R062A_SINGLE_INVENTED_6320_d1599_d1716_\d{8}_\d{9}\.zip$')
         self.assertIn(f'{report}, ', re.search(r'(?m)^REPORT: (.*)$', said)[1])
         screen = self.in_the_report('screen.txt', 'INVENTED').replace('\r\n', '\n')
-        self.assertTrue(screen.startswith('PCF_A - START - ') and screen.endswith('Now the report: up to a minute for each game.\n'))
-        self.assertIn(screen, said)
+        ends = ('  A high figure alone is no fault; one that goes on growing from draw to draw may be. Tell Claude.\n'
+                f'{pcf_report.SCREEN_ENDS}\n')
+        self.assertTrue(screen.startswith('PCF_A - START - ') and screen.endswith(ends), screen)
+        self.assertIn(screen.removesuffix(f'{pcf_report.SCREEN_ENDS}\n'), said)
         code, said = self.start('invented', '6320')
         self.assertEqual((code, self.files('INVENTED'), self.files('INVENTED', 'REPORTS')), (0, before, [report]))
         self.assertIn('Nothing new: every prediction that the lists ask for is there', said)
@@ -121,6 +125,24 @@ class TheCommand(TreeCase):
         code, said = self.start('INVENTED', '6320')
         self.assertEqual((code, [self.told(game, 'INVENTED') for game in (PB, OZ)]), (0, its), said)
         self.assertIn('WORKERS: 2', said)
+        looks = re.findall(r'(?m)^  (this program|a worker), process (\d+): ([\d,]+) at first, ([\d,]+) at the last, ([\d,]+) at the most; '
+                           r'(\d+) looks\.$', said)
+        self.assertEqual([who for who, *_ in looks], ['this program', 'a worker', 'a worker'])      # each worker by its own number
+        self.assertEqual(len({process for _, process, *_ in looks}), 3)
+        self.assertEqual((int(looks[0][-1]), sum(int(one[-1]) for one in looks[1:])), (1 + 12 + 2, 12))
+
+    def test_the_memory_is_looked_at_only_if_he_wants_it_and_changes_nothing_that_is_made(self):
+        code, said = self.start('INVENTED', '6320')
+        self.assertRegex(said, r'  this program, process \d+: \d+ at first, \d+ at the last, \d+ at the most; 27 looks\.')  # all in one
+        its = [self.told(game, 'INVENTED') for game in (PB, OZ)]
+        text = self.in_the_report('report.txt', 'INVENTED')
+        shutil.rmtree(self.experiments)
+        self.lists.write_text(self.lists.read_text().replace('CHECK_MEMORY = TRUE', 'CHECK_MEMORY = false'))
+        with mock.patch.object(pcf_memory, 'own_memory', side_effect=AssertionError):
+            code, said = self.start('INVENTED', '6320')
+        self.assertEqual((code, [self.told(game, 'INVENTED') for game in (PB, OZ)], self.in_the_report('report.txt', 'INVENTED')),
+                         (0, its, text), said)
+        self.assertNotIn('Memory', said)
 
     def test_stopped_with_ctrl_c_it_goes_on_from_the_last_whole_draw(self):
         self.assertEqual(self.start('INVENTED', '6320')[0], 0)
@@ -176,7 +198,7 @@ class TheCommand(TreeCase):
         for name in names:
             with contextlib.closing(sqlite3.connect(self.experiments / 'R_062_PCF' / 'R062A' / name)) as base:
                 (number, _, pulse), = base.execute('SELECT * FROM seed').fetchall()
-                self.assertEqual((number, base.execute('SELECT exp_seeds FROM experiment').fetchone()), (101, ('FRESH',)))
+                self.assertEqual((number, base.execute('SELECT exp_seeds FROM experiment').fetchone()), (rules.FRESH_SEED, ('FRESH',)))
                 self.assertRegex(pulse, r'^[0-9A-F]{128}$')
                 pulses.add(pulse)
         self.assertEqual(len(pulses), 2)
@@ -304,27 +326,34 @@ class Refusals(TreeCase):
     def test_a_list_says_what_it_may_hold(self):
         kept = self.lists.read_text()
         for name, value, words in (
-                ('CIRCLE', 'small_radius', '[A] CIRCLE: "small_radius" is not a value it can have. It can have: small_radius_unweighted, '),
-                ('RADIUS_SHARE', '20, 101', '[A] RADIUS_SHARE: "101" is not a value it can have. It can have: whole numbers from 1 to 100'),
+                ('CIRCLE', 'small_radius', '[A_SINGLE_PREDICTION] CIRCLE: "small_radius" is not a value it can have. It can have: '
+                                           'small_radius_unweighted, '),
+                ('RADIUS_SHARE', '20, 101', '[A_SINGLE_PREDICTION] RADIUS_SHARE: "101" is not a value it can have. It can have: whole '
+                                            'numbers from 1 to 100'),
                 ('RADIUS_SHARE', '0', '"0" is not a value'),
-                ('SEED', '1, 2, 6', '[A] SEED: "6" is not a value it can have. It can have: 1, 2, 3, 4, 5.'),
-                ('SEED', '1, 2, 1', '[A] SEED: "1" stands there twice. Take one out.'), ('GAME', '', '[A] GAME: "" is not a value'),
-                ('BEST_ENTRIES', 'ten', '[REPORT] BEST_ENTRIES: "ten" is not a whole number from 1.')):
+                ('SEED', '1, 2, 6', '[A_SINGLE_PREDICTION] SEED: "6" is not a value it can have. It can have: 1, 2, 3, 4, 5.'),
+                ('SEED', '1, 2, 1', '[A_SINGLE_PREDICTION] SEED: "1" stands there twice. Take one out.'),
+                ('GAME', '', '[A_SINGLE_PREDICTION] GAME: "" is not a value'),
+                ('BEST_ENTRIES', 'ten', '[REPORT] BEST_ENTRIES: "ten" is not a whole number from 1.'),
+                ('CHECK_MEMORY', 'maybe', '[DIAGNOSTICS] CHECK_MEMORY: "MAYBE" is not a value it can have. It can have: TRUE, FALSE.')):
             self.lists.write_text(re.sub(rf'(?m)^{name} = .*$', f'{name} = {value}', kept))
             self.refused(words)
         self.lists.write_text(re.sub(r'(?m)^CIRCLE = .*$', '', kept))
-        self.refused('[A] CIRCLE: this line is missing.')
+        self.refused('[A_SINGLE_PREDICTION] CIRCLE: this line is missing.')
         self.lists.write_text(kept.replace('[REPORT]', 'COLOUR = blue\n[REPORT]'))
-        self.refused('[A] COLOUR: PCF knows no such name.')
+        self.refused('[A_SINGLE_PREDICTION] COLOUR: PCF knows no such name.')
         self.lists.write_text(kept + '\n[AA]\nCIRCLE = small_radius_weighted\n')
-        self.refused('[AA]: PCF knows no such part. Put its name right, or take it out with its lines.')
-        self.lists.write_text(kept.replace('[A]', '[A'))
+        self.refused('[AA]: PCF knows no such part. Its parts are [A_SINGLE_PREDICTION], [REPORT], [DIAGNOSTICS]. Put its name right, or '
+                     'take it out with its lines.')
+        self.lists.write_text(kept.split('[DIAGNOSTICS]')[0])
+        self.refused('[DIAGNOSTICS] CHECK_MEMORY: this line is missing.')
+        self.lists.write_text(kept.replace('[REPORT]', '[REPORT'))
         self.refused('cannot be read')
 
     def test_every_value_with_three_shares_is_the_whole_grid_and_the_trees_own_lists_can_be_read(self):
         every = {loop: list(pcf_run.WORDS[loop]) for loop in rules.LOOPS}
         self.assertEqual(len(pcf_database.asked_for({**every, rules.SHARE: [20, 60, 100]})), 1380 + 2)
-        games, lists, _ = pcf_run.read_lists(pcf_fixtures.REPOSITORY_ROOT / 'DB' / 'PCF' / 'PCF_LISTS.ini')     # he may have changed them
+        games, lists, *_ = pcf_run.read_lists(pcf_fixtures.REPOSITORY_ROOT / 'DB' / 'PCF' / 'PCF_LISTS.ini')     # he may have changed them
         self.assertTrue(games and set(lists) == set(rules.LOOPS) and len(pcf_database.asked_for(lists)) > 2)
 
     def test_without_an_experiments_folder_it_says_what_to_write(self):

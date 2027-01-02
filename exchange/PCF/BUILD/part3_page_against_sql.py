@@ -66,8 +66,9 @@ def compare(page, base: sqlite3.Connection, game: str, chosen: dict) -> tuple:
         one = its[ids[recipe], ('TOP', 'WORST')[which]]
         better = sum(worth(other) > worth(one) for other in its.values())
         level = sum(worth(other) == worth(one) for other in its.values())
-        told = ['=' * (level > 1) + str(better + 1), ('TOP', 'WORST')[which], str(one[0]), str(one[1]), *([str(one[2])] if extra else []),
-                str(one[3]), ' '.join(f'{division}x{many}' for division, many in sorted(one[4].items())) or '-']
+        told = ['=' * (level > 1) + str(better + 1), ('TOP', 'WORST')[which], str(ids[recipe]), str(one[0]), str(one[1]),
+                *([str(one[2])] if extra else []), str(one[3]),
+                ' '.join(f'{division}x{many}' for division, many in sorted(one[4].items())) or '-']
         seen += len(told)
         if row[1:len(told) + 1] != told or worth(one) != worth(wanted[place]):
             odd.append((row[:len(told) + 1], told))
@@ -148,9 +149,8 @@ def the_rest(page, base: sqlite3.Connection, game: str, first: int, marked: int)
         if wrong or len(picked) != (35 if game == 'POWERBALL' else 47):
             odd.append(('favourites', column, wrong))
     for row in page.evaluate(ROWS, 'next')[1:]:
-        _, _, end, seven, *more = row
-        there = {(one[0], str(one[1])) for (_, which), one in tickets.items() if which == end}
-        if (seven, more[0] if game == 'POWERBALL' else 'None') not in there:
+        _, _, end, its_id, seven, *more = row
+        if (seven, more[0] if game == 'POWERBALL' else 'None') != tuple(map(str, tickets[int(its_id), end])):
             odd.append(('next', row))
     best = page.locator('#hundred tr[data-row]').nth(3)
     recipe, which = map(int, best.get_attribute('data-row').split(','))

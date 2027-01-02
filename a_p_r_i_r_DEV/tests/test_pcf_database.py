@@ -70,7 +70,7 @@ def told(book: Book) -> dict:
     """{what: the fingerprint of its rows}, by what the rows say: without times and runs, and without the numbers of recipes and paths,
     which come in the order in which they were made."""
     names, found = 'starting_numbers, history, vector, circle, share, seed', {}
-    by = 'JOIN prediction ON prd_id = {} JOIN v_recipe ON recipe = prd_rcp_id'
+    by = 'JOIN prediction ON prd_id = {} JOIN v_recipe ON v_recipe.recipe = prd_rcp_id'
     for name, sql in {
             'ticket': f'SELECT {names}, kind, target, "end", numbers, powerball, hits, extra, points FROM v_ticket',
             'start': f'SELECT prd_tgt_number, {names}, barrel, particle, start_number, place_used, borrowed, no_direction, down, across, '
@@ -132,7 +132,7 @@ class InPieces(BookCase):
         do(two, {loop: values[::-1] for loop, values in (whole | {rules.SEED: [5]}).items()}, source)
         self.assertEqual(do(two, {loop: values[::-1] for loop, values in whole.items()}, source), [])
         self.assertEqual(told(two), told(one))
-        self.assertNotEqual(one.recipes, two.recipes)                                       # the numbers do depend on the order
+        self.assertEqual(one.recipes, two.recipes)                                          # the IDs too: they do not go by the order
 
     def test_a_value_taken_off_a_list_leaves_everything_there_and_a_saved_ticket_is_still_scored(self):
         source = self.whole[PB]
@@ -179,7 +179,7 @@ class Stopped(BookCase):
         do(book, FEW, source, finish=False)
         seven = book.one("SELECT tkt_numbers FROM ticket WHERE tkt_end = 'WORST' ORDER BY tkt_prd_id LIMIT 1")
         wrong = "UPDATE ticket SET tkt_numbers = ? WHERE tkt_end = 'WORST' AND tkt_prd_id = (SELECT MIN(tkt_prd_id) FROM ticket)"
-        book.base.execute(wrong, ('1 2 3 4 5 6 7',))
+        book.base.execute(wrong, ('29 30 31 32 33 34 35',))
         self.assertEqual(book.news(FEW, source), ['an earlier run was not finished'])       # not "nothing new"
         found = do(book, FEW, source)
         self.assertEqual({(run, name) for run, name, *_ in found}, {(1, 'tickets'), (1, 'scores')})
@@ -313,8 +313,9 @@ LAST_BIN = ('(bin_tgt_number, bin_way_id, bin_fld_id, bin_seed, bin_brl_id, bin_
 # Faults to plant, one at a time: (what it is, the check that must notice it, or 'the table' where the table itself must refuse it): SQL.
 # {A}: the last prediction that has flights and a score. {NEXT}: the last one of the draw that is not known yet.
 FAULTS = {
-    ('launches of another way', 'belongs'): 'UPDATE prediction SET prd_lcs_id = prd_lcs_id + 1000 WHERE prd_id = (SELECT MIN(prd_id) FROM '
-                                            'prediction WHERE prd_lcs_id IS NOT NULL)',
+    ('launches of another way', 'belongs'):
+        'UPDATE prediction SET prd_lcs_id = (SELECT MAX(lcs_id) FROM launch_set WHERE lcs_tgt_number = prd_tgt_number) '
+        'WHERE prd_id = (SELECT MIN(prd_id) FROM prediction WHERE prd_lcs_id IS NOT NULL)',
     ("ANY's launches without their seed", 'belongs'):
         'UPDATE launch_set SET lcs_id = lcs_id - lcs_sed_id, lcs_sed_id = NULL WHERE lcs_id = (SELECT MAX(lcs_id) FROM launch_set '
         'WHERE lcs_sed_id IS NOT NULL)',
@@ -339,11 +340,11 @@ FAULTS = {
         "UPDATE ticket SET tkt_numbers = '1.5 ' || SUBSTR(tkt_numbers, INSTR(tkt_numbers, ' ') + 1) "
         "WHERE tkt_end = 'WORST' AND tkt_prd_id = {NEXT}",
     ('WORST of a ticket not scored yet is missing', 'sevens'): "DELETE FROM ticket WHERE tkt_end = 'WORST' AND tkt_prd_id = {NEXT}",
-    ('a tie place twice', 'ties'): 'UPDATE number_before SET nbf_tie_rank = 1 WHERE nbf_tgt_number = {A} / 100000 AND nbf_brl_id = 1 AND '
-                                   'nbf_tie_rank = 2',
+    ('a tie place twice', 'ties'):
+        'UPDATE number_before SET nbf_tie_rank = 1 WHERE nbf_tgt_number = {A} / 100000000 AND nbf_brl_id = 1 AND nbf_tie_rank = 2',
     ('a catch too many in the bins', 'bins'): f'UPDATE chance_bin SET bin_caught = bin_caught + 1 WHERE {LAST_BIN}',
-    ('all bins of one board and end are missing', 'bins'): "DELETE FROM chance_bin WHERE bin_tgt_number = {A} / 100000 AND bin_brl_id = 1 "
-                                                           "AND bin_end = 'TOP'",
+    ('all bins of one board and end are missing', 'bins'):
+        "DELETE FROM chance_bin WHERE bin_tgt_number = {A} / 100000000 AND bin_brl_id = 1 AND bin_end = 'TOP'",
     ('more catches than tries in a bin', 'the table'): f'UPDATE chance_bin SET bin_caught = bin_asked + 1 WHERE {LAST_BIN}',
     ('hits counted wrongly', 'scores'): "UPDATE score SET scr_hits = scr_hits + 1 WHERE (scr_prd_id, scr_end) = ({A}, 'TOP')",
     ('how many of the last draw came again is wrong', 'scores'):
@@ -355,7 +356,7 @@ FAULTS = {
     ('a whole prediction not scored yet is missing', 'complete'): 'DELETE FROM flight WHERE flt_prd_id = {NEXT}; '
                                                                   'DELETE FROM ticket WHERE tkt_prd_id = {NEXT}; '
                                                                   'DELETE FROM prediction WHERE prd_id = {NEXT}',
-    ('a recipe that was asked for is missing', 'complete'): 'DELETE FROM recipe WHERE rcp_id = 7',
+    ('a recipe that was asked for is missing', 'complete'): 'DELETE FROM recipe WHERE rcp_id = (SELECT MIN(rcp_id) FROM recipe)',
     ('a control is missing at the next draw', 'complete'): "DELETE FROM prediction WHERE prd_id = (SELECT MAX(prd_id) FROM prediction JOIN "
                                                            "recipe ON rcp_id = prd_rcp_id WHERE rcp_kind = 'LAST')",
     ("a prediction tied to another draw's work", 'the table'): 'UPDATE prediction SET prd_mad_id = (SELECT MIN(mad_id) FROM made) WHERE '
@@ -411,7 +412,7 @@ class TheChecks(BookCase):
                     its = book.base.execute(
                         'SELECT order_of_capture, number, chance, outcome FROM v_met WHERE prediction = ? AND barrel = ? ORDER BY '
                         'order_of_capture, launch, millionths, tie_rank, box_row, box_col',
-                        (target * pcf_draw.PER_DRAW + number, board.name)).fetchall()
+                        (target * pcf_draw.PER_TARGET + number, board.name)).fetchall()
                     self.assertTrue(alike(its, met), (game, board.name, recipe))
                     at = next((i for i, (a, b) in enumerate(zip(met, met[1:])) if a[0] == b[0] and a[1] != b[1]), None)
                     if at is not None:                                                      # planted: two circles the wrong way round

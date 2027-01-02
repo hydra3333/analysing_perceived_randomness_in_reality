@@ -2,18 +2,20 @@
 -- aggregated prediction): one file for each game and experiment. The words before each table and view are the
 -- dictionary: first "-- name: what ONE ROW is", then "--   column: what it means". pcf_documents.py reads them from
 -- here into the table dictionary, the diagram and the field report. Boxes, numbers, particles and launches are counted
--- from 1; rows and columns of the board from 0. A KEY SAYS WHAT IT IS OF, and never comes from a running count: a
--- draw's own keys are its number times 100,000, and the key within the draw. So prediction 159701171 is recipe 1171 at
--- draw 1597, whoever worked it out and when.
+-- from 1; rows and columns of the board from 0. A KEY SAYS WHAT IT IS OF. A recipe's ID is eight figures that say its
+-- settings, the same in every database, and it never changes: v_recipe tells them. A prediction's number is its
+-- draw and then its recipe's ID: 159711140601 is recipe 11140601 at draw 1597, whoever worked it out and when. What
+-- else belongs to a draw has the draw times 100,000 and a number within the draw.
 PRAGMA application_id = 0x50434631;
-PRAGMA user_version = 2;
+PRAGMA user_version = 3;
 
 -- experiment: the one row: what this database is. A command that is given the other experiment's file refuses
 --   exp_only: always 1: there is one row
 --   exp_id: R062A, one prediction for each recipe and draw; or R062B, a forecast added up from many repeats
 --   exp_game: POWERBALL or OZLOTTO
 --   exp_kind: REAL, the drawn history; or INVENTED, a fair history made up, which is pure chance
---   exp_seeds: FIVE, the five agreed seeds; or FRESH, one that nobody could know beforehand, kept in files of its own
+--   exp_seeds: FIVE, the five agreed seeds; or FRESH, one that nobody could know beforehand, kept in files of its own.
+--     The IDs of its recipes end in 9, and are those of this file alone: another FRESH file has another seed
 --   exp_repeats: how many simulated predicted draws lie behind one prediction: 1 in A, 10,000 in B
 --   exp_keeps_flights: 1 if every flight is kept (A); 0 if none is (B), and then the tables of flights are empty on
 --     purpose
@@ -134,36 +136,39 @@ CREATE TABLE prize (
 ) STRICT, WITHOUT ROWID;
 
 -- seed: one seed: one of the five agreed pulses of the NIST Randomness Beacon; in a FRESH file, the one made for it
---   sed_id: 1 to 5, each pulse's own agreed number, whichever of them the lists ask for first
+--   sed_id: 1 to 5, each pulse's own agreed number; 9 for a fresh one
 --   sed_pulse_time: when the pulse was given out, or the fresh seed made
 --   sed_pulse: its value, 512 bits
 CREATE TABLE seed (
-    sed_id INTEGER NOT NULL PRIMARY KEY CHECK (sed_id BETWEEN 1 AND 999),
+    sed_id INTEGER NOT NULL PRIMARY KEY CHECK (sed_id BETWEEN 1 AND 9),
     sed_pulse_time TEXT NOT NULL,
     sed_pulse TEXT NOT NULL UNIQUE
 ) STRICT;
 
--- way: a way of launching: start, history and vector; 23 of them
---   way_id: its number: in the order of the loops; one that a longer list brings in later gets the next
+-- way: a way of launching: start, history and vector; 23 of them with the lists as delivered
+--   way_id: its number, the first three figures of its recipes' IDs: the start (1 LAST_DRAW, 2 MOST_DRAWN, 3
+--     LEAST_DRAWN), the history (0 NOT_USED, 1 RECENT, 2 ALL) and the vector (1 EXIT_PLACE_AVERAGE, 2
+--     EXIT_PLACE_AVERAGE_REVERSED, 3 SAME_NUMBER_AVERAGE, 4 ANY)
 --   way_starting_numbers_type: LAST_DRAW, MOST_DRAWN or LEAST_DRAWN
 --   way_prior_history_length_considered: RECENT or ALL; NOT_USED for ANY from LAST_DRAW, which looks at no history
 --   way_initial_vector_type: EXIT_PLACE_AVERAGE, EXIT_PLACE_AVERAGE_REVERSED, SAME_NUMBER_AVERAGE or ANY
 CREATE TABLE way (
-    way_id INTEGER NOT NULL PRIMARY KEY CHECK (way_id BETWEEN 1 AND 99),
+    way_id INTEGER NOT NULL PRIMARY KEY CHECK (way_id BETWEEN 100 AND 899),
     way_starting_numbers_type TEXT NOT NULL,
     way_prior_history_length_considered TEXT NOT NULL,
     way_initial_vector_type TEXT NOT NULL,
     UNIQUE (way_starting_numbers_type, way_prior_history_length_considered, way_initial_vector_type)
 ) STRICT;
 
--- field: a kind of circle: CIRCLE and RADIUS_SHARE; 12 of them
---   fld_id: its number: as in way
+-- field: a kind of circle: CIRCLE and RADIUS_SHARE; 12 of them with the lists as delivered
+--   fld_id: its number, the next four figures: the circle (1 small_radius_unweighted, 2 small_radius_weighted, 3
+--     large_radius_unweighted, 4 large_radius_weighted) and the share in %, 001 to 100
 --   fld_circle: small_radius_unweighted, small_radius_weighted, large_radius_unweighted or large_radius_weighted
 --   fld_size: the whole circle's radius in boxes: 0.5 small, half the square root of 2 large
 --   fld_weighted: 1 if each number's radius is multiplied by its weight
---   fld_share: the share of the circle used: 0.2, 0.6 or 1
+--   fld_share: the share of the circle used, any whole percentage: as delivered 0.2, 0.6 and 1
 CREATE TABLE field (
-    fld_id INTEGER NOT NULL PRIMARY KEY,
+    fld_id INTEGER NOT NULL PRIMARY KEY CHECK (fld_id BETWEEN 1001 AND 9100),
     fld_circle TEXT NOT NULL,
     fld_size REAL NOT NULL,
     fld_weighted INTEGER NOT NULL CHECK (fld_weighted IN (0, 1)),
@@ -171,20 +176,24 @@ CREATE TABLE field (
     UNIQUE (fld_circle, fld_share)
 ) STRICT;
 
--- recipe: who makes a prediction: one combination of the loops, or something beside them. Its number never changes, and
--- one added later gets the next number
---   rcp_id: its number
+-- recipe: who makes a prediction: one combination of the loops, or something beside them
+--   rcp_id: its ID, eight figures that never change: the way's three, the circle's four and the seed's. 11140601 is
+--     LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 60%, seed 1. The last figure is 0 for FIVE_SEEDS.
+--     90000001 is LAST and 90000002 FREQUENCY
 --   rcp_kind: COMBINATION, one of each loop; FIVE_SEEDS, B's five seeds added up; LAST, the control that plays the last
 --     draw again; FREQUENCY, the control that plays the most drawn so far (TOP) and the least drawn (WORST)
 --   rcp_way_id: the way of launching; empty for a control
 --   rcp_fld_id: the kind of circle; empty for a control
 --   rcp_sed_id: the seed, for a COMBINATION alone
+--   rcp_words: what it is in plain English, a sentence for each setting
 CREATE TABLE recipe (
-    rcp_id INTEGER NOT NULL PRIMARY KEY CHECK (rcp_id BETWEEN 1 AND 99999),
+    rcp_id INTEGER NOT NULL PRIMARY KEY CHECK (rcp_id = CASE rcp_kind WHEN 'LAST' THEN 90000001 WHEN 'FREQUENCY'
+        THEN 90000002 ELSE rcp_way_id * 100000 + rcp_fld_id * 10 + COALESCE(rcp_sed_id, 0) END),
     rcp_kind TEXT NOT NULL CHECK (rcp_kind IN ('COMBINATION', 'FIVE_SEEDS', 'LAST', 'FREQUENCY')),
     rcp_way_id INTEGER REFERENCES way,
     rcp_fld_id INTEGER REFERENCES field,
     rcp_sed_id INTEGER REFERENCES seed,
+    rcp_words TEXT NOT NULL,
     CHECK ((rcp_way_id IS NOT NULL) = (rcp_kind IN ('COMBINATION', 'FIVE_SEEDS'))),
     CHECK ((rcp_fld_id IS NOT NULL) = (rcp_kind IN ('COMBINATION', 'FIVE_SEEDS'))),
     CHECK ((rcp_sed_id IS NOT NULL) = (rcp_kind = 'COMBINATION'))
@@ -237,12 +246,12 @@ CREATE TABLE number_before (
 
 -- launch_set: the launches of one way at one target; under ANY, of one seed too. Under ANY, B has one for every repeat
 -- and keeps none
---   lcs_id: the draw x 100,000 + the way x 1,000 + the seed under ANY, or 0
+--   lcs_id: the draw x 100,000 + the way x 10 + the seed under ANY, or 0
 --   lcs_tgt_number: the target
 --   lcs_way_id: the way of launching
 --   lcs_sed_id: the seed that gave the directions, under ANY; else empty, as they come from earlier draws
 CREATE TABLE launch_set (
-    lcs_id INTEGER NOT NULL PRIMARY KEY CHECK (lcs_id = lcs_tgt_number * 100000 + lcs_way_id * 1000 +
+    lcs_id INTEGER NOT NULL PRIMARY KEY CHECK (lcs_id = lcs_tgt_number * 100000 + lcs_way_id * 10 +
         COALESCE(lcs_sed_id, 0)),
     lcs_tgt_number INTEGER NOT NULL REFERENCES target,
     lcs_way_id INTEGER NOT NULL REFERENCES way,
@@ -310,13 +319,13 @@ CREATE TABLE path_box (
 ) STRICT, WITHOUT ROWID;
 
 -- prediction: one recipe's prediction of one target
---   prd_id: the draw x 100,000 + the recipe
+--   prd_id: the draw, and then the recipe's ID: 159711140601
 --   prd_tgt_number: the target
---   prd_rcp_id: the recipe
+--   prd_rcp_id: the recipe's ID
 --   prd_mad_id: when and by which run it was made
 --   prd_lcs_id: the set of launches; empty for a control, and for B's five seeds added up
 CREATE TABLE prediction (
-    prd_id INTEGER NOT NULL PRIMARY KEY CHECK (prd_id = prd_tgt_number * 100000 + prd_rcp_id),
+    prd_id INTEGER NOT NULL PRIMARY KEY CHECK (prd_id = prd_tgt_number * 100000000 + prd_rcp_id),
     prd_tgt_number INTEGER NOT NULL REFERENCES target,
     prd_rcp_id INTEGER NOT NULL REFERENCES recipe,
     prd_mad_id INTEGER NOT NULL REFERENCES made CHECK (prd_mad_id / 100000 = prd_tgt_number),
@@ -467,7 +476,7 @@ CREATE TABLE dictionary (
 ) STRICT, WITHOUT ROWID;
 
 -- v_recipe: a recipe by its names, as he put the loops
---   recipe: its number
+--   recipe: its ID, which never changes: see the table recipe
 --   kind: COMBINATION, FIVE_SEEDS (B), or the control's name
 --   starting_numbers: STARTING_NUMBERS_TYPE
 --   history: PRIOR_HISTORY_LENGTH_CONSIDERED
@@ -475,10 +484,11 @@ CREATE TABLE dictionary (
 --   circle: CIRCLE
 --   share: RADIUS_SHARE, in %
 --   seed: the seed; empty for a control, and for B's five added up
+--   words: the same in plain English, a sentence for each setting
 CREATE VIEW v_recipe AS
 SELECT rcp_id AS recipe, rcp_kind AS kind, way_starting_numbers_type AS starting_numbers,
        way_prior_history_length_considered AS history, way_initial_vector_type AS vector, fld_circle AS circle,
-       CAST(ROUND(100 * fld_share) AS INTEGER) AS share, rcp_sed_id AS seed
+       CAST(ROUND(100 * fld_share) AS INTEGER) AS share, rcp_sed_id AS seed, rcp_words AS words
 FROM recipe LEFT JOIN way ON way_id = rcp_way_id LEFT JOIN field ON fld_id = rcp_fld_id;
 
 -- v_ticket: a ticket with its recipe's names, when it was made, and its score
@@ -489,7 +499,7 @@ FROM recipe LEFT JOIN way ON way_id = rcp_way_id LEFT JOIN field ON fld_id = rcp
 --   result_then: NOT THERE YET if the results database that it was made from ended before this draw; else ALREADY
 --     THERE. It says what that database held, not whether the draw had been drawn
 --   made_at: when it was made, by this PC's clock
---   recipe: the recipe's number
+--   recipe: the recipe's ID
 --   kind: as in v_recipe
 --   starting_numbers: as in v_recipe
 --   history: as in v_recipe
@@ -531,7 +541,7 @@ SELECT tkt_prd_id AS prediction, tkt_end AS "end", value AS number
 FROM ticket JOIN json_each('[' || REPLACE(tkt_numbers, ' ', ',') || ']');
 
 -- v_total: a recipe's TOP or WORST over the 200 test draws, an entry: what the rankings are made of
---   recipe: the recipe's number
+--   recipe: the recipe's ID
 --   kind: as in v_recipe
 --   starting_numbers: as in v_recipe
 --   history: as in v_recipe
@@ -589,6 +599,8 @@ FROM number_before JOIN barrel ON brl_id = nbf_brl_id JOIN target ON tgt_number 
 
 -- v_start: how each particle of a prediction sets out, and from what
 --   prediction: the prediction
+--   target: its draw
+--   recipe: its recipe's ID
 --   barrel: MAIN or POWERBALL
 --   particle: its place in the launch order
 --   start_number: the number whose box it starts from
@@ -604,8 +616,8 @@ FROM number_before JOIN barrel ON brl_id = nbf_brl_id JOIN target ON tgt_number 
 --   heading_across: and across
 --   clockwise: the same in degrees, clockwise from straight right, rounded
 CREATE VIEW v_start AS
-SELECT prd_id AS prediction, brl_name AS barrel, stt_particle AS particle, pth_number AS start_number,
-    nbf_times AS times,
+SELECT prd_id AS prediction, prd_tgt_number AS target, prd_rcp_id AS recipe, brl_name AS barrel,
+       stt_particle AS particle, pth_number AS start_number, nbf_times AS times,
        nbf_last_draw AS last_draw, nbf_last_place AS last_place, stt_place AS place_used, stt_borrowed AS borrowed,
        stt_no_direction AS no_direction, stt_down AS down, stt_across AS across, pth_down AS heading_down,
        pth_across AS heading_across,
@@ -669,6 +681,8 @@ FROM used;
 
 -- v_flight: a flight: who flew, from where, how far, and who caught it
 --   prediction: the prediction
+--   target: its draw
+--   recipe: its recipe's ID
 --   barrel: MAIN or POWERBALL
 --   order_of_capture: 1 to 7 made TOP; the later ones went on for WORST
 --   end: TOP or WORST, accordingly
@@ -679,7 +693,8 @@ FROM used;
 --   flown: how far it flew in the last launch, in boxes; each one before went the whole 1,000
 --   caught_by: the number that caught it
 CREATE VIEW v_flight AS
-SELECT flt_prd_id AS prediction, brl_name AS barrel, flt_order AS order_of_capture,
+SELECT flt_prd_id AS prediction, prd_tgt_number AS target, prd_rcp_id AS recipe, brl_name AS barrel,
+       flt_order AS order_of_capture,
        CASE WHEN flt_order <= brl_particles THEN 'TOP' ELSE 'WORST' END AS "end",
        (flt_order - 1) / brl_particles + 1 AS round, (flt_order - 1) % brl_particles + 1 AS particle,
            pth_number AS start_number,
@@ -692,6 +707,8 @@ FROM flight JOIN barrel ON brl_id = flt_brl_id JOIN prediction ON prd_id = flt_p
 -- v_met: every circle that a flight met, and what came of it. Give it a prediction. In order: ORDER BY barrel,
 -- order_of_capture, launch, millionths, tie_rank, box_row, box_col
 --   prediction: the prediction
+--   target: its draw
+--   recipe: its recipe's ID
 --   barrel: MAIN or POWERBALL
 --   order_of_capture: the flight
 --   launch: the launch
@@ -710,8 +727,8 @@ FROM flight JOIN barrel ON brl_id = flt_brl_id JOIN prediction ON prd_id = flt_p
 --   box_row: the row of the box, the board laid out again and again
 --   box_col: its column
 CREATE VIEW v_met AS
-SELECT prd_id AS prediction, brl_name AS barrel, flt_order AS order_of_capture, pbx_launch AS launch,
-    pbx_millionths / 1e6 AS flown,
+SELECT prd_id AS prediction, prd_tgt_number AS target, prd_rcp_id AS recipe, brl_name AS barrel,
+       flt_order AS order_of_capture, pbx_launch AS launch, pbx_millionths / 1e6 AS flown,
        pbx_number AS number, circle.times, circle.weight,
        (SELECT COUNT(*) + 1 FROM number_before AS other WHERE other.nbf_tgt_number = prd_tgt_number
            AND other.nbf_brl_id = flt_brl_id
@@ -793,7 +810,7 @@ WITH counted AS (
     FROM prediction JOIN recipe AS five ON five.rcp_id = prediction.prd_rcp_id AND five.rcp_kind = 'FIVE_SEEDS'
          JOIN recipe AS one ON one.rcp_kind = 'COMBINATION' AND one.rcp_way_id = five.rcp_way_id
              AND one.rcp_fld_id = five.rcp_fld_id
-         JOIN capture_count ON cnt_prd_id = prediction.prd_tgt_number * 100000 + one.rcp_id
+         JOIN capture_count ON cnt_prd_id = prediction.prd_tgt_number * 100000000 + one.rcp_id
     GROUP BY prediction.prd_id, cnt_brl_id, cnt_number HAVING COUNT(DISTINCT one.rcp_sed_id) = 5)
 SELECT prd_id AS prediction, brl_name AS barrel,
        ROW_NUMBER() OVER (PARTITION BY prd_id, cnt_brl_id ORDER BY cnt_times DESC, nbf_tie_rank) AS place,
@@ -803,7 +820,7 @@ SELECT prd_id AS prediction, brl_name AS barrel,
            AND CURRENT ROW) AS shared_by,
        RANK() OVER (PARTITION BY prd_id, cnt_brl_id ORDER BY cnt_times DESC) AS shared_from
 FROM counted JOIN barrel ON brl_id = cnt_brl_id
-     JOIN number_before ON nbf_tgt_number = prd_id / 100000 AND nbf_brl_id = cnt_brl_id AND nbf_number = cnt_number;
+     JOIN number_before ON nbf_tgt_number = prd_id / 100000000 AND nbf_brl_id = cnt_brl_id AND nbf_number = cnt_number;
 
 -- v_edge: how far B's tie order, and not the particles, filled TOP or WORST. Give it a prediction
 --   prediction: the prediction

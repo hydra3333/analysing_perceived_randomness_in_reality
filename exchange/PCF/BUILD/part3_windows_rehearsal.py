@@ -50,7 +50,7 @@ def main() -> None:
         again, = set((its / 'REPORTS').glob('*.zip')) - {first}
         print(f'\n{first.name}: {first.stat().st_size:,} bytes; {again.name}: {again.stat().st_size:,} bytes')
         opened = [(path, sqlite3.connect(path)) for path in bases]
-        _, _, limits = pcf_run.read_lists(there / 'DB/PCF/PCF_LISTS.ini')
+        _, _, limits, _ = pcf_run.read_lists(there / 'DB/PCF/PCF_LISTS.ini')
         here = pcf_report.make(opened, folder, limits, lambda: [])
         for _, base in opened:
             base.close()

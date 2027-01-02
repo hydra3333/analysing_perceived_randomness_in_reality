@@ -36172,3 +36172,39 @@ vector methods are settled; until then this entry holds.
   number differed (`part2_windows_rehearsal.py`).
 - **NEXT:** the reviewer's reading of turns 39 and 40; part 4.
 - Next numbers: EX_334 (Claude's); entry 1675; RAT-209; task T058.
+
+## 1675. PCF: EVERY RECIPE HAS AN ID THAT NEVER CHANGES (RAT-209); TURN 41 SETTLED (2 January 2027)
+
+- **THE REVIEWER'S TURN 41** (`6f15d4b0`): part 2 PASS; part 3 a conditional pass, its points to be settled before 7b;
+  part 4 may go on; D-11 yes, with closer words. With it he passes on the owner's wishes: A and B work in one way; the
+  lists' file with described parts; a look at the memory, switched on at first.
+- **THE OWNER, 21:38:** "I think we are going to need to assign each recipe (unique combination of setting choices) an
+  enduring unique ID and show it in all relevant tables and in DB. Later If I spot something of interest I can use
+  that specific ID to query specifics." **21:44:** "and I assume an enduring table with some text string outlining in
+  basic english what each key/value pair it consists of as well as they fields with their corrssponding value".
+- **RAT-209:** so it is. An ID is eight figures made from the settings alone: start, history, vector, circle, three
+  for the share in %, seed. 11140601 is LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 60%, seed 1. It
+  is the same in both games, in A and B and in every database, with no list to keep. Before, a recipe's number went by
+  the order in which lists brought it in. `v_recipe` has a row for each: the ID, every setting with its value, and the
+  same in plain English. A prediction's number is its draw and then the ID. The page shows it wherever it shows a
+  recipe, and takes one typed in; the text and the examples have it. Told him beforehand with the table of figures; he
+  asked for nothing else. In the baseline as EVD-11 (v1.2), in the design in section 11.
+- **No forecast has changed:** the saved set of tickets gives the same fingerprint; RULES stays PCF-1. The databases
+  are 5% larger (709 and 686 MB in place of 670 and 652).
+- **HIS QUESTION OF 21:30,** whether "wins in Division 1, then hits" is by hits alone where nobody won: yes, and the
+  page says so itself now.
+- **TURN 41 SETTLED,** point by point in `exchange/Claude_R062_PCF_Joint_Turn_42_20270102.md`. The main ones: page and
+  text take the leaders from the same entries; the figure named beforehand is set against ANY only with all 180
+  threes; no spread is "no difference to measure"; equal ones share a rank everywhere; the mark of 5 in 100 is for one
+  comparison alone; an entry with a hole has no chart.
+- **THE LISTS' FILE:** `[A_SINGLE_PREDICTION]`, `[REPORT]`, `[DIAGNOSTICS]`, each line with its meaning, what it can
+  be and how it is delivered. **THE MEMORY:** `pcf_memory.py`, CHECK_MEMORY = TRUE. Measured: the same ten draws six
+  times over, and a worker's memory is level after the first rounds (about 100 MB); the main program about 370 MB
+  while it makes the report.
+- **TRIED:** 156 tests, Linux and Windows Python in the cloud; the page against SQL, 356,840 figures, and eight small
+  cases beside the text; the whole of A with one worker and with two, the same in every row. The planted faults are
+  running again on the changed code; their output follows with part 4.
+- A sample of the report with the IDs was sent to him. Nothing ran on his PC.
+- **NEXT:** part 4 (fair histories counted; two worlds with a pattern put in). Then, with his own approval, his
+  database commands learn PCF's mark (DBS-6).
+- Next numbers: EX_334 (Claude's); entry 1676; RAT-210; task T058.
