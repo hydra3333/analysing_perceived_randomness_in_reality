@@ -93,11 +93,10 @@ come once. In a prediction with large weighted circles at 100% its circle is 0.1
 5. **One more small rule was needed:** a path that passes a centre nearer than a thousand-millionth of a box passes
    through it. Otherwise a dead centre could miss its exact 100% by the last digit of the arithmetic.
 
-## 5. The rough trial on his PC (step 3): both AIs now advise against a separate one
+## 5. The rough trial on his PC (step 3): none of its own
 
 The owner, 2 January: "with that speed I think i'd be happy to forego a rough trial." The reviewer (turn 29) and
-Claude agree, for the sizing is known from the preview. **It needs his yes, since it changes D-10.** Nothing of it is
-lost:
+Claude agree, for the sizing is known from the preview. **He said yes at 12:25 (RAT-205).** Nothing of it is lost:
 
 - **At 7b,** the finished program of A on his PC, on invented draws, before any real run: his one fixed combination
   first; then the whole of A, its tickets for that one the same; stopped in the middle of a draw and started again;
@@ -105,7 +104,7 @@ lost:
   warm it gets; a folder with a space in its name; the files closed, renamed and opened again; his own database
   commands and the report. It stops at the first surprise.
 - **At the start of step 8,** before B is built: a taste of B, with ANY.
-- Each keeps a GO of its own. Steps 3 and 4 of the roadmap go.
+- Each keeps a GO of its own. Steps 3 and 4 of the roadmap are gone.
 
 ## 6. Where this differs from what he ratified or was told
 
@@ -121,14 +120,13 @@ lost:
    entries as good luck gives among so many, on average. It is the same sum without the ceiling, and it says something
    also where the other says nothing. Whether one would do as well in 5 histories of 100 at most is still told (338
    hits in Powerball, 262 in Oz Lotto).
-7. If he says yes: no rough trial of its own (section 5).
+7. No rough trial of its own (section 5). He has said yes (RAT-205).
 
 ## 7. For the owner
 
 1. **The report:** section by section, together. What does each tell you, and what not?
-2. **The rough trial:** leave it out as a step of its own, its work going to 7b and 8? (recommended: yes)
 
-Answered on 2 January: past sevens by SQL, yes; fast enough, yes.
+Answered on 2 January: past sevens by SQL, yes; fast enough, yes; no rough trial of its own, yes.
 
 ## 8. For the reviewer
 

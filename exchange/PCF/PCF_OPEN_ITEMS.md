@@ -1,9 +1,9 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 0.8, 2 January 2027. RATIFIED BY THE OWNER, 00:03 (RAT-204, e1648), with the baseline.** The companion of
-`PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single prediction; B is R-062B, 10,000 added up. When an item
-is settled, it moves into the baseline with its source and stays here as one line under "Settled". Nothing is dropped
-without a word.
+**Version 0.9, 2 January 2027, 12:25 (RAT-205, e1654: no rough trial of its own). Version 0.8 was ratified by the
+owner, 00:03 (RAT-204, e1648), with the baseline.** The companion of `PCF_BASELINE.md`, whose codes it uses. A is
+R-062A, the single prediction; B is R-062B, 10,000 added up. When an item is settled, it moves into the baseline with
+its source and stays here as one line under "Settled". Nothing is dropped without a word.
 
 ## 1. The roadmap, and where we are
 
@@ -15,16 +15,15 @@ through it.** A goes first; B follows on its own merits.
 | :-- | :-- | :-- | :-- |
 | 1 | The baseline and these open items, agreed | the reviewer's reading | ratifies |
 | 2 | A preview: tables, diagram, one prediction told, sample reports | step 1 | looks; says what to change |
-| 3 | **The rough trial on his own PC** (T-10), invented draws; thrown away | step 2 | his GO; watches what happens |
-| 4 | One page: what the trial showed; plain NumPy unless it says otherwise | step 3 | reads it |
-| 5 | The whole design, A and B on the same tables, the database's documents with it | step 4 | |
+| 3, 4 | (The rough trial and the page on it: left out, RAT-205; their work is in 7b and 8) | | |
+| 5 | The whole design, A and B on the same tables, the database's documents with it | step 2 | |
 | 6 | The review, with every difference in plain words | step 5 | ratifies |
 | 7a | A's programs, tested in the cloud on invented draws | step 6 | his GO to build |
-| 7b | The same tried on his PC, on invented draws, timed and measured | 7a, read by the reviewer | his GO |
+| 7b | The same on his PC, invented draws: **shaking the bottle** (T-10) | 7a, read by the reviewer | his GO; watches |
 | 7c | **A's first real run:** 200 draws, 1,380 combinations, both games | 7b passed; what is searched, fixed | his GO |
 | 7d | The report read by all three: what is unexpected or missing, and why | 7c | weighting ON or OFF; what next |
 | 7e | A joins the weekly job | he has kicked its wheels | his GO |
-| 8 | B: built, tried and run in the same way | A's report; his wish | his GO at each |
+| 8 | B: a taste on his PC (T-10); then built, tried and run likewise | A's report; his wish | his GO at each |
 
 **After it:** the 154 earlier Powerball draws for a short list written down first (I-7); finer or other values in the
 loops. None of it follows by itself. R-063 is parked.
@@ -73,25 +72,21 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
   update makes no new file.
 - **T-9. Versions.** Of what can change a forecast or a flight; apart from it, of scoring and of reports. A corrected
   scoring rule scores the saved tickets again and says so. A changed view of the flights is tried on known flights.
-- **T-10. The rough trial on his PC (step 3).** The owner keeps it: "nothing like a roughie test to shake the coke
-  bottle on the actual PC (dev or QA) to see what happens" (e1643). What it is for: whatever comes UNEXPECTED on the
-  real machine, in time, disk, space, memory, heat, messages or anything odd. To the reviewer he had spoken of one
-  fixed combination of real values; that is its first part. Both AIs propose three, each timed by itself, and the step
-  sheet says which of them his GO covers:
-  - **First, one recipe:** LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 60%, one seed; 200 invented
-    draws a game; TOP, WORST and the Powerball; one prediction told by SQL. If anything is wrong or surprising here,
-    it stops and is looked at.
-  - **Then the whole of A** on the same invented draws, some 5 minutes in the cloud; its tickets for that one recipe
-    must be the first part's. It is stopped once in the middle and started again, and one invented draw is added. That
-    costs nothing extra: the program makes each draw that is missing, and writes it whole.
-  - **Last, if he says so, a taste of B:** two or three draws a game, with and without ANY, to reckon its hours.
-
-  A throwaway program on the draft tables; invented draws only; all its files under `D:\DELETE_ME\`, the same disk as
-  the real databases will use, in a folder with a space in its name; DEV's Python; nothing in DEV or QA touched. DEV's
-  Python rather than QA's, since QA is there to try releases. It prints times, sizes (the largest while it runs, too)
-  and memory, and a short summary for the AIs; at the end it closes, renames and opens its files again, which shows at
-  once whether Windows still holds them. His own database commands do not know such a file yet (they ask for an R-052
-  or an AV one), so the trial uses plain SQL, and DBS-6 is tried at 7b.
+- **T-10. What was the rough trial** (RAT-205, e1654). The owner had kept one of its own: "nothing like a roughie test
+  to shake the coke bottle on the actual PC (dev or QA) to see what happens" (e1643). After the preview he said "with
+  that speed I think i'd be happy to forego a rough trial", both AIs advised the same, and he said yes. What it was
+  for stays: whatever comes UNEXPECTED on the real machine, in time, disk, space, memory, heat, messages or anything
+  odd.
+  - **At 7b, with A's finished program, on invented draws, before any real run:** first his one fixed combination
+    (LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_weighted, 60%, one seed; one prediction told by SQL); then
+    the whole of A, whose tickets for that one must be the same; stopped in the middle of a draw and started again,
+    nothing missing or double; one invented draw added and the saved ticket scored unchanged; times, sizes (the
+    largest while it runs, temporary files too) and memory; whether the PC stays usable; a folder with a space in its
+    name; the files closed, renamed and opened again; his own database commands (DBS-6) and the report. Everything
+    lies under `D:\DELETE_ME\`. It stops at the first surprise.
+  - **At the start of step 8, before B is built:** a taste of B, a few draws a game, with ANY and its long flights, to
+    reckon its hours; then workers, by the project's own scheme, if it is too slow (I-4).
+  - Each has a GO of its own.
 - **T-11. WORST as a ticket:** RNK-2.
 - **T-12. PCF against LAST:** JDG-5 and JDG-8. AV's yardstick stays with AV.
 - **T-13. QA and PROD:** not yet. Neither install list names `DB\PCF` or a folder above it (looked at on 1 January),
@@ -329,7 +324,8 @@ R-057, AV-EDGE, the design note for S1, and the small leftovers of RAT-202.
     amendments, all of them taken in. Now SNG-2 to SNG-5. Other ways looked at: the seven least likely by exact chance
     (that is B's question); the seven farthest from the paths (leaves the dice out); seven new particles that avoid
     the circles (a second mechanism).
-  - **D-10,** the rough trial on his own PC is KEPT: T-10. Claude had proposed to leave it out.
+  - **D-10,** the rough trial on his own PC was kept (e1643; Claude had proposed to leave it out), and on 2 January
+    left out after all as a step of its own, its work going to 7b and 8 (RAT-205, e1654): T-10.
 - **No number without a circle** (the owner, 1 January 2027, 23:54 and 23:59, e1647): "for weighting purposes yes to A
   number never drawn counts as drawn once". Not taken: a smallest size for every circle; one added to both counts of
   every number. Now WGT-3.

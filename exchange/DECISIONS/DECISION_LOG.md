@@ -35814,3 +35814,16 @@ vector methods are settled; until then this entry holds.
   same byte for byte, and faster (`CLAUDE_WEB_TOOLS/zip_reports/`).
 - Nothing is built; nothing ran on his PC.
 - Next numbers: EX_334 (Claude's); entry 1654; RAT-205; task T058.
+
+## 1654. RAT-205: PCF, NO ROUGH TRIAL OF ITS OWN; ITS WORK GOES TO STEP 7b AND STEP 8 (2 January 2027)
+
+- **THE OWNER, 12:25:** "yes brilliant. starting looking at html now.", to Claude's question whether he approves
+  "dropping the separate rough trial and moving its checks to steps 7b and 8". Both AIs had advised it (turns 29 and
+  30). It changes D-10 (entry 1643).
+- **PUT IN:** PCF's baseline and open items, now v0.9: v0.8 with this and his yes of entry 1650 (the numbers of past
+  draws by SQL), and nothing else. Roadmap: steps 3 and 4 are gone; 7b is the shaking of the bottle, on invented
+  draws, before any real run; a taste of B stands at the start of step 8. T-10 lists every check that moves. Each
+  keeps a GO of its own.
+- **NOW:** he reads the sample report; he and Claude go through it section by section.
+- Nothing is built; nothing ran on his PC.
+- Next numbers: EX_334 (Claude's); entry 1655; RAT-206; task T058.

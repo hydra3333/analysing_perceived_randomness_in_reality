@@ -1,11 +1,12 @@
 # PCF (R-062): the baseline. What it is, what it must do, and how its results are read
 
-**Version 0.8, 2 January 2027. RATIFIED BY THE OWNER, 00:03 (RAT-204, e1648):** "subject to you concurring with
-chatgpt latest review and making the changes, "Step 1 v0.8 ratified. Proceed to Step 2."" Claude concurs, and the
-changes, wording only, are in (T27 and its addendum). One of two living documents. The other, `PCF_OPEN_ITEMS.md`,
-holds the roadmap and what is still to be decided, done, looked into or kept for later. Between them they are meant to
-be all that anyone needs; section 13 says which older papers are now only the record. Nothing here builds or runs
-anything. Written on Opus, Fable not being available.
+**Version 0.9, 2 January 2027, 12:25: v0.8 with two decisions of the owner put in, and nothing else:** no rough trial
+of its own (RAT-205, e1654), and the numbers of past draws by SQL (e1650). **VERSION 0.8 WAS RATIFIED BY HIM, 00:03
+(RAT-204, e1648):** "subject to you concurring with chatgpt latest review and making the changes, "Step 1 v0.8
+ratified. Proceed to Step 2."" Claude concurs, and the changes, wording only, are in (T27 and its addendum). One of
+two living documents. The other, `PCF_OPEN_ITEMS.md`, holds the roadmap and what is still to be decided, done, looked
+into or kept for later. Between them they are meant to be all that anyone needs; section 13 says which older papers
+are now only the record. Nothing here builds or runs anything. Written on Opus, Fable not being available.
 
 **Since 0.5 PCF is two experiments.** **A, R-062A, single prediction:** each combination of the loops makes ONE
 prediction for a draw. **B, R-062B, aggregated prediction:** each makes 10,000 (provisional), and their counts are
@@ -562,7 +563,7 @@ scored ticket. What follows holds for both unless it is said otherwise.
 - **REP-10 [B]** The 200, the last 100 inside them, and the draws since, each apart, and any other run of draws he
   asks for. Draw by draw and running totals, hits and points. How many of the last draw's numbers a forecast took and
   how many of those came again; the same for newcomers. How much it changes from draw to draw, and the numbers
-  themselves.
+  themselves: those of past draws by SQL, not on the page (e1650, his yes).
 - **REP-11 [B]** How steady it is. In B: do the first and the last 5,000 of each seed agree; how wide is the gap at
   the edge of TOP (7th and 8th) and of WORST (its first and the one before), for the Powerball between its first two
   and its last two; and RNK-5. In A: how alike are the five seeds' tickets.
@@ -678,10 +679,10 @@ many has by luck? And for each: why?
 
 ## 10. Requirements: how it runs
 
-- **RUN-1 [O]** Nothing runs on his PC without his GO: the rough trial (with its taste of B, if his GO names it), the
-  build's trial and the first real run of A, and later B's trial and run, each need their own. **[A]** It runs in DEV
-  on the 3900X. **[O]** **One program under `DB\PCF`, with a command for A and a command for B** (e1642); neither
-  starts the other. **[B]** One flight routine for both: the recorder on or off, one repeat or many.
+- **RUN-1 [O]** Nothing runs on his PC without his GO: the finished program's trial (step 7b) and the first real run
+  of A, and later B's taste, trial and run, each need their own. **[A]** It runs in DEV on the 3900X. **[O]** **One
+  program under `DB\PCF`, with a command for A and a command for B** (e1642); neither starts the other. **[B]** One
+  flight routine for both: the recorder on or off, one repeat or many.
 - **RUN-2 [O]** One rule for every run: if there is no database, begin one; otherwise make what is missing of what the
   lists ask for, score what has been drawn since, and make the next forecast. **[B]** Stopped and started again, it
   goes on from the last whole draw (DBS-4). A command that only makes the reports makes no forecast.
@@ -693,9 +694,9 @@ many has by luck? And for each: why?
   is one draw of one game: 400 for the marked 200 of both, and each new draw due besides.
 - **RUN-4 [B]** Plain Python and NumPy first. By what was measured in the cloud neither C, Cython nor several workers
   is needed, A being a matter of minutes. If a trial on his PC shows otherwise, they are looked at again (open items,
-  section 6). **[O]** A rough trial on his own PC comes before the whole design (D-10, e1643): "I'd like to have
-  opportunity to see what unexpected processing/disk time/space/issues/etc arise if any; nothing like a roughie test
-  to shake the coke bottle on the actual PC". Open items, T-10.
+  section 6). **[O]** No rough trial of its own (RAT-205, e1654, his "yes brilliant" to both AIs' advice, after the
+  preview had shown the sizes and times). The shaking of the coke bottle "on the actual PC" (e1643) is step 7b, and a
+  taste of B comes at the start of step 8. Open items, T-10.
 - **RUN-5 [O]** **When they run** (e1639, e1641). B: very infrequently, by his command alone. A: by his command, until
   he has tried it out and kicked its wheels; then it joins the weekly job, by a change of its own with his approval.
   PCF is an experiment and not a method: it stays out of the methods, their rankings and Mode H. **[A]** Until then
@@ -761,8 +762,8 @@ One line each. He approves this list, not only the paper.
    New, and rare.
 9. Plain NumPy with one worker first, and no ten; more only if a trial shows the need. Progress is told by draw and
    game; the reviewer had shown him one line a setting.
-10. The rough trial on his PC goes further than the one fixed combination he thought of: that first, then the whole of
-    A, then a taste of B if he says so (open items, T-10).
+10. (This was: the rough trial goes further than the one combination he thought of. There is no such trial now:
+    RAT-205.)
 11. Nothing is deleted to save space: "the flights of the weighting not kept are deleted" has no point any more.
 
 **His own changes of 1 January 2027 are no differences and need no approval again** (e1632 to e1647): the weighted
@@ -815,3 +816,4 @@ of the talks and not the reference for the rules (section 7 of the open items sa
 | 0.6, 1 January 2027, 22:45 | his answers to D-4, D-5 and D-7 to D-10; the rough trial on his PC kept (e1643) |
 | 0.7, 1 January 2027, 23:25 | the reviewer's turn 25: the evidence contract, one order along a path, B's wording |
 | 0.8, 2 January 2027 | no number without a circle (WGT-3, his); A and B plainly apart; turn 27. RATIFIED (RAT-204) |
+| 0.9, 2 January 2027, 12:25 | no rough trial of its own (RAT-205, e1654); past sevens by SQL (e1650) |
