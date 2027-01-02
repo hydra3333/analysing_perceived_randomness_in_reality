@@ -35860,3 +35860,17 @@ vector methods are settled; until then this entry holds.
   hits, and the spreads are one ticket's, so nothing of a draw leaks into the choice made for it.
 - Nothing is built; nothing ran on his PC.
 - Next numbers: EX_334 (Claude's); entry 1657; RAT-206; task T058.
+
+## 1657. PCF: THE PREVIEW APPROVED AS THE PATTERN; HANDOVER H-1 v154; THE WHOLE DESIGN BEGUN (2 January 2027)
+
+- **THE OWNER,** of the sample report, 13:07: "I like that report." 13:09, to Claude's proposal (1 the handover, 2 the
+  whole design, 3 the reviewer and then his ratification): "1 yes now please 2 yes please, also outlining
+  opportunities for speed up (eg think the main preference was the existing multiprocessing design reuse - is that in
+  the design initially ? I'd hope for yes) , C where reasonable etc) 3 yes".
+- **SO** step 2 is done: the page is the pattern for the real report. Step 5, the whole design, is in hand. The
+  project's worker scheme is in it from the start (until now both AIs had put it after a first version with one
+  worker; one worker stays the reference for every comparison).
+- **H-1 v154** and its introductory blurb: a new section 6ZZ for entries 1630 to 1656, the rest by named replacements
+  (`CLAUDE_WEB_TOOLS/h1v154/`). Two small tools kept that had lain only in the workspace: `record_keeping/flow.py` and
+  `wrap_entry.py`; and `PCF/PREVIEW/pcf_as_shown.py`.
+- Next numbers: EX_334 (Claude's); entry 1658; RAT-206; task T058.
