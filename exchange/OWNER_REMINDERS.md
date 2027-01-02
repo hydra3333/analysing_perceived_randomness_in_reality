@@ -2119,25 +2119,32 @@ Status: OPEN only for the two settings; the rollout is complete.
 ## R-065  Old reports in ZIPs, which Windows 11 opens like folders (his thought, 2 January 2027)
 
 His words, 11:29: "WIn11 File Explorer treats a zip file as a compressed folder where I can see and access the files
-without unzipping. We may be able to exploit that fact somehow on non-DB type files." And 11:42: "for all draws I was
+without unzipping. We may be able to exploit that fact somehow on non-DB type files." 11:42: "for all draws I was
 wondering more about of all reports for each draw/game in its own zip (which can in turn have trees inside) placed in
-its own a well named subfolder a bit like now somewhat but compressed."
+its own a well named subfolder a bit like now somewhat but compressed." 11:47: "whether it's in a zip or not it is
+still accessible ... so whyy muck around with leaving stuff out and zipping later when it could all be found in one
+place? sqlite files are out though".
 
-**HIS FORM: one ZIP for each draw of each game,** all that draw's reports in it, with folders inside. Claude agrees
-that it is better than Claude's own first thought, a ZIP for every 50 draws: the reports are already made, checked,
-taken away and made again draw by draw, so a change to one draw touches one ZIP. For example
+**HIS FORM: one ZIP for each draw of each game, made at once, the newest like all the others;** all that draw's
+reports in it, with folders inside. For example
 `results\research\POWERBALL\reports\draws\POWERBALL_d01593_REPORTS.zip`, and in it `workbook\`, `texts\` and `csv\`.
-The newest draw stays an open folder as now, and becomes a ZIP when the next one comes (recommended; his to say).
+Claude agrees: the reports are already made, checked, taken away and made again draw by draw, so a change to one draw
+touches one ZIP; and there is one place and one form, and no second step. Databases stay outside.
 **What it would give:** measured in DEV on 29 November 2026, 10,487 files in 685 draw folders, 579 MB, which compress
 to about 100 MB; so 685 ZIPs in their place. There are more methods now.
+**Backups and installs** (his question, 11:49: would the backup see "only the zip file and not its contents to zip
+separately ? or ... perhaps that is what we want so a zip uncompresses in place as a zip ?"): the latter, and it is
+so. Tried in the cloud with the project's own backup and unpacking code on invented trees
+(`CLAUDE_WEB_TOOLS/zip_reports/zip_in_a_backup.py`): 449 ZIPs came out of a backup in their places, byte for byte the
+same; the backup took 1.9 s where 13,470 loose files took 5.4. A release carries no reports, so installs are not
+touched. His exclusion list could still leave out reports by folder or ZIP, no longer single files within one.
 **What to weigh:** what opens out of a ZIP is a copy to read, and changes to it are not kept; Explorer's search does
-not look well inside ZIPs. These programs must learn the new form: the reporting job (`report_job.py`, the inventory
-of what is current) and the database build, which reads three CSV files of every draw (`DB/system/db_report_files.py`;
-Python reads them straight out of a ZIP). The first is shared code of every method, so its effect is looked at first
-and he decides; the second belongs to the part DB. No forecast, score or result changes. **Not for** databases, nor
-for anything in Git: Git compresses already, and neither he nor the reviewer could compare or read a zipped file
-there.
-**Already so today:** every backup and release is a ZIP, so a report in a backup can be opened without a restore.
+not look well inside ZIPs; whether Explorer opens a ZIP that lies in another ZIP (a backup) is not known to Claude: he
+can try it. These programs must learn the new form: the reporting job (`report_job.py`, the inventory of what is
+current) and the database build, which reads three CSV files of every draw (`DB/system/db_report_files.py`; Python
+reads them straight out of a ZIP). The first is shared code of every method, so its effect is looked at first and he
+decides; the second belongs to the part DB. No forecast, score or result changes. **Not for** anything in Git: Git
+compresses already, and neither he nor the reviewer could compare or read a zipped file there.
 **When:** with the next change of the reports, together with R-053. PCF's own reports can take this form from the
 start: PCF open items, section 6.
 

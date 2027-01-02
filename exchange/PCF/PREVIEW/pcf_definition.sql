@@ -542,7 +542,8 @@ FROM flight JOIN barrel ON brl_id = flt_brl_id JOIN prediction ON prd_id = flt_p
      JOIN start ON stt_lcs_id = prd_lcs_id AND stt_brl_id = flt_brl_id AND stt_particle = (flt_order - 1) % brl_particles + 1
      JOIN path ON pth_id = stt_pth_id;
 
--- v_met: every circle that a flight met, in order, and what came of it. Give it a prediction
+-- v_met: every circle that a flight met, and what came of it. Give it a prediction. In order: ORDER BY barrel, order_of_capture,
+-- launch, millionths, tie_rank, box_row, box_col
 --   prediction: the prediction
 --   barrel: MAIN or POWERBALL
 --   order_of_capture: the flight
@@ -555,13 +556,18 @@ FROM flight JOIN barrel ON brl_id = flt_brl_id JOIN prediction ON prd_id = flt_p
 --   near: how near the path came to its centre
 --   chance: 1 - near / radius
 --   outcome: CAUGHT; MISSED; or TAKEN, caught earlier, where nothing was asked
+--   millionths: how far along in whole millionths of a box, as the order has it
+--   tie_rank: the number's place in the draw's order for ties
+--   box_row: the row of the box, the board laid out again and again
+--   box_col: its column
 CREATE VIEW v_met AS
 SELECT prd_id AS prediction, brl_name AS barrel, flt_order AS order_of_capture, pbx_launch AS launch, pbx_millionths / 1e6 AS flown,
        pbx_number AS number, circle.times, circle.weight, circle.radius, pbx_near AS near, 1 - pbx_near / circle.radius AS chance,
        CASE WHEN pbx_launch = flt_launch AND pbx_row = flt_row AND pbx_col = flt_col THEN 'CAUGHT'
             WHEN EXISTS (SELECT 1 FROM flight AS earlier WHERE earlier.flt_prd_id = prd_id AND earlier.flt_brl_id = flight.flt_brl_id
                          AND earlier.flt_order < flight.flt_order AND earlier.flt_number = pbx_number) THEN 'TAKEN'
-            ELSE 'MISSED' END AS outcome
+            ELSE 'MISSED' END AS outcome,
+       pbx_millionths AS millionths, pbx_tie_rank AS tie_rank, pbx_row AS box_row, pbx_col AS box_col
 FROM prediction JOIN recipe ON rcp_id = prd_rcp_id JOIN flight ON flt_prd_id = prd_id JOIN barrel ON brl_id = flt_brl_id
      JOIN start ON stt_lcs_id = prd_lcs_id AND stt_brl_id = flt_brl_id AND stt_particle = (flt_order - 1) % brl_particles + 1
      JOIN number_before AS ending ON ending.nbf_tgt_number = prd_tgt_number AND ending.nbf_brl_id = flt_brl_id

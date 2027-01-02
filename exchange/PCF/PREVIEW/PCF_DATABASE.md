@@ -619,7 +619,7 @@ Rows in the sample (Powerball and Oz Lotto): 1,761,056 and 1,079,062.
 
 What a table, a view or a column means.
 
-Rows in the sample (Powerball and Oz Lotto): 277 and 277.
+Rows in the sample (Powerball and Oz Lotto): 285 and 285.
 
 | Column | Type | Key | What it means |
 | :-- | :-- | :-- | :-- |
@@ -766,7 +766,7 @@ A flight: who flew, from where, how far, and who caught it.
 
 ### v_met
 
-Every circle that a flight met, in order, and what came of it. Give it a prediction.
+Every circle that a flight met, and what came of it. Give it a prediction. In order: ORDER BY barrel, order_of_capture, launch, millionths, tie_rank, box_row, box_col.
 
 | Column | What it means |
 | :-- | :-- |
@@ -782,6 +782,10 @@ Every circle that a flight met, in order, and what came of it. Give it a predict
 | `near` | how near the path came to its centre |
 | `chance` | 1 - near / radius |
 | `outcome` | CAUGHT; MISSED; or TAKEN, caught earlier, where nothing was asked |
+| `millionths` | how far along in whole millionths of a box, as the order has it |
+| `tie_rank` | the number's place in the draw's order for ties |
+| `box_row` | the row of the box, the board laid out again and again |
+| `box_col` | its column |
 
 ### v_launch
 

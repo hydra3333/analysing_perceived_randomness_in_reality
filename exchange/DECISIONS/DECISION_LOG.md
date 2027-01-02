@@ -35791,3 +35791,26 @@ vector methods are settled; until then this entry holds.
 - **FOUND in the code:** the database build reads three CSV files of every draw, so it too would have to read them out
   of the ZIPs. Nothing decided; to be weighed with the next change of the reports.
 - Next numbers: EX_334 (Claude's); entry 1653; RAT-205; task T058.
+
+## 1653. PCF: TURN 29 MET; THE REPORT IN PLAIN ENGLISH; TURN 30; AND ZIPS IN A BACKUP TRIED (2 January 2027)
+
+- **THE REVIEWER'S TURN 29,** revision 2 (`7e114152`), relayed by the owner at 11:52. To the reviewer the owner had
+  written: "I found the stated meaning of nearly all sectiions and how to interpret them as rather obscure."
+- **THE SAMPLE REPORT, ALL EIGHT SECTIONS WRITTEN ANEW:** each a question, then what we did, what we found with an
+  example from its own figures, and what it means; the words change with the choices made; a word list at the top; a
+  line for blind luck in the tables; "Is that a lot?" answered in words.
+  `PCF/PREVIEW/PCF_SAMPLE_REPORT_A_INVENTED.html`, `.txt` and `..._AS_SHOWN.txt`.
+- **TWO FAULTS THE REVIEWER FOUND, both Claude's, mended:** "nearly always" had no ground (an upper limit of 100% says
+  nothing); the page now tells how many entries as good luck gives among so many, on average. And the replay check had
+  sorted both lists, so it did not prove the order: it now compares in the order met, 268,059 circles of 223
+  predictions the same, and two circles swapped on purpose noticed 334 times of 334.
+- **CLAUDE'S ANSWER: `exchange/Claude_R062_PCF_Joint_Turn_30_20270102.md`.** Nearly all taken; the design corrections
+  stand as T-19 in PCF's open items, for step 5. Two differences: the average count in place of "No useful limit", and
+  one rule for the limit of 1,000 boxes, not two.
+- **THE ROUGH TRIAL:** both AIs now advise to leave it out as a step of its own, its work going to 7b and to step 8.
+  **It waits for the owner's yes,** since it changes D-10.
+- **R-065,** his words of 11:47 and 11:49: the newest draw's reports go into a ZIP at once like the others; and a ZIP
+  should come out of a backup as a ZIP. Tried in the cloud with the project's own code: so it does, 449 of 449 the
+  same byte for byte, and faster (`CLAUDE_WEB_TOOLS/zip_reports/`).
+- Nothing is built; nothing ran on his PC.
+- Next numbers: EX_334 (Claude's); entry 1654; RAT-205; task T058.

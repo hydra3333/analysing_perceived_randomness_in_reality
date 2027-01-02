@@ -8,7 +8,8 @@ without a word.
 ## 1. The roadmap, and where we are
 
 He asked for a plain one (to the reviewer, 1 January 2027). This is the only one. **STEP 1 IS DONE. NOW: step 2, the
-preview: made, in `PREVIEW/`, and to be looked at.** A goes first; B follows on its own merits.
+preview: made, in `PREVIEW/`, read by the reviewer, its report rewritten in plain English; the owner and Claude go
+through it.** A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -115,6 +116,31 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
 - **T-18. ANY in B.** Every particle of every repeat has a path of its own, so one table of the 360 directions serves
   all starts of a board. The trial left out flights not caught within 60 boxes (100 to 200 in a million); the program
   follows each to 1,000 boxes and turns it.
+- **T-19. For the whole design (step 5), from turns 29 and 30.** The draft tables stay as they are in outline. To be
+  built in:
+  - each prediction names the run that made it, so that a recipe added later to an old draw can never pass for a
+    forecast made in advance; a later score or correction is told apart from it;
+  - no doubles where a key may be empty: a rule of uniqueness for each kind of row (a recipe, a control, B's pool of
+    five), and a control has no parameters;
+  - one check after a run that prediction, launches, starts, paths and flights belong together, and that each ticket
+    is seven different numbers of the barrel and agrees with who was caught;
+  - a score that is missing is shown as missing, and not as NEXT; Oz Lotto's supplementaries are not called
+    Powerballs;
+  - everything of EVD-2 by SQL: the draw a start came from, its own place and a borrowed one apart, every flag when
+    two hold at once, the exact heading, the weighting's rank;
+  - the limit of a flight is 1,000,000,000 whole millionths of a box, measured as every other distance; nearer than a
+    thousand-millionth of a box to a centre is through it, and an average move shorter than a million-millionth has no
+    direction: each written down, and tried just on both sides;
+  - the names of the random numbers frozen to the letter, with a small worked example over two blocks; adding a recipe
+    changes no other's numbers;
+  - replays compared in the order met, with two circles swapped on purpose; a wider circle added later leaves old
+    flights alone;
+  - TOP on both boards first, then the going on (SNG-2); the preview did one board after the other, with the same
+    tickets;
+  - FLY takes and gives numbers alone, and says when it needs more path or more random numbers; it never cuts a flight
+    short;
+  - for B, settled before it is built, since its flights are not kept: numbers never caught have their row too; the
+    bins, launches and borrowed directions for each seed; how many seats the tie order filled.
 
 ## 4. The corrections, and what will prove each
 
@@ -181,9 +207,10 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   circles; walking backwards from a draw to its likelier launches; 5 to 10 variables in a factorial design, whole or
   in part (a part cannot tell every joint effect), grid or sweep; honing the loops to a smallest good set, tried on
   draws that did not choose it.
-- **Files in ZIPs (the owner's thought, 2 January 2027, e1651):** Windows 11 opens a ZIP as a folder, so files other
-  than databases can lie in one and still be looked at. For PCF: the latest report lies open, and each older one in a
-  ZIP of its own. To be weighed at step 5. For the project's other reports: reminder R-065.
+- **Files in ZIPs (the owner's thought, 2 January 2027, e1651 to e1653):** Windows 11 opens a ZIP as a folder, so
+  files other than databases can lie in one and still be looked at. For PCF: each run's reports go straight into a ZIP
+  of their own, the newest like the others: "why muck around with leaving stuff out and zipping later". To be weighed
+  at step 5. For the project's other reports: reminder R-065.
 - **For later, from the talks:** bounced edges; starting anywhere inside the box; starts from the longest absent, or
   from an exit place's average place; geometry learned from the draws (R-050); more seeds; how B's forecast settles
   after 10, 100 and 1,000 repeats (his checkpoints: B's totals and halves do not hold it, so it must be counted while

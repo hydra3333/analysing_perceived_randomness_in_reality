@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 January 2027, 11:43 (entries 1116 to 1652: seven families released on 14 December; E_73 and
+**Last updated:** 2 January 2027, 11:59 (entries 1116 to 1653: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -122,11 +122,11 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   B (R-062B), 10,000 added up (provisional), very infrequent. One program with two commands, four databases; 276
   settings, 1,380 combinations with the seed; ANY in both; R-063 parked. The talks are joint turns 18 to 27; your
   decisions are entries 1631 to 1648. STEP 2, THE PREVIEW, IS MADE (entry 1649), in
-  `exchange/PCF/PREVIEW/`: begin with `PCF_PREVIEW.md` and the sample report. You like it, and want
-  its words in plain English (entry 1650). WAITING ON: the reviewer's answer to joint turn 28 (the plain English; is
-  the rough trial still worth it; a design in parts, and C). Then Claude's summary and a page brought up to date,
-  and you and Claude go through it section by section. Whether the rough trial (step 3) stays is for you to say
-  after that. Your thought of reports in ZIPs: R-065 (entry 1652).
+  `exchange/PCF/PREVIEW/`: begin with `PCF_PREVIEW.md` and the sample report. You like it, and its words are now in plain English, after the
+  reviewer's turn 29 (Claude's answer: turn 30; entry 1653). NOW: you and Claude go through the page section by
+  section. WAITING ON YOU: your yes or no to leaving out the rough trial as a step of its own (both AIs advise it; its
+  work goes to 7b and 8). Then the whole design, with T-19 of the open items. Your thought of reports in ZIPs: R-065
+  (entry 1653).
   Nothing is built, and no run is
   authorised. After PCF's A: B when you wish; and R-058. The incoming leads are settled (entries 1486 to
   1489 and 1503; the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.14 (RAT-203, entry 1610); the pull puts it
@@ -474,4 +474,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1653; RAT-205; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1654; RAT-205; task T058. The decision log's last entry is the authority.

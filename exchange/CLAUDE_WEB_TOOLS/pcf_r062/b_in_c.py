@@ -100,7 +100,7 @@ def any_c(near: np.ndarray, number: list, way: np.ndarray, radius: np.ndarray, r
 def main(targets: int) -> None:
     whole = {}
     for name in MAIN:
-        spent, sets, differ, lost = {}, {'fixed': 0, 'ANY': 0}, {'fixed': 0, 'ANY': 0}, 0
+        spent, sets, differ, lost = {}, {'fixed': 0, 'ANY': 0}, {'fixed': 0, 'ANY': 0, 'threads': 0}, 0
 
         def clock(what: str, work):
             begun = time.perf_counter()
@@ -127,23 +127,29 @@ def main(targets: int) -> None:
                     turned = [([labels[number] for number in seven], one) for seven in sevens.values() for one in radii]
                     lists = {key: one.tolist() for key, one in radii.items()}
                     slow = clock('fixed, NumPy', lambda: [fixed_numpy(its, lists[one], rows) for its, one in fixed])
-                    fast = clock('fixed, C', lambda: [fixed_c(its, wide[one], rows) for its, one in fixed])
+                    fixed_one = fast = clock('fixed, C', lambda: [fixed_c(its, wide[one], rows) for its, one in fixed])
                     differ['fixed'] += sum(int((a != b).sum()) for a, b in zip(slow, fast))
                     slow = clock('ANY, NumPy', lambda: [any_numpy(near, some, way, wide[one], rows) for some, one in turned])
-                    fast = clock('ANY, C', lambda: [any_c(near, some, way, wide[one], rows) for some, one in turned])
+                    any_one = fast = clock('ANY, C', lambda: [any_c(near, some, way, wide[one], rows) for some, one in turned])
                     for (a, a_out), (b, b_out) in zip(slow, fast):
                         differ['ANY'] += int((a_out != b_out).sum()) + int((a[a_out == 0] != b[a_out == 0]).sum())
                         lost += int(a_out.sum())
                     with ThreadPoolExecutor(2) as pool:
-                        clock('fixed, C, two threads', lambda: list(pool.map(lambda job: fixed_c(job[0], wide[job[1]], rows), fixed)))
-                        clock('ANY, C, two threads',
-                              lambda: list(pool.map(lambda job: any_c(near, job[0], way, wide[job[1]], rows), turned)))
+                        fixed_two = clock('fixed, C, two threads',
+                                          lambda: list(pool.map(lambda job: fixed_c(job[0], wide[job[1]], rows), fixed)))
+                        any_two = clock('ANY, C, two threads',
+                                        lambda: list(pool.map(lambda job: any_c(near, job[0], way, wide[job[1]], rows), turned)))
+                    differ['threads'] += sum(int((a != b).sum()) for a, b in zip(fixed_one, fixed_two))
+                    differ['threads'] += sum(int((a[a_out == 0] != b[b_out == 0]).sum()) if (a_out == b_out).all() else REPEATS
+                                             for (a, a_out), (b, b_out) in zip(any_one, any_two))
                     sets['fixed'] += len(fixed)
                     sets['ANY'] += len(turned)
         print(f'{name}, {targets} targets, {REPEATS:,} repeats. Settings with a seed (each board by itself): fixed {sets["fixed"]:,}, '
               f'ANY {sets["ANY"]:,}.')
-        print(f'  Numbers caught that differ between NumPy and C: fixed {differ["fixed"]}, ANY {differ["ANY"]}; repeats of ANY left out, '
-              f'beyond 60 boxes or out of numbers: {lost:,} of {sets["ANY"] * REPEATS:,}')
+        print(f'  Numbers caught that differ between NumPy and C: fixed {differ["fixed"]}, ANY {differ["ANY"]}; '
+              f'between C with one thread and with two: {differ["threads"]}')
+        print(f'  Repeats of ANY left out, a path beyond 60 boxes or a row of random numbers too short: {lost:,} of '
+              f'{sets["ANY"] * REPEATS:,}')
         for what, took in spent.items():
             minutes = took / targets * TARGETS / 60
             whole[what] = whole.get(what, 0.) + minutes

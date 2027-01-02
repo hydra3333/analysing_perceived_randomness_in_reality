@@ -254,16 +254,26 @@ def main(folder: Path, game: str, only: int = None) -> None:
     base.commit()
     base.execute('ANALYZE')
     base.commit()
-    wrong = circles = 0
+    wrong = circles = swapped = noticed = 0
     for prediction, by_board in samples.items():
         for board, told in by_board.items():
             got = base.execute('SELECT order_of_capture, number, chance, outcome FROM v_met JOIN barrel ON brl_name = barrel '
-                               'WHERE prediction = ? AND brl_id = ?', (prediction, board)).fetchall()
+                               'WHERE prediction = ? AND brl_id = ? '
+                               'ORDER BY order_of_capture, launch, millionths, tie_rank, box_row, box_col', (prediction, board)).fetchall()
             circles += len(told)
-            wrong += sorted(one[:2] + (one[3],) for one in got) != sorted(one[:2] + (one[3],) for one in told) or max(
-                abs(a[2] - b[2]) for a, b in zip(sorted(got), sorted(told))) > 1e-9
-    print(f'{game}: {len(samples)} predictions told by v_met and set beside the run: {circles:,} circles met, {wrong} boards that differ; '
+            wrong += differ(got, told)
+            pair = next((i for i in range(len(told) - 1) if told[i][0] == told[i + 1][0] and told[i][1] != told[i + 1][1]), None)
+            if pair is not None:                                             # planted: two circles of one flight, the wrong way round
+                swapped += 1
+                noticed += differ(got, told[:pair] + [told[pair + 1], told[pair]] + told[pair + 2:])
+    print(f'{game}: {len(samples)} predictions told by v_met and set beside the run, in order: {circles:,} circles met, '
+          f'{wrong} boards that differ; two circles put the wrong way round on purpose: noticed in {noticed} of {swapped} boards; '
           f'foreign keys broken: {len(base.execute("PRAGMA foreign_key_check").fetchall())}; {file.stat().st_size / 1e6:,.0f} MB')
+
+
+def differ(got: list, told: list) -> bool:
+    """Whether what the view tells is not what the run did, circle by circle in the order met."""
+    return len(got) != len(told) or any(a[:2] != b[:2] or a[3] != b[3] or abs(a[2] - b[2]) > 1e-9 for a, b in zip(got, told))
 
 
 def one_target(base, game, boards, target, numbers, mains, more, balls, seeds, keys, samples, pick) -> None:

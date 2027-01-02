@@ -1,151 +1,237 @@
 THE SAMPLE REPORT AS IT SHOWS ON OPENING (Powerball), copied from the page PCF_SAMPLE_REPORT_A_INVENTED.html as text.
 Invented draws: pure chance. Long tables are cut after eight rows; the page has them whole, and the same for Oz Lotto.
-[bar at the top] SAMPLE: INVENTED DRAWS, PURE CHANCE Game Powerball Oz Lotto 1 What this is 2 How it behaves 3 Ranking
-by levels 4 Top 100 5 One against the other 6 One recipe 7 The next draw 8 What was run
+[bar at the top] INVENTED DRAWS: EVERY LEAD HERE IS LUCK Game Powerball Oz Lotto 1 Does it help? 2 How the picks behave
+3 Best choices 4 Best entries 5 One thing changed 6 One entry's story 7 The next draw 8 Check it
 
-# PCF, R-062A: single prediction
+# PCF experiment A: do earlier draws help us pick?
+Seven particles fly over a board of the numbers. Every number has a circle round it. A particle that passes through a
+circle may be caught there: always at the centre, less and less likely towards the rim. The first seven numbers that
+catch one are our ticket, called TOP. The particles then fly on until only seven numbers are left. Those are a second
+ticket, called WORST. One more particle picks the Powerball in the same way, on a board of its own.
+Where the particles start, and which way they fly, comes from earlier draws. The question: do such tickets get more
+numbers right than blind luck? We expect not.
+Powerball: 200 test draws, 1398 to 1597, each predicted from the draws before it alone. 2 later draws are kept apart.
+Draw 1600 has not been drawn yet. No score is missing.
+The words used on this page
+  | Hit | One main number right. The Powerball is counted apart. |
+  | Recipe | One full set of choices: starting numbers, history, vector, circle, radius share and seed. We tried 1,380. |
+  | Seed | Which random numbers decide the catches. The same seed always gives the same tickets. We use five. |
+  | Entry | One recipe's TOP tickets, or its WORST tickets, followed through all the test draws: 2,760 entries. |
+  | Division wins | Prize categories. "8x4 9x2" means Division 8 won four times and Division 9 twice. |
+  | Points | A score for wins, not money. Division 9 earns 1, Division 8 earns 2, and so on; Division 1 earns 18. Only the best win of a draw counts. |
+  | Blind luck | What a ticket gets that is picked with eyes shut: on average 280.0 hits in 200 draws. |
+  | Ordinary, unusual | Luck pushes results up and down. One entry is commonly within about 14 hits of that average; this distance is one usual spread. Averages and differences have spreads of their own. Up to 2 spreads we call ordinary, beyond 2 unusual, beyond 3 very unusual; the figure in brackets counts them. Among many results side by side, one or two unusual ones are to be expected. |
+A word with dots under it: point at it to see what it means. Every section begins in the same way: what we did, what we
+found, and what it means. You can stop there; the tables below are for looking further.
 
-## 1. What this is
-One scored ticket is what one run caught. Seven particles fly over the board of numbers, by rules taken from the earlier
-draws, each until a number's circle catches it. The seven caught first are TOP. The same particles then go on until
-seven numbers are left: those are WORST. In Powerball one more particle does the same for the Powerball.
-The question: do these numbers come up in the next draw more often than luck allows? What we expect: no.
-Powerball: the marked 200 draws, 1398 to 1597, each forecast from the draws before it alone; 2 draws since, kept apart;
-and the next one, 1600, not drawn yet. 1,380 predictions for every draw: 276 settings with five seeds. None is missing.
-  [box] The one figure named beforehand. The average hits of TOP over the 540 weighted predictions whose direction comes
-  from earlier draws: 280.42, where luck gives 280.0 (+0.19 usual spreads). The same with ANY, a direction by pure
-  chance, matched one to one: 281.79; the difference is -0.49 usual spreads. Nobody picked it by looking. It has no pass
-  mark.
+## 1. Did using earlier draws help?
+What we did. Before looking at any result we chose one figure to judge by: the average hits of TOP over 540 of the
+recipes, those with weighted circles and a direction taken from earlier draws.
+What we found. Over 200 draws they average 280.42 hits. Blind luck averages 280.0. The same recipes with a random
+direction (ANY) average 281.79.
+What it means. No sign that earlier draws help. The gap to luck is ordinary (+0.19), and so is the gap to the random
+directions (-0.49).
 
-### The controls, and blind luck
-  | Control | End | Hits | Points | As if matched | Powerballs right | Divisions |
-  | LAST, the last draw again | TOP | 288 | 16 | 128 | 11 | 6x1 8x4 9x4 |
-  | FREQUENCY, most and least drawn so far | TOP | 270 | 6 | 111 | 11 | 8x1 9x4 |
-  | FREQUENCY, most and least drawn so far | WORST | 284 | 2 | 124 | 7 | 9x2 |
-  | Blind luck, one ticket |  | 280.0, spread 13.6 | 6.7, spread 3.5 |  |  |  |
+### How do two very simple choices do?
+If simply playing the last draw again does as well as our recipes, the recipes have added nothing.
+  | Simple choice | Hits | Points | Points if the Powerball were always right | Powerballs right | Division wins |
+  | The last draw again | 288 | 16 | 128 | 11 | 6x1 8x4 9x4 |
+  | The numbers drawn most often so far | 270 | 6 | 111 | 11 | 8x1 9x4 |
+  | The numbers drawn least often so far | 284 | 2 | 124 | 7 | 9x2 |
+  | Blind luck, on average | 280.0 | 6.7 | 118.9 | 10.0 | 6x0.2 7x0.2 8x1.1 9x3.1 |
 
-## 2. How it behaves
-This says what the machine does, whether or not it gains anything.
-  | Starting numbers | End | Of the last draw's seven it takes | of those, come again | Changes from draw to draw | Two seeds share |
-  | LAST_DRAW | TOP | 1.29 | 0.27 | 5.49 | 3.75 |
+## 2. How do the picks behave?
+
+### Do we just pick the last draw's numbers again? Do two seeds agree?
+What we did. For every ticket we counted how many of its seven main numbers came from the draw just before, and how many
+it shares with the same recipe's ticket under another seed.
+What we found. Starting from the last draw (LAST_DRAW), TOP takes 1.28 of its numbers from it on average; a blind ticket
+takes 1.40. Two seeds share 3.75 numbers; two blind tickets share 1.40.
+What it means. Starting from the last draw does not mean playing it again. The recipe settles part of a ticket, and
+chance the rest. Seeds that agree are not more likely to be right: they can agree and both be wrong.
+  | Starting numbers | Ticket | Numbers from the last draw | of those, drawn again | New numbers since the ticket before | Numbers two seeds share |
+  | LAST_DRAW | TOP | 1.28 | 0.27 | 5.49 | 3.75 |
   | LAST_DRAW | WORST | 1.50 | 0.30 | 5.50 | 3.65 |
-  | MOST_DRAWN | TOP | 1.43 | 0.29 | 4.68 | 3.44 |
-  | MOST_DRAWN | WORST | 1.39 | 0.28 | 5.01 | 3.40 |
+  | MOST_DRAWN | TOP | 1.42 | 0.29 | 4.68 | 3.44 |
+  | MOST_DRAWN | WORST | 1.39 | 0.29 | 5.01 | 3.40 |
   | LEAST_DRAWN | TOP | 1.42 | 0.29 | 4.60 | 3.45 |
   | LEAST_DRAWN | WORST | 1.39 | 0.28 | 4.91 | 3.41 |
-All are averages out of seven. Two tickets with nothing in common would share 1.40.
+  | Blind luck |  | 1.40 | 0.28 | 5.60 | 1.40 |
+Averages for one ticket of seven numbers, over the 200 test draws.
 
-### The circles met, by their chance
-A free circle is asked once as the particle passes: caught or missed. In each bin the number caught should be near what
-the chances add up to: a gap between -2 and +2 usual spreads is ordinary. It checks the program, not the lottery.
-"Taken" are circles whose number had already been caught: nothing is asked there.
-  | Board | For | Chance | Asked | Missed | Caught | Chances add up to | Gap, in usual spreads | Taken |
-  | Main numbers | TOP | 0% to 10% | 347,841 | 330,380 | 17,461 | 17,423 | +0.06 | 32,475 |
-  | Main numbers | TOP | 10% to 20% | 359,000 | 305,298 | 53,702 | 53,820 | -0.11 | 33,723 |
-  | Main numbers | TOP | 20% to 30% | 369,600 | 277,843 | 91,757 | 92,186 | -0.30 | 34,587 |
-  | Main numbers | TOP | 30% to 40% | 361,342 | 235,532 | 125,810 | 126,756 | -0.63 | 33,474 |
-  | Main numbers | TOP | 40% to 50% | 380,376 | 209,253 | 171,123 | 171,341 | -0.13 | 35,094 |
-  | Main numbers | TOP | 50% to 60% | 369,146 | 164,915 | 204,231 | 203,258 | +0.60 | 34,203 |
-  | Main numbers | TOP | 60% to 70% | 389,901 | 135,937 | 253,964 | 252,919 | +0.64 | 35,812 |
-  | Main numbers | TOP | 70% to 80% | 373,701 | 92,278 | 281,423 | 279,987 | +1.06 | 34,445 |
+### Do the circles catch as often as they should?
+What we did. When a particle passes through a circle that is still free, the program works out its chance of being
+caught, from how near the centre it passes. A random number then decides. We sorted all these moments by their chance
+and counted the catches.
+What we found. An example: main numbers, finding TOP, chances from 40% to 50%. There were 380,376 tries. By their
+chances 171,341 should be caught, and 171,123 were.
+What it means. Yes, they do. In 39 of 40 such groups the gap is ordinary; one in 20 or so stands out by luck. This
+checks our program. It says nothing about the lottery.
+All the groups of chances, and how often a particle had to be launched again
+  | Board | Stage | Chance | Tries | Missed | Caught | Should be caught | Is the gap a lot? | Passed through: number already taken |
+  | Main numbers | finding TOP | 0% to 10% | 347,841 | 330,380 | 17,461 | 17,423 | no, ordinary (+0.06) | 32,475 |
+  | Main numbers | finding TOP | 10% to 20% | 359,000 | 305,298 | 53,702 | 53,820 | no, ordinary (-0.11) | 33,723 |
+  | Main numbers | finding TOP | 20% to 30% | 369,600 | 277,843 | 91,757 | 92,186 | no, ordinary (-0.30) | 34,587 |
+  | Main numbers | finding TOP | 30% to 40% | 361,342 | 235,532 | 125,810 | 126,756 | no, ordinary (-0.63) | 33,474 |
+  | Main numbers | finding TOP | 40% to 50% | 380,376 | 209,253 | 171,123 | 171,341 | no, ordinary (-0.13) | 35,094 |
+  | Main numbers | finding TOP | 50% to 60% | 369,146 | 164,915 | 204,231 | 203,258 | no, ordinary (+0.60) | 34,203 |
+  | Main numbers | finding TOP | 60% to 70% | 389,901 | 135,937 | 253,964 | 252,919 | no, ordinary (+0.64) | 35,812 |
+  | Main numbers | finding TOP | 70% to 80% | 373,701 | 92,278 | 281,423 | 279,987 | no, ordinary (+1.06) | 34,445 |
   ... 36 more rows
-Main numbers, for TOP: 1,960,980 flights, 25 of them launched again after 1,000 boxes, none more than 2 times in all.
-Main numbers, going on for WORST: 5,882,940 flights, 24,038 of them launched again after 1,000 boxes, none more than 3
-times in all. Powerball, for TOP: 280,140 flights, 0 of them launched again after 1,000 boxes, none more than 1 times in
-all. Powerball, going on for WORST: 5,042,520 flights, 410,750 of them launched again after 1,000 boxes, none more than
-4 times in all. Starts out of the ordinary: NO_DIRECTION 5 of 69,832.
+A particle that is not caught within 1,000 boxes is launched again, turned a little. How often that happened, over the
+200 test draws:
+  | Board | Stage | Flights | Launched again | Most launches of one flight |
+  | Main numbers | finding TOP | 1,932,000 | 25 | 2 |
+  | Main numbers | going on for WORST | 5,796,000 | 23,667 | 3 |
+  | Powerball | finding TOP | 276,000 | 0 | 1 |
+  | Powerball | going on for WORST | 4,968,000 | 406,457 | 4 |
+Of 68,800 starts, 5 had moves that cancel out, so they flew at the fixed angle we agreed for that (NO_DIRECTION).
 
-## 3. Ranking by levels
-Put the loops in any order with the arrows; the first one alone is a plain ranking of it. All values of the first are
-shown, the best 5 of the second, and the best 2 of each deeper one; the limits can be changed. Each figure is the
-average of ALL the predictions behind it, also of those not shown. Press + to open a branch.
+## 3. Which choices did best on average?
+What we did. We put together all entries that share one choice, here the starting numbers, TOP and WORST apart, and took
+their average over the 200 test draws (1398 to 1597). Press + to split a group by the next choice. The arrows change
+which choice comes first.
+What we found. First comes LAST_DRAW, WORST: its 420 entries average 282.41 hits. Blind luck averages 280.00.
+What it means. No reason to prefer it. Somebody has to come first, and 2.41 hits ahead of luck over 200 draws is
+ordinary: luck alone often does as much.
   [choice] Show: TOP and WORST / TOP alone / WORST alone
-  [choice] Ranked by: hits, then points / points, then hits / points as if matched, then hits / wins in Division 1 /
-  wins in Division 2 / wins in Division 3 / wins in Division 4 / wins in Division 5 / wins in Division 6 / wins in
-  Division 7 / wins in Division 8 / wins in Division 9
-  [choice] Draws: the marked 200 / the last 100 of them / the draws since
-  [choice] Second level: best: 5 / 1 / 2 / 3 / 10 / all
-  [choice] Deeper: best: 2 / 1 / 3 / 5 / all
-  [buttons] Order of the loops: < Starting numbers > < History > < Vector > < Circle > < Radius share > < Seed >
-  |  | Starting numbers > History > Vector > Circle > Radius share > Seed | End | Predictions | Hits | Points | Points as if matched | Powerballs right | Lead | Divisions, on average |
-  | 1 | +LAST_DRAW | WORST | 420 | 282.41 | 6.37 | 120.3 | 10.18 | +0.91 | 6x0.2 7x0.2 8x1.0 9x3.0 |
-  | 2 | +LEAST_DRAWN | TOP | 480 | 281.69 | 7.11 | 119.5 | 10.48 | +0.64 | 6x0.2 7x0.2 8x1.2 9x3.4 |
-  | 3 | +LEAST_DRAWN | WORST | 480 | 281.69 | 6.72 | 119.8 | 9.50 | +0.71 | 6x0.2 7x0.2 8x1.1 9x3.0 |
-  | 4 | +LAST_DRAW | TOP | 420 | 280.89 | 5.58 | 119.0 | 9.16 | +0.29 | 6x0.1 7x0.2 8x0.8 9x2.9 |
-  | 5 | +MOST_DRAWN | TOP | 480 | 280.02 | 6.49 | 119.0 | 10.31 | +0.01 | 6x0.1 7x0.2 8x1.0 9x3.2 |
-  | 6 | +MOST_DRAWN | WORST | 480 | 278.21 | 7.10 | 117.4 | 10.96 | -0.76 | 6x0.2 7x0.2 8x1.1 9x3.4 |
-The lead tells how far a group's average hits lie from luck, in usual spreads; it is worked out for a loop by itself,
-over the marked 200 draws. Between -2 and +2 is usual. It describes, and is no test.
+  [choice] In order of: hits, then points / points, then hits / points if the Powerball were always right, then hits /
+  wins in Division 1, then hits / wins in Division 2, then hits / wins in Division 3, then hits / wins in Division 4,
+  then hits / wins in Division 5, then hits / wins in Division 6, then hits / wins in Division 7, then hits / wins in
+  Division 8, then hits / wins in Division 9, then hits
+  [choice] Draws: all 200 test draws / the last 100 test draws / the later draws
+  [choice] Show of the second choice: the best: 5 / 1 / 2 / 3 / 10 / all
+  [choice] of each deeper one: the best: 2 / 1 / 3 / 5 / all
+  [buttons] Order of the choices: < Starting numbers > < History > < Vector > < Circle > < Radius share > < Seed >
+  | Rank | Choice | Ticket | Entries | Hits | Points | Points if the Powerball were always right | Powerballs right | Division wins | Hits ahead of luck | Is that a lot? |
+  |  | Blind luck |  |  | 280.00 | 6.65 | 118.9 | 10.00 | 6x0.2 7x0.2 8x1.1 9x3.1 |  |  |
+  | 1 | +LAST_DRAW | WORST | 420 | 282.41 | 6.37 | 120.3 | 10.18 | 6x0.2 7x0.2 8x1.0 9x3.0 | +2.41 | no, ordinary (+0.91) |
+  | 2 | +LEAST_DRAWN | TOP | 480 | 281.69 | 7.11 | 119.5 | 10.48 | 6x0.2 7x0.2 8x1.2 9x3.4 | +1.69 | no, ordinary (+0.64) |
+  | 3 | +LEAST_DRAWN | WORST | 480 | 281.69 | 6.72 | 119.8 | 9.50 | 6x0.2 7x0.2 8x1.1 9x3.0 | +1.69 | no, ordinary (+0.71) |
+  | 4 | +LAST_DRAW | TOP | 420 | 280.89 | 5.58 | 119.0 | 9.16 | 6x0.1 7x0.2 8x0.8 9x2.9 | +0.89 | no, ordinary (+0.29) |
+  | 5 | +MOST_DRAWN | TOP | 480 | 280.02 | 6.49 | 119.0 | 10.31 | 6x0.1 7x0.2 8x1.0 9x3.2 | +0.02 | no, ordinary (+0.01) |
+  | 6 | +MOST_DRAWN | WORST | 480 | 278.21 | 7.10 | 117.4 | 10.96 | 6x0.2 7x0.2 8x1.1 9x3.4 | -1.79 | no, ordinary (-0.76) |
+Every figure is the average for one entry. Rows that the limits hide still count in the averages. ANY with LAST_DRAW
+uses no history, so its entries stand under NOT_USED, and RECENT and ALL are not made up quite alike; section 5 compares
+like with like.
+What the choices mean
+Starting numbers: the seven numbers the particles start from.
+  - LAST_DRAW: the last draw's seven.
+  - MOST_DRAWN: the seven drawn most often.
+  - LEAST_DRAWN: the seven drawn least often.
+History: which earlier draws count.
+  - RECENT: mostly the latest ones.
+  - ALL: all of them alike.
+  - NOT_USED: none: ANY from the last draw needs no history.
+Vector: which way a particle flies.
+  - EXIT_PLACE_AVERAGE: the way the balls have moved on the board, from one draw to the next, at the same place in the
+  order they came out.
+  - EXIT_PLACE_AVERAGE_REVERSED: the exact opposite.
+  - SAME_NUMBER_AVERAGE: the way they moved after that same number had come out.
+  - ANY: any direction, by pure chance: the yardstick for the other three.
+Circle: how large the circles are.
+  - small: touching the sides of the number's box.
+  - large: reaching its corners.
+  - weighted: larger for a number drawn more often than expected, smaller for one drawn less.
+  - unweighted: the same for every number.
+Radius share: how much of that circle is used.
+  - 20%, 60%, 100%: part of its radius.
+Seed: which random numbers decide the catches.
+  - 1 to 5: five fixed, public ones.
 
-## 4. The Top 100
-The best whole recipes out of all of them, whatever the levels show or hide, in the order chosen in part 3. Press a row
-to see that recipe in part 6.
-2,760 tickets were searched (every recipe, TOP and WORST), so the best of them looks good by luck alone. The last column
-says how often, at most, luck gives the best of that many as much as this, for hits, this game and these draws. It is an
-aid; the hits, points and divisions are there for your own view.
+## 4. Which entries did best of all?
+What we did. We followed all 2,760 entries through the 200 test draws (1398 to 1597) and put them in order of hits;
+equal hits go by points. This table has the first 100.
+What we found. First is a WORST entry with 325 hits and 8 points. Its division wins: 6x1 9x4. Blind luck averages 280.0
+hits.
+What it means. It looks good because it is the best of so many. Among 2,760 entries luck alone gives, on average, 1.7
+with 325 or more hits. An entry with 338 or more would be hard to explain by luck, which gives one like that at most 5
+times in 100. Each time you try another order or other draws, luck gets another chance.
+Press a row to see that entry's story in section 6. The choices here and in section 3 are the same ones.
   [choice] Show: TOP and WORST / TOP alone / WORST alone
-  [choice] Ranked by: hits, then points / points, then hits / points as if matched, then hits / wins in Division 1 /
-  wins in Division 2 / wins in Division 3 / wins in Division 4 / wins in Division 5 / wins in Division 6 / wins in
-  Division 7 / wins in Division 8 / wins in Division 9
-  [choice] Draws: the marked 200 / the last 100 of them / the draws since
-  | Place | End | Hits | Points | Points as if matched | Powerballs right | Divisions | Luck gives the best of 2,760 this | Starting numbers | History | Vector | Circle | Radius share | Seed |
-  | 1 | WORST | 325 | 8 | 158 | 9 | 6x1 9x4 | nearly always | LEAST_DRAWN | ALL | EXIT_PLACE_AVERAGE | large_radius_unweighted | 20% | seed 1 |
-  | 2 | TOP | 322 | 10 | 156 | 6 | 7x2 8x1 9x2 | nearly always | MOST_DRAWN | ALL | SAME_NUMBER_AVERAGE | large_radius_unweighted | 100% | seed 2 |
-  | 3 | TOP | 320 | 5 | 160 | 11 | 8x1 9x3 | nearly always | LAST_DRAW | ALL | EXIT_PLACE_AVERAGE | large_radius_unweighted | 100% | seed 4 |
-  | 4 | TOP | 320 | 4 | 153 | 10 | 9x4 | nearly always | LAST_DRAW | RECENT | SAME_NUMBER_AVERAGE | large_radius_unweighted | 100% | seed 1 |
-  | =5 | WORST | 318 | 6 | 147 | 8 | 7x1 8x1 9x1 | nearly always | LAST_DRAW | RECENT | EXIT_PLACE_AVERAGE | large_radius_unweighted | 20% | seed 3 |
-  | =5 | TOP | 318 | 6 | 145 | 8 | 8x2 9x2 | nearly always | LAST_DRAW | ALL | SAME_NUMBER_AVERAGE | small_radius_weighted | 100% | seed 2 |
-  | 7 | WORST | 316 | 10 | 142 | 9 | 6x2 9x2 | nearly always | LEAST_DRAWN | ALL | EXIT_PLACE_AVERAGE | large_radius_unweighted | 20% | seed 2 |
-  | 8 | WORST | 315 | 16 | 143 | 10 | 6x1 8x3 9x6 | nearly always | LEAST_DRAWN | RECENT | EXIT_PLACE_AVERAGE | small_radius_unweighted | 60% | seed 2 |
+  [choice] In order of: hits, then points / points, then hits / points if the Powerball were always right, then hits /
+  wins in Division 1, then hits / wins in Division 2, then hits / wins in Division 3, then hits / wins in Division 4,
+  then hits / wins in Division 5, then hits / wins in Division 6, then hits / wins in Division 7, then hits / wins in
+  Division 8, then hits / wins in Division 9, then hits
+  [choice] Draws: all 200 test draws / the last 100 test draws / the later draws
+  | Rank | Ticket | Hits | Points | Points if the Powerball were always right | Powerballs right | Division wins | Entries this good that luck gives | Starting numbers | History | Vector | Circle | Radius share | Seed |
+  | 1 | WORST | 325 | 8 | 158 | 9 | 6x1 9x4 | 1.7 | LEAST_DRAWN | ALL | EXIT_PLACE_AVERAGE | large_radius_unweighted | 20% | seed 1 |
+  | 2 | TOP | 322 | 10 | 156 | 6 | 7x2 8x1 9x2 | 3.5 | MOST_DRAWN | ALL | SAME_NUMBER_AVERAGE | large_radius_unweighted | 100% | seed 2 |
+  | 3 | TOP | 320 | 5 | 160 | 11 | 8x1 9x3 | 5.6 | LAST_DRAW | ALL | EXIT_PLACE_AVERAGE | large_radius_unweighted | 100% | seed 4 |
+  | 4 | TOP | 320 | 4 | 153 | 10 | 9x4 | 5.6 | LAST_DRAW | RECENT | SAME_NUMBER_AVERAGE | large_radius_unweighted | 100% | seed 1 |
+  | =5 | WORST | 318 | 6 | 147 | 8 | 7x1 8x1 9x1 | 8.7 | LAST_DRAW | RECENT | EXIT_PLACE_AVERAGE | large_radius_unweighted | 20% | seed 3 |
+  | =5 | TOP | 318 | 6 | 145 | 8 | 8x2 9x2 | 8.7 | LAST_DRAW | ALL | SAME_NUMBER_AVERAGE | small_radius_weighted | 100% | seed 2 |
+  | 7 | WORST | 316 | 10 | 142 | 9 | 6x2 9x2 | 13 | LEAST_DRAWN | ALL | EXIT_PLACE_AVERAGE | large_radius_unweighted | 20% | seed 2 |
+  | 8 | WORST | 315 | 16 | 143 | 10 | 6x1 8x3 9x6 | 16 | LEAST_DRAWN | RECENT | EXIT_PLACE_AVERAGE | small_radius_unweighted | 60% | seed 2 |
   ... 92 more rows
-1 more is level with the last one shown.
+1 more entry is level with the last one shown. "Entries this good that luck gives": how many of 2,760 entries reach at
+least as many hits by luck alone, on average over many fair histories. It counts TOP and WORST both, whatever is shown.
 
-## 5. One against the other, all else alike
-Only predictions that are alike in everything else are set against each other. "In common" is how many of the seven the
-two share.
-  | The one, and the other | End | Pairs | Hits, the one | Hits, the other | Lead, in usual spreads | In common |
-  | small circles: weighted, and not weighted | TOP | 345 | 280.07 | 280.89 | -1.07 | 5.68 |
-  | small circles: weighted, and not weighted | WORST | 345 | 280.77 | 280.76 | +0.01 | 4.23 |
-  | large circles: weighted, and not weighted | TOP | 345 | 281.52 | 280.99 | +0.67 | 5.68 |
-  | large circles: weighted, and not weighted | WORST | 345 | 281.19 | 280.08 | +0.89 | 4.18 |
-  | EXIT_PLACE_AVERAGE, and its REVERSED | TOP | 360 | 278.69 | 279.03 | -0.06 | 1.29 |
-  | EXIT_PLACE_AVERAGE, and its REVERSED | WORST | 360 | 282.86 | 278.76 | +0.86 | 1.29 |
-  | EXIT_PLACE_AVERAGE, and ANY | TOP | 360 | 278.69 | 281.54 | -0.70 | 1.48 |
-  | EXIT_PLACE_AVERAGE, and ANY | WORST | 360 | 282.86 | 280.20 | +0.74 | 1.42 |
+## 5. What if we change one thing and keep all the rest?
+What we did. We set entries side by side in pairs. The two of a pair have the same recipe but for one thing. So only
+that one thing, and luck, can make them differ. This is the fair way to ask whether a choice matters.
+What we found. The first row: weighted circles (small) against unweighted circles (small), TOP. Over 345 pairs the first
+average 280.07 hits in 200 draws and the second 280.89, so 0.82 fewer. The two tickets share 5.68 of their seven
+numbers.
+What it means. All 16 differences are ordinary. None of these changes clearly helps.
+  | This | against this | Ticket | Pairs | Hits, the first | Hits, the second | Difference | Is that a lot? | Numbers the two share |
+  | weighted circles (small) | unweighted circles (small) | TOP | 345 | 280.07 | 280.89 | -0.82 | no, ordinary (-1.07) | 5.68 |
+  | weighted circles (small) | unweighted circles (small) | WORST | 345 | 280.77 | 280.76 | +0.01 | no, ordinary (+0.01) | 4.23 |
+  | weighted circles (large) | unweighted circles (large) | TOP | 345 | 281.52 | 280.99 | +0.53 | no, ordinary (+0.67) | 5.68 |
+  | weighted circles (large) | unweighted circles (large) | WORST | 345 | 281.19 | 280.08 | +1.11 | no, ordinary (+0.89) | 4.18 |
+  | EXIT_PLACE_AVERAGE | EXIT_PLACE_AVERAGE_REVERSED | TOP | 360 | 278.69 | 279.03 | -0.34 | no, ordinary (-0.06) | 1.29 |
+  | EXIT_PLACE_AVERAGE | EXIT_PLACE_AVERAGE_REVERSED | WORST | 360 | 282.86 | 278.76 | +4.10 | no, ordinary (+0.86) | 1.29 |
+  | EXIT_PLACE_AVERAGE | ANY (a random direction) | TOP | 360 | 278.69 | 281.54 | -2.85 | no, ordinary (-0.70) | 1.48 |
+  | EXIT_PLACE_AVERAGE | ANY (a random direction) | WORST | 360 | 282.86 | 280.20 | +2.66 | no, ordinary (+0.74) | 1.42 |
   ... 8 more rows
 
-## 6. One recipe, draw by draw
-WORST of LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE, large_radius_unweighted, 20%, seed 1: 325 hits, 8 points, divisions 6x1
-9x4, over draws 1398 to 1597. Luck gives 280.0 hits, with a usual spread of 13.6. For the next draw: 1 5 7 16 19 20 29 +
-5.
-Running hits, less what luck gives. The shaded band is twice the usual spread for ONE ticket that nobody picked by
-looking.
+## 6. How did one entry get its hits?
+Showing WORST of LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE, large_radius_unweighted, 20%, seed 1. To see another, press its
+row in section 4.
+What we did. After each draw we counted the hits of this one entry so far and took away what blind luck gives by then.
+Above the middle line it is ahead of luck; below it, behind. This section always shows all 200 test draws.
+What we found. It ended with 325 hits where luck averages 280.0, with 8 points and division wins 6x1 9x4. After 50, 100,
+150 and 200 draws it was 9 ahead, 29 ahead, 39 ahead and 45 ahead. Most of the gain came in draws 1448 to 1497.
+What it means. If you chose this entry because it did well, its line had to end high: that is how you found it. The
+shaded band is fair only to an entry chosen beforehand; such a one is inside it about 19 times in 20 at any one draw.
+Only draws still to come can show whether a lead lasts.
   [chart: one line, running hits less what luck gives, draw by draw, with a shaded band]
-The draws where it won a division
-  | Draw | Main numbers right | Powerballs right | Division | Points |
-  | 1433 | 2 | 1 | 9 | 1 |
-  | 1462 | 2 | 1 | 9 | 1 |
-  | 1495 | 4 | 1 | 6 | 4 |
-  | 1533 | 2 | 1 | 9 | 1 |
-  | 1587 | 2 | 1 | 9 | 1 |
+The draws in which it won something
+  | Draw | Main numbers right | Powerball right | Division | Points |
+  | 1433 | 2 | yes | 9 | 1 |
+  | 1462 | 2 | yes | 9 | 1 |
+  | 1495 | 4 | yes | 6 | 4 |
+  | 1533 | 2 | yes | 9 | 1 |
+  | 1587 | 2 | yes | 9 | 1 |
 
-## 7. The next draw
-Draw 1600, not drawn yet and in none of the figures above: the tickets of the first 20 in part 4, as they stand there.
-They are forecasts of an experiment that we expect to gain nothing.
-  | Place | End | Numbers | Recipe |
-  | 1 | WORST | 1 5 7 16 19 20 29 + 5 | LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE, large_radius_unweighted, 20%, seed 1 |
-  | 2 | TOP | 1 2 10 12 17 20 32 + 13 | MOST_DRAWN, ALL, SAME_NUMBER_AVERAGE, large_radius_unweighted, 100%, seed 2 |
-  | 3 | TOP | 1 14 15 19 25 26 31 + 17 | LAST_DRAW, ALL, EXIT_PLACE_AVERAGE, large_radius_unweighted, 100%, seed 4 |
-  | 4 | TOP | 1 3 9 18 20 32 35 + 3 | LAST_DRAW, RECENT, SAME_NUMBER_AVERAGE, large_radius_unweighted, 100%, seed 1 |
-  | 5 | WORST | 3 5 10 15 23 24 29 + 8 | LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 20%, seed 3 |
-  | 6 | TOP | 1 2 7 15 20 31 32 + 15 | LAST_DRAW, ALL, SAME_NUMBER_AVERAGE, small_radius_weighted, 100%, seed 2 |
-  | 7 | WORST | 1 5 7 10 13 28 29 + 9 | LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE, large_radius_unweighted, 20%, seed 2 |
-  | 8 | WORST | 4 7 11 14 28 29 34 + 3 | LEAST_DRAWN, RECENT, EXIT_PLACE_AVERAGE, small_radius_unweighted, 60%, seed 2 |
+## 7. What do the leading entries pick for the next draw?
+What we did. Draw 1600 has not been drawn yet. Here is what the first 20 entries of section 4 pick for it, in the same
+order. Another order there changes this list too.
+What we found. The first one picks 1, 5, 7, 16, 19, 20 and 29, with Powerball 5. These tickets were made from the draws
+up to 1599, and nothing in them has been checked yet.
+What it means. Having led so far is no sign of doing well next. We expect these tickets to do no better than blind luck.
+  | Rank in section 4 | Ticket | Main numbers | Powerball | Recipe |
+  | 1 | WORST | 1 5 7 16 19 20 29 | 5 | LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE, large_radius_unweighted, 20%, seed 1 |
+  | 2 | TOP | 1 2 10 12 17 20 32 | 13 | MOST_DRAWN, ALL, SAME_NUMBER_AVERAGE, large_radius_unweighted, 100%, seed 2 |
+  | 3 | TOP | 1 14 15 19 25 26 31 | 17 | LAST_DRAW, ALL, EXIT_PLACE_AVERAGE, large_radius_unweighted, 100%, seed 4 |
+  | 4 | TOP | 1 3 9 18 20 32 35 | 3 | LAST_DRAW, RECENT, SAME_NUMBER_AVERAGE, large_radius_unweighted, 100%, seed 1 |
+  | =5 | WORST | 3 5 10 15 23 24 29 | 8 | LAST_DRAW, RECENT, EXIT_PLACE_AVERAGE, large_radius_unweighted, 20%, seed 3 |
+  | =5 | TOP | 1 2 7 15 20 31 32 | 15 | LAST_DRAW, ALL, SAME_NUMBER_AVERAGE, small_radius_weighted, 100%, seed 2 |
+  | 7 | WORST | 1 5 7 10 13 28 29 | 9 | LEAST_DRAWN, ALL, EXIT_PLACE_AVERAGE, large_radius_unweighted, 20%, seed 2 |
+  | 8 | WORST | 4 7 11 14 28 29 34 | 3 | LEAST_DRAWN, RECENT, EXIT_PLACE_AVERAGE, small_radius_unweighted, 60%, seed 2 |
   ... 12 more rows
 
-## 8. What was run
-invented history 6202, through draw 1599. Made 2027-01-02 00:11:10 to 2027-01-02 00:15:10 with Python 3.13.18, NumPy
-2.5.3, SQLite 3.55.0. Database: 648 MB, every flight kept. To follow one prediction from launch to capture, ask the
-views v_start, v_flight and v_met for its number.
-Points: each draw once, at the highest division reached; the lowest division is worth 1, the next 2, and so on, Division
-1 double. They are not money. "3x1 5x2" is Division 3 once and Division 5 twice.
+## 8. How can I check a ticket myself?
+What we kept. Every flight is kept in a database, so any ticket can be followed from launch to capture, circle by
+circle.
+Try it. The question below follows the entry of section 6, as it was for draw 1597. Copy it and ask the Powerball
+database. Press another row in section 4, and it changes with it.
+What it tells you. You see how a ticket was made, and can check every step. It cannot show that a recipe works.
+    SELECT order_of_capture, number, ROUND(near, 3) AS near, ROUND(100 * chance) AS percent, outcome
+    FROM v_met
+    WHERE prediction = (SELECT prd_id FROM prediction WHERE prd_tgt_number = 1597 AND prd_rcp_id = 1171)
+      AND barrel = 'MAIN'
+    ORDER BY order_of_capture, launch, millionths, tie_rank, box_row, box_col;
+Draws: invented history 6202, up to draw 1599. Made 2027-01-02 11:47:33 to 2027-01-02 11:54:23 with Python 3.13.18,
+NumPy 2.5.3, SQLite 3.55.0. Database: 648 MB. Besides v_met (the circles met), ask v_start how the particles set out and
+v_flight where each was caught.

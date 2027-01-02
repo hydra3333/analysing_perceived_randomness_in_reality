@@ -18,4 +18,4 @@ FROM v_flight WHERE prediction = (SELECT number FROM chosen) ORDER BY barrel, or
 SELECT barrel, order_of_capture AS flight, launch, ROUND(flown, 3) AS flown, number, times, ROUND(weight, 3) AS weight,
        ROUND(radius, 3) AS radius, ROUND(near, 3) AS near, ROUND(chance, 3) AS chance, outcome
 FROM v_met WHERE prediction = (SELECT number FROM chosen) AND order_of_capture <= CASE barrel WHEN 'MAIN' THEN 7 ELSE 1 END
-ORDER BY barrel, order_of_capture, launch, v_met.flown;
+ORDER BY barrel, order_of_capture, launch, millionths, tie_rank, box_row, box_col;

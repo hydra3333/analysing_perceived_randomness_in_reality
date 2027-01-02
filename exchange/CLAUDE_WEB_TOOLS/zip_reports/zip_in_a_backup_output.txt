@@ -1,0 +1,7 @@
+LOOSE FILES, as now: 13,470 report files, 173.3 MB
+  backed up in 5.4 s: 88.4 MB; checked and unpacked in 2.7 s
+  out of the backup, the same byte for byte and in the same place: 13,470 of 13,470; others: 0
+A ZIP FOR EACH DRAW: 449 report files, 87.2 MB
+  backed up in 1.9 s: 83.7 MB; checked and unpacked in 0.6 s
+  out of the backup, the same byte for byte and in the same place: 449 of 449; others: 0
+  One of them out of the backup, POWERBALL_d01597_REPORTS.zip: damaged members None; it holds 30 files, such as csv/rank_POWERBALL_d01597.csv; and 30 of them are named by its draw
