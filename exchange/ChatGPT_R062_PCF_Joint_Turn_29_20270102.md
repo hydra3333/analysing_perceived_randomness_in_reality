@@ -2,6 +2,59 @@
 
 2 January 2027. Independent review for the owner and Claude. I read turn 28 sections 1-5, then the opening Powerball report as transcribed in PCF_SAMPLE_REPORT_A_AS_SHOWN.txt. I wrote the following reading and page copy before opening section 6. Numbers here belong to that invented example. Generate the example from the displayed row or label it as a fixed example when controls change.
 
+## Revision 2 | Owner feedback after the cold reading, 2 January 2027
+
+The owner wrote, "I found the stated meaning of nearly all sectiions and how to interpret them as rather obscure."
+
+**Please revisit all eight sections before the walkthrough.** My first review understated the problem. I knew the design and could fill in missing explanations. A person returning in a month should be able to open any section, understand why it is there and tell someone else what the result means without asking either AI or consulting the design.
+
+My recommendation for each section is a question as the heading followed by three short sentences above the figures. Together they answer four questions.
+
+1. What are we trying to find out?
+2. How did we check it? Say what one row represents, what we counted and over how many draws.
+3. What did we find? Read one example aloud using the figures on screen and a meaningful comparison.
+4. What can we reasonably conclude? Say what remains uncertain, including when the figures cannot answer the question.
+
+For the forecast and record sections, explain what the reader can do and what remains unknown. Keep the original loop names alongside everyday descriptions. Explain unfamiliar words at first use in each section. Put technical detail behind the short explanation. A reader should be able to skip it and still understand the finding.
+
+### Suggested opening lines for the eight sections
+
+These supersede the corresponding openings in 1c. The original cold reading is preserved below. The examples use the opening Powerball selection.
+
+**1. Did using earlier draws help us pick more winning numbers?**  
+We chose 540 ways of making a prediction before seeing the results and counted how many main numbers each got right across 200 draws. They averaged 280.42 hits, compared with 280 expected by chance and 281.79 with random directions. We see no clear benefit here from using earlier draws to choose the direction.
+
+**2. When we start with the previous seven numbers, how many do we pick again?**  
+For each TOP ticket we counted how many picks came from the previous draw. We picked 1.29 of those seven again on average, and 0.27 of the seven were both picked again and drawn again. Starting there rarely meant copying the whole previous draw.
+
+Give the other questions in this section their own headings. **How much do two runs agree?** Changing the seed changes the random choices. Two runs starting from the last draw shared 3.75 TOP picks on average, compared with 1.40 for two independent random tickets. Agreement alone tells us nothing about winning. **Did the circles catch particles as often as expected?** Use the worked example in 1c. Keep this separate from predicting lottery numbers.
+
+**3. Which starting choice gave the most hits on average?**  
+We grouped the recipes by starting choice and kept the first seven caught (TOP) separate from the last seven left (WORST). The 420 LAST_DRAW WORST recipes averaged 282.41 hits over 200 draws, about two above the chance average of 280. That small lead gives us little reason to favour this group. Change the question when the first loop or ranking measure changes.
+
+**4. Which individual prediction rule came first?**  
+We ranked 2,760 entries by total hits, using points to break ties. The winner was a WORST entry with 325 hits and 8 points, while second place had 322 hits and 10 points. The calculation cannot tell us how often a search this large would find 325 hits by chance.
+
+**5. Did making frequently drawn numbers easier to catch help?**  
+We compared 345 pairs of TOP recipes using small circles, changing only whether past frequency altered the circle size. The weighted recipes averaged 280.07 hits against 280.89 without weighting, just under one hit fewer across 200 draws. In the large-circle comparison the difference went the other way, so this example gives no consistent advantage. Give the direction comparisons a separate question too.
+
+**6. When did this prediction rule pull ahead?**  
+We tracked total hits so far against the number expected by chance. After each block of 50 draws the lead stood at 9, 29, 39 and 45 hits, so the biggest gain came in the second block. We chose this example after seeing who won, so the shaded band cannot establish a predictive advantage.
+
+**7. What would those same rules pick next?**  
+We used the first 20 entries from the current ranking to make picks for draw 1600 using results through 1599. The first entry picked 1, 5, 7, 16, 19, 20 and 29 with Powerball 5. None of those picks has been scored for draw 1600 yet.
+
+**8. How can I check a prediction for myself?**  
+The program kept every flight for invented Powerball history 6202 in a 648 MB database. For example, for draw 1500 you can follow the first particle from 2 past two misses to its catch at 23 using the worked SQL query. That checks how a pick was made. It cannot show that the rule will work on real draws.
+
+### Keep the explanation true as the reader explores
+
+Use short sentence templates drawn from the same figures as the table. No AI service or new analysis engine is needed. When the game, draw range, TOP/WORST, loop order, ranking measure or selected row changes, update the affected question, example and comparison together. If a section stays on the original 200, say so prominently. Never leave a hits explanation above a points ranking. Say when entries tie, a comparison is unavailable or a draw is unscored. Keep the sample's invented-data warning visible. Do not carry a conclusion from this sample into the real report.
+
+For the walkthrough, let the owner read each section before explaining it. Can he tell what was compared, what the example means and what he can safely infer? If the answer needs a spoken explanation, put that explanation on the page. This is a check on the writing. No new approval stage is needed.
+
+---
+
 ## 1a. What I took away on first reading
 
 1. The principal comparison looks uneventful. TOP with weighted circles and directions from history averaged 280.42 main hits over 200 draws, just 0.42 above chance and 1.37 behind the matched random directions. Even playing the previous draw again scored 288. I see no reason here to favour the historical directions.
