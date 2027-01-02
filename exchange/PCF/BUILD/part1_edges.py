@@ -5,9 +5,10 @@ number, though its chance is nought; everything after it in that run is moved on
   1. the reviewer's five draws, flown by the program itself, with the field alone and beside wider ones;
   2. a path at just 45 degrees, which touches the whole large circle of every box beside it, since that circle reaches the corners;
   3. a centre just beside the start, neither ahead nor behind;
-  4. how often it happens: A's 1,380 recipes over the preview's invented histories, as the program is now and with a limit at the edge
-     (EDGE, a thousand-millionth of a box); and whether what lies within that limit is a touch in truth, worked out with 60 digits.
-For the second way of flying pcf_flight.c is copied and one line of it changed.
+  4. how often it happens: A's 1,380 recipes over the preview's invented histories, without and with a limit at the edge (EDGE, a
+     thousand-millionth of a box); and whether what lies within that limit is a touch in truth, worked out with 60 digits.
+For flying without the limit pcf_flight.c is copied and one line of it changed. (Until the owner approved the limit, RAT-207, the program
+was without it and the copy had it; the counts are the same.)
 Run from a_p_r_i_r_DEV with PYTHONPATH=src:src/methods:DB/AV:DB/PCF:tests:../exchange/PCF/PREVIEW:../exchange/PCF/BUILD :
     python3 -B ../exchange/PCF/BUILD/part1_edges.py <draws of each game> [POWERBALL | OZLOTTO]"""
 import math
@@ -29,19 +30,18 @@ import pcf_path
 import pcf_preview as old
 import pcf_rules as rules
 
-EDGE, NOW = 1e-9, pcf_flight.FILE
-AS_IT_IS, LIMITED = 'if (near_by[step] < radius[one]) {', 'if (near_by[step] < radius[one] - 1e-9) {'
+EDGE, LIMITED = pcf_path.EDGE, pcf_flight.FILE
 mpmath.mp.dps = 60
 MAINS = rules.BOARDS[rules.POWERBALL][0]
 
 
-def with_a_limit() -> Path:
-    """The C file with the limit at the edge, built in a folder of its own."""
-    text, folder = pcf_fixtures.SOURCE.read_bytes().decode('ascii'), Path(tempfile.mkdtemp())
-    assert text.count(AS_IT_IS) == 1
-    (folder / 'limited.c').write_text(text.replace(AS_IT_IS, LIMITED))
-    subprocess.run([*pcf_fixtures.BUILD, '-o', str(folder / 'limited.so'), str(folder / 'limited.c')], check=True)
-    return folder / 'limited.so'
+def without_a_limit() -> Path:
+    """The C file without the limit at the edge, built in a folder of its own."""
+    text, folder, line = pcf_fixtures.SOURCE.read_bytes().decode('ascii'), Path(tempfile.mkdtemp()), '#define EDGE 1e-9'
+    assert text.count(line) == 1
+    (folder / 'without.c').write_text(text.replace(line, '#define EDGE 0.0'))
+    subprocess.run([*pcf_fixtures.BUILD, '-o', str(folder / 'without.so'), str(folder / 'without.c')], check=True)
+    return folder / 'without.so'
 
 
 class Given:
@@ -68,14 +68,14 @@ def told(runs: pcf_flight.Runs, flights: int) -> str:
             f'circles asked by tenth {bins[:, 0].astype(int).tolist()}')
 
 
-def the_cases(limited: Path) -> None:
+def the_cases(without: Path) -> None:
     draws = [[22, 7, 12, 14, 15, 16, 17], [28, 3, 12, 14, 18, 19, 21], [34, 4, 12, 23, 24, 25, 26], [5, 10, 12, 27, 29, 30, 31],
              [1, 11, 12, 32, 33, 35, 6]]
     known = rules.Before(MAINS, [[one - 1 for one in draw] for draw in draws], range(1, 36))
     way = rules.Way(rules.LAST_DRAW, rules.ALL, rules.AVERAGE)
     print('1. THE REVIEWER\'S FIVE DRAWS, small_radius_weighted at 20%, random numbers 0.5, 0.25, 0.75')
     for beside in ((20,), (20, 60, 100)):
-        for name, file in (('as it is now', NOW), ('with the limit', limited)):
+        for name, file in (('without the limit', without), ('with it', LIMITED)):
             runs = flown(file, known, way, rules.fields(['small_radius_weighted'], beside), 0, (0.5, 0.25, 0.75), 2)
             print(f'   {"alone" if len(beside) == 1 else "beside wider circles"}, {name}: {told(runs, 2)}')
     print('2. A PATH AT JUST 45 DEGREES, large_radius_unweighted at 100%: it touches the circle of every box beside it')
@@ -100,7 +100,7 @@ def exact_average(known: rules.Before, way: rules.Way, start: rules.Start) -> tu
     return tuple(sum(part * one[side] for part, one in zip(parts, moves)) for side in range(2))
 
 
-def how_often(game: str, draws: int, limited: Path) -> None:
+def how_often(game: str, draws: int, without: Path) -> None:
     facts = av_games.GAMES[game].through(av_games.GAMES[game].last + old.SINCE)
     mains = np.array(av_invented.history(facts, old.HISTORY[game])[0]) - 1
     balls = np.array([[int(20 * one)] for one in old.first(len(mains), 'INVENTED POWERBALLS', old.HISTORY[game])])
@@ -109,7 +109,7 @@ def how_often(game: str, draws: int, limited: Path) -> None:
         for board, history in zip(rules.BOARDS[game], (mains, balls)):
             earlier, number = history[:target].tolist(), facts.first + target
             both = []
-            for file in (NOW, limited):
+            for file in (without, LIMITED):
                 pcf_flight.FILE = file
                 both.append(part1.by_the_program(game, board, earlier, number))
             one, two = both
@@ -154,7 +154,7 @@ def how_often(game: str, draws: int, limited: Path) -> None:
 
 if __name__ == '__main__':
     assert pcf_fixtures.flight_is_there()
-    LIMIT = with_a_limit()
-    the_cases(LIMIT)
+    WITHOUT = without_a_limit()
+    the_cases(WITHOUT)
     for one_game in sys.argv[2:] or rules.BOARDS:
-        how_often(one_game, int(sys.argv[1]), LIMIT)
+        how_often(one_game, int(sys.argv[1]), WITHOUT)

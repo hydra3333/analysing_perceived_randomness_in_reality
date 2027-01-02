@@ -36,8 +36,11 @@ import pcf_rules as rules
 LIMIT, LAUNCHES = 1000, 1000
 # Distances flown are compared and limited in whole millionths of a box (FLT-3, FLT-4).
 MILLION = 1_000_000
-# A path that comes nearer than this to a centre, in boxes, goes through it (FLT-3).
-THROUGH = 1e-9
+# A computer's sums are off in their last digits, so what is equal in truth needs a written limit. Both are in boxes
+# (FLT-3; RAT-206, RAT-207). A path that comes nearer than THROUGH to a centre goes through it. One that does not come
+# inside a circle's edge by at least EDGE has only touched it, and a touch is no meeting: a path at 45 degrees touches
+# the large circle of every box beside it. pcf_flight.c, v_met and the check endings have the same EDGE.
+THROUGH, EDGE = 1e-9, 1e-9
 # A path is found in pieces of so many boxes of flight, and so many of them make one launch, the last one being shorter.
 # The length is for speed alone and changes no answer.
 PIECE = 12
@@ -45,6 +48,12 @@ PIECES = ceil(LIMIT / PIECE)
 # What stands in a table where there is no box: a distance that no circle, however large, can reach, and a place along
 # the path behind every box.
 NO_BOX, LAST = np.inf, 1 << 62
+
+
+def meets(near, radius):
+    """Whether a path that comes so near to a centre meets a circle of that radius: a number or an array of any shape.
+    Touching the edge is no meeting."""
+    return near < radius - EDGE
 
 
 def boxes_beside(heading: rules.Heading, piece: int, reach: float) -> tuple:
@@ -55,7 +64,8 @@ def boxes_beside(heading: rules.Heading, piece: int, reach: float) -> tuple:
     Returns (millionths, row, col, near), four arrays, in no order: how far along the line is nearest to the centre, in
     whole millionths of a box; the box, counted from the start's; how near the line comes to its centre. Straight right,
     the boxes of the first piece nearer than half a box are (0, 1) to (0, 12), 1,000,000 to 12,000,000 along.
-    The start's own centre is left out: it is not ahead of the launch."""
+    Only what is ahead of the launch is there, by a whole millionth of a box at least: not the start's own centre, and
+    none just beside it."""
     launch, part = divmod(piece, PIECES)
     down, across = heading.launched(launch + 1)
     begin, end = PIECE * part, min(PIECE * (part + 1), LIMIT)
@@ -66,7 +76,7 @@ def boxes_beside(heading: rules.Heading, piece: int, reach: float) -> tuple:
     row, col = (one.ravel() for one in np.meshgrid(*sides, indexing='ij'))
     along, near = row * down + col * across, np.abs(row * across - col * down)
     millionths = np.floor(along * MILLION + 0.5).astype(np.int64)
-    keep = (along > 0) & (near < reach) & (millionths <= end * MILLION) & ((millionths > begin * MILLION) | (part == 0))
+    keep = (near < reach) & (millionths > begin * MILLION) & (millionths <= end * MILLION)
     near = near[keep]
     return millionths[keep], row[keep], col[keep], np.where(near < THROUGH, 0.0, near)
 
@@ -145,9 +155,14 @@ class Paths:
         self.pieces[path, piece] = found, near, number, order.astype(np.int16)
         return self.pieces[path, piece]
 
-    def box(self, path: int, heading: int, piece: int, step: int) -> tuple:
-        """Where a box of a path lies: (launch, millionths, row, col), the launch counted from 1 and the box from the
-        start's. step: its place in the piece's order."""
+    def where(self, path: int, piece: int, heading: int = 0) -> tuple:
+        """Where the boxes of a piece that has been found lie: (millionths, row, col), three arrays in the order in
+        which the boxes are asked; the row and column counted from the start's."""
         _, tables = self.paths[path][1].pieces[piece]
-        place = self.pieces[path, piece][3][heading, step]
-        return piece // PIECES + 1, *(int(table[heading, place]) for table in tables[:3])
+        order = self.pieces[path, piece][3][heading]
+        return tuple(table[heading][order] for table in tables[:3])
+
+    def box(self, path: int, heading: int, piece: int, step: int) -> tuple:
+        """Where one box of a path lies: (launch, millionths, row, col), the launch counted from 1. step: its place in
+        the piece's order."""
+        return piece // PIECES + 1, *(int(one[step]) for one in self.where(path, piece, heading))

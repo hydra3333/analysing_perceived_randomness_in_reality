@@ -2,10 +2,10 @@ Two runs side by side, 2 January 2027, in the cloud: part1_edges.py 201 POWERBAL
 the same again and left out here).
 
 1. THE REVIEWER'S FIVE DRAWS, small_radius_weighted at 20%, random numbers 0.5, 0.25, 0.75
-   alone, as it is now: caught [20, 24], random numbers used 4, circles asked by tenth [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2]
-   alone, with the limit: caught [20, 12], random numbers used 2, circles asked by tenth [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
-   beside wider circles, as it is now: caught [20, 24], random numbers used 4, circles asked by tenth [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2]
-   beside wider circles, with the limit: caught [20, 12], random numbers used 2, circles asked by tenth [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+   alone, without the limit: caught [20, 24], random numbers used 4, circles asked by tenth [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2]
+   alone, with it: caught [20, 12], random numbers used 2, circles asked by tenth [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+   beside wider circles, without the limit: caught [20, 24], random numbers used 4, circles asked by tenth [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2]
+   beside wider circles, with it: caught [20, 12], random numbers used 2, circles asked by tenth [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
 2. A PATH AT JUST 45 DEGREES, large_radius_unweighted at 100%: it touches the circle of every box beside it
    an average of 1 down and 1 across: of the 1,398 boxes just beside the first 699, 341 come out inside
    an average of 3 down and 3 across: of the 1,398 boxes just beside the first 699, 324 come out inside

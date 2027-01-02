@@ -33,7 +33,7 @@ def launch_at_once(board, ranks, number, heading, launch, reach, far=1000) -> li
         its_row, its_col = (number // board.cols + row) % board.rows, (number % board.cols + col) % board.cols
         its = its_row * board.cols + its_col
         whole = floor(along * 1_000_000 + 0.5)
-        if its < board.numbers and along > 0 and whole <= far * 1_000_000 and near < reach:
+        if its < board.numbers and 0 < whole <= far * 1_000_000 and near < reach:
             found.append((whole, ranks[its], row, col, its, 0.0 if near < 1e-9 else near))
     return sorted(found)
 
@@ -170,6 +170,19 @@ class TheLimits(unittest.TestCase):
         # the boxes straight above and below the start are beside it and not ahead
         paths, path = one_path(MAINS, 11, RIGHT, 1.2)
         self.assertNotIn(0, {one[3] for one in joined(paths, path, 1)})
+
+    def test_ahead_begins_at_the_first_whole_millionth_of_a_box(self):
+        # the box below the start lies ahead by as much as the line is turned down
+        for turned, there in ((6e-7, True), (4e-7, False)):
+            paths, path = one_path(MAINS, 11, rules.heading_of(turned, 1.0)[0], 1.2)
+            self.assertEqual((1, 0) in {one[2:4] for one in joined(paths, path, 1)}, there, turned)
+        # 3 down and 4 across: the boxes (-4, 3) and (4, -3) are just beside the start, though a sum may say otherwise
+        paths, path = one_path(MAINS, 11, rules.heading_of(3.0, 4.0)[0], 5.5)
+        self.assertFalse({(-4, 3), (4, -3)} & {one[2:4] for one in joined(paths, path, 1)})
+
+    def test_a_circle_is_met_only_well_inside_its_edge(self):
+        for inside, met in ((1.1e-9, True), (0.9e-9, False), (0.0, False), (-1e-15, False), (-1e-9, False)):
+            self.assertEqual(pcf_path.meets(0.5 - inside, 0.5), met, inside)
 
     def test_the_two_empty_boxes_of_oz_lotto_take_up_room_and_hold_nothing(self):
         paths, path = one_path(OZ, 42, RIGHT, 0.5)                           # 43 to 47, then two empty boxes, then 43 again

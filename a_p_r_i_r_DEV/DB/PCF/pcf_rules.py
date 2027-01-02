@@ -38,7 +38,10 @@ RULES = 'PCF-1'
 POWERBALL, OZLOTTO = 'POWERBALL', 'OZLOTTO'
 MAIN, POWERBALL_BARREL = 'MAIN', 'POWERBALL'
 
-# The loops and their values, in the order in which they are listed and settle the last ties.
+# The loops, by the names that the lists, the database and the reports have for them, in the order that settles the last
+# ties; and their values.
+START, LENGTH, VECTOR, CIRCLE, SHARE, SEED = LOOPS = (
+    'STARTING_NUMBERS_TYPE', 'PRIOR_HISTORY_LENGTH_CONSIDERED', 'INITIAL_VECTOR_TYPE', 'CIRCLE', 'RADIUS_SHARE', 'SEED')
 LAST_DRAW, MOST_DRAWN, LEAST_DRAWN = STARTING_NUMBERS_TYPES = ('LAST_DRAW', 'MOST_DRAWN', 'LEAST_DRAWN')
 RECENT, ALL = PRIOR_HISTORY_LENGTHS = ('RECENT', 'ALL')
 AVERAGE, REVERSED, SAME_NUMBER, ANY = INITIAL_VECTOR_TYPES = (

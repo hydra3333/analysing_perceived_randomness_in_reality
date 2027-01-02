@@ -40,11 +40,12 @@ def numbers_of(name: str, repeat: int = 1):
         yield from (int(one >> 11) / 2 ** 53 for one in raw.tolist())
 
 
-def fly_plainly(launches, radius, dice, numbers: int, flights: int, fault: str = '') -> tuple:
+def fly_plainly(launches, radius, dice, numbers: int, flights: int, fault: str = '', met: list = None) -> tuple:
     """One run in plain Python. launches: for each particle, a function: launch, from 1 -> its boxes in order, as
     launch_at_once() gives them.  radius: of each number.  dice: an iterator of random numbers.
     Returns (caught, ends, bins, tally): the numbers in the order caught; (launch, millionths, row, col) of each flight's end; the
-    bins and the tally as pcf_flight.Runs has them. fault: one of those of TheComparison, planted."""
+    bins and the tally as pcf_flight.Runs has them. fault: one of those of TheComparison, planted.
+    met: a list to be filled with every circle met, in order: (the flight, the number, the chance, what came of it), from 1."""
     caught, ends, again, most, passed = [], [], 0, 1, 0
     bins = [[[0, 0, 0.0, 0] for _ in range(11)] for _ in range(2)]
     while len(caught) < flights:
@@ -55,11 +56,14 @@ def fly_plainly(launches, radius, dice, numbers: int, flights: int, fault: str =
             if fault == 'circles met at once go by their number':
                 boxes = sorted(boxes, key=lambda box: (box[0], box[4]))
             for millionths, _, row, col, number, near in boxes:
-                if near > radius[number] or near == radius[number] and fault != 'the edge is inside':
+                if near >= radius[number] - (1e-9 if fault != 'a touch is a meeting' else -1e-9):
                     continue
                 chance = 1 - near / radius[number]
                 one = bins[len(caught) >= len(launches)][10 if chance == 1 else int(10 * chance)]
-                if number in caught and fault != 'a taken circle catches again':
+                free = number not in caught or fault == 'a taken circle catches again'
+                if met is not None:
+                    met.append([len(caught) + 1, number + 1, chance, 'MISSED' if free else 'TAKEN'])
+                if not free:
                     one[3], through = one[3] + 1, True
                     if fault == 'a taken circle uses a random number':
                         next(dice)
@@ -67,6 +71,8 @@ def fly_plainly(launches, radius, dice, numbers: int, flights: int, fault: str =
                 one[0], one[2] = one[0] + 1, one[2] + chance
                 if next(dice) < chance:
                     one[1] += 1
+                    if met is not None:
+                        met[-1][-1] = 'CAUGHT'
                     ended = launch, millionths, row, col
                     caught.append(number)
                     break
@@ -210,7 +216,7 @@ class TheComparison(unittest.TestCase):
                     rules.RandomRows([draw.name(rules.CATCH, 1)]), [0], ends=True)
         runs.fly(28)
         its = told(runs, 0, 28)
-        for fault, same in (('', True), ('the edge is inside', False), ('a taken circle uses a random number', False),
+        for fault, same in (('', True), ('a touch is a meeting', False), ('a taken circle uses a random number', False),
                             ('a taken circle catches again', False), ('circles met at once go by their number', False)):
             caught, ends, bins, _ = draw.plainly(starts, radius, 1, 1, 28, fault)
             self.assertEqual((its == (caught, ends), bins_alike(runs.bins[0], bins)), (same, same), fault)
@@ -229,6 +235,39 @@ class TheRules(unittest.TestCase):
                     rules.RandomRows([self.draw.name(rules.CATCH, seed)]), [0], ends=True)
         runs.fly(flights)
         return runs
+
+    def test_the_reviewers_five_draws_a_circle_that_is_only_touched_uses_no_random_number(self):
+        # joint turn 35. Box 14 lies 0.2 from a line 3 down and 4 across, and its circle is just 0.2 wide
+        draws = [[22, 7, 12, 14, 15, 16, 17], [28, 3, 12, 14, 18, 19, 21], [34, 4, 12, 23, 24, 25, 26], [5, 10, 12, 27, 29, 30, 31],
+                 [1, 11, 12, 32, 33, 35, 6]]
+        known = rules.Before(MAINS, [[one - 1 for one in draw] for draw in draws], range(1, 36))
+        starts = known.starts(rules.Way(rules.LAST_DRAW, rules.ALL, rules.AVERAGE))
+        random = rules.RandomRows(['any'])
+        random.values[0, :3] = 0.5, 0.25, 0.75
+        for shares in ((20,), (20, 60, 100)):                                # alone, and beside wider circles
+            fields = rules.fields(['small_radius_weighted'], shares)
+            paths = pcf_path.Paths(MAINS, known.ranks, max(known.radii(fields[-1])))
+            runs = Runs(Tables(paths), [[paths.path(one.number, (one.heading,)) for one in starts]], [known.radii(fields[0])], [0],
+                        random, [0], ends=True)
+            _, near, number, _ = paths.find(0, 0, [0])
+            self.assertLess(abs(float(near[0][number[0] == 13][0]) - known.radii(fields[0])[13]), 1e-15)     # a touch, and in the table
+            runs.fly(2)
+            self.assertEqual(((runs.caught[0, :2] + 1).tolist(), int(runs.used[0])), ([20, 12], 2), shares)
+
+    def test_at_45_degrees_the_large_circles_of_the_boxes_beside_the_path_are_touched_and_not_met(self):
+        # the large circle reaches the corners of its box. Only the boxes on the path itself are met
+        for size in (1.0, 3.0, 7.0):
+            heading = rules.heading_of(size, size)[0]
+            runs = self.run_from([0, 7, 9, 11, 13, 17, 20], heading, [rules.LARGE] * 35, 7)
+            self.assertEqual(runs.bins[0, 0, :10].sum(), 0, size)            # nothing but centres was met
+            self.assertEqual(int(runs.bins[0, 0, 10, 0]), 7)
+
+    def test_the_limit_at_the_edge_is_a_thousand_millionth_of_a_box_on_both_sides(self):
+        # straight right along the first row, whose own circles are nought: the centres of the rows above and below are just one box
+        # away. Inside by more than the limit each is asked, 2,000 in a launch, and hardly ever catches; inside by less it is touched
+        for inside, asked in ((1.1e-9, True), (0.9e-9, False)):
+            runs = self.run_from([0, 1, 2, 3, 4, 0, 1], Heading(0.0, 1.0), [0.0] * 5 + [1.0 + inside] * 30, 1)
+            self.assertEqual((int(runs.used[0]) > 2000, int(runs.tally[0, MOST])), (asked, 2), inside)
 
     def test_through_the_centre_it_is_caught_whatever_the_dice_say_and_a_taken_number_is_passed(self):
         # seven particles from one row, straight right: each box's centre is on the line, so the next free one catches

@@ -1,23 +1,29 @@
-python3 -B -m unittest discover -v -s tests -p "test_pcf_*.py"   (from a_p_r_i_r_DEV; in the cloud; Python 3.13.18, NumPy 2.5.3)
+python3 -B -m unittest discover -v -s tests, the files test_pcf_rules.py, test_pcf_path.py and test_pcf_flight.py   (from a_p_r_i_r_DEV; in
+the cloud; Python 3.13.18, NumPy 2.5.3)
 
 test_a_fault_in_either_is_noticed (test_pcf_flight.TheComparison.test_a_fault_in_either_is_noticed) ... ok
 test_circles_of_up_to_14_boxes_are_flown_right_also_where_a_table_has_empty_places (test_pcf_flight.TheComparison.test_circles_of_up_to_14_boxes_are_flown_right_also_where_a_table_has_empty_places) ... ok
 test_every_flight_bin_and_tally_of_a_is_the_references (test_pcf_flight.TheComparison.test_every_flight_bin_and_tally_of_a_is_the_references) ... ok
 test_every_repeat_of_b_is_the_references_also_in_batches_and_with_directions_of_its_own (test_pcf_flight.TheComparison.test_every_repeat_of_b_is_the_references_also_in_batches_and_with_directions_of_its_own) ... ok
 test_after_1000_boxes_without_a_catch_it_turns_one_radian_and_is_launched_again_as_often_as_needed (test_pcf_flight.TheRules.test_after_1000_boxes_without_a_catch_it_turns_one_radian_and_is_launched_again_as_often_as_needed) ... ok
+test_at_45_degrees_the_large_circles_of_the_boxes_beside_the_path_are_touched_and_not_met (test_pcf_flight.TheRules.test_at_45_degrees_the_large_circles_of_the_boxes_beside_the_path_are_touched_and_not_met) ... ok
 test_bs_first_run_is_as_top_and_the_first_repeats_are_the_same_however_many_are_made (test_pcf_flight.TheRules.test_bs_first_run_is_as_top_and_the_first_repeats_are_the_same_however_many_are_made) ... ok
 test_going_on_for_worst_changes_nothing_of_top (test_pcf_flight.TheRules.test_going_on_for_worst_changes_nothing_of_top) ... ok
 test_it_can_be_caught_by_its_own_number_on_a_later_way_round (test_pcf_flight.TheRules.test_it_can_be_caught_by_its_own_number_on_a_later_way_round) ... ok
 test_the_counts_of_b_on_the_powerballs_board_are_near_the_exact_chances (test_pcf_flight.TheRules.test_the_counts_of_b_on_the_powerballs_board_are_near_the_exact_chances) ... ok
 test_the_known_example_is_the_references_and_another_answer_is_refused (test_pcf_flight.TheRules.test_the_known_example_is_the_references_and_another_answer_is_refused) ... ok
+test_the_limit_at_the_edge_is_a_thousand_millionth_of_a_box_on_both_sides (test_pcf_flight.TheRules.test_the_limit_at_the_edge_is_a_thousand_millionth_of_a_box_on_both_sides) ... ok
+test_the_reviewers_five_draws_a_circle_that_is_only_touched_uses_no_random_number (test_pcf_flight.TheRules.test_the_reviewers_five_draws_a_circle_that_is_only_touched_uses_no_random_number) ... ok
 test_through_the_centre_it_is_caught_whatever_the_dice_say_and_a_taken_number_is_passed (test_pcf_flight.TheRules.test_through_the_centre_it_is_caught_whatever_the_dice_say_and_a_taken_number_is_passed) ... ok
 test_which_recipes_are_flown_beside_it_changes_nothing_of_a_run (test_pcf_flight.TheRules.test_which_recipes_are_flown_beside_it_changes_nothing_of_a_run) ... ok
 test_a_particle_that_is_never_caught_stops_the_run_which_says_which (test_pcf_flight.TheStops.test_a_particle_that_is_never_caught_stops_the_run_which_says_which) ... ok
 test_without_the_c_file_or_with_another_it_says_so_and_stops (test_pcf_flight.TheStops.test_without_the_c_file_or_with_another_it_says_so_and_stops) ... ok
 test_wrong_shapes_and_places_are_refused_before_the_c_reads_them (test_pcf_flight.TheStops.test_wrong_shapes_and_places_are_refused_before_the_c_reads_them) ... ok
 test_a_box_at_the_very_edge_of_the_widest_circle_is_not_near_enough (test_pcf_path.TheLimits.test_a_box_at_the_very_edge_of_the_widest_circle_is_not_near_enough) ... ok
+test_a_circle_is_met_only_well_inside_its_edge (test_pcf_path.TheLimits.test_a_circle_is_met_only_well_inside_its_edge) ... ok
 test_a_launch_goes_to_1000_boxes_in_whole_millionths (test_pcf_path.TheLimits.test_a_launch_goes_to_1000_boxes_in_whole_millionths) ... ok
 test_a_piece_without_any_box_is_there_all_the_same (test_pcf_path.TheLimits.test_a_piece_without_any_box_is_there_all_the_same) ... ok
+test_ahead_begins_at_the_first_whole_millionth_of_a_box (test_pcf_path.TheLimits.test_ahead_begins_at_the_first_whole_millionth_of_a_box) ... ok
 test_nearer_than_a_thousand_millionth_of_a_box_is_through_the_centre (test_pcf_path.TheLimits.test_nearer_than_a_thousand_millionth_of_a_box_is_through_the_centre) ... ok
 test_only_what_is_ahead_is_met_and_the_starts_own_box_only_on_a_later_way_round (test_pcf_path.TheLimits.test_only_what_is_ahead_is_met_and_the_starts_own_box_only_on_a_later_way_round) ... ok
 test_the_two_empty_boxes_of_oz_lotto_take_up_room_and_hold_nothing (test_pcf_path.TheLimits.test_the_two_empty_boxes_of_oz_lotto_take_up_room_and_hold_nothing) ... ok
@@ -63,6 +69,6 @@ test_ten_per_cent_more_often_than_expected_is_a_circle_ten_per_cent_wider (test_
 test_the_weights_are_times_drawn_over_times_expected_on_every_board (test_pcf_rules.TheWeights.test_the_weights_are_times_drawn_over_times_expected_on_every_board) ... ok
 
 ----------------------------------------------------------------------
-Ran 61 tests in 24.232s
+Ran 66 tests in 23.930s
 
 OK

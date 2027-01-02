@@ -1,9 +1,9 @@
 # PCF (R-062): what is open. Roadmap, decisions, points for the design, checks to make, ideas kept
 
-**Version 1.0, 2 January 2027, 16:00, with the baseline v1.0 and the design v0.4, RATIFIED (RAT-206, e1665).** The
-companion of `PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single prediction; B is R-062B, 10,000 added up.
-When an item is settled, it moves into the baseline with its source and stays here as one line under "Settled".
-Nothing is dropped without a word.
+**Version 1.1, 2 January 2027, with the baseline v1.1 and the design v0.4, RATIFIED (RAT-206, e1665; RAT-207,
+e1669).** The companion of `PCF_BASELINE.md`, whose codes it uses. A is R-062A, the single prediction; B is R-062B,
+10,000 added up. When an item is settled, it moves into the baseline with its source and stays here as one line under
+"Settled". Nothing is dropped without a word.
 
 ## 1. The roadmap, and where we are
 
@@ -12,8 +12,8 @@ the baseline (now v1.0), the preview ("I like that report", e1657) and the whole
 reviewed twice (turns 31 to 33) and ratified on 2 January 2027, 16:00 (RAT-206). **NOW: step 7a, on his GO of the same
 words:** A is built in the cloud, in four parts, each read by the reviewer. **Part 1, the rules, the paths and the
 flight, is built (joint turn 34, e1667) and read by him: a conditional pass (turn 35). The condition is a circle that
-a path only touches (turn 36, e1668); the owner is asked for the limit at the edge. Part 2 is in hand.** A goes first;
-B follows on its own merits.
+a path only touches (turn 36, e1668); the owner has approved the limit at the edge (RAT-207, e1669), and it is in.
+Part 2 is in hand.** A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |

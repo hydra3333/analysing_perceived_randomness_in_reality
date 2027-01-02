@@ -1,11 +1,12 @@
 # PCF (R-062): the whole design, A and B
 
 **Version 0.4, 2 January 2027. RATIFIED BY THE OWNER, 16:00 (RAT-206, e1665), with its eleven differences and the
-reviewer's notes of turn 33 (open items, T-19): "Ratified, and GO for 7a". Since then only these status words and one
-tie-break (section 6, number 6) have changed.** New in 0.4: the reviewer's turn 31 answered
+reviewer's notes of turn 33 (open items, T-19): "Ratified, and GO for 7a". Since then these have changed: the status
+words, one tie-break (section 6, number 6), and two more tiny limits, which the owner approved at 17:42 (RAT-207,
+e1669; section 2, number 8, and section 10).** New in 0.4: the reviewer's turn 31 answered
 (`../../Claude_R062_PCF_Joint_Turn_32_20270102.md` says where each point went), and the owner's three answers of
 15:25. New in 0.2 and 0.3, after his questions of 14:34 to 14:55: one flight routine in C for A and B from the first
-day; any number of repeats. The paper says how the baseline (`../PCF_BASELINE.md`, now v1.0) is to be built: both
+day; any number of repeats. The paper says how the baseline (`../PCF_BASELINE.md`, now v1.1) is to be built: both
 experiments on the same tables, with the project's worker scheme in it from the start. Nothing in it is built yet, and
 nothing ran on the owner's PC; what was tried ran in the cloud, on fair invented draws. Written on Opus, Fable not
 being available.
@@ -58,7 +59,7 @@ One line of plain words each, with why. Approving the design means approving thi
 | 5 | **A fresh seed is made by your PC's own source of chance,** when you ask for one, and written down before it is used | nobody can know it beforehand, and nothing has to be fetched from the internet. The five agreed seeds stay as they are, and a fresh one has files of its own |
 | 6 | **The page can also put the results furthest from luck first, whether far above or far below** | the baseline asks for the unlucky ones too, and for an order by distance from luck; the sample page had neither |
 | 7 | **It checks its own work after every run, and if anything does not fit it says so and makes no page** (section 4). At the start it also tries one known example of the random numbers and one of the C file | both AIs want it: a wrong page would be worse than none. It asks you nothing |
-| 8 | **Three tiny limits are written down.** The 1,000 boxes of a flight are measured in whole millionths of a box. A path nearer than a thousand-millionth of a box to a centre goes through it. An average move shorter than a million-millionth of a box counts as none | a computer's sums are not exact to the last digit, and without a written limit two programs could decide differently. The second you saw in the preview; the other two are new |
+| 8 | **Three tiny limits are written down.** The 1,000 boxes of a flight are measured in whole millionths of a box. A path nearer than a thousand-millionth of a box to a centre goes through it. An average move shorter than a million-millionth of a box counts as none. (Two more since, RAT-207: a circle is met only if the path comes inside its edge by at least a thousand-millionth of a box; "ahead" begins at the first whole millionth) | a computer's sums are not exact to the last digit, and without a written limit two programs could decide differently. The second you saw in the preview; the other two are new |
 | 9 | **A run that finds nothing new ends at once,** without a new report. One that was stopped is finished first. What the screen said is kept in each run's ZIP | so that a command can be left to run by itself, with nobody watching |
 | 10 | **For the best of so many, the page says how many entries as good luck gives on average,** in place of a chance with a ceiling. The mark that luck reaches 5 times in 100 at most stays beside it | you saw it in the sample. The chance with its ceiling says nothing just where it matters most |
 | 11 | **Your database commands open PCF's files on the disk, but not in memory** | as with the average vectors' file. You decided on 25 December to work on the disk, and these files are up to 0.65 GB |
@@ -326,9 +327,11 @@ The tie order has `PCF|TIE|<game>|<barrel>|<target>|block|0`.
 
 **A path** belongs to a board, a target, a starting number and a heading. Seen from the centre of its first box, the
 box (row, col) lies `along` = row x down + col x across boxes ahead and `near` = |row x across - col x down| beside.
-The box is met by a circle of radius R if `along` > 0, `near` < R, and its distance in whole millionths, floor(along x
-1,000,000 + 0.5), is at most 1,000,000,000. A `near` under 10^-9 counts as 0. Order: millionths, tie order, row, col.
-Launch n flies at the first angle plus n - 1 radians, worked out afresh.
+The box is met by a circle of radius R if `near` < R - 10^-9, and its distance in whole millionths, floor(along x
+1,000,000 + 0.5), is at least 1 and at most 1,000,000,000. A `near` under 10^-9 counts as 0. The 10^-9 at the edge,
+and the distance of at least 1, are the owner's RAT-207: what only touches a circle has not met it, and a computer's
+last digits must not decide (joint turns 35 and 36). Order: millionths, tie order, row, col. Launch n flies at the
+first angle plus n - 1 radians, worked out afresh.
 
 **Boxes are found in pieces of 12 boxes of flight,** and only as far as some flight gets. A piece holds the boxes for
 the widest circle asked for, so all circles of a target share it, and each passes over what is too wide for it.
@@ -380,12 +383,13 @@ decides nothing. The run's row says which kind of computer it was.
 
 ## 11. The tables
 
-`pcf_definition.sql` holds them, `PCF_DATABASE.md` explains them: diagrams with crow's feet, and every table, view and
-field. 28 tables, the dictionary among them, 15 views and 304 fields, every one with its words. All tables are STRICT.
-They are in third normal form where nothing is gained by leaving it; some facts that could be worked out again are
-stored for speed or for plain reading: a ticket's seven numbers as one text (`v_ticket_number` has them one by one),
-the tie order and the number in `path_box`, `tgt_draws_before`, a path's unit vector, and the bins. What is new since
-the preview, most of it from the reviewer's turn 29:
+`pcf_definition.sql` holds them, `PCF_DATABASE.md` explains them (the files here are as ratified; the living ones lie
+in `a_p_r_i_r_DEV\DB\PCF` since step 7a): diagrams with crow's feet, and every table, view and field. 28 tables, the
+dictionary among them, 15 views and 304 fields, every one with its words. All tables are STRICT. They are in third
+normal form where nothing is gained by leaving it; some facts that could be worked out again are stored for speed or
+for plain reading: a ticket's seven numbers as one text (`v_ticket_number` has them one by one), the tie order and the
+number in `path_box`, `tgt_draws_before`, a path's unit vector, and the bins. What is new since the preview, most of
+it from the reviewer's turn 29:
 
 - **Keys say what they are of.** Everything of a draw has the draw's number x 100,000 in its key: prediction 159701171
   is recipe 1171 at draw 1597. So the keys do not depend on how many workers there were, on a stop in the middle, or

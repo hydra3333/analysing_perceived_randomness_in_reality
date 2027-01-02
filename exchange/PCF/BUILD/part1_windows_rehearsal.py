@@ -24,8 +24,8 @@ def main() -> None:
         for one in ('DB/PCF', 'DB/AV', 'src/evaluation'):
             shutil.copytree(DEV / one, folder / one, ignore=shutil.ignore_patterns('__pycache__', '*.so', '*.dll'))
         (folder / 'tests').mkdir()
-        for file in (*DEV.glob('tests/test_pcf_*.py'), DEV / 'tests/pcf_fixtures.py'):
-            shutil.copy(file, folder / 'tests')
+        for file in ('pcf_fixtures.py', 'test_pcf_rules.py', 'test_pcf_path.py', 'test_pcf_flight.py'):
+            shutil.copy(DEV / 'tests' / file, folder / 'tests')
         (folder / 'start.c').write_text(START)
         dll = folder / 'DB/PCF/pcf_flight.dll'
         subprocess.run([sys.executable, '-m', 'ziglang', 'cc', '-std=c11', '-target', 'x86_64-windows-gnu', '-mcpu=x86_64', '-O2', '-Wall',

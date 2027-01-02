@@ -3,6 +3,7 @@
 All 1,380 recipes of A on the last draws of the preview's two histories, flown to TOP and on to WORST: once by the preview's plain
 Python (exchange/PCF/PREVIEW/pcf_preview.py), once by DB/PCF with its one C routine. Compared for every flight: the number that caught it
 and where it ended (launch, millionths, row, column). And timed, in the cloud on one core.
+The preview was made before the limits at a circle's edge and at the launch (RAT-207). It is flown as it was, and with them.
 Then B's kind of runs, 10,000 repeats of a few settings in C, timed.
 Run from a_p_r_i_r_DEV with PYTHONPATH=src:src/methods:DB/AV:DB/PCF:tests:../exchange/PCF/PREVIEW :
     python3 -B ../exchange/PCF/BUILD/part1_against_preview.py <draws of each game>"""
@@ -23,7 +24,23 @@ import pcf_rules as rules
 WAYS = rules.ways(rules.STARTING_NUMBERS_TYPES, rules.PRIOR_HISTORY_LENGTHS, rules.INITIAL_VECTOR_TYPES)
 FIELDS = rules.fields(rules.CIRCLES, (20, 60, 100))
 SEEDS = list(rules.SEEDS)
+AS_IT_WAS = old.Path_.circles
 assert [tuple(way) for way in WAYS] == old.WAYS and [(one[0], one[1], one[2], one[3]) for one in FIELDS] == old.FIELDS
+
+
+def with_the_limits(self: old.Path_, kind: int, at: int) -> list:
+    """As the preview's own Path_.circles, but that a circle is met only if the path comes inside its edge by a thousand-millionth of a
+    box, and only from the first whole millionth of a box on."""
+    known = self.met[kind]
+    while len(known) <= at:
+        now = len(known)
+        if now == len(self.rows):
+            self.rows.append(self.piece(now))
+            self.begins.append(self.begins[-1] + len(self.rows[-1]))
+        radius, begin = self.radii[kind], self.begins[now] + 1
+        known.append([(begin + i, 1 - one[6] / radius[one[5]], one[5]) for i, one in enumerate(self.rows[now])
+                      if one[6] < radius[one[5]] - 1e-9 and one[1] > 0])
+    return known[at]
 
 
 def by_the_preview(board: old.Board, target: int, number: int, pulses: list) -> list:
@@ -88,11 +105,13 @@ def main(draws: int) -> None:
         facts = av_games.GAMES[game].through(av_games.GAMES[game].last + old.SINCE)
         mains = np.array(av_invented.history(facts, old.HISTORY[game])[0]) - 1
         balls = [[int(20 * one)] for one in old.first(len(mains), 'INVENTED POWERBALLS', old.HISTORY[game])]
-        flights = differ = tickets = 0
+        flights, differ, tickets = 0, [0, 0], [0, 0]
         for target in range(len(mains) + 1 - draws, len(mains) + 1):
             for board, old_facts, history in zip(rules.BOARDS[game], old.BOARDS[game], (mains, np.array(balls))):
-                number, begun = facts.first + target, perf_counter()
-                wanted = by_the_preview(old.Board(game, old_facts, history), target, number, pulses)
+                number, wanted = facts.first + target, []
+                for circles in (AS_IT_WAS, with_the_limits):
+                    old.Path_.circles, begun = circles, perf_counter()
+                    wanted.append(by_the_preview(old.Board(game, old_facts, history), target, number, pulses))
                 then = perf_counter()
                 runs = by_the_program(game, board, history[:target].tolist(), number)
                 flown = perf_counter()
@@ -100,11 +119,13 @@ def main(draws: int) -> None:
                        for run in range(len(runs.setting))]
                 for name, spent in zip(whole, (then - begun, flown - then, perf_counter() - flown)):
                     whole[name] += spent
-                flights += sum(map(len, wanted))
-                differ += sum(a != b for one, two in zip(its, wanted) for a, b in zip(one, two))
-                tickets += sum([a[0] for a in one] != [b[0] for b in two] for one, two in zip(its, wanted))
-        print(f'{game}: {draws} draws, 1,380 recipes each: {flights:,} flights; {differ} that differ in who caught or where; '
-              f'{tickets} runs that differ in the order of capture', flush=True)
+                flights += sum(map(len, its))
+                for form, theirs in enumerate(wanted):
+                    differ[form] += sum(a != b for one, two in zip(its, theirs) for a, b in zip(one, two))
+                    tickets[form] += sum([a[0] for a in one] != [b[0] for b in two] for one, two in zip(its, theirs))
+        for form, words in enumerate(('as it was', 'with the limits')):
+            print(f'{game}: {draws} draws, 1,380 recipes each: {flights:,} flights; beside the preview {words} {differ[form]:,} differ in '
+                  f'who caught or where, and {tickets[form]} runs in the order of capture', flush=True)
     for name, spent in whole.items():
         print(f'{name}: {spent / draws:.2f} s for a draw of both games')
     board, earlier = rules.BOARDS[rules.OZLOTTO][0], mains.tolist()

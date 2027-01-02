@@ -1,13 +1,14 @@
 # PCF (R-062): the baseline. What it is, what it must do, and how its results are read
 
-**Version 1.0, 2 January 2027, 16:00. RATIFIED BY THE OWNER with the design (RAT-206, e1665):** "Ratified, and GO for
-7a". It is v0.9 with the eleven differences of the design's section 2 and his decisions of that afternoon put in, so
-that the two papers say the same; section 12 lists them. Before it: v0.8 was ratified at 00:03 (RAT-204, e1648), and
-v0.9 took in no rough trial of its own (RAT-205, e1654) and past sevens by SQL (e1650). One of two living documents.
-The other, `PCF_OPEN_ITEMS.md`, holds the roadmap and what is still to be decided, done, looked into or kept for
-later. How it is built: `DESIGN/PCF_DESIGN.md`. Between them they are meant to be all that anyone needs; section 13
-says which older papers are now only the record. Nothing here builds or runs anything. Written on Opus, Fable not
-being available.
+**Version 1.1, 2 January 2027, 17:42:** v1.0 with two tiny limits in FLT-3 that the owner approved then (RAT-207,
+e1669): "1 yes as recommended ... 2 ok". **Version 1.0, 2 January 2027, 16:00. RATIFIED BY THE OWNER with the design
+(RAT-206, e1665):** "Ratified, and GO for 7a". It is v0.9 with the eleven differences of the design's section 2 and
+his decisions of that afternoon put in, so that the two papers say the same; section 12 lists them. Before it: v0.8
+was ratified at 00:03 (RAT-204, e1648), and v0.9 took in no rough trial of its own (RAT-205, e1654) and past sevens by
+SQL (e1650). One of two living documents. The other, `PCF_OPEN_ITEMS.md`, holds the roadmap and what is still to be
+decided, done, looked into or kept for later. How it is built: `DESIGN/PCF_DESIGN.md`. Between them they are meant to
+be all that anyone needs; section 13 says which older papers are now only the record. Nothing here builds or runs
+anything. Written on Opus, Fable not being available.
 
 **Since 0.5 PCF is two experiments.** **A, R-062A, single prediction:** each combination of the loops makes ONE
 prediction for a draw. **B, R-062B, aggregated prediction:** each makes 10,000 (provisional), and their counts are
@@ -310,7 +311,11 @@ whole percentage; 1,000 boxes and one radian; the tie order.
 - **FLT-3 [B]** A circle is met if the path's nearest point to its centre is strictly nearer than its radius, ahead of
   the launch, and no more than 1,000 boxes on. Touching the edge exactly is not a meeting. (T15, T19) The 1,000 boxes
   are measured in whole millionths of a box, as in FLT-4; a path that comes nearer to a centre than a
-  thousand-millionth of a box goes through it. (RAT-206)
+  thousand-millionth of a box goes through it. (RAT-206) **[O]** A computer's sums are off in the last digits, so two
+  more limits: a circle is met only if the path comes inside its edge by at least a thousand-millionth of a box, and
+  otherwise it has only been touched; and "ahead of the launch" begins at the first whole millionth of a box. They
+  hold for every direction and every board: "we cannot avoid 45 degrees vectors on the basis we may change geometries"
+  (2 January 2027, 17:42, RAT-207, e1669).
 - **FLT-4 [B]** Circles are asked in the order of those NEAREST POINTS, not of where the path enters them. Each time a
   free one is met there is one fresh chance; a circle missed may be met again on a later way round. Circles reached at
   the same instant go by the tie order (RNK-3), and the first that catches ends it. (T17, correction 3) The same
@@ -803,6 +808,9 @@ and 9 have been overtaken since by what follows.**
 10. For the best of so many: how many entries as good luck gives on average, and the mark of 5 in 100.
 11. His database commands open PCF's files on the disk, not in memory.
 
+**Approved while A was being built, 17:42 (RAT-207):** a circle is met only if the path comes inside its edge by at
+least a thousand-millionth of a box; "ahead" begins at the first whole millionth of a box.
+
 **His decisions of that afternoon,** in this paper now: 10,000 as a value that can be changed (14:34); one code for A
 and B, in C for both (14:43, 14:55); stop if the results database is behind, no tickets copied after a correction, B's
 taste at 7b (15:25).
@@ -860,3 +868,4 @@ of the talks and not the reference for the rules (section 7 of the open items sa
 | 0.8, 2 January 2027 | no number without a circle (WGT-3, his); A and B plainly apart; turn 27. RATIFIED (RAT-204) |
 | 0.9, 2 January 2027, 12:25 | no rough trial of its own (RAT-205, e1654); past sevens by SQL (e1650) |
 | 1.0, 2 January 2027, 16:00 | the design's eleven differences and his decisions of the afternoon. RATIFIED (RAT-206) |
+| 1.1, 2 January 2027, 17:42 | a limit at a circle's edge, and where "ahead" begins (FLT-3). RATIFIED (RAT-207) |

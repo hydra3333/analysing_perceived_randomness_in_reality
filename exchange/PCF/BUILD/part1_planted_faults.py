@@ -42,12 +42,15 @@ FAULTS = (
     (RULES, 'percentage / 100', 'percentage / 10', 'a share ten times too wide'),
     (RULES, '6560B48692D3DAF2', '6560B48692D3DAF3', 'one character of a seed is another'),
     (RULES, "|seed|{pulse}'", "|seed'", 'all seeds have the same random numbers'),
-    (PATH, 'keep = (along > 0)', 'keep = (along >= 0)', 'the start itself is met at the launch'),
+    (PATH, 'keep = (near < reach) & (millionths > begin * MILLION)', 'keep = (near < reach) & (millionths >= begin * MILLION)',
+     'the start itself is met at the launch, and a box at a seam twice'),
+    (PATH, '(millionths > begin * MILLION)', '((millionths > begin * MILLION) | (part == 0) & (along > 0))',
+     'ahead begins at any distance'),
+    (PATH, 'THROUGH, EDGE = 1e-9, 1e-9', 'THROUGH, EDGE = 1e-9, 0.0', 'there is no limit at the edge, in Python'),
     (PATH, '(millionths <= end * MILLION)', '(millionths < end * MILLION)', 'a box just at the end of a piece is lost'),
-    (PATH, '(millionths > begin * MILLION)', '(millionths >= begin * MILLION)', 'a box at a seam is met twice'),
     (PATH, '(near < reach)', '(near <= reach)', 'a box at the very edge is kept'),
-    (PATH, 'THROUGH = 1e-9', 'THROUGH = 0.9e-9', 'the limit of "through the centre" is too narrow'),
-    (PATH, 'THROUGH = 1e-9', 'THROUGH = 1.1e-9', 'the limit of "through the centre" is too wide'),
+    (PATH, 'THROUGH, EDGE = 1e-9,', 'THROUGH, EDGE = 0.9e-9,', 'the limit of "through the centre" is too narrow'),
+    (PATH, 'THROUGH, EDGE = 1e-9,', 'THROUGH, EDGE = 1.1e-9,', 'the limit of "through the centre" is too wide'),
     (PATH, 'along * MILLION + 0.5', 'along * MILLION', 'distances are cut off and not rounded'),
     (PATH, 'np.lexsort((col, row, self.ranks[number],', 'np.lexsort((col, row, number,', 'ties on a path go by the number'),
     (PATH, 'np.lexsort((col, row, self.ranks[number],', 'np.lexsort((col, -row, self.ranks[number],',
@@ -58,7 +61,8 @@ FAULTS = (
     (PATH, 'np.where(near < THROUGH, 0.0, near)', 'near', 'nothing counts as through the centre'),
     (FLIGHT, 'self.random.more()', 'self.random.more(); self.used[:] = 0', 'the random numbers begin again after a block'),
     (FLIGHT, 'piece >= pcf_path.PIECES', 'piece > pcf_path.PIECES', 'a flight goes on into the launch after the last'),
-    (C, 'if (near_by[step] < radius[one]) {', 'if (near_by[step] <= radius[one]) {', 'the edge is inside'),
+    (C, '#define EDGE 1e-9', '#define EDGE 0.0', 'there is no limit at the edge, in C'),
+    (C, '#define EDGE 1e-9', '#define EDGE 1e-6', 'the limit at the edge is too wide, in C'),
     (C, 'w->passed[run] = 1;', 'w->passed[run] = 1; w->used[run]++;', 'a taken circle uses a random number'),
     (C, '            taken[caught] = 1;\n', '', 'a number that has caught is not taken'),
     (C, '(chance == 1 ? BINS - 1 : (int64_t) (10 * chance))', '((int64_t) (9.999 * chance))', 'a centre is counted with the last tenth'),
@@ -76,7 +80,7 @@ def copy_of_dev(folder: Path) -> Path:
     for name in ('DB/PCF', 'DB/AV', 'src/evaluation'):
         shutil.copytree(DEV / name, folder / name, ignore=shutil.ignore_patterns('__pycache__', '*.so'))
     (folder / 'tests').mkdir()
-    for file in (*DEV.glob('tests/test_pcf_*.py'), DEV / 'tests/pcf_fixtures.py'):
+    for file in (*(DEV / 'tests' / test for test in set(TESTS.values())), DEV / 'tests/pcf_fixtures.py'):
         shutil.copy(file, folder / 'tests')
     return folder
 

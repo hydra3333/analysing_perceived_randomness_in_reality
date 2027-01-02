@@ -45,11 +45,13 @@ noticed: pcf_rules.py: one character of a seed is another
     test_the_rows_of_several_seeds_stand_one_under_the_other
 noticed: pcf_rules.py: all seeds have the same random numbers
     test_every_use_barrel_target_seed_and_block_has_numbers_of_its_own
-noticed: pcf_path.py: the start itself is met at the launch
+noticed: pcf_path.py: the start itself is met at the launch, and a box at a seam twice
     test_a_box_at_the_very_edge_of_the_widest_circle_is_not_near_enough
+noticed: pcf_path.py: ahead begins at any distance
+    test_ahead_begins_at_the_first_whole_millionth_of_a_box
+noticed: pcf_path.py: there is no limit at the edge, in Python
+    test_a_circle_is_met_only_well_inside_its_edge
 noticed: pcf_path.py: a box just at the end of a piece is lost
-    test_a_box_at_the_very_edge_of_the_widest_circle_is_not_near_enough
-noticed: pcf_path.py: a box at a seam is met twice
     test_a_box_at_the_very_edge_of_the_widest_circle_is_not_near_enough
 noticed: pcf_path.py: a box at the very edge is kept
     test_a_box_at_the_very_edge_of_the_widest_circle_is_not_near_enough
@@ -75,8 +77,10 @@ noticed: pcf_flight.py: the random numbers begin again after a block
     test_a_fault_in_either_is_noticed
 noticed: pcf_flight.py: a flight goes on into the launch after the last
     test_a_particle_that_is_never_caught_stops_the_run_which_says_which
-noticed: pcf_flight.c: the edge is inside
-    test_a_fault_in_either_is_noticed
+noticed: pcf_flight.c: there is no limit at the edge, in C
+    test_every_flight_bin_and_tally_of_a_is_the_references
+noticed: pcf_flight.c: the limit at the edge is too wide, in C
+    test_the_limit_at_the_edge_is_a_thousand_millionth_of_a_box_on_both_sides
 noticed: pcf_flight.c: a taken circle uses a random number
     test_a_fault_in_either_is_noticed
 noticed: pcf_flight.c: a number that has caught is not taken
@@ -95,4 +99,4 @@ noticed: pcf_flight.c: all directions have the numbers of the first
     test_circles_of_up_to_14_boxes_are_flown_right_also_where_a_table_has_empty_places
 noticed: pcf_flight.c: all repeats use the first row of random numbers
     test_circles_of_up_to_14_boxes_are_flown_right_also_where_a_table_has_empty_places
-48 faults planted, one at a time; 0 not noticed
+50 faults planted, one at a time; 0 not noticed

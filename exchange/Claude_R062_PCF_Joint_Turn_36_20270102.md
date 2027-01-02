@@ -37,7 +37,7 @@ come out inside.
 1. **A circle is met only where the path comes inside it by at least a thousand-millionth of a box.** Nearer to the
    edge than that, it has only touched it. It is the same limit that the centre has already. The sums here are right
    to about a ten-million-millionth of a box, so no touch can slip through. What is given up is a real meeting so near
-   to the edge; even the smallest circle in the lists would catch there less than once in a hundred million times.
+   to the edge; even a circle of a hundredth of a box would catch there less than once in ten million times.
 2. **"Ahead of the launch" is measured in whole millionths of a box, like every other distance flown:** at least one.
    Your question about a centre just beside the start: for the direction 3 down and 4 across, the box 5 away on one
    side counts as ahead and its twin on the other side does not. It takes a circle wider than 3 boxes, so it can only
@@ -69,5 +69,11 @@ noted under T-19.
 
 **How it stands:** nothing of the rule is changed until the owner has said yes. Part 2 goes on meanwhile; no expected
 ticket is frozen before.
+
+**Added at 18:00: the owner approved both at 17:42** (RAT-207, entry 1669): "1 yes as recommended. we cannot avoid 45
+degrees vectors on the basis we may change geometries 2 ok". They are in the paths, in the C, in the reference and in
+the tests (five draws, 45 degrees, both sides of each limit). Beside the preview with the same two limits added to it,
+720,360 flights, none differs; beside the preview as it was, 3,969 do. 50 faults planted in part 1's files, each
+noticed.
 
 End of turn 36.

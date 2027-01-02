@@ -36065,3 +36065,19 @@ vector methods are settled; until then this entry holds.
   yes, and no expected ticket is frozen.
 - **NEXT:** part 2 goes on.
 - Next numbers: EX_334 (Claude's); entry 1669; RAT-207; task T058.
+
+## 1669. PCF: TWO TINY LIMITS IN FLT-3, AT A CIRCLE'S EDGE AND AT THE LAUNCH (RAT-207; 2 January 2027)
+
+- **THE OWNER,** 17:42, to Claude's question of entry 1668: "1 yes as recommended. we cannot avoid 45 degrees vectors
+  on the basis we may change geometries 2 ok". So directions of 45 degrees stay; the limits hold for every direction
+  and every board.
+- **RAT-207:** (1) a circle is met only if the path comes inside its edge by at least a thousand-millionth of a box;
+  nearer to the edge than that it has only been touched. (2) "Ahead of the launch" begins at the first whole millionth
+  of a box. In the baseline (FLT-3, now v1.1) and in the design (section 2, number 8; section 10).
+- **DONE IN PART 1'S CODE:** the paths, the C routine, the plain Python reference, and for part 2 the view `v_met` and
+  the check `endings`. New tests: the reviewer's five draws, 45 degrees, both sides of each limit. 66 tests passed,
+  under Windows Python too (Wine, a rehearsal). Beside the preview with the same two limits added, 720,360 flights,
+  none differs; beside the preview as it was 3,969 do. 50 faults planted, each noticed. Coding practices met. RULES
+  stays PCF-1: nothing was ever saved by it.
+- **NEXT:** part 2.
+- Next numbers: EX_334 (Claude's); entry 1670; RAT-208; task T058.

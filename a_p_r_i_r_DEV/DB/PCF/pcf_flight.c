@@ -25,6 +25,9 @@
 #define GIVEN_OUT
 #endif
 
+/* A path that does not come inside a circle's edge by at least this, in boxes, has only touched it, and a touch is no
+   meeting. The same as EDGE in pcf_path.py, which says why. */
+#define EDGE 1e-9
 /* What a run is waiting for when the routine returns. */
 enum { FINISHED = 0, WANTS_PATH = 1, WANTS_NUMBERS = 2 };
 /* Every time a circle is met, its chance is put in a bin: 0 to 9 by its tenth, and 10 for a path through the centre. A
@@ -106,7 +109,7 @@ GIVEN_OUT int64_t pcf_fly(const Work *w) {
             bins = w->bins + (ENDS * setting + (flight >= w->particles)) * BINS * FIGURES;
             for (step = 0; step < width; step++) {
                 const int64_t one = number[step];
-                if (near_by[step] < radius[one]) {          /* the edge itself is not inside */
+                if (near_by[step] < radius[one] - EDGE) {
                     const double chance = 1 - near_by[step] / radius[one];
                     double *bin = bins + FIGURES * (chance == 1 ? BINS - 1 : (int64_t) (10 * chance));
                     if (taken[one]) {
