@@ -98,7 +98,7 @@ and 2 or 3 for B. Your PC will differ: step 7b measures it.
 **A is quick already.** With one worker the first run takes about 10 minutes, its checks and page included. Two
 workers took about 60% of the time over the flying itself. Writing the databases (1 to 2 minutes in all) and the
 checks (about a minute and a half) are the main program's own and cannot be shared out. So with ten workers I reckon
-on 4 to 5 minutes. A new draw in both games takes a few seconds, and the page half a minute.
+on 4 to 5 minutes. A new draw in both games takes about a quarter of a minute, and the page half a minute.
 
 **B is where speed counts.** All of its work, counted whole, with 10,000 repeats:
 
@@ -435,10 +435,10 @@ history: if they change and RULES does not, it fails.
 `pcf_checks.sql`: 14 questions that must find nothing, and SQLite's own question whether every key leads somewhere.
 They begin from what SHOULD be there, by the run's own lists, so that what is missing is found as well as what is
 wrong; those of v0.3 looked only at what was there, and let eleven of the reviewer's twelve examples through
-(`pcf_turn31_looked_at.py`). They look at the work of every run that is not finished: about a quarter of a second for
-a new draw of a game, about a minute and a half for a whole first run of both. Thirty-three faults were planted, one
-at a time, his among them: each was noticed by the check meant for it or refused by the table itself. A run stopped
-before its checks, with a fault in it, was found at the next start.
+(`pcf_turn31_looked_at.py`). They look at the work of every run that is not finished: some seconds for a new draw of a
+game and about two minutes for a whole first run of both (in the cloud, measured on whole databases in part 2, e1670).
+Thirty-three faults were planted, one at a time, his among them: each was noticed by the check meant for it or refused
+by the table itself. A run stopped before its checks, with a fault in it, was found at the next start.
 
 **They show that the work fits together, and no more.** They cannot show that a rule is right, that nothing of a draw
 leaked into its own forecast, or that a flight met just the circles it should: that is for the tests (section 14).

@@ -19,7 +19,7 @@ Which of the project's own modules it uses
     None. NumPy, for its PCG64 numbers and for arrays.
 
 What uses it
-    pcf_path.py, pcf_flight.py, and the tests.
+    Every other program of PCF, and the tests.
 """
 from __future__ import annotations
 

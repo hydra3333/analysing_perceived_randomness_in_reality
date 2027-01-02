@@ -744,10 +744,10 @@ many has by luck? And for each: why?
   `D:\DELETE_ME\` by a task file, as its rulebook allows.
 
 **How large the first run is.** For the marked 200 of both games A makes 552,000 predictions, in 24 million flights
-with those for WORST: about 10 minutes with one worker, its checks and page in it, and 1.3 GB; a few seconds for a new
-draw in both games. B makes 5,520 million simulated predicted draws, in 41,400 million flights: 52 minutes with one
-worker and 1.1 GB, and about 15 seconds for a new draw. Reckoned up from a few invented draws on one cloud core, and
-never on his PC (design, sections 3 and 16). His `D:` had 494 GB free on 31 December.
+with those for WORST: about 10 minutes with one worker, its checks and page in it, and 1.3 GB; a quarter of a minute
+for a new draw in both games. B makes 5,520 million simulated predicted draws, in 41,400 million flights: 52 minutes
+with one worker and 1.1 GB, and about 15 seconds for a new draw. Reckoned up from a few invented draws on one cloud
+core, and never on his PC (design, sections 3 and 16). His `D:` had 494 GB free on 31 December.
 
 **Who does what with the results.** He runs and holds the databases, which are too large for Git, and shares what he
 wants of the reports. **[A]** (D-8, e1643) The first real report of each experiment, page and text together, is

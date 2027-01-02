@@ -17,7 +17,7 @@ Which of the project's own modules it uses
     pcf_path       the paths
 
 What uses it
-    The tests; from part 2 of step 7a on, pcf_draw.py and pcf_run.py.
+    pcf_draw.py, pcf_run.py, and the tests.
 """
 from __future__ import annotations
 

@@ -13,7 +13,8 @@ reviewed twice (turns 31 to 33) and ratified on 2 January 2027, 16:00 (RAT-206).
 words:** A is built in the cloud, in four parts, each read by the reviewer. **Part 1, the rules, the paths and the
 flight, is built (joint turn 34, e1667) and read by him: a conditional pass (turn 35). The condition is a circle that
 a path only touches (turn 36, e1668); the owner has approved the limit at the edge (RAT-207, e1669), and it is in.
-Part 2 is in hand.** A goes first; B follows on its own merits.
+Part 2, one draw's work, the database, the workers and the command, is built (joint turn 37, e1670) and is for him to
+read. Part 3, the page, is in hand.** A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -173,6 +174,9 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
     each use and board; TOP on both boards before the going on; a replay meets the same circles in the same order; the
     PCF tests have a pattern of their own (`test_pcf_*.py`), said where test coverage is reported; the directions of a
     path are kept unrounded. No second way of flying and no extra pass of checks.
+  - **For parts 3 and 4, from part 2 (e1670):** a run counts as finished only once it is reported, too; `real()` reads
+    once a results database built in the cloud from the accepted results, and forecasts nothing; B's own three checks
+    (`ranks`, `counts`, `kept`) get their planted faults again with B.
 - **T-20. The leaders' favourite numbers** (the owner, 2 January 2027, 12:48 and 12:50, e1656; in the sample report's
   section 7). For the next draw: how many of the 100 best on hits, and of the 100 best on points, pick each number and
   each Powerball (the 100 can be changed), the average score of those that do, all entries beside them, how often the

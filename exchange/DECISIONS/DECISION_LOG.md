@@ -36081,3 +36081,22 @@ vector methods are settled; until then this entry holds.
   stays PCF-1: nothing was ever saved by it.
 - **NEXT:** part 2.
 - Next numbers: EX_334 (Claude's); entry 1670; RAT-208; task T058.
+
+## 1670. PCF: PART 2 OF STEP 7a IS BUILT: A DRAW'S WORK, THE DATABASE, THE WORKERS, THE COMMAND (2 January 2027)
+
+- **BUILT, on the owner's GO (RAT-206, and his "go" of 17:26):** in `a_p_r_i_r_DEV/DB/PCF` `pcf_draw.py`,
+  `pcf_database.py`, `pcf_source.py`, `pcf_run.py`, `PCF_A.bat`, `PCF_LISTS.ini`, `pcf_definition.sql` and
+  `pcf_checks.sql`, with 43 more tests. On no install list; no engine file and no installer file changed; nothing ran
+  on his PC; no real draw was read. Joint turn 37 (`exchange/Claude_R062_PCF_Joint_Turn_37_20270102.md`) tells the
+  reviewer what to read.
+- **TRIED, in the cloud, on invented draws** (scripts and outputs in `exchange/PCF/BUILD/part2_*`): A whole, 200 test
+  draws, two later and the next, both games, 1,382 recipes: 9.6 minutes with one worker and 6.4 with two, 1.3 GB,
+  every check sound, every table the same; a second start finds nothing new; one new draw takes 14 seconds. All 109
+  PCF tests pass, under Windows Python too (Wine, a rehearsal), where `PCF_A.bat` itself made the same as Linux did,
+  the real numbers to 10 places. 34 faults planted in the programs, each noticed; the first time three were not, and
+  the tests were mended. 23 planted in a finished database, each noticed.
+- **PUT RIGHT:** the design's and the baseline's words on time (a new draw: a quarter of a minute, not a few seconds;
+  section 12: the checks of a new draw take seconds, not a quarter of a second). No rule changed.
+- **CODING PRACTICES:** met.
+- **NEXT:** the reviewer reads part 2; part 3, the page, its text, the ZIP, REPORT and the documents.
+- Next numbers: EX_334 (Claude's); entry 1671; RAT-208; task T058.

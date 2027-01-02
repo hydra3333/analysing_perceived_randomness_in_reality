@@ -5,7 +5,7 @@ built with gcc, beside it, under a name that Git leaves out. A test that flies i
 be had: before step 7b there is no DLL.
 
 What uses it
-    tests/test_pcf_rules.py, tests/test_pcf_path.py and tests/test_pcf_flight.py.
+    the tests of PCF, tests/test_pcf_*.py.
 """
 import os
 import shutil

@@ -22,7 +22,7 @@ Which of the project's own modules it uses
     pcf_rules      the boards, the headings, and how a heading turns from launch to launch
 
 What uses it
-    pcf_flight.py, and the tests.
+    pcf_flight.py, pcf_draw.py, and the tests.
 """
 from __future__ import annotations
 
