@@ -1,0 +1,32 @@
+POWERBALL, 20 draws, every recipe
+  limit 1,000 boxes: 28 s, 62 MB; tickets that differ from those of 1,000: 0 of 55,260
+    MAIN       for TOP     193,200 flights, launched again       0 (0.000%), most launches 1
+    MAIN       going on    579,600 flights, launched again   2,761 (0.476%), most launches 2
+    POWERBALL  for TOP      27,600 flights, launched again       0 (0.000%), most launches 1
+    POWERBALL  going on    496,800 flights, launched again  32,776 (6.597%), most launches 2
+  limit 5,000 boxes: 53 s, 76 MB; tickets that differ from those of 1,000: 487 of 55,260
+    MAIN       for TOP     193,200 flights, launched again       0 (0.000%), most launches 1
+    MAIN       going on    579,600 flights, launched again   2,589 (0.447%), most launches 2
+    POWERBALL  for TOP      27,600 flights, launched again       0 (0.000%), most launches 1
+    POWERBALL  going on    496,800 flights, launched again  31,764 (6.394%), most launches 2
+  limit 20,000 boxes: 146 s, 126 MB; tickets that differ from those of 1,000: 499 of 55,260
+    MAIN       for TOP     193,200 flights, launched again       0 (0.000%), most launches 1
+    MAIN       going on    579,600 flights, launched again   2,578 (0.445%), most launches 2
+    POWERBALL  for TOP      27,600 flights, launched again       0 (0.000%), most launches 1
+    POWERBALL  going on    496,800 flights, launched again  31,398 (6.320%), most launches 2
+  MAIN, still launched again at 20,000: 2,578. On a closed loop: 2,578, the longest round 66 boxes; others: 0
+    ALL, an average, 20%: 1,836; ALL, an average, 60%: 447; ALL, an average, 100%: 295
+  POWERBALL, still launched again at 20,000: 31,398. On a closed loop: 31,398, the longest round 112 boxes; others: 0
+    ALL, an average, 20%: 14,938; ALL, an average, 60%: 8,870; ALL, an average, 100%: 7,590
+OZLOTTO, 20 draws, every recipe
+  limit 1,000 boxes: 24 s, 56 MB; tickets that differ from those of 1,000: 0 of 55,260
+    MAIN       for TOP     193,200 flights, launched again       0 (0.000%), most launches 1
+    MAIN       going on    910,800 flights, launched again  12,213 (1.341%), most launches 3
+  limit 5,000 boxes: 46 s, 76 MB; tickets that differ from those of 1,000: 483 of 55,260
+    MAIN       for TOP     193,200 flights, launched again       0 (0.000%), most launches 1
+    MAIN       going on    910,800 flights, launched again  11,968 (1.314%), most launches 2
+  limit 20,000 boxes: 121 s, 147 MB; tickets that differ from those of 1,000: 494 of 55,260
+    MAIN       for TOP     193,200 flights, launched again       0 (0.000%), most launches 1
+    MAIN       going on    910,800 flights, launched again  11,916 (1.308%), most launches 2
+  MAIN, still launched again at 20,000: 11,916. On a closed loop: 11,916, the longest round 136 boxes; others: 0
+    ALL, an average, 20%: 8,872; ALL, an average, 60%: 1,836; ALL, an average, 100%: 1,208

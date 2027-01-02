@@ -35827,3 +35827,17 @@ vector methods are settled; until then this entry holds.
 - **NOW:** he reads the sample report; he and Claude go through it section by section.
 - Nothing is built; nothing ran on his PC.
 - Next numbers: EX_334 (Claude's); entry 1655; RAT-206; task T058.
+
+## 1655. PCF: A LONGER FLIGHT WOULD NOT END THE RELAUNCHES; THE OWNER'S HUNCH NOTED BEFOREHAND (2 January 2027)
+
+- **HIS QUESTION, 12:33,** reading the report: "so if we change the value 1,000 to 5,000 in "a particle that is not
+  caught within 1,000 boxes is launched again" it is possible relaunches drop to zero ?"
+- **TRIED** on invented draws, 20 a game, every recipe (`CLAUDE_WEB_TOOLS/pcf_r062/longer_flights.py`): 47,750 flights
+  of 2.4 million are launched again at 1,000 boxes, 46,321 at 5,000 and 45,892 at 20,000. Every one of the last is on
+  a closed loop of at most 136 boxes, past the same places for ever; all come from ALL history. None is a flight for
+  TOP. At 5,000 the run takes nearly twice as long. So 1,000 stays (T-3a), and his one radian is what frees them. The
+  page now says so; "turned a little" was wrong for 57 degrees.
+- **HIS HUNCH, 12:41:** "I have a hunch that backward may be "better"", that is, EXIT_PLACE_AVERAGE_REVERSED. Written
+  down here before any real run of PCF, so it can later be looked at as a question named beforehand: section 5 of the
+  report sets it against EXIT_PLACE_AVERAGE and against ANY, all else alike.
+- Next numbers: EX_334 (Claude's); entry 1656; RAT-206; task T058.

@@ -10,7 +10,7 @@ phase.** The page as it stood until then is kept whole and unchanged in
 (SHA-256 `82ffa6c63d56fb81b66824cc531e16bd439193ee72f1b52e3d38766d2ab9bcea`); the earlier pages are beside it.
 Nothing was dropped: every live obligation and idea is below, in `doc/ROADMAP.md` or in `exchange/OWNER_REMINDERS.md`.
 
-**Last updated:** 2 January 2027, 12:26 (entries 1116 to 1654: seven families released on 14 December; E_73 and
+**Last updated:** 2 January 2027, 12:47 (entries 1116 to 1655: seven families released on 14 December; E_73 and
 E_40 on 15 December; R-040 done, and E_74, E_75 and E_56 released on 16 December, E_76 and E_77 on 17 December;
 four trees at 106 methods; E_68's study built, run and assessed on 18 and 19 December; a new Claude chat took
 over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
@@ -127,6 +127,7 @@ over from H-1 v107 at entry 1181, and another from H-1 v130 at entry 1417).
   section by section. NO ROUGH TRIAL OF ITS OWN (RAT-205, entry 1654; baseline and open items v0.9): its work goes to
   steps 7b and 8. Then the whole design (step 5), with T-19 of the open items. Your thought of reports in ZIPs: R-065
   (entry 1653).
+  Your hunch, REVERSED may do better: written down before any real run (entry 1655).
   Nothing is built, and no run is
   authorised. After PCF's A: B when you wish; and R-058. The incoming leads are settled (entries 1486 to
   1489 and 1503; the lists v0.7 hold the result). THE RUNNER'S RULEBOOK IS v0.14 (RAT-203, entry 1610); the pull puts it
@@ -474,4 +475,4 @@ anything on his PC, and cuts no evidence that an agreed comparison needs.
 
 ## Numbers
 
-Next: EX_334 (Claude's); entry 1655; RAT-206; task T058. The decision log's last entry is the authority.
+Next: EX_334 (Claude's); entry 1656; RAT-206; task T058. The decision log's last entry is the authority.

@@ -57,6 +57,11 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
   from one source only, under a name of its own.
 - **T-3. A stop at 1,000 launches of one particle:** D-7. A further check that seven free numbers exist is not needed:
   the draw before always gives seven numbers and a Powerball that can be caught (T21). For WORST: SNG-3.
+- **T-3a. A limit longer than 1,000 boxes?** The owner asked (2 January 2027, 12:33, e1655) whether 5,000 would end
+  the relaunches. No: on invented draws (`longer_flights.py`, 20 draws a game, every recipe) 97% of them remain at
+  5,000 and 96% at 20,000, and every one of those was on a closed loop of at most 136 boxes, past the same places for
+  ever. All of them come from ALL, whose averages are ratios of whole numbers; none from RECENT or ANY. His one radian
+  is what frees them: no flight there needed more than three launches. So 1,000 stays.
 - **T-4. Invented worlds.** First fair ones. Then one named beforehand in which direction matters: at each exit place,
   with chance 1 in 5, the next number is the first free one met along the average move (LAST_DRAW, RECENT,
   EXIT_PLACE_AVERAGE, a middle circle), and otherwise any free one; if none lies on that line, any free one too, so

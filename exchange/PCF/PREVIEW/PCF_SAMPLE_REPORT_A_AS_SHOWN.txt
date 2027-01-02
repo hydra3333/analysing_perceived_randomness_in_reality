@@ -78,8 +78,9 @@ All the groups of chances, and how often a particle had to be launched again
   | Main numbers | finding TOP | 60% to 70% | 389,901 | 135,937 | 253,964 | 252,919 | no, ordinary (+0.64) | 35,812 |
   | Main numbers | finding TOP | 70% to 80% | 373,701 | 92,278 | 281,423 | 279,987 | no, ordinary (+1.06) | 34,445 |
   ... 36 more rows
-A particle that is not caught within 1,000 boxes is launched again, turned a little. How often that happened, over the
-200 test draws:
+A particle that is not caught within 1,000 boxes is launched again from the same place, turned by one radian (about 57
+degrees). Nearly always it was flying round in a closed loop, past the same places again and again, where no free number
+could catch it. A longer flight would not help it; the turn does. How often that happened, over the 200 test draws:
   | Board | Stage | Flights | Launched again | Most launches of one flight |
   | Main numbers | finding TOP | 1,932,000 | 25 | 2 |
   | Main numbers | going on for WORST | 5,796,000 | 23,667 | 3 |
