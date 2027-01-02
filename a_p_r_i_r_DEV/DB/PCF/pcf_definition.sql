@@ -49,7 +49,8 @@ CREATE TABLE experiment (
 --   run_versions: the versions of Python, NumPy and SQLite, and the kind of computer
 --   run_workers: how many worker processes. It changes the time it takes and nothing else
 --   run_started: when it began
---   run_ended: when all its work was done: draws made, tickets scored, checks sound, report written. Empty: it is not
+--   run_ended: when all its work was done: draws made, tickets scored, checks sound, report written. A run that was
+--     stopped is closed by the next one, also where its own lists asked for more. Empty: it is not
 --     finished, and the next start finishes it first
 CREATE TABLE run (
     run_id INTEGER NOT NULL PRIMARY KEY,
@@ -299,12 +300,12 @@ CREATE TABLE start (
 CREATE TABLE path_box (
     pbx_pth_id INTEGER NOT NULL REFERENCES path,
     pbx_launch INTEGER NOT NULL,
-    pbx_millionths INTEGER NOT NULL,
+    pbx_millionths INTEGER NOT NULL CHECK (pbx_millionths BETWEEN 1 AND 1000000000),
     pbx_tie_rank INTEGER NOT NULL,
     pbx_row INTEGER NOT NULL,
     pbx_col INTEGER NOT NULL,
     pbx_number INTEGER NOT NULL,
-    pbx_near REAL NOT NULL,
+    pbx_near REAL NOT NULL CHECK (pbx_near >= 0),
     PRIMARY KEY (pbx_pth_id, pbx_launch, pbx_millionths, pbx_tie_rank, pbx_row, pbx_col)
 ) STRICT, WITHOUT ROWID;
 
@@ -338,7 +339,7 @@ CREATE TABLE flight (
     flt_brl_id INTEGER NOT NULL REFERENCES barrel,
     flt_order INTEGER NOT NULL,
     flt_launch INTEGER NOT NULL,
-    flt_millionths INTEGER NOT NULL,
+    flt_millionths INTEGER NOT NULL CHECK (flt_millionths BETWEEN 1 AND 1000000000),
     flt_row INTEGER NOT NULL,
     flt_col INTEGER NOT NULL,
     flt_number INTEGER NOT NULL,
@@ -559,7 +560,7 @@ GROUP BY recipe, "end";
 --   times: times drawn before it, the true count
 --   expected: times expected by then
 --   weight: max(times, 1) / expected: a number never drawn counts as drawn once, here alone
---   weight_rank: 1 for the largest weight; equal ones share a rank
+--   weight_rank: 1 for the largest weight; equal ones share a rank, and so do never drawn and drawn once
 CREATE VIEW v_number AS
 SELECT nbf_tgt_number AS target, brl_name AS barrel, nbf_number AS number, nbf_times AS times,
        1.0 * brl_particles * tgt_draws_before / brl_numbers AS expected,
@@ -698,8 +699,8 @@ FROM flight JOIN barrel ON brl_id = flt_brl_id JOIN prediction ON prd_id = flt_p
 --   number: the number whose circle it was
 --   times: how often the number had come
 --   weight: its weight; 1 where the circles are not weighted
---   drawn_rank: 1 for the number drawn most often before; equal ones share a rank. Where the circles are weighted, it
---     is the weight's rank too
+--   drawn_rank: 1 for the number drawn most often before; equal ones share a rank. By the true count, so that one never
+--     drawn comes after one drawn once, though both have the same weight
 --   radius: its circle's radius, in boxes
 --   near: how near the path came to its centre
 --   chance: 1 - near / radius
@@ -714,7 +715,7 @@ SELECT prd_id AS prediction, brl_name AS barrel, flt_order AS order_of_capture, 
        pbx_number AS number, circle.times, circle.weight,
        (SELECT COUNT(*) + 1 FROM number_before AS other WHERE other.nbf_tgt_number = prd_tgt_number
            AND other.nbf_brl_id = flt_brl_id
-        AND MAX(other.nbf_times, 1) > MAX(circle.times, 1)) AS drawn_rank,
+        AND other.nbf_times > circle.times) AS drawn_rank,
        circle.radius, pbx_near AS near, 1 - pbx_near / circle.radius AS chance,
        CASE WHEN pbx_launch = flt_launch AND pbx_row = flt_row AND pbx_col = flt_col THEN 'CAUGHT'
             WHEN EXISTS (SELECT 1 FROM flight AS earlier WHERE earlier.flt_prd_id = prd_id AND earlier.flt_brl_id =

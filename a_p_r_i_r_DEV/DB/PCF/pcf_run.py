@@ -108,6 +108,10 @@ def read_lists(path: Path) -> tuple:
         reader.read_string(pcf_database.text(path), str(path))
     except (OSError, TextRefused, configparser.Error) as fault:
         raise rules.Stopped(f'{path} cannot be read: {fault}. Put it right, or take it from Git.') from None
+    for part in reader.sections():
+        if part not in (PART_A, PART_REPORT):
+            raise rules.Stopped(f'{path} [{part}]: PCF knows no such part. Put its name right, or take it out with its '
+                                f'lines.')
     for part, names in ((PART_A, tuple(WORDS)), (PART_REPORT, LIMITS)):
         there = set(reader[part]) if reader.has_section(part) else set()
         for name in sorted(there ^ set(names)):
@@ -154,28 +158,31 @@ def open_book(folder: Path, asked: Asked, source: pcf_source.Source, say) -> pcf
     """The database to go on with, held; a new one if there is none, or if the last one cannot be gone on with: a draw
     put right since, or other rules. Each FRESH start makes a new one with a seed of its own, unless the last was not
     finished. Says which it is."""
-    seeds = {} if asked.kind == FRESH else rules.SEEDS
+    fresh = asked.kind == FRESH
+    seeds = {} if fresh else rules.SEEDS
     path = pcf_database.newest(folder, asked.mark, source.game)
     if path:
-        book = pcf_database.Book(path)
+        book = pcf_database.Book(path, source.game, source.kind, fresh)
         try:
             why = book.why_another(source, seeds)
-            if not why and asked.kind == FRESH and book.last_draw() is not None and not book.unfinished():
+            if not why and fresh and book.last_draw() is not None and not book.unfinished():
                 why = 'a fresh seed has a database of its own'
         except BaseException:
             book.close()
             raise
         if not why:
+            if fresh:
+                say(f'{source.game}: the last fresh start was not finished. It is gone on with, with the seed it has.')
             return book
         book.close()
         say(f'{source.game}: {path.name} is left as it is: {why}. A new database is begun beside it.')
     else:
         say(f'{source.game}: there is no database of this kind in {folder} yet. One is begun.')
-    if asked.kind == FRESH:
+    if fresh:
         seeds = {FRESH_SEED: (date_and_time(), secrets.token_hex(FRESH_BYTES).upper())}
     path = folder / f'{pcf_database.SINGLE_NAME}_{asked.mark}{source.game}_{db_build.stamp_now()}.sqlite'
-    pcf_database.begin(path, source, seeds, asked.kind == FRESH)
-    return pcf_database.Book(path)
+    pcf_database.begin(path, source, seeds, fresh)
+    return pcf_database.Book(path, source.game, source.kind, fresh)
 
 
 def progress(say, began: float, done: int, whole: int, words: str) -> None:
@@ -259,12 +266,14 @@ def go_on(books: dict, sources: dict, lists: dict, settings, say) -> None:
     runs = {game: book.begin_run(lists, sources[game], program(), versions(), settings.worker_count)
             for game, book in books.items()}
     if any(missing.values()):
-        make(books, sources, missing, runs, settings, say)
+        make(books, sources, missing, {game: run for game, (run, _) in runs.items()}, settings, say)
     for game, book in books.items():
+        run, again = runs[game]
         with book.whole():
-            scored = book.write_scores(runs[game], sources[game])
-        say(f'{game}: {scored:,} tickets scored. Now its work is checked.')
-    faults = {game: book.faults() for game, book in books.items()}
+            scored = book.write_scores(run, sources[game])
+        say(f'{game}: {scored + again:,} tickets scored' + (f', {again:,} of them again' if again else '')
+            + '. Now its work is checked.')
+    faults = {game: book.faults(lists) for game, book in books.items()}
     for game, found in faults.items():
         for number, name, words, rows in found:
             say(f'{game}: CHECK {name}, run {number}: NOT SO: {words}. At fault, the first of them: {rows}')

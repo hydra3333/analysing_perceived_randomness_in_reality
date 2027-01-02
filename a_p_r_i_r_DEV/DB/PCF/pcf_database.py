@@ -132,9 +132,10 @@ class Book:
     path: the file.  facts: {column: value} of its one row of experiment.  recipes: {number: Recipe}, all it knows.
     numbers: {named(recipe): its number}.  source: the draws, once take_in() has been called."""
 
-    def __init__(self, path: Path) -> None:
-        """Open a database and hold it until close(). Refuses (Stopped) one that another program is using, one that is
-        no database of PCF, and one of the other experiment."""
+    def __init__(self, path: Path, game: str, kind: str, fresh: bool) -> None:
+        """Open a database and hold it until close(). game, kind, fresh: what its name says it is: of which game, REAL
+        or INVENTED, and whether of a fresh seed. Refuses (Stopped) one that another program is using, one that is no
+        database of PCF, and one that is another than its name says."""
         self.path, self.base = path, sqlite3.connect(path, timeout=WAIT, isolation_level=None)
         try:
             self.base.execute('PRAGMA locking_mode = EXCLUSIVE')
@@ -146,10 +147,12 @@ class Book:
                                     f'out of that folder, then start this again.')
             answer = self.base.execute('SELECT * FROM experiment')
             self.facts = dict(zip((column[0] for column in answer.description), answer.fetchone()))
-            if self.facts['exp_id'] != SINGLE:
-                raise rules.Stopped(f'{path} is a database of {self.facts["exp_id"]}, and this command is for '
-                                    f'{SINGLE}. It was not touched. Its name says otherwise: give it its own name '
-                                    f'back.')
+            its = [self.facts[name] for name in ('exp_id', 'exp_game', 'exp_kind', 'exp_seeds')]
+            wanted = [SINGLE, game, kind, FRESH if fresh else FIVE]
+            if its != wanted:
+                raise rules.Stopped(f'{path} is a database of {", ".join(its)}, and by its name it would be of '
+                                    f'{", ".join(wanted)}. It was not touched. Give it its own name back, or move it '
+                                    f'out of that folder, then start this again.')
             self.read_recipes()
         except sqlite3.Error as fault:
             self.base.close()
@@ -273,11 +276,11 @@ class Book:
 
     # ------------------------------------------------------------------------------------------------ a run
 
-    def begin_run(self, lists: dict, source: pcf_source.Source, program: str, versions: str, workers: int) -> int:
+    def begin_run(self, lists: dict, source: pcf_source.Source, program: str, versions: str, workers: int) -> tuple:
         """Write a new run with its lists, the draws that are new, and the recipes that are new, all together.
-        Returns the run's number. program, versions: what made it, in words. Supplementaries put right, and another
-        scoring, are taken in here, and the scores that they touch are made again."""
-        again = None if self.scored_otherwise() else self.other_extras(source)
+        program, versions: what made it, in words. Supplementaries put right, and another scoring, are taken in here,
+        and the scores that they touch are made again. Returns (the run's number, how many scores were made again)."""
+        again, scored = None if self.scored_otherwise() else self.other_extras(source), 0
         with self.whole():
             run = self.one('SELECT COALESCE(MAX(run_id), 0) + 1 FROM run')
             self.base.execute('INSERT INTO run VALUES (?,?,?,?,?,?,?,?,?,NULL)', (
@@ -291,8 +294,8 @@ class Book:
             if again is None or again:
                 self.base.executemany('INSERT INTO prize VALUES (?,?,?,?) ON CONFLICT DO UPDATE SET prz_division = '
                                       'excluded.prz_division, prz_points = excluded.prz_points', prizes(source.game))
-                self.write_scores(run, source, again)
-        return run
+                scored = self.write_scores(run, source, again)
+        return run, scored
 
     def take_in(self, source: pcf_source.Source) -> None:
         """The draws that the database does not have yet, and every supplementary that was put right."""
@@ -337,8 +340,11 @@ class Book:
         paths = {tuple(its): key for key, *its in self.base.execute(
             'SELECT pth_id, pth_brl_id, pth_number, pth_down, pth_across FROM path WHERE pth_id BETWEEN ? AND ?',
             its_keys)}
-        sets = [key for key, in self.base.execute('SELECT lcs_id FROM launch_set WHERE lcs_id BETWEEN ? AND ?',
-                                                  its_keys)]
+        sets = {}
+        for launches, board, *heading in self.base.execute(
+                'SELECT stt_lcs_id, stt_brl_id, pth_down, pth_across FROM start JOIN path ON pth_id = stt_pth_id '
+                'WHERE stt_lcs_id BETWEEN ? AND ? ORDER BY stt_particle', its_keys):
+            sets.setdefault(launches, {}).setdefault(board, []).append(rules.Heading(*heading))
         return game, draw, [self.numbers[one] for one in missing], fresh, paths, sets
 
     def write(self, run: int, draw: int, rows: dict) -> None:
@@ -375,10 +381,15 @@ class Book:
         self.base.executemany('INSERT OR REPLACE INTO score VALUES (?,?,?,?,?,?,?)', rows)
         return len(rows)
 
-    def faults(self) -> list:
+    def faults(self, lists: dict) -> list:
         """What the checks find about the work of every run that is not finished: [(run, check, its words, rows), ...];
-        [] when all is sound. rows: the first few that are at fault."""
+        [] when all is sound. rows: the first few that are at fault.  lists: those the newest run was given. What it has
+        kept of them is looked at first, since the check of what is missing goes by it."""
         found, runs = [], self.unfinished()
+        kept = set(self.base.execute('SELECT ask_loop, ask_value FROM asked WHERE ask_run_id = ?', runs[-1:]))
+        odd = sorted(kept ^ {(loop, str(value)) for loop in rules.LOOPS for value in lists[loop]})
+        if odd:
+            found.append((runs[-1], 'asked', 'The lists kept with the run are those it was given', odd[:SHOWN]))
         for check in db_checks.read_checks(text(CHECKS)):
             for run in runs[-1:] if check.name == OF_THE_NEWEST else runs:
                 its = {'run': run, 'first': self.facts['exp_first_marked']}
@@ -391,7 +402,8 @@ class Book:
         return found
 
     def finish(self) -> None:
-        """Say of every run that was not finished that it is: its work is scored, checked and reported."""
+        """Say of every run that was not finished that it is: its work is scored, checked and reported. An older one
+        that was stopped is closed with it, also where its own lists asked for more (LIF-1)."""
         with self.whole():
             self.base.execute('UPDATE run SET run_ended = ? WHERE run_ended IS NULL', (date_and_time(),))
 

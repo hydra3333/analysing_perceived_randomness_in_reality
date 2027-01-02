@@ -312,7 +312,7 @@ whole percentage; 1,000 boxes and one radian; the tie order.
   the launch, and no more than 1,000 boxes on. Touching the edge exactly is not a meeting. (T15, T19) The 1,000 boxes
   are measured in whole millionths of a box, as in FLT-4; a path that comes nearer to a centre than a
   thousand-millionth of a box goes through it. (RAT-206) **[O]** A computer's sums are off in the last digits, so two
-  more limits: a circle is met only if the path comes inside its edge by at least a thousand-millionth of a box, and
+  more limits: a circle is met only if the path comes inside its edge by more than a thousand-millionth of a box, and
   otherwise it has only been touched; and "ahead of the launch" begins at the first whole millionth of a box. They
   hold for every direction and every board: "we cannot avoid 45 degrees vectors on the basis we may change geometries"
   (2 January 2027, 17:42, RAT-207, e1669).

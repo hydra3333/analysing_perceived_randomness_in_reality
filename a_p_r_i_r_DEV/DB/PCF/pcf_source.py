@@ -2,9 +2,10 @@
 
 What this file is for
     real() reads every draw of a game, from the project's first to the last there is, from its results database that
-    goes furthest, read-only, and holds it to the tree's own accepted results, as the study AV does: the main numbers in
-    the order they came out, the Powerball, and Oz Lotto's three supplementaries, which are for scoring alone. A draw
-    that is missing or not whole is a refusal, since a move across a gap would be wrong.
+    goes furthest, read-only: the main numbers in the order they came out, the Powerball, and Oz Lotto's three
+    supplementaries, which are for scoring alone. It holds the database to the tree's own accepted results, as the study
+    AV does, and then every number it read, since a database can be written in after it was built. A draw that is
+    missing, changed or not whole is a refusal, since a move across a gap would be wrong.
     invented() gives a fair history made up, which is pure chance: to see that everything works, and how it looks.
 
 Which part of the specification it carries out
@@ -16,6 +17,7 @@ Which of the project's own modules it uses
     av_games, av_invented    the games' first draws and numbers; invented fair histories
     av_run                   held_to_the_tree, NotRun: a results database must be built from what the tree accepts now
     db_build, db_find, db_session    DB_FOLDER; the results databases of a game; open_file, read-only
+    db_rows                  draw_rows: the accepted results as the rows that a results database is built from
     research.reader          results_on_file: the tree's own accepted results
 
 What uses it
@@ -37,6 +39,7 @@ import av_games                                                         # noqa: 
 import av_invented                                                      # noqa: E402
 import db_build                                                         # noqa: E402
 import db_find                                                          # noqa: E402
+import db_rows                                                          # noqa: E402
 import db_session                                                       # noqa: E402
 from research.reader import ResultsRefused, results_on_file             # noqa: E402
 
@@ -49,6 +52,8 @@ MARKED = {rules.POWERBALL: (1398, 1597), rules.OZLOTTO: (1515, 1714)}
 INVENTED_LATER = 2
 # The roles of the numbers in a results database (drawn_number.dnm_role).
 MAIN, POWERBALL, SUPPLEMENTARY = 'MAIN', 'POWERBALL', 'SUPPLEMENTARY'
+# What is read of a drawn number there: the draw, the role, the place in the order they came out, and the number.
+NUMBER = ('dnm_drw_number', 'dnm_role', 'dnm_drawn_order', 'dnm_number')
 
 
 @dataclass(frozen=True)
@@ -101,8 +106,8 @@ def real(game: str, tree_root: Path) -> Source:
     game's results database that goes furthest; of those that go as far, the latest.
 
     Refuses (Stopped): a tree whose own results cannot be read; no results database, or one that is behind the tree's
-    results or was built from others; one in which a draw is missing or not whole; and one that ends before the last of
-    the marked 200."""
+    results or was built from others; one in which a draw is missing or is not as the tree's results have it; a draw
+    that is not whole; and a history that ends before the last of the marked 200."""
     try:
         accepted = results_on_file(tree_root, game)
     except (ResultsRefused, OSError) as fault:
@@ -120,35 +125,48 @@ def real(game: str, tree_root: Path) -> Source:
                                       (MAIN,)).fetchone()[0]
             av_run.held_to_the_tree(game, found.path.name, (named, facts['bld_last_drw_number'], newest),
                                     facts['bld_results_sha256'], accepted)
-            rows = database.execute('SELECT dnm_drw_number, dnm_role, dnm_number FROM drawn_number '
-                                    'WHERE dnm_drw_number >= ? ORDER BY dnm_drw_number, dnm_role, dnm_drawn_order',
-                                    (av_games.GAMES[game].first,)).fetchall()
+            rows = sorted(database.execute(f'SELECT {", ".join(NUMBER)} FROM drawn_number').fetchall())
         finally:
             database.close()
-    except (av_run.NotRun, db_find.DatabaseRefused) as fault:
+        held_to_the_numbers(game, found.path.name, rows, accepted)
+    except (av_run.NotRun, db_find.DatabaseRefused, db_rows.LoadRefused) as fault:
         raise rules.Stopped(str(fault)) from None
     words = f'{found.path.name} (accepted results, version {accepted.version})'
-    return from_rows(game, words, av_games.GAMES[game].first, newest, rows)
+    return from_rows(game, words, av_games.GAMES[game].first, newest, [(*one[:2], one[3]) for one in rows])
+
+
+def held_to_the_numbers(game: str, name: str, rows: list, accepted) -> None:
+    """Hold every number that was read to the results the tree accepts: its draw, its kind, its place in the order and
+    itself. name: the database's.  rows: [(draw, role, place, number), ...], sorted.  accepted: results_on_file's
+    answer. Refuses (Stopped) with the first draw that is not the same, and what each of the two has."""
+    wanted = sorted(tuple(one[column] for column in NUMBER) for one in db_rows.draw_rows(accepted)['drawn_number'])
+    if rows == wanted:
+        return
+    draw = min(set(rows) ^ set(wanted))[0]
+    has, should = (', '.join(f'{role} {" ".join(str(one[3]) for one in its if one[:2] == (draw, role))}'
+                             for role in sorted({one[1] for one in its if one[0] == draw})) or 'nothing'
+                   for its in (rows, wanted))
+    raise rules.Stopped(f'{name}: draw {draw} of {game} is not there as this tree\'s accepted results have it. It has: '
+                        f'{has}. The results: {should}. So it was changed after it was built. It is left as it is. Run '
+                        f'DB_BUILD.bat {game} in the DB folder for a new one beside it, then this again')
 
 
 def from_rows(game: str, words: str, first: int, last: int, rows: list) -> Source:
     """The Source of a real history. rows: [(draw, role, number), ...], a draw's numbers of a role in the order they
-    came out. Refuses (Stopped) a draw from first to last that is missing or not whole, and a history that ends before
-    the last of the marked 200 draws."""
+    came out, as the accepted results have them. Refuses (Stopped) a draw with a number twice or one that is not in the
+    barrel, and a history that ends before the last of the marked 200 draws."""
     drawn = {draw: {MAIN: [], POWERBALL: [], SUPPLEMENTARY: []} for draw in range(first, last + 1)}
     for draw, role, number in rows:
         drawn[draw][role].append(number)
     main, *others = rules.BOARDS[game]
-    wanted = ((MAIN, main.particles, main.numbers), (POWERBALL, len(others), others[0].numbers if others else 0),
-              (SUPPLEMENTARY, av_games.GAMES[game].supplementaries, main.numbers))
+    barrels = (MAIN, main.numbers), (SUPPLEMENTARY, main.numbers), (POWERBALL, others[0].numbers if others else 0)
     for draw, its in drawn.items():
-        sound = len(set(its[MAIN] + its[SUPPLEMENTARY])) == len(its[MAIN] + its[SUPPLEMENTARY]) and all(
-            len(its[role]) == many and all(1 <= one <= numbers for one in its[role]) for role, many, numbers in wanted)
-        if not sound:
-            raise rules.Stopped(f'{words}: draw {draw} of {game} is missing or not whole: it has the numbers {its}. '
-                                f'PCF needs every draw from {first} to {last}, since a move across a gap would be '
-                                f'wrong. Put the results right, run DB_BUILD.bat {game} in the DB folder, then this '
-                                f'again.')
+        one_barrel = its[MAIN] + its[SUPPLEMENTARY]
+        if len(set(one_barrel)) < len(one_barrel) or not all(
+                1 <= one <= numbers for role, numbers in barrels for one in its[role]):
+            raise rules.Stopped(f'{words}: draw {draw} of {game} cannot be: it has the numbers {its}. This tree\'s '
+                                f'accepted results have them so. Nothing was changed. Put the results right, run '
+                                f'DB_BUILD.bat {game} in the DB folder, then this again.')
     if last < MARKED[game][1]:
         raise rules.Stopped(f'{words}: its last draw is {last}, and the 200 test draws of {game} end at '
                             f'{MARKED[game][1]}. Bring this tree\'s results up to date, run DB_BUILD.bat {game}, then '

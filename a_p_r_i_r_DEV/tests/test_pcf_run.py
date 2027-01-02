@@ -19,6 +19,7 @@ import pcf_source
 from db_fixtures import DatabaseCase, small_database
 from infrastructure.shared.settings import pc_name
 from pcf_fixtures import needs_flight
+from research.reader import ResultsOnFile, header_for
 from research.work_pool import usable_processors
 from test_pcf_database import FEW, changed, told
 
@@ -71,7 +72,7 @@ class TreeCase(unittest.TestCase):
     def told(self, game: str, *folders) -> dict:
         """What the newest file of a game says, without times and numbers."""
         folder = self.experiments / 'R_062_PCF' / 'R062A' / Path(*folders)
-        book = pcf_database.Book(folder / [name for name in self.files(*folders) if game in name][-1])
+        book = pcf_database.Book(folder / [name for name in self.files(*folders) if game in name][-1], game, 'INVENTED', False)
         try:
             return told(book)
         finally:
@@ -130,7 +131,7 @@ class TheCommand(TreeCase):
         self.assertEqual(len(self.files('INVENTED')), 2)
 
     def test_a_fault_found_by_a_check_is_told_and_the_run_is_not_finished(self):
-        with mock.patch.object(pcf_database.Book, 'faults', lambda book: [(1, 'sevens', 'every ticket has seven numbers', [(7,)])]):
+        with mock.patch.object(pcf_database.Book, 'faults', lambda book, lists: [(1, 'sevens', 'every ticket has seven numbers', [(7,)])]):
             code, said = self.start('INVENTED', '6320')
         self.assertEqual(code, 2)
         self.assertIn('POWERBALL: CHECK sevens, run 1: NOT SO: every ticket has seven numbers. At fault, the first of them: [(7,)]', said)
@@ -167,6 +168,40 @@ class TheCommand(TreeCase):
                 self.assertRegex(pulse, r'^[0-9A-F]{128}$')
                 pulses.add(pulse)
         self.assertEqual(len(pulses), 2)
+        with mock.patch.object(pcf_source, 'real', lambda game, tree: source[game]):
+            with mock.patch.object(pcf_database.Book, 'finish', side_effect=KeyboardInterrupt):
+                self.assertEqual(self.start('FRESH')[0], 2)
+            code, said = self.start('FRESH')
+            self.assertEqual((code, len(self.files())), (0, 3))                             # no fourth: the third is finished
+            self.assertIn('OZLOTTO: the last fresh start was not finished. It is gone on with, with the seed it has.', said)
+
+    def test_a_file_under_another_ones_name_is_refused_before_anything_is_written_in_it(self):
+        source = {game: pcf_source.invented(game, 6321) for game in (PB, OZ)}
+        self.ask({}, [OZ])
+        with mock.patch.object(pcf_source, 'real', lambda game, tree: source[game]):
+            self.assertEqual(self.start('FRESH')[0], 0)
+            folder = self.experiments / 'R_062_PCF' / 'R062A'
+            file, = folder.iterdir()
+            for name, words in ((file.name.replace('FRESH_', ''), 'FRESH, and by its name it would be of R062A, OZLOTTO, INVENTED, FIVE'),
+                                (file.name.replace('OZLOTTO', PB), 'R062A, OZLOTTO, INVENTED, FRESH, and by its name it would be of')):
+                file = file.rename(folder / name)
+                kept = file.read_bytes()
+                self.ask({}, [PB if PB in name else OZ])
+                code, said = self.start('FRESH' if 'FRESH' in name else 'REAL')
+                self.assertEqual((code, self.files(), file.read_bytes()), (2, [name], kept), said)
+                self.assertIn(words, ' '.join(said.split()))
+                file = file.rename(folder / f'R062A_SINGLE_FRESH_OZLOTTO_{name[-23:]}')
+
+    def test_scores_made_again_are_counted_in_what_it_says(self):
+        source = {OZ: pcf_source.invented(OZ, 6321)}
+        self.ask({}, [OZ])
+        with mock.patch.object(pcf_source, 'real', lambda game, tree: source[game]):
+            self.assertEqual(self.start('REAL')[0], 0)
+            free = [one for one in range(1, 48) if one - 1 not in source[OZ].history[rules.MAIN][1713 - source[OZ].first]]
+            source[OZ] = changed(source[OZ], 1713, extra=free[:3])
+            code, said = self.start('REAL')
+        self.assertEqual(code, 0)
+        self.assertIn('OZLOTTO: 115 tickets scored, 115 of them again. Now its work is checked.', said)     # 58 recipes, LAST without WORST
 
 
 class Refusals(TreeCase):
@@ -198,6 +233,8 @@ class Refusals(TreeCase):
         self.refused('[A] CIRCLE: this line is missing.')
         self.lists.write_text(kept.replace('[REPORT]', 'COLOUR = blue\n[REPORT]'))
         self.refused('[A] COLOUR: PCF knows no such name.')
+        self.lists.write_text(kept + '\n[AA]\nCIRCLE = small_radius_weighted\n')
+        self.refused('[AA]: PCF knows no such part. Put its name right, or take it out with its lines.')
         self.lists.write_text(kept.replace('[A]', '[A'))
         self.refused('cannot be read')
 
@@ -221,8 +258,8 @@ class Refusals(TreeCase):
 class RealDraws(DatabaseCase):
     """The reading of a results database, on an invented one in an invented tree."""
 
-    def filled(self, game: str, last: int, without: tuple = (), more: dict = None) -> Path:
-        """An invented results database through a draw. without: (draw, role) whose numbers are left out.  more: {draw: main numbers}."""
+    def filled(self, game: str, last: int, more: dict = None) -> Path:
+        """An invented results database through a draw. more: {draw: its main numbers, if they are to be others}."""
         path, source = small_database(self.db, game, last), pcf_source.invented(game, 6322)
         with contextlib.closing(sqlite3.connect(path)) as base:
             for at, draw in enumerate(range(source.first, last + 1)):
@@ -233,13 +270,20 @@ class RealDraws(DatabaseCase):
                     rows.append(('POWERBALL', 1, 0, 1, 'POWERBALL', source.history['POWERBALL'][at][0] + 1))
                 base.executemany('INSERT INTO drawn_number (dnm_drw_number, dnm_role, dnm_drawn_order, dnm_is_supplementary, '
                                  'dnm_is_powerball, dnm_bar_id, dnm_number) VALUES (?,?,?,?,?,?,?)',
-                                 [(draw, *row) for row in rows if (draw, row[0]) not in without])
+                                 [(draw, *row) for row in rows])
             base.commit()
         return path
 
-    def read(self, game: str, last: int, digest: str = 'a' * 64) -> pcf_source.Source:
-        """What real() gives when the tree's accepted results, invented, end at a draw and have a SHA-256."""
-        with mock.patch.object(pcf_source, 'results_on_file', return_value=mock.Mock(last_draw=last, sha256=digest, version=2)):
+    def read(self, game: str, last: int, digest: str = 'a' * 64, mains: dict = None) -> pcf_source.Source:
+        """What real() gives when the tree's accepted results, the same invented ones, end at a draw and have a SHA-256.
+        mains: {draw: main numbers} that the results have otherwise."""
+        source, lines = pcf_source.invented(game, 6322), [','.join(header_for(game))]
+        for at, draw in enumerate(range(source.first, min(last, source.last) + 1)):
+            more = [one + 1 for one in source.history['POWERBALL'][at]] if game == PB else source.extra[at]
+            seven = (mains or {}).get(draw) or [one + 1 for one in source.history[rules.MAIN][at]]
+            lines.append(','.join(map(str, (draw, 'an invented day', *seven, *more))))
+        accepted = ResultsOnFile(game, '\n'.join(lines).encode('ascii'), digest, source.first, last, 2)
+        with mock.patch.object(pcf_source, 'results_on_file', return_value=accepted):
             return pcf_source.real(game, self.made)
 
     def test_every_draw_is_read_in_the_order_it_came_out_and_the_file_is_not_changed(self):
@@ -260,18 +304,43 @@ class RealDraws(DatabaseCase):
         with self.assertRaisesRegex(rules.Stopped, 'was built from other results than this tree accepts now'):
             self.read(OZ, last, 'b' * 64)
 
-    def test_a_draw_that_is_missing_or_not_whole_is_refused_by_its_number(self):
-        last = pcf_source.MARKED[PB][1]
-        for without, more in ((((1500, 'MAIN'),), {}), (((1500, 'POWERBALL'),), {}), ((), {1500: [1, 2, 3, 4, 5, 6, 36]}),
-                              ((), {1500: [1, 2, 3, 4, 5, 6]})):
-            path = self.filled(PB, last, without, more)
-            with self.assertRaisesRegex(rules.Stopped, 'draw 1500 of POWERBALL is missing or not whole'):
-                self.read(PB, last)
+    def test_a_draw_that_is_missing_or_was_changed_after_the_build_is_refused_by_its_number_with_what_each_has(self):
+        main = 'dnm_drw_number = 1550 AND dnm_role = \'MAIN\''
+        for game, change, words in (
+                (PB, 'DELETE FROM drawn_number WHERE dnm_drw_number = 1550', r'It has: nothing. The results: MAIN [\d ]+, POWERBALL \d+'),
+                (PB, "UPDATE drawn_number SET dnm_number = dnm_number % 20 + 1 WHERE dnm_drw_number = 1550 AND dnm_role = 'POWERBALL'",
+                 r'POWERBALL \d+\. The results: '),
+                (PB, f'CREATE TEMP TABLE two AS SELECT * FROM drawn_number WHERE {main} AND dnm_drawn_order < 3; '             # two places
+                     f'DELETE FROM drawn_number WHERE {main} AND dnm_drawn_order < 3; UPDATE two SET dnm_drawn_order = 3 - '     # changed
+                     'dnm_drawn_order; INSERT INTO drawn_number SELECT * FROM two', 'MAIN'),                                     # about
+                (PB, f"DELETE FROM drawn_number WHERE {main} AND dnm_drawn_order = 7", 'MAIN'),
+                (OZ, "UPDATE drawn_number SET dnm_number = (SELECT MIN(value) FROM json_each('[1,2,3,4,5,6,7,8,9,10,11]') WHERE value NOT "
+                     "IN (SELECT dnm_number FROM drawn_number WHERE dnm_drw_number = 1550)) WHERE dnm_drw_number = 1550 AND dnm_role = "
+                     "'SUPPLEMENTARY' AND dnm_drawn_order = 1", 'SUPPLEMENTARY')):
+            last = pcf_source.MARKED[game][1]
+            path = self.filled(game, last)
+            self.read(game, last)
+            with contextlib.closing(sqlite3.connect(path)) as base:
+                base.execute('CREATE TABLE my_own_research (anything)')                     # his own table is no matter
+                base.commit()
+                self.read(game, last)
+                base.executescript(change)
+            kept = path.read_bytes()
+            with self.assertRaisesRegex(rules.Stopped, rf'draw 1550 of {game} is not there as this tree\'s accepted results have it.*'
+                                                       rf'{words}.*Run DB_BUILD.bat {game}'):
+                self.read(game, last)
+            self.assertEqual(path.read_bytes(), kept)
             path.unlink()
-        last = pcf_source.MARKED[OZ][1]
-        self.filled(OZ, last, ((1600, 'SUPPLEMENTARY'),))
-        with self.assertRaisesRegex(rules.Stopped, 'draw 1600 of OZLOTTO is missing or not whole'):
-            self.read(OZ, last)
+
+    def test_a_draw_that_cannot_be_is_refused_also_where_the_results_themselves_have_it(self):
+        last = pcf_source.MARKED[PB][1]
+        seven = {1500: [1, 2, 3, 4, 5, 6, 36]}                                              # there is no 36
+        self.filled(PB, last, more=seven)
+        with self.assertRaisesRegex(rules.Stopped, 'draw 1500 of POWERBALL cannot be: it has the numbers'):
+            self.read(PB, last, mains=seven)
+        twice = [(draw, 'MAIN', one) for draw in (1144, 1145) for one in (1, 2, 3, 4, 5, 6, 6)]
+        with self.assertRaisesRegex(rules.Stopped, 'draw 1144 of POWERBALL cannot be'):
+            pcf_source.from_rows(PB, 'some words', 1144, 1145, twice)
 
     def test_without_the_200_test_draws_or_without_any_database_it_says_what_to_do(self):
         last = pcf_source.MARKED[PB][1] - 1

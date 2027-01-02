@@ -10,6 +10,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+from itertools import zip_longest
 from pathlib import Path
 
 from part2_windows_rehearsal import TIMES, short, tree
@@ -41,6 +42,21 @@ def fingerprints(path: Path) -> dict:
     return found
 
 
+def not_the_same(path: Path, other: Path) -> list:
+    """The tables in which two databases made on one computer differ in any row, its real numbers to the last digit."""
+    bases = [sqlite3.connect(one) for one in (path, other)]
+    found = []
+    for name, in bases[0].execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name <> 'run' ORDER BY name").fetchall():
+        columns = [one for one in bases[0].execute(f'PRAGMA table_info({name})') if one[1] not in TIMES]
+        key = [f'"{one[1]}"' for one in sorted(columns, key=lambda one: one[5]) if one[5]] or [f'"{one[1]}"' for one in columns]
+        asked = 'SELECT {} FROM "{}" ORDER BY {}'.format(', '.join(f'"{one[1]}"' for one in columns), name, ', '.join(key))
+        if any(one != two for one, two in zip_longest(*(base.execute(asked) for base in bases))):
+            found.append(name)
+    for base in bases:
+        base.close()
+    return found
+
+
 def start(made: Path, one_more: bool = False) -> str:
     """What one start of the command prints, in a tree. one_more: with one more draw."""
     program = ['-c', ONE_MORE, str(made / 'DB/PCF')] if one_more else [str(made / 'DB/PCF/pcf_run.py')]
@@ -56,11 +72,13 @@ def main() -> None:
             subprocess.run([sys.executable, '-B', '-c', BUILD_C], cwd=made, check=True)
             for _ in range(starts):
                 print(f'> {workers} worker(s), in the folder {made.name}\n{start(made)}\n', flush=True)
-            its[workers] = {path.name.split('_')[4]: fingerprints(path) for path in (folder / f'{made.name} experiments').rglob('*.sqlite')}
-        for game, tables in its[1].items():
+            its[workers] = {path.name.split('_')[4]: path for path in (folder / f'{made.name} experiments').rglob('*.sqlite')}
+        for game, path in its[1].items():
+            tables = fingerprints(path)
             print(game + ''.join(f'\n    {table:14} {its[0]:>11,} {its[1]} {its[2]}' for table, its in tables.items()))
             assert tables['flight'][0] > 1_000_000
-        print('One worker and two: ' + ('every table the same' if its[1] == its[2] and len(its[1]) == 2 else 'NOT THE SAME'))
+            print(f'{game}: every row of every table but run compared, one worker and two; not the same, the times left out: '
+                  f'{not_the_same(path, its[2][game]) or "none"}')
         print(f'\n> one more draw in each game, 1 worker\n{start(folder / "workers_1_DEV", one_more=True)}')
 
 

@@ -38,7 +38,7 @@ LIMIT, LAUNCHES = 1000, 1000
 MILLION = 1_000_000
 # A computer's sums are off in their last digits, so what is equal in truth needs a written limit. Both are in boxes
 # (FLT-3; RAT-206, RAT-207). A path that comes nearer than THROUGH to a centre goes through it. One that does not come
-# inside a circle's edge by at least EDGE has only touched it, and a touch is no meeting: a path at 45 degrees touches
+# inside a circle's edge by more than EDGE has only touched it, and a touch is no meeting: a path at 45 degrees touches
 # the large circle of every box beside it. pcf_flight.c, v_met and the check endings have the same EDGE.
 THROUGH, EDGE = 1e-9, 1e-9
 # A path is found in pieces of so many boxes of flight, and so many of them make one launch, the last one being shorter.

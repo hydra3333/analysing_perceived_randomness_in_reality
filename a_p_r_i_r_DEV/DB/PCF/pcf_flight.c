@@ -25,7 +25,7 @@
 #define GIVEN_OUT
 #endif
 
-/* A path that does not come inside a circle's edge by at least this, in boxes, has only touched it, and a touch is no
+/* A path that does not come inside a circle's edge by more than this, in boxes, has only touched it, and a touch is no
    meeting. The same as EDGE in pcf_path.py, which says why. */
 #define EDGE 1e-9
 /* What a run is waiting for when the routine returns. */

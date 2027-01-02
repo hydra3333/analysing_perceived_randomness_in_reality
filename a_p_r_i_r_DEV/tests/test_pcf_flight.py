@@ -341,7 +341,7 @@ class TheRules(unittest.TestCase):
             start, radius, left, exact = draw.known.starts(way)[0], draw.radii[kind], 1.0, [0.0] * 20
             for launch in (1, 2):
                 for *_, number, near in draw.launch(start.number, start.heading, launch):
-                    if near < radius[number]:
+                    if near < radius[number] - 1e-9:
                         exact[number] += left * (1 - near / radius[number])
                         left *= near / radius[number]
             counts = np.bincount(runs_of_b(draw, way, kind, 1, 10000)[0].caught[:, 0], minlength=20)

@@ -1,6 +1,7 @@
 """Tests of the database of PCF (DB/PCF/pcf_database.py): made in pieces and at once the same; stopped and gone on with; every check
 with faults planted; what is scored again, what begins a new file, and what is refused. On invented draws alone, a few test draws."""
 import contextlib
+import math
 import hashlib
 import sqlite3
 import tempfile
@@ -51,7 +52,7 @@ def do(book: Book, lists: dict, source: pcf_source.Source, finish: bool = True, 
     """One run as the command makes it, in this process. stop_after: how many draws to make before it is stopped.
     Returns what the checks find; a run without faults is finished if asked."""
     missing = book.missing(lists, source.last)
-    run = book.begin_run(lists, source, 'tests', 'tests', 1)
+    run, _ = book.begin_run(lists, source, 'tests', 'tests', 1)
     with mock.patch.dict(work_pool._SHARED, {pcf_draw.shared_name(source.game): book.shared(source)}):
         for done, (draw, recipes) in enumerate(missing.items()):
             if done == stop_after:
@@ -59,7 +60,7 @@ def do(book: Book, lists: dict, source: pcf_source.Source, finish: bool = True, 
             book.write(run, draw, pcf_draw.work(*book.task(source.game, draw, recipes)))
     with book.whole():
         book.write_scores(run, source)
-    found = book.faults()
+    found = book.faults(lists)
     if not found and finish:
         book.finish()
     return found
@@ -103,10 +104,10 @@ class BookCase(unittest.TestCase):
         """A new database, open."""
         path = self.folder / f'{name}_{game}.sqlite'
         pcf_database.begin(path, self.whole[game], rules.SEEDS if seeds is None else seeds, False)
-        return self.opened(path)
+        return self.opened(path, game)
 
-    def opened(self, path: Path) -> Book:
-        book = Book(path)
+    def opened(self, path: Path, game: str) -> Book:
+        book = Book(path, game, 'INVENTED', False)
         self.addCleanup(book.close)
         return book
 
@@ -194,6 +195,27 @@ class Stopped(BookCase):
         self.assertEqual((book.unfinished(), book.news(FEW, source)), ([], []))
         self.assertTrue(book.missing(MORE, source.last))
 
+    def test_stopped_then_shorter_lists_with_a_new_draw_then_the_old_lists_again_is_the_same_as_made_at_once(self):
+        for game, source in self.whole.items():
+            at_once, pieces = self.begun(game, 'at_once'), self.begun(game, 'pieces')
+            do(at_once, MORE, source)
+            do(pieces, MORE, through(source, source.last - 1), stop_after=1)
+            self.assertEqual(do(pieces, FEW, source), [])
+            self.assertEqual(do(pieces, MORE, source), [])
+            self.assertEqual(told(pieces), told(at_once), game)                             # the bins, which are added to, with them
+
+    def test_an_old_draw_gone_on_with_by_a_computer_with_another_last_digit_keeps_its_paths(self):
+        source, book, heading_of = self.whole[PB], self.begun(PB), rules.heading_of
+        do(book, FEW, source)
+        paths, starts = (set(book.base.execute(f'SELECT * FROM {name}')) for name in ('path', 'start'))
+
+        def another(down, across):
+            (one, two), none = heading_of(down, across)
+            return rules.Heading(math.nextafter(one, 2), two), none
+        with mock.patch.object(rules, 'heading_of', another):
+            self.assertEqual(do(book, FEW | {rules.SHARE: [20, 60, 100]}, source), [])      # wider circles for the same launches
+        self.assertEqual([set(book.base.execute(f'SELECT * FROM {name}')) for name in ('path', 'start')], [paths, starts])
+
 
 @needs_flight
 class PutRight(BookCase):
@@ -245,19 +267,20 @@ class Refused(BookCase):
         with contextlib.closing(sqlite3.connect(other)) as base:
             base.execute('CREATE TABLE a (b)')
         with self.assertRaisesRegex(rules.Stopped, 'is no database of PCF'):
-            Book(other)
+            self.opened(other, PB)
         book = self.begun(PB)
         with self.assertRaisesRegex(rules.Stopped, 'cannot be worked in: SQLite says "database is locked"'):
-            Book(book.path)                                                                 # a second start
+            self.opened(book.path, PB)                                                      # a second start
         book.base.execute("UPDATE experiment SET exp_id = 'R062B', exp_repeats = 10000, exp_keeps_flights = 0")
         book.close()
         kept = book.path.read_bytes()
-        with self.assertRaisesRegex(rules.Stopped, 'is a database of R062B, and this command is for R062A'):
-            Book(book.path)
+        with self.assertRaisesRegex(rules.Stopped, 'is a database of R062B, POWERBALL, INVENTED, FIVE, and by its name it would be of '
+                                                   'R062A, POWERBALL, INVENTED, FIVE. It was not touched'):
+            self.opened(book.path, PB)
         self.assertEqual(book.path.read_bytes(), kept)
         (self.folder / 'text.sqlite').write_text('not a database at all, but some words that are long enough to be read' * 20)
         with self.assertRaisesRegex(rules.Stopped, 'file is not a database'):
-            Book(self.folder / 'text.sqlite')
+            self.opened(self.folder / 'text.sqlite', PB)
 
     def test_a_database_that_knows_later_draws_than_the_results_is_refused(self):
         source, book = self.whole[PB], self.begun(PB)
@@ -297,6 +320,10 @@ FAULTS = {
         'WHERE lcs_sed_id IS NOT NULL)',
     ("a particle's start is missing", 'starts'):
         'DELETE FROM start WHERE (stt_lcs_id, stt_brl_id, stt_particle) = (SELECT prd_lcs_id, 1, 3 FROM prediction WHERE prd_id = {NEXT})',
+    ('the lists kept have lost their seeds', 'asked'): "DELETE FROM asked WHERE ask_loop = 'SEED'",
+    ('nearer to a centre than it can be', 'the table'): 'UPDATE path_box SET pbx_near = -1e-12 WHERE pbx_near < 0.1',
+    ('a box met where it set out', 'the table'): 'UPDATE path_box SET pbx_millionths = 0 WHERE pbx_near < 0.1',
+    ('a flight longer than one can be', 'the table'): 'UPDATE flight SET flt_millionths = 1000000001 WHERE flt_prd_id = {A}',
     ('a flight is missing', 'flights'): 'DELETE FROM flight WHERE (flt_prd_id, flt_brl_id, flt_order) = ({A}, 1, 3)',
     ('a flight ended elsewhere', 'endings'):
         'UPDATE flight SET flt_col = flt_col + 1 WHERE (flt_prd_id, flt_brl_id, flt_order) = ({A}, 1, 2)',
@@ -351,13 +378,13 @@ class TheChecks(BookCase):
             try:
                 for one in sql.replace('{A}', str(scored)).replace('{NEXT}', str(waiting)).split(';'):
                     self.assertGreater(book.base.execute(one).rowcount, 0, what)
-                found = {name for _, name, *_ in book.faults()}
+                found = {name for _, name, *_ in book.faults(FEW)}
             except sqlite3.IntegrityError:
                 found = {'the table'}
             finally:
                 book.base.execute('ROLLBACK')
             self.assertIn(meant, found, what)
-        self.assertEqual(book.faults(), [])
+        self.assertEqual(book.faults(FEW), [])
 
     def test_every_flight_told_by_sql_is_what_the_plain_python_reference_met_in_the_same_order(self):
         for game, source in self.whole.items():
@@ -391,6 +418,23 @@ class TheChecks(BookCase):
                         self.assertFalse(alike(its, met[:at] + [met[at + 1], met[at]] + met[at + 2:]))
                     compared += len(met)
             self.assertGreater(compared, 500, game)
+
+    def test_v_met_ranks_by_the_true_counts_so_that_never_drawn_comes_after_drawn_once(self):
+        book = self.begun(OZ)
+        do(book, FEW, self.whole[OZ])
+        prediction, target = book.base.execute(
+            'SELECT MAX(prd_id), prd_tgt_number FROM prediction JOIN recipe ON rcp_id = prd_rcp_id JOIN field ON fld_id = rcp_fld_id '
+            'WHERE fld_weighted = 0').fetchone()
+        asked = 'SELECT DISTINCT number, drawn_rank FROM v_met WHERE prediction = ?'
+        once, never = [number for number, _ in book.base.execute(asked, (prediction,))][:2]
+        book.base.executemany('UPDATE number_before SET nbf_times = ? WHERE nbf_tgt_number = ? AND nbf_number = ?',
+                              [(1, target, once), (0, target, never)])
+        ranks, times = dict(book.base.execute(asked, (prediction,))), dict(book.base.execute(
+            'SELECT nbf_number, nbf_times FROM number_before WHERE nbf_tgt_number = ?', (target,)))
+        self.assertEqual(ranks, {number: 1 + sum(one > times[number] for one in times.values()) for number in ranks})
+        self.assertEqual((ranks[once], ranks[never]), (46, 47))
+        weights = dict(book.base.execute('SELECT number, weight_rank FROM v_number WHERE target = ?', (target,)))
+        self.assertEqual((weights[once], weights[never]), (46, 46))                         # as weights they are alike
 
     def test_v_met_tells_a_circle_only_where_it_was_met_and_not_where_it_was_touched(self):
         book = self.begun(OZ)

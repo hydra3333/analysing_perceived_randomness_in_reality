@@ -32,7 +32,7 @@ def worked(game: str, history: dict, target: int, recipes: dict, fresh: bool = T
     """What work() answers for one draw. history: as Source has it; it may go on past the target."""
     shared = Shared(game, FIRST[game], history, recipes, {seed: pulse for seed, (_, pulse) in rules.SEEDS.items()})
     with mock.patch.dict(work_pool._SHARED, {pcf_draw.shared_name(game): shared}):
-        return pcf_draw.work(game, target, missing or list(recipes), fresh, dict(paths), list(sets))
+        return pcf_draw.work(game, target, missing or list(recipes), fresh, dict(paths), dict(sets))
 
 
 @functools.cache
@@ -95,8 +95,11 @@ class TheRows(unittest.TestCase):
         whole = worked(game, history, target, recipes)
         narrow = [number for number, one in recipes.items() if one.kind != COMBINATION or one.field != FIELDS[2]]
         first = worked(game, history, target, recipes, missing=narrow)
-        later = worked(game, history, target, recipes, False, {one[2:]: one[0] for one in first['path']},
-                       [one[0] for one in first['launch_set']], [number for number in recipes if number not in narrow])
+        headings, sets = {one[0]: rules.Heading(*one[4:]) for one in first['path']}, {}
+        for launches, board, *_, path in sorted(first['start']):
+            sets.setdefault(launches, {}).setdefault(board, []).append(headings[path])
+        later = worked(game, history, target, recipes, False, {one[2:]: one[0] for one in first['path']}, sets,
+                       [number for number in recipes if number not in narrow])
         for name in ('target', 'number_before', 'launch_set', 'start', 'path'):
             self.assertEqual((later[name], first[name]), ([], whole[name]), name)
         for name in ('prediction', 'flight', 'ticket'):

@@ -23,7 +23,7 @@ What uses it
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -81,9 +81,12 @@ def shared_name(game: str) -> str:
 class OnBoard:
     """The flights of some recipes on one board before one target."""
 
-    def __init__(self, its: Shared, board: rules.Board, target: int, earlier: list, combinations: dict) -> None:
+    def __init__(self, its: Shared, board: rules.Board, target: int, earlier: list, combinations: dict,
+                 saved: dict) -> None:
         """earlier: the draws before the target on this board.  combinations: {recipe's number: Recipe}, in the order in
-        which they are to be flown."""
+        which they are to be flown.  saved: of an old draw {the number of a set of launches within the draw: {board:
+        its headings}}. They are taken as they were saved: another computer, or another Python, may work out a heading
+        that differs in the 16th figure, and a path that is there already must stay the same path."""
         self.board, self.recipes = board, list(combinations)
         self.known = known = rules.Before(board, earlier, rules.tie_ranks(its.game, board, target))
         recipes = list(combinations.values())
@@ -99,7 +102,9 @@ class OnBoard:
         for one in recipes:
             name = launch_name(one)
             if name not in self.launches:
-                self.launches[name] = known.starts(one.way, turned[seeds.index(one.seed)])
+                starts = known.starts(one.way, turned[seeds.index(one.seed)])
+                self.launches[name] = [replace(start, heading=heading) for start, heading in zip(
+                    starts, saved[name][board.key], strict=True)] if name in saved else starts
             path.append([self.paths.path(start.number, (start.heading,)) for start in self.launches[name]])
         self.kind = np.array([self.kinds[one.field_id] for one in recipes])
         self.runs = pcf_flight.Runs(pcf_flight.Tables(self.paths), path, self.radii[self.kind], range(len(recipes)),
@@ -157,12 +162,13 @@ def ticket(prediction: int, end: str, numbers: list) -> tuple:
     return prediction, end, ' '.join(str(one + 1) for one in sorted(seven)), ball[0][0] + 1 if ball else None
 
 
-def work(game: str, target: int, missing: list, fresh: bool, paths: dict, sets: list) -> dict:
+def work(game: str, target: int, missing: list, fresh: bool, paths: dict, sets: dict) -> dict:
     """Forecast one draw with the recipes that are missing there.
 
     target: the draw's number.  missing: the recipes' numbers.  fresh: whether the draw has nothing at all in the
     database yet.  paths: of an old draw the paths it has, {(board's number, starting number from 1, down, across):
-    path's number}.  sets: of an old draw the numbers of the sets of launches it has.
+    path's number}.  sets: of an old draw the sets of launches it has, {its number: {the board's number: the heading of
+    each particle}}.
     Returns {table: [row, ...]} for TABLES, each row in the order of the table's columns; but a prediction's without
     the run that made it, which the main program knows. Refuses (Stopped) what the rules refuse, and a particle that is
     never caught, naming the recipe and the draw."""
@@ -172,7 +178,9 @@ def work(game: str, target: int, missing: list, fresh: bool, paths: dict, sets: 
     top, paths = target * PER_DRAW, dict(paths)
     rows = {name: [] for name in TABLES}
     combinations = {one: its.recipes[one] for one in missing if its.recipes[one].kind == COMBINATION}
-    on_boards = [OnBoard(its, board, target, earlier[board.name], combinations) for board in boards if combinations]
+    saved = {name - top: headings for name, headings in sets.items()}
+    on_boards = [OnBoard(its, board, target, earlier[board.name], combinations, saved) for board in boards
+                 if combinations]
     try:
         for one in on_boards:                                               # TOP on every board first ...
             one.runs.fly(one.board.particles)
@@ -184,7 +192,7 @@ def work(game: str, target: int, missing: list, fresh: bool, paths: dict, sets: 
     if fresh:
         rows['target'].append((target, before))
     for one in on_boards:
-        add_flights(rows, one, top, paths, set(sets))
+        add_flights(rows, one, top, paths, sets)
         add_bins(rows, one, combinations, target)
     for recipe, its_recipe in combinations.items():
         rows['prediction'].append((top + recipe, target, recipe, top + launch_name(its_recipe)))
@@ -207,7 +215,7 @@ def numbers_before(board: rules.Board, known: rules.Before, target: int, first: 
             for number in range(board.numbers)]
 
 
-def add_flights(rows: dict, its: OnBoard, top: int, paths: dict, sets: set) -> None:
+def add_flights(rows: dict, its: OnBoard, top: int, paths: dict, sets: dict) -> None:
     """The rows of one board's launches, paths, boxes, flights and bins. top: the draw's number x 100,000.  paths: those
     that the draw has already; the new ones are added to it.  sets: the sets of launches that it has already."""
     board, path_ids = its.board, []

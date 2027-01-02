@@ -48,12 +48,32 @@ noticed: pcf_database.py: the database is not held between draws
     test_a_file_that_is_not_pcfs_or_of_the_other_experiment_or_in_use_is_refused_and_not_touched
 noticed: pcf_database.py: a run stopped before its checks is taken for "nothing new"
     test_a_run_stopped_before_its_checks_with_a_fault_in_it_is_found_by_the_next_start
-noticed: pcf_source.py: the numbers are read from the lowest up
-    test_every_draw_is_read_in_the_order_it_came_out_and_the_file_is_not_changed
-noticed: pcf_source.py: a draw that is not whole is taken
-    test_a_draw_that_is_missing_or_not_whole_is_refused_by_its_number
+noticed: pcf_source.py: a number twice in a draw is taken
+    test_a_draw_that_cannot_be_is_refused_also_where_the_results_themselves_have_it
+noticed: pcf_source.py: a number that is not in the barrel is taken
+    test_a_draw_that_cannot_be_is_refused_also_where_the_results_themselves_have_it
 noticed: pcf_source.py: the fingerprint leaves the Powerballs out
     test_the_fingerprint_changes_with_every_part_of_a_draw
+noticed: pcf_source.py: a number changed after the build is taken
+    test_a_draw_that_is_missing_or_was_changed_after_the_build_is_refused_by_its_number_with_what_each_has
+noticed: pcf_source.py: numbers that changed places are taken
+    test_a_draw_that_is_missing_or_was_changed_after_the_build_is_refused_by_its_number_with_what_each_has
+noticed: pcf_database.py: a file under another one's name is taken
+    test_a_file_that_is_not_pcfs_or_of_the_other_experiment_or_in_use_is_refused_and_not_touched
+noticed: pcf_database.py: a list that was not kept whole is not noticed
+    test_each_notices_the_fault_that_is_meant_for_it_and_finds_none_in_sound_work
+noticed: pcf_draw.py: an old launch gets a new path when the last digit differs
+    test_an_old_draw_gone_on_with_by_a_computer_with_another_last_digit_keeps_its_paths
+noticed: pcf_run.py: a part of the lists that nobody knows is passed over
+    test_a_list_says_what_it_may_hold
+noticed: pcf_run.py: scores made again are not counted
+    test_scores_made_again_are_counted_in_what_it_says
+noticed: pcf_run.py: a fresh start that was stopped is left, and another begun
+    test_fresh_makes_a_file_with_a_seed_of_its_own_at_each_start
+noticed: pcf_definition.sql: never drawn and drawn once share a rank
+    test_v_met_ranks_by_the_true_counts_so_that_never_drawn_comes_after_drawn_once
+noticed: pcf_definition.sql: a distance below nought can be kept
+    test_each_notices_the_fault_that_is_meant_for_it_and_finds_none_in_sound_work
 noticed: pcf_run.py: a value twice in a list is taken
     test_a_list_says_what_it_may_hold
 noticed: pcf_run.py: a second fresh start goes on with the first seed
@@ -66,4 +86,4 @@ noticed: pcf_checks.sql: an ending that only touches its circle passes the check
     test_each_notices_the_fault_that_is_meant_for_it_and_finds_none_in_sound_work
 noticed: pcf_definition.sql: v_met tells touches as meetings
     test_v_met_tells_a_circle_only_where_it_was_met_and_not_where_it_was_touched
-34 faults planted, one at a time; 0 not noticed
+44 faults planted, one at a time; 0 not noticed

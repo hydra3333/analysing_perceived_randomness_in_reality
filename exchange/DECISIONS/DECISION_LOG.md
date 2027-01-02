@@ -36100,3 +36100,26 @@ vector methods are settled; until then this entry holds.
 - **CODING PRACTICES:** met.
 - **NEXT:** the reviewer reads part 2; part 3, the page, its text, the ZIP, REPORT and the documents.
 - Next numbers: EX_334 (Claude's); entry 1671; RAT-208; task T058.
+
+## 1671. PCF: WHAT THE REVIEWER FOUND IN PART 2 IS PUT RIGHT (joint turns 38 and 39; 2 January 2027)
+
+- **THE REVIEWER,** turn 38 (`3eb38c56`), brought by the owner at 19:45: part 1 PASS, RAT-207 closes the matter of the
+  circle's edge; part 2 a CONDITIONAL PASS, with findings to settle; part 3 can go on. No further authority was given.
+- **PUT RIGHT, each with a test:** the draws of a results database are held number by number to the tree's accepted
+  results, since such a file can be written in after it was built; a PCF file is held to what its name says (game,
+  real or invented, the five seeds or a fresh one); `drawn_rank` goes by the true counts; the tables refuse a distance
+  that cannot be; the lists kept with a run are held to those it was given; an unknown part of the lists is refused;
+  scores made again are counted on the screen; an old draw that gets more circles keeps its saved directions, whatever
+  computer or Python goes on with it; "more than" a thousand-millionth at a circle's edge, as the program has it. No
+  rule of a forecast changed: RULES stays PCF-1. Coding practices met.
+- **NOT DONE, and said why (turn 39, section 2):** nothing was built for a FRESH start of two games that is stopped
+  between two lines of the program. What is gone on with and what is begun is said on the screen.
+- **TRIED AGAIN, in the cloud** (`exchange/PCF/BUILD/part2_*`): 44 planted faults, each noticed; the Windows
+  rehearsal; A whole with one worker and with two, every row the same, the real numbers to the last digit.
+- **ASKED OF THE OWNER (D-11), before 7b:** what "the same" is to mean between two computers. Recommended: whole
+  numbers and words just the same, real numbers within a thousand-millionth.
+- **KEPT FOR B, from the owner by way of the reviewer:** one draw is one worker's task, so a week's one new draw keeps
+  one worker busy, also with ten allowed. To be measured when B is looked at; the simpler way stays if it is quick
+  enough (open items, T-10).
+- **NEXT:** part 3, the report.
+- Next numbers: EX_334 (Claude's); entry 1672; RAT-208; task T058.

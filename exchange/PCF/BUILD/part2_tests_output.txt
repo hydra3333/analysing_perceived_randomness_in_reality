@@ -13,9 +13,12 @@ test_pcf_database.Refused.test_a_file_that_is_not_pcfs_or_of_the_other_experimen
 test_pcf_database.Refused.test_the_newest_file_of_a_kind_is_taken_by_the_stamp_in_its_name ... ok
 test_pcf_database.Stopped.test_a_run_stopped_before_its_checks_with_a_fault_in_it_is_found_by_the_next_start ... ok
 test_pcf_database.Stopped.test_a_stopped_run_and_then_a_shorter_list_asks_only_for_what_the_lists_in_force_ask ... ok
+test_pcf_database.Stopped.test_an_old_draw_gone_on_with_by_a_computer_with_another_last_digit_keeps_its_paths ... ok
+test_pcf_database.Stopped.test_stopped_then_shorter_lists_with_a_new_draw_then_the_old_lists_again_is_the_same_as_made_at_once ... ok
 test_pcf_database.Stopped.test_stopped_while_a_draw_is_written_it_is_not_there_at_all_and_the_next_start_makes_it ... ok
 test_pcf_database.TheChecks.test_each_notices_the_fault_that_is_meant_for_it_and_finds_none_in_sound_work ... ok
 test_pcf_database.TheChecks.test_every_flight_told_by_sql_is_what_the_plain_python_reference_met_in_the_same_order ... ok
+test_pcf_database.TheChecks.test_v_met_ranks_by_the_true_counts_so_that_never_drawn_comes_after_drawn_once ... ok
 test_pcf_database.TheChecks.test_v_met_tells_a_circle_only_where_it_was_met_and_not_where_it_was_touched ... ok
 test_pcf_draw.TheDrawItself.test_a_corrected_powerball_changes_the_draws_after_it_and_not_its_own ... ok
 test_pcf_draw.TheDrawItself.test_changing_the_target_and_everything_after_it_changes_nothing_of_its_forecast ... ok
@@ -94,7 +97,8 @@ test_pcf_rules.TheWeights.test_a_number_never_drawn_has_the_circle_of_one_drawn_
 test_pcf_rules.TheWeights.test_ten_per_cent_more_often_than_expected_is_a_circle_ten_per_cent_wider ... ok
 test_pcf_rules.TheWeights.test_the_weights_are_times_drawn_over_times_expected_on_every_board ... ok
 test_pcf_run.RealDraws.test_a_database_that_is_behind_or_built_from_other_results_is_refused_and_db_build_is_named ... ok
-test_pcf_run.RealDraws.test_a_draw_that_is_missing_or_not_whole_is_refused_by_its_number ... ok
+test_pcf_run.RealDraws.test_a_draw_that_cannot_be_is_refused_also_where_the_results_themselves_have_it ... ok
+test_pcf_run.RealDraws.test_a_draw_that_is_missing_or_was_changed_after_the_build_is_refused_by_its_number_with_what_each_has ... ok
 test_pcf_run.RealDraws.test_every_draw_is_read_in_the_order_it_came_out_and_the_file_is_not_changed ... ok
 test_pcf_run.RealDraws.test_the_fingerprint_changes_with_every_part_of_a_draw ... ok
 test_pcf_run.RealDraws.test_without_the_200_test_draws_or_without_any_database_it_says_what_to_do ... ok
@@ -104,13 +108,15 @@ test_pcf_run.Refusals.test_every_value_with_three_shares_is_the_whole_grid_and_t
 test_pcf_run.Refusals.test_without_an_experiments_folder_it_says_what_to_write ... ok
 test_pcf_run.Refusals.test_words_that_are_no_command_are_refused_with_the_usage ... ok
 test_pcf_run.TheCommand.test_a_fault_found_by_a_check_is_told_and_the_run_is_not_finished ... ok
+test_pcf_run.TheCommand.test_a_file_under_another_ones_name_is_refused_before_anything_is_written_in_it ... ok
 test_pcf_run.TheCommand.test_fresh_makes_a_file_with_a_seed_of_its_own_at_each_start ... ok
 test_pcf_run.TheCommand.test_real_draws_are_gone_on_with_and_a_draw_put_right_begins_a_file_beside_the_old ... ok
+test_pcf_run.TheCommand.test_scores_made_again_are_counted_in_what_it_says ... ok
 test_pcf_run.TheCommand.test_stopped_with_ctrl_c_it_goes_on_from_the_last_whole_draw ... ok
 test_pcf_run.TheCommand.test_the_first_start_makes_everything_and_the_next_has_nothing_to_do ... ok
 test_pcf_run.TheCommand.test_two_workers_make_the_same_as_one ... ok
 
 ----------------------------------------------------------------------
-Ran 109 tests in 99.553s
+Ran 115 tests in 137.979s
 
 OK

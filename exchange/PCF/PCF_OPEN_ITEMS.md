@@ -11,10 +11,10 @@ He asked for a plain one (to the reviewer, 1 January 2027). This is the only one
 the baseline (now v1.0), the preview ("I like that report", e1657) and the whole design, `DESIGN/PCF_DESIGN.md`,
 reviewed twice (turns 31 to 33) and ratified on 2 January 2027, 16:00 (RAT-206). **NOW: step 7a, on his GO of the same
 words:** A is built in the cloud, in four parts, each read by the reviewer. **Part 1, the rules, the paths and the
-flight, is built (joint turn 34, e1667) and read by him: a conditional pass (turn 35). The condition is a circle that
-a path only touches (turn 36, e1668); the owner has approved the limit at the edge (RAT-207, e1669), and it is in.
-Part 2, one draw's work, the database, the workers and the command, is built (joint turn 37, e1670) and is for him to
-read. Part 3, the page, is in hand.** A goes first; B follows on its own merits.
+flight, is built and passed (joint turns 34 to 36, e1667 to e1669; RAT-207; turn 38). Part 2, one draw's work, the
+database, the workers and the command, is built (joint turn 37, e1670); he gives it a conditional pass (turn 38), and
+what he found is put right (joint turn 39, e1671). Part 3, the page, is in hand.** A goes first; B follows on its own
+merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -38,7 +38,15 @@ and sending PCF to QA and PROD.
 
 ## 2. For the owner to decide
 
-**Nothing at the moment.** D-1 to D-10 are all settled: section 9.
+- **D-11. What "the same" means between two computers** (turn 38; it is asked before 7b). The design's section 10 says
+  that only the sum of the chances in a bin may differ. Between Linux and Windows Python the saved directions and the
+  distances to a centre differ too, in the 13th figure or later, since each system works out powers, sines and cosines
+  by its own library. No number caught, no ticket, no order and no whole number differed. *Claude recommends:*
+  whatever is a whole number or a word must be just the same; the saved real numbers (average moves, directions,
+  distances to a centre, sums of chances) may differ by no more than a thousand-millionth, and how much they do is
+  told.
+
+D-1 to D-10 are settled: section 9.
 
 ## 3. Points for the design
 
@@ -96,7 +104,15 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
     lies under `D:\DELETE_ME\`. It stops at the first surprise.
   - **Also at 7b, and so before B is built** (the owner, 2 January 2027, 15:25, "yes as it will test the C build
     process up-front"; it had stood at the start of step 8): a taste of B, a few draws a game, with ANY and its long
-    flights, to reckon its hours, its memory and the heat; workers by the project's own scheme (I-4).
+    flights, to reckon its hours, its memory and the heat; workers by the project's own scheme (I-4). **A question to
+    keep for B** (the owner's, by way of the reviewer, 2 January 2027, 19:45, e1671): one draw is one worker's task,
+    so a week's one new draw of a game keeps one worker busy, also where ENVIRONMENT.ini allows ten. In the cloud a
+    new draw of B took about 15 seconds. Measure it first; if it is quick enough, the simpler way stays. If not, a
+    seed or a batch of repeats could be a task, since each begins at its own row of random numbers.
+  - **How the tables of two computers are compared at 7b** (turn 38): by key, as in `part2_windows_rehearsal.py`, and
+    not by one sum for a table, in which two opposite errors could hide each other. The databases are too large to
+    send, so the cloud leaves a small file in Git: for each draw and table a fingerprint of all that is no real
+    number, and for the real ones two sums, plain and by place.
   - **How the C file is built on his PC: to be talked over with him before 7b** (the owner, 2 January 2027, 15:02,
     e1661). He has Visual Studio 2026 and would work from VS Code and compile by a command line, without project or
     solution files and without starting the Visual Studio window. The reviewer's paper of 31 December describes such a
@@ -177,6 +193,10 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
   - **For parts 3 and 4, from part 2 (e1670):** a run counts as finished only once it is reported, too; `real()` reads
     once a results database built in the cloud from the accepted results, and forecasts nothing; B's own three checks
     (`ranks`, `counts`, `kept`) get their planted faults again with B.
+  - **For part 3, from turn 38 (e1671):** the run is finished after the ZIP is written, and one that fails is tried:
+    the next start makes it. Both games that were asked for are on the page, also when only one has something new.
+    What the lists left out is said. REPORT holds a file to what its name says, as the command does. The README says
+    how to go on with one game alone (GAME), and that a stopped FRESH start is finished first.
 - **T-20. The leaders' favourite numbers** (the owner, 2 January 2027, 12:48 and 12:50, e1656; in the sample report's
   section 7). For the next draw: how many of the 100 best on hits, and of the 100 best on points, pick each number and
   each Powerball (the 100 can be changed), the average score of those that do, all entries beside them, how often the

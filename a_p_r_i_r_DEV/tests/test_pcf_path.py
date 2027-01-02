@@ -181,7 +181,7 @@ class TheLimits(unittest.TestCase):
         self.assertFalse({(-4, 3), (4, -3)} & {one[2:4] for one in joined(paths, path, 1)})
 
     def test_a_circle_is_met_only_well_inside_its_edge(self):
-        for inside, met in ((1.1e-9, True), (0.9e-9, False), (0.0, False), (-1e-15, False), (-1e-9, False)):
+        for inside, met in ((1.1e-9, True), (1e-9, False), (0.9e-9, False), (0.0, False), (-1e-15, False), (-1e-9, False)):
             self.assertEqual(pcf_path.meets(0.5 - inside, 0.5), met, inside)
 
     def test_the_two_empty_boxes_of_oz_lotto_take_up_room_and_hold_nothing(self):
