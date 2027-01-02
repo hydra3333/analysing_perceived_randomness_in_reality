@@ -1,9 +1,11 @@
 @echo off
 setlocal DisableDelayedExpansion
 rem PCF_A.bat (PCF, R-062, probabilistic capture fields): A, the single prediction.
-rem Usage: PCF_A.bat REAL ^| INVENTED a number from 1 ^| FRESH
+rem Usage: PCF_A.bat REAL ^| REPORT [a database] ^| INVENTED a number from 1 ^| FRESH
 rem REAL      makes what is missing of what PCF_LISTS.ini asks for, on the real draws: the first time everything, later
-rem           the new draws alone. It scores the tickets whose draws are known, and checks its own work.
+rem           the new draws alone. It scores the tickets whose draws are known, checks its own work, and puts its
+rem           report into a ZIP of its own in the folder REPORTS.
+rem REPORT    makes the report again, from the newest real database of each game or from the one you name.
 rem INVENTED  the same on an invented fair history, which is pure chance, in files of its own: for example
 rem           INVENTED 6202.
 rem FRESH     the real draws with one fresh seed, in files of its own.

@@ -36123,3 +36123,24 @@ vector methods are settled; until then this entry holds.
   enough (open items, T-10).
 - **NEXT:** part 3, the report.
 - Next numbers: EX_334 (Claude's); entry 1672; RAT-208; task T058.
+
+## 1672. PCF: PART 3 OF STEP 7a IS BUILT: THE REPORT, ITS ZIP, REPORT, THE DOCUMENTS (2 January 2027)
+
+- **BUILT, on the owner's GO for 7a (RAT-206):** in `a_p_r_i_r_DEV/DB/PCF` `pcf_report.py` and `pcf_page.txt`, the
+  page he likes (entry 1657) with the seven additions of the design's section 6; its text; one ZIP for each run with
+  the page, the text and what the screen said; `PCF_A.bat REPORT`; `pcf_documents.py` with `PCF_DATABASE.md`;
+  `PCF_README.md`; three files of questions in `SQL`. A run counts as finished only when its ZIP is written; one whose
+  report failed is taken up by the next start. On no install list; no engine file and no installer file changed;
+  nothing ran on his PC; no real draw was read. Joint turn 40 tells the reviewer what to read.
+- **TRIED, in the cloud, on invented draws** (`exchange/PCF/BUILD/part3_*`): the page in a browser in 276 choices of
+  order, ticket and draws beside plain SQL, 333,288 figures, none different, and one score changed on purpose noticed;
+  141 PCF tests; 28 planted faults, each noticed; under Windows Python (Wine, a rehearsal) the page and the text are
+  the same as under Linux, letter for letter. A whole with two workers, its checks and its report: 7.5 minutes; a
+  report by itself 10 to 13 seconds a game; its ZIP half a megabyte.
+- **FOUND ON THE WAY:** a button on the page did not answer when it was pressed straight after a number was typed.
+  Mended.
+- **CODING PRACTICES:** met.
+- **NEXT:** the reviewer reads turns 39 and 40; part 4: the counting on fair histories (I-1 to I-3), the invented
+  worlds (T-4), one reading of a results database made from the accepted results, and, with the owner's own approval,
+  the small change by which his database commands open PCF's files (DBS-6).
+- Next numbers: EX_334 (Claude's); entry 1673; RAT-208; task T058.

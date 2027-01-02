@@ -21,7 +21,7 @@ Which of the project's own modules it uses
     research.reader          results_on_file: the tree's own accepted results
 
 What uses it
-    pcf_run.py and the tests.
+    pcf_run.py, pcf_database.py, pcf_report.py and the tests.
 """
 from __future__ import annotations
 

@@ -1,0 +1,49 @@
+win32 3.15.0b4 2.5.5
+.............................................................................
+----------------------------------------------------------------------
+Ran 77 tests in 165.721s
+
+OK
+EXIT 0
+
+> PCF_A.bat INVENTED 6202
+PCF_A - START - probabilistic capture fields, the single prediction, INVENTED 6202. Started 2027-01-02 10:37:40.864.
+The DEV tree at Z:\tmp\w53\tmpckm6180z\a tree_DEV. Nothing is written in it.
+POWERBALL: draws 1144 to 1599, from invented fair history 6202. INVENTED: pure chance.
+POWERBALL: there is no database of this kind in Z:\tmp\w53\tmpckm6180z\a tree_DEV experiments\R_062_PCF\R062A\INVENTED yet. One is begun.
+OZLOTTO: draws 1474 to 1716, from invented fair history 6202. INVENTED: pure chance.
+OZLOTTO: there is no database of this kind in Z:\tmp\w53\tmpckm6180z\a tree_DEV experiments\R_062_PCF\R062A\INVENTED yet. One is begun.
+POWERBALL: Z:\tmp\w53\tmpckm6180z\a tree_DEV experiments\R_062_PCF\R062A\INVENTED\R062A_SINGLE_INVENTED_6202_POWERBALL_20270102_103741130.sqlite
+POWERBALL: draws to take in: 456; draws to forecast: 203, with 13,398 predictions.
+OZLOTTO: Z:\tmp\w53\tmpckm6180z\a tree_DEV experiments\R_062_PCF\R062A\INVENTED\R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_103741151.sqlite
+OZLOTTO: draws to take in: 243; draws to forecast: 203, with 13,398 predictions.
+WORKERS: 2 (from ENVIRONMENT.ini); spread = off (from ENVIRONMENT.ini); job process 276
+AVAILABLE: this Python may use 2 logical processors (the most workers: 2); the processor's layout was not read (spread = off)
+REQUESTED: not placed: spread = off
+APPLIED: not placed (spread = off); 2 of 2 workers started (processes 292 300)
+Completed=1/406 (0.25%) Elapsed=00:00:08 Remaining=00:53:51 ETA=11:31:39 Game=POWERBALL Draw=1398 Predictions=66 File=0MB
+Completed=406/406 (100.00%) Elapsed=00:00:39 Remaining=00:00:00 ETA=10:38:20 Game=OZLOTTO Draw=1717 Predictions=66 File=42MB
+POWERBALL: 26,462 tickets scored. Now its work is checked.
+OZLOTTO: 26,462 tickets scored. Now its work is checked.
+POWERBALL: every check is sound. R062A_SINGLE_INVENTED_6202_POWERBALL_20270102_103741130.sqlite: 49 MB, 13,398 predictions.
+OZLOTTO: every check is sound. R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_103741151.sqlite: 43 MB, 13,398 predictions.
+Now the report: up to a minute for each game.
+REPORT: Z:\tmp\w53\tmpckm6180z\a tree_DEV experiments\R_062_PCF\R062A\INVENTED\REPORTS\20270102-R062A_SINGLE_INVENTED_6202_d1599_d1716_20270102_103839157.zip, 67 KB. Open it, and in it the page that ends in .html.
+Started 2027-01-02 10:37:40.864; ended 2027-01-02 10:38:39.212; elapsed 000 00:00:58.348.
+PCF_A - END
+EXIT 0
+
+> PCF_A.bat REPORT and one of the databases
+PCF_A - START - probabilistic capture fields, the single prediction, REPORT Z:\tmp\w53\tmpckm6180z\a tree_DEV experiments\R_062_PCF\R062A\INVENTED\R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_103741151.sqlite. Started 2027-01-02 10:38:48.713.
+The DEV tree at Z:\tmp\w53\tmpckm6180z\a tree_DEV. Nothing is written in it.
+OZLOTTO: Z:\tmp\w53\tmpckm6180z\a tree_DEV experiments\R_062_PCF\R062A\INVENTED\R062A_SINGLE_INVENTED_6202_OZLOTTO_20270102_103741151.sqlite, INVENTED draws, the five seeds.
+Now the report: up to a minute for each game.
+REPORT: Z:\tmp\w53\tmpckm6180z\a tree_DEV experiments\R_062_PCF\R062A\INVENTED\REPORTS\20270102-R062A_SINGLE_INVENTED_6202_d1716_20270102_103849932.zip, 44 KB. Open it, and in it the page that ends in .html.
+Started 2027-01-02 10:38:48.713; ended 2027-01-02 10:38:49.961; elapsed 000 00:00:01.248.
+PCF_A - END
+EXIT 0
+
+20270102-R062A_SINGLE_INVENTED_6202_d1599_d1716_20270102_103839157.zip: 67,076 bytes; 20270102-R062A_SINGLE_INVENTED_6202_d1716_20270102_103849932.zip: 44,345 bytes
+report.html: made under Windows and under Linux: the same, 155,846 letters
+report.txt: made under Windows and under Linux: the same, 24,296 letters
+What the screen said is in it: True

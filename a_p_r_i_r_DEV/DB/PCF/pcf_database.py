@@ -16,12 +16,12 @@ Which of the project's own modules it uses
     pcf_rules, pcf_draw, pcf_source    the loops and seeds; the recipes and keys; the draws
     av_games, evaluation.divisions     the points of each division; the project's one classifier of a prize
     av_database              dictionary_of: the words before each table and view
-    db_build, db_checks      stamp_now; read_checks
+    db_checks                read_checks
     infrastructure.shared.command_times    date_and_time
     research.windows_text    text_of, line_feeds_only
 
 What uses it
-    pcf_run.py and the tests.
+    pcf_run.py, pcf_documents.py and the tests.
 """
 from __future__ import annotations
 
@@ -33,7 +33,6 @@ from pathlib import Path
 import pcf_source                                           # it sets the import path
 import av_database
 import av_games
-import db_build
 import db_checks
 import pcf_draw
 import pcf_rules as rules
@@ -126,6 +125,48 @@ def begin(path: Path, source: pcf_source.Source, seeds: dict, fresh: bool) -> No
     making.rename(path)
 
 
+def what_it_is(base: sqlite3.Connection, path: Path, wanted: list | None) -> dict:
+    """{column: value} of a database's one row of experiment. wanted: [the experiment, the game, REAL or INVENTED, FIVE
+    or FRESH] as its name has it; None where it is only to be a database of A. Refuses (Stopped) another."""
+    if base.execute('PRAGMA application_id').fetchone()[0] != APPLICATION_ID:
+        raise rules.Stopped(f'{path} is no database of PCF: its mark is another. It was not touched. Move it out of '
+                            f'that folder, then start this again.')
+    answer = base.execute('SELECT * FROM experiment')
+    facts = dict(zip((column[0] for column in answer.description), answer.fetchone()))
+    its = [facts[name] for name in ('exp_id', 'exp_game', 'exp_kind', 'exp_seeds')]
+    if its != (wanted or [SINGLE, *its[1:]]):
+        raise rules.Stopped(f'{path} is a database of {", ".join(its)}, and '
+                            + (f'by its name it would be of {", ".join(wanted)}. It was not touched. Give it its own '
+                               f'name back, or move it out of that folder, then start this again.' if wanted else
+                               f'this command is for {SINGLE}. It was not touched.'))
+    return facts
+
+
+def cannot_be_read(path: Path, fault: sqlite3.Error) -> rules.Stopped:
+    """What is said of a database that SQLite cannot open."""
+    return rules.Stopped(f'{path} cannot be worked in: SQLite says "{fault}". Another start of this command, or '
+                         f'another program, may have it open: close that, then start this again. Nothing was changed.')
+
+
+def to_read(path: Path, wanted: list | None) -> tuple:
+    """A finished database opened for reading alone: (the connection, its facts). wanted: as what_it_is() has it.
+    Refuses (Stopped) what it refuses, and a database with a run that was not finished."""
+    base = sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True, timeout=WAIT)
+    try:
+        facts = what_it_is(base, path, wanted)
+        if base.execute('SELECT 1 FROM run WHERE run_ended IS NULL').fetchone() or not base.execute(
+                'SELECT 1 FROM run').fetchone():
+            raise rules.Stopped(f'{path} has a run that was not finished, so there is nothing sound to report yet. '
+                                f'Start the command that makes it again; it finishes it and makes its report.')
+    except sqlite3.Error as fault:
+        base.close()
+        raise cannot_be_read(path, fault) from None
+    except BaseException:
+        base.close()
+        raise
+    return base, facts
+
+
 class Book:
     """One database of A, open and held by this run alone.
 
@@ -142,23 +183,11 @@ class Book:
             self.base.execute('BEGIN EXCLUSIVE')                            # the lock stays when this is over
             self.base.execute('COMMIT')
             self.base.execute('PRAGMA foreign_keys = ON')
-            if self.one('PRAGMA application_id') != APPLICATION_ID:
-                raise rules.Stopped(f'{path} is no database of PCF: its mark is another. It was not touched. Move it '
-                                    f'out of that folder, then start this again.')
-            answer = self.base.execute('SELECT * FROM experiment')
-            self.facts = dict(zip((column[0] for column in answer.description), answer.fetchone()))
-            its = [self.facts[name] for name in ('exp_id', 'exp_game', 'exp_kind', 'exp_seeds')]
-            wanted = [SINGLE, game, kind, FRESH if fresh else FIVE]
-            if its != wanted:
-                raise rules.Stopped(f'{path} is a database of {", ".join(its)}, and by its name it would be of '
-                                    f'{", ".join(wanted)}. It was not touched. Give it its own name back, or move it '
-                                    f'out of that folder, then start this again.')
+            self.facts = what_it_is(self.base, path, [SINGLE, game, kind, FRESH if fresh else FIVE])
             self.read_recipes()
         except sqlite3.Error as fault:
             self.base.close()
-            raise rules.Stopped(f'{path} cannot be worked in: SQLite says "{fault}". Another start of this command, or '
-                                f'another program, may have it open: close that, then start this again. Nothing was '
-                                f'changed.') from None
+            raise cannot_be_read(path, fault) from None
         except BaseException:
             self.base.close()
             raise

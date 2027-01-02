@@ -6,6 +6,7 @@ import shutil
 import sqlite3
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
@@ -21,7 +22,7 @@ from infrastructure.shared.settings import pc_name
 from pcf_fixtures import needs_flight
 from research.reader import ResultsOnFile, header_for
 from research.work_pool import usable_processors
-from test_pcf_database import FEW, changed, told
+from test_pcf_database import FEW, changed, through, told
 
 PB, OZ = rules.POWERBALL, rules.OZLOTTO
 
@@ -69,6 +70,12 @@ class TreeCase(unittest.TestCase):
         folder = self.experiments / 'R_062_PCF' / 'R062A' / Path(*folders)
         return sorted(path.name for path in folder.iterdir() if path.is_file()) if folder.is_dir() else []
 
+    def in_the_report(self, ending: str, *folders) -> str:
+        """A file of the newest ZIP."""
+        folder = self.experiments / 'R_062_PCF' / 'R062A' / Path(*folders) / 'REPORTS'
+        with zipfile.ZipFile(max(folder.glob('*.zip'), key=lambda path: path.stem.split('_')[-2:])) as its:
+            return its.read(next(name for name in its.namelist() if name.endswith(ending))).decode('ascii')
+
     def told(self, game: str, *folders) -> dict:
         """What the newest file of a game says, without times and numbers."""
         folder = self.experiments / 'R_062_PCF' / 'R062A' / Path(*folders)
@@ -94,9 +101,14 @@ class TheCommand(TreeCase):
         self.assertEqual(len(re.findall(r'(?m)^Completed=\d+/12 \([\d.]+%\) Elapsed=\d\d:\d\d:\d\d Remaining=\d\d:\d\d:\d\d '
                                         r'ETA=\d\d:\d\d:\d\d Game=\w+ Draw=\d+ Predictions=58 File=\d+MB$', said)), 12)
         self.assertEqual(sorted(path.name for path in self.tree.iterdir()), ['ENVIRONMENT.ini'])
-        before = self.files('INVENTED')
+        before, (report,) = self.files('INVENTED'), self.files('INVENTED', 'REPORTS')
+        self.assertRegex(report, r'^\d{8}-R062A_SINGLE_INVENTED_6320_d1599_d1716_\d{8}_\d{9}\.zip$')
+        self.assertIn(f'{report}, ', re.search(r'(?m)^REPORT: (.*)$', said)[1])
+        screen = self.in_the_report('screen.txt', 'INVENTED').replace('\r\n', '\n')
+        self.assertTrue(screen.startswith('PCF_A - START - ') and screen.endswith('Now the report: up to a minute for each game.\n'))
+        self.assertIn(screen, said)
         code, said = self.start('invented', '6320')
-        self.assertEqual((code, self.files('INVENTED')), (0, before))
+        self.assertEqual((code, self.files('INVENTED'), self.files('INVENTED', 'REPORTS')), (0, before, [report]))
         self.assertIn('Nothing new: every prediction that the lists ask for is there', said)
         self.assertNotIn('Completed=', said)
 
@@ -175,13 +187,82 @@ class TheCommand(TreeCase):
             self.assertEqual((code, len(self.files())), (0, 3))                             # no fourth: the third is finished
             self.assertIn('OZLOTTO: the last fresh start was not finished. It is gone on with, with the seed it has.', said)
 
+    def test_a_report_that_cannot_be_written_leaves_the_run_open_and_the_next_start_makes_it(self):
+        with mock.patch.object(zipfile.ZipFile, 'writestr', side_effect=OSError('the disk is full')):
+            code, said = self.start('INVENTED', '6320')
+        self.assertEqual((code, self.files('INVENTED', 'REPORTS')), (2, []))
+        self.assertIn('NOT DONE: the disk is full.', said)
+        code, said = self.start('INVENTED', '6320')
+        self.assertEqual((code, len(self.files('INVENTED', 'REPORTS'))), (0, 1), said)
+        self.assertIn('POWERBALL: an earlier run was not finished.', said)
+        self.assertNotIn('Completed=', said)                                                # nothing is forecast again
+        self.assertIn('Nothing new', self.start('INVENTED', '6320')[1])
+
+    def test_a_new_draw_in_one_game_alone_still_gives_a_report_of_both(self):
+        source = {game: pcf_source.invented(game, 6321) for game in (PB, OZ)}
+        whole, source[PB] = source[PB], through(source[PB], source[PB].last - 1)
+        with mock.patch.object(pcf_source, 'real', lambda game, tree: source[game]):
+            self.assertEqual(self.start('REAL')[0], 0)
+            source[PB] = whole
+            code, said = self.start('REAL')
+        self.assertEqual(code, 0)
+        self.assertIn('OZLOTTO: nothing new.', said)
+        text = self.in_the_report('report.txt')
+        self.assertIn('POWERBALL: the 3 test draws', text)
+        self.assertIn('OZLOTTO: the 3 test draws'.replace('OZLOTTO', 'OZ LOTTO'), text)
+        self.assertRegex(self.files('REPORTS')[-1], '_d1599_d1716_')
+
+    def test_report_makes_it_again_and_needs_neither_the_results_nor_the_c_file(self):
+        source = {game: pcf_source.invented(game, 6321) for game in (PB, OZ)}
+        with mock.patch.object(pcf_source, 'real', lambda game, tree: source[game]):
+            self.assertEqual(self.start('REAL')[0], 0)
+        folder, files = self.experiments / 'R_062_PCF' / 'R062A', self.files()
+        kept, first = [(folder / name).read_bytes() for name in files], self.in_the_report('report.txt')
+        for name in files:                                                                  # as real ones, which these stand for
+            with contextlib.closing(sqlite3.connect(folder / name)) as base:
+                base.execute("UPDATE experiment SET exp_kind = 'REAL'")
+                base.commit()
+        real = [(folder / name).read_bytes() for name in files]
+        self.ask({}, [OZ, PB])
+        with mock.patch.object(pcf_flight, 'FILE', self.root / 'no.dll'), mock.patch.object(pcf_source, 'real', None):
+            code, said = self.start('REPORT')
+            self.assertEqual((code, len(self.files('REPORTS'))), (0, 2), said)
+            self.assertIn('OZLOTTO: ', said)
+            again = self.in_the_report('report.txt')
+            self.assertNotIn('INVENTED', again)
+            lines = [sorted(line for line in text.split('\r\n') if line and 'INVENTED' not in line) for text in (first, again)]
+            self.assertEqual(*lines)
+            for file in (files[0], str(folder / files[0])):
+                code, said = self.start('report', file)
+                self.assertEqual(code, 0, said)
+                self.assertIn(f'{folder / files[0]}, REAL draws, the five seeds.', said)
+                self.assertNotIn('POWERBALL: the 3', self.in_the_report('report.txt'))
+        self.assertEqual([(folder / name).read_bytes() for name in files], real)            # it reads and no more
+        self.assertNotEqual(real, kept)
+
+    def test_report_refuses_what_is_not_there_not_finished_or_not_what_its_name_says(self):
+        code, said = self.start('REPORT')
+        self.assertEqual(code, 2)
+        self.assertIn('There is no real database of POWERBALL', said)
+        self.assertIn('There is no file nowhere.sqlite', self.start('REPORT', 'nowhere.sqlite')[1])
+        source = {game: pcf_source.invented(game, 6321) for game in (PB, OZ)}
+        with mock.patch.object(pcf_source, 'real', lambda game, tree: source[game]), \
+                mock.patch.object(pcf_database.Book, 'finish', side_effect=KeyboardInterrupt):
+            self.assertEqual(self.start('REAL')[0], 2)
+        file, = [name for name in self.files() if PB in name]
+        said = ' '.join(self.start('REPORT')[1].split())
+        self.assertIn('is a database of R062A, POWERBALL, INVENTED, FIVE, and by its name it would be of R062A, POWERBALL, REAL', said)
+        said = ' '.join(self.start('REPORT', file)[1].split())
+        self.assertIn('has a run that was not finished, so there is nothing sound to report yet.', said)
+        self.assertEqual(len(self.files('REPORTS')), 1)
+
     def test_a_file_under_another_ones_name_is_refused_before_anything_is_written_in_it(self):
         source = {game: pcf_source.invented(game, 6321) for game in (PB, OZ)}
         self.ask({}, [OZ])
         with mock.patch.object(pcf_source, 'real', lambda game, tree: source[game]):
             self.assertEqual(self.start('FRESH')[0], 0)
             folder = self.experiments / 'R_062_PCF' / 'R062A'
-            file, = folder.iterdir()
+            file, = folder.glob('*.sqlite')
             for name, words in ((file.name.replace('FRESH_', ''), 'FRESH, and by its name it would be of R062A, OZLOTTO, INVENTED, FIVE'),
                                 (file.name.replace('OZLOTTO', PB), 'R062A, OZLOTTO, INVENTED, FRESH, and by its name it would be of')):
                 file = file.rename(folder / name)
@@ -214,8 +295,10 @@ class Refusals(TreeCase):
         self.assertEqual(self.files() + self.files('INVENTED'), [])
 
     def test_words_that_are_no_command_are_refused_with_the_usage(self):
-        for command in ((), ('',), ('BOTH',), ('REAL', '1'), ('INVENTED',), ('INVENTED', '0'), ('INVENTED', 'x'), ('INVENTED', '1', '2')):
-            self.refused('is not a command. Usage: PCF_A.bat REAL | INVENTED a number from 1, for example INVENTED 6202 | FRESH',
+        for command in ((), ('',), ('BOTH',), ('REAL', '1'), ('REPORT', 'a', 'b'), ('INVENTED',), ('INVENTED', '0'),
+                        ('INVENTED', 'x'), ('INVENTED', '1', '2')):
+            self.refused('is not a command. Usage: PCF_A.bat REAL | REPORT [a database] | INVENTED a number from 1, for '
+                         'example INVENTED 6202 | FRESH',
                          *command or ('',))
 
     def test_a_list_says_what_it_may_hold(self):

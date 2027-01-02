@@ -3,9 +3,9 @@
 What this file is for
     PCF_A.bat starts this file with the tree's own Python. One rule holds for every start: if there is no database, one
     is begun; otherwise what is missing of what PCF_LISTS.ini asks for is made. New draws are taken in, the tickets
-    whose draws are known are scored, and the next draw is forecast. Then the run's own work is checked, and only then
-    does the run count as finished; one that was stopped before is finished by the next start. If nothing is new, it
-    says so and ends.
+    whose draws are known are scored, and the next draw is forecast. Then the run's own work is checked and its report
+    made, and only then does the run count as finished; one that was stopped before is finished by the next start. If
+    nothing is new, it says so and ends. REPORT makes the report again, and nothing else.
     The draws are worked out by the project's own workers, one draw a task, and with one worker in this process. This
     program alone writes, and it alone speaks. It writes nothing in the tree and takes no lock of it; its own databases
     are held until it ends.
@@ -15,7 +15,7 @@ Which part of the specification it carries out
     LIF-1, LIF-2, LIF-4 and RUN-1 to RUN-5 (RAT-206).
 
 Which of the project's own modules it uses
-    pcf_rules, pcf_flight, pcf_draw, pcf_source, pcf_database    PCF itself
+    pcf_rules, pcf_flight, pcf_draw, pcf_source, pcf_database, pcf_report    PCF itself
     db_build                 TREE_ROOT, stamp_now, wrapped
     infrastructure.shared.settings         read_settings, experiment_folder
     infrastructure.shared.command_times    Clock, date_and_time
@@ -55,14 +55,15 @@ from research.work_pool import MOST_WORKERS, PoolFatal, Task, Workers   # noqa: 
 import pcf_database                                                     # noqa: E402
 import pcf_draw                                                         # noqa: E402
 import pcf_flight                                                       # noqa: E402
+import pcf_report                                                       # noqa: E402
 import pcf_rules as rules                                               # noqa: E402
 
-USAGE = 'PCF_A.bat REAL | INVENTED a number from 1, for example INVENTED 6202 | FRESH'
+USAGE = 'PCF_A.bat REAL | REPORT [a database] | INVENTED a number from 1, for example INVENTED 6202 | FRESH'
 HERE = Path(__file__).resolve().parent
 LISTS = HERE / 'PCF_LISTS.ini'
 # PCF's folder in the experiments' folder, and A's in it; the one for invented draws in that.
 EXPERIMENT_FOLDER, FOLDER_OF_A, INVENTED_FOLDER = 'R_062_PCF', 'R062A', 'INVENTED'
-REAL, INVENTED, FRESH = 'REAL', 'INVENTED', 'FRESH'
+REAL, INVENTED, FRESH, REPORT = 'REAL', 'INVENTED', 'FRESH', 'REPORT'
 # The parts of the lists' file, and the names in them. GAME is no loop: each game has a database of its own.
 PART_A, PART_REPORT, GAME = 'A', 'REPORT', 'GAME'
 LIMITS = ('SECOND_CHOICES', 'DEEPER_CHOICES', 'BEST_ENTRIES', 'FAVOURITES_OF_THE_BEST')
@@ -77,9 +78,11 @@ EXIT_DONE, EXIT_NOT_DONE = 0, 2
 
 @dataclass(frozen=True)
 class Asked:
-    """What was asked for. kind: REAL, INVENTED or FRESH.  number: the invented history's, else None."""
+    """What was asked for. kind: REAL, INVENTED, FRESH or REPORT.  number: the invented history's, else None.
+    file: the database that REPORT is to be made from, as he wrote it; None for the newest of each game."""
     kind: str
     number: int | None = None
+    file: str | None = None
 
     @property
     def mark(self) -> str:
@@ -90,8 +93,10 @@ class Asked:
 def asked_of(words: list) -> Asked:
     """The command line read. Refuses (Stopped) words it does not know."""
     first, *rest = [word.upper() for word in words] or ['']
-    if first in (REAL, FRESH) and not rest:
+    if first in (REAL, FRESH, REPORT) and not rest:
         return Asked(first)
+    if first == REPORT and len(rest) == 1:
+        return Asked(first, file=words[1])
     if first == INVENTED and len(rest) == 1 and rest[0].isdecimal() and int(rest[0]) > 0:
         return Asked(first, int(rest[0]))
     raise rules.Stopped(f'"{" ".join(words)}" is not a command. Usage: {USAGE}')
@@ -222,15 +227,18 @@ def make(books: dict, sources: dict, missing: dict, runs: dict, settings, say) -
             workers.drop(pcf_draw.shared_name(game))
 
 
-def run(asked: Asked, tree_folder: Path, say) -> None:
-    """The whole of a start: read, see what is new, make it, score, check. Refuses (Stopped, and what the project's own
-    readers refuse) with nothing half written."""
+def run(asked: Asked, tree_folder: Path, say, screen) -> None:
+    """The whole of a start: read, see what is new, make it, score, check, report. screen: gives what was said so far.
+    Refuses (Stopped, and what the project's own readers refuse) with nothing half written."""
     settings = read_settings(Path(tree_folder))
     say(f'The {settings.role} tree at {settings.tree_root}. Nothing is written in it.')
-    games, lists, _ = read_lists(LISTS)
+    games, lists, limits = read_lists(LISTS)
+    folder = experiment_folder(settings, EXPERIMENT_FOLDER) / FOLDER_OF_A
+    if asked.kind == REPORT:
+        report_again(asked, games, folder, limits, say, screen)
+        return
     rules.check_random_numbers()
     pcf_flight.check_flight()
-    folder = experiment_folder(settings, EXPERIMENT_FOLDER) / FOLDER_OF_A
     if asked.kind == INVENTED:
         folder /= INVENTED_FOLDER
     folder.mkdir(parents=True, exist_ok=True)
@@ -244,15 +252,18 @@ def run(asked: Asked, tree_folder: Path, say) -> None:
             say(f'{game}: draws {source.first} to {source.last}, from {source.words}'
                 + ('. INVENTED: pure chance.' if asked.kind == INVENTED else '.'))
             books[game] = open_book(folder, asked, source, say)
-        go_on(books, sources, lists, settings, say)
+        if go_on(books, sources, lists, settings, say):
+            report([(book.path, book.base) for book in books.values()], folder, limits, say, screen)
+            for book in books.values():
+                book.finish()
     finally:
         for book in books.values():
             book.close()
 
 
-def go_on(books: dict, sources: dict, lists: dict, settings, say) -> None:
-    """Make what is new in the databases that are open, score it and check it. Refuses (Stopped) if a check finds
-    something: the run then stays unfinished, and the next start says it again."""
+def go_on(books: dict, sources: dict, lists: dict, settings, say) -> bool:
+    """Make what is new in the databases that are open, score it and check it. Returns whether there was anything new.
+    Refuses (Stopped) if a check finds something: the run then stays unfinished, and the next start says it again."""
     new = {game: book.news(lists, sources[game]) for game, book in books.items()}
     for game, its in new.items():
         say(f'{game}: {books[game].path}')
@@ -261,7 +272,7 @@ def go_on(books: dict, sources: dict, lists: dict, settings, say) -> None:
     if not books:
         say('Nothing new: every prediction that the lists ask for is there, and every ticket of a known draw has its '
             'score.')
-        return
+        return False
     missing = {game: book.missing(lists, sources[game].last) for game, book in books.items()}
     runs = {game: book.begin_run(lists, sources[game], program(), versions(), settings.worker_count)
             for game, book in books.items()}
@@ -282,9 +293,48 @@ def go_on(books: dict, sources: dict, lists: dict, settings, say) -> None:
                             'page is made. Nothing was removed. Tell Claude. Once the cause is known, move that '
                             'database aside and start again: all of it can be made again.')
     for game, book in books.items():
-        book.finish()
         say(f'{game}: every check is sound. {book.path.name}: {book.path.stat().st_size / 1e6:,.0f} MB, '
             f'{book.one("SELECT COUNT(*) FROM prediction"):,} predictions.')
+    return True
+
+
+def report(databases: list, folder: Path, limits: dict, say, screen) -> None:
+    """Make the report of some databases, one for each game, and say where it is. databases: [(path, open database),
+    ...].  folder: where its folder for reports lies."""
+    say('Now the report: up to a minute for each game.')
+    path = pcf_report.make(databases, folder, limits, screen)
+    say(f'REPORT: {path}, {path.stat().st_size / 1e3:,.0f} KB. Open it, and in it the page that ends in .html.')
+
+
+def report_again(asked: Asked, games: list, folder: Path, limits: dict, say, screen) -> None:
+    """REPORT: make the report again from the newest real database of each game on the lists, or from the one he named.
+    Nothing is forecast or scored, and the databases are only read. Refuses (Stopped) where there is none, and one that
+    is not finished."""
+    if asked.file:
+        places = Path(asked.file), folder / asked.file, folder / INVENTED_FOLDER / asked.file
+        found = {path: None for path in places if path.is_file()}
+        if not found:
+            raise rules.Stopped(f'There is no file {asked.file}. Give a database\'s whole path, in quotes if it has '
+                                f'spaces, or the name of one that lies in {folder}')
+        found = dict(list(found.items())[:1])
+    else:
+        found = {}
+        for game in games:
+            path = pcf_database.newest(folder, '', game) if folder.is_dir() else None
+            if not path:
+                raise rules.Stopped(f'There is no real database of {game} in {folder} yet. PCF_A.bat REAL makes it.')
+            found[path] = [pcf_database.SINGLE, game, pcf_source.REAL, pcf_database.FIVE]
+    databases = []
+    try:
+        for path, wanted in found.items():
+            base, facts = pcf_database.to_read(path, wanted)
+            databases.append((path, base))
+            say(f'{facts["exp_game"]}: {path}, {facts["exp_kind"]} draws, '
+                + ('the five seeds.' if facts['exp_seeds'] == pcf_database.FIVE else 'one fresh seed.'))
+        report(databases, databases[0][0].parent, limits, say, screen)
+    finally:
+        for _, base in databases:
+            base.close()
 
 
 def say_line(line: str) -> None:
@@ -296,21 +346,26 @@ def main(words: list, tree_folder: Path = db_build.TREE_ROOT, say=say_line) -> i
     """Run the command. words: what follows PCF_A.bat.  tree_folder: the tree (the tests give an invented one).
     say: what prints a line. Returns 0 when all is done or nothing is new, 2 when it is not; what was finished before a
     refusal or a stop stays, and the next start goes on from there."""
-    clock, code = Clock(), EXIT_NOT_DONE
+    clock, code, said = Clock(), EXIT_NOT_DONE, []
+
+    def tell(line: str) -> None:
+        """Say a line, and keep it for the report's ZIP."""
+        said.append(line)
+        say(line)
     try:
         asked = asked_of(words)
-        say(f'PCF_A - START - probabilistic capture fields, the single prediction, {" ".join(words).upper()}. Started '
-            f'{clock.started}.')
-        run(asked, tree_folder, say)
+        tell(f'PCF_A - START - probabilistic capture fields, the single prediction, {" ".join(words)}. Started '
+             f'{clock.started}.')
+        run(asked, tree_folder, tell, lambda: said)
         code = EXIT_DONE
     except KeyboardInterrupt:
-        say('STOPPED with Ctrl+C. Every draw that was finished stays. Start the same command again to go on.')
+        tell('STOPPED with Ctrl+C. Every draw that was finished stays. Start the same command again to go on.')
     except PoolFatal as fault:
-        say(f'NOT DONE: the workers failed: {fault} Every draw that was finished stays. Start the same command again.')
+        tell(f'NOT DONE: the workers failed: {fault} Every draw that was finished stays. Start the same command again.')
     except (rules.Stopped, SettingsRefused, TextRefused, db_checks.ChecksRefused, sqlite3.Error, OSError) as fault:
         for line in db_build.wrapped([f'NOT DONE: {str(fault).rstrip(".")}.']):
-            say(line)
-    say(f'{clock.words()}\nPCF_A - END' + ('' if code == EXIT_DONE else ' - NOT DONE: see above.'))
+            tell(line)
+    tell(f'{clock.words()}\nPCF_A - END' + ('' if code == EXIT_DONE else ' - NOT DONE: see above.'))
     return code
 
 

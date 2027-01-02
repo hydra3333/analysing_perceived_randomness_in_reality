@@ -19,7 +19,7 @@ Which of the project's own modules it uses
     research.work_pool    shared(): what the main program has shared with this worker
 
 What uses it
-    pcf_run.py, by its name, as the task of a worker; and the tests.
+    pcf_run.py, by its name, as the task of a worker; pcf_database.py and pcf_report.py, its names and keys; the tests.
 """
 from __future__ import annotations
 

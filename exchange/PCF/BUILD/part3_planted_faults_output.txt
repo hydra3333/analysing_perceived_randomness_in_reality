@@ -1,0 +1,57 @@
+noticed: pcf_report.py: luck's supplementaries are counted wrongly
+    test_what_luck_gives_is_what_counting_every_draw_gives
+noticed: pcf_report.py: luck has one draw too few
+    test_what_luck_gives_is_what_counting_every_draw_gives
+noticed: pcf_report.py: a lead is measured from the wrong middle
+    test_a_lead_is_nought_for_a_blind_ticket_on_average_and_one_spread_wide
+noticed: pcf_report.py: equal ones do not go by the order of the loops
+    test_the_recipes_stand_in_the_order_of_the_loops_values_whatever_their_numbers
+noticed: pcf_report.py: the next draw's tickets are the last draw's
+    test_the_tickets_for_the_next_draw_are_the_databases
+noticed: pcf_report.py: a recipe without a ticket for every test draw is compared
+    test_a_recipe_without_a_ticket_for_every_test_draw_is_in_no_comparison_and_is_counted
+noticed: pcf_report.py: every flight counts as launched again
+    test_weighted_circles_and_the_numbers_drawn_most_bins_flights_and_starts_are_what_sql_counts
+noticed: pcf_report.py: luck's share of the other numbers is wrong
+    test_how_the_tickets_behave_is_what_sql_counts
+noticed: pcf_report.py: the numbers drawn most are those of the last draw
+    test_weighted_circles_and_the_numbers_drawn_most_bins_flights_and_starts_are_what_sql_counts
+noticed: pcf_report.py: LAST_DRAW's ANY has no match
+    test_pairs_are_alike_in_all_else_and_the_figure_named_beforehand_is_the_average_it_says
+noticed: pcf_report.py: the figure named beforehand is of the other circles
+    test_pairs_are_alike_in_all_else_and_the_figure_named_beforehand_is_the_average_it_says
+noticed: pcf_report.py: a later share is in the figure named beforehand
+    test_a_share_that_was_not_in_the_agreed_grid_is_not_in_the_figure_named_beforehand
+noticed: pcf_report.py: the leaders lead by the other score
+    test_equal_ones_go_by_their_place_and_the_lower_number_first
+noticed: pcf_report.py: the draw itself chooses the leaders that play it
+    test_the_look_back_is_what_plain_python_finds
+noticed: pcf_report.py: of two equal Powerballs the higher
+    test_equal_ones_go_by_their_place_and_the_lower_number_first
+noticed: pcf_report.py: a ticket made after the result counts as made before it
+    test_what_the_lists_left_out_what_came_later_and_which_results_were_there_is_told
+noticed: pcf_report.py: what was left out is told of the first run
+    test_what_the_lists_left_out_what_came_later_and_which_results_were_there_is_told
+noticed: pcf_report.py: what came later is not told
+    test_what_the_lists_left_out_what_came_later_and_which_results_were_there_is_told
+noticed: pcf_report.py: half a ZIP is left
+    test_half_a_zip_is_never_left_and_a_page_without_its_place_is_refused
+noticed: pcf_report.py: the text's second list is the first again
+    test_the_text_says_what_sql_says
+noticed: pcf_run.py: a run is never finished
+    test_a_new_draw_in_one_game_alone_still_gives_a_report_of_both
+noticed: pcf_run.py: a run is finished before its report is there
+    test_a_report_that_cannot_be_written_leaves_the_run_open_and_the_next_start_makes_it
+noticed: pcf_run.py: the report has only the game with something new
+    test_a_new_draw_in_one_game_alone_still_gives_a_report_of_both
+noticed: pcf_run.py: REPORT takes a file for what its name says
+    test_report_refuses_what_is_not_there_not_finished_or_not_what_its_name_says
+noticed: pcf_run.py: REPORT needs the C file
+    test_report_makes_it_again_and_needs_neither_the_results_nor_the_c_file
+noticed: pcf_run.py: the ZIP does not have what the screen said
+    test_the_first_start_makes_everything_and_the_next_has_nothing_to_do
+noticed: pcf_database.py: a database that is not finished is reported
+    test_report_refuses_what_is_not_there_not_finished_or_not_what_its_name_says
+noticed: pcf_documents.py: a column without words passes
+    test_a_column_without_words_and_a_table_in_no_diagram_are_refused_by_name
+28 faults planted, one at a time; 0 not noticed

@@ -13,8 +13,9 @@ reviewed twice (turns 31 to 33) and ratified on 2 January 2027, 16:00 (RAT-206).
 words:** A is built in the cloud, in four parts, each read by the reviewer. **Part 1, the rules, the paths and the
 flight, is built and passed (joint turns 34 to 36, e1667 to e1669; RAT-207; turn 38). Part 2, one draw's work, the
 database, the workers and the command, is built (joint turn 37, e1670); he gives it a conditional pass (turn 38), and
-what he found is put right (joint turn 39, e1671). Part 3, the page, is in hand.** A goes first; B follows on its own
-merits.
+what he found is put right (joint turn 39, e1671). Part 3, the report with its ZIP, REPORT, the documents and the
+README, is built (joint turn 40, e1672). Parts 2 and 3 are for him to read. Part 4, the whole in the cloud with the
+counting on fair histories and the invented worlds, is next.** A goes first; B follows on its own merits.
 
 | Step | What comes out of it | What it needs | What the owner does |
 | :-- | :-- | :-- | :-- |
@@ -190,13 +191,13 @@ Both AIs agree on these, after turns 19 to 25, but for the new form of T-1 and T
     each use and board; TOP on both boards before the going on; a replay meets the same circles in the same order; the
     PCF tests have a pattern of their own (`test_pcf_*.py`), said where test coverage is reported; the directions of a
     path are kept unrounded. No second way of flying and no extra pass of checks.
-  - **For parts 3 and 4, from part 2 (e1670):** a run counts as finished only once it is reported, too; `real()` reads
-    once a results database built in the cloud from the accepted results, and forecasts nothing; B's own three checks
-    (`ranks`, `counts`, `kept`) get their planted faults again with B.
-  - **For part 3, from turn 38 (e1671):** the run is finished after the ZIP is written, and one that fails is tried:
-    the next start makes it. Both games that were asked for are on the page, also when only one has something new.
-    What the lists left out is said. REPORT holds a file to what its name says, as the command does. The README says
-    how to go on with one game alone (GAME), and that a stopped FRESH start is finished first.
+  - **For part 4, from part 2 (e1670):** `real()` reads once a results database built in the cloud from the accepted
+    results, and forecasts nothing; B's own three checks (`ranks`, `counts`, `kept`) get their planted faults again
+    with B.
+  - **For part 3, from turn 38 (e1671); done in it (e1672):** the run is finished after the ZIP is written, and one
+    that fails is tried: the next start makes it. Both games that were asked for are on the page, also when only one
+    has something new. What the lists left out is said. REPORT holds a file to what its name says, as the command
+    does. The README says how to go on with one game alone (GAME), and that a stopped FRESH start is finished first.
 - **T-20. The leaders' favourite numbers** (the owner, 2 January 2027, 12:48 and 12:50, e1656; in the sample report's
   section 7). For the next draw: how many of the 100 best on hits, and of the 100 best on points, pick each number and
   each Powerball (the 100 can be changed), the average score of those that do, all entries beside them, how often the
