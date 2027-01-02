@@ -1,2 +1,1 @@
-122 requirements, 29 open points; 28 tables, the dictionary among them, 15 views and 304 fields; 12 checks. Wrong: 0
-
+122 requirements, 30 open points; 28 tables, the dictionary among them, 15 views and 304 fields; 12 checks. Wrong: 0

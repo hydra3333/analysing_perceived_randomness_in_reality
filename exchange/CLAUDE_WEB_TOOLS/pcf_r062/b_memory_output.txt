@@ -1,0 +1,4 @@
+POWERBALL, a draw, 10,000 repeats, the random numbers of all seeds held: at most 980 MB, of which Python and NumPy 35
+POWERBALL, a draw, 10,000 repeats, the random numbers of one seed held: at most 319 MB, of which Python and NumPy 36
+OZLOTTO, a draw, 10,000 repeats, the random numbers of all seeds held: at most 897 MB, of which Python and NumPy 36
+OZLOTTO, a draw, 10,000 repeats, the random numbers of one seed held: at most 240 MB, of which Python and NumPy 36

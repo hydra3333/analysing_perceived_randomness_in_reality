@@ -1,0 +1,12 @@
+POWERBALL, A, plain Python: 1.30 s a draw; rows the same (778,320 flights); checks all sound
+POWERBALL, A, the one routine in C: 1.30 s a draw; rows the same (778,320 flights); checks all sound
+POWERBALL, B, plain Python, side by side: 17.62 s a draw; rows the same; checks all sound
+POWERBALL, B, the one routine in C: 8.76 s a draw; rows the same; checks all sound
+OZLOTTO, A, plain Python: 1.20 s a draw; rows the same (662,400 flights); checks all sound
+OZLOTTO, A, the one routine in C: 1.41 s a draw; rows the same (662,400 flights); checks all sound
+OZLOTTO, B, plain Python, side by side: 15.31 s a draw; rows the same; checks all sound
+OZLOTTO, B, the one routine in C: 6.60 s a draw; rows the same; checks all sound
+BOTH GAMES, 201 draws, one worker, A, plain Python: 8.4 minutes; a new draw of each: 2.5 s
+BOTH GAMES, 201 draws, one worker, A, the one routine in C: 9.1 minutes; a new draw of each: 2.7 s
+BOTH GAMES, 201 draws, one worker, B, plain Python, side by side: 110.3 minutes; a new draw of each: 32.9 s
+BOTH GAMES, 201 draws, one worker, B, the one routine in C: 51.5 minutes; a new draw of each: 15.4 s

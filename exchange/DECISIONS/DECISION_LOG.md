@@ -35901,3 +35901,31 @@ vector methods are settled; until then this entry holds.
   full database; written again, a thousandth of a second, with the same answers.
 - **NEXT:** the reviewer reads it (step 6); then the owner ratifies by the list of section 2; then his GO for 7a.
 - Next numbers: EX_334 (Claude's); entry 1659; RAT-206; task T058.
+
+## 1659. PCF: ONE FLIGHT ROUTINE FOR A AND B, IN C FROM STEP 8; ANY NUMBER OF REPEATS; B ON THE I5 (2 January 2027)
+
+- **HIS WORDS,** before forwarding the design to the reviewer. 14:34: "can the 10,000 be a parameter defaulting to
+  10,000 ? what is the subsequent step is it investigate use of use "C" components for speed ? I am very likely to
+  punt for it on the basis that I am likely to automate it and let it run on the i4670 (2 workers) and leave it
+  running." 14:36: "I had thought they shared a common code base and doing it for one made it go in the other ?"
+  14:38: the i5 is Windows 10, and he was about to install Microsoft's C runtimes on it. 14:43: "keeping a common code
+  base is a good thing of itself."
+- **HE WAS RIGHT, AND CLAUDE'S SPLIT IN TWO FALLS AWAY.** The flying had been two routines because plain Python is
+  only fast for B when 10,000 runs are flown side by side; in C that reason is gone. Tried (`pcf_r062/one_routine.py`,
+  `pcf_fly.c`): one routine that takes a list of runs, from A one for each recipe, from B the repeats of a setting.
+  1,440,720 flights of A and two draws of B in each game: every row the same as in plain Python. Both games, 201
+  draws, one cloud core: A 8.4 minutes in Python and 9.1 in C; B 110 and 52. So A gains nothing in time, and the gain
+  is one code. It is what the baseline's RUN-1 had asked for.
+- **SO, IN THE DESIGN v0.2:** the routine is written in plain Python first, for A (step 7a), and in C at step 8, for
+  both; the Python form stays as the reference, held to C on A's flights. No study of C is needed before that. Ten
+  differences now for him to approve; the old second one (two routines) is gone.
+- **REPEATS** are a line in the lists, 10,000 if it is missing; each number has a database of its own with the number
+  in its name. Made in batches of any size the rows are the same (`b_repeats.py`), so a large number needs no more
+  memory: about 0.3 GB for a worker, with one seed at a time (`b_memory.py`).
+- **B ON THE I5 is his leaning and not decided** (I-10 of the open items): until then B runs by his command alone
+  (RUN-5). It would need PCF in a release, the line `experiment_db_root` there, and a try of the C file. The C file
+  asks for no runtime and no other DLL (a trial build for 64-bit Windows, 4 KB, made in the cloud with Zig's
+  compiler and its import table looked at; not loaded on Windows yet). He was told at once that PCF does not need the
+  runtimes.
+- Nothing is built; nothing ran on his PCs. NEXT: the reviewer reads the design v0.2; then the owner ratifies.
+- Next numbers: EX_334 (Claude's); entry 1660; RAT-206; task T058.

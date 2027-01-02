@@ -1,9 +1,10 @@
 # PCF (R-062): the whole design, A and B
 
-**Version 0.1, 2 January 2027, for the owner and the reviewer. Step 5 of the roadmap.** It says how the baseline
-(`../PCF_BASELINE.md`, v0.9) is to be built: both experiments on the same tables, with the project's worker scheme in
-it from the start. Nothing in it is built yet, and nothing ran on the owner's PC; what was tried ran in the cloud, on
-fair invented draws. Written on Opus, Fable not being available.
+**Version 0.2, 2 January 2027, for the owner and the reviewer. Step 5 of the roadmap.** (New in 0.2, after the owner's
+questions of 14:34 to 14:43: one flight routine for A and B, in C once B comes; any number of repeats; ready to run by
+itself, on the i5 too.) It says how the baseline (`../PCF_BASELINE.md`, v0.9) is to be built: both experiments on the
+same tables, with the project's worker scheme in it from the start. Nothing in it is built yet, and nothing ran on the
+owner's PC; what was tried ran in the cloud, on fair invented draws. Written on Opus, Fable not being available.
 
 **Sections 1 to 6 are for everybody, in plain words. Sections 7 to 15 are the exact part,** for the reviewer and for
 whoever writes the programs. What the owner is asked to approve is the list in section 2; the rest carries out what he
@@ -44,16 +45,27 @@ One line of plain words each, with why. Approving the design means approving thi
 | | What is different | Why |
 | --: | :-- | :-- |
 | 1 | **Several workers from the start,** for A and for B. The baseline said one worker first | you asked for it (13:09 today). With one worker no extra process is started, and every result is the same, number for number |
-| 2 | **Two flying routines, not one:** one flies a single run and notes every flight (A); the other flies 10,000 runs side by side and only counts (B) | B flown by A's routine, one run after another, would take dozens of times longer. Each is checked against the other: B's first run must be A's ticket |
-| 3 | **B is larger and slower than you were told:** about 1.1 GB for both games, not "small"; with one worker about two hours, as told, and a good deal longer if built the plain way | its circles are counted for each seed, as the reviewer asked. Section 3 shows what brings the time down |
+| 2 | **The flying is in C once B comes,** one routine for A and B alike. It is written in plain Python first, for A, and that form stays as the reference that C is held to. The baseline had C only if a trial showed the need | you are very likely to go for C, and "keeping a common code base is a good thing of itself" (14:43 today). Tried: the same rows; B takes half the time, A about the same. B then has no slow form to fall back on: without the C file it says so and stops. A can go on in Python |
+| 3 | **B's databases are larger than you were told:** about 1.1 GB for both games, not "small" | its circles are counted for each seed, as the reviewer asked. Its time is shorter than told: under an hour with one worker, not one to two |
 | 4 | **If an earlier draw is ever corrected, a whole new database is made beside the old one.** The baseline would have kept the old forecasts and made only the later ones again | A takes minutes, so nothing cleverer is worth having. The old file stays and still shows what was forecast in time. A corrected supplementary only scores again |
 | 5 | **"In time" and "afterwards"** take the place of "outcome absent from the source" and "retrospective" | plain words. In time means: the result was not in the database that the ticket was made from |
 | 6 | **A fresh seed is made by your PC's own source of chance,** when you ask for one, and written down before it is used | nobody can know it beforehand, and nothing has to be fetched from the internet. The five agreed seeds stay as they are |
 | 7 | **The page can also put the results furthest from luck first, whether far above or far below** | the baseline asks for the unlucky ones too, and for an order by distance from luck; the sample page had neither |
 | 8 | **Two checks of its own work that you did not ask for** (section 4). Neither asks you anything | one is the reviewer's, agreed by both of us: it finds work that does not fit together. The other notices if a new NumPy ever gave other random numbers, and then stops before anything is written |
 | 9 | **Three tiny limits are written down.** The 1,000 boxes of a flight are measured in whole millionths of a box. A path nearer than a thousand-millionth of a box to a centre goes through it. An average move shorter than a million-millionth of a box counts as none | a computer's sums are not exact to the last digit, and without a written limit two programs could decide differently. The second you saw in the preview; the other two are new |
+| 10 | **A run that finds nothing new ends at once,** without a new report; and what the screen said is kept in each run's ZIP | so that a command can be left to run by itself, with nobody watching |
 
-When you approve, the baseline gets these nine changes and becomes version 1.0, so that the two papers say the same.
+When you approve, the baseline gets these ten changes and becomes version 1.0, so that the two papers say the same.
+
+**Your words of this afternoon, and how they are in here**
+
+- **The 10,000 can be changed.** It is a line in the lists file, and 10,000 if the line is missing. Each number of
+  repeats has a database of its own, with the number in its name, so none spoils another (section 5).
+- **B may run by itself on the i5, with two workers.** You said "likely", so it is not taken as decided; until now B
+  was to run by your command alone. The design leaves the way open and asks nothing along the way. You decide at step
+  8. It would then need: PCF in a release, so that the i5's PROD gets it (that is the DB part, with its own approval);
+  the line `experiment_db_root` in that tree's `ENVIRONMENT.ini`; about 1.1 GB. The C file needs nothing installed: no
+  C runtime and no compiler.
 
 **You have said yes to these already, and they are in:** past sevens by SQL and not on the page; no rough trial of its
 own; each run's reports in one ZIP; the leaders' favourite numbers with their tickets; about 1.3 GB and some 8 minutes
@@ -68,31 +80,39 @@ workers took about 60% of the time over the flying itself. Writing the databases
 checks (a little over a minute) are the main program's own and cannot be shared out. So with ten workers I reckon on 4
 to 5 minutes. A new draw in both games takes a few seconds, and the page half a minute.
 
-**B is where speed counts.** All of its work, counted whole:
+**B is where speed counts.** All of its work, counted whole, with 10,000 repeats:
 
-| Each line has the gains above it too | First run, one worker | A new draw, both games |
+| | First run, one worker | A new draw, both games |
 | :-- | --: | --: |
 | Written plainly | 201 minutes | 60 s |
-| Circles counted in batches and not one at a time | 151 | 45 s |
-| The 360 random directions worked out once a draw and shifted to each start | 131 | 39 s |
-| **The same with the flying in C** | 64 | 19 s |
+| With two gains in plain Python (counting circles in batches; the 360 random directions worked out once a draw) | 110 to 131 | 33 to 39 s |
+| **The same two gains, and the one flight routine in C** | **52** | **15 s** |
 
-All four gave the same counts, tickets and bins. The first three are plain Python, and the second and third are in the
-design from the start. Ten workers would share out nearly all of it: if they make it 6 to 9 times faster, **about 15
-to 22 minutes without C, and 7 to 11 with it.** That is a reckoning, not a measurement.
+All of them gave the same counts, tickets and bins. The last line is the design.
+
+**With several workers** (a reckoning, not a measurement): on the 3900X with ten, B's first run about 6 to 9 minutes.
+On the i5 with two, perhaps half an hour to an hour; it is an older processor, and nothing was measured on it. A new
+draw takes about half a minute on either, since one draw is one worker's task.
 
 | Opportunity | What it gives | Recommendation |
 | :-- | :-- | :-- |
 | The project's own workers (`workers`, `spread` in `ENVIRONMENT.ini`) | the most, for A and B | **in from the start** |
-| The two gains in plain Python | B's time down by about a third | **in from the start** |
-| C for B's flying | about half off again | **not at first.** The place for it is left ready: one routine, numbers in and numbers out. Decide after B's taste on your PC; I would take it up if B's whole run takes more than half an hour there |
-| C for A | next to nothing: writing would still take its 1 to 2 minutes | no |
-| A finer grid, such as your 10% steps of the radius | the work grows 3.3 times: A about 4 GB, B an hour or so with ten workers | this is when C earns its place |
+| The two gains in plain Python | B about 35 to 45% less | **in from the start** |
+| One flight routine in C | B half the time again. A gains nothing: flying is only a quarter to a third of its work, and handing over the paths costs as much | **yes, at step 8, for both,** so that there is one code |
 
-If C comes, the plain Python form stays beside it as the reference, and is used wherever the C file is missing, as on
-the i5. The same numbers come out either way.
+**What the time could buy instead**
 
-**Heat.** Your PC has run hot under long loads. A's minutes should not trouble it. B's may: `workers` can be set
+| | B's first run, one worker | A new draw | What you would get |
+| :-- | --: | --: | :-- |
+| 1,000 repeats | about a quarter of an hour | 4 s | nearly the same TOP |
+| **10,000** | 52 minutes | 15 s | |
+| 100,000 | about 9 hours | 3 minutes | hardly another TOP: two seeds already share 6.9 to 7.0 of their seven at 10,000 (measured without ANY). Fewer ties in WORST |
+| 10,000 with your 10% steps of the radius | 3 hours | 50 s | a finer look. B about 3.5 GB, A about 4 GB |
+
+So left to run by itself, B is quick enough with or without C. What C gives is room: for your 10% steps above all,
+more than for more repeats.
+
+**Heat.** Your 3900X has run hot under long loads. Minutes should not trouble it; hours may. `workers` can be set
 lower, and 7b and B's taste both watch for it.
 
 ## 4. What happens when it is started
@@ -103,21 +123,23 @@ lower, and 7b and B's taste both watch for it.
    so and goes on with what there is.
 3. It finds its own database, or begins one. If a draw it has used has been corrected since, it begins a new one and
    says so.
-4. It says what it will make: how many draws, how many recipes, how many workers. Then one line for each finished
-   draw, with the time gone, the time left and when it should end.
+4. If there is nothing new, it says so and ends. Otherwise it says what it will make: how many draws, how many
+   recipes, how many workers. Then one line for each finished draw, with the time gone, the time left and when it
+   should end.
 5. Each draw is written whole or not at all. Stopped with Ctrl+C or otherwise, it goes on at the next start from the
    last whole draw.
 6. It scores every saved ticket whose draw is now known. A ticket never changes.
 7. It checks its own work: every ticket against its flights, every score against the draw, and so on, 12 questions in
    all (section 12). If anything does not fit, the screen and the top of the page say so in plain words. Nothing is
    deleted.
-8. It makes the page and its text, puts them into a ZIP, and says where everything is, how large, and how long it
-   took.
+8. It makes the page and its text, puts them into a ZIP with what the screen said, and says where everything is, how
+   large, and how long it took.
 
 **It stops by itself only when:** the experiments' folder is not named in the settings; a list holds a word it does
 not know; a draw is missing; the database belongs to the other experiment or is open elsewhere; the random numbers are
-not the agreed ones; or a particle is still not caught after 1,000 launches (never yet seen; the most needed so far,
-in any trial, was 9). Each time it says what to do.
+not the agreed ones; the C file is missing or does not give the known answer to a small example (B); or a particle is
+still not caught after 1,000 launches (never yet seen; the most needed so far, in any trial, was 9). Each time it says
+what to do.
 
 **The commands**
 
@@ -155,8 +177,10 @@ FAVOURITES_OF_THE_BEST = 100
 - **Shorten a list:** what was made stays, and is reported as far as it went. Put the value back, and it is caught up.
 - **Lengthen one** (RADIUS_SHARE takes any whole percentage): the next run adds the new recipes, to the old draws too.
   Those tickets are marked "afterwards". Nothing old is moved or made again.
-- B's part has one line more, `REPEATS = 10000`. Another number of repeats is another forecast, so it begins a new
-  database.
+- **B's part has one line more, `REPEATS = 10000`.** Any whole number may stand there; without the line it is 10,000.
+  Another number of repeats is another forecast, so each has a database of its own with the number in its name, for
+  example `R062B_AGGREGATED_10000_POWERBALL_<stamp>.sqlite`. Put 10,000 back, and the run goes on with the old one.
+  The first 10,000 runs are the same ones, whatever the number.
 - Each run keeps a copy of the lists it was given.
 
 ## 6. The report
@@ -175,7 +199,7 @@ baseline and were not in the sample; the sixth is yours.
 7. At the top, what the run's own checks found, what the lists left out, and how many of the later tickets were made
    in time.
 
-**One ZIP for each run,** in `REPORTS`, with the page and the text in it, for example
+**One ZIP for each run,** in `REPORTS`, with the page, the text and what the screen said in it, for example
 `20270110-R062A_SINGLE_REAL_d1599_d1716_<stamp>.zip`. In Windows 11 it opens like a folder.
 
 **B's page** has the same sections and the same words. What differs: an entry is a ticket made from 10,000 runs; the
@@ -202,8 +226,8 @@ Everything lies in `a_p_r_i_r_DEV\DB\PCF`, and on neither install list (T-13).
 | `PCF_A.bat` (step 8: `PCF_B.bat`) | starts `pcf_run.py` with the tree's own Python; no logic |
 | `PCF_LISTS.ini` | section 5 |
 | `pcf_rules.py` | the boards, the values of the loops, what is known before a draw, starts and directions, circles, the named random numbers, and RULES, the version of everything that can change a forecast |
-| `pcf_flight.py` | a path's boxes, piece by piece; one run flown and every flight noted |
-| `pcf_many.py` (step 8) | many runs flown at once and counted |
+| `pcf_flight.py` | a path's boxes, piece by piece; the one flight routine, in plain Python |
+| step 8: `pcf_flight.c`, `pcf_flight.dll` | the same routine in C, for A and B, and the file built from it |
 | `pcf_draw.py` | ALL the work of one draw, for a worker: in, the draws before it and what is missing; out, the rows to write |
 | `pcf_database.py`, `pcf_definition.sql`, `pcf_checks.sql` | open or begin a database, write a draw whole, score, check |
 | `pcf_source.py` | the draws out of a results database, held to be whole; invented worlds |
@@ -268,20 +292,36 @@ Launch n flies at the first angle plus n - 1 radians, worked out afresh.
 **Boxes are found in pieces of 12 boxes of flight,** and only as far as some flight gets. A piece holds the boxes for
 the widest circle asked for, so all circles of a target share it, and each passes over what is too wide for it.
 
-**One run (A),** `pcf_flight.py`. The particles go round and round in launch order: first until TOP is whole on both
-boards, then until seven numbers (one) are left. For each flight it gives back the particle, launch, millionths, row,
-col and number, and it adds to the bins. Chance = 1 - near / radius; caught if u < chance. What a flight met before
-its end follows from the path and is told by `v_met`.
+**One flight routine, for A and B.** It is given a list of runs. Each run says which setting it belongs to and which
+row of random numbers is its own. A hands over one run for each recipe of a draw, B the repeats of one setting. The
+particles go round and round in launch order: until TOP is whole, and where WORST is wanted (A), on until seven
+numbers (one) are left. The caller asks for TOP on both boards first, then for the going on (SNG-2). Chance = 1 - near
+/ radius; caught if u < chance.
 
-**Many runs at once (B),** `pcf_many.py`. For one setting and seed: one particle after another, one piece after
-another, all repeats still flying together. It takes arrays and gives arrays: who is caught and by what, the bins,
-which flights passed a taken circle. It opens nothing and asks nobody. Before each piece the caller sees to it that
-every repeat has a random number left for each box of the piece, so no flight is ever cut short for want of path or
-numbers. **This one routine is the place for C;** `b_whole.c` is a trial of it, 30 lines of work, and gives the same
-rows.
+- **It gives back** for each run the numbers caught, in order; where each flight ended (piece and place in it, from
+  which the launch, millionths, row and col follow) if that is asked for, as A does and B does not; for each setting
+  the bins, TOP's and WORST's apart, and the tally. What a flight met before its end follows from the path and is told
+  by `v_met`.
+- **It takes and gives numbers alone.** It opens nothing and asks nobody. A run that needs a piece of path or random
+  numbers that are not there yet stops just there and says which; the caller adds them and calls again, and the run
+  goes on from the same place. So no flight is ever cut short. A run asks for more random numbers when fewer are left
+  than the next piece has boxes.
 
-**Two forms, held to each other.** In the trial B's first run was A's TOP in every case, 2,760 in each game, the
-Powerball with it. The tests compare circle for circle as well, taken ones included.
+**It is written twice, with the same in and out:** in plain Python (`pcf_flight.py`, step 7a) and in C
+(`pcf_flight.c`, step 8). From step 8 on C does the work for A and B, and the Python form is the reference in the
+tests: both fly the same runs of A, to TOP and to WORST, and are compared flight for flight. That is the strongest
+test there is for B's flying too, since B keeps no flights. Without the C file A says so and goes on in Python, with
+the same rows in the same time; B says so and stops, for it would take dozens of times longer. Trials: `pcf_fly.c` and
+`one_routine.py`, 1,440,720 flights of A and two draws of B in each game, every row the same. B's first run was A's
+TOP in every case, 2,760 in each game, the Powerball with it.
+
+**The C file.** 64-bit, ordinary C, exact arithmetic without short cuts, and no instructions of one processor alone,
+so that the 3900X and the i5 give the same numbers. It uses no library: a trial build for Windows is 4 KB and asks for
+no runtime and no other DLL (`fly_for_windows.py`; built in the cloud, not yet loaded on Windows). Its source and the
+built file both lie in Git, with one command that builds it; its fingerprint is part of `run_program`. Before B uses
+it, it flies a small example whose answer is known. How it is built (his Visual Studio 2026 or GitHub) and how a
+release carries it is settled at step 8: the DB part takes text files and two named programs now (`file_form.py`), so
+a DLL needs a line there, with his approval.
 
 **The last digit.** Sines, cosines and divisions may differ in the 16th figure between kinds of computer. In principle
 a flight could then part from another's. Whether it ever does is looked at in step 7b: the same invented history is
@@ -346,9 +386,10 @@ refuse by themselves was tried too (seven cases).
 - Tried with A's real work (`a_with_workers.py`, 40 draws a game): one worker and two gave all 24 tables the same, row
   for row; 51 and 54 seconds with one, 29 and 36 with two. A draw's answer is about 3 MB and takes under a tenth of a
   second to hand over.
-- **Memory.** In B one seed is done after the other within a draw, so that only its random numbers are held at a time.
-  The trial held all five and used about 1 GB for a worker; ten would be too many for 32 GB beside other work. To be
-  measured in the cloud before B's taste.
+- **Memory.** In B one seed is done after the other within a draw, and the repeats in batches of 10,000, so that only
+  so many random numbers are held at a time. A worker then takes about 0.3 GB, whatever the number of repeats; with
+  all five seeds held it was 1 GB (`b_memory.py`). Batches give the same rows as all at once: each begins at its own
+  row by PCG64's own way of jumping ahead (`b_repeats.py`).
 - Only worker processes that the run itself started are ever ended, and only when one has failed or he has pressed
   Ctrl+C. That is the scheme's own rule (RAT-141) and is not touched.
 - PCF takes no lock of the tree, since it writes nothing in it. Its own database is held for the length of a run, so a
@@ -378,7 +419,8 @@ items, section 4) and each line below with its fault planted:
 - every figure on the page against direct SQL, in every order and with every limit;
 - the look back at the leaders' favourites: the leaders for a draw are chosen by earlier draws alone, so changing that
   draw and all after it changes nothing of the ticket made for it;
-- B: its first run is A's TOP, circle for circle; 1,000 repeats are the first 1,000 of 10,000; the counts against
+- the C form against the Python form, on runs of A to TOP and to WORST, flight for flight, on the 3900X and on the i5;
+- B: its first run is A's TOP; 1,000 repeats are the first 1,000 of 10,000, in batches of any size; the counts against
   exact chances on the Powerball's board; the five seeds' pool is made only when all five are there.
 
 **Step 7a, A, in four parts, each pushed when it is whole and read by the reviewer.** No engine file, no installer
@@ -394,9 +436,12 @@ file.
 the cloud's. **7c, the first real run.** What is searched is fixed by then: the lists of section 5, TOP and WORST, the
 200 test draws, and the one figure of JDG-7.
 
-**Not built now:** B (step 8, after its sample page and its taste on his PC); C; the weekly job (7e); the change to
-the DB commands, until he approves it; the 154 earlier Powerball draws (I-7); everything in section 6 of the open
-items.
+**Step 8, B and C,** in this order, each on his GO: a sample of B's page; the flight routine in C, held to the Python
+one on A's runs, and A goes over to it; B's program; its taste on his PC (T-10), and on the i5 if B is to run there;
+its first run. C needs no study of its own before that: what it gives and that it gives the same is tried here.
+
+**Not built now:** B and C (step 8); the weekly job (7e); the change to the DB commands, until he approves it; the 154
+earlier Powerball draws (I-7); everything in section 6 of the open items.
 
 ## 15. Every requirement, and where it is met
 
@@ -429,13 +474,13 @@ A script (`pcf_design_check.py`) holds this table to the baseline: no code is mi
 | REP-10 REP-11 REP-12 REP-13 REP-14 REP-15 REP-16 | the page's sections 1 to 7; `v_ticket`, `v_total`, `prize`; section 6 here | figures against SQL |
 | REP-17 REP-18 REP-19 REP-20 | the page as a whole; its sections 2 and 8; `v_bins` | as above |
 | JDG-1 JDG-2 JDG-3 JDG-4 JDG-5 JDG-6 JDG-7 JDG-8 JDG-9 | the page's sections 1 to 5, in its "What it means"; I-1 and T-4 at 7a | the sample's formulas, already read |
-| RUN-1 RUN-2 RUN-3 RUN-4 RUN-5 | sections 2 to 4 and 13 | difference 1 and 2 |
+| RUN-1 RUN-2 RUN-3 RUN-4 RUN-5 | sections 2 to 4 and 13 | differences 1, 2 and 10 |
 | RUN-6 RUN-7 | section 14 | |
 
 **The points of the open items:** T-1, T-2, T-17: sections 9 to 11. T-3: section 4. T-4, I-1 to I-3: section 14. T-5:
 the page's section 5. T-6: section 4, one line a draw. T-7, T-8, T-9: sections 7, 1 and 11. T-10, T-13: section 14.
-T-11, T-12, T-14, T-15, T-16: as settled. T-18, I-4, I-9: step 8. T-19: section 11, its corrections all in. T-20:
-section 6. I-5 to I-8: later, as they stand.
+T-11, T-12, T-14, T-15, T-16: as settled. T-18, I-4, I-9, I-10: step 8. T-19: section 11, its corrections all in.
+T-20: section 6. I-5 to I-8: later, as they stand.
 
 ## 16. What was tried for this paper
 
@@ -446,11 +491,14 @@ All in the cloud on fair invented draws. The programs here are trials, and not t
 | The final tables filled for A and B | `pcf_design_trial.py`, its output beside it | A made in three runs, with a list made longer and a draw scored later, is the same as A made at once: tickets, starts, flights and bins. 116 predictions told by `v_met`, circle by circle in the order met, are what the run did, 68 of them flown before the wider circles were added. Every planted fault noticed, every refusal made |
 | B on A's tables | the same | its first run is A's TOP in every case, 2,760 in each game; every ticket, the five seeds' too, is the top and the bottom of its counts by SQL |
 | The worker scheme with A's work | `a_with_workers.py` | section 13 |
-| All of B's work, four ways | `b_whole_speed.py`, `b_whole.c` | section 3 |
+| One flight routine in C for A and B | `one_routine.py`, `pcf_fly.c` | sections 3 and 10: every row the same; with one worker, A 8.4 minutes in Python and 9.1 in C, B 110 and 52 |
+| All of B's work, four ways, before that | `b_whole_speed.py`, `b_whole.c` | section 3, the first two lines |
+| Other numbers of repeats; batches; memory | `b_repeats.py`, `b_memory.py` | sections 3 and 13 |
 | The random numbers' names | `pcf_random_example.py` | section 9 |
 
-`a_with_workers.py`, `b_whole_speed.py` and `b_whole.c` lie in `../../CLAUDE_WEB_TOOLS/pcf_r062/`, the rest here. The
-sizes are of 9 draws (A) and 2 (B), reckoned up to 201: A 1.28 GB for both games, B 1.07 GB.
+`a_with_workers.py`, `one_routine.py`, `pcf_fly.c`, `b_whole_speed.py`, `b_whole.c`, `b_repeats.py`, `b_memory.py` and
+`fly_for_windows.py` lie in `../../CLAUDE_WEB_TOOLS/pcf_r062/`, the rest here. The sizes are of 9 draws (A) and 2 (B),
+reckoned up to 201: A 1.28 GB for both games, B 1.07 GB.
 
 ## 17. For the reviewer
 
@@ -458,10 +506,10 @@ sizes are of 9 draws (A) and 2 (B), reckoned up to 201: A 1.28 GB for both games
 2. The tables: are the keys by formula sound, and the kinds of recipe? Is anything of EVD-2 still out of SQL's reach?
 3. The limits of difference 9. You would take the raw 1,000 boxes; whole millionths keep one order and one limit in
    the program and in SQL. Do you know a case in which the difference matters?
-4. The line that parts the two flying routines (section 10), and the promise that the caller provides path and numbers
-   before each piece: is that the FLY you asked for?
+4. The one flight routine (section 10): a list of runs in, a run that stops and says what it needs. Is that the FLY
+   you asked for? Is the C form held to the Python one on A's flights enough to trust B's, whose flights are not kept?
 5. Difference 4: a whole new database after a corrected draw, and the proof of "in time" left in the old file. Is
    anything lost that matters?
 6. The checks after a run: what would pass them and still be wrong?
-7. C held back until B's taste, and the workers in from the start: do you agree?
+7. C taken up at step 8 for both, and not before A's first run; the workers in from the start: do you agree?
 8. What is here that need not be? He wants it simple.

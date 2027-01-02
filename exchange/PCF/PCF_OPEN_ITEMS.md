@@ -24,7 +24,7 @@ follows on its own merits.
 | 7c | **A's first real run:** 200 draws, 1,380 combinations, both games | 7b passed; what is searched, fixed | his GO |
 | 7d | The report read by all three: what is unexpected or missing, and why | 7c | weighting ON or OFF; what next |
 | 7e | A joins the weekly job | he has kicked its wheels | his GO |
-| 8 | B: a taste on his PC (T-10); then built, tried and run likewise | A's report; his wish | his GO at each |
+| 8 | B and C: a sample of B's page; the one flight routine in C, for A and B; B built; a taste on his PC (T-10), and on the i5 if it is to run there; run | A's report; his wish | his GO at each |
 
 **After it:** the 154 earlier Powerball draws for a short list written down first (I-7); finer or other values in the
 loops. None of it follows by itself. R-063 is parked.
@@ -182,12 +182,16 @@ Besides these, the three cases without a direction (LCH-7), each by itself.
   and on his draws by the report.
 - **I-3.** How much do ANY's results move from seed to seed, each seed making its own directions? *When:* 7a.
 - **I-4.** How long does B take with ANY whole, each repeat having its own run of random numbers? ALL of its work,
-  both games, 201 draws, one cloud core (`b_whole_speed.py`, e1658; the 75 minutes of e1650 were the flying alone,
-  without the bins and the tally): 201 minutes written plainly, 131 with two gains in plain Python, 64 with the flying
-  in C; the same rows each time. The project's own worker scheme, as the tree's `ENVIRONMENT.ini` sets it (`workers`,
-  `spread`; `src/research/work_pool.py`), is in the design from the start, for A and B (the owner, e1657): one draw is
-  one task, and the main program alone writes. C comes after it, if B's taste on his PC shows the need. Still to be
-  measured: his PC; and a worker's memory, one seed after another. *When:* step 8.
+  both games, 201 draws, one cloud core (e1658, e1659; the 75 minutes of e1650 were the flying alone): 201 minutes
+  written plainly, 110 to 131 with two gains in plain Python, 52 with these and the one flight routine in C that
+  serves A and B alike (`one_routine.py`); the same rows each time. The project's own worker scheme (`workers`,
+  `spread` in the tree's `ENVIRONMENT.ini`; `src/research/work_pool.py`) is in the design from the start. **C is taken
+  up at step 8, for both** (the owner, 2 January 2027, 14:34 and 14:43). A worker of B takes about 0.3 GB. Still to be
+  measured: his PCs. *When:* step 8.
+- **I-10. B left to run by itself on the i5,** with two workers: the owner's leaning, "likely", 2 January 2027, 14:34
+  (e1659); until he decides, RUN-5 stands: by his command alone. It would need PCF in a release (the DB part, with its
+  own approval; T-13), the line `experiment_db_root` in the i5's `ENVIRONMENT.ini`, about 1.1 GB, and a try of the C
+  file there. *When:* step 8.
 - **I-5.** Exact chances in place of counts. Along one path, with what is taken known, they can be reckoned; for all
   seven together, where each depends on the ones before, they cannot so simply. For the Powerball in B they can, with
   the turns and what is left at the stop counted in, and for ANY as the average over its headings. They are what the

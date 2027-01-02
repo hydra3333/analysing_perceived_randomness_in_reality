@@ -36,9 +36,9 @@ def main() -> None:
     columns = {(name, row[1]) for name in kinds for row in base.execute(f'PRAGMA table_info({name})')}
     known = set(kinds) | {column for _, column in columns} | {f'{name}.{column}' for name, column in columns}
     for one in set(re.findall(r'`((?:v_|[a-z]{3}_)[a-z_]+(?:\.[a-z_]+)?)`', design)) - known:
-        if not re.search(r'\.(py|sql|md|txt)$', one):
+        if not re.search(r'\.(py|sql|md|txt|c|dll)$', one):
             wrong.append(f'no such table, view or column: {one}')
-    to_make = set(re.findall(r'`([\w]+\.(?:py|sql|md|txt|ini|bat))`', design[design.index('## 7.'):design.index('## 8.')]))
+    to_make = set(re.findall(r'`([\w]+\.(?:py|sql|md|txt|ini|bat|c|dll))`', design[design.index('## 7.'):design.index('## 8.')]))
     there = {path.name for path in HERE.parents[2].rglob('*') if path.is_file() and '.git' not in path.parts} | {'ENVIRONMENT.ini'}
     for one in set(re.findall(r'`(?:[\w./]+/)?([\w]+\.(?:py|sql|md|txt|ini|bat|c))`', design)) - to_make - there:
         wrong.append(f'no such file: {one}')
